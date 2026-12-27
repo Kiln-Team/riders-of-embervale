@@ -1,0 +1,59 @@
+{
+  "format": 1,
+  "comment": "Made by art/kit/blocks.py from mounts/leopard.json: change it there and run it again.",
+  "bodies": {
+    "leopard-body": {
+      "model": "models/mounts/leopard/leopard.glb",
+      "slots": {
+        "Head": "head",
+        "Pelvis": "spine_002",
+        "Chest": "spine_005",
+        "FootL": "f_toe_L",
+        "FootR": "f_toe_R",
+        "FootRL": "r_toe_L",
+        "FootRR": "r_toe_R",
+        "Generic00": "seat",
+        "Generic01": "head"
+      },
+      "size": {
+        "radius": 0.5,
+        "height": 1.15
+      },
+      "colliders": [
+        {
+          "shape": "capsule",
+          "radius": 0.6,
+          "height": 1.85
+        },
+        {
+          "shape": "capsule",
+          "radius": 0.5,
+          "height": 1.15
+        }
+      ],
+      "attachmentPoints": [
+        {
+          "name": "saddle",
+          "slot": "Generic00",
+          "offset": [
+            0,
+            0.1,
+            0
+          ]
+        }
+      ],
+      "visualBounds": {
+        "min": [
+          -0.95,
+          -0.2,
+          -4.1
+        ],
+        "max": [
+          0.95,
+          2.75,
+          2.2
+        ]
+      }
+    }
+  }
+}

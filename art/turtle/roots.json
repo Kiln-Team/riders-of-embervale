@@ -1,0 +1,5 @@
+{"comment": "How the turtle's hind legs go under its shell: art/kit/model/roots.py. Metres and shares. Its arms stay as they were: they come out in front of the shell, not under it.",
+ "skin": "skin", "shell": "shell", "bone": "shell", "smooth": 8,
+ "fill": [[0.9, 0.72, -0.95, 0.42, 0.12]],
+ "legs": [
+  {"joints": ["thigh", "lower_leg"], "near": [0.0, 0.9], "least": 0.35}]}

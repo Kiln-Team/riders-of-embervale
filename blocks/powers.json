@@ -1,0 +1,53 @@
+{
+  "format": 1,
+  "comment": "What a legendary armour does for whoever is in the saddle. The horses' are renewed by src/ArmorPowers.cs and the tamed dragon's (armor-power-night, while the server calls it night) by src/Dragon/Own/OwnRide.cs, while they sit; each ends by itself some seconds after. Names and lines are those of the stable window (i18n/, a test holds them equal). The time is hidden: it would jump back up every few seconds. Mana and Shroud time are the numbers here. The paladin's and the rogue's statuses only say what the code does: health-regen is a number of points whatever health somebody has and stops after each hit, and for being noticed later the game has no attribute. mana-regen 6 is as much as the best single piece of the game's own gear has.",
+  "statuses": {
+    "armor-power-l1": {
+      "name": "Oathlight Barding", "description": "In the saddle you slowly heal, in a fight too.",
+      "texts": {
+        "fr": { "name": "Barde de Serment-de-lumière", "description": "En selle, vous guérissez lentement, même au combat." },
+        "de": { "name": "Eidlicht-Rossharnisch", "description": "Im Sattel heilst du langsam, auch im Kampf." }
+      },
+      "kind": "buff", "seconds": 8, "icon": "icons/horse-armor-l1.png",
+      "tweak": { "hideDurationInUi": true }
+    },
+    "armor-power-l2": {
+      "name": "Spellbound Barding", "description": "In the saddle your mana comes back faster.",
+      "texts": {
+        "fr": { "name": "Barde d'Envoûtement", "description": "En selle, votre mana revient plus vite." },
+        "de": { "name": "Bannspruch-Rossharnisch", "description": "Im Sattel kehrt dein Mana schneller zurück." }
+      },
+      "kind": "buff", "seconds": 8, "icon": "icons/horse-armor-l2.png",
+      "modifies": { "mana-regen": 6 },
+      "tweak": { "hideDurationInUi": true }
+    },
+    "armor-power-l3": {
+      "name": "Hushblade Barding", "description": "In the saddle enemies notice you later.",
+      "texts": {
+        "fr": { "name": "Barde de Lame-muette", "description": "En selle, les ennemis vous remarquent plus tard." },
+        "de": { "name": "Flüsterklingen-Rossharnisch", "description": "Im Sattel bemerken dich Gegner später." }
+      },
+      "kind": "buff", "seconds": 8, "icon": "icons/horse-armor-l3.png",
+      "tweak": { "hideDurationInUi": true }
+    },
+    "armor-power-l4": {
+      "name": "Shroudgrown Barding", "description": "In the saddle you last 2 minutes longer in the Shroud.",
+      "texts": {
+        "fr": { "name": "Barde de Brume-racine", "description": "En selle, vous tenez 2 minutes de plus dans la Brume." },
+        "de": { "name": "Miasmawuchs-Rossharnisch", "description": "Im Sattel hältst du es 2 Minuten länger im Miasma aus." }
+      },
+      "kind": "buff", "seconds": 8, "icon": "icons/horse-armor-l4.png",
+      "modifies": { "shroud-time": 120 },
+      "tweak": { "hideDurationInUi": true }
+    },
+    "armor-power-night": {
+      "name": "Under the night sky", "description": "At night its stamina comes back a quarter faster.",
+      "texts": {
+        "fr": { "name": "Sous le ciel nocturne", "description": "La nuit, son endurance revient un quart plus vite." },
+        "de": { "name": "Unter dem Nachthimmel", "description": "Nachts kehrt seine Ausdauer ein Viertel schneller zurück." }
+      },
+      "kind": "buff", "seconds": 8, "icon": "icons/dragon-armor-night.png",
+      "tweak": { "hideDurationInUi": true }
+    }
+  }
+}

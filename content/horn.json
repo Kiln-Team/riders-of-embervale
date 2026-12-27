@@ -1,0 +1,31 @@
+// How a War Horn is made. The horn itself is in blocks/items.json. Its recipe stands here because a recipe there can't ask for a
+// knowledge (Kiln 0.2.0-dev.33.25), and one that gets the question later is on the player's list already: their game copies the
+// recipes once. The guid and the name are those Kiln gave it while it stood there: the game remembers by them who has seen it.
+// knowledgeOrQueryId is quests/horn.json's "war-horn" (tests/WarHorse.Tests/HornRecipeTests.cs works it out).
+{
+  "format": 1,
+  "recipes": {
+    "add": [
+      {
+        "guid": "a4b00dbe-9c31-5f2c-ad13-7a19737b9a5f",
+        "name": "kiln-warhorse.war-horn.item.recipe",
+        "station": "0x841ad755",
+        "menuGroup": "0x841ad755/8c91ca52-be38-468c-ae74-bc6a5ffab28e",
+        "inputs": [
+          { "item": "Material_T2_CorruptedBoarTusk", "count": 2 },
+          { "item": "Material_T2_Copper_Bar", "count": 3 },
+          { "item": "Material_T2_Reptile_Leather", "count": 2 },
+          { "item": "Material_T2_Linen", "count": 2 }
+        ],
+        "outputs": [ { "item": "kiln-warhorse.war-horn.item", "count": 1 } ],
+        "fields": {
+          "knowledgeRequirement.knowledgeOrQueryId": 359877967,
+          "knowledgeRequirement.compareValue": 1,
+          "knowledgeRequirement.compareOperator": "Equals",
+          "knowledgeRequirement.type": "SimpleBool",
+          "knowledgeRequirement.isExplicitPlayerKnowledgeQuery": true
+        }
+      }
+    ]
+  }
+}

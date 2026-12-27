@@ -1,0 +1,266 @@
+{
+  "format": 1,
+  "comment": "Made by art/tools/join_mount_armours.py from art/armour/mounts/*.json: change it there.",
+  "materials": {
+    "croc.armour.t1": {
+      "kind": "opaque",
+      "albedo": "models/textures/croc/armour_t1_albedo.png",
+      "normal": "models/textures/croc/armour_t1_normal.png",
+      "metallicRoughness": "models/textures/croc/armour_t1_orm.png",
+      "occlusion": "models/textures/croc/armour_t1_orm.png",
+      "doubleSided": true
+    },
+    "croc.armour.t1.soft": {
+      "kind": "dithered",
+      "albedo": "models/textures/armour/t1_soft.png",
+      "normal": "models/textures/armour/t1_soft_n.png",
+      "metallicRoughness": "models/textures/armour/t1_soft_orm.png",
+      "occlusion": "models/textures/armour/t1_soft_orm.png",
+      "doubleSided": true
+    },
+    "croc.armour.t4": {
+      "kind": "opaque",
+      "albedo": "models/textures/croc/armour_t4_albedo.png",
+      "normal": "models/textures/croc/armour_t4_normal.png",
+      "metallicRoughness": "models/textures/croc/armour_t4_orm.png",
+      "occlusion": "models/textures/croc/armour_t4_orm.png",
+      "doubleSided": true
+    },
+    "croc.armour.t4.soft": {
+      "kind": "dithered",
+      "albedo": "models/textures/armour/t4_soft.png",
+      "normal": "models/textures/armour/t4_soft_n.png",
+      "metallicRoughness": "models/textures/armour/t4_soft_orm.png",
+      "occlusion": "models/textures/armour/t4_soft_orm.png",
+      "doubleSided": true
+    },
+    "croc.armour.l2": {
+      "kind": "opaque",
+      "albedo": "models/textures/croc/armour_l2_albedo.png",
+      "normal": "models/textures/croc/armour_l2_normal.png",
+      "metallicRoughness": "models/textures/croc/armour_l2_orm.png",
+      "occlusion": "models/textures/croc/armour_l2_orm.png",
+      "emissive": {
+        "map": "models/textures/croc/armour_l2_glow.png",
+        "strength": 1.7,
+        "exposure": 0.75
+      },
+      "doubleSided": true
+    },
+    "croc.armour.l2.soft": {
+      "kind": "dithered",
+      "albedo": "models/textures/armour/l2_soft.png",
+      "roughness": 0.85,
+      "metallic": 0,
+      "emissive": {
+        "map": "models/textures/armour/l2_soft_glow.png",
+        "strength": 1.4,
+        "exposure": 0.75
+      },
+      "doubleSided": true
+    },
+    "fox.armour.t1": {
+      "kind": "opaque",
+      "albedo": "models/textures/fox/armour_t1_albedo.png",
+      "normal": "models/textures/fox/armour_t1_normal.png",
+      "metallicRoughness": "models/textures/fox/armour_t1_orm.png",
+      "occlusion": "models/textures/fox/armour_t1_orm.png",
+      "doubleSided": true
+    },
+    "fox.armour.t1.soft": {
+      "kind": "dithered",
+      "albedo": "models/textures/armour/t1_soft.png",
+      "normal": "models/textures/armour/t1_soft_n.png",
+      "metallicRoughness": "models/textures/armour/t1_soft_orm.png",
+      "occlusion": "models/textures/armour/t1_soft_orm.png",
+      "doubleSided": true
+    },
+    "fox.armour.t4": {
+      "kind": "opaque",
+      "albedo": "models/textures/fox/armour_t4_albedo.png",
+      "normal": "models/textures/fox/armour_t4_normal.png",
+      "metallicRoughness": "models/textures/fox/armour_t4_orm.png",
+      "occlusion": "models/textures/fox/armour_t4_orm.png",
+      "doubleSided": true
+    },
+    "fox.armour.t4.soft": {
+      "kind": "dithered",
+      "albedo": "models/textures/armour/t4_soft.png",
+      "normal": "models/textures/armour/t4_soft_n.png",
+      "metallicRoughness": "models/textures/armour/t4_soft_orm.png",
+      "occlusion": "models/textures/armour/t4_soft_orm.png",
+      "doubleSided": true
+    },
+    "fox.armour.l2": {
+      "kind": "opaque",
+      "albedo": "models/textures/fox/armour_l2_albedo.png",
+      "normal": "models/textures/fox/armour_l2_normal.png",
+      "metallicRoughness": "models/textures/fox/armour_l2_orm.png",
+      "occlusion": "models/textures/fox/armour_l2_orm.png",
+      "emissive": {
+        "map": "models/textures/fox/armour_l2_glow.png",
+        "strength": 1.7,
+        "exposure": 0.75
+      },
+      "doubleSided": true
+    },
+    "fox.armour.l2.soft": {
+      "kind": "dithered",
+      "albedo": "models/textures/fox/armour_l2_soft.png",
+      "emissive": {
+        "map": "models/textures/fox/armour_l2_soft_glow.png",
+        "strength": 1.4,
+        "exposure": 0.75
+      },
+      "roughness": 0.9,
+      "doubleSided": true
+    },
+    "leopard.armour.t1": {
+      "kind": "opaque",
+      "albedo": "models/textures/leopard/armour_t1_albedo.png",
+      "normal": "models/textures/leopard/armour_t1_normal.png",
+      "metallicRoughness": "models/textures/leopard/armour_t1_orm.png",
+      "occlusion": "models/textures/leopard/armour_t1_orm.png",
+      "doubleSided": true
+    },
+    "leopard.armour.t1.soft": {
+      "kind": "dithered",
+      "albedo": "models/textures/armour/t1_soft.png",
+      "normal": "models/textures/armour/t1_soft_n.png",
+      "metallicRoughness": "models/textures/armour/t1_soft_orm.png",
+      "occlusion": "models/textures/armour/t1_soft_orm.png",
+      "doubleSided": true
+    },
+    "leopard.armour.t4": {
+      "kind": "opaque",
+      "albedo": "models/textures/leopard/armour_t4_albedo.png",
+      "normal": "models/textures/leopard/armour_t4_normal.png",
+      "metallicRoughness": "models/textures/leopard/armour_t4_orm.png",
+      "occlusion": "models/textures/leopard/armour_t4_orm.png",
+      "doubleSided": true
+    },
+    "leopard.armour.t4.soft": {
+      "kind": "dithered",
+      "albedo": "models/textures/armour/t4_soft.png",
+      "normal": "models/textures/armour/t4_soft_n.png",
+      "metallicRoughness": "models/textures/armour/t4_soft_orm.png",
+      "occlusion": "models/textures/armour/t4_soft_orm.png",
+      "doubleSided": true
+    },
+    "leopard.armour.l2": {
+      "kind": "opaque",
+      "albedo": "models/textures/leopard/armour_l2_albedo.png",
+      "normal": "models/textures/leopard/armour_l2_normal.png",
+      "metallicRoughness": "models/textures/leopard/armour_l2_orm.png",
+      "occlusion": "models/textures/leopard/armour_l2_orm.png",
+      "emissive": {
+        "map": "models/textures/leopard/armour_l2_glow.png",
+        "strength": 1.7,
+        "exposure": 0.75
+      },
+      "doubleSided": true
+    },
+    "scorpion.armour.t1": {
+      "kind": "opaque",
+      "albedo": "models/textures/scorpion/armour_t1_albedo.png",
+      "normal": "models/textures/scorpion/armour_t1_normal.png",
+      "metallicRoughness": "models/textures/scorpion/armour_t1_orm.png",
+      "occlusion": "models/textures/scorpion/armour_t1_orm.png",
+      "doubleSided": true
+    },
+    "scorpion.armour.t1.soft": {
+      "kind": "dithered",
+      "albedo": "models/textures/armour/t1_soft.png",
+      "normal": "models/textures/armour/t1_soft_n.png",
+      "metallicRoughness": "models/textures/armour/t1_soft_orm.png",
+      "occlusion": "models/textures/armour/t1_soft_orm.png",
+      "doubleSided": true
+    },
+    "scorpion.armour.t4": {
+      "kind": "opaque",
+      "albedo": "models/textures/scorpion/armour_t4_albedo.png",
+      "normal": "models/textures/scorpion/armour_t4_normal.png",
+      "metallicRoughness": "models/textures/scorpion/armour_t4_orm.png",
+      "occlusion": "models/textures/scorpion/armour_t4_orm.png",
+      "doubleSided": true
+    },
+    "scorpion.armour.t4.soft": {
+      "kind": "dithered",
+      "albedo": "models/textures/armour/t4_soft.png",
+      "normal": "models/textures/armour/t4_soft_n.png",
+      "metallicRoughness": "models/textures/armour/t4_soft_orm.png",
+      "occlusion": "models/textures/armour/t4_soft_orm.png",
+      "doubleSided": true
+    },
+    "scorpion.armour.l2": {
+      "kind": "opaque",
+      "albedo": "models/textures/scorpion/armour_l2_albedo.png",
+      "normal": "models/textures/scorpion/armour_l2_normal.png",
+      "metallicRoughness": "models/textures/scorpion/armour_l2_orm.png",
+      "occlusion": "models/textures/scorpion/armour_l2_orm.png",
+      "emissive": {
+        "map": "models/textures/scorpion/armour_l2_glow.png",
+        "strength": 1.7,
+        "exposure": 0.75
+      },
+      "doubleSided": true
+    },
+    "turtle.armour.t1": {
+      "kind": "opaque",
+      "albedo": "models/textures/turtle/armour_t1_albedo.png",
+      "normal": "models/textures/turtle/armour_t1_normal.png",
+      "metallicRoughness": "models/textures/turtle/armour_t1_orm.png",
+      "occlusion": "models/textures/turtle/armour_t1_orm.png",
+      "doubleSided": true
+    },
+    "turtle.armour.t1.soft": {
+      "kind": "dithered",
+      "albedo": "models/textures/armour/t1_soft.png",
+      "normal": "models/textures/armour/t1_soft_n.png",
+      "metallicRoughness": "models/textures/armour/t1_soft_orm.png",
+      "occlusion": "models/textures/armour/t1_soft_orm.png",
+      "doubleSided": true
+    },
+    "turtle.armour.t4": {
+      "kind": "opaque",
+      "albedo": "models/textures/turtle/armour_t4_albedo.png",
+      "normal": "models/textures/turtle/armour_t4_normal.png",
+      "metallicRoughness": "models/textures/turtle/armour_t4_orm.png",
+      "occlusion": "models/textures/turtle/armour_t4_orm.png",
+      "doubleSided": true
+    },
+    "turtle.armour.t4.soft": {
+      "kind": "dithered",
+      "albedo": "models/textures/armour/t4_soft.png",
+      "normal": "models/textures/armour/t4_soft_n.png",
+      "metallicRoughness": "models/textures/armour/t4_soft_orm.png",
+      "occlusion": "models/textures/armour/t4_soft_orm.png",
+      "doubleSided": true
+    },
+    "turtle.armour.l2": {
+      "kind": "opaque",
+      "albedo": "models/textures/turtle/armour_l2_albedo.png",
+      "normal": "models/textures/turtle/armour_l2_normal.png",
+      "metallicRoughness": "models/textures/turtle/armour_l2_orm.png",
+      "occlusion": "models/textures/turtle/armour_l2_orm.png",
+      "emissive": {
+        "map": "models/textures/turtle/armour_l2_glow.png",
+        "strength": 1.7,
+        "exposure": 0.75
+      },
+      "doubleSided": true
+    },
+    "turtle.armour.l2.soft": {
+      "kind": "dithered",
+      "albedo": "models/textures/armour/l2_soft.png",
+      "roughness": 0.85,
+      "metallic": 0,
+      "emissive": {
+        "map": "models/textures/armour/l2_soft_glow.png",
+        "strength": 1.4,
+        "exposure": 0.75
+      },
+      "doubleSided": true
+    }
+  }
+}

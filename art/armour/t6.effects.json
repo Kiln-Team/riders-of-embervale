@@ -1,0 +1,6 @@
+{ "format": 1, "armour": "t6",
+  "effects": [
+    { "vfx": "armor-feathers", "at": "Pelvis", "offset": [0, 0, -0.15],
+      "when": "gait", "per_second": { "stand": 0, "walk": 0.25, "trot": 1, "canter": 2, "gallop": 4 },
+      "burst": { "on": ["land", "kick"], "count": 8 } }
+  ] }

@@ -1,0 +1,3760 @@
+{
+ "comment": "Made by art/pegasus/anim/write_clips.py. turn: -1 left, 1 right. climb: -1 dive, 1 climb. Degrees, seconds, metres; places in the game's axes from the entity's origin (x right, y up, z forward).",
+ "states": {
+  "glide": {
+   "when": {
+    "show": "faster than 9 and neither climbing nor asking for speed; every dive",
+    "hold": 1.5
+   },
+   "seconds": 4.0,
+   "blendIn": 0.8,
+   "bankAtTurn1": 44.0,
+   "clips": {
+    "glide_dive_left": {
+     "turn": -1,
+     "climb": -1,
+     "noseUp": -34.0,
+     "rollRight": -44.0,
+     "wander": 0.5
+    },
+    "glide_left": {
+     "turn": -1,
+     "climb": 0,
+     "noseUp": 2.0,
+     "rollRight": -44.0,
+     "wander": 1.1
+    },
+    "glide_climb_left": {
+     "turn": -1,
+     "climb": 1,
+     "noseUp": 20.0,
+     "rollRight": -44.0,
+     "wander": 1.1
+    },
+    "glide_dive": {
+     "turn": 0,
+     "climb": -1,
+     "noseUp": -34.0,
+     "rollRight": -0.0,
+     "wander": 0.5
+    },
+    "glide": {
+     "turn": 0,
+     "climb": 0,
+     "noseUp": 2.0,
+     "rollRight": -0.0,
+     "wander": 1.1
+    },
+    "glide_climb": {
+     "turn": 0,
+     "climb": 1,
+     "noseUp": 20.0,
+     "rollRight": -0.0,
+     "wander": 1.1
+    },
+    "glide_dive_right": {
+     "turn": 1,
+     "climb": -1,
+     "noseUp": -34.0,
+     "rollRight": 44.0,
+     "wander": 0.5
+    },
+    "glide_right": {
+     "turn": 1,
+     "climb": 0,
+     "noseUp": 2.0,
+     "rollRight": 44.0,
+     "wander": 1.1
+    },
+    "glide_climb_right": {
+     "turn": 1,
+     "climb": 1,
+     "noseUp": 20.0,
+     "rollRight": 44.0,
+     "wander": 1.1
+    }
+   }
+  },
+  "flap": {
+   "when": {
+    "show": "4 to 15, or climbing",
+    "hold": 1.5
+   },
+   "seconds": 2.1,
+   "blendIn": 0.9,
+   "bankAtTurn1": 34.0,
+   "clips": {
+    "flap_dive_left": {
+     "turn": -1,
+     "climb": -1,
+     "noseUp": -31.0,
+     "rollRight": -34.0,
+     "wander": 0.0
+    },
+    "flap_left": {
+     "turn": -1,
+     "climb": 0,
+     "noseUp": 5.0,
+     "rollRight": -34.0,
+     "wander": 0.0
+    },
+    "flap_climb_left": {
+     "turn": -1,
+     "climb": 1,
+     "noseUp": 23.0,
+     "rollRight": -34.0,
+     "wander": 0.0
+    },
+    "flap_dive": {
+     "turn": 0,
+     "climb": -1,
+     "noseUp": -31.0,
+     "rollRight": 0.0,
+     "wander": 0.0
+    },
+    "flap": {
+     "turn": 0,
+     "climb": 0,
+     "noseUp": 5.0,
+     "rollRight": 0.0,
+     "wander": 0.0
+    },
+    "flap_climb": {
+     "turn": 0,
+     "climb": 1,
+     "noseUp": 23.0,
+     "rollRight": 0.0,
+     "wander": 0.0
+    },
+    "flap_dive_right": {
+     "turn": 1,
+     "climb": -1,
+     "noseUp": -31.0,
+     "rollRight": 34.0,
+     "wander": 0.0
+    },
+    "flap_right": {
+     "turn": 1,
+     "climb": 0,
+     "noseUp": 5.0,
+     "rollRight": 34.0,
+     "wander": 0.0
+    },
+    "flap_climb_right": {
+     "turn": 1,
+     "climb": 1,
+     "noseUp": 23.0,
+     "rollRight": 34.0,
+     "wander": 0.0
+    }
+   },
+   "beats": 2,
+   "beatSeconds": 1.05,
+   "leaveBetween": [
+    0.8,
+    0.98
+   ]
+  },
+  "flap_hard": {
+   "when": {
+    "show": "the player asks for speed, or climbs with the reins loose; until 20",
+    "hold": 1.2
+   },
+   "seconds": 1.7,
+   "blendIn": 0.6,
+   "bankAtTurn1": 28.0,
+   "clips": {
+    "flap_hard_dive_left": {
+     "turn": -1,
+     "climb": -1,
+     "noseUp": -32.5,
+     "rollRight": -28.0,
+     "wander": 0.0
+    },
+    "flap_hard_left": {
+     "turn": -1,
+     "climb": 0,
+     "noseUp": 3.5,
+     "rollRight": -28.0,
+     "wander": 0.0
+    },
+    "flap_hard_climb_left": {
+     "turn": -1,
+     "climb": 1,
+     "noseUp": 21.5,
+     "rollRight": -28.0,
+     "wander": 0.0
+    },
+    "flap_hard_dive": {
+     "turn": 0,
+     "climb": -1,
+     "noseUp": -32.5,
+     "rollRight": 0.0,
+     "wander": 0.0
+    },
+    "flap_hard": {
+     "turn": 0,
+     "climb": 0,
+     "noseUp": 3.5,
+     "rollRight": 0.0,
+     "wander": 0.0
+    },
+    "flap_hard_climb": {
+     "turn": 0,
+     "climb": 1,
+     "noseUp": 21.5,
+     "rollRight": 0.0,
+     "wander": 0.0
+    },
+    "flap_hard_dive_right": {
+     "turn": 1,
+     "climb": -1,
+     "noseUp": -32.5,
+     "rollRight": 28.0,
+     "wander": 0.0
+    },
+    "flap_hard_right": {
+     "turn": 1,
+     "climb": 0,
+     "noseUp": 3.5,
+     "rollRight": 28.0,
+     "wander": 0.0
+    },
+    "flap_hard_climb_right": {
+     "turn": 1,
+     "climb": 1,
+     "noseUp": 21.5,
+     "rollRight": 28.0,
+     "wander": 0.0
+    }
+   },
+   "beats": 2,
+   "beatSeconds": 0.85,
+   "leaveBetween": [
+    0.8,
+    0.98
+   ]
+  },
+  "hover": {
+   "when": {
+    "show": "slower than 4 and no wish to go faster",
+    "hold": 1.1
+   },
+   "seconds": 1.1,
+   "blendIn": 0.85,
+   "bankAtTurn1": 9.0,
+   "clips": {
+    "hover_sink_left": {
+     "turn": -1,
+     "climb": -1,
+     "noseUp": 18.0,
+     "rollRight": -9.0,
+     "wander": 0.0
+    },
+    "hover_left": {
+     "turn": -1,
+     "climb": 0,
+     "noseUp": 21.0,
+     "rollRight": -9.0,
+     "wander": 0.0
+    },
+    "hover_rise_left": {
+     "turn": -1,
+     "climb": 1,
+     "noseUp": 26.0,
+     "rollRight": -9.0,
+     "wander": 0.0
+    },
+    "hover_sink": {
+     "turn": 0,
+     "climb": -1,
+     "noseUp": 18.0,
+     "rollRight": 0.0,
+     "wander": 0.0
+    },
+    "hover": {
+     "turn": 0,
+     "climb": 0,
+     "noseUp": 21.0,
+     "rollRight": 0.0,
+     "wander": 0.0
+    },
+    "hover_rise": {
+     "turn": 0,
+     "climb": 1,
+     "noseUp": 26.0,
+     "rollRight": 0.0,
+     "wander": 0.0
+    },
+    "hover_sink_right": {
+     "turn": 1,
+     "climb": -1,
+     "noseUp": 18.0,
+     "rollRight": 9.0,
+     "wander": 0.0
+    },
+    "hover_right": {
+     "turn": 1,
+     "climb": 0,
+     "noseUp": 21.0,
+     "rollRight": 9.0,
+     "wander": 0.0
+    },
+    "hover_rise_right": {
+     "turn": 1,
+     "climb": 1,
+     "noseUp": 26.0,
+     "rollRight": 9.0,
+     "wander": 0.0
+    }
+   },
+   "beats": 2,
+   "beatSeconds": 0.55,
+   "leaveBetween": [
+    0.8,
+    0.98
+   ]
+  },
+  "brake": {
+   "when": {
+    "show": "the player reins in from more than 6; ends in hover below 4",
+    "hold": 0.6
+   },
+   "seconds": 1.2,
+   "blendIn": 0.6,
+   "bankAtTurn1": 24.0,
+   "clips": {
+    "brake_left": {
+     "turn": -1,
+     "climb": 0,
+     "noseUp": 25.0,
+     "rollRight": -24.0,
+     "wander": 0.0
+    },
+    "brake": {
+     "turn": 0,
+     "climb": 0,
+     "noseUp": 25.0,
+     "rollRight": 0.0,
+     "wander": 0.0
+    },
+    "brake_right": {
+     "turn": 1,
+     "climb": 0,
+     "noseUp": 25.0,
+     "rollRight": 24.0,
+     "wander": 0.0
+    }
+   },
+   "beats": 2,
+   "beatSeconds": 0.6,
+   "leaveBetween": [
+    0.8,
+    0.98
+   ]
+  },
+  "stoop": {
+   "when": {
+    "show": "downhill and faster than 25, until slower than 22 or level",
+    "hold": 0.8
+   },
+   "seconds": 2.4,
+   "blendIn": 0.45,
+   "bankAtTurn1": 44.0,
+   "clips": {
+    "stoop_dive_left": {
+     "turn": -1,
+     "climb": -1,
+     "noseUp": -34.0,
+     "rollRight": -44.0,
+     "wander": 0.0
+    },
+    "stoop_left": {
+     "turn": -1,
+     "climb": 0,
+     "noseUp": 2.0,
+     "rollRight": -44.0,
+     "wander": 0.0
+    },
+    "stoop_dive": {
+     "turn": 0,
+     "climb": -1,
+     "noseUp": -34.0,
+     "rollRight": 0.0,
+     "wander": 0.0
+    },
+    "stoop": {
+     "turn": 0,
+     "climb": 0,
+     "noseUp": 2.0,
+     "rollRight": 0.0,
+     "wander": 0.0
+    },
+    "stoop_dive_right": {
+     "turn": 1,
+     "climb": -1,
+     "noseUp": -34.0,
+     "rollRight": 44.0,
+     "wander": 0.0
+    },
+    "stoop_right": {
+     "turn": 1,
+     "climb": 0,
+     "noseUp": 2.0,
+     "rollRight": 44.0,
+     "wander": 0.0
+    }
+   }
+  }
+ },
+ "steering": {
+  "comment": "Each step of dt seconds, for the wanted turn, and for the wanted nose angle in degrees: rein += dt * reinPerSecond * (wanted - rein); speed += dt * (s * s * (rein - value) - 2 * s * speed); value += dt * speed, with s = spring. climb is the nose angle divided by noseUpAtClimb1 or noseDownAtClimbMinus1, and that division comes last. turn = atan(speed * turn rate / 9.81) / bankAtTurn1.",
+  "reinPerSecond": 5.0,
+  "spring": {
+   "turn": 4.2,
+   "climb": 3.6
+  },
+  "noseUpAtClimb1": 18.0,
+  "noseDownAtClimbMinus1": 36.0
+ },
+ "hover": {
+  "comment": "In hover the two numbers mean something else: turn is the turn rate and climb the climbing speed, divided by these. Steer them with the same springs.",
+  "turnRateAtTurn1": 90.0,
+  "riseAtClimb1": 5.0,
+  "sinkAtClimbMinus1": 4.0
+ },
+ "blendCurve": {
+  "comment": "How a state fades in. Kiln cooks Linear, a corner at both ends of every fade; the engine knows this one. It could be set in the cooked graph; nobody has seen it work in the game. With the links nothing depends on it.",
+  "soft": "SmoothStep"
+ },
+ "rider": {
+  "comment": "Give each of the rider's poses this blendIn (PlayerAnimStates.DefinePose); Kiln's own .15 throws the head about.",
+  "blendIn": 0.38
+ },
+ "beat": {
+  "comment": "Parts of one beat, 0 to 1. A flapping loop starts at 0: wings level, going up. Leave it only inside leaveBetween, except to brake; enter it at any time.",
+  "top": 0.275,
+  "level": 0.5,
+  "bottom": 0.725,
+  "push": [
+   0.335,
+   0.685
+  ],
+  "bodyLowest": 0.43,
+  "bodyHighest": 0.93
+ },
+ "tilt": {
+  "comment": "The clips are level and root stands still. The mod orders the lean with FlightVelocity.Attitude: noseUp and rollRight of the clips, mixed by turn and climb as the graph mixes the clips, and over blendIn from one state to the next. In a link they go from the clip it comes from to the one it leads to with leanAt. The body turns about its feet, the animal should turn about the pivot: move the body by (pivot - turned pivot) with y = 0, so add the change of that to the velocity. The rider's place turns with the body and needs nothing. takeoff, landing, takeoff_run and touchdown_run carry their lean themselves: order none there, and go from one to the other over blendIn.",
+  "pivot": [
+   -0.0,
+   1.8,
+   0.231
+  ],
+  "order": "heading, then nose, then roll, as Kiln has it"
+ },
+ "links": {
+  "comment": "Played once on the way from one flapping look into another, or Kiln's straight fade throws the head about. Each begins with `turn` and `climb` like the state it comes from and ends like the one it leads to. Leave the old state inside its leaveBetween, show the link, and show the next look goOverAt seconds later; one beat more is in the clip, so being late does no harm. rein_in may begin at any time. Out of hover into flap_hard: hover_off, then harder, then flap_hard. To brake or glide the mod may leave a link at any time. tuck and unfurl lead from the glide into the fast dive and back; they may begin at any time, and be left at any time. surge_up is one strong beat upward for a key: out of any look in the air, at any time; the wings press .13 seconds after it began. surge_again is the same once more under another name: a look that is already shown can't begin again, so two such beats one after the other are the one and then the other, .84 seconds apart at least. leanIn: go over into its lean in so many seconds, not in blendIn. leap_fly goes on from the horse's own leap .2 seconds after that began, or from the gallop. hit_air is a blow taken in the air, out of any look with open wings, at any time; hit_air_again is the same once more under another name. water_off goes on from the horse's swimming: the first strong beat out of deep water, `LATE` = .05 seconds later than in surge_up.",
+  "hover_off": {
+   "from": "hover",
+   "into": "flap",
+   "seconds": 2.6333,
+   "blendIn": 0.3,
+   "goOverAt": 1.5686,
+   "beatAtStart": 0.9,
+   "bankAtTurn1": 34.0,
+   "leanAt": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     0.1,
+     0.003
+    ],
+    [
+     0.2,
+     0.023
+    ],
+    [
+     0.3,
+     0.069
+    ],
+    [
+     0.4,
+     0.145
+    ],
+    [
+     0.5,
+     0.246
+    ],
+    [
+     0.6,
+     0.368
+    ],
+    [
+     0.7,
+     0.5
+    ],
+    [
+     0.8,
+     0.632
+    ],
+    [
+     0.9,
+     0.754
+    ],
+    [
+     1.0,
+     0.855
+    ],
+    [
+     1.1,
+     0.931
+    ],
+    [
+     1.2,
+     0.977
+    ],
+    [
+     1.3,
+     0.997
+    ],
+    [
+     1.4,
+     1.0
+    ],
+    [
+     1.5,
+     1.0
+    ],
+    [
+     1.6,
+     1.0
+    ],
+    [
+     1.7,
+     1.0
+    ],
+    [
+     1.8,
+     1.0
+    ],
+    [
+     1.9,
+     1.0
+    ],
+    [
+     2.0,
+     1.0
+    ],
+    [
+     2.1,
+     1.0
+    ],
+    [
+     2.2,
+     1.0
+    ],
+    [
+     2.3,
+     1.0
+    ],
+    [
+     2.4,
+     1.0
+    ],
+    [
+     2.5,
+     1.0
+    ],
+    [
+     2.6,
+     1.0
+    ]
+   ],
+   "clips": {
+    "hover_off_dive_left": {
+     "turn": -1,
+     "climb": -1
+    },
+    "hover_off_left": {
+     "turn": -1,
+     "climb": 0
+    },
+    "hover_off_climb_left": {
+     "turn": -1,
+     "climb": 1
+    },
+    "hover_off_dive": {
+     "turn": 0,
+     "climb": -1
+    },
+    "hover_off": {
+     "turn": 0,
+     "climb": 0
+    },
+    "hover_off_climb": {
+     "turn": 0,
+     "climb": 1
+    },
+    "hover_off_dive_right": {
+     "turn": 1,
+     "climb": -1
+    },
+    "hover_off_right": {
+     "turn": 1,
+     "climb": 0
+    },
+    "hover_off_climb_right": {
+     "turn": 1,
+     "climb": 1
+    }
+   },
+   "goOverInto": {
+    "harder": 1.4636
+   }
+  },
+  "harder": {
+   "from": "flap",
+   "into": "flap_hard",
+   "seconds": 1.9,
+   "blendIn": 0.35,
+   "goOverAt": 1.035,
+   "beatAtStart": 0.9,
+   "bankAtTurn1": 28.0,
+   "leanAt": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     0.1,
+     0.007
+    ],
+    [
+     0.2,
+     0.051
+    ],
+    [
+     0.3,
+     0.145
+    ],
+    [
+     0.4,
+     0.285
+    ],
+    [
+     0.5,
+     0.455
+    ],
+    [
+     0.6,
+     0.632
+    ],
+    [
+     0.7,
+     0.79
+    ],
+    [
+     0.8,
+     0.909
+    ],
+    [
+     0.9,
+     0.977
+    ],
+    [
+     1.0,
+     0.999
+    ],
+    [
+     1.1,
+     1.0
+    ],
+    [
+     1.2,
+     1.0
+    ],
+    [
+     1.3,
+     1.0
+    ],
+    [
+     1.4,
+     1.0
+    ],
+    [
+     1.5,
+     1.0
+    ],
+    [
+     1.6,
+     1.0
+    ],
+    [
+     1.7,
+     1.0
+    ],
+    [
+     1.8,
+     1.0
+    ],
+    [
+     1.9,
+     1.0
+    ]
+   ],
+   "clips": {
+    "harder_dive_left": {
+     "turn": -1,
+     "climb": -1
+    },
+    "harder_left": {
+     "turn": -1,
+     "climb": 0
+    },
+    "harder_climb_left": {
+     "turn": -1,
+     "climb": 1
+    },
+    "harder_dive": {
+     "turn": 0,
+     "climb": -1
+    },
+    "harder": {
+     "turn": 0,
+     "climb": 0
+    },
+    "harder_climb": {
+     "turn": 0,
+     "climb": 1
+    },
+    "harder_dive_right": {
+     "turn": 1,
+     "climb": -1
+    },
+    "harder_right": {
+     "turn": 1,
+     "climb": 0
+    },
+    "harder_climb_right": {
+     "turn": 1,
+     "climb": 1
+    }
+   }
+  },
+  "easier": {
+   "from": "flap_hard",
+   "into": "flap",
+   "seconds": 2.0833,
+   "blendIn": 0.35,
+   "goOverAt": 1.0315,
+   "beatAtStart": 0.9,
+   "bankAtTurn1": 34.0,
+   "leanAt": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     0.1,
+     0.007
+    ],
+    [
+     0.2,
+     0.051
+    ],
+    [
+     0.3,
+     0.145
+    ],
+    [
+     0.4,
+     0.285
+    ],
+    [
+     0.5,
+     0.455
+    ],
+    [
+     0.6,
+     0.632
+    ],
+    [
+     0.7,
+     0.79
+    ],
+    [
+     0.8,
+     0.909
+    ],
+    [
+     0.9,
+     0.977
+    ],
+    [
+     1.0,
+     0.999
+    ],
+    [
+     1.1,
+     1.0
+    ],
+    [
+     1.2,
+     1.0
+    ],
+    [
+     1.3,
+     1.0
+    ],
+    [
+     1.4,
+     1.0
+    ],
+    [
+     1.5,
+     1.0
+    ],
+    [
+     1.6,
+     1.0
+    ],
+    [
+     1.7,
+     1.0
+    ],
+    [
+     1.8,
+     1.0
+    ],
+    [
+     1.9,
+     1.0
+    ],
+    [
+     2.0,
+     1.0
+    ]
+   ],
+   "clips": {
+    "easier_dive_left": {
+     "turn": -1,
+     "climb": -1
+    },
+    "easier_left": {
+     "turn": -1,
+     "climb": 0
+    },
+    "easier_climb_left": {
+     "turn": -1,
+     "climb": 1
+    },
+    "easier_dive": {
+     "turn": 0,
+     "climb": -1
+    },
+    "easier": {
+     "turn": 0,
+     "climb": 0
+    },
+    "easier_climb": {
+     "turn": 0,
+     "climb": 1
+    },
+    "easier_dive_right": {
+     "turn": 1,
+     "climb": -1
+    },
+    "easier_right": {
+     "turn": 1,
+     "climb": 0
+    },
+    "easier_climb_right": {
+     "turn": 1,
+     "climb": 1
+    }
+   }
+  },
+  "rein_in": {
+   "from": "glide",
+   "into": "brake",
+   "seconds": 1.8167,
+   "blendIn": 0.3,
+   "goOverAt": 1.2,
+   "bankAtTurn1": 24.0,
+   "leanAt": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     0.1,
+     0.0
+    ],
+    [
+     0.2,
+     0.001
+    ],
+    [
+     0.3,
+     0.042
+    ],
+    [
+     0.4,
+     0.168
+    ],
+    [
+     0.5,
+     0.371
+    ],
+    [
+     0.6,
+     0.606
+    ],
+    [
+     0.7,
+     0.814
+    ],
+    [
+     0.8,
+     0.95
+    ],
+    [
+     0.9,
+     0.998
+    ],
+    [
+     1.0,
+     1.0
+    ],
+    [
+     1.1,
+     1.0
+    ],
+    [
+     1.2,
+     1.0
+    ],
+    [
+     1.3,
+     1.0
+    ],
+    [
+     1.4,
+     1.0
+    ],
+    [
+     1.5,
+     1.0
+    ],
+    [
+     1.6,
+     1.0
+    ],
+    [
+     1.7,
+     1.0
+    ],
+    [
+     1.8,
+     1.0
+    ]
+   ],
+   "clips": {
+    "rein_in_dive_left": {
+     "turn": -1,
+     "climb": -1
+    },
+    "rein_in_left": {
+     "turn": -1,
+     "climb": 0
+    },
+    "rein_in_climb_left": {
+     "turn": -1,
+     "climb": 1
+    },
+    "rein_in_dive": {
+     "turn": 0,
+     "climb": -1
+    },
+    "rein_in": {
+     "turn": 0,
+     "climb": 0
+    },
+    "rein_in_climb": {
+     "turn": 0,
+     "climb": 1
+    },
+    "rein_in_dive_right": {
+     "turn": 1,
+     "climb": -1
+    },
+    "rein_in_right": {
+     "turn": 1,
+     "climb": 0
+    },
+    "rein_in_climb_right": {
+     "turn": 1,
+     "climb": 1
+    }
+   }
+  },
+  "tuck": {
+   "from": "glide",
+   "into": "stoop",
+   "seconds": 1.75,
+   "blendIn": 0.25,
+   "goOverAt": 1.0,
+   "bankAtTurn1": 44.0,
+   "leanAt": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     0.1,
+     0.0
+    ],
+    [
+     0.2,
+     0.023
+    ],
+    [
+     0.3,
+     0.145
+    ],
+    [
+     0.4,
+     0.368
+    ],
+    [
+     0.5,
+     0.632
+    ],
+    [
+     0.6,
+     0.855
+    ],
+    [
+     0.7,
+     0.977
+    ],
+    [
+     0.8,
+     1.0
+    ],
+    [
+     0.9,
+     1.0
+    ],
+    [
+     1.0,
+     1.0
+    ],
+    [
+     1.1,
+     1.0
+    ],
+    [
+     1.2,
+     1.0
+    ],
+    [
+     1.3,
+     1.0
+    ],
+    [
+     1.4,
+     1.0
+    ],
+    [
+     1.5,
+     1.0
+    ],
+    [
+     1.6,
+     1.0
+    ],
+    [
+     1.7,
+     1.0
+    ]
+   ],
+   "clips": {
+    "tuck_dive_left": {
+     "turn": -1,
+     "climb": -1
+    },
+    "tuck_left": {
+     "turn": -1,
+     "climb": 0
+    },
+    "tuck_climb_left": {
+     "turn": -1,
+     "climb": 1
+    },
+    "tuck_dive": {
+     "turn": 0,
+     "climb": -1
+    },
+    "tuck": {
+     "turn": 0,
+     "climb": 0
+    },
+    "tuck_climb": {
+     "turn": 0,
+     "climb": 1
+    },
+    "tuck_dive_right": {
+     "turn": 1,
+     "climb": -1
+    },
+    "tuck_right": {
+     "turn": 1,
+     "climb": 0
+    },
+    "tuck_climb_right": {
+     "turn": 1,
+     "climb": 1
+    }
+   }
+  },
+  "unfurl": {
+   "from": "stoop",
+   "into": "glide",
+   "seconds": 2.0,
+   "blendIn": 0.25,
+   "goOverAt": 1.25,
+   "bankAtTurn1": 44.0,
+   "leanAt": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     0.1,
+     0.001
+    ],
+    [
+     0.2,
+     0.05
+    ],
+    [
+     0.3,
+     0.197
+    ],
+    [
+     0.4,
+     0.424
+    ],
+    [
+     0.5,
+     0.673
+    ],
+    [
+     0.6,
+     0.874
+    ],
+    [
+     0.7,
+     0.98
+    ],
+    [
+     0.8,
+     1.0
+    ],
+    [
+     0.9,
+     1.0
+    ],
+    [
+     1.0,
+     1.0
+    ],
+    [
+     1.1,
+     1.0
+    ],
+    [
+     1.2,
+     1.0
+    ],
+    [
+     1.3,
+     1.0
+    ],
+    [
+     1.4,
+     1.0
+    ],
+    [
+     1.5,
+     1.0
+    ],
+    [
+     1.6,
+     1.0
+    ],
+    [
+     1.7,
+     1.0
+    ],
+    [
+     1.8,
+     1.0
+    ],
+    [
+     1.9,
+     1.0
+    ],
+    [
+     2.0,
+     1.0
+    ]
+   ],
+   "clips": {
+    "unfurl_dive_left": {
+     "turn": -1,
+     "climb": -1
+    },
+    "unfurl_left": {
+     "turn": -1,
+     "climb": 0
+    },
+    "unfurl_climb_left": {
+     "turn": -1,
+     "climb": 1
+    },
+    "unfurl_dive": {
+     "turn": 0,
+     "climb": -1
+    },
+    "unfurl": {
+     "turn": 0,
+     "climb": 0
+    },
+    "unfurl_climb": {
+     "turn": 0,
+     "climb": 1
+    },
+    "unfurl_dive_right": {
+     "turn": 1,
+     "climb": -1
+    },
+    "unfurl_right": {
+     "turn": 1,
+     "climb": 0
+    },
+    "unfurl_climb_right": {
+     "turn": 1,
+     "climb": 1
+    }
+   }
+  },
+  "surge_up": {
+   "from": "flap",
+   "into": "flap",
+   "seconds": 1.6167,
+   "blendIn": 0.4,
+   "leanIn": 0.5,
+   "goOverAt": 0.86,
+   "beatAtStart": 0.9,
+   "bankAtTurn1": 34.0,
+   "leanAt": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     0.1,
+     0.014
+    ],
+    [
+     0.2,
+     0.091
+    ],
+    [
+     0.3,
+     0.246
+    ],
+    [
+     0.4,
+     0.455
+    ],
+    [
+     0.5,
+     0.674
+    ],
+    [
+     0.6,
+     0.855
+    ],
+    [
+     0.7,
+     0.965
+    ],
+    [
+     0.8,
+     0.999
+    ],
+    [
+     0.9,
+     1.0
+    ],
+    [
+     1.0,
+     1.0
+    ],
+    [
+     1.1,
+     1.0
+    ],
+    [
+     1.2,
+     1.0
+    ],
+    [
+     1.3,
+     1.0
+    ],
+    [
+     1.4,
+     1.0
+    ],
+    [
+     1.5,
+     1.0
+    ],
+    [
+     1.6,
+     1.0
+    ]
+   ],
+   "clips": {
+    "surge_up_dive_left": {
+     "turn": -1,
+     "climb": -1
+    },
+    "surge_up_left": {
+     "turn": -1,
+     "climb": 0
+    },
+    "surge_up_climb_left": {
+     "turn": -1,
+     "climb": 1
+    },
+    "surge_up_dive": {
+     "turn": 0,
+     "climb": -1
+    },
+    "surge_up": {
+     "turn": 0,
+     "climb": 0
+    },
+    "surge_up_climb": {
+     "turn": 0,
+     "climb": 1
+    },
+    "surge_up_dive_right": {
+     "turn": 1,
+     "climb": -1
+    },
+    "surge_up_right": {
+     "turn": 1,
+     "climb": 0
+    },
+    "surge_up_climb_right": {
+     "turn": 1,
+     "climb": 1
+    }
+   }
+  },
+  "leap_fly": {
+   "from": "takeoff_run",
+   "into": "flap",
+   "seconds": 1.6333,
+   "blendIn": 0.24,
+   "goOverAt": 0.88,
+   "bankAtTurn1": 34.0,
+   "leanAt": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     0.1,
+     0.023
+    ],
+    [
+     0.2,
+     0.145
+    ],
+    [
+     0.3,
+     0.368
+    ],
+    [
+     0.4,
+     0.632
+    ],
+    [
+     0.5,
+     0.855
+    ],
+    [
+     0.6,
+     0.977
+    ],
+    [
+     0.7,
+     1.0
+    ],
+    [
+     0.8,
+     1.0
+    ],
+    [
+     0.9,
+     1.0
+    ],
+    [
+     1.0,
+     1.0
+    ],
+    [
+     1.1,
+     1.0
+    ],
+    [
+     1.2,
+     1.0
+    ],
+    [
+     1.3,
+     1.0
+    ],
+    [
+     1.4,
+     1.0
+    ],
+    [
+     1.5,
+     1.0
+    ],
+    [
+     1.6,
+     1.0
+    ]
+   ],
+   "clips": {
+    "leap_fly_dive_left": {
+     "turn": -1,
+     "climb": -1
+    },
+    "leap_fly_left": {
+     "turn": -1,
+     "climb": 0
+    },
+    "leap_fly_climb_left": {
+     "turn": -1,
+     "climb": 1
+    },
+    "leap_fly_dive": {
+     "turn": 0,
+     "climb": -1
+    },
+    "leap_fly": {
+     "turn": 0,
+     "climb": 0
+    },
+    "leap_fly_climb": {
+     "turn": 0,
+     "climb": 1
+    },
+    "leap_fly_dive_right": {
+     "turn": 1,
+     "climb": -1
+    },
+    "leap_fly_right": {
+     "turn": 1,
+     "climb": 0
+    },
+    "leap_fly_climb_right": {
+     "turn": 1,
+     "climb": 1
+    }
+   }
+  },
+  "hit_air": {
+   "from": "flap",
+   "into": "flap",
+   "seconds": 1.75,
+   "blendIn": 0.1,
+   "leanIn": 0.5,
+   "goOverAt": 1.0,
+   "beatAtStart": 0.9,
+   "bankAtTurn1": 34.0,
+   "leanAt": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     0.1,
+     0.012
+    ],
+    [
+     0.2,
+     0.076
+    ],
+    [
+     0.3,
+     0.21
+    ],
+    [
+     0.4,
+     0.397
+    ],
+    [
+     0.5,
+     0.603
+    ],
+    [
+     0.6,
+     0.79
+    ],
+    [
+     0.7,
+     0.924
+    ],
+    [
+     0.8,
+     0.988
+    ],
+    [
+     0.9,
+     1.0
+    ],
+    [
+     1.0,
+     1.0
+    ],
+    [
+     1.1,
+     1.0
+    ],
+    [
+     1.2,
+     1.0
+    ],
+    [
+     1.3,
+     1.0
+    ],
+    [
+     1.4,
+     1.0
+    ],
+    [
+     1.5,
+     1.0
+    ],
+    [
+     1.6,
+     1.0
+    ],
+    [
+     1.7,
+     1.0
+    ]
+   ],
+   "clips": {
+    "hit_air_dive_left": {
+     "turn": -1,
+     "climb": -1
+    },
+    "hit_air_left": {
+     "turn": -1,
+     "climb": 0
+    },
+    "hit_air_climb_left": {
+     "turn": -1,
+     "climb": 1
+    },
+    "hit_air_dive": {
+     "turn": 0,
+     "climb": -1
+    },
+    "hit_air": {
+     "turn": 0,
+     "climb": 0
+    },
+    "hit_air_climb": {
+     "turn": 0,
+     "climb": 1
+    },
+    "hit_air_dive_right": {
+     "turn": 1,
+     "climb": -1
+    },
+    "hit_air_right": {
+     "turn": 1,
+     "climb": 0
+    },
+    "hit_air_climb_right": {
+     "turn": 1,
+     "climb": 1
+    }
+   }
+  },
+  "water_off": {
+   "from": "takeoff_run",
+   "into": "flap",
+   "seconds": 1.6667,
+   "blendIn": 0.22,
+   "goOverAt": 0.91,
+   "bankAtTurn1": 34.0,
+   "leanAt": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     0.1,
+     0.023
+    ],
+    [
+     0.2,
+     0.145
+    ],
+    [
+     0.3,
+     0.368
+    ],
+    [
+     0.4,
+     0.632
+    ],
+    [
+     0.5,
+     0.855
+    ],
+    [
+     0.6,
+     0.977
+    ],
+    [
+     0.7,
+     1.0
+    ],
+    [
+     0.8,
+     1.0
+    ],
+    [
+     0.9,
+     1.0
+    ],
+    [
+     1.0,
+     1.0
+    ],
+    [
+     1.1,
+     1.0
+    ],
+    [
+     1.2,
+     1.0
+    ],
+    [
+     1.3,
+     1.0
+    ],
+    [
+     1.4,
+     1.0
+    ],
+    [
+     1.5,
+     1.0
+    ],
+    [
+     1.6,
+     1.0
+    ]
+   ],
+   "clips": {
+    "water_off_dive_left": {
+     "turn": -1,
+     "climb": -1
+    },
+    "water_off_left": {
+     "turn": -1,
+     "climb": 0
+    },
+    "water_off_climb_left": {
+     "turn": -1,
+     "climb": 1
+    },
+    "water_off_dive": {
+     "turn": 0,
+     "climb": -1
+    },
+    "water_off": {
+     "turn": 0,
+     "climb": 0
+    },
+    "water_off_climb": {
+     "turn": 0,
+     "climb": 1
+    },
+    "water_off_dive_right": {
+     "turn": 1,
+     "climb": -1
+    },
+    "water_off_right": {
+     "turn": 1,
+     "climb": 0
+    },
+    "water_off_climb_right": {
+     "turn": 1,
+     "climb": 1
+    }
+   }
+  },
+  "surge_again": {
+   "from": "flap",
+   "into": "flap",
+   "seconds": 1.6167,
+   "blendIn": 0.4,
+   "leanIn": 0.5,
+   "goOverAt": 0.86,
+   "beatAtStart": 0.9,
+   "bankAtTurn1": 34.0,
+   "leanAt": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     0.1,
+     0.014
+    ],
+    [
+     0.2,
+     0.091
+    ],
+    [
+     0.3,
+     0.246
+    ],
+    [
+     0.4,
+     0.455
+    ],
+    [
+     0.5,
+     0.674
+    ],
+    [
+     0.6,
+     0.855
+    ],
+    [
+     0.7,
+     0.965
+    ],
+    [
+     0.8,
+     0.999
+    ],
+    [
+     0.9,
+     1.0
+    ],
+    [
+     1.0,
+     1.0
+    ],
+    [
+     1.1,
+     1.0
+    ],
+    [
+     1.2,
+     1.0
+    ],
+    [
+     1.3,
+     1.0
+    ],
+    [
+     1.4,
+     1.0
+    ],
+    [
+     1.5,
+     1.0
+    ],
+    [
+     1.6,
+     1.0
+    ]
+   ],
+   "clips": {
+    "surge_up_dive_left": {
+     "turn": -1,
+     "climb": -1
+    },
+    "surge_up_left": {
+     "turn": -1,
+     "climb": 0
+    },
+    "surge_up_climb_left": {
+     "turn": -1,
+     "climb": 1
+    },
+    "surge_up_dive": {
+     "turn": 0,
+     "climb": -1
+    },
+    "surge_up": {
+     "turn": 0,
+     "climb": 0
+    },
+    "surge_up_climb": {
+     "turn": 0,
+     "climb": 1
+    },
+    "surge_up_dive_right": {
+     "turn": 1,
+     "climb": -1
+    },
+    "surge_up_right": {
+     "turn": 1,
+     "climb": 0
+    },
+    "surge_up_climb_right": {
+     "turn": 1,
+     "climb": 1
+    }
+   }
+  },
+  "hit_air_again": {
+   "from": "flap",
+   "into": "flap",
+   "seconds": 1.75,
+   "blendIn": 0.1,
+   "leanIn": 0.5,
+   "goOverAt": 1.0,
+   "beatAtStart": 0.9,
+   "bankAtTurn1": 34.0,
+   "leanAt": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     0.1,
+     0.012
+    ],
+    [
+     0.2,
+     0.076
+    ],
+    [
+     0.3,
+     0.21
+    ],
+    [
+     0.4,
+     0.397
+    ],
+    [
+     0.5,
+     0.603
+    ],
+    [
+     0.6,
+     0.79
+    ],
+    [
+     0.7,
+     0.924
+    ],
+    [
+     0.8,
+     0.988
+    ],
+    [
+     0.9,
+     1.0
+    ],
+    [
+     1.0,
+     1.0
+    ],
+    [
+     1.1,
+     1.0
+    ],
+    [
+     1.2,
+     1.0
+    ],
+    [
+     1.3,
+     1.0
+    ],
+    [
+     1.4,
+     1.0
+    ],
+    [
+     1.5,
+     1.0
+    ],
+    [
+     1.6,
+     1.0
+    ],
+    [
+     1.7,
+     1.0
+    ]
+   ],
+   "clips": {
+    "hit_air_dive_left": {
+     "turn": -1,
+     "climb": -1
+    },
+    "hit_air_left": {
+     "turn": -1,
+     "climb": 0
+    },
+    "hit_air_climb_left": {
+     "turn": -1,
+     "climb": 1
+    },
+    "hit_air_dive": {
+     "turn": 0,
+     "climb": -1
+    },
+    "hit_air": {
+     "turn": 0,
+     "climb": 0
+    },
+    "hit_air_climb": {
+     "turn": 0,
+     "climb": 1
+    },
+    "hit_air_dive_right": {
+     "turn": 1,
+     "climb": -1
+    },
+    "hit_air_right": {
+     "turn": 1,
+     "climb": 0
+    },
+    "hit_air_climb_right": {
+     "turn": 1,
+     "climb": 1
+    }
+   }
+  }
+ },
+ "moves": {
+  "comment": "takeoff and landing are played once, over a body that stands or hovers and that the mod moves straight up or down as `bodyUp` says: [seconds after the clip began, metres a second]. The hooves in the clip count on it: 5 cm off is 5 cm of a hoof in or over the ground. Call TakeOff (Running) as takeoff begins and order a speed of zero until bodyUp starts. Show them as a look too (SetLocomotionStates), not with ActorAnimations.Play: a played clip lets the engine wait with the touchdown and nails the body to the ground. The two at a run are loops like every gait.",
+  "takeoff": {
+   "seconds": 2.2833,
+   "blendIn": 0.32,
+   "bodyUp": [
+    [
+     0.55,
+     0.0
+    ],
+    [
+     0.6,
+     0.02
+    ],
+    [
+     0.65,
+     0.16
+    ],
+    [
+     0.7,
+     0.52
+    ],
+    [
+     0.75,
+     1.09
+    ],
+    [
+     0.8,
+     1.84
+    ],
+    [
+     0.85,
+     2.67
+    ],
+    [
+     0.9,
+     3.47
+    ],
+    [
+     0.95,
+     4.16
+    ],
+    [
+     1.0,
+     4.65
+    ],
+    [
+     1.05,
+     4.92
+    ],
+    [
+     1.1,
+     5.0
+    ],
+    [
+     1.15,
+     5.0
+    ]
+   ],
+   "hoovesLeave": 0.88,
+   "goOverAt": 1.6833,
+   "into": "flap or hover, climbing: both begin with the same beat. The body goes on at the last speed of bodyUp"
+  },
+  "landing": {
+   "seconds": 3.1,
+   "goOverAt": 2.6,
+   "blendIn": 0.5,
+   "beginAt": 1.031,
+   "beginUpTo": 1.631,
+   "bodyUp": [
+    [
+     0.0,
+     -1.5
+    ],
+    [
+     0.05,
+     -1.5
+    ],
+    [
+     0.1,
+     -1.5
+    ],
+    [
+     0.15,
+     -1.5
+    ],
+    [
+     0.2,
+     -1.5
+    ],
+    [
+     0.25,
+     -1.48
+    ],
+    [
+     0.3,
+     -1.45
+    ],
+    [
+     0.35,
+     -1.39
+    ],
+    [
+     0.4,
+     -1.31
+    ],
+    [
+     0.45,
+     -1.2
+    ],
+    [
+     0.5,
+     -1.09
+    ],
+    [
+     0.55,
+     -0.96
+    ],
+    [
+     0.6,
+     -0.83
+    ],
+    [
+     0.65,
+     -0.72
+    ],
+    [
+     0.7,
+     -0.61
+    ],
+    [
+     0.75,
+     -0.53
+    ],
+    [
+     0.8,
+     -0.47
+    ],
+    [
+     0.85,
+     -0.44
+    ],
+    [
+     0.9,
+     -0.42
+    ],
+    [
+     0.95,
+     -0.42
+    ],
+    [
+     1.0,
+     -0.42
+    ],
+    [
+     1.05,
+     -0.12
+    ],
+    [
+     1.1,
+     0.0
+    ]
+   ],
+   "hindHoovesTouch": 0.8,
+   "foreHoovesTouch": 1.2,
+   "comment": "Begin it out of hover, sinking at about 1.4 m/s, inside leaveBetween, as soon as the feet are lower than beginUpTo over the ground. What they are higher than beginAt then is taken off during the first 0.6 s on top of bodyUp, evenly eased. Ask CheckLanding (Settle) before. Order the way down yourself and call Land (Running) at the end of bodyUp: called earlier, Kiln ends the flight a little above the ground.",
+   "into": "idle, after the clip"
+  },
+  "crash": {
+   "blendIn": 0.07,
+   "goOverAt": 1.25,
+   "hits": 0.11,
+   "slides": 0.62,
+   "into": "idle, or any gait",
+   "comment": "Into the ground, from any look, as the feet reach it: at speed along it. No lean may be ordered in it. The body goes on along the ground for `slides` seconds: 1 - (1 - t / slides)^3 of its way is done after t seconds. The breast hits at `hits`; it stands at goOverAt, and stands on for a while after that."
+  },
+  "crash_down": {
+   "blendIn": 0.07,
+   "goOverAt": 1.25,
+   "hits": 0.11,
+   "slides": 0.0,
+   "into": "idle, or any gait",
+   "comment": "Into the ground, from any look, as the feet reach it: straight down, or nearly. No lean may be ordered in it. The breast hits at `hits`; it stands at goOverAt, and stands on for a while after that."
+  },
+  "water_in": {
+   "blendIn": 0.18,
+   "goOverAt": 0.62,
+   "into": "swim, or tread",
+   "comment": "Into deep water, from any look, as the feet touch it. No lean may be ordered in it. Go over into the swimming as soon as the game says that it swims, however soon that is; from goOverAt on the clip swims by itself."
+  },
+  "takeoff_run": {
+   "blendIn": 0.45,
+   "speed": 12.0,
+   "beatsPerSecond": 1.875,
+   "beatAtStart": 0.993,
+   "leaveBetween": [
+    0.8,
+    0.98
+   ],
+   "comment": "Out of the gallop at the start of a stride (the legs are the same), at least two beats long, then over into flap climbing. The body leaves the ground as flap begins, with the upward speed growing to its full value in half a second."
+  },
+  "touchdown_run": {
+   "blendIn": 0.45,
+   "speed": 7.8,
+   "beatsPerSecond": 1.875,
+   "beatAtStart": 0.993,
+   "beginBelow": 0.9,
+   "sinkPerMetre": 1.9,
+   "sinkAtLeast": 0.35,
+   "comment": "Out of brake at 8 to 9 m/s when the feet are lower than beginBelow: the legs run before they touch. Sink with sinkPerMetre times the height, but at least with sinkAtLeast, and call Land (Running) at contact. At least one stride after contact go over into gallop_slow at the start of a stride."
+  },
+  "roll_left": {
+   "blendIn": 0.12,
+   "goOverAt": 0.8,
+   "into": "glide",
+   "side": -1,
+   "turned": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     0.1,
+     0.0161
+    ],
+    [
+     0.2,
+     0.1035
+    ],
+    [
+     0.3,
+     0.2752
+    ],
+    [
+     0.4,
+     0.5
+    ],
+    [
+     0.5,
+     0.7248
+    ],
+    [
+     0.6,
+     0.8965
+    ],
+    [
+     0.7,
+     0.9839
+    ],
+    [
+     0.8,
+     1.0
+    ]
+   ],
+   "comment": "Once round to its side, out of any look but the hover. The turning is not in the clip: order it on top of the lean of the glide, which goes on meanwhile. turned: how much of the 360 degrees, by the seconds since it began. The wings throw, are drawn in, and catch it to this curve."
+  },
+  "roll_right": {
+   "blendIn": 0.12,
+   "goOverAt": 0.8,
+   "into": "glide",
+   "side": 1,
+   "turned": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     0.1,
+     0.0161
+    ],
+    [
+     0.2,
+     0.1035
+    ],
+    [
+     0.3,
+     0.2752
+    ],
+    [
+     0.4,
+     0.5
+    ],
+    [
+     0.5,
+     0.7248
+    ],
+    [
+     0.6,
+     0.8965
+    ],
+    [
+     0.7,
+     0.9839
+    ],
+    [
+     0.8,
+     1.0
+    ]
+   ],
+   "comment": "Once round to its side, out of any look but the hover. The turning is not in the clip: order it on top of the lean of the glide, which goes on meanwhile. turned: how much of the 360 degrees, by the seconds since it began. The wings throw, are drawn in, and catch it to this curve."
+  }
+ },
+ "footfalls": {
+  "glide_dive_left": {
+   "seconds": 4.0,
+   "loop": true,
+   "lf": [],
+   "rf": [],
+   "lh": [],
+   "rh": [],
+   "moments": []
+  },
+  "glide_left": {
+   "seconds": 4.0,
+   "loop": true,
+   "lf": [],
+   "rf": [],
+   "lh": [],
+   "rh": [],
+   "moments": []
+  },
+  "glide_climb_left": {
+   "seconds": 4.0,
+   "loop": true,
+   "lf": [],
+   "rf": [],
+   "lh": [],
+   "rh": [],
+   "moments": []
+  },
+  "glide_dive": {
+   "seconds": 4.0,
+   "loop": true,
+   "lf": [],
+   "rf": [],
+   "lh": [],
+   "rh": [],
+   "moments": []
+  },
+  "glide": {
+   "seconds": 4.0,
+   "loop": true,
+   "lf": [],
+   "rf": [],
+   "lh": [],
+   "rh": [],
+   "moments": []
+  },
+  "glide_climb": {
+   "seconds": 4.0,
+   "loop": true,
+   "lf": [],
+   "rf": [],
+   "lh": [],
+   "rh": [],
+   "moments": []
+  },
+  "glide_dive_right": {
+   "seconds": 4.0,
+   "loop": true,
+   "lf": [],
+   "rf": [],
+   "lh": [],
+   "rh": [],
+   "moments": []
+  },
+  "glide_right": {
+   "seconds": 4.0,
+   "loop": true,
+   "lf": [],
+   "rf": [],
+   "lh": [],
+   "rh": [],
+   "moments": []
+  },
+  "glide_climb_right": {
+   "seconds": 4.0,
+   "loop": true,
+   "lf": [],
+   "rf": [],
+   "lh": [],
+   "rh": [],
+   "moments": []
+  },
+  "flap_dive_left": {
+   "seconds": 2.1,
+   "loop": true,
+   "lf": [],
+   "rf": [],
+   "lh": [],
+   "rh": [],
+   "moments": []
+  },
+  "flap_left": {
+   "seconds": 2.1,
+   "loop": true,
+   "lf": [],
+   "rf": [],
+   "lh": [],
+   "rh": [],
+   "moments": []
+  },
+  "flap_climb_left": {
+   "seconds": 2.1,
+   "loop": true,
+   "lf": [],
+   "rf": [],
+   "lh": [],
+   "rh": [],
+   "moments": []
+  },
+  "flap_dive": {
+   "seconds": 2.1,
+   "loop": true,
+   "lf": [],
+   "rf": [],
+   "lh": [],
+   "rh": [],
+   "moments": []
+  },
+  "flap": {
+   "seconds": 2.1,
+   "loop": true,
+   "lf": [],
+   "rf": [],
+   "lh": [],
+   "rh": [],
+   "moments": []
+  },
+  "flap_climb": {
+   "seconds": 2.1,
+   "loop": true,
+   "lf": [],
+   "rf": [],
+   "lh": [],
+   "rh": [],
+   "moments": []
+  },
+  "flap_dive_right": {
+   "seconds": 2.1,
+   "loop": true,
+   "lf": [],
+   "rf": [],
+   "lh": [],
+   "rh": [],
+   "moments": []
+  },
+  "flap_right": {
+   "seconds": 2.1,
+   "loop": true,
+   "lf": [],
+   "rf": [],
+   "lh": [],
+   "rh": [],
+   "moments": []
+  },
+  "flap_climb_right": {
+   "seconds": 2.1,
+   "loop": true,
+   "lf": [],
+   "rf": [],
+   "lh": [],
+   "rh": [],
+   "moments": []
+  },
+  "flap_hard_dive_left": {
+   "seconds": 1.7,
+   "loop": true,
+   "lf": [],
+   "rf": [],
+   "lh": [],
+   "rh": [],
+   "moments": []
+  },
+  "flap_hard_left": {
+   "seconds": 1.7,
+   "loop": true,
+   "lf": [],
+   "rf": [],
+   "lh": [],
+   "rh": [],
+   "moments": []
+  },
+  "flap_hard_climb_left": {
+   "seconds": 1.7,
+   "loop": true,
+   "lf": [],
+   "rf": [],
+   "lh": [],
+   "rh": [],
+   "moments": []
+  },
+  "flap_hard_dive": {
+   "seconds": 1.7,
+   "loop": true,
+   "lf": [],
+   "rf": [],
+   "lh": [],
+   "rh": [],
+   "moments": []
+  },
+  "flap_hard": {
+   "seconds": 1.7,
+   "loop": true,
+   "lf": [],
+   "rf": [],
+   "lh": [],
+   "rh": [],
+   "moments": []
+  },
+  "flap_hard_climb": {
+   "seconds": 1.7,
+   "loop": true,
+   "lf": [],
+   "rf": [],
+   "lh": [],
+   "rh": [],
+   "moments": []
+  },
+  "flap_hard_dive_right": {
+   "seconds": 1.7,
+   "loop": true,
+   "lf": [],
+   "rf": [],
+   "lh": [],
+   "rh": [],
+   "moments": []
+  },
+  "flap_hard_right": {
+   "seconds": 1.7,
+   "loop": true,
+   "lf": [],
+   "rf": [],
+   "lh": [],
+   "rh": [],
+   "moments": []
+  },
+  "flap_hard_climb_right": {
+   "seconds": 1.7,
+   "loop": true,
+   "lf": [],
+   "rf": [],
+   "lh": [],
+   "rh": [],
+   "moments": []
+  },
+  "hover_sink_left": {
+   "seconds": 1.1,
+   "loop": true,
+   "lf": [],
+   "rf": [],
+   "lh": [],
+   "rh": [],
+   "moments": []
+  },
+  "hover_left": {
+   "seconds": 1.1,
+   "loop": true,
+   "lf": [],
+   "rf": [],
+   "lh": [],
+   "rh": [],
+   "moments": []
+  },
+  "hover_rise_left": {
+   "seconds": 1.1,
+   "loop": true,
+   "lf": [],
+   "rf": [],
+   "lh": [],
+   "rh": [],
+   "moments": []
+  },
+  "hover_sink": {
+   "seconds": 1.1,
+   "loop": true,
+   "lf": [],
+   "rf": [],
+   "lh": [],
+   "rh": [],
+   "moments": []
+  },
+  "hover": {
+   "seconds": 1.1,
+   "loop": true,
+   "lf": [],
+   "rf": [],
+   "lh": [],
+   "rh": [],
+   "moments": []
+  },
+  "hover_rise": {
+   "seconds": 1.1,
+   "loop": true,
+   "lf": [],
+   "rf": [],
+   "lh": [],
+   "rh": [],
+   "moments": []
+  },
+  "hover_sink_right": {
+   "seconds": 1.1,
+   "loop": true,
+   "lf": [],
+   "rf": [],
+   "lh": [],
+   "rh": [],
+   "moments": []
+  },
+  "hover_right": {
+   "seconds": 1.1,
+   "loop": true,
+   "lf": [],
+   "rf": [],
+   "lh": [],
+   "rh": [],
+   "moments": []
+  },
+  "hover_rise_right": {
+   "seconds": 1.1,
+   "loop": true,
+   "lf": [],
+   "rf": [],
+   "lh": [],
+   "rh": [],
+   "moments": []
+  },
+  "brake_left": {
+   "seconds": 1.2,
+   "loop": true,
+   "lf": [],
+   "rf": [],
+   "lh": [],
+   "rh": [],
+   "moments": []
+  },
+  "brake": {
+   "seconds": 1.2,
+   "loop": true,
+   "lf": [],
+   "rf": [],
+   "lh": [],
+   "rh": [],
+   "moments": []
+  },
+  "brake_right": {
+   "seconds": 1.2,
+   "loop": true,
+   "lf": [],
+   "rf": [],
+   "lh": [],
+   "rh": [],
+   "moments": []
+  },
+  "stoop_dive_left": {
+   "seconds": 2.4,
+   "loop": true,
+   "lf": [],
+   "rf": [],
+   "lh": [],
+   "rh": [],
+   "moments": []
+  },
+  "stoop_left": {
+   "seconds": 2.4,
+   "loop": true,
+   "lf": [],
+   "rf": [],
+   "lh": [],
+   "rh": [],
+   "moments": []
+  },
+  "stoop_dive": {
+   "seconds": 2.4,
+   "loop": true,
+   "lf": [],
+   "rf": [],
+   "lh": [],
+   "rh": [],
+   "moments": []
+  },
+  "stoop": {
+   "seconds": 2.4,
+   "loop": true,
+   "lf": [],
+   "rf": [],
+   "lh": [],
+   "rh": [],
+   "moments": []
+  },
+  "stoop_dive_right": {
+   "seconds": 2.4,
+   "loop": true,
+   "lf": [],
+   "rf": [],
+   "lh": [],
+   "rh": [],
+   "moments": []
+  },
+  "stoop_right": {
+   "seconds": 2.4,
+   "loop": true,
+   "lf": [],
+   "rf": [],
+   "lh": [],
+   "rh": [],
+   "moments": []
+  },
+  "hover_off_dive_left": {
+   "seconds": 2.6333,
+   "loop": false,
+   "lf": [],
+   "rf": [],
+   "lh": [],
+   "rh": [],
+   "moments": []
+  },
+  "hover_off_left": {
+   "seconds": 2.6333,
+   "loop": false,
+   "lf": [],
+   "rf": [],
+   "lh": [],
+   "rh": [],
+   "moments": []
+  },
+  "hover_off_climb_left": {
+   "seconds": 2.6333,
+   "loop": false,
+   "lf": [],
+   "rf": [],
+   "lh": [],
+   "rh": [],
+   "moments": []
+  },
+  "hover_off_dive": {
+   "seconds": 2.6333,
+   "loop": false,
+   "lf": [],
+   "rf": [],
+   "lh": [],
+   "rh": [],
+   "moments": []
+  },
+  "hover_off": {
+   "seconds": 2.6333,
+   "loop": false,
+   "lf": [],
+   "rf": [],
+   "lh": [],
+   "rh": [],
+   "moments": []
+  },
+  "hover_off_climb": {
+   "seconds": 2.6333,
+   "loop": false,
+   "lf": [],
+   "rf": [],
+   "lh": [],
+   "rh": [],
+   "moments": []
+  },
+  "hover_off_dive_right": {
+   "seconds": 2.6333,
+   "loop": false,
+   "lf": [],
+   "rf": [],
+   "lh": [],
+   "rh": [],
+   "moments": []
+  },
+  "hover_off_right": {
+   "seconds": 2.6333,
+   "loop": false,
+   "lf": [],
+   "rf": [],
+   "lh": [],
+   "rh": [],
+   "moments": []
+  },
+  "hover_off_climb_right": {
+   "seconds": 2.6333,
+   "loop": false,
+   "lf": [],
+   "rf": [],
+   "lh": [],
+   "rh": [],
+   "moments": []
+  },
+  "harder_dive_left": {
+   "seconds": 1.9,
+   "loop": false,
+   "lf": [],
+   "rf": [],
+   "lh": [],
+   "rh": [],
+   "moments": []
+  },
+  "harder_left": {
+   "seconds": 1.9,
+   "loop": false,
+   "lf": [],
+   "rf": [],
+   "lh": [],
+   "rh": [],
+   "moments": []
+  },
+  "harder_climb_left": {
+   "seconds": 1.9,
+   "loop": false,
+   "lf": [],
+   "rf": [],
+   "lh": [],
+   "rh": [],
+   "moments": []
+  },
+  "harder_dive": {
+   "seconds": 1.9,
+   "loop": false,
+   "lf": [],
+   "rf": [],
+   "lh": [],
+   "rh": [],
+   "moments": []
+  },
+  "harder": {
+   "seconds": 1.9,
+   "loop": false,
+   "lf": [],
+   "rf": [],
+   "lh": [],
+   "rh": [],
+   "moments": []
+  },
+  "harder_climb": {
+   "seconds": 1.9,
+   "loop": false,
+   "lf": [],
+   "rf": [],
+   "lh": [],
+   "rh": [],
+   "moments": []
+  },
+  "harder_dive_right": {
+   "seconds": 1.9,
+   "loop": false,
+   "lf": [],
+   "rf": [],
+   "lh": [],
+   "rh": [],
+   "moments": []
+  },
+  "harder_right": {
+   "seconds": 1.9,
+   "loop": false,
+   "lf": [],
+   "rf": [],
+   "lh": [],
+   "rh": [],
+   "moments": []
+  },
+  "harder_climb_right": {
+   "seconds": 1.9,
+   "loop": false,
+   "lf": [],
+   "rf": [],
+   "lh": [],
+   "rh": [],
+   "moments": []
+  },
+  "easier_dive_left": {
+   "seconds": 2.0833,
+   "loop": false,
+   "lf": [],
+   "rf": [],
+   "lh": [],
+   "rh": [],
+   "moments": []
+  },
+  "easier_left": {
+   "seconds": 2.0833,
+   "loop": false,
+   "lf": [],
+   "rf": [],
+   "lh": [],
+   "rh": [],
+   "moments": []
+  },
+  "easier_climb_left": {
+   "seconds": 2.0833,
+   "loop": false,
+   "lf": [],
+   "rf": [],
+   "lh": [],
+   "rh": [],
+   "moments": []
+  },
+  "easier_dive": {
+   "seconds": 2.0833,
+   "loop": false,
+   "lf": [],
+   "rf": [],
+   "lh": [],
+   "rh": [],
+   "moments": []
+  },
+  "easier": {
+   "seconds": 2.0833,
+   "loop": false,
+   "lf": [],
+   "rf": [],
+   "lh": [],
+   "rh": [],
+   "moments": []
+  },
+  "easier_climb": {
+   "seconds": 2.0833,
+   "loop": false,
+   "lf": [],
+   "rf": [],
+   "lh": [],
+   "rh": [],
+   "moments": []
+  },
+  "easier_dive_right": {
+   "seconds": 2.0833,
+   "loop": false,
+   "lf": [],
+   "rf": [],
+   "lh": [],
+   "rh": [],
+   "moments": []
+  },
+  "easier_right": {
+   "seconds": 2.0833,
+   "loop": false,
+   "lf": [],
+   "rf": [],
+   "lh": [],
+   "rh": [],
+   "moments": []
+  },
+  "easier_climb_right": {
+   "seconds": 2.0833,
+   "loop": false,
+   "lf": [],
+   "rf": [],
+   "lh": [],
+   "rh": [],
+   "moments": []
+  },
+  "rein_in_dive_left": {
+   "seconds": 1.8167,
+   "loop": false,
+   "lf": [],
+   "rf": [],
+   "lh": [],
+   "rh": [],
+   "moments": []
+  },
+  "rein_in_left": {
+   "seconds": 1.8167,
+   "loop": false,
+   "lf": [],
+   "rf": [],
+   "lh": [],
+   "rh": [],
+   "moments": []
+  },
+  "rein_in_climb_left": {
+   "seconds": 1.8167,
+   "loop": false,
+   "lf": [],
+   "rf": [],
+   "lh": [],
+   "rh": [],
+   "moments": []
+  },
+  "rein_in_dive": {
+   "seconds": 1.8167,
+   "loop": false,
+   "lf": [],
+   "rf": [],
+   "lh": [],
+   "rh": [],
+   "moments": []
+  },
+  "rein_in": {
+   "seconds": 1.8167,
+   "loop": false,
+   "lf": [],
+   "rf": [],
+   "lh": [],
+   "rh": [],
+   "moments": []
+  },
+  "rein_in_climb": {
+   "seconds": 1.8167,
+   "loop": false,
+   "lf": [],
+   "rf": [],
+   "lh": [],
+   "rh": [],
+   "moments": []
+  },
+  "rein_in_dive_right": {
+   "seconds": 1.8167,
+   "loop": false,
+   "lf": [],
+   "rf": [],
+   "lh": [],
+   "rh": [],
+   "moments": []
+  },
+  "rein_in_right": {
+   "seconds": 1.8167,
+   "loop": false,
+   "lf": [],
+   "rf": [],
+   "lh": [],
+   "rh": [],
+   "moments": []
+  },
+  "rein_in_climb_right": {
+   "seconds": 1.8167,
+   "loop": false,
+   "lf": [],
+   "rf": [],
+   "lh": [],
+   "rh": [],
+   "moments": []
+  },
+  "tuck_dive_left": {
+   "seconds": 1.75,
+   "loop": false,
+   "lf": [],
+   "rf": [],
+   "lh": [],
+   "rh": [],
+   "moments": []
+  },
+  "tuck_left": {
+   "seconds": 1.75,
+   "loop": false,
+   "lf": [],
+   "rf": [],
+   "lh": [],
+   "rh": [],
+   "moments": []
+  },
+  "tuck_climb_left": {
+   "seconds": 1.75,
+   "loop": false,
+   "lf": [],
+   "rf": [],
+   "lh": [],
+   "rh": [],
+   "moments": []
+  },
+  "tuck_dive": {
+   "seconds": 1.75,
+   "loop": false,
+   "lf": [],
+   "rf": [],
+   "lh": [],
+   "rh": [],
+   "moments": []
+  },
+  "tuck": {
+   "seconds": 1.75,
+   "loop": false,
+   "lf": [],
+   "rf": [],
+   "lh": [],
+   "rh": [],
+   "moments": []
+  },
+  "tuck_climb": {
+   "seconds": 1.75,
+   "loop": false,
+   "lf": [],
+   "rf": [],
+   "lh": [],
+   "rh": [],
+   "moments": []
+  },
+  "tuck_dive_right": {
+   "seconds": 1.75,
+   "loop": false,
+   "lf": [],
+   "rf": [],
+   "lh": [],
+   "rh": [],
+   "moments": []
+  },
+  "tuck_right": {
+   "seconds": 1.75,
+   "loop": false,
+   "lf": [],
+   "rf": [],
+   "lh": [],
+   "rh": [],
+   "moments": []
+  },
+  "tuck_climb_right": {
+   "seconds": 1.75,
+   "loop": false,
+   "lf": [],
+   "rf": [],
+   "lh": [],
+   "rh": [],
+   "moments": []
+  },
+  "unfurl_dive_left": {
+   "seconds": 2.0,
+   "loop": false,
+   "lf": [],
+   "rf": [],
+   "lh": [],
+   "rh": [],
+   "moments": []
+  },
+  "unfurl_left": {
+   "seconds": 2.0,
+   "loop": false,
+   "lf": [],
+   "rf": [],
+   "lh": [],
+   "rh": [],
+   "moments": []
+  },
+  "unfurl_climb_left": {
+   "seconds": 2.0,
+   "loop": false,
+   "lf": [],
+   "rf": [],
+   "lh": [],
+   "rh": [],
+   "moments": []
+  },
+  "unfurl_dive": {
+   "seconds": 2.0,
+   "loop": false,
+   "lf": [],
+   "rf": [],
+   "lh": [],
+   "rh": [],
+   "moments": []
+  },
+  "unfurl": {
+   "seconds": 2.0,
+   "loop": false,
+   "lf": [],
+   "rf": [],
+   "lh": [],
+   "rh": [],
+   "moments": []
+  },
+  "unfurl_climb": {
+   "seconds": 2.0,
+   "loop": false,
+   "lf": [],
+   "rf": [],
+   "lh": [],
+   "rh": [],
+   "moments": []
+  },
+  "unfurl_dive_right": {
+   "seconds": 2.0,
+   "loop": false,
+   "lf": [],
+   "rf": [],
+   "lh": [],
+   "rh": [],
+   "moments": []
+  },
+  "unfurl_right": {
+   "seconds": 2.0,
+   "loop": false,
+   "lf": [],
+   "rf": [],
+   "lh": [],
+   "rh": [],
+   "moments": []
+  },
+  "unfurl_climb_right": {
+   "seconds": 2.0,
+   "loop": false,
+   "lf": [],
+   "rf": [],
+   "lh": [],
+   "rh": [],
+   "moments": []
+  },
+  "surge_up_dive_left": {
+   "seconds": 1.6167,
+   "loop": false,
+   "lf": [],
+   "rf": [],
+   "lh": [],
+   "rh": [],
+   "moments": []
+  },
+  "surge_up_left": {
+   "seconds": 1.6167,
+   "loop": false,
+   "lf": [],
+   "rf": [],
+   "lh": [],
+   "rh": [],
+   "moments": []
+  },
+  "surge_up_climb_left": {
+   "seconds": 1.6167,
+   "loop": false,
+   "lf": [],
+   "rf": [],
+   "lh": [],
+   "rh": [],
+   "moments": []
+  },
+  "surge_up_dive": {
+   "seconds": 1.6167,
+   "loop": false,
+   "lf": [],
+   "rf": [],
+   "lh": [],
+   "rh": [],
+   "moments": []
+  },
+  "surge_up": {
+   "seconds": 1.6167,
+   "loop": false,
+   "lf": [],
+   "rf": [],
+   "lh": [],
+   "rh": [],
+   "moments": []
+  },
+  "surge_up_climb": {
+   "seconds": 1.6167,
+   "loop": false,
+   "lf": [],
+   "rf": [],
+   "lh": [],
+   "rh": [],
+   "moments": []
+  },
+  "surge_up_dive_right": {
+   "seconds": 1.6167,
+   "loop": false,
+   "lf": [],
+   "rf": [],
+   "lh": [],
+   "rh": [],
+   "moments": []
+  },
+  "surge_up_right": {
+   "seconds": 1.6167,
+   "loop": false,
+   "lf": [],
+   "rf": [],
+   "lh": [],
+   "rh": [],
+   "moments": []
+  },
+  "surge_up_climb_right": {
+   "seconds": 1.6167,
+   "loop": false,
+   "lf": [],
+   "rf": [],
+   "lh": [],
+   "rh": [],
+   "moments": []
+  },
+  "leap_fly_dive_left": {
+   "seconds": 1.6333,
+   "loop": false,
+   "lf": [],
+   "rf": [],
+   "lh": [],
+   "rh": [],
+   "moments": []
+  },
+  "leap_fly_left": {
+   "seconds": 1.6333,
+   "loop": false,
+   "lf": [],
+   "rf": [],
+   "lh": [],
+   "rh": [],
+   "moments": []
+  },
+  "leap_fly_climb_left": {
+   "seconds": 1.6333,
+   "loop": false,
+   "lf": [],
+   "rf": [],
+   "lh": [],
+   "rh": [],
+   "moments": []
+  },
+  "leap_fly_dive": {
+   "seconds": 1.6333,
+   "loop": false,
+   "lf": [],
+   "rf": [],
+   "lh": [],
+   "rh": [],
+   "moments": []
+  },
+  "leap_fly": {
+   "seconds": 1.6333,
+   "loop": false,
+   "lf": [],
+   "rf": [],
+   "lh": [],
+   "rh": [],
+   "moments": []
+  },
+  "leap_fly_climb": {
+   "seconds": 1.6333,
+   "loop": false,
+   "lf": [],
+   "rf": [],
+   "lh": [],
+   "rh": [],
+   "moments": []
+  },
+  "leap_fly_dive_right": {
+   "seconds": 1.6333,
+   "loop": false,
+   "lf": [],
+   "rf": [],
+   "lh": [],
+   "rh": [],
+   "moments": []
+  },
+  "leap_fly_right": {
+   "seconds": 1.6333,
+   "loop": false,
+   "lf": [],
+   "rf": [],
+   "lh": [],
+   "rh": [],
+   "moments": []
+  },
+  "leap_fly_climb_right": {
+   "seconds": 1.6333,
+   "loop": false,
+   "lf": [],
+   "rf": [],
+   "lh": [],
+   "rh": [],
+   "moments": []
+  },
+  "hit_air_dive_left": {
+   "seconds": 1.75,
+   "loop": false,
+   "lf": [],
+   "rf": [],
+   "lh": [],
+   "rh": [],
+   "moments": []
+  },
+  "hit_air_left": {
+   "seconds": 1.75,
+   "loop": false,
+   "lf": [],
+   "rf": [],
+   "lh": [],
+   "rh": [],
+   "moments": []
+  },
+  "hit_air_climb_left": {
+   "seconds": 1.75,
+   "loop": false,
+   "lf": [],
+   "rf": [],
+   "lh": [],
+   "rh": [],
+   "moments": []
+  },
+  "hit_air_dive": {
+   "seconds": 1.75,
+   "loop": false,
+   "lf": [],
+   "rf": [],
+   "lh": [],
+   "rh": [],
+   "moments": []
+  },
+  "hit_air": {
+   "seconds": 1.75,
+   "loop": false,
+   "lf": [],
+   "rf": [],
+   "lh": [],
+   "rh": [],
+   "moments": []
+  },
+  "hit_air_climb": {
+   "seconds": 1.75,
+   "loop": false,
+   "lf": [],
+   "rf": [],
+   "lh": [],
+   "rh": [],
+   "moments": []
+  },
+  "hit_air_dive_right": {
+   "seconds": 1.75,
+   "loop": false,
+   "lf": [],
+   "rf": [],
+   "lh": [],
+   "rh": [],
+   "moments": []
+  },
+  "hit_air_right": {
+   "seconds": 1.75,
+   "loop": false,
+   "lf": [],
+   "rf": [],
+   "lh": [],
+   "rh": [],
+   "moments": []
+  },
+  "hit_air_climb_right": {
+   "seconds": 1.75,
+   "loop": false,
+   "lf": [],
+   "rf": [],
+   "lh": [],
+   "rh": [],
+   "moments": []
+  },
+  "water_off_dive_left": {
+   "seconds": 1.6667,
+   "loop": false,
+   "lf": [],
+   "rf": [],
+   "lh": [],
+   "rh": [],
+   "moments": []
+  },
+  "water_off_left": {
+   "seconds": 1.6667,
+   "loop": false,
+   "lf": [],
+   "rf": [],
+   "lh": [],
+   "rh": [],
+   "moments": []
+  },
+  "water_off_climb_left": {
+   "seconds": 1.6667,
+   "loop": false,
+   "lf": [],
+   "rf": [],
+   "lh": [],
+   "rh": [],
+   "moments": []
+  },
+  "water_off_dive": {
+   "seconds": 1.6667,
+   "loop": false,
+   "lf": [],
+   "rf": [],
+   "lh": [],
+   "rh": [],
+   "moments": []
+  },
+  "water_off": {
+   "seconds": 1.6667,
+   "loop": false,
+   "lf": [],
+   "rf": [],
+   "lh": [],
+   "rh": [],
+   "moments": []
+  },
+  "water_off_climb": {
+   "seconds": 1.6667,
+   "loop": false,
+   "lf": [],
+   "rf": [],
+   "lh": [],
+   "rh": [],
+   "moments": []
+  },
+  "water_off_dive_right": {
+   "seconds": 1.6667,
+   "loop": false,
+   "lf": [],
+   "rf": [],
+   "lh": [],
+   "rh": [],
+   "moments": []
+  },
+  "water_off_right": {
+   "seconds": 1.6667,
+   "loop": false,
+   "lf": [],
+   "rf": [],
+   "lh": [],
+   "rh": [],
+   "moments": []
+  },
+  "water_off_climb_right": {
+   "seconds": 1.6667,
+   "loop": false,
+   "lf": [],
+   "rf": [],
+   "lh": [],
+   "rh": [],
+   "moments": []
+  },
+  "takeoff": {
+   "seconds": 2.2833,
+   "loop": false,
+   "lf": [],
+   "rf": [],
+   "lh": [
+    {
+     "at": 0.23
+    }
+   ],
+   "rh": [
+    {
+     "at": 0.31
+    }
+   ],
+   "moments": [
+    {
+     "kind": "takeoff",
+     "at": 0.88
+    },
+    {
+     "kind": "exhale",
+     "at": 0.95
+    }
+   ]
+  },
+  "landing": {
+   "seconds": 3.1,
+   "loop": false,
+   "lf": [
+    {
+     "at": 1.2
+    }
+   ],
+   "rf": [
+    {
+     "at": 1.25
+    }
+   ],
+   "lh": [
+    {
+     "at": 0.8
+    },
+    {
+     "at": 1.86
+    }
+   ],
+   "rh": [
+    {
+     "at": 0.85
+    },
+    {
+     "at": 2.08
+    }
+   ],
+   "moments": [
+    {
+     "kind": "landing",
+     "at": 1.2
+    },
+    {
+     "kind": "exhale",
+     "at": 1.35
+    }
+   ]
+  },
+  "crash": {
+   "seconds": 2.1,
+   "loop": false,
+   "lf": [
+    {
+     "at": 0.66
+    }
+   ],
+   "rf": [
+    {
+     "at": 0.77
+    }
+   ],
+   "lh": [
+    {
+     "at": 0.68
+    }
+   ],
+   "rh": [
+    {
+     "at": 0.78
+    }
+   ],
+   "moments": [
+    {
+     "kind": "knees",
+     "at": 0.08
+    },
+    {
+     "kind": "bodyfall",
+     "at": 0.11
+    },
+    {
+     "kind": "grunt",
+     "at": 0.13
+    },
+    {
+     "kind": "exhale",
+     "at": 1.18
+    }
+   ]
+  },
+  "crash_down": {
+   "seconds": 2.1,
+   "loop": false,
+   "lf": [
+    {
+     "at": 0.64
+    }
+   ],
+   "rf": [
+    {
+     "at": 0.75
+    }
+   ],
+   "lh": [
+    {
+     "at": 0.6
+    }
+   ],
+   "rh": [
+    {
+     "at": 0.7
+    }
+   ],
+   "moments": [
+    {
+     "kind": "knees",
+     "at": 0.08
+    },
+    {
+     "kind": "bodyfall",
+     "at": 0.11
+    },
+    {
+     "kind": "grunt",
+     "at": 0.13
+    },
+    {
+     "kind": "exhale",
+     "at": 1.18
+    }
+   ]
+  },
+  "water_in": {
+   "seconds": 1.9,
+   "loop": false,
+   "lf": [],
+   "rf": [],
+   "lh": [],
+   "rh": [],
+   "moments": []
+  },
+  "roll_left": {
+   "seconds": 1.35,
+   "loop": false,
+   "lf": [],
+   "rf": [],
+   "lh": [],
+   "rh": [],
+   "moments": []
+  },
+  "roll_right": {
+   "seconds": 1.35,
+   "loop": false,
+   "lf": [],
+   "rf": [],
+   "lh": [],
+   "rh": [],
+   "moments": []
+  },
+  "takeoff_run": {
+   "seconds": 3.2,
+   "loop": true,
+   "stride": 0.5333,
+   "lf": [
+    {
+     "at": 0.2667
+    },
+    {
+     "at": 0.8
+    },
+    {
+     "at": 1.3333
+    },
+    {
+     "at": 1.8667
+    },
+    {
+     "at": 2.4
+    },
+    {
+     "at": 2.9333
+    }
+   ],
+   "rf": [
+    {
+     "at": 0.192
+    },
+    {
+     "at": 0.7253
+    },
+    {
+     "at": 1.2587
+    },
+    {
+     "at": 1.792
+    },
+    {
+     "at": 2.3253
+    },
+    {
+     "at": 2.8587
+    }
+   ],
+   "lh": [
+    {
+     "at": 0.064
+    },
+    {
+     "at": 0.5973
+    },
+    {
+     "at": 1.1307
+    },
+    {
+     "at": 1.664
+    },
+    {
+     "at": 2.1973
+    },
+    {
+     "at": 2.7307
+    }
+   ],
+   "rh": [
+    {
+     "at": 0.0
+    },
+    {
+     "at": 0.5333
+    },
+    {
+     "at": 1.0667
+    },
+    {
+     "at": 1.6
+    },
+    {
+     "at": 2.1333
+    },
+    {
+     "at": 2.6667
+    }
+   ],
+   "moments": []
+  },
+  "touchdown_run": {
+   "seconds": 3.2,
+   "loop": true,
+   "stride": 0.5333,
+   "lf": [],
+   "rf": [],
+   "lh": [],
+   "rh": [],
+   "moments": []
+  }
+ }
+}

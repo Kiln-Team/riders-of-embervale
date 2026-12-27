@@ -1,0 +1,134 @@
+{
+  "format": 1,
+  "comment": "Made by art/harpoon/bonds.py: change it there and run it again. They have the seconds of her own clips and begin with them; _left and _right as hers.",
+  "animations": {
+    "harpoon-bonds-moves": {
+      "clips": "models/harpoon/bonds-clips.glb",
+      "skeleton": "harpoon_bonds",
+      "retarget": {},
+      "idle": {
+        "clip": "hidden",
+        "blendIn": 0
+      },
+      "walk": {
+        "clip": "hidden",
+        "blendIn": 0
+      },
+      "run": {
+        "clip": "hidden",
+        "blendIn": 0
+      },
+      "states": {
+        "bonds_waits": {
+          "clip": "hidden",
+          "loop": true,
+          "blendIn": 0
+        },
+        "bonds_burns_left": {
+          "clip": "burns_left",
+          "loop": false,
+          "blendIn": 0
+        },
+        "bonds_burns_right": {
+          "clip": "burns_right",
+          "loop": false,
+          "blendIn": 0
+        },
+        "bonds_crash_left": {
+          "clip": "crash_left",
+          "loop": false,
+          "blendIn": 0
+        },
+        "bonds_crash_right": {
+          "clip": "crash_right",
+          "loop": false,
+          "blendIn": 0
+        },
+        "bonds_free_left": {
+          "clip": "free_left",
+          "loop": false,
+          "blendIn": 0
+        },
+        "bonds_free_right": {
+          "clip": "free_right",
+          "loop": false,
+          "blendIn": 0
+        },
+        "bonds_lies_left": {
+          "clip": "lies_left",
+          "loop": true,
+          "blendIn": 0
+        },
+        "bonds_lies_right": {
+          "clip": "lies_right",
+          "loop": true,
+          "blendIn": 0
+        }
+      }
+    },
+    "harpoon-bonds-heat-moves": {
+      "clips": "models/harpoon/bonds-clips.glb",
+      "skeleton": "harpoon_bonds",
+      "retarget": {},
+      "idle": {
+        "clip": "hidden",
+        "blendIn": 0
+      },
+      "walk": {
+        "clip": "hidden",
+        "blendIn": 0
+      },
+      "run": {
+        "clip": "hidden",
+        "blendIn": 0
+      },
+      "states": {
+        "bonds_waits": {
+          "clip": "hidden",
+          "loop": true,
+          "blendIn": 0
+        },
+        "bonds_burns_left": {
+          "clip": "burns_left",
+          "loop": false,
+          "blendIn": 0
+        },
+        "bonds_burns_right": {
+          "clip": "burns_right",
+          "loop": false,
+          "blendIn": 0
+        },
+        "bonds_crash_left": {
+          "clip": "hidden",
+          "loop": true,
+          "blendIn": 0
+        },
+        "bonds_crash_right": {
+          "clip": "hidden",
+          "loop": true,
+          "blendIn": 0
+        },
+        "bonds_free_left": {
+          "clip": "hidden",
+          "loop": true,
+          "blendIn": 0
+        },
+        "bonds_free_right": {
+          "clip": "hidden",
+          "loop": true,
+          "blendIn": 0
+        },
+        "bonds_lies_left": {
+          "clip": "lies_left",
+          "loop": true,
+          "blendIn": 0
+        },
+        "bonds_lies_right": {
+          "clip": "lies_right",
+          "loop": true,
+          "blendIn": 0
+        }
+      }
+    }
+  }
+}

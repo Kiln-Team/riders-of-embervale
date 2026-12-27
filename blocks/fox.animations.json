@@ -1,0 +1,464 @@
+{
+  "format": 1,
+  "comment": "Made by art/kit/game.py from mounts/drafts/fox.json: change it there and run it again.",
+  "animations": {
+    "fox-moves": {
+      "clips": "models/mounts/fox/fox-clips.glb",
+      "skeleton": "fox",
+      "retarget": {},
+      "idle": {"clip": "idle", "blendIn": 0.35},
+      "idleCombat": {"clip": "alert", "blendIn": 0.35},
+      "fall": {"clip": "fall", "loop": true, "blendIn": 0.2},
+      "dead": {"clip": "death", "blendIn": 0.1},
+      "hit": "hit",
+      "stagger": {"clip": "hit", "blendIn": 0.06},
+      "walk": {
+        "blend": {
+          "input": "moveDirection",
+          "clips": {
+            "-180": "walk_back",
+            "-135": "strafe_back_right",
+            "-90": "strafe_right",
+            "-45": "strafe_fore_right",
+            "-22": {
+              "blend": {
+                "input": "turn",
+                "circular": false,
+                "smoothing": -1,
+                "clips": {"-1": "walk_left", "0": {"blend": {"input": "slope", "circular": false, "smoothing": -1, "clips": {"-1": "walk_down", "0": "walk", "1": "walk_up"}}}, "1": "walk_right"}
+              }
+            },
+            "22": {
+              "blend": {
+                "input": "turn",
+                "circular": false,
+                "smoothing": -1,
+                "clips": {"-1": "walk_left", "0": {"blend": {"input": "slope", "circular": false, "smoothing": -1, "clips": {"-1": "walk_down", "0": "walk", "1": "walk_up"}}}, "1": "walk_right"}
+              }
+            },
+            "45": "strafe_fore_left",
+            "90": "strafe_left",
+            "135": "strafe_back_left",
+            "180": "walk_back"
+          },
+          "circular": true
+        },
+        "blendIn": 0.3
+      },
+      "run": {
+        "blend": {
+          "input": "turn",
+          "circular": false,
+          "smoothing": -1,
+          "clips": {
+            "-1": {"blend": {"input": "0x251ea4f4", "circular": false, "smoothing": -1, "clips": {"5.4": "canter_slow_left", "9": "canter_fast_left"}}},
+            "0": {
+              "blend": {
+                "input": "slope",
+                "circular": false,
+                "smoothing": -1,
+                "clips": {
+                  "-1": {"blend": {"input": "0x251ea4f4", "circular": false, "smoothing": -1, "clips": {"5.4": "canter_slow_down", "9": "canter_fast_down"}}},
+                  "0": {"blend": {"input": "0x251ea4f4", "circular": false, "smoothing": -1, "clips": {"5.4": "canter_slow", "7.5": "canter", "9": "canter_fast"}}},
+                  "1": {"blend": {"input": "0x251ea4f4", "circular": false, "smoothing": -1, "clips": {"5.4": "canter_slow_up", "9": "canter_fast_up"}}}
+                }
+              }
+            },
+            "1": {"blend": {"input": "0x251ea4f4", "circular": false, "smoothing": -1, "clips": {"5.4": "canter_slow_right", "9": "canter_fast_right"}}}
+          }
+        },
+        "blendIn": 0.2
+      },
+      "sprint": {
+        "blend": {
+          "input": "turn",
+          "circular": false,
+          "smoothing": -1,
+          "clips": {
+            "-1": {"blend": {"input": "0x251ea4f4", "circular": false, "smoothing": -1, "clips": {"8.4": "gallop_slow_left", "12": "gallop_left"}}},
+            "0": {
+              "blend": {
+                "input": "slope",
+                "circular": false,
+                "smoothing": -1,
+                "clips": {
+                  "-1": {"blend": {"input": "0x251ea4f4", "circular": false, "smoothing": -1, "clips": {"8.4": "gallop_slow_down", "12": "gallop_down"}}},
+                  "0": {"blend": {"input": "0x251ea4f4", "circular": false, "smoothing": -1, "clips": {"8.4": "gallop_slow", "12": "gallop", "13.4": "gallop_fast"}}},
+                  "1": {"blend": {"input": "0x251ea4f4", "circular": false, "smoothing": -1, "clips": {"8.4": "gallop_slow_up", "12": "gallop_up"}}}
+                }
+              }
+            },
+            "1": {"blend": {"input": "0x251ea4f4", "circular": false, "smoothing": -1, "clips": {"8.4": "gallop_slow_right", "12": "gallop_right"}}}
+          }
+        },
+        "blendIn": 0.3
+      },
+      "states": {
+        "trot": {
+          "blend": {
+            "input": "turn",
+            "circular": false,
+            "smoothing": -1,
+            "clips": {
+              "-1": {"blend": {"input": "0x251ea4f4", "circular": false, "smoothing": -1, "clips": {"3.4": "trot_slow_left", "5.8": "trot_fast_left"}}},
+              "0": {
+                "blend": {
+                  "input": "slope",
+                  "circular": false,
+                  "smoothing": -1,
+                  "clips": {
+                    "-1": {"blend": {"input": "0x251ea4f4", "circular": false, "smoothing": -1, "clips": {"3.4": "trot_slow_down", "5.8": "trot_fast_down"}}},
+                    "0": {"blend": {"input": "0x251ea4f4", "circular": false, "smoothing": -1, "clips": {"3.4": "trot_slow", "4.8": "trot", "5.8": "trot_fast"}}},
+                    "1": {"blend": {"input": "0x251ea4f4", "circular": false, "smoothing": -1, "clips": {"3.4": "trot_slow_up", "5.8": "trot_fast_up"}}}
+                  }
+                }
+              },
+              "1": {"blend": {"input": "0x251ea4f4", "circular": false, "smoothing": -1, "clips": {"3.4": "trot_slow_right", "5.8": "trot_fast_right"}}}
+            }
+          },
+          "loop": true,
+          "blendIn": 0.2
+        },
+        "canter_off": {
+          "blend": {
+            "input": "turn",
+            "circular": false,
+            "smoothing": -1,
+            "clips": {
+              "-1": {"blend": {"input": "0x251ea4f4", "circular": false, "smoothing": -1, "clips": {"5.4": "canter_slow_left", "9": "canter_fast_left"}}},
+              "0": {
+                "blend": {
+                  "input": "slope",
+                  "circular": false,
+                  "smoothing": -1,
+                  "clips": {
+                    "-1": {"blend": {"input": "0x251ea4f4", "circular": false, "smoothing": -1, "clips": {"5.4": "canter_slow_down", "9": "canter_fast_down"}}},
+                    "0": {"blend": {"input": "0x251ea4f4", "circular": false, "smoothing": -1, "clips": {"5.4": "canter_slow", "7.5": "canter", "9": "canter_fast"}}},
+                    "1": {"blend": {"input": "0x251ea4f4", "circular": false, "smoothing": -1, "clips": {"5.4": "canter_slow_up", "9": "canter_fast_up"}}}
+                  }
+                }
+              },
+              "1": {"blend": {"input": "0x251ea4f4", "circular": false, "smoothing": -1, "clips": {"5.4": "canter_slow_right", "9": "canter_fast_right"}}}
+            }
+          },
+          "loop": true,
+          "blendIn": 0.2
+        },
+        "gallop_off": {
+          "blend": {
+            "input": "turn",
+            "circular": false,
+            "smoothing": -1,
+            "clips": {
+              "-1": {"blend": {"input": "0x251ea4f4", "circular": false, "smoothing": -1, "clips": {"8.4": "gallop_slow_left", "12": "gallop_left"}}},
+              "0": {
+                "blend": {
+                  "input": "slope",
+                  "circular": false,
+                  "smoothing": -1,
+                  "clips": {
+                    "-1": {"blend": {"input": "0x251ea4f4", "circular": false, "smoothing": -1, "clips": {"8.4": "gallop_slow_down", "12": "gallop_down"}}},
+                    "0": {"blend": {"input": "0x251ea4f4", "circular": false, "smoothing": -1, "clips": {"8.4": "gallop_slow", "12": "gallop", "13.4": "gallop_fast"}}},
+                    "1": {"blend": {"input": "0x251ea4f4", "circular": false, "smoothing": -1, "clips": {"8.4": "gallop_slow_up", "12": "gallop_up"}}}
+                  }
+                }
+              },
+              "1": {"blend": {"input": "0x251ea4f4", "circular": false, "smoothing": -1, "clips": {"8.4": "gallop_slow_right", "12": "gallop_right"}}}
+            }
+          },
+          "loop": true,
+          "blendIn": 0.3
+        },
+        "turn_left": {"blend": {"input": "turn", "clips": {"-1": "turn_left", "-0.2": "turn_left_slow"}, "circular": false}, "loop": true, "blendIn": 0.25},
+        "turn_right": {"blend": {"input": "turn", "clips": {"0.2": "turn_right_slow", "1": "turn_right"}, "circular": false}, "loop": true, "blendIn": 0.25},
+        "jump": {"clip": "jump", "loop": false, "blendIn": 0.12, "then": "jump_air"},
+        "jump_air": {"clip": "fall", "loop": true, "blendIn": 0.2},
+        "land": {"clip": "land", "loop": false, "blendIn": 0.08},
+        "leap": {"blend": {"input": "turn", "clips": {"-1": "leap_left", "0": "leap", "1": "leap_right"}, "circular": false}, "loop": false, "blendIn": 0.12, "then": "leap_air"},
+        "leap_air": {"clip": "fall", "loop": true, "blendIn": 0.2},
+        "land_run": {
+          "blend": {
+            "input": "turn",
+            "circular": false,
+            "smoothing": -1,
+            "clips": {
+              "-1": "land_run_left",
+              "0": {"blend": {"input": "0x251ea4f4", "clips": {"5.4": "land_run_slow", "7.5": "land_run", "12": "land_run_fast"}, "circular": false, "smoothing": -1}},
+              "1": "land_run_right"
+            }
+          },
+          "loop": false,
+          "blendIn": 0.1
+        },
+        "land_run_off": {"loop": false, "blendIn": 0.1, "clip": "land_run"},
+        "stop": {"clip": "stop", "loop": false, "blendIn": 0.14},
+        "stop_short": {"clip": "stop_short", "loop": false, "blendIn": 0.14},
+        "alert": {"clip": "alert", "loop": true, "blendIn": 0.35},
+        "idle_winded": {"clip": "idle_winded", "loop": true, "blendIn": 0.4},
+        "idle_look": {"clip": "idle_look", "loop": false, "blendIn": 0.3},
+        "wade": {"loop": true, "blendIn": 0.6, "clip": "walk"},
+        "swim": {"blend": {"input": "turn", "clips": {"-1": "swim_left", "0": "swim", "1": "swim_right"}, "circular": false}, "loop": true, "blendIn": 0.45},
+        "tread": {"clip": "tread", "loop": true, "blendIn": 0.45},
+        "rest": {"clip": "idle", "loop": true, "blendIn": 0.8, "blendCurve": "SmoothStep"},
+        "goes": {
+          "blend": {
+            "input": "lands",
+            "circular": false,
+            "smoothing": 0.3,
+            "clips": {
+              "100": {
+                "blend": {
+                  "input": "gait",
+                  "circular": false,
+                  "smoothing": 0.2,
+                  "clips": {
+                    "0": {
+                      "blend": {
+                        "input": "turn",
+                        "circular": false,
+                        "smoothing": -1,
+                        "clips": {
+                          "-1": "walk_left",
+                          "0": {"blend": {"input": "slope", "circular": false, "smoothing": -1, "clips": {"-1": "walk_down", "0": "walk", "1": "walk_up"}}},
+                          "1": "walk_right"
+                        }
+                      }
+                    },
+                    "30": {
+                      "blend": {
+                        "input": "turn",
+                        "circular": false,
+                        "smoothing": -1,
+                        "clips": {
+                          "-1": {"blend": {"input": "0x251ea4f4", "circular": false, "smoothing": -1, "clips": {"3.4": "trot_slow_left", "5.8": "trot_fast_left"}}},
+                          "0": {
+                            "blend": {
+                              "input": "slope",
+                              "circular": false,
+                              "smoothing": -1,
+                              "clips": {
+                                "-1": {"blend": {"input": "0x251ea4f4", "circular": false, "smoothing": -1, "clips": {"3.4": "trot_slow_down", "5.8": "trot_fast_down"}}},
+                                "0": {"blend": {"input": "0x251ea4f4", "circular": false, "smoothing": -1, "clips": {"3.4": "trot_slow", "4.8": "trot", "5.8": "trot_fast"}}},
+                                "1": {"blend": {"input": "0x251ea4f4", "circular": false, "smoothing": -1, "clips": {"3.4": "trot_slow_up", "5.8": "trot_fast_up"}}}
+                              }
+                            }
+                          },
+                          "1": {"blend": {"input": "0x251ea4f4", "circular": false, "smoothing": -1, "clips": {"3.4": "trot_slow_right", "5.8": "trot_fast_right"}}}
+                        }
+                      }
+                    },
+                    "60": {
+                      "blend": {
+                        "input": "turn",
+                        "circular": false,
+                        "smoothing": -1,
+                        "clips": {
+                          "-1": {"blend": {"input": "0x251ea4f4", "circular": false, "smoothing": -1, "clips": {"5.4": "canter_slow_left", "9": "canter_fast_left"}}},
+                          "0": {
+                            "blend": {
+                              "input": "slope",
+                              "circular": false,
+                              "smoothing": -1,
+                              "clips": {
+                                "-1": {"blend": {"input": "0x251ea4f4", "circular": false, "smoothing": -1, "clips": {"5.4": "canter_slow_down", "9": "canter_fast_down"}}},
+                                "0": {"blend": {"input": "0x251ea4f4", "circular": false, "smoothing": -1, "clips": {"5.4": "canter_slow", "7.5": "canter", "9": "canter_fast"}}},
+                                "1": {"blend": {"input": "0x251ea4f4", "circular": false, "smoothing": -1, "clips": {"5.4": "canter_slow_up", "9": "canter_fast_up"}}}
+                              }
+                            }
+                          },
+                          "1": {"blend": {"input": "0x251ea4f4", "circular": false, "smoothing": -1, "clips": {"5.4": "canter_slow_right", "9": "canter_fast_right"}}}
+                        }
+                      }
+                    },
+                    "90": {
+                      "blend": {
+                        "input": "turn",
+                        "circular": false,
+                        "smoothing": -1,
+                        "clips": {
+                          "-1": {"blend": {"input": "0x251ea4f4", "circular": false, "smoothing": -1, "clips": {"8.4": "gallop_slow_left", "12": "gallop_left"}}},
+                          "0": {
+                            "blend": {
+                              "input": "slope",
+                              "circular": false,
+                              "smoothing": -1,
+                              "clips": {
+                                "-1": {"blend": {"input": "0x251ea4f4", "circular": false, "smoothing": -1, "clips": {"8.4": "gallop_slow_down", "12": "gallop_down"}}},
+                                "0": {"blend": {"input": "0x251ea4f4", "circular": false, "smoothing": -1, "clips": {"8.4": "gallop_slow", "12": "gallop", "13.4": "gallop_fast"}}},
+                                "1": {"blend": {"input": "0x251ea4f4", "circular": false, "smoothing": -1, "clips": {"8.4": "gallop_slow_up", "12": "gallop_up"}}}
+                              }
+                            }
+                          },
+                          "1": {"blend": {"input": "0x251ea4f4", "circular": false, "smoothing": -1, "clips": {"8.4": "gallop_slow_right", "12": "gallop_right"}}}
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "1000": {
+                "blend": {
+                  "input": "gait",
+                  "circular": false,
+                  "smoothing": 0.2,
+                  "clips": {
+                    "0": {
+                      "blend": {
+                        "input": "turn",
+                        "circular": false,
+                        "smoothing": -1,
+                        "clips": {
+                          "-1": "gather_walk_left",
+                          "0": {"blend": {"input": "slope", "circular": false, "smoothing": -1, "clips": {"-1": "gather_walk_down", "0": "gather_walk", "1": "gather_walk_up"}}},
+                          "1": "gather_walk_right"
+                        }
+                      }
+                    },
+                    "30": {
+                      "blend": {
+                        "input": "turn",
+                        "circular": false,
+                        "smoothing": -1,
+                        "clips": {
+                          "-1": {"blend": {"input": "0x251ea4f4", "circular": false, "smoothing": -1, "clips": {"3.4": "gather_trot_slow_left", "5.8": "gather_trot_fast_left"}}},
+                          "0": {
+                            "blend": {
+                              "input": "slope",
+                              "circular": false,
+                              "smoothing": -1,
+                              "clips": {
+                                "-1": {"blend": {"input": "0x251ea4f4", "circular": false, "smoothing": -1, "clips": {"3.4": "gather_trot_slow_down", "5.8": "gather_trot_fast_down"}}},
+                                "0": {"blend": {"input": "0x251ea4f4", "circular": false, "smoothing": -1, "clips": {"3.4": "gather_trot_slow", "4.8": "gather_trot", "5.8": "gather_trot_fast"}}},
+                                "1": {"blend": {"input": "0x251ea4f4", "circular": false, "smoothing": -1, "clips": {"3.4": "gather_trot_slow_up", "5.8": "gather_trot_fast_up"}}}
+                              }
+                            }
+                          },
+                          "1": {"blend": {"input": "0x251ea4f4", "circular": false, "smoothing": -1, "clips": {"3.4": "gather_trot_slow_right", "5.8": "gather_trot_fast_right"}}}
+                        }
+                      }
+                    },
+                    "60": {
+                      "blend": {
+                        "input": "turn",
+                        "circular": false,
+                        "smoothing": -1,
+                        "clips": {
+                          "-1": {"blend": {"input": "0x251ea4f4", "circular": false, "smoothing": -1, "clips": {"5.4": "gather_canter_slow_left", "9": "gather_canter_fast_left"}}},
+                          "0": {
+                            "blend": {
+                              "input": "slope",
+                              "circular": false,
+                              "smoothing": -1,
+                              "clips": {
+                                "-1": {"blend": {"input": "0x251ea4f4", "circular": false, "smoothing": -1, "clips": {"5.4": "gather_canter_slow_down", "9": "gather_canter_fast_down"}}},
+                                "0": {
+                                  "blend": {"input": "0x251ea4f4", "circular": false, "smoothing": -1, "clips": {"5.4": "gather_canter_slow", "7.5": "gather_canter", "9": "gather_canter_fast"}}
+                                },
+                                "1": {"blend": {"input": "0x251ea4f4", "circular": false, "smoothing": -1, "clips": {"5.4": "gather_canter_slow_up", "9": "gather_canter_fast_up"}}}
+                              }
+                            }
+                          },
+                          "1": {"blend": {"input": "0x251ea4f4", "circular": false, "smoothing": -1, "clips": {"5.4": "gather_canter_slow_right", "9": "gather_canter_fast_right"}}}
+                        }
+                      }
+                    },
+                    "90": {
+                      "blend": {
+                        "input": "turn",
+                        "circular": false,
+                        "smoothing": -1,
+                        "clips": {
+                          "-1": {"blend": {"input": "0x251ea4f4", "circular": false, "smoothing": -1, "clips": {"8.4": "gather_gallop_slow_left", "12": "gather_gallop_left"}}},
+                          "0": {
+                            "blend": {
+                              "input": "slope",
+                              "circular": false,
+                              "smoothing": -1,
+                              "clips": {
+                                "-1": {"blend": {"input": "0x251ea4f4", "circular": false, "smoothing": -1, "clips": {"8.4": "gather_gallop_slow_down", "12": "gather_gallop_down"}}},
+                                "0": {
+                                  "blend": {"input": "0x251ea4f4", "circular": false, "smoothing": -1, "clips": {"8.4": "gather_gallop_slow", "12": "gather_gallop", "13.4": "gather_gallop_fast"}}
+                                },
+                                "1": {"blend": {"input": "0x251ea4f4", "circular": false, "smoothing": -1, "clips": {"8.4": "gather_gallop_slow_up", "12": "gather_gallop_up"}}}
+                              }
+                            }
+                          },
+                          "1": {"blend": {"input": "0x251ea4f4", "circular": false, "smoothing": -1, "clips": {"8.4": "gather_gallop_slow_right", "12": "gather_gallop_right"}}}
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "loop": true,
+          "blendIn": 0.3
+        },
+        "leap_gather": {"clip": "leap_gather", "loop": false, "blendIn": 0.12},
+        "leap_spring": {"clip": "leap_spring", "loop": false, "blendIn": 0.06},
+        "leap_fly": {"clip": "leap_fly", "loop": true, "blendIn": 0.15},
+        "leap_land": {"clip": "leap_land", "loop": false, "blendIn": 0.08},
+        "leap_land_hard": {"clip": "leap_land_hard", "loop": false, "blendIn": 0.06},
+        "leap_spring_run": {"clip": "leap_spring_run", "loop": false, "blendIn": 0.06},
+        "leap_spring_run_2": {"clip": "leap_spring_run_2", "loop": false, "blendIn": 0.06},
+        "leap_spring_run_3": {"clip": "leap_spring_run_3", "loop": false, "blendIn": 0.06},
+        "leap_spring_trot": {"clip": "leap_spring_trot", "loop": false, "blendIn": 0.06},
+        "leap_spring_trot_2": {"clip": "leap_spring_trot_2", "loop": false, "blendIn": 0.06},
+        "leap_land_run": {
+          "blend": {"input": "0x251ea4f4", "circular": false, "smoothing": -1, "clips": {"5.4": "leap_land_run_slow", "7.5": "leap_land_run", "12": "leap_land_run_fast"}},
+          "loop": false,
+          "blendIn": 0.09
+        },
+        "leap_land_stop": {
+          "blend": {
+            "input": "lands",
+            "circular": false,
+            "smoothing": -1,
+            "clips": {
+              "4": "leap_land_stop_slow",
+              "8.5": "leap_land_stop_fast",
+              "100": "leap_land_stop_fast",
+              "1000": "leap_land_stop_slow",
+              "1004": "leap_land_stop_slow",
+              "1008.5": "leap_land_stop_fast"
+            }
+          },
+          "loop": false,
+          "blendIn": 0.09
+        },
+        "snatch": {"clip": "snatch", "loop": false, "blendIn": 0.2},
+        "whirl_off": {"clip": "whirl_off", "loop": false, "blendIn": 0.06},
+        "whirl_off_left": {"clip": "whirl_off_left", "loop": false, "blendIn": 0.06},
+        "whirl_off_right": {"clip": "whirl_off_right", "loop": false, "blendIn": 0.06},
+        "look_back": {"clip": "look_back", "loop": true, "blendIn": 0.3},
+        "dive_in": {"clip": "dive_in", "loop": false, "blendIn": 0.05},
+        "hide": {"clip": "hide", "loop": true, "blendIn": 0.1},
+        "hide_half": {
+          "blend": {"input": "lands", "circular": false, "smoothing": -1, "clips": {"-1": "hide", "1": "hide_deep", "100": "hide_deep", "1000": "hide", "1001": "hide_deep"}},
+          "loop": true,
+          "blendIn": 0.5
+        },
+        "hide_deep": {"clip": "hide_deep", "loop": true, "blendIn": 0.5},
+        "hush": {"clip": "hush", "loop": true, "blendIn": 0},
+        "hush_half": {
+          "blend": {"input": "lands", "circular": false, "smoothing": -1, "clips": {"-1": "hush", "1": "hush_deep", "100": "hush_deep", "1000": "hush", "1001": "hush_deep"}},
+          "loop": true,
+          "blendIn": 0
+        },
+        "hush_deep": {"clip": "hush_deep", "loop": true, "blendIn": 0},
+        "found": {"clip": "found", "loop": false, "blendIn": 0.1},
+        "found_self": {"clip": "found_self", "loop": false, "blendIn": 0.2},
+        "lay_down": {"clip": "lay_down", "loop": false, "blendIn": 0.25},
+        "sit_watch": {"clip": "sit_watch", "loop": true, "blendIn": 0.4}
+      },
+      "gaits": [
+        {"state": "Walk", "enterAt": 0.35, "leaveBelow": 0.2},
+        {"state": "trot", "enterAt": 3.4, "leaveBelow": 2.8},
+        {"state": "Run", "enterAt": 5.6, "leaveBelow": 5.0},
+        {"state": "Sprint", "enterAt": 8.8, "leaveBelow": 7.8}
+      ],
+      "flightRoles": {"grounded": "Idle", "looks": "mod"}
+    }
+  }
+}

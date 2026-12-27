@@ -1,0 +1,37 @@
+diff --git i/WarHorse.csproj w/WarHorse.csproj
+index 620f443e..61a63b18 100644
+--- i/WarHorse.csproj
++++ w/WarHorse.csproj
+@@ -32,7 +32,7 @@
+     <!-- The dragon's pictures go along at half their size (models/textures/dragon/half), the big ones they were made from don't. -->
+     <KilnPackExclude>art/**;tests/**;docs/**;lab/**;kiln-feed/**;models/textures/dragon/*</KilnPackExclude>
+     <!-- The dragon is cooked in the size she has in the game (models/sized, made by art/dragon/size.py); the ones the artists work on stay here. -->
+-    <KilnPackExclude>$(KilnPackExclude);models/dragon.glb;models/dragon_*.glb;models/dragon-clips.glb;models/dragon-ground-clips.glb;models/dragon-ride-clips.glb;models/dragon-aim-clips.glb;models/dragon-stand-fire-clips.glb</KilnPackExclude>
++    <KilnPackExclude>$(KilnPackExclude);models/dragon.glb;models/dragon_*.glb;models/mounts/dragon/**;models/dragon-clips.glb;models/dragon-ground-clips.glb;models/dragon-ride-clips.glb;models/dragon-aim-clips.glb;models/dragon-stand-fire-clips.glb</KilnPackExclude>
+     <!-- What nothing reads in the game or in a cook, only our own scripts and tests: the numbers beside the clips, the pictures the portraits were made from, the feathers the effects were
+          cut from, what the finished graphs say about themselves, the cook's reports. PackageFilesTests keeps it that way. -->
+     <KilnPackExclude>$(KilnPackExclude);models/*.json;models/mounts/**/*.json;models/mounts/**/*.portrait.png;models/mounts/*/rider/**;models/textures/*/tracks.png;models/textures/armour/t6_feathers.png;assets/graphs/*.json;assets/cooked/cook-report*.json</KilnPackExclude>
+diff --git i/tests/WarHorse.Tests/DragonFilesTests.cs w/tests/WarHorse.Tests/DragonFilesTests.cs
+index de970361..bc56af4c 100644
+--- i/tests/WarHorse.Tests/DragonFilesTests.cs
++++ w/tests/WarHorse.Tests/DragonFilesTests.cs
+@@ -282,16 +282,16 @@ public sealed class DragonFilesTests
+     public void TheCookGetsHerInTheSizeTheCodeSays()
+     {
+         var models = Path.Combine(AssetAndProjectTests.RepoRoot, "models");
+-        string[] all = [.. new[] { "dragon", "dragon_b" }.SelectMany(b => new[] { b, b + "_lod1", b + "_lod2", b + "_lod3" }), "dragon-clips", "dragon-ground-clips", "dragon-ride-clips", "dragon-aim-clips", "dragon-stand-fire-clips"];
++        string[] all = [.. new[] { "dragon", "dragon_b", "dragon_night", "dragon_night_b" }.SelectMany(b => new[] { b, b + "_lod1", b + "_lod2", b + "_lod3" }), "dragon-clips", "dragon-ground-clips", "dragon-ride-clips", "dragon-aim-clips", "dragon-stand-fire-clips"];
+         Assert.Equal(all.Order(StringComparer.Ordinal), Directory.EnumerateFiles(Path.Combine(models, "sized")).Select(f => Path.GetFileNameWithoutExtension(f)).Order(StringComparer.Ordinal));
+         foreach (var name in all)
+         {
+             var bytes = File.ReadAllBytes(Path.Combine(models, "sized", name + ".glb"));
+             var says = JsonDocument.Parse(bytes.AsMemory(20, BitConverter.ToInt32(bytes, 12))).RootElement.GetProperty("asset").GetProperty("extras");
+             Assert.Equal((name, DragonNumbers.MadeAt), (name, says.GetProperty("dragonSize").GetSingle()));
+-            Assert.Equal((name, Convert.ToHexStringLower(SHA256.HashData(File.ReadAllBytes(Path.Combine(models, name + ".glb"))))), (name, says.GetProperty("dragonOf").GetString()));
++            Assert.Equal((name, Convert.ToHexStringLower(SHA256.HashData(File.ReadAllBytes(Path.Combine(models, name.Replace("dragon_night", "mounts/dragon/armour/night", StringComparison.Ordinal) + ".glb"))))), (name, says.GetProperty("dragonOf").GetString()));
+         }
+-        // Only those are cooked: her skeleton, her clips, both her bodies.
++        // Only those are cooked: her skeleton, her clips, both her bodies, and both in their armor (art/dragon/armour/join.py).
+         var steps = Read("assets", "cook.json").GetProperty("steps").EnumerateArray().Where(s => s.TryGetProperty("skeleton", out var k) && k.GetString() == "dragon" && s.TryGetProperty("gltf", out _)
+             || s.GetProperty("op").GetString() == "skeleton" && s.GetProperty("name").GetString() == "dragon").ToList();
+         var cooked = steps.SelectMany(s => s.TryGetProperty("lods", out var lods) ? lods.EnumerateArray().Append(s.GetProperty("gltf")) : [s.GetProperty("gltf")]).Select(f => f.GetString()!).Distinct();

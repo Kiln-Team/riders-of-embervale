@@ -1,0 +1,43 @@
+{
+  "format": 1,
+  "vfx": {
+    "armor-mist": { "cullDistance": [25, 35], "particles": [
+      { "rate": 14, "maxCount": 24, "lifetime": 1.5, "speed": 0.15, "spread": { "cone": 25 }, "shape": { "disc": 0.12 }, "gravity": -0.9,
+        "size": { "linear": [0.12, 0.36] }, "alpha": { "keys": [[0, 0], [0.13, 0.15], [0.53, 0.15], [1, 0]] },
+        "color": { "keys": [[0, "#d484f2"], [0.23, "#dfeaf4"], [1, "#dfeaf4"]] }, "lit": true, "roll": [0, 360], "spin": [-20, 20], "depthFade": 0.06,
+        "texture": "vfx/puff.png", "flipbook": { "columns": 4, "rows": 4 }, "sampler": "clamp" } ] },
+    "armor-glow-near": { "cullDistance": [35, 50],
+      "light": { "color": "#ffffff", "radius": 1.6, "brightness": 0.9, "fadeIn": 0.6, "fadeOut": 2, "fog": 0.3 } },
+    "armor-glow-wide": { "cullDistance": [35, 50],
+      "light": { "color": "#ffffff", "radius": 2.2, "brightness": 0.9, "fadeIn": 0.6, "fadeOut": 2, "fog": 0.3 } },
+    "armor-embers": { "cullDistance": [40, 55], "particles": [
+      { "rate": 70, "maxCount": 144, "lifetime": [1.2, 2.0], "speed": [0.1, 0.4], "spread": "sphere", "shape": { "box": [0.10, 0.60, 0.60] },
+        "gravity": 0.35, "drag": 1.2, "size": { "keys": [[0, 0], [0.08, 0.044], [0.7, 0.037], [1, 0]] },
+        "color": { "keys": [[0, "#ffb050"], [0.45, "#ff5a1e"], [1, "#7a1408"]] }, "intensity": 3.6, "emissive": 1, "blend": "additive",
+        "texture": "vfx/ember.png", "sampler": "clamp",
+        "shader": { "file": "shaders/build/drift.spv", "constants": [0.60, 1.1, 0.9, 0.15, 0, 0, 1, 0.34] } } ] },
+    "armor-embers-croup": { "cullDistance": [40, 55], "particles": [
+      { "rate": 35, "maxCount": 74, "lifetime": [1.2, 2.0], "speed": [0.1, 0.4], "spread": "sphere", "shape": { "box": [0.10, 0.20, 0.30] },
+        "gravity": 0.35, "drag": 1.2, "size": { "keys": [[0, 0], [0.08, 0.044], [0.7, 0.037], [1, 0]] },
+        "color": { "keys": [[0, "#ffb050"], [0.45, "#ff5a1e"], [1, "#7a1408"]] }, "intensity": 3.6, "emissive": 1, "blend": "additive",
+        "texture": "vfx/ember.png", "sampler": "clamp",
+        "shader": { "file": "shaders/build/drift.spv", "constants": [0.25, 1.1, 0.9, 0.15, 0, 0, 1, 0.34] } } ] },
+    "armor-feathers": { "cullDistance": [30, 45], "particles": [
+      { "rate": 1.6, "maxCount": 16, "lifetime": [2, 3], "speed": [0.2, 0.6], "spread": "sphere", "shape": { "box": [0.16, 0.30, 0.60] },
+        "gravity": -0.9, "drag": 3, "size": 0.20, "alpha": { "keys": [[0, 0], [0.05, 1], [0.86, 1], [1, 0]] }, "roll": [0, 360], "lit": true,
+        "texture": "vfx/feather-green.png", "sampler": "clamp",
+        "shader": { "file": "shaders/build/drift.spv", "constants": [0.58, 0, 1, 0.1, 2.6, 3.4, 0.5, 0.67] } },
+      { "rate": 1.4, "maxCount": 14, "lifetime": [2, 3], "speed": [0.2, 0.6], "spread": "sphere", "shape": { "box": [0.16, 0.30, 0.60] },
+        "gravity": -0.9, "drag": 3, "size": 0.20, "alpha": { "keys": [[0, 0], [0.05, 1], [0.86, 1], [1, 0]] }, "roll": [0, 360], "lit": true,
+        "texture": "vfx/feather-turquoise.png", "sampler": "clamp",
+        "shader": { "file": "shaders/build/drift.spv", "constants": [0.58, 0, 1, 0.1, 2.6, 3.4, 0.5, 0.67] } },
+      { "rate": 0.8, "maxCount": 9, "lifetime": [2, 3], "speed": [0.2, 0.6], "spread": "sphere", "shape": { "box": [0.16, 0.30, 0.60] },
+        "gravity": -0.9, "drag": 3, "size": 0.20, "alpha": { "keys": [[0, 0], [0.05, 1], [0.86, 1], [1, 0]] }, "roll": [0, 360], "lit": true,
+        "texture": "vfx/feather-coral.png", "sampler": "clamp",
+        "shader": { "file": "shaders/build/drift.spv", "constants": [0.58, 0, 1, 0.1, 2.6, 3.4, 0.5, 0.67] } },
+      { "rate": 0.2, "maxCount": 4, "lifetime": [2, 3], "speed": [0.2, 0.6], "spread": "sphere", "shape": { "box": [0.16, 0.30, 0.60] },
+        "gravity": -0.9, "drag": 3, "size": 0.20, "alpha": { "keys": [[0, 0], [0.05, 1], [0.86, 1], [1, 0]] }, "roll": [0, 360], "lit": true,
+        "texture": "vfx/feather-white.png", "sampler": "clamp",
+        "shader": { "file": "shaders/build/drift.spv", "constants": [0.58, 0, 1, 0.1, 2.6, 3.4, 0.5, 0.67] } } ] }
+  }
+}

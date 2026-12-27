@@ -1,0 +1,34 @@
+{
+  "format": 1,
+  "comment": "The smoke in the jet out of the dragon's mouth, which is an effect of the game's own (DragonKinds.Fire): far too thick for whoever sits right behind it. particles[25] are the dark puffs, one a second for each metre the fire reaches: 185 at our 220 m, 20 at the game's own 20 m. 64 at most, as at 80 m. The two bytes are the upper ones of 0.5 and 0.5, least and spread of how thick the big grey clouds beside her neck are (particles[23]): 61 makes them 0.03, next to nothing: there was far too much smoke. Flames, sparks and light stay. At most: should a game update move these places, no value ever grows. Only what this player sees, so personal. dragon-jet-fog: the same effect also fills the air with real fog, a ball of 20 m round her mouth (particles[7]) and a body along the whole jet (particles[34]), 12 m to each side from 75 m on. The rider sits in it: that was the smoke the owner saw. All zero: bytes 2464 to 2467 are how dense the ball is (0.1), 13766 and 13767 the upper bytes of how much the body hides (1.0), 13772 to 13774 its colour (white), which also counts for how much it hides. If the owner wants a little of it back, an eighth of the fog is 2466: 76, 2467: 60, 13767: 62 and 13772 to 13774: 99, the other three stay 0. The flames, sparks and lights read none of these. The game's Fog Dragon breathes with the same effect, so its sweep changes too: both entries go when Kiln can give a mod its own copy of an effect.",
+  "resourcePatches": {
+    "dragon-jet-smoke": {
+      "format": 1,
+      "personal": true,
+      "resource": "129ddc47-de2b-485d-88fb-79a861718878",
+      "type": "keen::VfxResource",
+      "set": {
+        "particles[25].maxCount": { "max": 64 },
+        "gpuResourceData[8447]": { "max": 61 },
+        "gpuResourceData[8451]": { "max": 61 }
+      }
+    },
+    "dragon-jet-fog": {
+      "format": 1,
+      "personal": true,
+      "resource": "129ddc47-de2b-485d-88fb-79a861718878",
+      "type": "keen::VfxResource",
+      "set": {
+        "gpuResourceData[2464]": { "max": 0 },
+        "gpuResourceData[2465]": { "max": 0 },
+        "gpuResourceData[2466]": { "max": 0 },
+        "gpuResourceData[2467]": { "max": 0 },
+        "gpuResourceData[13766]": { "max": 0 },
+        "gpuResourceData[13767]": { "max": 0 },
+        "gpuResourceData[13772]": { "max": 0 },
+        "gpuResourceData[13773]": { "max": 0 },
+        "gpuResourceData[13774]": { "max": 0 }
+      }
+    }
+  }
+}

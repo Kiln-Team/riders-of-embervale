@@ -1,0 +1,15 @@
+{ "format": 1, "armour": "l3",
+  "effects": [
+    { "vfx": "l3-lantern", "at": "Pelvis", "offset": [0.565, -0.73, 0.31], "when": "worn" },
+    { "vfx": "l3-hem", "at": "Pelvis", "offset": [0, -0.85, 0.1], "when": "worn" },
+    { "vfx": "l3-tail", "at": "Pelvis", "offset": [0, -0.55, -0.75], "when": "speed", "from": 6.2, "full": 11, "drives": "count" },
+    { "vfx": "l3-gilt", "at": "Pelvis", "offset": [0.1, 0.35, -0.85], "when": "speed", "from": 6.2, "full": 11, "drives": "count" }
+  ],
+  "sounds": [
+    { "cue": "l3-mantle", "when": "speed", "from": 4, "full": 10, "loop": true, "game": ["ae3ecefb-b150-45e8-bde1-9e6ecd13e482"], "volume": 0.14, "pitch": 1.2 },
+    { "cue": "l3-come", "when": "arrive", "game": ["6bfa13b7-83e5-4041-aa18-3f2b2e0e9f1a", "9a122348-840d-420f-a1df-b7bda4c7879f", "102e0c27-c7af-400e-93b3-5c157688e767"], "volume": 0.4, "pitch": 1, "vary": 0.05, "near": 3, "far": 30, "at": "Chest", "instead_of": "whinny" },
+    { "cue": "l3-up", "when": "mount", "game": ["007315ef-9af5-4d3d-91ae-4d9c30c2baed", "05b28d83-d0dd-435a-a058-3b57792658f0", "73c8583d-d1aa-4aeb-937b-4320825ed481", "60bb624a-16f9-4973-ae13-6611007ce225"], "volume": 0.55, "pitch": 1, "vary": 0.05, "near": 1, "far": 12, "at": "Chest", "instead_of": "stirrup" },
+    { "cue": "l3-seat", "when": "mount", "game": ["2cac6d58-1290-4ce0-a70f-58195a169527"], "volume": 0.22, "pitch": 0.9, "vary": 0.04, "near": 1, "far": 12, "at": "Pelvis", "instead_of": "mount" },
+    { "cue": "l3-down", "when": "dismount", "game": ["88a056f6-3be1-4abe-8813-d2acb45b5b94", "8af053b4-1410-4f33-b7e6-3157afe48bde"], "volume": 0.55, "pitch": 1, "vary": 0.05, "near": 1, "far": 12, "at": "Chest", "instead_of": "dismount" },
+    { "cue": "l3-knife", "when": "kick", "game": ["e42af721-5cd6-4a18-807a-57a6b8e5a36c", "c1bd75b9-02ec-49af-b188-48c86704a84e", "3268d0fa-8f0b-46f8-a793-9cddaa8e3d9a"], "volume": 0.5, "pitch": 1, "vary": 0.05, "near": 2, "far": 25, "at": "Pelvis" }
+  ] }

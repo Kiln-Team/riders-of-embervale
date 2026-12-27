@@ -1,0 +1,18 @@
+{ "format": 1,
+  // The Hushblade. What tears off is thin, dark and gone in a second and a half: smoke from a mantle's hem, never mist that lies on the ground (that is l4's).
+  // Smoke is for the day: at night it is black on black and nobody sees it (RUN on film). For the night there is the gold.
+  "vfx": {
+    // the dark lantern at the left hip: the only light it carries, and it falls on what it has stolen. Dim, because a white belly shows it by day too. The same light as LIGHTS in l3.py.
+    "l3-lantern": { "cullDistance": [35, 50],
+      "particles": [ { "rate": 2, "maxCount": 4, "lifetime": [1.2, 2.0], "speed": [0.02, 0.06], "shape": { "box": [0.06, 0.08, 0.06] }, "spread": "sphere", "gravity": 0.03, "size": { "keys": [[0, 0], [0.25, 0.022], [1, 0]] }, "color": ["#d6ff7a", "#5fd010"], "intensity": 3, "emissive": 1, "blend": "additive", "sampler": "clamp", "texture": "vfx/legend-l3/mote.png" } ],
+      "light": { "color": "#8dff2e", "radius": 1.9, "brightness": 0.015, "fadeIn": 0.6, "fadeOut": 0.4, "flicker": 0.1, "fog": 0.1 } },
+    // standing and walking: a few wisps let go of the tatters behind
+    "l3-hem": { "cullDistance": [35, 50],
+      "particles": [ { "rate": 10, "maxCount": 18, "lifetime": [1.1, 1.8], "speed": [0.05, 0.25], "shape": { "box": [1.15, 0.35, 1.5] }, "spread": "sphere", "gravity": 0.12, "drag": 0.9, "roll": [-40, 40], "spin": [-18, 18], "size": { "keys": [[0, 0.2], [0.5, 0.5], [1, 0.75]] }, "color": ["#3b3634", "#141211"], "alpha": { "keys": [[0, 0], [0.2, 0.95], [1, 0]] }, "blend": "alpha", "lit": true, "depthFade": 0.15, "sampler": "clamp", "texture": "vfx/legend-l3/wisp.png" } ] },
+    // from a canter on: the mantle's tails stream, strips of smoke stay behind in the air
+    "l3-tail": { "cullDistance": [60, 90],
+      "particles": [ { "rate": 48, "maxCount": 90, "lifetime": [0.9, 1.7], "speed": [0.1, 0.5], "shape": { "box": [0.9, 0.8, 0.5] }, "spread": "sphere", "gravity": 0.25, "drag": 0.8, "roll": [-180, 180], "spin": [-40, 40], "size": { "keys": [[0, 0.25], [0.4, 0.7], [1, 1.15]] }, "color": ["#3b3634", "#110f0e"], "alpha": { "keys": [[0, 0], [0.12, 1], [0.5, 0.7], [1, 0]] }, "blend": "alpha", "lit": true, "depthFade": 0.2, "sampler": "clamp", "texture": "vfx/legend-l3/wisp.png" } ] },
+    // and it loses a little of what it took: gold dust out of the sack, the trail by which a thief is found
+    "l3-gilt": { "cullDistance": [35, 50],
+      "particles": [ { "rate": 46, "maxCount": 60, "lifetime": [0.8, 1.4], "speed": [0.1, 0.5], "shape": { "box": [0.6, 0.15, 1.0] }, "spread": "sphere", "gravity": -2.2, "drag": 0.5, "size": { "keys": [[0, 0], [0.1, 0.085], [0.6, 0.055], [1, 0]] }, "color": ["#ffb52e", "#b85a0c"], "intensity": 2.4, "emissive": 1, "blend": "additive", "sampler": "clamp", "texture": "vfx/legend-l3/mote.png" } ] }
+  } }

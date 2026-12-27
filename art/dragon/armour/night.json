@@ -1,0 +1,143 @@
+{
+  "format": 1,
+  "armour": "night",
+  "mount": "dragon",
+  "about": "Nobody born under the Shroud has ever seen a star, so the last stargazers painted the whole night sky on her wings: where she flies over, it is night again for a moment.",
+  "models": {
+    "a": {
+      "gltf": "models/mounts/dragon/armour/night.glb",
+      "lods": [
+        "models/mounts/dragon/armour/night_lod1.glb",
+        "models/mounts/dragon/armour/night_lod2.glb",
+        "models/mounts/dragon/armour/night_lod3.glb"
+      ],
+      "pixelSizes": [
+        0,
+        0.02,
+        0.06,
+        0.16
+      ]
+    },
+    "b": {
+      "gltf": "models/mounts/dragon/armour/night_b.glb",
+      "lods": [
+        "models/mounts/dragon/armour/night_b_lod1.glb",
+        "models/mounts/dragon/armour/night_b_lod2.glb",
+        "models/mounts/dragon/armour/night_b_lod3.glb"
+      ],
+      "pixelSizes": [
+        0,
+        0.02,
+        0.06,
+        0.16
+      ]
+    }
+  },
+  "materials": {
+    "dragon.armour.night": {
+      "kind": "opaque",
+      "albedo": "models/textures/dragon/armour/night_albedo.png",
+      "normal": "models/textures/dragon/armour/night_normal.png",
+      "metallicRoughness": "models/textures/dragon/armour/night_orm.png",
+      "occlusion": "models/textures/dragon/armour/night_orm.png",
+      "emissive": {
+        "map": "models/textures/dragon/armour/night_glow.png",
+        "strength": 1.6,
+        "exposure": 0.75
+      },
+      "doubleSided": true
+    },
+    "dragon.armour.night.a.head": {
+      "kind": "opaque",
+      "albedo": "models/textures/dragon/armour/night_head.png",
+      "normal": "models/textures/dragon/half/head_normal.png",
+      "metallicRoughness": "models/textures/dragon/half/head_orm.png",
+      "occlusion": "models/textures/dragon/half/head_orm.png",
+      "emissive": {
+        "map": "models/textures/dragon/half/head_glow.png",
+        "color": "#ff8c3a",
+        "strength": 0.6
+      }
+    },
+    "dragon.armour.night.a.body": {
+      "kind": "opaque",
+      "albedo": "models/textures/dragon/armour/night_body.png",
+      "normal": "models/textures/dragon/half/body_normal.png",
+      "metallicRoughness": "models/textures/dragon/half/body_orm.png",
+      "occlusion": "models/textures/dragon/half/body_orm.png",
+      "emissive": {
+        "map": "models/textures/dragon/armour/night_body_glow.png",
+        "strength": 1.6,
+        "exposure": 0.75
+      }
+    },
+    "dragon.armour.night.a.wing": {
+      "kind": "cutout",
+      "albedo": "models/textures/dragon/armour/night_wing.png",
+      "normal": "models/textures/dragon/half/wing_normal.png",
+      "metallicRoughness": "models/textures/dragon/armour/night_wing_orm.png",
+      "occlusion": "models/textures/dragon/armour/night_wing_orm.png",
+      "doubleSided": true,
+      "translucent": 0.6,
+      "emissive": {
+        "map": "models/textures/dragon/armour/night_wing_glow.png",
+        "strength": 1.6,
+        "exposure": 0.75
+      }
+    },
+    "dragon.armour.night.b.head": {
+      "kind": "opaque",
+      "albedo": "models/textures/dragon/armour/night_head2.png",
+      "normal": "models/textures/dragon/half/head_normal.png",
+      "metallicRoughness": "models/textures/dragon/half/head_orm.png",
+      "occlusion": "models/textures/dragon/half/head_orm.png",
+      "emissive": {
+        "map": "models/textures/dragon/half/head_glow.png",
+        "color": "#ff8c3a",
+        "strength": 0.6
+      }
+    },
+    "dragon.armour.night.b.body": {
+      "kind": "opaque",
+      "albedo": "models/textures/dragon/armour/night_body2.png",
+      "normal": "models/textures/dragon/half/body_normal.png",
+      "metallicRoughness": "models/textures/dragon/half/body_orm.png",
+      "occlusion": "models/textures/dragon/half/body_orm.png",
+      "emissive": {
+        "map": "models/textures/dragon/armour/night_body_glow.png",
+        "strength": 1.6,
+        "exposure": 0.75
+      }
+    },
+    "dragon.armour.night.b.wing": {
+      "kind": "cutout",
+      "albedo": "models/textures/dragon/armour/night_wing2.png",
+      "normal": "models/textures/dragon/half/wing_normal.png",
+      "metallicRoughness": "models/textures/dragon/armour/night_wing_orm.png",
+      "occlusion": "models/textures/dragon/armour/night_wing_orm.png",
+      "doubleSided": true,
+      "translucent": 0.6,
+      "emissive": {
+        "map": "models/textures/dragon/armour/night_wing_glow.png",
+        "strength": 1.6,
+        "exposure": 0.75
+      }
+    }
+  },
+  "wears": {
+    "armour": "dragon.armour.night",
+    "dragon_head": "dragon.armour.night.a.head",
+    "dragon_body": "dragon.armour.night.a.body",
+    "dragon_wing": "dragon.armour.night.a.wing",
+    "dragon_b_head": "dragon.armour.night.b.head",
+    "dragon_b_body": "dragon.armour.night.b.body",
+    "dragon_b_wing": "dragon.armour.night.b.wing",
+    "dragon_horn": "dragon.horn",
+    "dragon_b_horn": "dragon.horn"
+  },
+  "coats": [
+    "a",
+    "b"
+  ],
+  "places": "models/mounts/dragon/armour/night-stars.json"
+}

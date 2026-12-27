@@ -1,0 +1,24 @@
+{ "format": 1, "armour": "l4",
+  "effects": [
+    { "vfx": "l4-creep",    "at": "ground",    "when": "worn", "pitch": 90, "offset": [0, 0.06, 0] },
+    { "vfx": "l4-mane",     "at": "Head",      "when": "worn", "offset": [0, -0.12, -0.45] },
+    { "vfx": "l4-breath", "at": "Chest", "when": "breath", "up": 2, "down": 3, "from": 0.35, "offset": [0, -0.21, 0.76] },
+    { "vfx": "l4-wake",     "at": "ground",    "when": "speed", "from": 4.5, "full": 9, "drives": "count", "pitch": 90, "offset": [0, 0.07, -0.8] },
+    { "vfx": "l4-torn",     "at": "Head",      "when": "speed", "from": 6, "full": 10, "drives": "count", "offset": [0, -0.12, -0.55] },
+    { "vfx": "l4-print",    "at": "feet",      "when": "step", "from": "walk" },
+    { "vfx": "l4-overtake", "at": "ground",    "when": "stop", "pitch": -90, "offset": [0, 0.3, -1.9] },
+    { "vfx": "l4-trail",    "at": "wing_tips", "when": "flying", "from": 6, "full": 16, "drives": "count" },
+    { "vfx": "l4-beat",     "at": "wing_hands", "when": "beat" },
+    { "vfx": "l4-rise",     "at": "ground",    "when": "arrive", "offset": [0, 0.06, 0] },
+    { "vfx": "l4-sink",     "at": "ground",    "when": "leave", "offset": [0, 0.06, 0] },
+    { "vfx": "l4-flare",    "at": "Chest",     "when": "rear", "offset": [0, -0.17, 0.72] },
+    { "vfx": "l4-flare",    "at": "Chest",     "when": "revived", "offset": [0, -0.17, 0.72] }
+  ],
+  "sounds": [
+    { "cue": "l4-whisper", "when": "arrive", "game": ["a8c4c0d7-1f7a-49ec-8ee5-8eb266a121b7", "3d84afed-3b89-46e6-8f35-cc700ec08aeb", "753ff185-413c-4fc4-a364-3eb01d76641c"], "volume": 0.45, "pitch": 1, "vary": 0.04, "near": 6, "far": 90, "at": "Head", "instead_of": "whinny" },
+    { "cue": "l4-roots", "when": "arrive", "game": ["414da304-f39b-4d72-9089-3d065798d72d", "27eed36f-67c7-42f7-b33e-0b321e857b48", "f6416685-303d-4d69-b158-4e6057054f27", "7b448d65-8d60-44f3-8b3a-4d2619b3cf62"], "volume": 0.16, "pitch": 0.85, "vary": 0.05, "near": 4, "far": 50, "at": "ground" },
+    { "cue": "l4-breath", "when": "stop", "game": ["e0dea40d-efed-4fa9-a2f3-cf23dc3a3109", "7e708bdc-3e76-41fb-9d72-fc4f56ed2592", "311179c6-408c-4693-bf90-b79663397f92", "4a3178f1-6da4-4294-896c-0c6a84e86a7a"], "volume": 0.3, "pitch": 0.85, "vary": 0.05, "near": 2, "far": 22, "at": "Chest", "instead_of": "breath-heavy" },
+    { "cue": "l4-creak", "when": "mount", "game": ["94d46c10-0e71-487d-8b45-8a2cc78d3efe", "f51410f3-718d-4fb4-be7b-99f516050d7a"], "volume": 0.5, "pitch": 1, "vary": 0.06, "near": 1, "far": 18, "at": "Pelvis", "instead_of": "mount" },
+    { "cue": "l4-lantern", "when": "rear", "game": ["9ceda50f-46c3-48fa-b6dd-5449e01cc851", "2fd28518-32fe-44a1-8533-9e7234b399d3"], "volume": 0.9, "pitch": 0.95, "vary": 0.04, "near": 2, "far": 25, "at": "Chest" },
+    { "cue": "l4-wind", "when": "speed", "from": 5, "full": 11, "loop": true, "game": ["8182fbef-973f-4666-a4db-fe87c241f570"], "volume": 0.35 }
+  ] }

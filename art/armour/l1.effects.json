@@ -1,0 +1,20 @@
+{ "format": 1, "armour": "l1",
+  "effects": [
+    { "vfx": "l1-heart",  "at": "Chest",      "offset": [0, -0.12, 0.95],     "when": "breath", "up": 2, "down": 3, "from": 0.35, "gallop": 1.5 },
+    { "vfx": "l1-flank",  "at": "Pelvis",     "offset": [0.42, 0.06, 0.12],   "when": "worn" },
+    { "vfx": "l1-flank",  "at": "Pelvis",     "offset": [-0.42, 0.06, 0.12],  "when": "worn" },
+    { "vfx": "l1-motes",  "at": "Pelvis",     "offset": [0, -0.25, 0.45],     "when": "worn" },
+    { "vfx": "l1-wake",   "at": "Pelvis",     "offset": [0.42, 0.06, 0.05],   "when": "speed", "from": 6.2, "full": 10.5, "drives": "brightness", "pitch": 90 },
+    { "vfx": "l1-wake",   "at": "Pelvis",     "offset": [-0.42, 0.06, 0.05],  "when": "speed", "from": 6.2, "full": 10.5, "drives": "brightness", "pitch": 90 },
+    { "vfx": "l1-print",  "at": "feet",       "when": "step", "from": "canter", "pitch": 90 },
+    { "vfx": "l1-flare",  "at": "wing_hands", "when": "beat" },
+    { "vfx": "l1-pinion", "at": "wing_tips",  "when": "beat" },
+    { "vfx": "l1-dawn",   "at": "ground",     "offset": [0, 0.04, 0], "when": "arrive", "pitch": 90 },
+    { "vfx": "l1-dawn",   "at": "ground",     "offset": [0, 0.04, 0], "when": "land",   "pitch": 90, "size": 0.7 }
+  ],
+  "sounds": [
+    { "cue": "l1-chord",   "when": "arrive", "game": ["4afa772b-cc0d-4ee4-bb89-55cf19fd179e"], "volume": 0.34, "pitch": 1,    "vary": 0, "near": 4, "far": 50, "at": "Chest", "instead_of": "whinny" },
+    { "cue": "l1-chord-3", "when": "arrive", "game": ["4afa772b-cc0d-4ee4-bb89-55cf19fd179e"], "volume": 0.22, "pitch": 1.26, "vary": 0, "near": 4, "far": 50, "at": "Chest", "instead_of": "whinny" },
+    { "cue": "l1-chord-5", "when": "arrive", "game": ["4afa772b-cc0d-4ee4-bb89-55cf19fd179e"], "volume": 0.18, "pitch": 1.5,  "vary": 0, "near": 4, "far": 50, "at": "Chest", "instead_of": "whinny" },
+    { "cue": "l1-choir",   "when": "speed", "from": 8, "full": 11, "loop": true, "game": ["f7b3e736-dd3f-4b7b-aace-ccc7eecb4741"], "volume": 0.12 }
+  ] }

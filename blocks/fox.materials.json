@@ -1,0 +1,143 @@
+{
+  "format": 1,
+  "comment": "Pictures: art/fox/game.py and saddle.py. The coats' keys are red and arctic: the same models, only the colour pictures differ (fox.eye is the red one's eye). Fur: art/fox/pelt.py; every part fur_1, fur_2, ... of a model takes fox.fur.",
+  "materials": {
+    "fox.coat.red": {
+      "albedo": "models/textures/fox/coat_albedo.png",
+      "normal": "models/textures/fox/coat_normal.png",
+      "roughness": 0.82,
+      "metallic": 0,
+      "vertexColor": true
+    },
+    "fox.coat.arctic": {
+      "albedo": "models/textures/fox/arctic_coat_albedo.png",
+      "normal": "models/textures/fox/coat_normal.png",
+      "roughness": 0.82,
+      "metallic": 0,
+      "vertexColor": true
+    },
+    "fox.face.red": {
+      "albedo": "models/textures/fox/face_albedo.png",
+      "normal": "models/textures/fox/face_normal.png",
+      "roughness": 0.8,
+      "metallic": 0,
+      "vertexColor": true
+    },
+    "fox.face.arctic": {
+      "albedo": "models/textures/fox/arctic_face_albedo.png",
+      "normal": "models/textures/fox/face_normal.png",
+      "roughness": 0.8,
+      "metallic": 0,
+      "vertexColor": true
+    },
+    "fox.hair.red": {
+      "kind": "dithered",
+      "albedo": "models/textures/fox/hair_albedo.png",
+      "doubleSided": true,
+      "normal": "models/textures/fox/hair_normal.png",
+      "roughness": 0.8,
+      "metallic": 0
+    },
+    "fox.hair.arctic": {
+      "kind": "dithered",
+      "albedo": "models/textures/fox/arctic_hair_albedo.png",
+      "doubleSided": true,
+      "normal": "models/textures/fox/hair_normal.png",
+      "roughness": 0.8,
+      "metallic": 0
+    },
+    "fox.eye": {
+      "albedo": "models/textures/fox/eye_albedo.png",
+      "normal": "models/textures/fox/eye_normal.png",
+      "metallicRoughness": "models/textures/fox/eye_orm.png",
+      "occlusion": "models/textures/fox/eye_orm.png"
+    },
+    "fox.eye.arctic": {
+      "albedo": "models/textures/fox/arctic_eye_albedo.png",
+      "normal": "models/textures/fox/eye_normal.png",
+      "metallicRoughness": "models/textures/fox/eye_orm.png",
+      "occlusion": "models/textures/fox/eye_orm.png"
+    },
+    "fox.cloth": {
+      "kind": "cloth",
+      "albedo": "models/textures/fox/cloth_albedo.png",
+      "doubleSided": true,
+      "normal": "models/textures/fox/cloth_normal.png",
+      "metallicRoughness": "models/textures/fox/cloth_orm.png",
+      "occlusion": "models/textures/fox/cloth_orm.png"
+    },
+    "fox.leather": {
+      "albedo": "models/textures/fox/leather_albedo.png",
+      "doubleSided": true,
+      "normal": "models/textures/fox/leather_normal.png",
+      "metallicRoughness": "models/textures/fox/leather_orm.png",
+      "occlusion": "models/textures/fox/leather_orm.png"
+    },
+    "fox.layer_1.red": {
+      "kind": "dithered",
+      "albedo": "models/textures/fox/layer_1_albedo.png",
+      "normal": "models/textures/fox/coat_normal.png",
+      "roughness": 0.85,
+      "metallic": 0
+    },
+    "fox.layer_2.red": {
+      "kind": "dithered",
+      "albedo": "models/textures/fox/layer_2_albedo.png",
+      "normal": "models/textures/fox/coat_normal.png",
+      "roughness": 0.85,
+      "metallic": 0,
+      "shadows": false,
+      "contactShadows": false
+    },
+    "fox.layer_face.red": {
+      "kind": "dithered",
+      "albedo": "models/textures/fox/layer_face_albedo.png",
+      "normal": "models/textures/fox/face_normal.png",
+      "roughness": 0.85,
+      "metallic": 0
+    },
+    "fox.fur.red": {
+      "kind": "dithered",
+      "albedo": "models/textures/fox/fur_albedo.png",
+      "normal": "models/textures/fox/fur_normal.png",
+      "vertexColor": true,
+      "roughness": 0.85,
+      "metallic": 0,
+      "shadows": false,
+      "contactShadows": false
+    },
+    "fox.layer_1.arctic": {
+      "kind": "dithered",
+      "albedo": "models/textures/fox/arctic_layer_1_albedo.png",
+      "normal": "models/textures/fox/coat_normal.png",
+      "roughness": 0.85,
+      "metallic": 0
+    },
+    "fox.layer_2.arctic": {
+      "kind": "dithered",
+      "albedo": "models/textures/fox/arctic_layer_2_albedo.png",
+      "normal": "models/textures/fox/coat_normal.png",
+      "roughness": 0.85,
+      "metallic": 0,
+      "shadows": false,
+      "contactShadows": false
+    },
+    "fox.layer_face.arctic": {
+      "kind": "dithered",
+      "albedo": "models/textures/fox/arctic_layer_face_albedo.png",
+      "normal": "models/textures/fox/face_normal.png",
+      "roughness": 0.85,
+      "metallic": 0
+    },
+    "fox.fur.arctic": {
+      "kind": "dithered",
+      "albedo": "models/textures/fox/arctic_fur_albedo.png",
+      "normal": "models/textures/fox/fur_normal.png",
+      "vertexColor": true,
+      "roughness": 0.85,
+      "metallic": 0,
+      "shadows": false,
+      "contactShadows": false
+    }
+  }
+}

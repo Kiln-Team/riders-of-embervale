@@ -1,0 +1,42 @@
+{
+  "format": 1,
+  "comment": "The trap for a dragon (art/trap, written by art/trap/wire.py): one picture for the posts, one for the bait with all the steel, one for the core and the glass, one of ropes that repeats, and one of the net as a cloth with holes for far away.",
+  "materials": {
+    "trap.post": {
+      "albedo": "models/textures/trap/trap_post_albedo.png",
+      "normal": "models/textures/trap/trap_post_normal.png",
+      "metallicRoughness": "models/textures/trap/trap_post_orm.png",
+      "occlusion": "models/textures/trap/trap_post_orm.png"
+    },
+    "trap.bait": {
+      "albedo": "models/textures/trap/trap_bait_albedo.png",
+      "normal": "models/textures/trap/trap_bait_normal.png",
+      "metallicRoughness": "models/textures/trap/trap_bait_orm.png",
+      "occlusion": "models/textures/trap/trap_bait_orm.png"
+    },
+    "trap.core": {
+      "albedo": "models/textures/trap/trap_core_albedo.png",
+      "normal": "models/textures/trap/trap_core_normal.png",
+      "metallicRoughness": "models/textures/trap/trap_core_orm.png",
+      "occlusion": "models/textures/trap/trap_core_orm.png",
+      "emissive": {
+        "map": "models/textures/trap/trap_core_glow.png",
+        "color": "#ffffff",
+        "strength": 5.25
+      }
+    },
+    "trap.cords": {
+      "albedo": "models/textures/trap/trap_cords_albedo.png",
+      "normal": "models/textures/trap/trap_cords_normal.png",
+      "metallicRoughness": "models/textures/trap/trap_cords_orm.png",
+      "occlusion": "models/textures/trap/trap_cords_orm.png"
+    },
+    "trap.mesh": {
+      "kind": "cutout",
+      "albedo": "models/textures/trap/trap_mesh_albedo.png",
+      "doubleSided": true,
+      "roughness": 0.55,
+      "metallic": 0
+    }
+  }
+}

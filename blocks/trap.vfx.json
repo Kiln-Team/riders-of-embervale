@@ -1,0 +1,21 @@
+{
+  "format": 1,
+  "comment": "The light of a core of the trap for a dragon, written by art/trap/wire.py. Only a light, no picture: the glow itself is in the paint (trap.core).",
+  "vfx": {
+    "trap-core-light": {
+      "cullDistance": [
+        60,
+        80
+      ],
+      "light": {
+        "color": "#ffa050",
+        "radius": 5,
+        "brightness": 3,
+        "fadeIn": 0.3,
+        "fadeOut": 0.2,
+        "flicker": 0.15,
+        "fog": 0.3
+      }
+    }
+  }
+}

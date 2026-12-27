@@ -1,0 +1,35 @@
+{
+ "comment": "Written by art/pegasus/anim/write_clips.py wild, from fling.py: what a wild pegasus alone can do in the air. Played once, out of the flapping inside its leaveBetween, out of the glide at any time, out of surge_up from its goOverAt on; its lean is that of flap_hard, which goes on. goOverAt: when the flapping, or the glide, may take over. hardest: when the wings press hardest.",
+ "states": {
+  "flings": {
+   "from": "flap_hard",
+   "into": "flap_hard",
+   "seconds": 1.85,
+   "blendIn": 0.2,
+   "goOverAt": 1.1,
+   "beatAtStart": 0.9,
+   "hardest": 0.73,
+   "loop": false
+  }
+ },
+ "footfalls": {
+  "flings": {
+   "seconds": 1.85,
+   "loop": false,
+   "lf": [],
+   "rf": [],
+   "lh": [],
+   "rh": [],
+   "moments": [
+    {
+     "kind": "snort",
+     "at": 0.28
+    },
+    {
+     "kind": "grunt",
+     "at": 0.68
+    }
+   ]
+  }
+ }
+}

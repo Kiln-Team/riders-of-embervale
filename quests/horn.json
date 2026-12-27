@@ -1,0 +1,8 @@
+// What a player has to know to make a War Horn: that horses can be tamed. The recipe in content/horn.json asks for it, and
+// src/Kit/HornRecipe.cs gives it, with the first horse. Its id follows from the mod's id and this name: never rename it.
+{
+  "format": 1,
+  "knowledge": {
+    "war-horn": { "scope": "player" }
+  }
+}

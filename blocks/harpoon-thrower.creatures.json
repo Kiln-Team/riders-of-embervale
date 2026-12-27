@@ -1,0 +1,80 @@
+{
+  "format": 1,
+  "comment": "Made by art/harpoon/moves.py: change it there and run it again. Creatures only because the game moves nothing else on joints: no mind, nothing to strike, never in a save.",
+  "creatures": {
+    "harpoon-thrower-a": {
+      "name": "A bolt thrower of a dragon trap",
+      "body": "harpoon-thrower-body",
+      "animation": "harpoon-thrower-moves",
+      "ai": {
+        "like": "vukah",
+        "faction": "Wildlife",
+        "threat": 0,
+        "relations": {
+          "Player": "neutral",
+          "AutomatedPlayer": "neutral",
+          "PlayerAlly": "neutral",
+          "Fogger": "neutral",
+          "Vukah": "neutral",
+          "Scavenger": "neutral",
+          "WildBeast": "neutral",
+          "Skeleton": "neutral",
+          "Cyclops": "neutral",
+          "Drak": "neutral",
+          "Ancients": "neutral",
+          "FarmAnimal": "neutral"
+        },
+        "hears": false,
+        "returnsHome": false,
+        "callsForHelp": false,
+        "disable": "Roaming, RunAround, Prowl, Patrol, Investigate, Circling, SearchForCover, MoveToMarker, Interact, TriggerAlarm, Awareness",
+        "tune": {
+          "ServerTarget.hardLockTarget": "false",
+          "TargetingTransform.offset.localOffset.y": "-60",
+          "ColliderResourceComponent.colliders[*].dataArray[CapsuleColliderData#0].offset.y": "-60",
+          "ColliderResourceComponent.colliders[*].dataArray[CapsuleColliderData#1].offset.y": "-60"
+        }
+      },
+      "stats": {
+        "level": 1
+      }
+    },
+    "harpoon-thrower-b": {
+      "name": "A bolt thrower of a dragon trap",
+      "body": "harpoon-thrower-body",
+      "animation": "harpoon-thrower-moves",
+      "ai": {
+        "like": "vukah",
+        "faction": "Wildlife",
+        "threat": 0,
+        "relations": {
+          "Player": "neutral",
+          "AutomatedPlayer": "neutral",
+          "PlayerAlly": "neutral",
+          "Fogger": "neutral",
+          "Vukah": "neutral",
+          "Scavenger": "neutral",
+          "WildBeast": "neutral",
+          "Skeleton": "neutral",
+          "Cyclops": "neutral",
+          "Drak": "neutral",
+          "Ancients": "neutral",
+          "FarmAnimal": "neutral"
+        },
+        "hears": false,
+        "returnsHome": false,
+        "callsForHelp": false,
+        "disable": "Roaming, RunAround, Prowl, Patrol, Investigate, Circling, SearchForCover, MoveToMarker, Interact, TriggerAlarm, Awareness",
+        "tune": {
+          "ServerTarget.hardLockTarget": "false",
+          "TargetingTransform.offset.localOffset.y": "-60",
+          "ColliderResourceComponent.colliders[*].dataArray[CapsuleColliderData#0].offset.y": "-60",
+          "ColliderResourceComponent.colliders[*].dataArray[CapsuleColliderData#1].offset.y": "-60"
+        }
+      },
+      "stats": {
+        "level": 1
+      }
+    }
+  }
+}

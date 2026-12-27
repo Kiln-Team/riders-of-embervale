@@ -1,0 +1,45 @@
+{
+  "format": 1,
+  "armour": "t1",
+  "mount": "turtle",
+  "about": "The beast's mouth is the door of the house: the turtle looks out between its fangs, and when it is frightened it goes back into the mouth to sleep; the roof is thatched with the hide, the poles cross over it.",
+  "model": {
+    "gltf": "models/mounts/turtle/armour/t1.glb",
+    "lods": [
+      "models/mounts/turtle/armour/t1_lod1.glb",
+      "models/mounts/turtle/armour/t1_lod2.glb",
+      "models/mounts/turtle/armour/t1_lod3.glb"
+    ],
+    "pixelSizes": [
+      0,
+      0.012,
+      0.028,
+      0.065
+    ]
+  },
+  "materials": {
+    "turtle.armour.t1": {
+      "kind": "opaque",
+      "albedo": "models/textures/turtle/armour_t1_albedo.png",
+      "normal": "models/textures/turtle/armour_t1_normal.png",
+      "metallicRoughness": "models/textures/turtle/armour_t1_orm.png",
+      "occlusion": "models/textures/turtle/armour_t1_orm.png",
+      "doubleSided": true
+    },
+    "turtle.armour.t1.soft": {
+      "kind": "dithered",
+      "albedo": "models/textures/armour/t1_soft.png",
+      "normal": "models/textures/armour/t1_soft_n.png",
+      "metallicRoughness": "models/textures/armour/t1_soft_orm.png",
+      "occlusion": "models/textures/armour/t1_soft_orm.png",
+      "doubleSided": true
+    }
+  },
+  "wears": {
+    "armour": "turtle.armour.t1",
+    "armour_soft": "turtle.armour.t1.soft"
+  },
+  "coats": [
+    "turtle-moss"
+  ]
+}

@@ -1,0 +1,392 @@
+{
+  "format": 1,
+  "comment": "Made by art/model/make_blocks.py from art/model/liveries.py: change it there.",
+  "materials": {
+    "warhorse.coat.bay": {
+      "albedo": "models/textures/coat_bay.png",
+      "normal": "models/textures/coat_normal.png",
+      "roughness": 0.56,
+      "metallic": 0
+    },
+    "warhorse.hoof.bay": {
+      "albedo": "models/textures/hoof_albedo.png",
+      "normal": "models/textures/hoof_normal.png",
+      "roughness": 0.62,
+      "metallic": 0
+    },
+    "warhorse.eye": {
+      "albedo": "models/textures/eye_albedo.png",
+      "roughness": 0.06,
+      "metallic": 0
+    },
+    "warhorse.mouth": {
+      "albedo": "models/textures/mouth_albedo.png",
+      "roughness": 0.45,
+      "metallic": 0
+    },
+    "warhorse.hair.bay": {
+      "kind": "dithered",
+      "albedo": "models/textures/hair_albedo.png",
+      "doubleSided": true,
+      "tint": "#2b2019",
+      "normal": "models/textures/hair_normal.png",
+      "metallicRoughness": "models/textures/hair_orm.png",
+      "occlusion": "models/textures/hair_orm.png"
+    },
+    "warhorse.steel.bay": {
+      "kind": "metal",
+      "albedo": "models/textures/metal_albedo.png",
+      "doubleSided": true,
+      "tint": "#c2c6cb",
+      "normal": "models/textures/metal_normal.png",
+      "metallicRoughness": "models/textures/metal_orm.png",
+      "occlusion": "models/textures/metal_orm.png"
+    },
+    "warhorse.brass.bay": {
+      "kind": "metal",
+      "albedo": "models/textures/metal_albedo.png",
+      "doubleSided": true,
+      "tint": "#d9a657",
+      "normal": "models/textures/metal_normal.png",
+      "metallicRoughness": "models/textures/metal_orm.png",
+      "occlusion": "models/textures/metal_orm.png"
+    },
+    "warhorse.leather.bay": {
+      "albedo": "models/textures/leather_albedo.png",
+      "doubleSided": true,
+      "normal": "models/textures/leather_normal.png",
+      "metallicRoughness": "models/textures/leather_orm.png",
+      "occlusion": "models/textures/leather_orm.png"
+    },
+    "warhorse.cloth.bay": {
+      "kind": "cloth",
+      "albedo": "models/textures/cloth_bay.png",
+      "doubleSided": true,
+      "normal": "models/textures/cloth_normal.png",
+      "metallicRoughness": "models/textures/cloth_orm.png",
+      "occlusion": "models/textures/cloth_orm.png"
+    },
+    "warhorse.coat.black": {
+      "albedo": "models/textures/coat_black.png",
+      "normal": "models/textures/coat_normal.png",
+      "roughness": 0.56,
+      "metallic": 0
+    },
+    "warhorse.hoof.black": {
+      "albedo": "models/textures/hoof_albedo.png",
+      "tint": "#8a8488",
+      "normal": "models/textures/hoof_normal.png",
+      "roughness": 0.62,
+      "metallic": 0
+    },
+    "warhorse.hair.black": {
+      "kind": "dithered",
+      "albedo": "models/textures/hair_albedo.png",
+      "doubleSided": true,
+      "tint": "#1a191e",
+      "normal": "models/textures/hair_normal.png",
+      "metallicRoughness": "models/textures/hair_orm.png",
+      "occlusion": "models/textures/hair_orm.png"
+    },
+    "warhorse.steel.black": {
+      "kind": "metal",
+      "albedo": "models/textures/metal_albedo.png",
+      "doubleSided": true,
+      "tint": "#4b4e56",
+      "normal": "models/textures/metal_normal.png",
+      "metallicRoughness": "models/textures/metal_orm.png",
+      "occlusion": "models/textures/metal_orm.png"
+    },
+    "warhorse.brass.black": {
+      "kind": "metal",
+      "albedo": "models/textures/metal_albedo.png",
+      "doubleSided": true,
+      "tint": "#b9bfca",
+      "normal": "models/textures/metal_normal.png",
+      "metallicRoughness": "models/textures/metal_orm.png",
+      "occlusion": "models/textures/metal_orm.png"
+    },
+    "warhorse.leather.black": {
+      "albedo": "models/textures/leather_albedo.png",
+      "doubleSided": true,
+      "tint": "#8c7f80",
+      "normal": "models/textures/leather_normal.png",
+      "metallicRoughness": "models/textures/leather_orm.png",
+      "occlusion": "models/textures/leather_orm.png"
+    },
+    "warhorse.cloth.black": {
+      "kind": "cloth",
+      "albedo": "models/textures/cloth_black.png",
+      "doubleSided": true,
+      "normal": "models/textures/cloth_normal.png",
+      "metallicRoughness": "models/textures/cloth_orm.png",
+      "occlusion": "models/textures/cloth_orm.png"
+    },
+    "warhorse.coat.grey": {
+      "albedo": "models/textures/coat_grey.png",
+      "normal": "models/textures/coat_normal.png",
+      "roughness": 0.56,
+      "metallic": 0
+    },
+    "warhorse.hoof.grey": {
+      "albedo": "models/textures/hoof_albedo.png",
+      "tint": "#b8b2ae",
+      "normal": "models/textures/hoof_normal.png",
+      "roughness": 0.62,
+      "metallic": 0
+    },
+    "warhorse.hair.grey": {
+      "kind": "dithered",
+      "albedo": "models/textures/hair_albedo.png",
+      "doubleSided": true,
+      "tint": "#7e8085",
+      "normal": "models/textures/hair_normal.png",
+      "metallicRoughness": "models/textures/hair_orm.png",
+      "occlusion": "models/textures/hair_orm.png"
+    },
+    "warhorse.steel.grey": {
+      "kind": "metal",
+      "albedo": "models/textures/metal_albedo.png",
+      "doubleSided": true,
+      "tint": "#d3d8dd",
+      "normal": "models/textures/metal_normal.png",
+      "metallicRoughness": "models/textures/metal_orm.png",
+      "occlusion": "models/textures/metal_orm.png"
+    },
+    "warhorse.brass.grey": {
+      "kind": "metal",
+      "albedo": "models/textures/metal_albedo.png",
+      "doubleSided": true,
+      "tint": "#c9ced4",
+      "normal": "models/textures/metal_normal.png",
+      "metallicRoughness": "models/textures/metal_orm.png",
+      "occlusion": "models/textures/metal_orm.png"
+    },
+    "warhorse.leather.grey": {
+      "albedo": "models/textures/leather_albedo.png",
+      "doubleSided": true,
+      "tint": "#d8c4b8",
+      "normal": "models/textures/leather_normal.png",
+      "metallicRoughness": "models/textures/leather_orm.png",
+      "occlusion": "models/textures/leather_orm.png"
+    },
+    "warhorse.cloth.grey": {
+      "kind": "cloth",
+      "albedo": "models/textures/cloth_grey.png",
+      "doubleSided": true,
+      "normal": "models/textures/cloth_normal.png",
+      "metallicRoughness": "models/textures/cloth_orm.png",
+      "occlusion": "models/textures/cloth_orm.png"
+    },
+    "warhorse.coat.chestnut": {
+      "albedo": "models/textures/coat_chestnut.png",
+      "normal": "models/textures/coat_normal.png",
+      "roughness": 0.56,
+      "metallic": 0
+    },
+    "warhorse.hoof.chestnut": {
+      "albedo": "models/textures/hoof_albedo.png",
+      "tint": "#d9c6b0",
+      "normal": "models/textures/hoof_normal.png",
+      "roughness": 0.62,
+      "metallic": 0
+    },
+    "warhorse.hair.chestnut": {
+      "kind": "dithered",
+      "albedo": "models/textures/hair_albedo.png",
+      "doubleSided": true,
+      "tint": "#bf9d6b",
+      "normal": "models/textures/hair_normal.png",
+      "metallicRoughness": "models/textures/hair_orm.png",
+      "occlusion": "models/textures/hair_orm.png"
+    },
+    "warhorse.steel.chestnut": {
+      "kind": "metal",
+      "albedo": "models/textures/metal_albedo.png",
+      "doubleSided": true,
+      "tint": "#b98f57",
+      "normal": "models/textures/metal_normal.png",
+      "metallicRoughness": "models/textures/metal_orm.png",
+      "occlusion": "models/textures/metal_orm.png"
+    },
+    "warhorse.brass.chestnut": {
+      "kind": "metal",
+      "albedo": "models/textures/metal_albedo.png",
+      "doubleSided": true,
+      "tint": "#e0bd74",
+      "normal": "models/textures/metal_normal.png",
+      "metallicRoughness": "models/textures/metal_orm.png",
+      "occlusion": "models/textures/metal_orm.png"
+    },
+    "warhorse.leather.chestnut": {
+      "albedo": "models/textures/leather_albedo.png",
+      "doubleSided": true,
+      "tint": "#e6cbb0",
+      "normal": "models/textures/leather_normal.png",
+      "metallicRoughness": "models/textures/leather_orm.png",
+      "occlusion": "models/textures/leather_orm.png"
+    },
+    "warhorse.cloth.chestnut": {
+      "kind": "cloth",
+      "albedo": "models/textures/cloth_chestnut.png",
+      "doubleSided": true,
+      "normal": "models/textures/cloth_normal.png",
+      "metallicRoughness": "models/textures/cloth_orm.png",
+      "occlusion": "models/textures/cloth_orm.png"
+    },
+    "warhorse.coat.cream": {
+      "albedo": "models/textures/coat_cream.png",
+      "normal": "models/textures/coat_normal.png",
+      "roughness": 0.56,
+      "metallic": 0
+    },
+    "warhorse.hoof.cream": {
+      "albedo": "models/textures/hoof_albedo.png",
+      "tint": "#e6d6c0",
+      "normal": "models/textures/hoof_normal.png",
+      "roughness": 0.62,
+      "metallic": 0
+    },
+    "warhorse.hair.cream": {
+      "kind": "dithered",
+      "albedo": "models/textures/hair_albedo.png",
+      "doubleSided": true,
+      "tint": "#f1e4cb",
+      "normal": "models/textures/hair_normal.png",
+      "metallicRoughness": "models/textures/hair_orm.png",
+      "occlusion": "models/textures/hair_orm.png"
+    },
+    "warhorse.steel.cream": {
+      "kind": "metal",
+      "albedo": "models/textures/metal_albedo.png",
+      "doubleSided": true,
+      "tint": "#e3d0a0",
+      "normal": "models/textures/metal_normal.png",
+      "metallicRoughness": "models/textures/metal_orm.png",
+      "occlusion": "models/textures/metal_orm.png"
+    },
+    "warhorse.brass.cream": {
+      "kind": "metal",
+      "albedo": "models/textures/metal_albedo.png",
+      "doubleSided": true,
+      "tint": "#f0dfae",
+      "normal": "models/textures/metal_normal.png",
+      "metallicRoughness": "models/textures/metal_orm.png",
+      "occlusion": "models/textures/metal_orm.png"
+    },
+    "warhorse.leather.cream": {
+      "albedo": "models/textures/leather_albedo.png",
+      "doubleSided": true,
+      "tint": "#f0d2b8",
+      "normal": "models/textures/leather_normal.png",
+      "metallicRoughness": "models/textures/leather_orm.png",
+      "occlusion": "models/textures/leather_orm.png"
+    },
+    "warhorse.cloth.cream": {
+      "kind": "cloth",
+      "albedo": "models/textures/cloth_cream.png",
+      "doubleSided": true,
+      "normal": "models/textures/cloth_normal.png",
+      "metallicRoughness": "models/textures/cloth_orm.png",
+      "occlusion": "models/textures/cloth_orm.png"
+    },
+    "warhorse.wild.coat.bay": {
+      "albedo": "models/textures/coat_bay.png",
+      "normal": "models/textures/coat_normal.png",
+      "roughness": 0.7,
+      "metallic": 0
+    },
+    "warhorse.wild.hoof.bay": {
+      "albedo": "models/textures/hoof_albedo.png",
+      "tint": "#d8ccc0",
+      "normal": "models/textures/hoof_normal.png",
+      "roughness": 0.72,
+      "metallic": 0
+    },
+    "warhorse.wild.eye.bay": {
+      "albedo": "models/textures/eye_albedo.png",
+      "tint": "#8d7d70",
+      "roughness": 0.06,
+      "metallic": 0
+    },
+    "warhorse.wild.coat.black": {
+      "albedo": "models/textures/coat_black.png",
+      "normal": "models/textures/coat_normal.png",
+      "roughness": 0.7,
+      "metallic": 0
+    },
+    "warhorse.wild.hoof.black": {
+      "albedo": "models/textures/hoof_albedo.png",
+      "tint": "#8a8488",
+      "normal": "models/textures/hoof_normal.png",
+      "roughness": 0.72,
+      "metallic": 0
+    },
+    "warhorse.wild.coat.grey": {
+      "albedo": "models/textures/coat_grey.png",
+      "normal": "models/textures/coat_normal.png",
+      "roughness": 0.7,
+      "metallic": 0
+    },
+    "warhorse.wild.hoof.grey": {
+      "albedo": "models/textures/hoof_albedo.png",
+      "tint": "#b8b2ae",
+      "normal": "models/textures/hoof_normal.png",
+      "roughness": 0.72,
+      "metallic": 0
+    },
+    "warhorse.wild.tuftf.grey": {
+      "kind": "dithered",
+      "albedo": "models/textures/hair_albedo.png",
+      "doubleSided": true,
+      "tint": "#7b7d82",
+      "normal": "models/textures/hair_normal.png",
+      "metallicRoughness": "models/textures/hair_orm.png",
+      "occlusion": "models/textures/hair_orm.png"
+    },
+    "warhorse.wild.coat.chestnut": {
+      "albedo": "models/textures/coat_chestnut.png",
+      "normal": "models/textures/coat_normal.png",
+      "roughness": 0.7,
+      "metallic": 0
+    },
+    "warhorse.wild.hoof.chestnut": {
+      "albedo": "models/textures/hoof_albedo.png",
+      "tint": "#d9c6b0",
+      "normal": "models/textures/hoof_normal.png",
+      "roughness": 0.72,
+      "metallic": 0
+    },
+    "warhorse.wild.tuftf.chestnut": {
+      "kind": "dithered",
+      "albedo": "models/textures/hair_albedo.png",
+      "doubleSided": true,
+      "tint": "#e2d9cc",
+      "normal": "models/textures/hair_normal.png",
+      "metallicRoughness": "models/textures/hair_orm.png",
+      "occlusion": "models/textures/hair_orm.png"
+    },
+    "warhorse.wild.coat.cream": {
+      "albedo": "models/textures/coat_cream.png",
+      "normal": "models/textures/coat_normal.png",
+      "roughness": 0.7,
+      "metallic": 0
+    },
+    "warhorse.wild.hoof.cream": {
+      "albedo": "models/textures/hoof_albedo.png",
+      "tint": "#e6d6c0",
+      "normal": "models/textures/hoof_normal.png",
+      "roughness": 0.72,
+      "metallic": 0
+    },
+    "warhorse.wild.tuftf.cream": {
+      "kind": "dithered",
+      "albedo": "models/textures/hair_albedo.png",
+      "doubleSided": true,
+      "tint": "#ddcfb6",
+      "normal": "models/textures/hair_normal.png",
+      "metallicRoughness": "models/textures/hair_orm.png",
+      "occlusion": "models/textures/hair_orm.png"
+    }
+  }
+}

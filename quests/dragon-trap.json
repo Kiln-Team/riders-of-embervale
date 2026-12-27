@@ -1,0 +1,8 @@
+// What a player has to know to make a Dragon Trap: that there are dragons, and what they smell. The recipe in blocks/dragon-trap.json asks for it, and src/Dragon/Trap/TrapRecipe.cs
+// gives it, to whoever has seen a dragon or holds the head of a Fell Dragon Youngling. Its id follows from the mod's id and this name: never rename it.
+{
+  "format": 1,
+  "knowledge": {
+    "dragon-trap": { "scope": "player" }
+  }
+}

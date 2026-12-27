@@ -1,0 +1,1 @@
+export JOBS=12 PER=${PER:-110000} && rm -rf work/light && mkdir -p work/light && blender -b --factory-startup --python-exit-code 1 --python src/light.py -- work/light d ${VIEWS:-side front34 back34 headthree headside} && blender -b --factory-startup --python-exit-code 1 --python src/draw.py -- work/light/shots.json work/light "$KILN_OUT/r" ref

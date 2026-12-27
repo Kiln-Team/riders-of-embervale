@@ -1,0 +1,37 @@
+// The burning rocks of the dragon's dive, made by art/rocks/wire.py: change it there. Nobody ever builds one and none ever stands in the world: they are here because an effect flies the model of a thing
+// (blocks/dragon.vfx.json, "model": "prop:kiln-warhorse.rock-a"). Without a body. Never change a guid.
+{
+  "format": 1,
+  "templates": {
+    "add": [
+      {
+        "guid": "166a4feb-696b-581a-9d75-2234fdea60bf",
+        "name": "kiln-warhorse.rock-a",
+        "base": "item:Prop_Decoration_T6_Fence_Bamboo_01",
+        "removeComponents": [
+          "AttachToSurface",
+          "AttachToSurfaceIsSleeping",
+          "StaticCollider",
+          "StaticClientCollider"
+        ],
+        "fields": {
+          "ModelResource.model": "6c3ac8e8-bf9a-5ff6-89ad-6c6e7e15673a"
+        }
+      },
+      {
+        "guid": "8ed90b5c-84e9-5f76-a2c5-ebb20ff3c520",
+        "name": "kiln-warhorse.rock-b",
+        "base": "item:Prop_Decoration_T6_Fence_Bamboo_01",
+        "removeComponents": [
+          "AttachToSurface",
+          "AttachToSurfaceIsSleeping",
+          "StaticCollider",
+          "StaticClientCollider"
+        ],
+        "fields": {
+          "ModelResource.model": "3dfe5701-1af2-5d2b-b50d-706a0ac952c8"
+        }
+      }
+    ]
+  }
+}

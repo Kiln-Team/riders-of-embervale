@@ -1,0 +1,53 @@
+{
+  "format": 1,
+  "armour": "t1",
+  "about": "Patched Hide: the horse rides out of the mouth of the beast that hunted it.",
+  "model": {
+    "gltf": "models/armour/t1.glb",
+    "lods": ["models/armour/t1_lod1.glb", "models/armour/t1_lod2.glb", "models/armour/t1_lod3.glb"],
+    "pixelSizes": [0, 0.012, 0.028, 0.065]
+  },
+  "pegasus": {
+    "gltf": "models/armour/t1_pegasus.glb",
+    "lods": ["models/armour/t1_pegasus_lod1.glb", "models/armour/t1_pegasus_lod2.glb", "models/armour/t1_pegasus_lod3.glb"],
+    "pixelSizes": [0, 0.012, 0.028, 0.065]
+  },
+  "materials": {
+    "armour.t1.main": {
+      "kind": "opaque",
+      "albedo": "models/textures/armour/t1_main.png",
+      "normal": "models/textures/armour/t1_main_n.png",
+      "metallicRoughness": "models/textures/armour/t1_main_orm.png",
+      "occlusion": "models/textures/armour/t1_main_orm.png",
+      "doubleSided": true
+    },
+    "armour.t1.soft": {
+      "kind": "dithered",
+      "albedo": "models/textures/armour/t1_soft.png",
+      "normal": "models/textures/armour/t1_soft_n.png",
+      "metallicRoughness": "models/textures/armour/t1_soft_orm.png",
+      "occlusion": "models/textures/armour/t1_soft_orm.png",
+      "doubleSided": true
+    }
+  },
+  "items": [
+    {
+      "key": "t1",
+      "icon": "icons/horse-armor-t1.png",
+      "wears": { "AR_Main": "armour.t1.main", "AR_Soft": "armour.t1.soft" },
+      "name": { "en": "Patched Hide Barding", "de": "Geflickter Rossharnisch", "fr": "Barde de peaux cousues" },
+      "description": {
+        "en": "The hide, jaws and tusks of the beast that hunted your mount, sewn and lashed together by the fire. Now your mount looks out of its mouth.",
+        "de": "Fell, Kiefer und Hauer des Untiers, das dein Reittier jagte, am Feuer zusammengenäht und festgezurrt. Jetzt schaut dein Reittier aus seinem Maul.",
+        "fr": "La peau, les mâchoires et les défenses de la bête qui chassait votre monture, cousues et liées au coin du feu. À présent, c'est votre monture qui regarde par sa gueule."
+      },
+      "hit": 1.18,
+      "recipe": {
+        "station": "0x41bf48ce",
+        "menuGroup": "0x41bf48ce/b50bb867-6d23-4d69-8c51-9e61212e2aec",
+        "needs": { "Material_T1_Animal_Fur": 8, "Material_T1_String": 8, "Material_T1_Torn_Cloth": 6, "Material_T1_Metal_Scraps": 4 }
+      }
+    }
+  ],
+  "credits": "own work, no third-party files"
+}

@@ -1,0 +1,12 @@
+{
+  "format": 1,
+  "comment": "The horse's body goes along the ground, uphill and downhill, by the game's own SlopeAlignment, as its wild cats and birds do, and its hooves stand on it by the game's own foot solver (GenericFeetIKComponent), as those of its big constructs do. The creature the horse is made from (Enemy_Vukah_Melee) hasn't got these components, and a horse's own template doesn't exist yet when Kiln writes these patches. So the Vukah gets them, empty: all shares are 0 and no solver is named, and it stands and walks as ever. Kiln then makes the horses out of it, and their numbers are in blocks/creatures.json, ai.tune.",
+  "resourcePatches": {
+    "slope-alignment": {
+      "format": 1,
+      "resource": "d5d05217-52dc-467a-9192-26b4f661d8d9",
+      "type": "keen::ecs::TemplateResource",
+      "addComponents": ["SlopeAlignment", "GenericFeetIKComponent"]
+    }
+  }
+}

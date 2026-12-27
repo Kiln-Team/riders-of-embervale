@@ -1,0 +1,173 @@
+{
+  "format": 1,
+  "comment": "Made by art/kit/game.py from mounts/drafts/turtle.json: change it there and run it again.",
+  "animations": {
+    "turtle-moves": {
+      "clips": "models/mounts/turtle/turtle-clips.glb",
+      "skeleton": "turtle",
+      "retarget": {},
+      "idle": {"clip": "idle", "blendIn": 0.35},
+      "idleCombat": {"clip": "alert", "blendIn": 0.35},
+      "fall": {"clip": "fall", "loop": true, "blendIn": 0.2},
+      "dead": {"clip": "death", "blendIn": 0.1},
+      "hit": "hit",
+      "stagger": {"clip": "hit", "blendIn": 0.06},
+      "walk": {
+        "blend": {
+          "input": "moveDirection",
+          "clips": {
+            "-180": "walk_back",
+            "-135": "strafe_back_right",
+            "-90": "strafe_right",
+            "-45": "strafe_fore_right",
+            "-22": {
+              "blend": {
+                "input": "turn",
+                "circular": false,
+                "smoothing": -1,
+                "clips": {"-1": "walk_left", "0": {"blend": {"input": "slope", "circular": false, "smoothing": -1, "clips": {"-1": "walk_down", "0": "walk", "1": "walk_up"}}}, "1": "walk_right"}
+              }
+            },
+            "22": {
+              "blend": {
+                "input": "turn",
+                "circular": false,
+                "smoothing": -1,
+                "clips": {"-1": "walk_left", "0": {"blend": {"input": "slope", "circular": false, "smoothing": -1, "clips": {"-1": "walk_down", "0": "walk", "1": "walk_up"}}}, "1": "walk_right"}
+              }
+            },
+            "45": "strafe_fore_left",
+            "90": "strafe_left",
+            "135": "strafe_back_left",
+            "180": "walk_back"
+          },
+          "circular": true
+        },
+        "blendIn": 0.4
+      },
+      "run": {
+        "blend": {
+          "input": "turn",
+          "circular": false,
+          "smoothing": -1,
+          "clips": {"-1": "trot_left", "0": {"blend": {"input": "slope", "circular": false, "smoothing": -1, "clips": {"-1": "trot_down", "0": "trot", "1": "trot_up"}}}, "1": "trot_right"}
+        },
+        "blendIn": 0.3
+      },
+      "sprint": {
+        "blend": {
+          "input": "turn",
+          "circular": false,
+          "smoothing": -1,
+          "clips": {"-1": "trot_left", "0": {"blend": {"input": "slope", "circular": false, "smoothing": -1, "clips": {"-1": "trot_down", "0": "trot", "1": "trot_up"}}}, "1": "trot_right"}
+        },
+        "blendIn": 0.3
+      },
+      "states": {
+        "trot": {
+          "blend": {
+            "input": "turn",
+            "circular": false,
+            "smoothing": -1,
+            "clips": {"-1": "trot_left", "0": {"blend": {"input": "slope", "circular": false, "smoothing": -1, "clips": {"-1": "trot_down", "0": "trot", "1": "trot_up"}}}, "1": "trot_right"}
+          },
+          "loop": true,
+          "blendIn": 0.3
+        },
+        "canter_off": {
+          "blend": {
+            "input": "turn",
+            "circular": false,
+            "smoothing": -1,
+            "clips": {"-1": "trot_left", "0": {"blend": {"input": "slope", "circular": false, "smoothing": -1, "clips": {"-1": "trot_down", "0": "trot", "1": "trot_up"}}}, "1": "trot_right"}
+          },
+          "loop": true,
+          "blendIn": 0.3
+        },
+        "gallop_off": {
+          "blend": {
+            "input": "turn",
+            "circular": false,
+            "smoothing": -1,
+            "clips": {"-1": "trot_left", "0": {"blend": {"input": "slope", "circular": false, "smoothing": -1, "clips": {"-1": "trot_down", "0": "trot", "1": "trot_up"}}}, "1": "trot_right"}
+          },
+          "loop": true,
+          "blendIn": 0.3
+        },
+        "turn_left": {"blend": {"input": "turn", "clips": {"-1": "turn_left", "-0.2": "turn_left_slow"}, "circular": false}, "loop": true, "blendIn": 0.25},
+        "turn_right": {"blend": {"input": "turn", "clips": {"0.2": "turn_right_slow", "1": "turn_right"}, "circular": false}, "loop": true, "blendIn": 0.25},
+        "jump": {"clip": "jump", "loop": false, "blendIn": 0.12, "then": "jump_air"},
+        "jump_air": {"clip": "fall", "loop": true, "blendIn": 0.2},
+        "land": {"clip": "land", "loop": false, "blendIn": 0.08},
+        "leap": {"blend": {"input": "turn", "clips": {"-1": "leap_left", "0": "leap", "1": "leap_right"}, "circular": false}, "loop": false, "blendIn": 0.12, "then": "leap_air"},
+        "leap_air": {"clip": "fall", "loop": true, "blendIn": 0.2},
+        "land_run": {
+          "blend": {
+            "input": "turn",
+            "circular": false,
+            "smoothing": -1,
+            "clips": {
+              "-1": "land_run_left",
+              "0": {"blend": {"input": "0x251ea4f4", "clips": {"1.728": "land_run", "2.4": "land_run", "3.4": "land_run_fast"}, "circular": false, "smoothing": -1}},
+              "1": "land_run_right"
+            }
+          },
+          "loop": false,
+          "blendIn": 0.1
+        },
+        "land_run_off": {"loop": false, "blendIn": 0.1, "clip": "land_run"},
+        "stop": {"clip": "stop", "loop": false, "blendIn": 0.14},
+        "stop_short": {"clip": "stop", "loop": false, "blendIn": 0.14},
+        "alert": {"clip": "alert", "loop": true, "blendIn": 0.35},
+        "idle_winded": {"clip": "idle_winded", "loop": true, "blendIn": 0.4},
+        "idle_look": {"clip": "idle_look", "loop": false, "blendIn": 0.3},
+        "wade": {"loop": true, "blendIn": 0.6, "clip": "walk"},
+        "swim": {"blend": {"input": "turn", "clips": {"-1": "swim_left", "0": "swim", "1": "swim_right"}, "circular": false}, "loop": true, "blendIn": 0.45},
+        "tread": {"clip": "tread", "loop": true, "blendIn": 0.45},
+        "rest": {"clip": "idle", "loop": true, "blendIn": 0.8, "blendCurve": "SmoothStep"},
+        "goes": {
+          "blend": {
+            "input": "gait",
+            "circular": false,
+            "smoothing": 0.2,
+            "clips": {
+              "0": {
+                "blend": {
+                  "input": "turn",
+                  "circular": false,
+                  "smoothing": -1,
+                  "clips": {"-1": "walk_left", "0": {"blend": {"input": "slope", "circular": false, "smoothing": -1, "clips": {"-1": "walk_down", "0": "walk", "1": "walk_up"}}}, "1": "walk_right"}
+                }
+              },
+              "30": {
+                "blend": {
+                  "input": "turn",
+                  "circular": false,
+                  "smoothing": -1,
+                  "clips": {"-1": "trot_left", "0": {"blend": {"input": "slope", "circular": false, "smoothing": -1, "clips": {"-1": "trot_down", "0": "trot", "1": "trot_up"}}}, "1": "trot_right"}
+                }
+              }
+            }
+          },
+          "loop": true,
+          "blendIn": 0.4
+        },
+        "swim_fast": {"blend": {"input": "turn", "circular": false, "smoothing": -1, "clips": {"-1": "swim_fast_left", "0": "swim_fast", "1": "swim_fast_right"}}, "loop": true, "blendIn": 0.3},
+        "shell_in": {"clip": "shell_in", "loop": false, "blendIn": 0.12},
+        "shell": {"clip": "shell", "loop": true, "blendIn": 0.1},
+        "shell_hit": {"clip": "shell_hit", "loop": false, "blendIn": 0.05},
+        "shell_out": {"clip": "shell_out", "loop": false, "blendIn": 0.1},
+        "shell_water_in": {"clip": "shell_water_in", "loop": false, "blendIn": 0.12},
+        "shell_water": {"clip": "shell_water", "loop": true, "blendIn": 0.1},
+        "shell_water_hit": {"clip": "shell_water_hit", "loop": false, "blendIn": 0.05},
+        "shell_water_out": {"clip": "shell_water_out", "loop": false, "blendIn": 0.1},
+        "doze": {"clip": "doze", "loop": true, "blendIn": 0.5},
+        "doze_eat": {"clip": "doze_eat", "loop": false, "blendIn": 0.3},
+        "doze_peek": {"clip": "doze_peek", "loop": false, "blendIn": 0.3},
+        "wake": {"clip": "wake", "loop": false, "blendIn": 0.3},
+        "trust": {"clip": "trust", "loop": false, "blendIn": 0.4}
+      },
+      "gaits": [{"state": "Walk", "enterAt": 0.25, "leaveBelow": 0.15}, {"state": "trot", "enterAt": 1.7, "leaveBelow": 1.35}]
+    }
+  }
+}

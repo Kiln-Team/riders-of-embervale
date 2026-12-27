@@ -1,0 +1,64 @@
+{
+  "format": 1,
+  "comment": "Made by art/kit/blocks.py from mounts/scorpion.json: change it there and run it again.",
+  "bodies": {
+    "scorpion-body": {
+      "model": "models/mounts/scorpion/scorpion.glb",
+      "slots": {
+        "Head": "head",
+        "Pelvis": "pelvis",
+        "Chest": "spine_005",
+        "FootL": "leg1_4_L",
+        "FootR": "leg1_4_R",
+        "FootRL": "leg2_4_L",
+        "FootRR": "leg2_4_R",
+        "Generic00": "seat",
+        "Generic01": "head",
+        "Generic06": "leg3_4_L",
+        "Generic08": "leg3_4_R",
+        "Generic10": "leg4_4_L",
+        "Generic12": "leg4_4_R",
+        "Generic19": "sting"
+      },
+      "size": {
+        "radius": 0.8,
+        "height": 1.05
+      },
+      "colliders": [
+        {
+          "shape": "capsule",
+          "radius": 1.0,
+          "height": 2.0
+        },
+        {
+          "shape": "capsule",
+          "radius": 0.8,
+          "height": 1.6
+        }
+      ],
+      "attachmentPoints": [
+        {
+          "name": "saddle",
+          "slot": "Generic00",
+          "offset": [
+            0,
+            0.1,
+            0
+          ]
+        }
+      ],
+      "visualBounds": {
+        "min": [
+          -2.1,
+          -0.25,
+          -4.45
+        ],
+        "max": [
+          2.1,
+          4.15,
+          3.6
+        ]
+      }
+    }
+  }
+}

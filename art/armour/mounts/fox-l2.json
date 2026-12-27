@@ -1,0 +1,54 @@
+{
+  "format": 1,
+  "armour": "l2",
+  "mount": "fox",
+  "about": "The arch-mage counted its tails and found eight missing. So he drew them in light: they spring from a broken clasp at the root of the brush and swing a moment after the real one. The armor of dark crystal was smashed long ago and stays together only because a spell insists on it.",
+  "model": {
+    "gltf": "models/mounts/fox/armour/l2.glb",
+    "lods": [
+      "models/mounts/fox/armour/l2_lod1.glb",
+      "models/mounts/fox/armour/l2_lod2.glb",
+      "models/mounts/fox/armour/l2_lod3.glb"
+    ],
+    "pixelSizes": [
+      0,
+      0.012,
+      0.028,
+      0.065
+    ]
+  },
+  "materials": {
+    "fox.armour.l2": {
+      "kind": "opaque",
+      "albedo": "models/textures/fox/armour_l2_albedo.png",
+      "normal": "models/textures/fox/armour_l2_normal.png",
+      "metallicRoughness": "models/textures/fox/armour_l2_orm.png",
+      "occlusion": "models/textures/fox/armour_l2_orm.png",
+      "emissive": {
+        "map": "models/textures/fox/armour_l2_glow.png",
+        "strength": 1.7,
+        "exposure": 0.75
+      },
+      "doubleSided": true
+    },
+    "fox.armour.l2.soft": {
+      "kind": "dithered",
+      "albedo": "models/textures/fox/armour_l2_soft.png",
+      "emissive": {
+        "map": "models/textures/fox/armour_l2_soft_glow.png",
+        "strength": 1.4,
+        "exposure": 0.75
+      },
+      "roughness": 0.9,
+      "doubleSided": true
+    }
+  },
+  "wears": {
+    "armour": "fox.armour.l2",
+    "armour_soft": "fox.armour.l2.soft"
+  },
+  "coats": [
+    "red",
+    "arctic"
+  ]
+}

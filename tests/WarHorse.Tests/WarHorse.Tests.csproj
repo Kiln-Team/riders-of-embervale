@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- War Horse's offline tests: Kiln.TestKit runs the mod with no game (docs/kiln/modding/unit-tests.md).
+         dotnet test tests/WarHorse.Tests -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <NoWarn>$(NoWarn);KILNX038</NoWarn>
+    <LangVersion>latest</LangVersion>
+    <OutputType>Exe</OutputType>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+    <InvariantGlobalization>true</InvariantGlobalization>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Kiln.TestKit" Version="0.2.0-dev.33.32" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.14.1" />
+    <PackageReference Include="xunit.v3" Version="3.1.0" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="3.1.4" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../WarHorse.csproj" />
+    <!-- The lab probe reaches into the mod by name. A test holds the names. -->
+    <Compile Include="../../lab/WarHorseLab/Reach.cs" Link="Reach.cs" />
+  </ItemGroup>
+</Project>

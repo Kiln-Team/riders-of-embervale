@@ -1,0 +1,31 @@
+{
+  "format": 1,
+  "comment": "The crocodile's materials. The parts and their pictures are made by art/kit/model/build.py out of art/croc/model.py, the saddle's by art/croc/tack.py. One coat, croc-swamp in mounts/drafts/croc.code.json.",
+  "materials": {
+    "croc.hide": {
+      "albedo": "models/textures/croc/hide_albedo.png",
+      "normal": "models/textures/croc/hide_normal.png",
+      "metallicRoughness": "models/textures/croc/hide_orm.png",
+      "occlusion": "models/textures/croc/hide_orm.png"
+    },
+    "croc.head": {
+      "albedo": "models/textures/croc/head_albedo.png",
+      "normal": "models/textures/croc/head_normal.png",
+      "metallicRoughness": "models/textures/croc/head_orm.png",
+      "occlusion": "models/textures/croc/head_orm.png"
+    },
+    "croc.wood": {
+      "albedo": "models/textures/croc/wood_albedo.png",
+      "normal": "models/textures/croc/wood_normal.png",
+      "metallicRoughness": "models/textures/croc/wood_orm.png",
+      "occlusion": "models/textures/croc/wood_orm.png"
+    },
+    "croc.leather": {
+      "albedo": "models/textures/croc/leather_albedo.png",
+      "doubleSided": true,
+      "normal": "models/textures/croc/leather_normal.png",
+      "metallicRoughness": "models/textures/croc/leather_orm.png",
+      "occlusion": "models/textures/croc/leather_orm.png"
+    }
+  }
+}

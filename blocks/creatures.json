@@ -1,0 +1,510 @@
+{
+  "format": 1,
+  "comment": "The war horse as a creature: one block for each livery. They differ only in the model their body wears (ModelResource.model); a test holds the rest equal. The pets on them are made in src/HorseKinds.cs, from the server's settings.",
+  "creatures": {
+    "war-horse": {
+      "name": "War Horse",
+      "body": "warhorse-body",
+      "animation": "warhorse-moves",
+      "ai": {
+        "like": "vukah",
+        "faction": "PlayerAlly",
+        "sight": 95,
+        "nightSight": 1,
+        "sightAngle": 180,
+        "aggro": 4,
+        "hears": false,
+        "returnsHome": false,
+        "callsForHelp": false,
+        "disable": "Roaming, RunAround, Prowl, Patrol, Investigate, Circling, SearchForCover, MoveToMarker, Interact, TriggerAlarm, Awareness",
+        "tune": {
+          "ModelResource.model": "96d2b6e6-3c1f-5723-af60-61b8f8eaa148",
+          "enabledFeatures": "69674",
+          "pushBackScale": "0",
+          "combatCommitmentSetup.checks.lineOfSight": "false",
+          "combatCommitmentSetup.loss.outOfSight": "0",
+          "Movement.dataStorage[3]": "2.4",
+          "Movement.dataStorage[4]": "7.5",
+          "Movement.dataStorage[5]": "12.0",
+          "Locomotion.accelerationConfig.maxWalkAcceleration": "60",
+          "Locomotion.accelerationConfig.maxRunAcceleration": "60",
+          "Locomotion.accelerationConfig.maxSprintAcceleration": "60",
+          "ClientLocomotion.runSpeed": "4.0",
+          "ClientLocomotion.sprintSpeed": "8.8",
+          "GenericFeetIKComponent.genericAnimationNodeId.value": "947019889",
+          "GenericFeetIKComponent.numGenericFeetIKCount": "4",
+          "AnimationGraphComponent2.hasPostProcessGraph": "true",
+          "ServerAnimationGraphComponent2.hasPostProcessGraph": "true",
+          "SlopeAlignment.isEnabled": "true",
+          "SlopeAlignment.defaultLongitudinalFactor": "0.8",
+          "SlopeAlignment.defaultLateralFactor": "0.25",
+          "SlopeAlignment.currentLongitudinalFactor": "0.8",
+          "SlopeAlignment.currentLateralFactor": "0.25",
+          "MovementColliderConfig.maxStepHeightVoxels": "0.85",
+          "MovementColliderConfig.maxStepHeightProps": "0.55",
+          "MovementColliderConfig.width": "1.0",
+          "MovementColliderConfig.height": "1.0",
+          "Locomotion.waterConfig.minDiveWaterDepth": "1000",
+          "Locomotion.waterConfig.minSwimWaterDepth": "1.85",
+          "Locomotion.waterConfig.swimAcceleration": "6",
+          "Locomotion.waterConfig.swimDeceleration": "6",
+          "Locomotion.waterConfig.swimIdleAnimation": "60627da8-f4ee-580b-ab59-b68253928973",
+          "Locomotion.waterConfig.swimMoveAnimation": "b0a9d113-6a66-5c63-9c71-c46d073dc996",
+          "Locomotion.waterConfig.swimSprintAnimation": "b0a9d113-6a66-5c63-9c71-c46d073dc996",
+          "PathWalker.horizontalRadius": "0",
+          "PathWalker.height": "2.0",
+          "combatSetup.preferedDistance": "2.2",
+          "combatSetup.preferedDistanceVariation": "0.4",
+          "combatSetup.preferedDistanceEngaged": "2.0",
+          "combatSetup.preferedDistanceEngagedVariation": "0.4",
+          "combatSetup.runStartDistance": "5.0",
+          "ColliderResourceComponent.colliders[*].dataArray[SphereColliderData#0].shape.radius": "0.9",
+          "ColliderResourceComponent.colliders[*].dataArray[SphereColliderData#0].offset.z": "0.0"
+        }
+      },
+      "behaviour": {
+        "attacks": [
+          {
+            "name": "rearing-strike",
+            "plays": "rear",
+            "range": 2.8,
+            "hitAt": 1.5,
+            "cooldown": 4,
+            "angle": 220,
+            "onHit": [
+              {
+                "damage": {
+                  "blunt": 45
+                },
+                "knockback": "big"
+              }
+            ]
+          }
+        ]
+      },
+      "stats": {
+        "level": 12
+      }
+    },
+    "war-horse-black": {
+      "name": "War Horse",
+      "body": "warhorse-body",
+      "animation": "warhorse-moves",
+      "ai": {
+        "like": "vukah",
+        "faction": "PlayerAlly",
+        "sight": 95,
+        "nightSight": 1,
+        "sightAngle": 180,
+        "aggro": 4,
+        "hears": false,
+        "returnsHome": false,
+        "callsForHelp": false,
+        "disable": "Roaming, RunAround, Prowl, Patrol, Investigate, Circling, SearchForCover, MoveToMarker, Interact, TriggerAlarm, Awareness",
+        "tune": {
+          "ModelResource.model": "a2ddca46-b04d-599d-be3a-35d8c7e3398a",
+          "enabledFeatures": "69674",
+          "pushBackScale": "0",
+          "combatCommitmentSetup.checks.lineOfSight": "false",
+          "combatCommitmentSetup.loss.outOfSight": "0",
+          "Movement.dataStorage[3]": "2.4",
+          "Movement.dataStorage[4]": "7.5",
+          "Movement.dataStorage[5]": "12.0",
+          "Locomotion.accelerationConfig.maxWalkAcceleration": "60",
+          "Locomotion.accelerationConfig.maxRunAcceleration": "60",
+          "Locomotion.accelerationConfig.maxSprintAcceleration": "60",
+          "ClientLocomotion.runSpeed": "4.0",
+          "ClientLocomotion.sprintSpeed": "8.8",
+          "GenericFeetIKComponent.genericAnimationNodeId.value": "947019889",
+          "GenericFeetIKComponent.numGenericFeetIKCount": "4",
+          "AnimationGraphComponent2.hasPostProcessGraph": "true",
+          "ServerAnimationGraphComponent2.hasPostProcessGraph": "true",
+          "SlopeAlignment.isEnabled": "true",
+          "SlopeAlignment.defaultLongitudinalFactor": "0.8",
+          "SlopeAlignment.defaultLateralFactor": "0.25",
+          "SlopeAlignment.currentLongitudinalFactor": "0.8",
+          "SlopeAlignment.currentLateralFactor": "0.25",
+          "MovementColliderConfig.maxStepHeightVoxels": "0.85",
+          "MovementColliderConfig.maxStepHeightProps": "0.55",
+          "MovementColliderConfig.width": "1.0",
+          "MovementColliderConfig.height": "1.0",
+          "Locomotion.waterConfig.minDiveWaterDepth": "1000",
+          "Locomotion.waterConfig.minSwimWaterDepth": "1.85",
+          "Locomotion.waterConfig.swimAcceleration": "6",
+          "Locomotion.waterConfig.swimDeceleration": "6",
+          "Locomotion.waterConfig.swimIdleAnimation": "60627da8-f4ee-580b-ab59-b68253928973",
+          "Locomotion.waterConfig.swimMoveAnimation": "b0a9d113-6a66-5c63-9c71-c46d073dc996",
+          "Locomotion.waterConfig.swimSprintAnimation": "b0a9d113-6a66-5c63-9c71-c46d073dc996",
+          "PathWalker.horizontalRadius": "0",
+          "PathWalker.height": "2.0",
+          "combatSetup.preferedDistance": "2.2",
+          "combatSetup.preferedDistanceVariation": "0.4",
+          "combatSetup.preferedDistanceEngaged": "2.0",
+          "combatSetup.preferedDistanceEngagedVariation": "0.4",
+          "combatSetup.runStartDistance": "5.0",
+          "ColliderResourceComponent.colliders[*].dataArray[SphereColliderData#0].shape.radius": "0.9",
+          "ColliderResourceComponent.colliders[*].dataArray[SphereColliderData#0].offset.z": "0.0"
+        }
+      },
+      "behaviour": {
+        "attacks": [
+          {
+            "name": "rearing-strike",
+            "plays": "rear",
+            "range": 2.8,
+            "hitAt": 1.5,
+            "cooldown": 4,
+            "angle": 220,
+            "onHit": [
+              {
+                "damage": {
+                  "blunt": 45
+                },
+                "knockback": "big"
+              }
+            ]
+          }
+        ]
+      },
+      "stats": {
+        "level": 12
+      }
+    },
+    "war-horse-grey": {
+      "name": "War Horse",
+      "body": "warhorse-body",
+      "animation": "warhorse-moves",
+      "ai": {
+        "like": "vukah",
+        "faction": "PlayerAlly",
+        "sight": 95,
+        "nightSight": 1,
+        "sightAngle": 180,
+        "aggro": 4,
+        "hears": false,
+        "returnsHome": false,
+        "callsForHelp": false,
+        "disable": "Roaming, RunAround, Prowl, Patrol, Investigate, Circling, SearchForCover, MoveToMarker, Interact, TriggerAlarm, Awareness",
+        "tune": {
+          "ModelResource.model": "809e262c-0fd5-5a68-8123-0a1a6c35cfc8",
+          "enabledFeatures": "69674",
+          "pushBackScale": "0",
+          "combatCommitmentSetup.checks.lineOfSight": "false",
+          "combatCommitmentSetup.loss.outOfSight": "0",
+          "Movement.dataStorage[3]": "2.4",
+          "Movement.dataStorage[4]": "7.5",
+          "Movement.dataStorage[5]": "12.0",
+          "Locomotion.accelerationConfig.maxWalkAcceleration": "60",
+          "Locomotion.accelerationConfig.maxRunAcceleration": "60",
+          "Locomotion.accelerationConfig.maxSprintAcceleration": "60",
+          "ClientLocomotion.runSpeed": "4.0",
+          "ClientLocomotion.sprintSpeed": "8.8",
+          "GenericFeetIKComponent.genericAnimationNodeId.value": "947019889",
+          "GenericFeetIKComponent.numGenericFeetIKCount": "4",
+          "AnimationGraphComponent2.hasPostProcessGraph": "true",
+          "ServerAnimationGraphComponent2.hasPostProcessGraph": "true",
+          "SlopeAlignment.isEnabled": "true",
+          "SlopeAlignment.defaultLongitudinalFactor": "0.8",
+          "SlopeAlignment.defaultLateralFactor": "0.25",
+          "SlopeAlignment.currentLongitudinalFactor": "0.8",
+          "SlopeAlignment.currentLateralFactor": "0.25",
+          "MovementColliderConfig.maxStepHeightVoxels": "0.85",
+          "MovementColliderConfig.maxStepHeightProps": "0.55",
+          "MovementColliderConfig.width": "1.0",
+          "MovementColliderConfig.height": "1.0",
+          "Locomotion.waterConfig.minDiveWaterDepth": "1000",
+          "Locomotion.waterConfig.minSwimWaterDepth": "1.85",
+          "Locomotion.waterConfig.swimAcceleration": "6",
+          "Locomotion.waterConfig.swimDeceleration": "6",
+          "Locomotion.waterConfig.swimIdleAnimation": "60627da8-f4ee-580b-ab59-b68253928973",
+          "Locomotion.waterConfig.swimMoveAnimation": "b0a9d113-6a66-5c63-9c71-c46d073dc996",
+          "Locomotion.waterConfig.swimSprintAnimation": "b0a9d113-6a66-5c63-9c71-c46d073dc996",
+          "PathWalker.horizontalRadius": "0",
+          "PathWalker.height": "2.0",
+          "combatSetup.preferedDistance": "2.2",
+          "combatSetup.preferedDistanceVariation": "0.4",
+          "combatSetup.preferedDistanceEngaged": "2.0",
+          "combatSetup.preferedDistanceEngagedVariation": "0.4",
+          "combatSetup.runStartDistance": "5.0",
+          "ColliderResourceComponent.colliders[*].dataArray[SphereColliderData#0].shape.radius": "0.9",
+          "ColliderResourceComponent.colliders[*].dataArray[SphereColliderData#0].offset.z": "0.0"
+        }
+      },
+      "behaviour": {
+        "attacks": [
+          {
+            "name": "rearing-strike",
+            "plays": "rear",
+            "range": 2.8,
+            "hitAt": 1.5,
+            "cooldown": 4,
+            "angle": 220,
+            "onHit": [
+              {
+                "damage": {
+                  "blunt": 45
+                },
+                "knockback": "big"
+              }
+            ]
+          }
+        ]
+      },
+      "stats": {
+        "level": 12
+      }
+    },
+    "war-horse-chestnut": {
+      "name": "War Horse",
+      "body": "warhorse-body",
+      "animation": "warhorse-moves",
+      "ai": {
+        "like": "vukah",
+        "faction": "PlayerAlly",
+        "sight": 95,
+        "nightSight": 1,
+        "sightAngle": 180,
+        "aggro": 4,
+        "hears": false,
+        "returnsHome": false,
+        "callsForHelp": false,
+        "disable": "Roaming, RunAround, Prowl, Patrol, Investigate, Circling, SearchForCover, MoveToMarker, Interact, TriggerAlarm, Awareness",
+        "tune": {
+          "ModelResource.model": "06a3fbe9-a5bd-56da-a8d4-fcf1e64b3fe7",
+          "enabledFeatures": "69674",
+          "pushBackScale": "0",
+          "combatCommitmentSetup.checks.lineOfSight": "false",
+          "combatCommitmentSetup.loss.outOfSight": "0",
+          "Movement.dataStorage[3]": "2.4",
+          "Movement.dataStorage[4]": "7.5",
+          "Movement.dataStorage[5]": "12.0",
+          "Locomotion.accelerationConfig.maxWalkAcceleration": "60",
+          "Locomotion.accelerationConfig.maxRunAcceleration": "60",
+          "Locomotion.accelerationConfig.maxSprintAcceleration": "60",
+          "ClientLocomotion.runSpeed": "4.0",
+          "ClientLocomotion.sprintSpeed": "8.8",
+          "GenericFeetIKComponent.genericAnimationNodeId.value": "947019889",
+          "GenericFeetIKComponent.numGenericFeetIKCount": "4",
+          "AnimationGraphComponent2.hasPostProcessGraph": "true",
+          "ServerAnimationGraphComponent2.hasPostProcessGraph": "true",
+          "SlopeAlignment.isEnabled": "true",
+          "SlopeAlignment.defaultLongitudinalFactor": "0.8",
+          "SlopeAlignment.defaultLateralFactor": "0.25",
+          "SlopeAlignment.currentLongitudinalFactor": "0.8",
+          "SlopeAlignment.currentLateralFactor": "0.25",
+          "MovementColliderConfig.maxStepHeightVoxels": "0.85",
+          "MovementColliderConfig.maxStepHeightProps": "0.55",
+          "MovementColliderConfig.width": "1.0",
+          "MovementColliderConfig.height": "1.0",
+          "Locomotion.waterConfig.minDiveWaterDepth": "1000",
+          "Locomotion.waterConfig.minSwimWaterDepth": "1.85",
+          "Locomotion.waterConfig.swimAcceleration": "6",
+          "Locomotion.waterConfig.swimDeceleration": "6",
+          "Locomotion.waterConfig.swimIdleAnimation": "60627da8-f4ee-580b-ab59-b68253928973",
+          "Locomotion.waterConfig.swimMoveAnimation": "b0a9d113-6a66-5c63-9c71-c46d073dc996",
+          "Locomotion.waterConfig.swimSprintAnimation": "b0a9d113-6a66-5c63-9c71-c46d073dc996",
+          "PathWalker.horizontalRadius": "0",
+          "PathWalker.height": "2.0",
+          "combatSetup.preferedDistance": "2.2",
+          "combatSetup.preferedDistanceVariation": "0.4",
+          "combatSetup.preferedDistanceEngaged": "2.0",
+          "combatSetup.preferedDistanceEngagedVariation": "0.4",
+          "combatSetup.runStartDistance": "5.0",
+          "ColliderResourceComponent.colliders[*].dataArray[SphereColliderData#0].shape.radius": "0.9",
+          "ColliderResourceComponent.colliders[*].dataArray[SphereColliderData#0].offset.z": "0.0"
+        }
+      },
+      "behaviour": {
+        "attacks": [
+          {
+            "name": "rearing-strike",
+            "plays": "rear",
+            "range": 2.8,
+            "hitAt": 1.5,
+            "cooldown": 4,
+            "angle": 220,
+            "onHit": [
+              {
+                "damage": {
+                  "blunt": 45
+                },
+                "knockback": "big"
+              }
+            ]
+          }
+        ]
+      },
+      "stats": {
+        "level": 12
+      }
+    },
+    "war-horse-cream": {
+      "name": "War Horse",
+      "body": "warhorse-body",
+      "animation": "warhorse-moves",
+      "ai": {
+        "like": "vukah",
+        "faction": "PlayerAlly",
+        "sight": 95,
+        "nightSight": 1,
+        "sightAngle": 180,
+        "aggro": 4,
+        "hears": false,
+        "returnsHome": false,
+        "callsForHelp": false,
+        "disable": "Roaming, RunAround, Prowl, Patrol, Investigate, Circling, SearchForCover, MoveToMarker, Interact, TriggerAlarm, Awareness",
+        "tune": {
+          "ModelResource.model": "7729cf2e-039e-5e18-8abc-c344ac24d6a0",
+          "enabledFeatures": "69674",
+          "pushBackScale": "0",
+          "combatCommitmentSetup.checks.lineOfSight": "false",
+          "combatCommitmentSetup.loss.outOfSight": "0",
+          "Movement.dataStorage[3]": "2.4",
+          "Movement.dataStorage[4]": "7.5",
+          "Movement.dataStorage[5]": "12.0",
+          "Locomotion.accelerationConfig.maxWalkAcceleration": "60",
+          "Locomotion.accelerationConfig.maxRunAcceleration": "60",
+          "Locomotion.accelerationConfig.maxSprintAcceleration": "60",
+          "ClientLocomotion.runSpeed": "4.0",
+          "ClientLocomotion.sprintSpeed": "8.8",
+          "GenericFeetIKComponent.genericAnimationNodeId.value": "947019889",
+          "GenericFeetIKComponent.numGenericFeetIKCount": "4",
+          "AnimationGraphComponent2.hasPostProcessGraph": "true",
+          "ServerAnimationGraphComponent2.hasPostProcessGraph": "true",
+          "SlopeAlignment.isEnabled": "true",
+          "SlopeAlignment.defaultLongitudinalFactor": "0.8",
+          "SlopeAlignment.defaultLateralFactor": "0.25",
+          "SlopeAlignment.currentLongitudinalFactor": "0.8",
+          "SlopeAlignment.currentLateralFactor": "0.25",
+          "MovementColliderConfig.maxStepHeightVoxels": "0.85",
+          "MovementColliderConfig.maxStepHeightProps": "0.55",
+          "MovementColliderConfig.width": "1.0",
+          "MovementColliderConfig.height": "1.0",
+          "Locomotion.waterConfig.minDiveWaterDepth": "1000",
+          "Locomotion.waterConfig.minSwimWaterDepth": "1.85",
+          "Locomotion.waterConfig.swimAcceleration": "6",
+          "Locomotion.waterConfig.swimDeceleration": "6",
+          "Locomotion.waterConfig.swimIdleAnimation": "60627da8-f4ee-580b-ab59-b68253928973",
+          "Locomotion.waterConfig.swimMoveAnimation": "b0a9d113-6a66-5c63-9c71-c46d073dc996",
+          "Locomotion.waterConfig.swimSprintAnimation": "b0a9d113-6a66-5c63-9c71-c46d073dc996",
+          "PathWalker.horizontalRadius": "0",
+          "PathWalker.height": "2.0",
+          "combatSetup.preferedDistance": "2.2",
+          "combatSetup.preferedDistanceVariation": "0.4",
+          "combatSetup.preferedDistanceEngaged": "2.0",
+          "combatSetup.preferedDistanceEngagedVariation": "0.4",
+          "combatSetup.runStartDistance": "5.0",
+          "ColliderResourceComponent.colliders[*].dataArray[SphereColliderData#0].shape.radius": "0.9",
+          "ColliderResourceComponent.colliders[*].dataArray[SphereColliderData#0].offset.z": "0.0"
+        }
+      },
+      "behaviour": {
+        "attacks": [
+          {
+            "name": "rearing-strike",
+            "plays": "rear",
+            "range": 2.8,
+            "hitAt": 1.5,
+            "cooldown": 4,
+            "angle": 220,
+            "onHit": [
+              {
+                "damage": {
+                  "blunt": 45
+                },
+                "knockback": "big"
+              }
+            ]
+          }
+        ]
+      },
+      "stats": {
+        "level": 12
+      }
+    },
+    "war-horse-pegasus": {
+      "name": "War Horse",
+      "body": "pegasus-body",
+      "animation": "pegasus-moves",
+      "ai": {
+        "like": "vukah",
+        "faction": "PlayerAlly",
+        "sight": 95,
+        "nightSight": 1,
+        "sightAngle": 180,
+        "aggro": 4,
+        "hears": false,
+        "returnsHome": false,
+        "callsForHelp": false,
+        "disable": "Roaming, RunAround, Prowl, Patrol, Investigate, Circling, SearchForCover, MoveToMarker, Interact, TriggerAlarm, Awareness",
+        "tune": {
+          "ModelResource.model": "7c8a4980-9f9d-5a40-9495-b33e89749d32",
+          "enabledFeatures": "69674",
+          "pushBackScale": "0",
+          "combatCommitmentSetup.checks.lineOfSight": "false",
+          "combatCommitmentSetup.loss.outOfSight": "0",
+          "Movement.dataStorage[3]": "2.4",
+          "Movement.dataStorage[4]": "7.5",
+          "Movement.dataStorage[5]": "12.0",
+          "Locomotion.accelerationConfig.maxWalkAcceleration": "60",
+          "Locomotion.accelerationConfig.maxRunAcceleration": "60",
+          "Locomotion.accelerationConfig.maxSprintAcceleration": "60",
+          "ClientLocomotion.runSpeed": "4.0",
+          "ClientLocomotion.sprintSpeed": "8.8",
+          "SlopeAlignment.isEnabled": "true",
+          "SlopeAlignment.defaultLongitudinalFactor": "1.0",
+          "SlopeAlignment.defaultLateralFactor": "0.25",
+          "SlopeAlignment.currentLongitudinalFactor": "1.0",
+          "SlopeAlignment.currentLateralFactor": "0.25",
+          "MovementColliderConfig.maxStepHeightVoxels": "0.85",
+          "MovementColliderConfig.maxStepHeightProps": "0.55",
+          "MovementColliderConfig.width": "1.0",
+          "MovementColliderConfig.height": "1.0",
+          "Locomotion.waterConfig.minDiveWaterDepth": "1000",
+          "Locomotion.waterConfig.minSwimWaterDepth": "1.85",
+          "Locomotion.waterConfig.swimAcceleration": "6",
+          "Locomotion.waterConfig.swimDeceleration": "6",
+          "Locomotion.waterConfig.swimIdleAnimation": "60627da8-f4ee-580b-ab59-b68253928973",
+          "Locomotion.waterConfig.swimMoveAnimation": "b0a9d113-6a66-5c63-9c71-c46d073dc996",
+          "Locomotion.waterConfig.swimSprintAnimation": "b0a9d113-6a66-5c63-9c71-c46d073dc996",
+          "PathWalker.horizontalRadius": "0",
+          "PathWalker.height": "2.0",
+          "combatSetup.preferedDistance": "2.2",
+          "combatSetup.preferedDistanceVariation": "0.4",
+          "combatSetup.preferedDistanceEngaged": "2.0",
+          "combatSetup.preferedDistanceEngagedVariation": "0.4",
+          "combatSetup.runStartDistance": "5.0",
+          "ColliderResourceComponent.colliders[*].dataArray[SphereColliderData#0].shape.radius": "0.9",
+          "ColliderResourceComponent.colliders[*].dataArray[SphereColliderData#0].offset.z": "0.0"
+        },
+        "flight": {
+          "startsFlying": false,
+          "fallsWhenHit": false
+        }
+      },
+      "behaviour": {
+        "attacks": [
+          {
+            "name": "rearing-strike",
+            "plays": "rear",
+            "range": 2.8,
+            "hitAt": 1.5,
+            "cooldown": 4,
+            "angle": 220,
+            "onHit": [
+              {
+                "damage": {
+                  "blunt": 45
+                },
+                "knockback": "big"
+              }
+            ]
+          }
+        ]
+      },
+      "stats": {
+        "level": 12
+      }
+    }
+  }
+}

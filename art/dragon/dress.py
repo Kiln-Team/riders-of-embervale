@@ -1,0 +1,23 @@
+# SPDX-License-Identifier: MIT
+"""Where she is dark, bleached, bare, wet or muddy: dress.py <folder> writes w.paint.npy, ten numbers per corner (paint.h names them)."""
+import os, sys
+import numpy as np
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import sculpt, skull
+from net import TRUNK, NECK_, TAIL_, LEG, FOOT, ARM, HAND, HEAD, JAW, MOUTH, on_line
+from fields import Even, ip, bell
+from rig import A
+TIDE, SOFT, MOUTH_, DEEP, LIP, EYE, DIRT, PALE, THROAT, SOOT = range(10); W = sys.argv[1]; c = sculpt.dragon(); r, q, Z = c.rig, c.q, c.size; P, F, N = (np.load(f'{W}/n.{k}.npy') for k in 'PFN'); Q = np.load(f'{W}/parts.npz'); p, L, src = Q['part'], Q['loc'], Q['src']; U = P / Z; x, y, z = U.T; n = len(P); f = np.zeros((n, 10)); is_ = lambda k: p == k; HU = q['head_l'] / 1.9 * Z; even = Even(F, n)
+top, bot = A([c.TT(k) for k in z]), A([c.B(k) for k in z]); m = is_(TRUNK); f[m, TIDE] = ((y - (top - .64 * (top - bot))) * Z)[m]
+i, t, _ = on_line(U, c.NC); tn = (i + t) / 12; at = A([np.interp(tn * 12, np.arange(13), c.NC[:, k]) for k in range(3)]).T; up = A([np.interp(tn * 12, np.arange(13), c.NU[:, k]) for k in range(3)]).T; d = U - at; g = np.degrees(np.arctan2(np.abs(d[:, 0]), np.einsum('ij,ij->i', d, up))); rad = A([c.neck_R(v)[0] for v in np.linspace(0, 1, 60)]); R = np.interp(tn, np.linspace(0, 1, 60), rad); m = is_(NECK_); f[m, TIDE] = ((ip(tn, (0, 118), (.5, 112), (1, 104)) - g) / 57 * R * Z)[m]
+i, t, _ = on_line(U, c.TP); tt = (i + t) / 16; at = A([np.interp(tt * 16, np.arange(17), c.TP[:, k]) for k in range(3)]).T; gt = np.degrees(np.arctan2(np.abs(x), y - at[:, 1])); rad = A([c.tr(v)[0] for v in np.linspace(0, 1, 60)]); m = is_(TAIL_); f[m, TIDE] = ((112 - gt) / 57 * np.interp(tt, np.linspace(0, 1, 60), rad) * Z)[m]
+for k in (LEG, FOOT): m = is_(k); f[m, TIDE] = ((y - 1.62 - .35 * N[:, 2]) * Z * .8)[m]
+AL = A([r.at('wing_arm_L'), r.at('wing_forearm_L'), r.at('wing_hand_L')]); i, t, _ = on_line(U, AL); s = i + t; m = is_(ARM); f[m, TIDE] = (np.minimum((1.62 - s) * 2.6 + .25 * N[:, 1], .40 + .55 * N[:, 1]))[m]; wr = r.at('wing_hand_L'); m = is_(HAND); f[m, TIDE] = (.30 - np.linalg.norm(U - wr, axis=1) * .16 + .10 * N[:, 1])[m]; k = is_(ARM) & (s > 1.9); f[k, TIDE] = np.minimum(f[k, TIDE], -.05)
+m = is_(HEAD); line = ip(L[:, 2], (-.2, -.30), (.1, -.20), (.4, -.075), (.8, -.030), (1.3, .010), (1.7, .050), (1.9, .10)); f[m, TIDE] = ((L[:, 1] - line) * HU)[m]; f[is_(JAW), TIDE] = -.16; f[is_(MOUTH), TIDE] = -.1; f[:, TIDE] = even(f[:, TIDE], 10)
+pit = bell(np.linalg.norm(U - (r.at('wing_arm_L') + (.02, -.55, -.15)), axis=1), .45) + bell(np.linalg.norm(U - A((.62, 2.55, -1.25)), axis=1), .36); knee = bell(np.linalg.norm(U - r.at('lower_leg_L') - A((0, 0, -.16)), axis=1), .22) + bell(np.linalg.norm(U - r.at('wing_forearm_L') + A((0, .10, 0)), axis=1), .24) * np.clip(-N[:, 1], 0, 1); f[:, SOFT] = np.clip(pit + knee, 0, 1) * .8 + .45 * is_(HAND)
+f[:, MOUTH_] = even(is_(MOUTH).astype(float), 1); f[:, DEEP] = is_(MOUTH) * ip(L[:, 2], (.18, 1), (.45, .62), (.85, .12), (1.1, 0)); E, er = c.eye[0], c.eye[4]; de = np.linalg.norm(L - E, axis=1) / er; f[:, EYE] = np.isin(p, (HEAD,)) * np.clip(ip(de, (1.15, 1), (1.6, .75), (2.4, .22), (3.6, 0)), 0, 1)
+for T, G, k in ((skull.LIP, c.G, HEAD), (skull.LOW, c.D, JAW)): C = G(sculpt.curve(A(T)[:, [1, 2, 0]], 90)); d = np.sqrt(((U[:, None, :] - C[None]) ** 2).sum(2)).min(1) if n < 90000 else np.min([np.linalg.norm(U - a, axis=1) for a in C], 0); f[:, LIP] = np.maximum(f[:, LIP], np.isin(p, (k, MOUTH)) * np.clip(1.5 - d / (.026 * q['head_l'] / 1.9), 0, 1) * (~is_(MOUTH) | (f[:, MOUTH_] < .7)))
+f[:, DIRT] = np.clip(1.20 - y / .72, 0, 1) * np.isin(p, (LEG, FOOT)) + np.isin(p, (ARM, HAND)) * bell(np.linalg.norm(U - wr + A((0, .08, 0)), axis=1), .28) * .8; f[:, THROAT] = bell(g - 180, 62) * is_(NECK_) * ip(tn, (.30, 0), (.62, .45), (.90, 1)) + is_(JAW) * np.clip(-N @ r.R[:, 1] * 1.3, 0, 1) * ip(L[:, 2], (.25, 1), (.60, .55), (1.0, 0)); f[:, PALE] = np.clip(-f[:, TIDE] * 1.5, 0, .6)
+ml = np.interp(L[:, 2], A(skull.LIP)[:, 0], A(skull.LIP)[:, 2]); f[:, SOOT] = np.isin(p, (HEAD, JAW)) * np.clip(1.25 - np.abs(L[:, 1] - np.where(p == JAW, np.interp(L[:, 2], A(skull.LOW)[:, 0], A(skull.LOW)[:, 2]) - .10, ml)) / ip(L[:, 2], (.2, .05), (1., .10), (1.6, .20), (1.9, .30)), 0, 1) * ip(L[:, 2], (.15, 0), (.5, .6), (1.2, .9), (1.8, 1)); f[:, SOOT] = np.maximum(f[:, SOOT], np.isin(p, (HEAD,)) * np.clip(1.3 - np.linalg.norm(L - A((.13, .14, 1.68)), axis=1) / .16, 0, 1))      # burnt by its own breath: lips, chin, nostrils
+for k in (SOFT, LIP, DIRT, DEEP, SOOT, THROAT): f[:, k] = even(f[:, k], 2)
+np.save(f'{W}/w.paint.npy', f[src].astype('f4')); print('DRESS', f.min(0).round(2), f.max(0).round(2))

@@ -1,0 +1,45 @@
+{
+  "format": 1,
+  "armour": "t4",
+  "mount": "turtle",
+  "about": "Steel Barding for the turtle: swords driven into the shell as into a stone, steel scales on the eaves, two cloaks for wings, two lost helmets.",
+  "model": {
+    "gltf": "models/mounts/turtle/armour/t4.glb",
+    "lods": [
+      "models/mounts/turtle/armour/t4_lod1.glb",
+      "models/mounts/turtle/armour/t4_lod2.glb",
+      "models/mounts/turtle/armour/t4_lod3.glb"
+    ],
+    "pixelSizes": [
+      0,
+      0.012,
+      0.028,
+      0.065
+    ]
+  },
+  "materials": {
+    "turtle.armour.t4": {
+      "kind": "opaque",
+      "albedo": "models/textures/turtle/armour_t4_albedo.png",
+      "normal": "models/textures/turtle/armour_t4_normal.png",
+      "metallicRoughness": "models/textures/turtle/armour_t4_orm.png",
+      "occlusion": "models/textures/turtle/armour_t4_orm.png",
+      "doubleSided": true
+    },
+    "turtle.armour.t4.soft": {
+      "kind": "dithered",
+      "albedo": "models/textures/armour/t4_soft.png",
+      "normal": "models/textures/armour/t4_soft_n.png",
+      "metallicRoughness": "models/textures/armour/t4_soft_orm.png",
+      "occlusion": "models/textures/armour/t4_soft_orm.png",
+      "doubleSided": true
+    }
+  },
+  "wears": {
+    "armour": "turtle.armour.t4",
+    "armour_soft": "turtle.armour.t4.soft"
+  },
+  "coats": [
+    "turtle-moss"
+  ]
+}

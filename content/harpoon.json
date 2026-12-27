@@ -1,0 +1,52 @@
+// What one bumps into where a bolt thrower of the trap stands, made by art/harpoon/moves.py: change it there. The thrower one sees is a creature (blocks/harpoon-thrower.creatures.json); of this one there is only a splinter inside its foot. Never change a guid.
+{
+  "format": 1,
+  "templates": {
+    "add": [
+      {
+        "guid": "46b3d586-e48c-5e0d-810b-7e6101e5d61f",
+        "name": "kiln-warhorse.harpoon-solid",
+        "base": "item:Prop_Decoration_T6_Fence_Wood_Pole_01",
+        "removeComponents": [
+          "AttachToSurface",
+          "AttachToSurfaceIsSleeping"
+        ],
+        "growArrays": {
+          "ColliderResourceComponent.colliders[0].dataArray": 3,
+          "ColliderResourceComponent.colliders[0].joltObjects[0].shapeIndexList": 3
+        },
+        "fields": {
+          "ModelResource.model": "00e7403d-7b13-5abb-97bd-15a9de16aeea",
+          "ColliderResourceComponent.colliders[0].dataArray[0].offset.x": 0.0,
+          "ColliderResourceComponent.colliders[0].dataArray[0].offset.y": 0.38,
+          "ColliderResourceComponent.colliders[0].dataArray[0].offset.z": 0.0,
+          "ColliderResourceComponent.colliders[0].dataArray[0].orientation.y": 0,
+          "ColliderResourceComponent.colliders[0].dataArray[0].orientation.w": 1,
+          "ColliderResourceComponent.colliders[0].dataArray[0].shape.halfSize.x": 0.62,
+          "ColliderResourceComponent.colliders[0].dataArray[0].shape.halfSize.y": 0.42,
+          "ColliderResourceComponent.colliders[0].dataArray[0].shape.halfSize.z": 0.3,
+          "ColliderResourceComponent.colliders[0].joltObjects[0].shapeIndexList[0]": 0,
+          "ColliderResourceComponent.colliders[0].dataArray[1].offset.x": 0.0,
+          "ColliderResourceComponent.colliders[0].dataArray[1].offset.y": 0.38,
+          "ColliderResourceComponent.colliders[0].dataArray[1].offset.z": 0.0,
+          "ColliderResourceComponent.colliders[0].dataArray[1].orientation.y": 0,
+          "ColliderResourceComponent.colliders[0].dataArray[1].orientation.w": 1,
+          "ColliderResourceComponent.colliders[0].dataArray[1].shape.halfSize.x": 0.3,
+          "ColliderResourceComponent.colliders[0].dataArray[1].shape.halfSize.y": 0.42,
+          "ColliderResourceComponent.colliders[0].dataArray[1].shape.halfSize.z": 0.62,
+          "ColliderResourceComponent.colliders[0].joltObjects[0].shapeIndexList[1]": 1,
+          "ColliderResourceComponent.colliders[0].dataArray[2].offset.x": 0.0,
+          "ColliderResourceComponent.colliders[0].dataArray[2].offset.y": 1.02,
+          "ColliderResourceComponent.colliders[0].dataArray[2].offset.z": 0.0,
+          "ColliderResourceComponent.colliders[0].dataArray[2].orientation.y": 0,
+          "ColliderResourceComponent.colliders[0].dataArray[2].orientation.w": 1,
+          "ColliderResourceComponent.colliders[0].dataArray[2].shape.halfSize.x": 0.34,
+          "ColliderResourceComponent.colliders[0].dataArray[2].shape.halfSize.y": 0.4,
+          "ColliderResourceComponent.colliders[0].dataArray[2].shape.halfSize.z": 0.34,
+          "ColliderResourceComponent.colliders[0].joltObjects[0].shapeIndexList[2]": 2,
+          "ColliderResourceComponent.colliders[0].joltObjects[0].hash.value": 2284359657
+        }
+      }
+    ]
+  }
+}

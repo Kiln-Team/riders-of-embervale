@@ -1,0 +1,97 @@
+{
+  "format": 1,
+  "armour": "t7",
+  "about": "Emberflight: a king's barding caught in the moment it turns into a phoenix. Cold gold and blue silk in front, burning wings behind. The parts wing, wing_arm, wing_new, wing_old and wing_coverts stay off a pegasus.",
+  "model": {
+    "gltf": "models/armour/t7.glb",
+    "lods": ["models/armour/t7_lod1.glb", "models/armour/t7_lod2.glb", "models/armour/t7_lod3.glb"],
+    "pixelSizes": [0, 0.012, 0.028, 0.065]
+  },
+  "pegasus": {
+    "gltf": "models/armour/t7_pegasus.glb",
+    "lods": ["models/armour/t7_pegasus_lod1.glb", "models/armour/t7_pegasus_lod2.glb", "models/armour/t7_pegasus_lod3.glb"],
+    "pixelSizes": [0, 0.012, 0.028, 0.065]
+  },
+  "materials": {
+    "armour.t7.main": {
+      "kind": "opaque",
+      "albedo": "models/textures/armour/t7_main.png",
+      "normal": "models/textures/armour/t7_main_n.png",
+      "metallicRoughness": "models/textures/armour/t7_main_orm.png",
+      "occlusion": "models/textures/armour/t7_main_orm.png",
+      "emissive": { "map": "models/textures/armour/t7_main_glow.png", "strength": 2, "exposure": 0.75 },
+      "doubleSided": true
+    },
+    "armour.t7.soft": {
+      "kind": "dithered",
+      "albedo": "models/textures/armour/t7_soft.png",
+      "normal": "models/textures/armour/t7_soft_n.png",
+      "metallicRoughness": "models/textures/armour/t7_soft_orm.png",
+      "occlusion": "models/textures/armour/t7_soft_orm.png",
+      "emissive": { "map": "models/textures/armour/t7_soft_glow.png", "strength": 2, "exposure": 0.75 },
+      "doubleSided": true
+    },
+    "armour.t7.leather": {
+      "albedo": "models/textures/leather_albedo.png",
+      "tint": "#5a5f86",
+      "normal": "models/textures/leather_normal.png",
+      "metallicRoughness": "models/textures/leather_orm.png",
+      "occlusion": "models/textures/leather_orm.png",
+      "doubleSided": true
+    },
+    "armour.t7.brass": {
+      "kind": "metal",
+      "albedo": "models/textures/metal_albedo.png",
+      "tint": "#e0b468",
+      "normal": "models/textures/metal_normal.png",
+      "metallicRoughness": "models/textures/metal_orm.png",
+      "occlusion": "models/textures/metal_orm.png",
+      "doubleSided": true
+    },
+    "armour.t7.steel": {
+      "kind": "metal",
+      "albedo": "models/textures/metal_albedo.png",
+      "tint": "#d8b06c",
+      "normal": "models/textures/metal_normal.png",
+      "metallicRoughness": "models/textures/metal_orm.png",
+      "occlusion": "models/textures/metal_orm.png",
+      "doubleSided": true
+    }
+  },
+  "items": [
+    {
+      "key": "t7",
+      "icon": "icons/horse-armor-t7.png",
+      "wears": {
+        "AR_Main": "armour.t7.main",
+        "AR_Soft": "armour.t7.soft",
+        "WH_Leather": "armour.t7.leather",
+        "WH_Brass": "armour.t7.brass",
+        "WH_Steel": "armour.t7.steel"
+      },
+      "name": {
+        "en": "Emberflight Barding",
+        "de": "Glutschwingen-Rossharnisch",
+        "fr": "Barde de Vol-de-braise"
+      },
+      "description": {
+        "en": "Every feather of its wings bears the name of a rider who is gone. The newest still glows and has no name yet.",
+        "de": "Jede Feder seiner Schwingen trägt den Namen eines Reiters, der nicht mehr ist. Die jüngste glüht noch und hat keinen Namen.",
+        "fr": "Chaque plume de ses ailes porte le nom d'un cavalier disparu. La plus récente rougeoie encore et n'a pas de nom."
+      },
+      "hit": 0.78,
+      "recipe": {
+        "station": "0x41bf48ce",
+        "menuGroup": "0x41bf48ce/b50bb867-6d23-4d69-8c51-9e61212e2aec",
+        "needs": {
+          "Material_T7_Celesthium_Bar": 5,
+          "Material_T6_Gold_Bar": 2,
+          "Material_T4_Blue_Fabric": 4,
+          "Material_T7_Ancient_Infusion": 1,
+          "Material_T7_Archaic_Core": 1
+        }
+      }
+    }
+  ],
+  "credits": "own work, no third-party files"
+}

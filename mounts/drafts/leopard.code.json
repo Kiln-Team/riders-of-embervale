@@ -1,0 +1,809 @@
+{
+  "comment": "The code's half of mounts/leopard.json; the makers' half is leopard.json beside it, and art/kit/game.py joins the two.",
+  "order": 3,
+  "handling": {
+    "water": {
+      "drift": 0.2,
+      "strokes": {"swim": {"share": 0.05, "pushes": 8, "push": [0.04, 0.099]}},
+      "wake": {"half": 0.32, "chest": 1.15, "rump": 1.4, "push": 0.4}
+    },
+    "breathes_at": 1.85
+  },
+  "mounting": {"reach": 4.75, "longest_walk": 5.6},
+  "coats": [
+    {
+      "key": "leopard-snow",
+      "names": {
+        "en": "Snow Leopard",
+        "de": "Schneeleopard",
+        "fr": "Panthère des neiges"
+      },
+      "plate": [
+        "#3d4a58",
+        "#c8ccd2"
+      ]
+    }
+  ],
+  "creature": {
+    "title": "Snow Leopard",
+    "follows": 4.5,
+    "runs": 10
+  },
+  "parts": {
+    "armour": {"made": ["t1", "t4", "l2"]},
+    "herds": false
+  },
+  "fights": {
+    "front": false,
+    "behind": false,
+    "trample": {
+      "ahead": 1.3
+    }
+  },
+  "idles": [
+    {
+      "clip": "idle_look"
+    }
+  ],
+  "words": false,
+  "rider": {
+    "short": "1",
+    "on_foot": ["player_knocked", "player_gets_up", "player_thrown", "player_thrown_up"],
+    "at_once": ["player_knocked", "player_thrown"],
+    "bare": ["canter", "gallop", "gallop_left", "gallop_right", "leap", "leap_spring", "left", "left_round", "off_l", "off_r", "right", "right_round", "sits", "trot", "walk"]
+  },
+  "sounds": {
+    "answers": {
+      "cue": "leopard-roar",
+      "seconds": 2.55
+    },
+    "greets": {
+      "cue": "leopard-moan",
+      "seconds": 2.3
+    },
+    "trusts": {
+      "cue": "leopard-moan",
+      "seconds": 2.3
+    },
+    "flees": {
+      "cue": "leopard-roar",
+      "seconds": 2.55
+    },
+    "warns": {
+      "cue": "leopard-warns",
+      "seconds": 1.9
+    },
+    "purrs": {
+      "cue": "leopard-purrs",
+      "seconds": 7.3
+    },
+    "blows": {
+      "cue": "leopard-blow",
+      "seconds": 1.0
+    },
+    "snorts": false,
+    "lands": "leopard-land",
+    "hits": "paw-hit"
+  },
+  "steps": {
+    "walk": {
+      "dust": null
+    },
+    "trot": {
+      "dust": "hoof-walk"
+    },
+    "canter": {
+      "dust": "hoof-trot"
+    },
+    "gallop": {
+      "dust": "hoof-canter"
+    }
+  },
+  "blocks": {
+    "slots": {
+      "Head": "head",
+      "Pelvis": "spine_002",
+      "Chest": "spine_005"
+    },
+    "gaps_like": "horse"
+  },
+  "moves": {
+    "great leap": {
+      "states": {
+        "leap_gather": {
+          "clip": "leap_gather",
+          "loop": false,
+          "blendIn": 0.12
+        },
+        "leap_spring": {
+          "clip": "leap_spring",
+          "loop": false,
+          "blendIn": 0.06
+        },
+        "leap_fly": {
+          "clip": "leap_fly",
+          "loop": true,
+          "blendIn": 0.15
+        },
+        "leap_land": {
+          "clip": "leap_land",
+          "loop": false,
+          "blendIn": 0.08
+        }
+      },
+      "lay": {
+        "parts": {
+          "leaps": {
+            "tap": 0.18,
+            "full": 0.9,
+            "height": [
+              2.2,
+              10
+            ],
+            "ahead": 9,
+            "again": 0.8,
+            "stamina": 0.15,
+            "gathers_at": 0.45,
+            "unhurt": "any",
+            "hard_from": 7,
+            "clips": {
+              "gathers": "leap_gather",
+              "springs": "leap_spring",
+              "flies": "leap_fly",
+              "lands_soft": "leap_land"
+            }
+          }
+        }
+      },
+      "blows": [
+        {
+          "name": "pounce",
+          "after": "leap",
+          "falls": {
+            "per_metre": 0.1,
+            "most": 2.5
+          },
+          "clip": false,
+          "lasts": 0.6,
+          "hits_at": 0,
+          "ahead": 1.4,
+          "radius": 2.4,
+          "height": 2,
+          "strength": 1.2,
+          "reaction": "ThrowIntoAir",
+          "push": 60,
+          "again": 3,
+          "stamina": 0,
+          "speed": 20
+        }
+      ]
+    },
+    "hard landing": {
+      "states": {
+        "leap_land_hard": {
+          "clip": "leap_land_hard",
+          "loop": false,
+          "blendIn": 0.06
+        }
+      },
+      "lay": {
+        "parts": {
+          "leaps": {
+            "clips": {
+              "lands_hard": "leap_land_hard"
+            }
+          }
+        }
+      }
+    },
+    "leap out of the run": {
+      "comment": "Each gait once more, low and gathered (gather_ before the names of its clips): the same steps in the same state of the graph, which mixes one over into the other by a number (art/kit/game.py, goes). She leaps out of her stride with the clip whose moment comes first; made.springs says when that is.",
+      "gathers": "gather_",
+      "states": {
+        "leap_spring_run": {"clip": "leap_spring_run", "loop": false, "blendIn": 0.06},
+        "leap_spring_run_2": {"clip": "leap_spring_run_2", "loop": false, "blendIn": 0.06},
+        "leap_spring_run_3": {"clip": "leap_spring_run_3", "loop": false, "blendIn": 0.06},
+        "leap_spring_canter": {"clip": "leap_spring_canter", "loop": false, "blendIn": 0.06},
+        "leap_spring_canter_2": {"clip": "leap_spring_canter_2", "loop": false, "blendIn": 0.06},
+        "leap_spring_canter_3": {"clip": "leap_spring_canter_3", "loop": false, "blendIn": 0.06},
+        "leap_spring_trot": {"clip": "leap_spring_trot", "loop": false, "blendIn": 0.06},
+        "leap_spring_trot_2": {"clip": "leap_spring_trot_2", "loop": false, "blendIn": 0.06},
+        "leap_spring_trot_3": {"clip": "leap_spring_trot_3", "loop": false, "blendIn": 0.06},
+        "leap_spring_trot_4": {"clip": "leap_spring_trot_4", "loop": false, "blendIn": 0.06},
+        "leap_spring_walk": {"clip": "leap_spring_walk", "loop": false, "blendIn": 0.06},
+        "leap_spring_walk_2": {"clip": "leap_spring_walk_2", "loop": false, "blendIn": 0.06},
+        "leap_spring_walk_3": {"clip": "leap_spring_walk_3", "loop": false, "blendIn": 0.06},
+        "leap_spring_walk_4": {"clip": "leap_spring_walk_4", "loop": false, "blendIn": 0.06}
+      },
+      "lay": {
+        "parts": {
+          "leaps": {
+            "gathers_at": 0.8,
+            "running": {
+              "springs": [
+                "leap_spring_run", "leap_spring_run_2", "leap_spring_run_3", "leap_spring_canter",
+                "leap_spring_canter_2", "leap_spring_canter_3", "leap_spring_trot", "leap_spring_trot_2",
+                "leap_spring_trot_3", "leap_spring_trot_4", "leap_spring_walk", "leap_spring_walk_2",
+                "leap_spring_walk_3", "leap_spring_walk_4"
+              ],
+              "rider_sooner_comment": "Measured on all 14 (out/mounts/leopard/NOTES.md): so much sooner in their spring, and their hands stay out of her neck.",
+              "rider_sooner": 0.08
+            }
+          }
+        },
+        "rider": {
+          "through": {
+            "leap_spring_run": "leap_spring", "leap_spring_run_2": "leap_spring", "leap_spring_run_3": "leap_spring", "leap_spring_canter": "leap_spring",
+            "leap_spring_canter_2": "leap_spring", "leap_spring_canter_3": "leap_spring", "leap_spring_trot": "leap_spring", "leap_spring_trot_2": "leap_spring",
+            "leap_spring_trot_3": "leap_spring", "leap_spring_trot_4": "leap_spring", "leap_spring_walk": "leap_spring", "leap_spring_walk_2": "leap_spring",
+            "leap_spring_walk_3": "leap_spring", "leap_spring_walk_4": "leap_spring"
+          }
+        }
+      }
+    },
+    "landings at a pace": {
+      "comment": "With the key held she runs on; without it she brakes, and stops between .1 and .8 s are what her clips were made for (art/leopard/clips.py: STOPS, SLOW, QUICK). lands is a number of ours: the pace she came down with.",
+      "states": {
+        "leap_land_run": {
+          "blend": {"input": "0x251ea4f4", "circular": false, "smoothing": -1, "clips": {"4.8": "leap_land_run_slow", "7.5": "leap_land_run", "12": "leap_land_run_fast"}},
+          "loop": false,
+          "blendIn": 0.09
+        },
+        "leap_land_stop": {
+          "blend": {"input": "lands", "circular": false, "smoothing": -1, "clips": {"4.5": "leap_land_stop_slow", "10.5": "leap_land_stop_fast"}},
+          "loop": false,
+          "blendIn": 0.09
+        }
+      },
+      "lay": {
+        "parts": {
+          "leaps": {
+            "clips": {
+              "lands_running": "leap_land_run"
+            },
+            "lands": {
+              "goes_on": 0.8,
+              "brakes": {
+                "state": "leap_land_stop",
+                "clips": ["leap_land_stop_slow", "leap_land_stop_fast"],
+                "speeds": [4.5, 10.5],
+                "from": 3,
+                "stops": [0.1, 0.8]
+              }
+            }
+          }
+        }
+      }
+    },
+    "pounce": {
+      "states": {
+        "pounce_push": {
+          "clip": "pounce_push",
+          "loop": false,
+          "blendIn": 0.06
+        },
+        "pounce_run": {
+          "clip": "pounce_run",
+          "loop": false,
+          "blendIn": 0.06
+        },
+        "pounce_run_2": {
+          "clip": "pounce_run_2",
+          "loop": false,
+          "blendIn": 0.06
+        },
+        "pounce_run_3": {
+          "clip": "pounce_run_3",
+          "loop": false,
+          "blendIn": 0.06
+        },
+        "pounce_spring": {
+          "clip": "pounce_spring",
+          "loop": false,
+          "blendIn": 0.06
+        },
+        "pounce_fly": {
+          "clip": "pounce_fly",
+          "loop": true,
+          "blendIn": 0.1
+        },
+        "pounce_hit": {
+          "clip": "pounce_hit",
+          "loop": false,
+          "blendIn": 0.06
+        },
+        "pounce_rake": {
+          "clip": "pounce_rake",
+          "loop": false,
+          "blendIn": 0.06
+        },
+        "pounce_miss": {
+          "clip": "pounce_miss",
+          "loop": false,
+          "blendIn": 0.08
+        }
+      },
+      "blows": [
+        {
+          "name": "pounce",
+          "slot": 1,
+          "springs": {
+            "reach": 10,
+            "angle": 60,
+            "near": 2.4,
+            "goes": 7,
+            "fastest": 9,
+            "air": [
+              0.4,
+              0.9
+            ],
+            "alone": 3.2,
+            "clips": {
+              "up": "pounce_spring",
+              "flies": "pounce_fly"
+            },
+            "fells": {
+              "clip": "pounce_hit",
+              "stops": 0.3,
+              "free": 1.15
+            },
+            "meets": {
+              "clip": "pounce_rake",
+              "free": 0.72,
+              "back": [
+                0.32,
+                0.29,
+                0.56
+              ]
+            },
+            "misses": {
+              "clip": "pounce_miss",
+              "runs": 0.17,
+              "stops": 0.8,
+              "free": 0.4
+            }
+          },
+          "radius": 1.4,
+          "height": 2,
+          "strength": 2,
+          "reaction": "Heavy",
+          "push": 20,
+          "again": 4,
+          "stamina": 0.1
+        }
+      ]
+    },
+    "hunted": {
+      "states": {
+        "stalk": {
+          "clip": "stalk",
+          "loop": true,
+          "blendIn": 0.25
+        },
+        "crouch": {
+          "clip": "crouch",
+          "loop": true,
+          "blendIn": 0.3
+        },
+        "crouch_wiggle": {
+          "clip": "crouch_wiggle",
+          "loop": false,
+          "blendIn": 0.15
+        },
+        "whirl_left": {
+          "clip": "whirl_left",
+          "loop": false,
+          "blendIn": 0.06
+        },
+        "whirl_right": {
+          "clip": "whirl_right",
+          "loop": false,
+          "blendIn": 0.06
+        },
+        "hiss": {
+          "clip": "hiss",
+          "loop": false,
+          "blendIn": 0.12
+        },
+        "sit_down": {
+          "clip": "sit_down",
+          "loop": false,
+          "blendIn": 0.15
+        },
+        "sit_watch": {
+          "clip": "sit_watch",
+          "loop": true,
+          "blendIn": 0.2
+        },
+        "sit_up": {
+          "clip": "sit_up",
+          "loop": false,
+          "blendIn": 0.1
+        },
+        "step_off": {
+          "clip": "step_off",
+          "loop": false,
+          "blendIn": 0.15
+        },
+        "startle": {
+          "clip": "startle",
+          "loop": false,
+          "blendIn": 0.06
+        },
+        "rub": {
+          "clip": "rub",
+          "loop": false,
+          "blendIn": 0.25
+        }
+      },
+      "lay": {
+        "blocks": {
+          "models": {
+            "wild": "models/mounts/leopard/leopard_bare"
+          }
+        },
+        "parts": {
+          "herds": {
+            "map": "leopard",
+            "size": [
+              1,
+              1
+            ],
+            "chance": 0.35,
+            "likes": {"ColdHeights": 1, "Grassland": false, "Steppes": false, "Wetland": false, "Deepforest": false, "Desert": false, "AncientLand": false},
+            "avoids": [
+              "village",
+              "camp",
+              "farm",
+              "mine",
+              "cave",
+              "enemy-camp",
+              "flame-shrine",
+              "ancient-spire",
+              "fast-travel",
+              "ancient-obelisk",
+              "night-sanctum",
+              "balefire",
+              "gem-forge",
+              "hollow-halls",
+              "dungeon",
+              "ancient-vault",
+              "tomb",
+              "shroud-lair",
+              "elixir-well"
+            ],
+            "ground_comment": "Albaneve Summits and their snow, as in horse.json.",
+            "ground": [
+              1558115984,
+              2517406505,
+              2732808327,
+              3787344002,
+              4095370049,
+              1422307195,
+              3937186197,
+              459345780,
+              3585782303,
+              2493843175,
+              2925726773,
+              2080424991,
+              2541805223,
+              2421105715,
+              4044361518,
+              1458330217
+            ],
+            "room": {
+              "needs": 1.2,
+              "reaches": 2.2,
+              "apart": 4.5,
+              "clear": 2.4,
+              "clear_running": 2.2
+            },
+            "browses": 1,
+            "turns": 120,
+            "nerves": {
+              "notices": 40,
+              "grows": 1.2,
+              "falls": 0.08,
+              "startles_within": 3,
+              "startles": 3.7
+            },
+            "flees": [
+              45,
+              70
+            ],
+            "tamed": {
+              "food_comment": "Raw game, lean meat, wolf, bird, dune armadillo; then the fatty meat of the high mountains.",
+              "food": [
+                [
+                  2512460235,
+                  1
+                ],
+                [
+                  1492892444,
+                  1
+                ],
+                [
+                  2968802610,
+                  1
+                ],
+                [
+                  385885887,
+                  1
+                ],
+                [
+                  1460600097,
+                  1
+                ],
+                [
+                  2306767560,
+                  1.5
+                ]
+              ],
+              "comes_to": 3.13,
+              "offers_within": 4, "offers_at": [0.2, 1.65, 1.6],
+              "meals": [
+                2,
+                2,
+                3,
+                4,
+                5
+              ],
+              "nervous": [
+                1,
+                1.1,
+                1.2,
+                1.35,
+                1.5
+              ],
+              "thanks": "rub"
+            },
+            "acts": {
+              "graze": false,
+              "browse": false,
+              "rest": false,
+              "uneasy": false,
+              "aside": false,
+              "startle": false,
+              "shake": "shake",
+              "look": "idle_look",
+              "winded": "idle_winded",
+              "eat": {
+                "clip": "eat_hand",
+                "takes": 2.05
+              }
+            },
+            "hunts": {
+              "tracks": {
+                "effect": "leopard-tracks",
+                "cold": "leopard-cold",
+                "stride": 1.6,
+                "line": [
+                  60,
+                  90
+                ],
+                "seen_within": 50,
+                "begins_within": 25,
+                "stops": 25
+              },
+              "creeps": {
+                "behind": [
+                  25,
+                  30
+                ],
+                "speed": 0.9,
+                "sight": 25,
+                "leaps_within": 9,
+                "seen_for": 3,
+                "farthest": 12,
+                "warns_within": 20,
+                "flees": 6.5,
+                "loses_beyond": 60,
+                "loses_after": 10,
+                "low_within": 12,
+                "unseen": 60,
+                "height": 0.7
+              },
+              "after_runners": {"speed": 14, "behind": [15, 18]},
+              "leap": {
+                "seconds": [
+                  0.42,
+                  0.56
+                ],
+                "high": 0.55,
+                "fastest": 16,
+                "pushes": [1.47, 0.23],
+                "from_run": {"gains": 1.5, "springs": ["pounce_run", "pounce_run_2", "pounce_run_3"]},
+                "turns": 200,
+                "decides": 0.034,
+                "hits_within": 0.55,
+                "hits_below": 0.35,
+                "passes": [0.95, 5],
+                "harm_after": 0.03,
+                "runs_on": 0.17,
+                "steps_off_after": 0.55,
+                "knocks": {"clips": ["player_knocked", "player_gets_up"], "gets_up": [0.95, 1.05], "walks_after": 0.8, "away": [2.5, 1.45], "room": 1.2,
+                  "behind": {"clips": ["player_thrown", "player_thrown_up"], "gets_up": [0.95, 1.05], "walks_after": 0.8, "away": [2.5, 1.45], "room": 1.2}},
+                "stops_short": 2.05,
+                "harm": 0.2,
+                "leaves": 0.1,
+                "edge": 6,
+                "falls_free": 3,
+                "drop": 3,
+                "still": 1.2,
+                "nose": [
+                  0.5,
+                  0.1,
+                  0.15
+                ],
+                "stops": [
+                  0.8,
+                  0.3
+                ]
+              },
+              "misses": 3,
+              "strikes": 3,
+              "sits": 8,
+              "blows": 2,
+              "goes_off": 18,
+              "purrs": [
+                6.3,
+                7.3
+              ],
+              "clips": {
+                "creeps": "stalk",
+                "lies": "crouch",
+                "gathers": "crouch_wiggle",
+                "springs": "pounce_push",
+                "flies": "pounce_fly",
+                "misses": "pounce_miss",
+                "hits": "pounce_hit",
+                "whirls_left": "whirl_left",
+                "whirls_right": "whirl_right",
+                "hisses": "hiss",
+                "sits_down": "sit_down",
+                "sits": "sit_watch",
+                "sits_up": "sit_up",
+                "steps_off": "step_off",
+                "startles": "startle"
+              }
+            },
+            "bucks": false,
+            "runs": false
+          }
+        }
+      }
+    },
+    "thrown about": {
+      "states": {
+        "throw_left": {
+          "clip": "throw_left",
+          "loop": false,
+          "blendIn": 0.06
+        },
+        "throw_right": {
+          "clip": "throw_right",
+          "loop": false,
+          "blendIn": 0.06
+        },
+        "throw_left_round": {
+          "clip": "throw_left_round",
+          "loop": false,
+          "blendIn": 0.06
+        },
+        "throw_right_round": {
+          "clip": "throw_right_round",
+          "loop": false,
+          "blendIn": 0.06
+        }
+      },
+      "lay": {
+        "parts": {
+          "herds": {
+            "bucks": {
+              "throws": [
+                4,
+                5,
+                6,
+                8,
+                10
+              ],
+              "answer": [
+                0.85,
+                0.75,
+                0.65,
+                0.55,
+                0.48
+              ],
+              "pauses": [
+                [
+                  0.7,
+                  1.1
+                ],
+                [
+                  0.6,
+                  1
+                ],
+                [
+                  0.5,
+                  0.9
+                ],
+                [
+                  0.4,
+                  0.8
+                ],
+                [
+                  0.3,
+                  0.7
+                ]
+              ],
+              "costs": [
+                0.36,
+                0.38,
+                0.42,
+                0.46,
+                0.52
+              ],
+              "gives": [
+                0.12,
+                0.1,
+                0.09,
+                0.08,
+                0.07
+              ],
+              "calms": [
+                45,
+                60,
+                75,
+                100,
+                120
+              ]
+            },
+            "runs": {
+              "round": 88,
+              "speed": 12,
+              "push": 5,
+              "brakes": 7,
+              "leaps_each": 3,
+              "high": 2.2,
+              "far": 10,
+              "counts": [
+                0.2,
+                0.6
+              ],
+              "cliffs": {
+                "rounds": [
+                  120,
+                  150,
+                  100
+                ],
+                "up": [
+                  3,
+                  7
+                ],
+                "down": [
+                  3,
+                  9
+                ],
+                "far": [
+                  6,
+                  14
+                ],
+                "most": 4
+              },
+              "kick": 0.31,
+              "clips": {
+                "left": "throw_left",
+                "right": "throw_right",
+                "left_turning": "throw_left_round",
+                "right_turning": "throw_right_round",
+                "gives_up": [
+                  "idle_winded"
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

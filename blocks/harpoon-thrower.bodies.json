@@ -1,0 +1,43 @@
+{
+  "format": 1,
+  "comment": "Made by art/harpoon/moves.py: change it there and run it again. Head: what tilts, its middle 1.30 m over the ground; Chest: what turns.",
+  "bodies": {
+    "harpoon-thrower-body": {
+      "model": "models/harpoon/thrower.glb",
+      "skeleton": "harpoon_thrower",
+      "slots": {
+        "Head": "tilt",
+        "Chest": "turn",
+        "Pelvis": "root"
+      },
+      "size": {
+        "radius": 0.3,
+        "height": 1.0
+      },
+      "colliders": [
+        {
+          "shape": "capsule",
+          "radius": 0.1,
+          "height": 0.2
+        },
+        {
+          "shape": "capsule",
+          "radius": 0.1,
+          "height": 0.2
+        }
+      ],
+      "visualBounds": {
+        "min": [
+          -2.6,
+          -0.5,
+          -2.6
+        ],
+        "max": [
+          2.6,
+          3.6,
+          2.6
+        ]
+      }
+    }
+  }
+}

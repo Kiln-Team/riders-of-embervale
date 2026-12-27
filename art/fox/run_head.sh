@@ -1,0 +1,1 @@
+export JOBS=12 && rm -rf work/head && mkdir -p work/head && $PY src/headsheet.py work/head d $VIEWS && blender -b --factory-startup --python-exit-code 1 --python src/draw.py -- work/head/shots.json work/head "$KILN_OUT/r" ref

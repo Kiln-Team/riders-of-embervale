@@ -1,0 +1,113 @@
+{
+  "format": 1,
+  "armour": "today",
+  "about": "Today's armour: the mesh of models/warhorse.glb and its levels, unchanged. No recipes.",
+  "items": [
+    {
+      "key": "t4-crimson",
+      "icon": "icons/horse-armor-t4-crimson.png",
+      "wears": {
+        "WH_Steel": "warhorse.steel.bay",
+        "WH_Brass": "warhorse.brass.bay",
+        "WH_Leather": "warhorse.leather.bay",
+        "WH_Cloth": "warhorse.cloth.bay"
+      },
+      "name": {
+        "en": "Steel Barding, Crimson",
+        "de": "Stählerner Rossharnisch, karmesinrot",
+        "fr": "Barde d'acier cramoisie"
+      },
+      "description": {
+        "en": "Fluted steel in the colors your horse came with. Nobody makes these any more.",
+        "de": "Geriffelter Stahl in den Farben, die dein Pferd mitbrachte. So etwas macht heute niemand mehr.",
+        "fr": "Acier cannelé aux couleurs d'origine de votre cheval. Plus personne n'en fabrique."
+      },
+      "hit": 1.0
+    },
+    {
+      "key": "t4-violet",
+      "icon": "icons/horse-armor-t4-violet.png",
+      "wears": {
+        "WH_Steel": "warhorse.steel.black",
+        "WH_Brass": "warhorse.brass.black",
+        "WH_Leather": "warhorse.leather.black",
+        "WH_Cloth": "warhorse.cloth.black"
+      },
+      "name": {
+        "en": "Blackened Barding, Violet",
+        "de": "Geschwärzter Rossharnisch, violett",
+        "fr": "Barde noircie violette"
+      },
+      "description": {
+        "en": "Fluted steel in the colors your horse came with. Nobody makes these any more.",
+        "de": "Geriffelter Stahl in den Farben, die dein Pferd mitbrachte. So etwas macht heute niemand mehr.",
+        "fr": "Acier cannelé aux couleurs d'origine de votre cheval. Plus personne n'en fabrique."
+      },
+      "hit": 1.0
+    },
+    {
+      "key": "t4-azure",
+      "icon": "icons/horse-armor-t4-azure.png",
+      "wears": {
+        "WH_Steel": "warhorse.steel.grey",
+        "WH_Brass": "warhorse.brass.grey",
+        "WH_Leather": "warhorse.leather.grey",
+        "WH_Cloth": "warhorse.cloth.grey"
+      },
+      "name": {
+        "en": "Steel Barding, Azure",
+        "de": "Stählerner Rossharnisch, azurblau",
+        "fr": "Barde d'acier azur"
+      },
+      "description": {
+        "en": "Fluted steel in the colors your horse came with. Nobody makes these any more.",
+        "de": "Geriffelter Stahl in den Farben, die dein Pferd mitbrachte. So etwas macht heute niemand mehr.",
+        "fr": "Acier cannelé aux couleurs d'origine de votre cheval. Plus personne n'en fabrique."
+      },
+      "hit": 1.0
+    },
+    {
+      "key": "t4-forest",
+      "icon": "icons/horse-armor-t4-forest.png",
+      "wears": {
+        "WH_Steel": "warhorse.steel.chestnut",
+        "WH_Brass": "warhorse.brass.chestnut",
+        "WH_Leather": "warhorse.leather.chestnut",
+        "WH_Cloth": "warhorse.cloth.chestnut"
+      },
+      "name": {
+        "en": "Bronzed Barding, Forest Green",
+        "de": "Bronzierter Rossharnisch, waldgrün",
+        "fr": "Barde bronzée vert forêt"
+      },
+      "description": {
+        "en": "Fluted steel in the colors your horse came with. Nobody makes these any more.",
+        "de": "Geriffelter Stahl in den Farben, die dein Pferd mitbrachte. So etwas macht heute niemand mehr.",
+        "fr": "Acier cannelé aux couleurs d'origine de votre cheval. Plus personne n'en fabrique."
+      },
+      "hit": 1.0
+    },
+    {
+      "key": "t4-gilded",
+      "icon": "icons/horse-armor-t4-gilded.png",
+      "wears": {
+        "WH_Steel": "warhorse.steel.cream",
+        "WH_Brass": "warhorse.brass.cream",
+        "WH_Leather": "warhorse.leather.cream",
+        "WH_Cloth": "warhorse.cloth.cream"
+      },
+      "name": {
+        "en": "Gilded Barding, Teal",
+        "de": "Vergoldeter Rossharnisch, petrol",
+        "fr": "Barde dorée bleu canard"
+      },
+      "description": {
+        "en": "Fluted steel in the colors your horse came with. Nobody makes these any more.",
+        "de": "Geriffelter Stahl in den Farben, die dein Pferd mitbrachte. So etwas macht heute niemand mehr.",
+        "fr": "Acier cannelé aux couleurs d'origine de votre cheval. Plus personne n'en fabrique."
+      },
+      "hit": 1.0
+    }
+  ],
+  "credits": "own work, no third-party files"
+}

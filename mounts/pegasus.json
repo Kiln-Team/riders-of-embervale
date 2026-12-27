@@ -1,0 +1,221 @@
+{
+ "format": 1,
+ "key": "pegasus",
+ "like": "horse",
+ "order": 2,
+ "coats": [
+  {"key": "pegasus"}
+ ],
+ "creature": {
+  "tame": "war-horse-pegasus",
+  "wild": "wild-horse-pegasus"
+ },
+ "gifts": {
+  "comment": "On the ground its gifts are worth what the horse's are. air: in the air (src/AirShares.cs). speed and dive are its gift for speed, climb and glide the one for flying.",
+  "air": {"speed": [0.86, 1.16], "dive": [0.93, 1.1], "turning": [0.85, 1.15], "jump": [0.85, 1.25], "strength": [0.8, 1.25], "climb": [0.9, 1.25], "glide": [0.8, 1.25]}
+ },
+ "rider": {
+  "bare_air": {
+   "comment": "How they sit in the air without a saddle, for whoever wins it up there (art/pegasus/anim/seat_bare.py): each seat under the saddle once more, and those of 'also'. What it throws them about in is mixed by their lean. fades_in: seconds into a seat, where that isn't flies.looks.rider_blend_in.",
+   "also": ["falls", "flings"],
+   "to_the_side": ["glide", "flap", "hard", "glide_left", "glide_right", "flap_left", "flap_right", "hard_left", "hard_right", "roll_left", "roll_right"],
+   "ahead_or_back": ["glide", "flap", "hard", "glide_up", "glide_down", "flap_up", "flap_down", "hard_up", "hard_down", "surge", "again", "stoop", "falls"],
+   "fades_in": {"falls": 0.12, "flings": 0.2}
+  }
+ },
+ "parts": {
+  "armour": {"needed": false},
+  "flies": {
+   "looks": {
+    "comment": "What it can show in the air, role by role, and the moments of those clips (src/AirLooks.cs). The clips' numbers are made with them: models/flight.json, art/pegasus/anim/write_looks.py.",
+    "pivot": [0, 1.8, 0.231],
+    "rein": 5, "turn_spring": 4.2, "climb_spring": 3.6, "spring_lead": 0.5,
+    "nose_up": 18, "nose_down": 36, "beyond": 0.9, "steepest_down": 40, "steepest_up": 22, "lift_nose": 2.2, "lift_nose_most": 14,
+    "hover_turn_rate": 90, "hover_rise": 5, "hover_sink": 4,
+    "rider_blend_in": 0.38,
+    "hooves_leave": 0.88, "take_off_speed": 12, "landing_from": 1.031, "landing_up_to": 1.631,
+    "touch_down_speed": 7.8, "touch_down_below": 0.9, "sink_per_metre": 1.9, "sink_at_least": 0.35,
+    "surge_presses_from": 0.14, "surge_presses_at": 0.38, "surge_presses_to": 0.62, "surge_again_after": 0.84, "surge_glides_from": 0.7,
+    "leap_presses_later": 0.02, "water_presses_later": 0.05, "boost_presses_in_harder": 0.61, "boost_presses_in_flap_hard": 0.43,
+    "hit_caught_at": 0.66, "hit_again_after": 0.7,
+    "crash_along": 6, "crash_hits": 0.11, "crash_stands": 1.25, "slide_most": 4.5, "slide_seconds": 0.62,
+    "hover_brakes_over": 4.5, "brakes_over": 9.5, "hard_over": 14, "beat_ends_below": 9, "lift_flaps": 0.8, "held_lift_flaps": 0.2, "flaps_below": 6,
+    "stoops_at": 25, "stoops_still": 22, "stoops_down": -12, "stoops_down_still": -6, "tucked": 0.5,
+    "lead": {"bank": 15, "nose": 8, "view_for_all": 35, "answers": 1.2},
+    "hind_legs": {"comment": "How late the hind legs hang behind in the air, made with their clips (models/pegasus-hind.json). One whose legs don't hang says false.",
+     "far": 1.25, "turn": {"spring": 4.6, "damping": 0.22, "behind": 0.05}, "climb": {"spring": 4.6, "damping": 0.3, "behind": 0.03}, "up": {"spring": 2.6, "damping": 1.0, "over": 0.35}},
+    "roles": {
+     "glide": {"clip": "glide", "seconds": 4, "loops": true, "blend_in": 0.8, "hold": 1.5, "bank": 44, "nose": [[-1, -34], [0, 2], [1, 20]]},
+     "flap": {"clip": "flap", "seconds": 2.1, "loops": true, "blend_in": 0.9, "hold": 1.5, "bank": 34, "nose": [[-1, -31], [0, 5], [1, 23]], "beat_seconds": 1.05, "leave": [0.8, 0.98]},
+     "flap_hard": {"clip": "flap_hard", "seconds": 1.7, "loops": true, "blend_in": 0.6, "hold": 1.2, "bank": 28, "nose": [[-1, -32.5], [0, 3.5], [1, 21.5]], "beat_seconds": 0.85, "leave": [0.8, 0.98]},
+     "hover": {"clip": "hover", "seconds": 1.1, "loops": true, "blend_in": 0.85, "hold": 1.1, "bank": 9, "nose": [[-1, 18], [0, 21], [1, 26]], "beat_seconds": 0.55, "leave": [0.8, 0.98]},
+     "brake": {"clip": "brake", "seconds": 1.2, "loops": true, "blend_in": 0.6, "hold": 0.6, "bank": 24, "nose": [[0, 25]], "beat_seconds": 0.6, "leave": [0.8, 0.98]},
+     "stoop": {"clip": "stoop", "seconds": 2.4, "loops": true, "blend_in": 0.45, "hold": 0.8, "bank": 44, "nose": [[-1, -34], [0, 2]]},
+     "hover_off": {"clip": "hover_off", "seconds": 2.6333, "loops": false, "blend_in": 0.3, "from": "hover", "into": "flap", "go_over_at": 1.5686, "bank": 34, "lean_at": [[0, 0], [0.1, 0.003], [0.2, 0.023], [0.3, 0.069], [0.4, 0.145], [0.5, 0.246], [0.6, 0.368], [0.7, 0.5], [0.8, 0.632], [0.9, 0.754], [1, 0.855], [1.1, 0.931], [1.2, 0.977], [1.3, 0.997], [1.4, 1], [1.5, 1], [1.6, 1], [1.7, 1], [1.8, 1], [1.9, 1], [2, 1], [2.1, 1], [2.2, 1], [2.3, 1], [2.4, 1], [2.5, 1], [2.6, 1]], "sooner": {"link": "harder", "at": 1.4636}},
+     "harder": {"clip": "harder", "seconds": 1.9, "loops": false, "blend_in": 0.35, "from": "flap", "into": "flap_hard", "go_over_at": 1.035, "bank": 28, "lean_at": [[0, 0], [0.1, 0.007], [0.2, 0.051], [0.3, 0.145], [0.4, 0.285], [0.5, 0.455], [0.6, 0.632], [0.7, 0.79], [0.8, 0.909], [0.9, 0.977], [1, 0.999], [1.1, 1], [1.2, 1], [1.3, 1], [1.4, 1], [1.5, 1], [1.6, 1], [1.7, 1], [1.8, 1], [1.9, 1]]},
+     "easier": {"clip": "easier", "seconds": 2.0833, "loops": false, "blend_in": 0.35, "from": "flap_hard", "into": "flap", "go_over_at": 1.0315, "bank": 34, "lean_at": [[0, 0], [0.1, 0.007], [0.2, 0.051], [0.3, 0.145], [0.4, 0.285], [0.5, 0.455], [0.6, 0.632], [0.7, 0.79], [0.8, 0.909], [0.9, 0.977], [1, 0.999], [1.1, 1], [1.2, 1], [1.3, 1], [1.4, 1], [1.5, 1], [1.6, 1], [1.7, 1], [1.8, 1], [1.9, 1], [2, 1]]},
+     "rein_in": {"clip": "rein_in", "seconds": 1.8167, "loops": false, "blend_in": 0.3, "from": "glide", "into": "brake", "go_over_at": 1.2, "bank": 24, "lean_at": [[0, 0], [0.1, 0], [0.2, 0.001], [0.3, 0.042], [0.4, 0.168], [0.5, 0.371], [0.6, 0.606], [0.7, 0.814], [0.8, 0.95], [0.9, 0.998], [1, 1], [1.1, 1], [1.2, 1], [1.3, 1], [1.4, 1], [1.5, 1], [1.6, 1], [1.7, 1], [1.8, 1]]},
+     "tuck": {"clip": "tuck", "seconds": 1.75, "loops": false, "blend_in": 0.25, "from": "glide", "into": "stoop", "go_over_at": 1, "bank": 44, "lean_at": [[0, 0], [0.1, 0], [0.2, 0.023], [0.3, 0.145], [0.4, 0.368], [0.5, 0.632], [0.6, 0.855], [0.7, 0.977], [0.8, 1], [0.9, 1], [1, 1], [1.1, 1], [1.2, 1], [1.3, 1], [1.4, 1], [1.5, 1], [1.6, 1], [1.7, 1]]},
+     "unfurl": {"clip": "unfurl", "seconds": 2, "loops": false, "blend_in": 0.25, "from": "stoop", "into": "glide", "go_over_at": 1.25, "bank": 44, "lean_at": [[0, 0], [0.1, 0.001], [0.2, 0.05], [0.3, 0.197], [0.4, 0.424], [0.5, 0.673], [0.6, 0.874], [0.7, 0.98], [0.8, 1], [0.9, 1], [1, 1], [1.1, 1], [1.2, 1], [1.3, 1], [1.4, 1], [1.5, 1], [1.6, 1], [1.7, 1], [1.8, 1], [1.9, 1], [2, 1]]},
+     "surge_up": {"clip": "surge_up", "seconds": 1.6167, "loops": false, "blend_in": 0.4, "from": "flap", "into": "flap", "go_over_at": 0.86, "bank": 34, "lean_at": [[0, 0], [0.1, 0.014], [0.2, 0.091], [0.3, 0.246], [0.4, 0.455], [0.5, 0.674], [0.6, 0.855], [0.7, 0.965], [0.8, 0.999], [0.9, 1], [1, 1], [1.1, 1], [1.2, 1], [1.3, 1], [1.4, 1], [1.5, 1], [1.6, 1]], "lean_in": 0.5},
+     "surge_again": {"clip": "surge_again", "seconds": 1.6167, "loops": false, "blend_in": 0.4, "from": "flap", "into": "flap", "go_over_at": 0.86, "bank": 34, "lean_at": [[0, 0], [0.1, 0.014], [0.2, 0.091], [0.3, 0.246], [0.4, 0.455], [0.5, 0.674], [0.6, 0.855], [0.7, 0.965], [0.8, 0.999], [0.9, 1], [1, 1], [1.1, 1], [1.2, 1], [1.3, 1], [1.4, 1], [1.5, 1], [1.6, 1]], "lean_in": 0.5},
+     "leap_fly": {"clip": "leap_fly", "seconds": 1.6333, "loops": false, "blend_in": 0.24, "from": "takeoff_run", "into": "flap", "go_over_at": 0.88, "bank": 34, "lean_at": [[0, 0], [0.1, 0.023], [0.2, 0.145], [0.3, 0.368], [0.4, 0.632], [0.5, 0.855], [0.6, 0.977], [0.7, 1], [0.8, 1], [0.9, 1], [1, 1], [1.1, 1], [1.2, 1], [1.3, 1], [1.4, 1], [1.5, 1], [1.6, 1]]},
+     "roll_left": {"clip": "roll_left", "seconds": 1.35, "loops": false, "blend_in": 0.12, "go_over_at": 0.8, "into": "glide", "side": -1, "bank": 44, "nose": [[-1, -34], [0, 2], [1, 20]]},
+     "roll_right": {"clip": "roll_right", "seconds": 1.35, "loops": false, "blend_in": 0.12, "go_over_at": 0.8, "into": "glide", "side": 1, "bank": 44, "nose": [[-1, -34], [0, 2], [1, 20]]},
+     "takeoff": {"clip": "takeoff", "seconds": 2.2833, "loops": false, "blend_in": 0.32, "go_over_at": 1.6833, "body_up": [[0.55, 0], [0.6, 0.02], [0.65, 0.16], [0.7, 0.52], [0.75, 1.09], [0.8, 1.84], [0.85, 2.67], [0.9, 3.47], [0.95, 4.16], [1, 4.65], [1.05, 4.92], [1.1, 5], [1.15, 5]]},
+     "landing": {"clip": "landing", "seconds": 3.1, "loops": false, "blend_in": 0.5, "go_over_at": 2.6, "body_up": [[0, -1.5], [0.05, -1.5], [0.1, -1.5], [0.15, -1.5], [0.2, -1.5], [0.25, -1.48], [0.3, -1.45], [0.35, -1.39], [0.4, -1.31], [0.45, -1.2], [0.5, -1.09], [0.55, -0.96], [0.6, -0.83], [0.65, -0.72], [0.7, -0.61], [0.75, -0.53], [0.8, -0.47], [0.85, -0.44], [0.9, -0.42], [0.95, -0.42], [1, -0.42], [1.05, -0.12], [1.1, 0]]},
+     "takeoff_run": {"clip": "takeoff_run", "seconds": 3.2, "loops": true, "blend_in": 0.45, "beat_seconds": 0.5333, "beat_at_start": 0.993, "leave": [0.8, 0.98]},
+     "touchdown_run": {"clip": "touchdown_run", "seconds": 3.2, "loops": true, "blend_in": 0.45, "beat_seconds": 0.5333, "beat_at_start": 0.993},
+     "hit_air": {"clip": "hit_air", "seconds": 1.75, "loops": false, "blend_in": 0.1, "from": "flap", "into": "flap", "go_over_at": 1, "bank": 34, "lean_at": [[0, 0], [0.1, 0.012], [0.2, 0.076], [0.3, 0.21], [0.4, 0.397], [0.5, 0.603], [0.6, 0.79], [0.7, 0.924], [0.8, 0.988], [0.9, 1], [1, 1], [1.1, 1], [1.2, 1], [1.3, 1], [1.4, 1], [1.5, 1], [1.6, 1], [1.7, 1]], "lean_in": 0.5},
+     "hit_air_again": {"clip": "hit_air_again", "seconds": 1.75, "loops": false, "blend_in": 0.1, "from": "flap", "into": "flap", "go_over_at": 1, "bank": 34, "lean_at": [[0, 0], [0.1, 0.012], [0.2, 0.076], [0.3, 0.21], [0.4, 0.397], [0.5, 0.603], [0.6, 0.79], [0.7, 0.924], [0.8, 0.988], [0.9, 1], [1, 1], [1.1, 1], [1.2, 1], [1.3, 1], [1.4, 1], [1.5, 1], [1.6, 1], [1.7, 1]], "lean_in": 0.5},
+     "crash": {"clip": "crash", "seconds": 2.1, "loops": false, "blend_in": 0.07, "go_over_at": 1.25},
+     "crash_down": {"clip": "crash_down", "seconds": 2.1, "loops": false, "blend_in": 0.07, "go_over_at": 1.25},
+     "water_off": {"clip": "water_off", "seconds": 1.6667, "loops": false, "blend_in": 0.22, "from": "takeoff_run", "into": "flap", "go_over_at": 0.91, "bank": 34, "lean_at": [[0, 0], [0.1, 0.023], [0.2, 0.145], [0.3, 0.368], [0.4, 0.632], [0.5, 0.855], [0.6, 0.977], [0.7, 1], [0.8, 1], [0.9, 1], [1, 1], [1.1, 1], [1.2, 1], [1.3, 1], [1.4, 1], [1.5, 1], [1.6, 1]]},
+     "water_in": {"clip": "water_in", "seconds": 1.9, "loops": false, "blend_in": 0.18, "go_over_at": 0.62}
+    }
+   },
+   "wings": {
+    "comment": "How it flies and what that costs (src/Wings.cs). Metres, metres a second, m/s\u00b2, seconds, degrees. Rows are [speed, value] with rising speeds.",
+    "speed": {
+     "comment": "Speed along the way it flies: the slowest glide, the one a level glide settles at, the most on its own power, the most in a dive.",
+     "slowest": 8, "glide": 14, "climbing_out": 24, "fastest": 45,
+     "air_takes": 0.1414, "gathers": 0.35, "dive_pull": 14, "dive_held": [36, 49.5], "push_ease": 0.12, "stands_below": 0.25,
+     "thrust": 8, "thrust_ease": 1.2, "power_ease": 0.3, "steepest_under_power": 45, "climb_costs": 12
+    },
+    "up": {
+     "steepest": 85,
+     "carries": [[0, -10], [8, -8], [14, -4.76], [17, 0], [20, 22], [25, 60], [30, 85]],
+     "rates": [[0, 110], [14, 105], [24, 95], [45, 85]],
+     "follows": 4.5, "ease": 0.14, "sinks_at_a_stand": 3, "sink_ease": 0.45
+    },
+    "turn": {
+     "rates": [[0, 110], [14, 84], [24, 74], [45, 52]],
+     "held_rates": [[0, 120], [14, 108], [24, 98], [45, 74]],
+     "follows": 2.8, "ease": 0.22, "costs": 1.2, "costs_in_full_over": 6
+    },
+    "boost": {
+     "speed": 31, "thrust": 12, "ease": 2.2, "climb_costs": 14.5, "holds": 3.5, "loses": 0.1, "fades": [36.5, 39], "downhill": [[-12, 0], [-4, 1]],
+     "stroke": 3, "stroke_wait": 3, "pauses": 0.5
+    },
+    "beat": {"metres": 8.4, "ease": 0.3},
+    "brake": {"pull": 6, "ease": 1.1, "to_a_stand": 13, "to_a_stand_ease": 2, "comes_down_below": 5},
+    "roll": {"from": 16, "seconds": 0.8, "aside": 4, "wait": 1},
+    "ground": {
+     "comment": "The ground, rock and roofs. hurts: [from this many m/s on, share of its health for each one over].",
+     "crashes_from": 10, "crashes_into_rock_from": 14, "hurts": [8, 0.025], "grazes_within": 4, "stays_below": 16,
+     "runs_off_above": 12, "runs_off_brake": 13, "touches_after": 1.5,
+     "falls_back": 2.5, "falls_back_for": 0.4, "falls_faster": 9, "caught": [0.4, 0.75], "obeys_after": 1, "caught_speed": 3,
+     "upright_in": 0.3, "turns_along": 0.14,
+     "slides_off": {"after": 0.3, "aside": 4, "down": 1.5, "for": 0.6},
+     "frees": [3, 1]
+    },
+    "body": {
+     "comment": "Its size. flying: the capsule it collides with in the air, from its belly to over its rider's head.",
+     "flying": {"low": [0, 1.5, 0.1], "high": [0, 2.5, 0.1], "radius": 0.5},
+     "under_feet": 0.4, "beside_feet": 0.8, "seen_within": 1.5, "treads": 0.25, "hangs_within": 0.75
+    },
+    "off": {
+     "comment": "Taking off, and a rider who gets off up there. takes and needs: seconds of a gallop, and the least share of the bar.",
+     "climbs_for": 1.5, "climbs_at": 15, "leap_metres": 3, "leaves_with": 0.5, "left_by": 1.2, "takes": 3.75, "needs": 0.1, "rider_off_level_in": 0.2
+    },
+    "water": {
+     "comment": "Deep water. bears_up: [m/s for each metre under, at most].",
+     "first_up": 2, "first_beat_metres": 5, "surfaces_in": 2, "bank_presses": 4, "dips": 0.7, "bears_up": [6, 4],
+     "plunges_over": 6, "plunges": 0.1, "plunges_most": 1.6, "sinks": [1.5, 3], "dives_for": 3,
+     "slows": 3, "takes": 0.4, "takes_at": 20, "softens": 0.7
+    },
+    "land": {
+     "comment": "Down on the spot. comes_down: rows of [height, m/s]. breaks_off and gives_up: [m/s up, seconds on its own power].",
+     "comes_down": [[1.03, 1.4], [3, 2.6], [8, 6], [32, 9]], "unseen": 6,
+     "sinks_at_least": 0.3, "sinks_at_least_from": 0.6, "sink_ease": 0.3, "judged_from": 9, "sets_down_below": 0.6, "spot_speed": 3,
+     "breaks_off_for": 1, "breaks_off": [1, 0.8], "gives_up": [1, 1],
+     "feet_at": 1.1, "corrects": 3, "corrects_within": [-1.6, 1], "last_sink": 0.5, "stride": 0.5333
+    },
+    "toll": {
+     "comment": "What it costs and gives back (src/Wings.cs, AirToll), for each FlightStamina of the server. A dive's speeds, the low bar and the flat way are the same in all three.",
+     "relaxed": {"power": 0.55, "work": 0, "air": 0, "beat": 1.2, "roll": 1, "hover": 0.8333333333333334, "metre": 0, "glide": 0.12, "back": 0.1, "faster": 0.3870967741935484, "fast": 0.8},
+     "normal": {"power": 0.18, "work": 0.13, "air": 0.084, "beat": 1.45, "roll": 1, "hover": 0.8333333333333334, "metre": 0.08, "glide": 0.12, "back": 0.1, "deep": 20, "whole": 28},
+     "demanding": {"power": 0.5, "work": 0.21, "air": 0.094, "beat": 2.5, "roll": 1, "hover": 0.8333333333333334, "metre": 0.052},
+     "dives": [16, 28], "waits": 1, "least": 0.25, "longer": 25, "forgets": 14, "low_bar": [0.2, 0.35], "flat": [12, 25], "fast": [18, 21]
+    }
+   },
+   "marks": {
+    "comment": "What is seen and heard of a flight, and how the rider's camera goes with it (src/Mounts/AirMarks.cs). Metres, metres a second, seconds. An effect, a sound or a view may be false: it hasn't got that. eye: from the camera. ahead: before a stroke is hardest, the air begins to go.",
+    "tips": ["Generic04", "Generic05"],
+    "eye": {"own": 16, "halves": 35, "far": 85},
+    "ahead": 0.12, "boost_again": 3, "presses_at": 0.45,
+    "press": {"effect": "wing-press", "lasts": 3.2},
+    "flash": {"effect": "dive-flash", "lasts": 3.2, "from": 28, "after": 0.2},
+    "loose": {"effect": "feathers-loose", "lasts": 3.4},
+    "breath": {"effect": "wing-breath", "lasts": 1.0},
+    "rush": {"effect": "air-rush", "on": "Root", "from": 22, "full": 45, "soon": 0.65},
+    "vapour": {"effect": "dive-vapour", "on": "Root", "from": 25, "full": 40},
+    "gust": {"effect": "boost-gust", "on": "Root", "seconds": 0.5, "rises": 0.06, "falls": 0.22},
+    "streak": {"effect": "tip-streak", "from": 19, "full": 32, "roll_from": 17, "roll_full": 27, "far": 90},
+    "wind": {"rush": "air-rush", "roar": "air-roar", "rush_from": 5, "roar_from": 17, "full": 45, "of_tips": 0.35, "near": 18, "far": 45},
+    "beats": {"stroke": ["wing-hard", "wing-hard-feathers"], "hushed": ["wing-hard", "wing-hard-feathers", "wing-beat", "wing-beat-feathers", "wing-hover", "wing-hover-feathers"], "alone": 0.25},
+    "ground": {
+     "low": 6, "stirs": 5, "every": 4.5, "often": 0.11, "seldom": 0.35, "whole": 30, "before": 2.5, "belly": 1.35,
+     "beat_below": 8, "beat_up_to": 5, "lands_under": 1.6, "touches_under": 0.4,
+     "water": {"in": 0.3, "out": 0.1, "wet": 1.7, "drips_every": 0.13, "hardest": 18, "of_speed": 0.35},
+     "wash": {"effect": "air-wash", "lasts": 2.2}, "spray": {"effect": "air-spray", "lasts": 1.4}, "blast": {"effect": "air-blast", "lasts": 2.8},
+     "crash": {"effect": "air-crash", "lasts": 3.3}, "turf": {"effect": "air-turf", "lasts": 1.6}, "splash": {"effect": "air-splash", "lasts": 1.4}, "drips": {"effect": "air-drips", "lasts": 1.0}
+    },
+    "camera": {
+     "full": {
+      "by_speed": [[0, -1, 0, 0], [8, -0.4, 0, 0], [14, 0, 0, 0], [17, 0, 0, 0], [24, 0.9, 6, 0], [29, 1.7, 9.6, 0], [38, 3, 14.5, 0.01]],
+      "boosted": [2, 11, 0.004], "fastest": [3.6, 17, 0.022],
+      "eases": 0.8, "leads": [0.15, 4.8, 0.8], "tilts": [6.5, 8, 0.35],
+      "beat": [0.075, 0.18, 0.24, 0.5], "boost": [0.03, 0.35, 0.3, 1.1], "takeoff": [0.2, 0, 0.3, 0.6], "hit": [0, -0.3, 0.07, 0.5], "landing": [-0.17, 0, 0.08, 0.4], "falls": [5.5, 0, 1.1, 1.2]
+     },
+     "calm": {"by_speed": [[0, -0.5, 0, 0], [14, 0, 0, 0], [20, 0, 0, 0], [45, 1.2, 5, 0]], "eases": 1.2, "leads": [0.06, 2, 1], "tilts": false}
+    }
+   }
+  },
+  "herds": {
+   "comment": "It lives alone on high, open ground, and there are very few (src/Wild/Heights.cs). It is fed as a horse is, with more meals, and ridden in the air. likes: Albaneve Summits, Nomad Highlands, seldom Springlands.",
+   "chance_comment": "4 to 5 on the whole map at the default setting, which takes 0.6 of this (three maps looked through, lab/homes_worlds.py), so as rare as the crocodile; about one world in a hundred has none. Once it is out this may go up, never down: whoever has a home keeps it then.",
+   "map": "pegasus", "size": [1, 1], "chance": 0.23,
+   "likes": {"ColdHeights": 1, "Steppes": 0.6, "Grassland": 0.2, "Wetland": false, "Deepforest": false, "Desert": false, "AncientLand": false},
+   "ground_comment": "The horse's, and the bare granite of the Albaneve Summits: their tops are made of little else, and without it hardly a square there had a place.",
+   "ground": [1558115984, 2517406505, 2732808327, 3787344002, 4095370049, 1422307195, 3937186197, 459345780, 3585782303, 2493843175, 2925726773, 2080424991, 2541805223, 2421105715, 4044361518, 1458330217, 3865976041],
+   "heights": {"spots": 24, "over": 20, "across": 3, "slope": 0.45, "may_slope": 0.25, "about": 2.6, "even": 0.8},
+   "better": 0.1, "days_until_next": 7,
+   "tamed": {"meals": [4, 4, 5, 6, 7]},
+   "soars": {
+    "comment": "Its day in the air and the ride up there (src/Wild/Air). Meters and seconds; a list of five goes by rarity. ride.counts: from when to when in a figure the lean counts, ride.kick: when they lose their hold; ride.doubles: how many throws come on the heels of another (a turn back, or a turn out of a climb), and how many seconds after it; and ride.flings: what it does between two figures (art/pegasus/anim/fling.py; its numbers are written to models/pegasus-wild.json).",
+    "circles": {"wide": 45, "high": 34, "sinks": [3, 7], "comes_over": 150, "beside": 50},
+    "day": {"flies": [50, 90], "grazes": [90, 180], "comes_down_for": 45, "alone_within": 80},
+    "flees": {"least": 70, "seen": 95, "most": 200, "home_after": 240, "circles_for": 60},
+    "ride": {
+     "rises_to": 50, "rises_for": 5, "air": 25, "falls": 24, "round": 90,
+     "counts": [0.55, 1.45], "kick": 1.2,
+     "banks": 2.0, "climbs": 2.0, "drops": 2.4, "rolls": 2.1, "rolls_each": [0, 0, 5, 4, 4],
+     "doubles": {"throws": [0, 0, 1, 2, 3], "after": [0.9, 0.9, 0.9, 0.85, 0.8]},
+     "flings": {"clip": "flings", "seconds": 1.85, "blend_in": 0.2, "go_over_at": 1.1},
+     "calms": 1.8, "down_within": 15
+    }
+   },
+   "bucks": {
+    "throws": [6, 7, 9, 11, 13], "answer": [0.85, 0.78, 0.7, 0.62, 0.55],
+    "pauses": [[1.0, 1.5], [0.9, 1.3], [0.7, 1.1], [0.6, 1.0], [0.5, 0.9]],
+    "costs": [0.4, 0.44, 0.48, 0.49, 0.6], "gives": [0.1, 0.08, 0.07, 0.06, 0.05], "calms": [45, 60, 75, 100, 120]
+   }
+  }
+ },
+ "seat": {"bare": [0, 1.489, 0.28]},
+ "names": {"body": "pegasus-body", "graph": "pegasus-moves"},
+ "model": {"file": "models/pegasus.glb", "clips": "models/pegasus-ground-clips.glb"},
+ "skeleton": {"solver": false},
+ "sounds": {
+  "on_clips": {"beats": ["wing-beat", "wing-strong", "wing-hard", "wing-hover"]}
+ },
+ "words": "horse",
+ "blocks": {
+  "comment": "What differs from the horse's: its own body file, for a tamed one and a wild one alike the model that wears nothing (nobody puts a saddle on it: only its armours bring one), its wings in the slots, wider bounds.",
+  "files": {"creatures": "blocks/creatures.json", "bodies": "blocks/pegasus.bodies.json"},
+  "models": {"tame": "models/wild_{coat}", "wild": "models/wild_{coat}"},
+  "slots": {"Generic02": "wing_hand_L", "Generic03": "wing_hand_R", "Generic04": "wing_primary08_tip_L", "Generic05": "wing_primary08_tip_R"},
+  "bounds": {"min": [-0.9, -0.15, -2.42], "max": [0.9, 3.2, 2.42]}
+ }
+}

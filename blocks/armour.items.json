@@ -1,0 +1,298 @@
+{
+  "format": 1,
+  "comment": "Made by art/tools/join_armours.py from art/armour/*.json: change it there.",
+  "items": {
+    "horse-armor-t1": {
+      "name": "Patched Hide Barding",
+      "description": "The hide, jaws and tusks of the beast that hunted your mount, sewn and lashed together by the fire. Now your mount looks out of its mouth.",
+      "texts": {
+        "de": {
+          "name": "Geflickter Rossharnisch",
+          "description": "Fell, Kiefer und Hauer des Untiers, das dein Reittier jagte, am Feuer zusammengenäht und festgezurrt. Jetzt schaut dein Reittier aus seinem Maul."
+        },
+        "fr": {
+          "name": "Barde de peaux cousues",
+          "description": "La peau, les mâchoires et les défenses de la bête qui chassait votre monture, cousues et liées au coin du feu. À présent, c'est votre monture qui regarde par sa gueule."
+        }
+      },
+      "stack": 1,
+      "visual": {
+        "icon": "icons/horse-armor-t1.png"
+      }
+    },
+    "horse-armor-t2": {
+      "name": "Copper Barding",
+      "description": "The lead ram of a war flock, beaten out of copper ring by ring. Where the village's cracked bell sounds, the flock follows.",
+      "texts": {
+        "de": {
+          "name": "Kupferner Rossharnisch",
+          "description": "Der Leithammel einer Kriegsherde, Ring um Ring aus Kupfer getrieben. Wo die gesprungene Glocke des Dorfes schlägt, folgt die Herde."
+        },
+        "fr": {
+          "name": "Barde de cuivre",
+          "description": "Le bélier de tête d'un troupeau de guerre, battu dans le cuivre anneau par anneau. Où sonne la cloche fêlée du village, le troupeau suit."
+        }
+      },
+      "stack": 1,
+      "visual": {
+        "icon": "icons/horse-armor-t2.png"
+      }
+    },
+    "horse-armor-t3": {
+      "name": "Bronze Barding",
+      "description": "A giant of bronze stood over the arena until they pulled him down. Your horse wears what was left: his face, his helmet and his hand. Rub the nose for luck.",
+      "texts": {
+        "de": {
+          "name": "Bronzener Rossharnisch",
+          "description": "Ein Riese aus Bronze stand über der Arena, bis man ihn stürzte. Dein Pferd trägt, was übrig blieb: sein Gesicht, seinen Helm und seine Hand. Reib ihm die Nase, das bringt Glück."
+        },
+        "fr": {
+          "name": "Barde de bronze",
+          "description": "Un géant de bronze dominait l'arène, jusqu'au jour où on l'abattit. Votre cheval porte ce qu'il en reste : son visage, son casque et sa main. Frottez-lui le nez, ça porte bonheur."
+        }
+      },
+      "stack": 1,
+      "visual": {
+        "icon": "icons/horse-armor-t3.png"
+      }
+    },
+    "horse-armor-t4": {
+      "name": "Steel Barding",
+      "description": "The dragon no knight could kill. It wears their swords and flies on their cloaks.",
+      "texts": {
+        "de": {
+          "name": "Stählerner Rossharnisch",
+          "description": "Der Drache, den kein Ritter bezwang. Er trägt ihre Schwerter und fliegt auf ihren Umhängen."
+        },
+        "fr": {
+          "name": "Barde d'acier",
+          "description": "Le dragon qu'aucun chevalier n'a pu tuer. Il porte leurs épées et vole sur leurs capes."
+        }
+      },
+      "stack": 1,
+      "visual": {
+        "icon": "icons/horse-armor-t4.png"
+      }
+    },
+    "horse-armor-t4-crimson": {
+      "name": "Steel Barding, Crimson",
+      "description": "Fluted steel in the colors your horse came with. Nobody makes these any more.",
+      "texts": {
+        "de": {
+          "name": "Stählerner Rossharnisch, karmesinrot",
+          "description": "Geriffelter Stahl in den Farben, die dein Pferd mitbrachte. So etwas macht heute niemand mehr."
+        },
+        "fr": {
+          "name": "Barde d'acier cramoisie",
+          "description": "Acier cannelé aux couleurs d'origine de votre cheval. Plus personne n'en fabrique."
+        }
+      },
+      "stack": 1,
+      "visual": {
+        "icon": "icons/horse-armor-t4-crimson.png"
+      }
+    },
+    "horse-armor-t4-violet": {
+      "name": "Blackened Barding, Violet",
+      "description": "Fluted steel in the colors your horse came with. Nobody makes these any more.",
+      "texts": {
+        "de": {
+          "name": "Geschwärzter Rossharnisch, violett",
+          "description": "Geriffelter Stahl in den Farben, die dein Pferd mitbrachte. So etwas macht heute niemand mehr."
+        },
+        "fr": {
+          "name": "Barde noircie violette",
+          "description": "Acier cannelé aux couleurs d'origine de votre cheval. Plus personne n'en fabrique."
+        }
+      },
+      "stack": 1,
+      "visual": {
+        "icon": "icons/horse-armor-t4-violet.png"
+      }
+    },
+    "horse-armor-t4-azure": {
+      "name": "Steel Barding, Azure",
+      "description": "Fluted steel in the colors your horse came with. Nobody makes these any more.",
+      "texts": {
+        "de": {
+          "name": "Stählerner Rossharnisch, azurblau",
+          "description": "Geriffelter Stahl in den Farben, die dein Pferd mitbrachte. So etwas macht heute niemand mehr."
+        },
+        "fr": {
+          "name": "Barde d'acier azur",
+          "description": "Acier cannelé aux couleurs d'origine de votre cheval. Plus personne n'en fabrique."
+        }
+      },
+      "stack": 1,
+      "visual": {
+        "icon": "icons/horse-armor-t4-azure.png"
+      }
+    },
+    "horse-armor-t4-forest": {
+      "name": "Bronzed Barding, Forest Green",
+      "description": "Fluted steel in the colors your horse came with. Nobody makes these any more.",
+      "texts": {
+        "de": {
+          "name": "Bronzierter Rossharnisch, waldgrün",
+          "description": "Geriffelter Stahl in den Farben, die dein Pferd mitbrachte. So etwas macht heute niemand mehr."
+        },
+        "fr": {
+          "name": "Barde bronzée vert forêt",
+          "description": "Acier cannelé aux couleurs d'origine de votre cheval. Plus personne n'en fabrique."
+        }
+      },
+      "stack": 1,
+      "visual": {
+        "icon": "icons/horse-armor-t4-forest.png"
+      }
+    },
+    "horse-armor-t4-gilded": {
+      "name": "Gilded Barding, Teal",
+      "description": "Fluted steel in the colors your horse came with. Nobody makes these any more.",
+      "texts": {
+        "de": {
+          "name": "Vergoldeter Rossharnisch, petrol",
+          "description": "Geriffelter Stahl in den Farben, die dein Pferd mitbrachte. So etwas macht heute niemand mehr."
+        },
+        "fr": {
+          "name": "Barde dorée bleu canard",
+          "description": "Acier cannelé aux couleurs d'origine de votre cheval. Plus personne n'en fabrique."
+        }
+      },
+      "stack": 1,
+      "visual": {
+        "icon": "icons/horse-armor-t4-gilded.png"
+      }
+    },
+    "horse-armor-t5": {
+      "name": "Frostfang Barding",
+      "description": "Something bigger than a wolf tore this armor open. Winter grew the missing half back, and left the claw in it.",
+      "texts": {
+        "de": {
+          "name": "Frostfang-Rossharnisch",
+          "description": "Etwas Größeres als ein Wolf hat diesen Harnisch aufgerissen. Der Winter ließ die fehlende Hälfte nachwachsen und die Kralle stecken."
+        },
+        "fr": {
+          "name": "Barde de Croc-de-givre",
+          "description": "Quelque chose de plus grand qu'un loup a déchiré cette armure. L'hiver a fait repousser la moitié manquante, et y a laissé la griffe."
+        }
+      },
+      "stack": 1,
+      "visual": {
+        "icon": "icons/horse-armor-t5.png"
+      }
+    },
+    "horse-armor-t6": {
+      "name": "Sunfeather Barding",
+      "description": "A feathered serpent that is the day itself: night at its tail, sunrise in its hood. You always ride into the morning.",
+      "texts": {
+        "de": {
+          "name": "Sonnenfeder-Rossharnisch",
+          "description": "Eine gefiederte Schlange, die der Tag selbst ist: am Schweif die Nacht, über dem Kopf der Sonnenaufgang. Du reitest immer in den Morgen."
+        },
+        "fr": {
+          "name": "Barde de Plume-soleil",
+          "description": "Un serpent à plumes qui est le jour lui-même : la nuit à sa queue, l'aube à sa tête. Vous chevauchez toujours vers le matin."
+        }
+      },
+      "stack": 1,
+      "visual": {
+        "icon": "icons/horse-armor-t6.png"
+      }
+    },
+    "horse-armor-t7": {
+      "name": "Emberflight Barding",
+      "description": "Every feather of its wings bears the name of a rider who is gone. The newest still glows and has no name yet.",
+      "texts": {
+        "de": {
+          "name": "Glutschwingen-Rossharnisch",
+          "description": "Jede Feder seiner Schwingen trägt den Namen eines Reiters, der nicht mehr ist. Die jüngste glüht noch und hat keinen Namen."
+        },
+        "fr": {
+          "name": "Barde de Vol-de-braise",
+          "description": "Chaque plume de ses ailes porte le nom d'un cavalier disparu. La plus récente rougeoie encore et n'a pas de nom."
+        }
+      },
+      "stack": 1,
+      "visual": {
+        "icon": "icons/horse-armor-t7.png"
+      }
+    },
+    "horse-armor-l1": {
+      "name": "Oathlight Barding",
+      "description": "Blades of gold around a small sun. Its light stands in every seam and breathes with the horse. It wants to be seen.",
+      "texts": {
+        "de": {
+          "name": "Eidlicht-Rossharnisch",
+          "description": "Goldene Klingen um eine kleine Sonne. Ihr Licht steht in jeder Fuge und atmet mit dem Pferd. Er will gesehen werden."
+        },
+        "fr": {
+          "name": "Barde de Serment-de-lumière",
+          "description": "Des lames d'or autour d'un petit soleil. Sa lumière brille à chaque jointure et respire avec le cheval. Elle veut être vue."
+        }
+      },
+      "stack": 1,
+      "rarity": "legendary",
+      "visual": {
+        "icon": "icons/horse-armor-l1.png"
+      }
+    },
+    "horse-armor-l2": {
+      "name": "Spellbound Barding",
+      "description": "Crystal and silver that never quite touch your mount. The book turns its own pages.",
+      "texts": {
+        "de": {
+          "name": "Bannspruch-Rossharnisch",
+          "description": "Kristall und Silber, die dein Reittier nie ganz berühren. Das Buch blättert von selbst um."
+        },
+        "fr": {
+          "name": "Barde d'Envoûtement",
+          "description": "Du cristal et de l'argent qui ne touchent jamais tout à fait votre monture. Le livre tourne ses pages tout seul."
+        }
+      },
+      "stack": 1,
+      "rarity": "legendary",
+      "visual": {
+        "icon": "icons/horse-armor-l2.png"
+      }
+    },
+    "horse-armor-l3": {
+      "name": "Hushblade Barding",
+      "description": "A king's mantle, worn inside out, and other people's things. Nobody heard this horse.",
+      "texts": {
+        "de": {
+          "name": "Flüsterklingen-Rossharnisch",
+          "description": "Ein Königsmantel, auf links getragen, und Dinge, die anderen gehörten. Dieses Pferd hat niemand gehört."
+        },
+        "fr": {
+          "name": "Barde de Lame-muette",
+          "description": "Un manteau de roi porté à l'envers et les affaires des autres. Personne n'a entendu ce cheval."
+        }
+      },
+      "stack": 1,
+      "rarity": "legendary",
+      "visual": {
+        "icon": "icons/horse-armor-l3.png"
+      }
+    },
+    "horse-armor-l4": {
+      "name": "Shroudgrown Barding",
+      "description": "Two went into the Shroud, a horse and its knight. This is what came back, and the lantern is still burning.",
+      "texts": {
+        "de": {
+          "name": "Miasmawuchs-Rossharnisch",
+          "description": "Zwei gingen ins Miasma, ein Pferd und sein Ritter. Das hier kam zurück, und die Laterne brennt noch."
+        },
+        "fr": {
+          "name": "Barde de Brume-racine",
+          "description": "Ils étaient deux à entrer dans la Brume, un cheval et son chevalier. Voilà ce qui en est revenu, et la lanterne brûle toujours."
+        }
+      },
+      "stack": 1,
+      "rarity": "legendary",
+      "visual": {
+        "icon": "icons/horse-armor-l4.png"
+      }
+    }
+  }
+}

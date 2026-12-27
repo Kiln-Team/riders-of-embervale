@@ -1,0 +1,34 @@
+{
+  "format": 1,
+  "armour": "t4",
+  "mount": "scorpion",
+  "about": "The dragon no knight could kill rears up over the rider: the tail is its neck, the sting its one fang, and the claws carry the wings it made of the knights' swords and cloaks.",
+  "model": {
+    "gltf": "models/mounts/scorpion/armour/t4.glb",
+    "lods": ["models/mounts/scorpion/armour/t4_lod1.glb", "models/mounts/scorpion/armour/t4_lod2.glb", "models/mounts/scorpion/armour/t4_lod3.glb"],
+    "pixelSizes": [0, 0.012, 0.028, 0.065]
+  },
+  "materials": {
+    "scorpion.armour.t4": {
+      "kind": "opaque",
+      "albedo": "models/textures/scorpion/armour_t4_albedo.png",
+      "normal": "models/textures/scorpion/armour_t4_normal.png",
+      "metallicRoughness": "models/textures/scorpion/armour_t4_orm.png",
+      "occlusion": "models/textures/scorpion/armour_t4_orm.png",
+      "doubleSided": true
+    },
+    "scorpion.armour.t4.soft": {
+      "kind": "dithered",
+      "albedo": "models/textures/armour/t4_soft.png",
+      "normal": "models/textures/armour/t4_soft_n.png",
+      "metallicRoughness": "models/textures/armour/t4_soft_orm.png",
+      "occlusion": "models/textures/armour/t4_soft_orm.png",
+      "doubleSided": true
+    }
+  },
+  "wears": {
+    "armour": "scorpion.armour.t4",
+    "armour_soft": "scorpion.armour.t4.soft"
+  },
+  "coats": ["desert"]
+}

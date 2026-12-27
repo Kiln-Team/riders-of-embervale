@@ -1,0 +1,23 @@
+{
+  "format": 1,
+  "comment": "Made by art/harpoon/lines.py: change it there and run it again. The chain and the bolt of a harpoon thrower, and what glows of it: how hot, says the creature's colour.",
+  "materials": {
+    "harpoon.chain": {
+      "albedo": "models/textures/harpoon/chain_albedo.png",
+      "normal": "models/textures/harpoon/chain_normal.png",
+      "metallicRoughness": "models/textures/harpoon/chain_orm.png",
+      "occlusion": "models/textures/harpoon/chain_orm.png"
+    },
+    "harpoon.heat": {
+      "albedo": "models/textures/harpoon/chain_albedo.png",
+      "normal": "models/textures/harpoon/chain_normal.png",
+      "metallicRoughness": "models/textures/harpoon/chain_orm.png",
+      "occlusion": "models/textures/harpoon/chain_orm.png",
+      "emissive": {
+        "map": "models/textures/harpoon/chain_heat.png",
+        "color": "#ffffff",
+        "strength": 30
+      }
+    }
+  }
+}

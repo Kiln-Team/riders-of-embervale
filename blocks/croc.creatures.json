@@ -1,0 +1,69 @@
+{
+  "format": 1,
+  "comment": "Made by art/kit/blocks.py from mounts/croc.json: change it there and run it again.",
+  "creatures": {
+    "mount-croc": {
+      "name": "Crocodile",
+      "body": "croc-body",
+      "animation": "croc-moves",
+      "ai": {
+        "like": "vukah",
+        "faction": "PlayerAlly",
+        "sight": 44,
+        "nightSight": 1,
+        "sightAngle": 180,
+        "aggro": 4,
+        "hears": false,
+        "returnsHome": false,
+        "callsForHelp": false,
+        "disable": "Roaming, RunAround, Prowl, Patrol, Investigate, Circling, SearchForCover, MoveToMarker, Interact, TriggerAlarm, Awareness",
+        "tune": {
+          "enabledFeatures": "69674",
+          "pushBackScale": "0",
+          "combatCommitmentSetup.checks.lineOfSight": "false",
+          "combatCommitmentSetup.loss.outOfSight": "0",
+          "Movement.dataStorage[3]": "1.8",
+          "Movement.dataStorage[4]": "4.0",
+          "Movement.dataStorage[5]": "7.5",
+          "Locomotion.accelerationConfig.maxWalkAcceleration": "60",
+          "Locomotion.accelerationConfig.maxRunAcceleration": "60",
+          "Locomotion.accelerationConfig.maxSprintAcceleration": "60",
+          "ClientLocomotion.runSpeed": "2.05",
+          "ClientLocomotion.sprintSpeed": "5.9",
+          "SlopeAlignment.isEnabled": "true",
+          "SlopeAlignment.defaultLongitudinalFactor": "1.0",
+          "SlopeAlignment.defaultLateralFactor": "0.25",
+          "SlopeAlignment.currentLongitudinalFactor": "1.0",
+          "SlopeAlignment.currentLateralFactor": "0.25",
+          "MovementColliderConfig.maxStepHeightVoxels": "0.85",
+          "MovementColliderConfig.maxStepHeightProps": "0.55",
+          "MovementColliderConfig.width": "1.0",
+          "MovementColliderConfig.height": "1.0",
+          "Locomotion.waterConfig.minDiveWaterDepth": "1000",
+          "Locomotion.waterConfig.minSwimWaterDepth": "0.86",
+          "Locomotion.waterConfig.swimAcceleration": "60",
+          "Locomotion.waterConfig.swimDeceleration": "60",
+          "Locomotion.waterConfig.swimIdleAnimation": "60627da8-f4ee-580b-ab59-b68253928973",
+          "Locomotion.waterConfig.swimMoveAnimation": "b0a9d113-6a66-5c63-9c71-c46d073dc996",
+          "Locomotion.waterConfig.swimSprintAnimation": "b0a9d113-6a66-5c63-9c71-c46d073dc996",
+          "PathWalker.horizontalRadius": "0",
+          "PathWalker.height": "2.0",
+          "combatSetup.preferedDistance": "2.2",
+          "combatSetup.preferedDistanceVariation": "0.4",
+          "combatSetup.preferedDistanceEngaged": "2.0",
+          "combatSetup.preferedDistanceEngagedVariation": "0.4",
+          "combatSetup.runStartDistance": "5.0",
+          "ColliderResourceComponent.colliders[*].dataArray[SphereColliderData#0].shape.radius": "0.875",
+          "ColliderResourceComponent.colliders[*].dataArray[SphereColliderData#0].offset.z": "0.0"
+        },
+        "flight": {
+          "startsFlying": false,
+          "fallsWhenHit": false
+        }
+      },
+      "stats": {
+        "level": 12
+      }
+    }
+  }
+}

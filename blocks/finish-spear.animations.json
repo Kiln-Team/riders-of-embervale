@@ -1,0 +1,40 @@
+{
+  "format": 1,
+  "comment": "Made by art/dragon/spear.py: change it there and run it again. The point waits inside her neck. The blow begins at full size.",
+  "animations": {
+    "finish-spear-moves": {
+      "clips": "models/finish/spear-clips.glb",
+      "skeleton": "finish_spear",
+      "retarget": {},
+      "idle": {
+        "clip": "waits",
+        "blendIn": 0
+      },
+      "walk": {
+        "clip": "waits",
+        "blendIn": 0
+      },
+      "run": {
+        "clip": "waits",
+        "blendIn": 0
+      },
+      "states": {
+        "finish_spear_waits": {
+          "clip": "waits",
+          "loop": true,
+          "blendIn": 0
+        },
+        "finish_spear": {
+          "clip": "acts",
+          "loop": false,
+          "blendIn": 0
+        },
+        "finish_spear_sticks": {
+          "clip": "sticks",
+          "loop": true,
+          "blendIn": 0
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,670 @@
+{
+  "format": 1,
+  "key": "turtle",
+  "like": "horse",
+  "comment": "Made by art/kit/game.py from mounts/drafts/turtle.json and turtle.code.json: change those and run it again.",
+  "names": {"body": "turtle-body", "graph": "turtle-moves"},
+  "model": {"file": "models/mounts/turtle/turtle.glb", "clips": "models/mounts/turtle/turtle-clips.glb", "footfalls": "models/mounts/turtle/turtle.footfalls.json", "made_by": "art/kit/make.py"},
+  "skeleton": {
+    "solver": false,
+    "root": "root",
+    "pivot": [0, 0.95, 0],
+    "still": ["spine_001", "spine_002", "spine_003", "spine_004", "spine_005", "seat", "shell"],
+    "hang": ["tail"],
+    "rows": {"fore": 0.98, "hind": -1.1},
+    "chains": {
+      "loin": {"on": "trunk", "bends": [{"at": "spine_001", "share": 1, "moves": ["pelvis", "pelvis_hip_L", "pelvis_hip_R"]}]},
+      "chest": {"on": "trunk", "bends": [{"at": "spine_006", "share": 1, "moves": ["spine_006"]}]},
+      "neck": {"on": "chest", "bends": [{"at": "neck_001", "share": 0.3}, {"at": "neck_002", "share": 0.25}, {"at": "neck_003", "share": 0.25}, {"at": "neck_004", "share": 0.2}]},
+      "head": {"on": "neck", "bends": [{"at": "head", "share": 1}]},
+      "jaw": {"on": "head", "turns": "down", "bends": [{"at": "jaw", "share": 1}]},
+      "eye_l": {"on": "head", "bends": [{"at": "eye_L", "share": 1}]},
+      "lid_l": {"on": "head", "bends": [{"at": "lid_up_L", "share": 1}]},
+      "lid_half_l": {"on": "head", "bends": [{"at": "lid_up_half_L", "share": 1}]},
+      "lid_low_l": {"on": "head", "bends": [{"at": "lid_low_L", "share": 1}]},
+      "lid_low_half_l": {"on": "head", "bends": [{"at": "lid_low_half_L", "share": 1}]},
+      "eye_r": {"on": "head", "bends": [{"at": "eye_R", "share": 1}]},
+      "lid_r": {"on": "head", "bends": [{"at": "lid_up_R", "share": 1}]},
+      "lid_half_r": {"on": "head", "bends": [{"at": "lid_up_half_R", "share": 1}]},
+      "lid_low_r": {"on": "head", "bends": [{"at": "lid_low_R", "share": 1}]},
+      "lid_low_half_r": {"on": "head", "bends": [{"at": "lid_low_half_R", "share": 1}]},
+      "tail": {
+        "on": "loin",
+        "turns": "down",
+        "bends": [
+          {"at": "tail_001", "share": 0.14, "side": 0.06},
+          {"at": "tail_002", "share": 0.13, "side": 0.07},
+          {"at": "tail_003", "share": 0.12, "side": 0.08},
+          {"at": "tail_004", "share": 0.11, "side": 0.08},
+          {"at": "tail_005", "share": 0.1, "side": 0.09},
+          {"at": "tail_006", "share": 0.09, "side": 0.09},
+          {"at": "tail_007", "share": 0.08, "side": 0.09},
+          {"at": "tail_008", "share": 0.07, "side": 0.09},
+          {"at": "tail_009", "share": 0.06, "side": 0.09},
+          {"at": "tail_010", "share": 0.04, "side": 0.09},
+          {"at": "tail_011", "share": 0.03, "side": 0.09},
+          {"at": "tail_012", "share": 0.03, "side": 0.08}
+        ]
+      }
+    },
+    "legs": [
+      {
+        "key": "lf",
+        "row": "fore",
+        "kind": "claw",
+        "carries": "chest",
+        "shoulder": "shoulder_L",
+        "joints": [["upper_arm_L"], ["forearm_L"], ["forefoot_L"], ["f_toe_L"]],
+        "thick": [0.2, 0.17, 0.14, 0.12, 0.14],
+        "toe": 1.36,
+        "heel": 0.94,
+        "sole": "f_sole_L"
+      },
+      {"key": "rf", "like": "lf"},
+      {
+        "key": "lh",
+        "row": "hind",
+        "kind": "claw",
+        "carries": "loin",
+        "joints": [["thigh_L"], ["lower_leg_L"], ["hind_foot_L"], ["r_toe_L"]],
+        "thick": [0.21, 0.17, 0.14, 0.12, 0.14],
+        "toe": -0.74,
+        "heel": -1.18,
+        "sole": "r_sole_L"
+      },
+      {"key": "rh", "like": "lh"}
+    ],
+    "between": {"collar": {"of": [["spine_006", 0.5], ["neck_001", 0.5]]}},
+    "breath": {}
+  },
+  "seat": {"stirrups": false, "crest": false, "place": [0, 1.298, 0.72], "dip": [0, 1.8, 0.72], "thick": 0.14, "pelvis": [0, 0.136, -0.035], "foot": [0.34, 1.48, 1.26], "hand": [0.13, 2.07, 0.9]},
+  "step": {
+    "fore": {
+      "lead": -0.16,
+      "H": [0.15, 0.2, 0.15],
+      "fold": [[8, 12, 4], [5, 8, 2]],
+      "give": [2, 2],
+      "curl": 34,
+      "tuck": 8,
+      "roll": 26,
+      "hike": 0.01,
+      "droop": 0.02,
+      "off": 0.72,
+      "back": 0.05,
+      "over": 0.04,
+      "rise": 0.9,
+      "dx": -0.04,
+      "swing_dx": 0.06
+    },
+    "hind": {
+      "lead": -0.02,
+      "H": [0.15, 0.2, 0.14],
+      "fold": [[8, 12, 4], [5, 8, 2]],
+      "give": [2, 2],
+      "curl": 32,
+      "tuck": 8,
+      "roll": 28,
+      "off": 0.7,
+      "back": 0.06,
+      "over": 0.04,
+      "rise": 0.9,
+      "dx": -0.04,
+      "swing_dx": 0.06
+    }
+  },
+  "gaits": {
+    "canter": false,
+    "gallop": false,
+    "walk": {
+      "after": false,
+      "fore": false,
+      "clip": "walk",
+      "fade": 0.4,
+      "starts": 0.0,
+      "speed": 1.1,
+      "from": 0.25,
+      "until": 0.15,
+      "frames": 66,
+      "duty": 0.6818,
+      "whole": true,
+      "bend": {"yaw": {"chest": 3, "loin": -3, "neck": 18, "head": 10, "tail": 14}, "cross": 0.03, "long": -0.05, "high": 0.04},
+      "lands": {"lh": 0, "lf": 0.2879, "rh": 0.5, "rf": 0.7879},
+      "bounce": 0.6,
+      "shape": 0.5,
+      "drop": 0.08,
+      "hind": {"lead": -0.05},
+      "body": {
+        "x": [[0.035, 0.36]],
+        "roll": [[3.0, 0.1]],
+        "pitch": [0, [1.2, 0.1, 2]],
+        "yaw": [[2.0, 0.05]],
+        "chest_yaw": [[-3.0, 0.05]],
+        "loin_yaw": [[3.0, 0.05]],
+        "neck_yaw": [[4.0, 0.12]],
+        "head_yaw": [[2.0, 0.12]],
+        "neck": [3.0, [-2.0, 0.3, 2]],
+        "head": [-2.0, [1.6, 0.36, 2]],
+        "tail": [4.0, [1.0, 0.15, 2]],
+        "tail_yaw": [[-9.0, 0.12]]
+      }
+    },
+    "trot": {
+      "after": false,
+      "also": {"slow": false, "fast": false},
+      "turns_at": false,
+      "clip": "trot",
+      "fade": 0.3,
+      "starts": 0.0,
+      "speed": 2.4,
+      "from": 1.7,
+      "until": 1.35,
+      "frames": 36,
+      "duty": 0.5278,
+      "whole": true,
+      "bend": {"yaw": {"chest": 3, "loin": -3, "neck": 16, "head": 9, "tail": 14}, "cross": 0.03, "long": -0.05, "high": 0.04},
+      "lands": {"lh": 0, "rf": 0.0278, "rh": 0.5, "lf": 0.5278},
+      "bounce": 0.6,
+      "shape": 0.0,
+      "drop": 0.07,
+      "fore": {"H": [0.17, 0.22, 0.17], "give": [4, 3], "rise": 1.6, "knee": [0.9, -0.1, -0.35], "knees": 0.7},
+      "hind": {"H": [0.17, 0.22, 0.16], "give": [4, 3], "rise": 1.6, "knee": [0.85, -0.1, 0.5], "knees": 0.7},
+      "body": {
+        "x": [[0.03, 0.33]],
+        "roll": [[3.4, 0.06]],
+        "pitch": [0, [1.2, 0.12, 2]],
+        "yaw": [[2.4, 0.05]],
+        "chest_yaw": [[-3.0, 0.05]],
+        "loin_yaw": [[4.0, 0.05]],
+        "neck_yaw": [[4.0, 0.1]],
+        "head_yaw": [[2.0, 0.1]],
+        "neck": [6.0, [-2.2, 0.3, 2]],
+        "head": [-5.0, [1.8, 0.36, 2]],
+        "tail": [6.0, [1.6, 0.15, 2]],
+        "tail_yaw": [[-12.0, 0.12]]
+      }
+    }
+  },
+  "turns": {"rate": [[0, 27], [1.1, 20], [2.4, 34]], "lean": [[0, 0], [1.1, 1.0], [2.4, 2.5]], "sink": [[0, 0.02], [1.1, 0.03], [2.4, 0.03]], "level": {"neck": 0.4, "head": 0.4}, "slow": 0.2},
+  "water": {
+    "floats": 0.88,
+    "sinks": 0.0,
+    "speed": 3.0,
+    "rate": 45,
+    "level": {"neck": 0.4, "head": 0.4},
+    "holds": {
+      "reach": {"fore": [[0.74, -0.1, 0.66], [0.46, -0.22, 0.86], [0.3, -0.2, 0.93], [0.26, -0.1, 0.96]], "hind": [[0.72, -0.2, 0.66], [0.4, -0.74, -0.54], [0.22, -0.8, -0.55], [0.18, -0.55, -0.81]]},
+      "catch": {
+        "fore": [[0.84, -0.34, 0.42], [0.42, -0.78, 0.46], [0.26, -0.94, 0.22], [0.24, -0.96, 0.14]],
+        "hind": [[0.8, -0.3, 0.52], [0.44, -0.88, -0.18], [0.26, -0.94, 0.2], [0.22, -0.9, 0.38]]
+      },
+      "pull": {
+        "fore": [[0.88, -0.44, -0.18], [0.22, -0.96, -0.16], [0.12, -0.95, -0.28], [0.12, -0.93, -0.35]],
+        "hind": [[0.82, -0.36, -0.44], [0.24, -0.84, -0.48], [0.14, -0.92, -0.36], [0.14, -0.92, -0.36]]
+      },
+      "push": {
+        "fore": [[0.66, -0.34, -0.67], [0.1, -0.52, -0.85], [0.04, -0.5, -0.86], [0.06, -0.56, -0.83]],
+        "hind": [[0.58, -0.26, -0.77], [0.08, -0.34, -0.94], [0.04, -0.3, -0.95], [0.06, -0.4, -0.91]]
+      },
+      "trail": {
+        "fore": [[0.74, -0.16, -0.65], [0.22, -0.26, -0.94], [0.1, -0.18, -0.98], [0.08, -0.1, -0.99]],
+        "hind": [[0.56, -0.18, -0.81], [0.08, -0.18, -0.98], [0.04, -0.1, -0.99], [0.06, -0.06, -1.0]]
+      },
+      "pass": {
+        "fore": [[0.98, -0.08, 0.1], [0.72, -0.42, -0.55], [0.4, -0.4, -0.82], [0.3, -0.24, -0.92]],
+        "hind": [[0.9, -0.2, 0.2], [0.36, -0.52, -0.78], [0.18, -0.44, -0.88], [0.14, -0.26, -0.95]]
+      },
+      "ready": {"fore": [[0.86, -0.28, 0.42], [0.52, -0.72, 0.46], [0.36, -0.7, 0.62], [0.3, -0.44, 0.84]], "hind": [[0.84, -0.3, 0.45], [0.46, -0.86, 0.1], [0.32, -0.8, 0.5], [0.28, -0.52, 0.8]]},
+      "sweep": {
+        "fore": [[0.9, -0.42, -0.1], [0.34, -0.92, -0.18], [0.24, -0.96, 0.1], [0.22, -0.92, 0.3]],
+        "hind": [[0.88, -0.4, -0.25], [0.34, -0.86, -0.38], [0.24, -0.96, -0.12], [0.22, -0.96, 0.1]]
+      },
+      "hung": {"fore": [[0.9, -0.42, 0.12], [0.4, -0.88, 0.24], [0.3, -0.86, 0.42], [0.3, -0.66, 0.68]], "hind": [[0.88, -0.4, 0.24], [0.4, -0.9, -0.16], [0.3, -0.9, 0.32], [0.3, -0.66, 0.68]]}
+    },
+    "ways": {
+      "swim": {
+        "seconds": 2.6,
+        "speed": 3.0,
+        "rate": 45,
+        "lean": 3,
+        "sink": 0.0,
+        "bend": {"neck": 18, "head": 10, "chest": 3, "loin": -3, "tail": 26},
+        "high": 0.0,
+        "legs": {
+          "fore": {"at": [0, 0.16, 0.32, 0.48, 0.62, 0.82], "holds": ["reach", "catch", "pull", "push", "trail", "pass"]},
+          "hind": {"at": [0, 0.16, 0.32, 0.48, 0.62, 0.82], "holds": ["reach", "catch", "pull", "push", "trail", "pass"]}
+        },
+        "catches": {"lf": 0, "rh": 0.06, "rf": 0.5, "lh": 0.56},
+        "body": {
+          "pitch": [1.5, [1.4, 0.34, 2]],
+          "roll": [[3.0, 0.3]],
+          "yaw": [[1.6, 0.4]],
+          "x": [[-0.02, 0.42]],
+          "y": [[0.03, 0.44, 2]],
+          "chest_yaw": [[-2.5, 0.3]],
+          "loin_yaw": [[2.5, 0.3]],
+          "neck": [3.6, [-0.6, 0.36, 2]],
+          "neck_yaw": [[1.2, 0.45]],
+          "head": [-3.4],
+          "tail": [-4.0, [2.0, 0.3, 2]],
+          "tail_yaw": [[9.0, 0.55]]
+        }
+      },
+      "swim_fast": {
+        "seconds": 0.8,
+        "speed": 12.0,
+        "rate": 50,
+        "lean": 9,
+        "sink": -0.02,
+        "bend": {"neck": 14, "head": 8, "chest": 3, "loin": -3, "tail": 22},
+        "high": 0.1,
+        "legs": {
+          "fore": {"at": [0, 0.14, 0.29, 0.45, 0.62, 0.82], "holds": ["reach", "catch", "pull", "push", "trail", "pass"]},
+          "hind": {"at": [0, 0.14, 0.29, 0.45, 0.62, 0.82], "holds": ["reach", "catch", "pull", "push", "trail", "pass"]}
+        },
+        "catches": {"lf": 0, "rf": 0, "lh": 0.42, "rh": 0.42},
+        "body": {"pitch": [4.5, [1.8, 0.21]], "y": [[0.024, 0.33]], "roll": [[1.0, 0.3]], "neck": [1.0, [1.6, 0.35]], "head": [-4.0, [-1.0, 0.4]], "tail": [-6.0, [4.0, 0.4]]}
+      },
+      "tread": {
+        "seconds": 4.0,
+        "high": 0.0,
+        "legs": {"fore": {"at": [0, 0.3, 0.62], "holds": ["ready", "sweep", "hung"]}, "hind": {"at": [0, 0.3, 0.62], "holds": ["ready", "sweep", "hung"]}},
+        "catches": {"lf": 0, "rh": 0.1, "rf": 0.5, "lh": 0.6},
+        "body": {
+          "pitch": [0.8, [1.0, 0.1]],
+          "roll": [[1.6, 0.4]],
+          "y": [[0.03, 0.2]],
+          "neck": [3.8, [1.4, 0.25]],
+          "head": [-3.2],
+          "neck_yaw": [[2.0, 0.6]],
+          "tail": [-2.0, [2.0, 0.3]],
+          "tail_yaw": [[6.0, 0.2]]
+        }
+      }
+    }
+  },
+  "paces": {
+    "walk_back": {
+      "clip": "walk_back",
+      "speed": -0.7,
+      "frames": 66,
+      "duty": 0.6818,
+      "whole": true,
+      "lands": {"lh": 0, "rf": 0.2121, "rh": 0.5, "lf": 0.7121},
+      "bounce": 0.4,
+      "shape": 0.3,
+      "drop": 0.0,
+      "body": {"x": [[0.02, 0.33]], "roll": [[1.6, 0.03]], "neck_yaw": [[-2.0, 0.05]], "neck": [2.0, [-1.0, 0.3, 2]], "head": [-1.0, [0.8, 0.36, 2]], "tail_yaw": [[6.0, 0.9]]}
+    },
+    "strafe": {
+      "speed": 0.5,
+      "frames": 60,
+      "duty": 0.6833,
+      "whole": true,
+      "lands": {"lh": 0, "rf": 0.0833, "rh": 0.5, "lf": 0.5833},
+      "bounce": 0.4,
+      "drop": 0.01,
+      "reach": {"blade": 0, "back": 0, "over": 0, "crosses": 0.02, "stands": 0.0, "aside": 0},
+      "body": {"roll": [[1.2, 0.1]], "neck": [2.0]},
+      "side": {"neck_yaw": [8.0], "head_yaw": [5.0], "yaw": [-1.0], "tail_yaw": [-8.0]},
+      "back": {}
+    },
+    "turn": {
+      "frames": 66,
+      "duty": 0.697,
+      "whole": true,
+      "lands": {"lh": 0, "lf": 0.25, "rh": 0.5, "rf": 0.75},
+      "bounce": 0.35,
+      "shape": 0.3,
+      "drop": 0.0,
+      "reach": {"crosses": 0.0, "stands": 0.0, "behind": 0.0, "low": [0.1, 0.14, 0.1]},
+      "side": {"neck_yaw": [[14.0, 9.0]], "head_yaw": [[8.0, 5.0]], "tail_yaw": [[10.0, 14.0]]},
+      "body": {"roll": [[1.2, 0.1]], "neck": [2.0]}
+    }
+  },
+  "stop": {"pull": 3.0, "pull_at_gallop": 4.0, "build": 40.0, "begins": 0.0, "sits": {"pitch": 1.2, "y": -0.03, "loin": 1, "neck": 5, "head": -3, "tail": 4}},
+  "leap": {"gait": "trot", "seconds": 0.55, "tucks": 0.05, "body": {"pitch": 3, "neck": 4, "head": -4, "tail": 5, "y": 0.02}, "falls": {"y": -0.04, "pitch": -1.0, "neck": -3, "head": 2, "tail": -3}},
+  "hills": {
+    "steep": 20,
+    "stance": [0, 0.17, 0.33, 0.5, 0.67, 0.83, 1],
+    "up": {"ahead": {"fore": -0.04, "hind": -0.04}, "high": 0.06, "body": {"neck": -4, "head": 3, "tail": 3}},
+    "down": {"ahead": {"fore": 0.04, "hind": 0.04}, "high": -0.04, "body": {"neck": 5, "head": -4, "tail": -3}}
+  },
+  "mounting": {
+    "outline": [[0.5, 2.95], [1.39, 1.32], [1.49, -1.02], [1.1, -2.24], [0.32, -4.15], [-0.0, -4.25], [-0.32, -4.15], [-1.1, -2.24], [-1.49, -1.02], [-1.39, 1.32], [-0.5, 2.95], [0.0, 3.13]],
+    "walk": {
+      "clear": {"half": [[0, 3.25], [0.6, 3.05], [1.52, 1.35], [1.64, -1.02], [1.3, -2.24], [0.45, -4.2], [0, -4.35]], "gate": [-1.65, 0.38]},
+      "ramp": 0.22,
+      "fastest": 4.4,
+      "ups": [
+        {"name": "0", "metres": 0, "seconds": 0.28, "steps": [0.13, 0.26]},
+        {"name": "1", "metres": 0.6, "seconds": 0.46, "steps": [0.2, 0.42]},
+        {"name": "2", "metres": 1.1, "seconds": 0.56, "steps": [0.25, 0.52]},
+        {"name": "3", "metres": 1.8, "seconds": 0.68, "steps": [0.32, 0.64]},
+        {"name": "4", "metres": 2.7, "seconds": 0.88, "steps": [0.27, 0.56, 0.84]},
+        {"name": "5", "metres": 3.8, "seconds": 1.12, "steps": [0.27, 0.54, 0.81, 1.08]},
+        {"name": "6", "metres": 4.53, "seconds": 1.52, "steps": [0.27, 0.58, 0.9, 1.21, 1.48], "round": [-0.41, 4.68]},
+        {"name": "7", "metres": 4.24, "seconds": 1.3, "steps": [0.27, 0.51, 0.75, 0.99, 1.26], "round": [-2.52, -3.6]},
+        {"name": "8", "metres": 5.31, "seconds": 1.57, "steps": [0.27, 0.52, 0.77, 1.01, 1.26, 1.53], "round": [-0.41, -4.68]},
+        {"name": "1h", "metres": 0.6, "seconds": 0.46, "steps": [0.2, 0.42], "lead": -60},
+        {"name": "1s", "metres": 0.6, "seconds": 0.46, "steps": [0.2, 0.42], "lead": 70},
+        {"name": "1b", "metres": 0.6, "seconds": 0.46, "steps": [0.2, 0.42], "lead": 130},
+        {"name": "2h", "metres": 1.1, "seconds": 0.56, "steps": [0.25, 0.52], "lead": -60},
+        {"name": "2s", "metres": 1.1, "seconds": 0.56, "steps": [0.25, 0.52], "lead": 70},
+        {"name": "2b", "metres": 1.1, "seconds": 0.56, "steps": [0.25, 0.52], "lead": 130}
+      ]
+    },
+    "up": {
+      "stand": [-1.28, 0.38],
+      "over": [0.25, 0.26],
+      "out": [0.2, 0.15, 0.2],
+      "by": [0.22, 0.22, 0.14],
+      "knees": [[0.9, 0.9, 0.1], [-0.4, 0.8, 1.0], [0.05, 0.3]],
+      "past": [0.43, 1.5],
+      "yaw": 60,
+      "stirrup": 0.36,
+      "seated": 1.16,
+      "rise": [0.2, 1.06],
+      "cross": [0.28, 1.02],
+      "turn": [0.28, 1],
+      "ramp": 0.2
+    },
+    "down": {
+      "drop": [0.12, 0.8],
+      "aside": [0.18, 0.76],
+      "turn": [0.15, 0.68],
+      "ramp": 0.17,
+      "feet_down": 0.8,
+      "land": [-1.3, 0.4],
+      "over": [0.16, 0.08],
+      "out": [0.25, 0.16, 0.2],
+      "yaw": 55,
+      "back": [0.86, 1.18],
+      "back_ramp": 0.12,
+      "back_metres": 0.42,
+      "clear": 1.29,
+      "stands": 1.2
+    },
+    "gate": {"place": [-1.51, 0.38], "half": 0.35},
+    "behind": false,
+    "fall": {
+      "way": [
+        [0, 0.0, 1.298, 0.72, 0],
+        [0.1, 0.129, 1.286, 0.689, 0],
+        [0.25, 0.438, 1.157, 0.657, 0],
+        [0.4, 0.799, 0.932, 0.615, 0],
+        [0.55, 1.147, 0.616, 0.573, 0],
+        [0.7, 1.456, 0.25, 0.521, 0],
+        [0.8, 1.611, 0.0, 0.48, 0],
+        [1.35, 1.701, 0.0, 0.5, 0],
+        [2.15, 1.675, 0.0, 0.5, 72]
+      ],
+      "lands": 0.8,
+      "stands": 2.62
+    },
+    "reach": 4.75,
+    "longest_walk": 6.1
+  },
+  "room": {
+    "poses": [{"name": "idle", "height": 2.2, "width": 2.5}],
+    "hit": {"radius": 1.1, "height": 2.0},
+    "bumps": {"radius": 0.95, "height": 1.2},
+    "bounds": {"min": [-1.85, -0.45, -4.1], "max": [1.85, 2.4, 2.75]}
+  },
+  "stand": {"belly": 0.2, "body": {"y": -0.03}, "feet": {"lf": 0.05, "rf": -0.06, "lh": -0.05, "rh": 0.06}},
+  "loose": {"tail": {"kind": "tail", "on": [["pelvis", 1]], "tip": [0, 0.3, -3.93], "stiff": 15, "end": 7, "damp": 0.7, "feels": 0.4, "most": 9, "level": 0.6, "above": 0.12}},
+  "places": {"mouth": "head"},
+  "missing": {"canter": "trot", "canter_off": "trot", "gallop": "trot", "gallop_off": "trot", "land_run_off": "land_run", "stop_short": "stop", "wade": "walk"},
+  "moments": {"else": {"joint": "seat"}},
+  "order": 6,
+  "handling": {
+    "back": 0.7,
+    "hard_stop_from": 1.35,
+    "long_stop_from": 2.4,
+    "leap_from": 1.35,
+    "rate_ease": [0.11, 0.14, 0.23],
+    "water": {
+      "wet_from": 0.19,
+      "wades_from": 0.523,
+      "wades_until": 0.476,
+      "swims_until": 0.809,
+      "brakes": [0.7, 0.08],
+      "drift": 0.3,
+      "strokes": {"swim": {"share": 0.18, "pushes": 8, "push": [0.063, 0.111]}, "swim_fast": {"share": 0.04, "pushes": 8, "push": [0.023, 0.083]}},
+      "wake": {"half": 0.95, "chest": 1.2, "rump": 2, "push": 0.6}
+    },
+    "breathes_at": 2.0,
+    "sinks_for": 12
+  },
+  "coats": [{"key": "turtle-moss", "model": "models/mounts/turtle/turtle", "bare": "models/mounts/turtle/turtle_bare"}],
+  "creature": {"tame": "mount-turtle", "wild": "wild-turtle", "pet": "turtle-", "title": "Turtle", "follows": 6, "runs": 10},
+  "parts": {
+    "armour": {"made": ["t1", "t4", "l2"]},
+    "slam": {"up": "jump", "down": "land", "gather": 0.32, "height": 1.8, "ahead": 4, "radius": 2.8, "strength": 2, "push": 55, "again": 5.5},
+    "herds": {
+      "map": "turtle",
+      "size": [1, 1],
+      "chance_comment": "About 7 on the whole map at the default setting, which takes 0.6 of this (lab/homes_worlds.py). It may go up, never down: whoever has a home keeps it then.",
+      "chance": 0.7,
+      "likes": {"Wetland": 1, "Grassland": false, "Steppes": false, "Deepforest": false, "Desert": false, "ColdHeights": false, "TallTrees": false, "AncientLand": false},
+      "bucks": false,
+      "waters": {"depth": [0.85, 1.05], "before": 1.6, "lands": 25},
+      "avoids": [
+        "village",
+        "camp",
+        "farm",
+        "mine",
+        "cave",
+        "enemy-camp",
+        "flame-shrine",
+        "ancient-spire",
+        "fast-travel",
+        "ancient-obelisk",
+        "night-sanctum",
+        "balefire",
+        "gem-forge",
+        "hollow-halls",
+        "dungeon",
+        "ancient-vault",
+        "tomb",
+        "shroud-lair",
+        "elixir-well"
+      ],
+      "ground_comment": "As horse.json's: nothing asks for it with one that lives at the water.",
+      "ground": [
+        1558115984,
+        2517406505,
+        2732808327,
+        3787344002,
+        4095370049,
+        1422307195,
+        3937186197,
+        459345780,
+        3585782303,
+        2493843175,
+        2925726773,
+        2080424991,
+        2541805223,
+        2421105715,
+        4044361518,
+        1458330217
+      ],
+      "room": {"needs": 2, "reaches": 3, "apart": 6, "clear": 2.4, "clear_running": 2.4},
+      "browses": 1,
+      "turns": 30,
+      "nerves": {"notices": 30, "grows": 1, "falls": 0.1, "startles_within": 2.5, "startles": 3},
+      "flees": [25, 40],
+      "tamed": {
+        "food_comment": "Plants of the water and the swamp first (Algae, Raw Taro, Raw Rice, Gleam Root are worth more), other greens as a plain meal: Algae Buds, Algae, Raw Taro, Forest Beet, Grandleaf Cabbage, Aurora Beans, Raw Rice, Paper Reed, Daylily, Gleam Root.",
+        "food": [[2448218322, 1], [806123624, 1.5], [2417552370, 1.5], [2374813707, 1.5], [1026141130, 1], [2145533653, 1.5], [3542827745, 1], [1682430863, 1], [3317538148, 1], [1897605064, 1]],
+        "comes_to": 3.42,
+        "offers_within": 5, "offers_at": [0.25, 0.95, 2.2],
+        "meals": [3, 3, 4, 5, 6],
+        "nervous": [1, 1.1, 1.2, 1.35, 1.5]
+      },
+      "acts": {
+        "graze": false,
+        "browse": false,
+        "rest": false,
+        "uneasy": false,
+        "aside": false,
+        "startle": false,
+        "shake": false,
+        "look": "idle_look",
+        "winded": "idle_winded",
+        "eat": {"clip": "doze_eat", "takes": 1.42}
+      },
+      "islands": {
+        "height": 0.9,
+        "meal": {"clip": "feed", "stands": [-0.39, 3.44], "gives": 1.42, "lasts": 4.5, "reaches": 1.2, "wades": 1.2},
+        "feeding": {"before": [5, 50], "glides": [1, 0.4], "peace": 10, "forgets": [40, 240]},
+        "struck": {"shut": 30, "times": 3, "takes": 0.05, "sinks": [8, 0.6]},
+        "defence": {
+          "raiders": ["Enemy_LizardpeopleDrak01_Melee_Spear"],
+          "comers": [2, 3, 3, 4, 5],
+          "gap": [2, 5],
+          "from": [25, 30],
+          "spread": 60,
+          "reach": [3.2, 4],
+          "lasts": 62,
+          "gives_up": [60, 180],
+          "left": [40, 8],
+          "sounds": "turtle-hiss"
+        },
+        "trust": {"prompt": 3.15, "waits": 60, "beside": 4.5, "sits": 3},
+        "clips": {
+          "lies": "doze",
+          "eats": "doze_eat",
+          "peeks": "doze_peek",
+          "wakes": "wake",
+          "trusts": "trust",
+          "draws_in": "shell_water_in",
+          "hidden": "shell_water",
+          "struck": "shell_water_hit",
+          "comes_out": "shell_water_out"
+        }
+      }
+    },
+    "swims": {
+      "sprint": 12,
+      "sprint_push": 6,
+      "turn_costs": 0.1,
+      "breath": [0, 0],
+      "turns": [[0, 70, 0.25], [3, 60, 0.3], [12, 40, 0.4]],
+      "steady": true,
+      "aims": true,
+      "splash": {"effect": "air-splash", "lasts": 1.4},
+      "clips": {"fast": "swim_fast"}
+    },
+    "moves": [
+      {
+        "name": "shell",
+        "slot": 1,
+        "again": 0.5,
+        "held": {
+          "speed": 0,
+          "holds": 0.85,
+          "shuts": true,
+          "covers": {"from": 0.3, "until": 0.2, "angle": 180, "lets": 0.05},
+          "looks": {
+            "idle": {"in": "shell_in", "stays": "shell", "struck": "shell_hit", "out": "shell_out"},
+            "tread": {"in": "shell_water_in", "stays": "shell_water", "struck": "shell_water_hit", "out": "shell_water_out"}
+          }
+        }
+      }
+    ]
+  },
+  "fights": {"front": false, "behind": false, "trample": {"ahead": 1.6}},
+  "idles": [{"clip": "idle_look"}],
+  "words": false,
+  "rider": {
+    "clips": "turtle",
+    "short": "4",
+    "on_foot": ["feed"],
+    "own": ["shell", "shell_hit", "shell_in", "shell_out", "shell_water", "shell_water_hit", "shell_water_in", "shell_water_out", "swim_fast", "swim_fast_left", "swim_fast_right"]
+  },
+  "sounds": {
+    "answers": {"cue": "turtle-call", "seconds": 2.45},
+    "greets": {"cue": "turtle-sigh", "seconds": 2.4},
+    "trusts": {"cue": "turtle-sigh", "seconds": 2.4},
+    "flees": {"cue": "turtle-call", "seconds": 2.45},
+    "blows": false,
+    "snorts": {"cue": "turtle-breath", "seconds": 2.6},
+    "lands": "turtle-land",
+    "hits": "turtle-land"
+  },
+  "blocks": {
+    "slots": {"Head": "head", "Pelvis": "pelvis", "Chest": "spine_005"},
+    "gaps_like": "horse",
+    "size": {"radius": 0.95, "height": 1.2},
+    "colliders": [{"shape": "capsule", "radius": 1.1, "height": 2.2}, {"shape": "capsule", "radius": 0.95, "height": 1.9}],
+    "sphere": {"radius": 1.375, "ahead": 0.0},
+    "bounds": {"min": [-1.85, -0.45, -4.1], "max": [1.85, 2.4, 2.75]},
+    "models": {"wild": "models/mounts/turtle/turtle_bare"},
+    "runs_from": 1.23
+  },
+  "made": {
+    "comment": "What the finished clips and the model say of themselves.",
+    "seconds": {
+      "alert": 6.0,
+      "doze": 8.0,
+      "doze_eat": 5.0,
+      "doze_peek": 5.0,
+      "idle": 8.0,
+      "idle_look": 6.4,
+      "idle_winded": 4.0,
+      "jump": 0.7,
+      "land": 0.75,
+      "land_run": 1.2,
+      "leap": 0.55,
+      "shell": 4.0,
+      "shell_hit": 0.75,
+      "shell_in": 0.6,
+      "shell_out": 1.0,
+      "shell_water": 4.0,
+      "shell_water_hit": 0.75,
+      "shell_water_in": 0.6,
+      "shell_water_out": 1.0,
+      "stop": 1.25,
+      "swim": 10.4,
+      "swim_fast": 3.2,
+      "swim_fast_left": 3.2,
+      "swim_fast_right": 3.2,
+      "tread": 16.0,
+      "trot": 2.4,
+      "trust": 4.6,
+      "turn_left": 4.4,
+      "turn_right": 4.4,
+      "wake": 4.8,
+      "walk": 4.4,
+      "stop_short": 1.25,
+      "rear": false,
+      "kick": false,
+      "rise": false,
+      "idle_graze": false,
+      "graze_wide": false,
+      "graze_lift": false,
+      "walk_low": false,
+      "rest": false,
+      "uneasy": false,
+      "uneasy_left": false,
+      "uneasy_right": false,
+      "startle": false,
+      "startle_low": false,
+      "shake": false,
+      "eat_hand": false
+    },
+    "begins": {
+      "trot": {"walk": 0.1, "wade": false, "canter": false, "gallop": false, "canter_off": false, "gallop_off": false, "leap": 0.0278},
+      "walk": {"wade": false, "trot": 0.9, "canter": false, "gallop": false, "canter_off": false, "gallop_off": false},
+      "wade": false,
+      "canter": false,
+      "canter_off": false,
+      "gallop": false,
+      "gallop_off": false
+    },
+    "in_step": {"strides": 4},
+    "land_run_until": 0.5833,
+    "leap_and_land_lean_like": [1.99, 2.4],
+    "room": {"view_from": [-1.85, -0.45, -4.1], "view_to": [1.85, 2.55, 2.75], "headroom": 2.55}
+  }
+}

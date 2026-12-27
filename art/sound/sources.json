@@ -1,0 +1,38 @@
+{
+  "ungulates": {
+    "title": "SoundsDatabase, in \"Machine Learning Algorithms Can Predict Emotional Valence Across Ungulate Vocalizations\" (version 8, 2025)",
+    "author": "Romain Adrien Lefèvre, Ciara Cleo-Rose Sypherd, Élodie Floriane Mandel-Briefer",
+    "licence": {
+      "name": "CC BY 4.0",
+      "url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "page": "https://zenodo.org/records/14636641",
+    "file": "SoundsDatabase.zip",
+    "url": "https://zenodo.org/records/14636641/files/SoundsDatabase.zip",
+    "sha256": "2af4f5458f5ab9a14817d55fc037e3ae7df01224b8c329bf42a4ba647065eee2"
+  },
+  "santorini": {
+    "title": "Horse, Santorini, Grecja - (57) BI Horse - close encounter",
+    "author": "Piotrek Zyla (radio aporee ::: maps)",
+    "licence": {
+      "name": "Public Domain Mark 1.0",
+      "url": "https://creativecommons.org/publicdomain/mark/1.0/"
+    },
+    "page": "https://archive.org/details/aporee_49937_56951",
+    "file": "57BISantoriniEncounterwithhorsebinaural.mp3",
+    "url": "https://archive.org/download/aporee_49937_56951/57BISantoriniEncounterwithhorsebinaural.mp3",
+    "sha256": "1e59923e8dc56202e9a5c1ea03b169f3988be8a69e2fa3e3efe3d568aa19e09e"
+  },
+  "essen": {
+    "title": "Stoppenberg, Essen, Deutschland - essen, bruch street, horse stable",
+    "author": "Frank Schulte (radio aporee ::: maps)",
+    "licence": {
+      "name": "Public Domain Mark 1.0",
+      "url": "https://creativecommons.org/publicdomain/mark/1.0/"
+    },
+    "page": "https://archive.org/details/aporee_23393_27160",
+    "file": "EssenReitehofBruchstrae.mp3",
+    "url": "https://archive.org/download/aporee_23393_27160/EssenReitehofBruchstrae.mp3",
+    "sha256": "5304c55efa2935691491184bf4fa4bd22dead04dc5606165a4860ece3533a700"
+  }
+}

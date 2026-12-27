@@ -1,0 +1,80 @@
+<Project Sdk="Kiln.Sdk/0.2.0-dev.33.32">
+  <!-- War Horse: an armoured destrier of its own model, skeleton and clips (models/), a pet (blocks/creatures.json) its owner
+       calls out of a stable, rides and fights beside.
+         dotnet build -m:2 -nodeReuse:false
+         ./kiln-sdk/kiln lint .            (kiln-sdk is a local symlink to the SDK folder of that Kiln release; not committed)
+         dotnet test tests/WarHorse.Tests
+         dotnet build -c Release -t:KilnPack -p:KilnPackageOutputPath=dist/     (-p:HorsePack=light: see below)
+       The art sources and the scripts that made them are in art/ (Blender 5.3). -->
+  <PropertyGroup>
+    <KilnModId>kiln-warhorse</KilnModId>
+    <KilnModName>Riders of Embervale</KilnModName>
+    <Version>1.0.0-beta.4</Version>
+    <Description>Tame a wild animal of Embervale and ride it: horse, fox, snow leopard, crocodile, scorpion or turtle, and with luck a very rare pegasus that flies. Each is won in its own way, and each can do something the others can't. Blow your War Horn to open your stable, call your mount, and it comes to carry you, with the name you gave it and the armor you put on it. And when you want more, trap a dragon, wear her down, climb on her back and win her over high up in the sky. This is a public beta: back up your world first.</Description>
+    <Authors>Frostdev</Authors>
+    <AssemblyName>WarHorse</AssemblyName>
+    <RootNamespace>WarHorse</RootNamespace>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <KilnSide>both</KilnSide>
+    <KilnClients>mod</KilnClients>
+    <!-- The rider's poses are staged at boot (Mod.OnBoot). -->
+    <KilnBoot>true</KilnBoot>
+    <KilnServices>Blocks;Abilities;Pets;Combat;Creatures;Visuals;CreatureControl;Chat;World;Gameplay;Players;Queries;Saves;Spawn;PlayerAnim;Camera;Items;Network;Client;Ui;Audio;Vfx;Systems;Quests;Terrain;Build;Content;Time;Markers;Rules</KilnServices>
+    <KilnGameIds>None</KilnGameIds>
+    <!-- The bake is for quests, skills and effects made in code; ours are all files in blocks/. It can't load a mod with an item block
+         and says so at every build. -->
+    <KilnBake>false</KilnBake>
+    <Nullable>enable</Nullable>
+    <NoWarn>$(NoWarn);KILNX038</NoWarn>
+    <ContinuousIntegrationBuild Condition="'$(Configuration)' == 'Release'">true</ContinuousIntegrationBuild>
+    <!-- Models, clips, sounds' takes and pictures ship as they are, our own art and motion, nothing of the game's: the player's PC cooks them
+         from assets/cook.json before the first start (the launcher does it when the mod is installed). -->
+    <!-- The dragon's pictures go along at half their size (models/textures/dragon/half), the big ones they were made from don't. -->
+    <KilnPackExclude>art/**;tests/**;docs/**;lab/**;kiln-feed/**;models/textures/dragon/*</KilnPackExclude>
+    <!-- The dragon is cooked in the size she has in the game (models/sized, made by art/dragon/size.py); the ones the artists work on stay here. -->
+    <KilnPackExclude>$(KilnPackExclude);models/dragon.glb;models/dragon_*.glb;models/mounts/dragon/**;models/dragon-clips.glb;models/dragon-ground-clips.glb;models/dragon-ride-clips.glb;models/dragon-aim-clips.glb;models/dragon-stand-fire-clips.glb;models/dragon-fight-clips.glb;models/dragon-stalk-clips.glb;models/dragon-storm-clips.glb;models/dragon-feel-clips.glb;models/dragon-net-clips.glb;models/dragon-finish-clips.glb;models/dragon-rage-clips.glb;models/dragon-chain-clips.glb;models/dragon-tug-clips.glb</KilnPackExclude>
+    <!-- What nothing reads in the game or in a cook, only our own scripts and tests: the numbers beside the clips, the pictures the portraits were made from, the feathers the effects were
+         cut from, what the finished graphs say about themselves, the cook's reports. PackageFilesTests keeps it that way. -->
+    <KilnPackExclude>$(KilnPackExclude);models/*.json;models/mounts/**/*.json;models/mounts/**/*.portrait.png;models/mounts/*/rider/**;models/textures/*/tracks.png;models/textures/armour/t6_feathers.png;assets/graphs/*.json;assets/cooked/cook-report*.json</KilnPackExclude>
+    <!-- Not one file of assets/cooked: with a single one there Kiln takes the package for cooked and leaves it as it is. What a cook can't make is
+         in assets/graphs. -->
+    <KilnPackExclude Condition="'$(HorsePack)' != 'light'">$(KilnPackExclude);assets/cooked/**</KilnPackExclude>
+    <!-- -p:HorsePack=light: a package for testers that is never cooked again: it ships assets/cooked, and what only a cook reads stays out: the
+         models, the clips and the sounds' takes. After an update of the game it needs a new package. Not for players. -->
+    <KilnPackExclude Condition="'$(HorsePack)' == 'light'">$(KilnPackExclude);models/**/*.glb;audio/**</KilnPackExclude>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Remove="art/**;dist/**;docs/**;kiln-feed/**;lab/**;tests/**" />
+    <None Remove="art/**;dist/**;docs/**;kiln-feed/**;lab/**;tests/**;i18n/**;mounts/**;pets/**;models/textures/dragon/*" />
+    <!-- The mod's lines in English, French and German (src/Texts.cs). -->
+    <EmbeddedResource Include="i18n/*.json" LogicalName="i18n/%(Filename)%(Extension)" />
+    <!-- What the animator says about the dragon's clips (src/Dragon/DragonTables.cs). -->
+    <EmbeddedResource Include="models/dragon-flight.json" LogicalName="dragon-flight.json" />
+    <!-- The animals that can be ridden (src/Mounts/Mounts.cs). -->
+    <EmbeddedResource Include="mounts/*.json" LogicalName="mounts/%(Filename)%(Extension)" />
+    <!-- What is seen and heard of a dragon's flight (src/Dragon/Own/OwnInTheAir.cs): written as in mounts/, but she is none of them. -->
+    <EmbeddedResource Include="mounts/own/*.json" LogicalName="own/%(Filename)%(Extension)" />
+    <!-- The table of the music: what plays when, and how loud (src/Music/Score.cs). -->
+    <EmbeddedResource Include="src/Music/score.json" LogicalName="music.json" />
+    <None Include="LICENSE;CREDITS.md" CopyToOutputDirectory="PreserveNewest" />
+    <!-- The fire and the dust of blocks/vfx.json: Kiln.Sdk doesn't pack this folder by itself. -->
+    <None Update="shaders/build/*.spv" CopyToOutputDirectory="PreserveNewest" />
+    <!-- How wide and high a way the horse needs to follow its owner (Kiln.Pets). -->
+    <None Include="pets/**" CopyToOutputDirectory="PreserveNewest" />
+    <InternalsVisibleTo Include="WarHorse.Tests" />
+    <!-- Newer than the SDK above: the cook on the player's PC refuses the fox's fur before 33.34, a model of ours in an effect (the dragon's rocks) shows from the first start since 33.35, and since
+         33.36 a tilted body stays as it lies in the step in which somebody is let out of its seat (src/Dragon/LetGoLean.cs). -->
+    <KilnDependency Include="kiln" Version="&gt;=0.2.0-dev.33.36" />
+  </ItemGroup>
+  <!-- Kiln refuses a block whose model or clip file isn't there, though it reads nothing from it: an empty one stands in for each of them. -->
+  <Target Name="HorsePackLight" AfterTargets="_KilnModFiles" Condition="'$(HorsePack)' == 'light'">
+    <ItemGroup><_KilnModFile Include="art/pack/light/**/*.glb" /></ItemGroup>
+  </Target>
+  <!-- The dragon's body block keeps the name models/dragon.glb, for all her ids come from it; the recipe cooks the one in models/sized under that name. -->
+  <Target Name="DragonStandsIn" AfterTargets="_KilnModFiles" Condition="'$(HorsePack)' != 'light'">
+    <ItemGroup>
+      <_KilnModFile Remove="$(OutDir)models/dragon.glb" />
+      <_KilnModFile Include="art/pack/light/**/dragon.glb" />
+    </ItemGroup>
+  </Target>
+</Project>

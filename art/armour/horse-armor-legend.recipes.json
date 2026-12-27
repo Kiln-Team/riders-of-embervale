@@ -1,0 +1,98 @@
+// How the four legendary armours of a horse are made (ITEMS.md, last chapter). Same form, same station, same tab and same knowledge
+// as horse-armor.recipes.json; its head says why. The guids are chosen freely, once, and never change.
+{
+  "format": 1,
+  "recipes": {
+    "add": [
+      {
+        "guid": "ce158219-77f7-4fc5-9366-87fb3feb7df2",
+        "name": "kiln-warhorse.horse-armor-l1.recipe",
+        "station": "0x41bf48ce",
+        "menuGroup": "0x41bf48ce/b50bb867-6d23-4d69-8c51-9e61212e2aec",
+        "inputs": [
+          { "item": "Material_T7_Celesthium_Bar", "count": 10 },
+          { "item": "Material_T6_Gold_Bar", "count": 6 },
+          { "item": "Material_T7_Diamond", "count": 6 },
+          { "item": "Material_T7_Sparkling_Dust", "count": 3 },
+          { "item": "Material_T7_Archaic_Core", "count": 2 },
+          { "item": "Material_T7_LavaPlant_Magma_Gel", "count": 10 }
+        ],
+        "outputs": [ { "item": "kiln-warhorse.horse-armor-l1", "count": 1 } ],
+        "fields": {
+          "knowledgeRequirement.knowledgeOrQueryId": 359877967,
+          "knowledgeRequirement.compareValue": 1,
+          "knowledgeRequirement.compareOperator": "Equals",
+          "knowledgeRequirement.type": "SimpleBool",
+          "knowledgeRequirement.isExplicitPlayerKnowledgeQuery": true
+        }
+      },
+      {
+        "guid": "bd06c19d-5df0-4083-ae89-105b3f190152",
+        "name": "kiln-warhorse.horse-armor-l2.recipe",
+        "station": "0x41bf48ce",
+        "menuGroup": "0x41bf48ce/b50bb867-6d23-4d69-8c51-9e61212e2aec",
+        "inputs": [
+          { "item": "Material_T7_Celesthium_Bar", "count": 8 },
+          { "item": "Material_T7_Moonstone", "count": 12 },
+          { "item": "Material_T7_Diamond", "count": 6 },
+          { "item": "Material_T7_Ancient_Infusion", "count": 3 },
+          { "item": "Material_T7_Archaic_Core", "count": 2 },
+          { "item": "Material_T7_Sparkling_Dust", "count": 4 }
+        ],
+        "outputs": [ { "item": "kiln-warhorse.horse-armor-l2", "count": 1 } ],
+        "fields": {
+          "knowledgeRequirement.knowledgeOrQueryId": 359877967,
+          "knowledgeRequirement.compareValue": 1,
+          "knowledgeRequirement.compareOperator": "Equals",
+          "knowledgeRequirement.type": "SimpleBool",
+          "knowledgeRequirement.isExplicitPlayerKnowledgeQuery": true
+        }
+      },
+      {
+        "guid": "93f5bf8a-331d-4081-95b3-9440b06b05f3",
+        "name": "kiln-warhorse.horse-armor-l3.recipe",
+        "station": "0x41bf48ce",
+        "menuGroup": "0x41bf48ce/b50bb867-6d23-4d69-8c51-9e61212e2aec",
+        "inputs": [
+          { "item": "Material_T7_Celesthium_Bar", "count": 6 },
+          { "item": "Material_T7_WildBeast_Scales", "count": 10 },
+          { "item": "Material_T6_Water_Reptile_Leather", "count": 6 },
+          { "item": "Material_T5_Obsidian_Dust", "count": 6 },
+          { "item": "Material_T7_Archaic_Core", "count": 2 },
+          { "item": "Material_T7_Archaic_Shards", "count": 10 }
+        ],
+        "outputs": [ { "item": "kiln-warhorse.horse-armor-l3", "count": 1 } ],
+        "fields": {
+          "knowledgeRequirement.knowledgeOrQueryId": 359877967,
+          "knowledgeRequirement.compareValue": 1,
+          "knowledgeRequirement.compareOperator": "Equals",
+          "knowledgeRequirement.type": "SimpleBool",
+          "knowledgeRequirement.isExplicitPlayerKnowledgeQuery": true
+        }
+      },
+      {
+        "guid": "8691315c-422e-4e52-9a2f-6eb0de03b6a4",
+        "name": "kiln-warhorse.horse-armor-l4.recipe",
+        "station": "0x41bf48ce",
+        "menuGroup": "0x41bf48ce/b50bb867-6d23-4d69-8c51-9e61212e2aec",
+        "inputs": [
+          { "item": "Material_T7_Celesthium_Bar", "count": 6 },
+          { "item": "Material_T6_Fog_Core03_ShroudEminence", "count": 2 },
+          { "item": "Material_T6_Fog_Essence03_ShroudRelic", "count": 6 },
+          { "item": "Material_T6_ShroudHeart02", "count": 3 },
+          { "item": "Material_T1_FogTerrain_ActiveMycelium", "count": 25 },
+          { "item": "Material_T7_Archaic_Core", "count": 1 },
+          { "item": "Material_T7_Ancient_Infusion", "count": 2 }
+        ],
+        "outputs": [ { "item": "kiln-warhorse.horse-armor-l4", "count": 1 } ],
+        "fields": {
+          "knowledgeRequirement.knowledgeOrQueryId": 359877967,
+          "knowledgeRequirement.compareValue": 1,
+          "knowledgeRequirement.compareOperator": "Equals",
+          "knowledgeRequirement.type": "SimpleBool",
+          "knowledgeRequirement.isExplicitPlayerKnowledgeQuery": true
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "format": 1,
+  "comment": "How far off a player still sees the wild dragon. The server sends a creature to players up to 100 m off along the ground, and one whose template says farCulling up to 200 m. The game notes that word once, when it takes a template in; said on the dragon itself it comes too late. So the creature she is made from says it: Base_Enemy_Vukah_Melee, which nothing in the game places, so no creature of the world changes. It is the Vukah melee (Enemy_Vukah_Melee, which every other animal here is made from) but for the values of five components, and those are taken over from it whole; what the Vukah carries on it and a dragon does not (SubEntities, HookShotAnchorSubEntity) goes, and it gets the two components blocks/slopes.json gives the Vukah. So she is the same dragon as before, only seen from farther (DragonFarTests).",
+  "resourcePatches": {
+    "dragon-far": {
+      "format": 1,
+      "resource": "4ad84c63-6323-4791-a0af-9bf91c97e1f3",
+      "type": "keen::ecs::TemplateResource",
+      "removeComponents": ["SubEntities", "HookShotAnchorSubEntity"],
+      "addComponents": ["SlopeAlignment", "GenericFeetIKComponent"],
+      "copyComponents": {
+        "Enemy01BehaviorState": "d5d05217-52dc-467a-9192-26b4f661d8d9",
+        "EnemyArsenalReference": "d5d05217-52dc-467a-9192-26b4f661d8d9",
+        "EnemyScaling": "d5d05217-52dc-467a-9192-26b4f661d8d9",
+        "HitReactionBehavior": "d5d05217-52dc-467a-9192-26b4f661d8d9",
+        "UiOffsets": "d5d05217-52dc-467a-9192-26b4f661d8d9"
+      },
+      "set": { "farCulling": true }
+    }
+  }
+}

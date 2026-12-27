@@ -1,0 +1,2 @@
+# loops.sh [loop ...]: the raw movement in bright light: out/dragon/loops/{loops.mp4, sheet.jpg}
+L=work/low; X=work/models/textures/dragon; D=work/film/loops; rm -rf $D; mkdir -p $D; py src/show.py loops $D/scene.npz "$@" && SIZE="${SIZE:-960 540}" SAMPLES=${SAMPLES:-6} PLAIN=1 bl src/draw.py $D/scene.npz $L $X $D/p && ffmpeg -v error -y -framerate 60 -i $D/p/%05d.jpg -c:v libx264 -crf 18 -pix_fmt yuv420p $OUT/loops.mp4 && ls -la $OUT

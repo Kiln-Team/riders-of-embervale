@@ -1,0 +1,68 @@
+{
+  "format": 1,
+  "comment": "Made by art/kit/blocks.py from mounts/fox.json: change it there and run it again.",
+  "bodies": {
+    "fox-body": {
+      "model": "models/mounts/fox/fox.glb",
+      "slots": {
+        "Head": "head",
+        "Pelvis": "spine_002",
+        "Chest": "spine_005",
+        "FootL": "f_toe_L",
+        "FootR": "f_toe_R",
+        "FootRL": "r_toe_L",
+        "FootRR": "r_toe_R",
+        "Generic00": "seat",
+        "Generic01": "head"
+      },
+      "size": {
+        "radius": 0.45,
+        "height": 1.35
+      },
+      "colliders": [
+        {
+          "shape": "capsule",
+          "radius": 0.55,
+          "height": 2.05
+        },
+        {
+          "shape": "capsule",
+          "radius": 0.45,
+          "height": 1.35
+        }
+      ],
+      "attachmentPoints": [
+        {
+          "name": "saddle",
+          "slot": "Generic00",
+          "offset": [
+            0,
+            0.1,
+            0
+          ]
+        },
+        {
+          "name": "mouth",
+          "slot": "Head",
+          "offset": [
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "visualBounds": {
+        "min": [
+          -0.95,
+          -0.2,
+          -3.2
+        ],
+        "max": [
+          0.95,
+          2.98,
+          2.6
+        ]
+      }
+    }
+  }
+}

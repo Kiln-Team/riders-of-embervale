@@ -1,0 +1,4953 @@
+{
+  "modelScale": 1.27,
+  "dimensionsMeters": {
+    "withersHeight": 2.129,
+    "saddleSeatDipY": 2.062,
+    "saddleSeatDipZ": 0.2308,
+    "saddleSeatLowestY": 2.062,
+    "saddleSeatLowestZ": 0.23,
+    "seatJointY": 2.159,
+    "seatJointZ": 0.2667,
+    "restBboxMin": [
+      -0.6174,
+      -0.0054,
+      -1.2888
+    ],
+    "restBboxMax": [
+      0.6174,
+      2.8039,
+      2.1169
+    ]
+  },
+  "comment": "Made by art/anim/measurements.py from the files in models/. Metres; reach: the furthest points of the moving mesh, hair and tail too, in the game's axes (x to the horse's right).",
+  "alert": {
+    "frames": 360,
+    "durationSeconds": 6.0,
+    "loop": true,
+    "loopSeamMm": 0.0,
+    "loopSeamDeg": 0.0,
+    "seatMean": [
+      -0.0021,
+      2.03,
+      0.2325
+    ],
+    "seatTravelMm": [
+      9.3,
+      8.4,
+      18.7
+    ],
+    "tailTipTravelMm": [
+      126,
+      35,
+      62
+    ],
+    "tailTipFastest": 0.5,
+    "tailWaveDegrees": 5.6,
+    "tailSharpestBendDegrees": 14.4,
+    "minMeshY": -0.0311,
+    "reachMin": [
+      -0.63,
+      -0.03,
+      -1.35
+    ],
+    "reachMax": [
+      0.62,
+      2.84,
+      2.09
+    ]
+  },
+  "buck": {
+    "frames": 60,
+    "durationSeconds": 1.0,
+    "loop": false,
+    "seatMean": [
+      -0.0029,
+      2.0638,
+      0.3032
+    ],
+    "seatTravelMm": [
+      6.8,
+      372.1,
+      294.9
+    ],
+    "tailTipTravelMm": [
+      299,
+      1824,
+      323
+    ],
+    "tailTipFastest": 9.3,
+    "tailWaveDegrees": 61.7,
+    "tailSharpestBendDegrees": 36.0,
+    "minMeshY": -0.0243,
+    "reachMin": [
+      -0.62,
+      -0.05,
+      -2.06
+    ],
+    "reachMax": [
+      0.63,
+      3.12,
+      2.18
+    ]
+  },
+  "buck_hop": {
+    "frames": 48,
+    "durationSeconds": 0.8,
+    "loop": false,
+    "seatMean": [
+      0.0026,
+      2.0468,
+      0.2378
+    ],
+    "seatTravelMm": [
+      15.7,
+      395.5,
+      75.2
+    ],
+    "tailTipTravelMm": [
+      81,
+      526,
+      587
+    ],
+    "tailTipFastest": 5.7,
+    "tailWaveDegrees": 50.9,
+    "tailSharpestBendDegrees": 40.8,
+    "minMeshY": -0.0191,
+    "reachMin": [
+      -0.64,
+      -0.04,
+      -1.6
+    ],
+    "reachMax": [
+      0.63,
+      2.57,
+      2.14
+    ]
+  },
+  "buck_in": {
+    "frames": 43,
+    "durationSeconds": 0.7167,
+    "loop": false,
+    "seatMean": [
+      0.0,
+      1.9727,
+      0.2231
+    ],
+    "seatTravelMm": [
+      0.0,
+      129.3,
+      27.3
+    ],
+    "tailTipTravelMm": [
+      23,
+      483,
+      89
+    ],
+    "tailTipFastest": 1.9,
+    "tailWaveDegrees": 37.5,
+    "tailSharpestBendDegrees": 24.1,
+    "minMeshY": -0.0151,
+    "reachMin": [
+      -0.62,
+      -0.02,
+      -1.57
+    ],
+    "reachMax": [
+      0.62,
+      2.89,
+      2.13
+    ]
+  },
+  "buck_left": {
+    "frames": 63,
+    "durationSeconds": 1.05,
+    "loop": false,
+    "seatMean": [
+      0.0104,
+      2.0364,
+      0.2657
+    ],
+    "seatTravelMm": [
+      43.1,
+      325.1,
+      157.8
+    ],
+    "tailTipTravelMm": [
+      520,
+      1151,
+      428
+    ],
+    "tailTipFastest": 7.4,
+    "tailWaveDegrees": 65.7,
+    "tailSharpestBendDegrees": 48.5,
+    "minMeshY": -0.0245,
+    "reachMin": [
+      -0.86,
+      -0.03,
+      -2.22
+    ],
+    "reachMax": [
+      1.11,
+      2.84,
+      2.05
+    ]
+  },
+  "buck_right": {
+    "frames": 63,
+    "durationSeconds": 1.05,
+    "loop": false,
+    "seatMean": [
+      -0.0104,
+      2.0364,
+      0.2657
+    ],
+    "seatTravelMm": [
+      43.1,
+      325.1,
+      157.8
+    ],
+    "tailTipTravelMm": [
+      523,
+      1150,
+      428
+    ],
+    "tailTipFastest": 7.4,
+    "tailWaveDegrees": 65.7,
+    "tailSharpestBendDegrees": 48.5,
+    "minMeshY": -0.0245,
+    "reachMin": [
+      -1.11,
+      -0.04,
+      -2.23
+    ],
+    "reachMax": [
+      0.86,
+      2.84,
+      2.05
+    ]
+  },
+  "buck_set": {
+    "frames": 72,
+    "durationSeconds": 1.2,
+    "loop": true,
+    "loopSeamMm": 0.0,
+    "loopSeamDeg": 0.0,
+    "seatMean": [
+      -0.0,
+      1.8966,
+      0.2073
+    ],
+    "seatTravelMm": [
+      36.0,
+      16.0,
+      0.0
+    ],
+    "tailTipTravelMm": [
+      262,
+      56,
+      13
+    ],
+    "tailTipFastest": 1.2,
+    "tailWaveDegrees": 21.1,
+    "tailSharpestBendDegrees": 24.1,
+    "minMeshY": -0.0071,
+    "reachMin": [
+      -0.64,
+      -0.01,
+      -1.57
+    ],
+    "reachMax": [
+      0.64,
+      2.24,
+      2.04
+    ]
+  },
+  "buck_up": {
+    "frames": 66,
+    "durationSeconds": 1.1,
+    "loop": false,
+    "seatMean": [
+      -0.0011,
+      2.1514,
+      0.2193
+    ],
+    "seatTravelMm": [
+      17.0,
+      564.2,
+      328.5
+    ],
+    "tailTipTravelMm": [
+      200,
+      480,
+      557
+    ],
+    "tailTipFastest": 6.4,
+    "tailWaveDegrees": 79.7,
+    "tailSharpestBendDegrees": 50.9,
+    "minMeshY": -0.022,
+    "reachMin": [
+      -0.64,
+      -0.02,
+      -1.7
+    ],
+    "reachMax": [
+      0.63,
+      3.79,
+      2.29
+    ]
+  },
+  "buck_won": {
+    "frames": 252,
+    "durationSeconds": 4.2,
+    "loop": false,
+    "seatMean": [
+      0.0,
+      2.0159,
+      0.2315
+    ],
+    "seatTravelMm": [
+      0.0,
+      135.3,
+      42.3
+    ],
+    "tailTipTravelMm": [
+      240,
+      566,
+      137
+    ],
+    "tailTipFastest": 2.2,
+    "tailWaveDegrees": 41.2,
+    "tailSharpestBendDegrees": 24.1,
+    "minMeshY": -0.0136,
+    "reachMin": [
+      -0.62,
+      -0.01,
+      -1.57
+    ],
+    "reachMax": [
+      0.62,
+      2.85,
+      2.17
+    ]
+  },
+  "canter": {
+    "frames": 160,
+    "durationSeconds": 2.6667,
+    "loop": true,
+    "groundSpeed": {
+      "forward": 7.5
+    },
+    "footSlideCm": {
+      "lf": 0.02,
+      "rf": 0.0,
+      "lh": 0.38,
+      "rh": 0.0
+    },
+    "loopSeamMm": 0.0,
+    "loopSeamDeg": 0.0,
+    "seatMean": [
+      -0.0,
+      1.9514,
+      0.231
+    ],
+    "seatTravelMm": [
+      12.9,
+      92.2,
+      49.9
+    ],
+    "tailTipTravelMm": [
+      127,
+      415,
+      391
+    ],
+    "tailTipFastest": 3.8,
+    "tailWaveDegrees": 46.2,
+    "tailSharpestBendDegrees": 32.6,
+    "minMeshY": -0.0272,
+    "reachMin": [
+      -0.62,
+      -0.03,
+      -2.23
+    ],
+    "reachMax": [
+      0.64,
+      2.85,
+      2.14
+    ]
+  },
+  "canter_fast": {
+    "frames": 160,
+    "durationSeconds": 2.6667,
+    "loop": true,
+    "groundSpeed": {
+      "forward": 9.0
+    },
+    "footSlideCm": {
+      "lf": 0.06,
+      "rf": 0.0,
+      "lh": 0.38,
+      "rh": 0.0
+    },
+    "loopSeamMm": 0.0,
+    "loopSeamDeg": 0.0,
+    "seatMean": [
+      -0.0,
+      1.9514,
+      0.231
+    ],
+    "seatTravelMm": [
+      12.9,
+      92.2,
+      49.9
+    ],
+    "tailTipTravelMm": [
+      127,
+      415,
+      391
+    ],
+    "tailTipFastest": 3.8,
+    "tailWaveDegrees": 46.2,
+    "tailSharpestBendDegrees": 32.6,
+    "minMeshY": -0.0272,
+    "reachMin": [
+      -0.62,
+      -0.03,
+      -2.23
+    ],
+    "reachMax": [
+      0.64,
+      2.85,
+      2.14
+    ]
+  },
+  "canter_fast_down": {
+    "frames": 160,
+    "durationSeconds": 2.6667,
+    "loop": true,
+    "groundSpeed": {
+      "forward": 9.0
+    },
+    "loopSeamMm": 0.0,
+    "loopSeamDeg": 0.0,
+    "seatMean": [
+      -0.0,
+      1.9514,
+      0.231
+    ],
+    "seatTravelMm": [
+      12.9,
+      92.2,
+      49.9
+    ],
+    "tailTipTravelMm": [
+      114,
+      433,
+      279
+    ],
+    "tailTipFastest": 3.2,
+    "tailWaveDegrees": 46.3,
+    "tailSharpestBendDegrees": 34.7,
+    "minMeshY": -0.0272,
+    "reachMin": [
+      -0.62,
+      -0.03,
+      -2.26
+    ],
+    "reachMax": [
+      0.64,
+      2.91,
+      2.14
+    ]
+  },
+  "canter_fast_left": {
+    "frames": 160,
+    "durationSeconds": 2.6667,
+    "loop": true,
+    "groundSpeed": {
+      "forward": 9.0,
+      "turnLeftDegrees": 74.0
+    },
+    "footSlideCm": {
+      "lf": 0.01,
+      "rf": 0.01,
+      "lh": 0.56,
+      "rh": 0.01
+    },
+    "loopSeamMm": 0.0,
+    "loopSeamDeg": 0.0,
+    "seatMean": [
+      -0.4675,
+      1.8646,
+      0.2335
+    ],
+    "seatTravelMm": [
+      32.5,
+      87.5,
+      48.5
+    ],
+    "tailTipTravelMm": [
+      118,
+      433,
+      337
+    ],
+    "tailTipFastest": 3.6,
+    "tailWaveDegrees": 47.9,
+    "tailSharpestBendDegrees": 33.2,
+    "minMeshY": -0.0234,
+    "reachMin": [
+      -0.97,
+      -0.02,
+      -2.28
+    ],
+    "reachMax": [
+      0.39,
+      2.71,
+      2.08
+    ]
+  },
+  "canter_fast_right": {
+    "frames": 160,
+    "durationSeconds": 2.6667,
+    "loop": true,
+    "groundSpeed": {
+      "forward": 9.0,
+      "turnLeftDegrees": -74.0
+    },
+    "footSlideCm": {
+      "lf": 0.01,
+      "rf": 0.04,
+      "lh": 0.26,
+      "rh": 0.01
+    },
+    "loopSeamMm": 0.0,
+    "loopSeamDeg": 0.0,
+    "seatMean": [
+      0.4675,
+      1.8646,
+      0.2285
+    ],
+    "seatTravelMm": [
+      14.2,
+      91.5,
+      48.4
+    ],
+    "tailTipTravelMm": [
+      158,
+      432,
+      326
+    ],
+    "tailTipFastest": 3.4,
+    "tailWaveDegrees": 45.2,
+    "tailSharpestBendDegrees": 32.7,
+    "minMeshY": -0.0222,
+    "reachMin": [
+      -0.41,
+      -0.02,
+      -2.28
+    ],
+    "reachMax": [
+      1.0,
+      2.73,
+      2.13
+    ]
+  },
+  "canter_fast_up": {
+    "frames": 160,
+    "durationSeconds": 2.6667,
+    "loop": true,
+    "groundSpeed": {
+      "forward": 9.0
+    },
+    "loopSeamMm": 0.0,
+    "loopSeamDeg": 0.0,
+    "seatMean": [
+      -0.0,
+      1.9514,
+      0.231
+    ],
+    "seatTravelMm": [
+      12.9,
+      92.2,
+      49.9
+    ],
+    "tailTipTravelMm": [
+      122,
+      427,
+      335
+    ],
+    "tailTipFastest": 3.5,
+    "tailWaveDegrees": 46.6,
+    "tailSharpestBendDegrees": 32.4,
+    "minMeshY": -0.0691,
+    "reachMin": [
+      -0.62,
+      -0.07,
+      -2.29
+    ],
+    "reachMax": [
+      0.64,
+      2.63,
+      2.16
+    ]
+  },
+  "canter_off": {
+    "frames": 160,
+    "durationSeconds": 2.6667,
+    "loop": true,
+    "groundSpeed": {
+      "forward": 7.5
+    },
+    "footSlideCm": {
+      "lf": 0.0,
+      "rf": 0.0,
+      "lh": 0.0,
+      "rh": 0.38
+    },
+    "loopSeamMm": 0.0,
+    "loopSeamDeg": 0.0,
+    "seatMean": [
+      0.0,
+      1.9514,
+      0.231
+    ],
+    "seatTravelMm": [
+      12.9,
+      92.2,
+      49.9
+    ],
+    "tailTipTravelMm": [
+      114,
+      419,
+      389
+    ],
+    "tailTipFastest": 3.7,
+    "tailWaveDegrees": 46.1,
+    "tailSharpestBendDegrees": 32.6,
+    "minMeshY": -0.0272,
+    "reachMin": [
+      -0.64,
+      -0.03,
+      -2.23
+    ],
+    "reachMax": [
+      0.62,
+      2.86,
+      2.14
+    ]
+  },
+  "canter_off_fast": {
+    "frames": 160,
+    "durationSeconds": 2.6667,
+    "loop": true,
+    "groundSpeed": {
+      "forward": 9.0
+    },
+    "footSlideCm": {
+      "lf": 0.0,
+      "rf": 0.0,
+      "lh": 0.01,
+      "rh": 0.38
+    },
+    "loopSeamMm": 0.0,
+    "loopSeamDeg": 0.0,
+    "seatMean": [
+      0.0,
+      1.9514,
+      0.231
+    ],
+    "seatTravelMm": [
+      12.9,
+      92.2,
+      49.9
+    ],
+    "tailTipTravelMm": [
+      114,
+      419,
+      389
+    ],
+    "tailTipFastest": 3.7,
+    "tailWaveDegrees": 46.1,
+    "tailSharpestBendDegrees": 32.6,
+    "minMeshY": -0.0272,
+    "reachMin": [
+      -0.64,
+      -0.03,
+      -2.23
+    ],
+    "reachMax": [
+      0.62,
+      2.86,
+      2.14
+    ]
+  },
+  "canter_off_fast_down": {
+    "frames": 160,
+    "durationSeconds": 2.6667,
+    "loop": true,
+    "groundSpeed": {
+      "forward": 9.0
+    },
+    "loopSeamMm": 0.0,
+    "loopSeamDeg": 0.0,
+    "seatMean": [
+      0.0,
+      1.9514,
+      0.231
+    ],
+    "seatTravelMm": [
+      12.9,
+      92.2,
+      49.9
+    ],
+    "tailTipTravelMm": [
+      97,
+      437,
+      283
+    ],
+    "tailTipFastest": 3.2,
+    "tailWaveDegrees": 46.2,
+    "tailSharpestBendDegrees": 34.7,
+    "minMeshY": -0.0272,
+    "reachMin": [
+      -0.64,
+      -0.03,
+      -2.26
+    ],
+    "reachMax": [
+      0.62,
+      2.91,
+      2.14
+    ]
+  },
+  "canter_off_fast_left": {
+    "frames": 160,
+    "durationSeconds": 2.6667,
+    "loop": true,
+    "groundSpeed": {
+      "forward": 9.0,
+      "turnLeftDegrees": 74.0
+    },
+    "footSlideCm": {
+      "lf": 0.01,
+      "rf": 0.01,
+      "lh": 0.1,
+      "rh": 0.26
+    },
+    "loopSeamMm": 0.0,
+    "loopSeamDeg": 0.0,
+    "seatMean": [
+      -0.4675,
+      1.8646,
+      0.2285
+    ],
+    "seatTravelMm": [
+      14.2,
+      91.5,
+      48.4
+    ],
+    "tailTipTravelMm": [
+      148,
+      429,
+      328
+    ],
+    "tailTipFastest": 3.5,
+    "tailWaveDegrees": 47.5,
+    "tailSharpestBendDegrees": 33.3,
+    "minMeshY": -0.0222,
+    "reachMin": [
+      -1.0,
+      -0.03,
+      -2.29
+    ],
+    "reachMax": [
+      0.4,
+      2.73,
+      2.13
+    ]
+  },
+  "canter_off_fast_right": {
+    "frames": 160,
+    "durationSeconds": 2.6667,
+    "loop": true,
+    "groundSpeed": {
+      "forward": 9.0,
+      "turnLeftDegrees": -74.0
+    },
+    "footSlideCm": {
+      "lf": 0.01,
+      "rf": 0.01,
+      "lh": 0.01,
+      "rh": 0.56
+    },
+    "loopSeamMm": 0.0,
+    "loopSeamDeg": 0.0,
+    "seatMean": [
+      0.4675,
+      1.8646,
+      0.2335
+    ],
+    "seatTravelMm": [
+      32.5,
+      87.5,
+      48.5
+    ],
+    "tailTipTravelMm": [
+      95,
+      440,
+      338
+    ],
+    "tailTipFastest": 3.5,
+    "tailWaveDegrees": 45.7,
+    "tailSharpestBendDegrees": 32.7,
+    "minMeshY": -0.0234,
+    "reachMin": [
+      -0.38,
+      -0.02,
+      -2.27
+    ],
+    "reachMax": [
+      0.97,
+      2.71,
+      2.08
+    ]
+  },
+  "canter_off_fast_up": {
+    "frames": 160,
+    "durationSeconds": 2.6667,
+    "loop": true,
+    "groundSpeed": {
+      "forward": 9.0
+    },
+    "loopSeamMm": 0.0,
+    "loopSeamDeg": 0.0,
+    "seatMean": [
+      0.0,
+      1.9514,
+      0.231
+    ],
+    "seatTravelMm": [
+      12.9,
+      92.2,
+      49.9
+    ],
+    "tailTipTravelMm": [
+      106,
+      432,
+      335
+    ],
+    "tailTipFastest": 3.6,
+    "tailWaveDegrees": 46.7,
+    "tailSharpestBendDegrees": 32.4,
+    "minMeshY": -0.0691,
+    "reachMin": [
+      -0.64,
+      -0.07,
+      -2.29
+    ],
+    "reachMax": [
+      0.62,
+      2.64,
+      2.16
+    ]
+  },
+  "canter_off_slow": {
+    "frames": 160,
+    "durationSeconds": 2.6667,
+    "loop": true,
+    "groundSpeed": {
+      "forward": 5.4
+    },
+    "footSlideCm": {
+      "lf": 0.0,
+      "rf": 0.0,
+      "lh": 0.0,
+      "rh": 0.38
+    },
+    "loopSeamMm": 0.0,
+    "loopSeamDeg": 0.0,
+    "seatMean": [
+      0.0,
+      1.9514,
+      0.231
+    ],
+    "seatTravelMm": [
+      12.9,
+      92.2,
+      49.9
+    ],
+    "tailTipTravelMm": [
+      114,
+      419,
+      389
+    ],
+    "tailTipFastest": 3.7,
+    "tailWaveDegrees": 46.1,
+    "tailSharpestBendDegrees": 32.6,
+    "minMeshY": -0.0212,
+    "reachMin": [
+      -0.64,
+      -0.03,
+      -2.23
+    ],
+    "reachMax": [
+      0.62,
+      2.86,
+      2.14
+    ]
+  },
+  "canter_off_slow_down": {
+    "frames": 160,
+    "durationSeconds": 2.6667,
+    "loop": true,
+    "groundSpeed": {
+      "forward": 5.4
+    },
+    "loopSeamMm": 0.0,
+    "loopSeamDeg": 0.0,
+    "seatMean": [
+      0.0,
+      1.9514,
+      0.231
+    ],
+    "seatTravelMm": [
+      12.9,
+      92.2,
+      49.9
+    ],
+    "tailTipTravelMm": [
+      136,
+      402,
+      410
+    ],
+    "tailTipFastest": 3.7,
+    "tailWaveDegrees": 43.5,
+    "tailSharpestBendDegrees": 35.1,
+    "minMeshY": -0.0212,
+    "reachMin": [
+      -0.64,
+      -0.03,
+      -2.1
+    ],
+    "reachMax": [
+      0.62,
+      2.91,
+      2.08
+    ]
+  },
+  "canter_off_slow_left": {
+    "frames": 160,
+    "durationSeconds": 2.6667,
+    "loop": true,
+    "groundSpeed": {
+      "forward": 5.4,
+      "turnLeftDegrees": 93.6
+    },
+    "footSlideCm": {
+      "lf": 0.01,
+      "rf": 0.1,
+      "lh": 0.03,
+      "rh": 0.34
+    },
+    "loopSeamMm": 0.0,
+    "loopSeamDeg": 0.0,
+    "seatMean": [
+      -0.2676,
+      1.9029,
+      0.2296
+    ],
+    "seatTravelMm": [
+      7.4,
+      92.4,
+      49.4
+    ],
+    "tailTipTravelMm": [
+      144,
+      418,
+      437
+    ],
+    "tailTipFastest": 3.9,
+    "tailWaveDegrees": 46.9,
+    "tailSharpestBendDegrees": 35.9,
+    "minMeshY": -0.0183,
+    "reachMin": [
+      -0.85,
+      -0.03,
+      -2.18
+    ],
+    "reachMax": [
+      0.51,
+      2.79,
+      2.08
+    ]
+  },
+  "canter_off_slow_right": {
+    "frames": 160,
+    "durationSeconds": 2.6667,
+    "loop": true,
+    "groundSpeed": {
+      "forward": 5.4,
+      "turnLeftDegrees": -93.6
+    },
+    "footSlideCm": {
+      "lf": 0.01,
+      "rf": 0.01,
+      "lh": 0.33,
+      "rh": 0.44
+    },
+    "loopSeamMm": 0.0,
+    "loopSeamDeg": 0.0,
+    "seatMean": [
+      0.2676,
+      1.9029,
+      0.2324
+    ],
+    "seatTravelMm": [
+      23.7,
+      90.2,
+      49.4
+    ],
+    "tailTipTravelMm": [
+      138,
+      431,
+      446
+    ],
+    "tailTipFastest": 3.9,
+    "tailWaveDegrees": 47.9,
+    "tailSharpestBendDegrees": 35.9,
+    "minMeshY": -0.0263,
+    "reachMin": [
+      -0.44,
+      -0.03,
+      -2.17
+    ],
+    "reachMax": [
+      0.83,
+      2.78,
+      2.09
+    ]
+  },
+  "canter_off_slow_up": {
+    "frames": 160,
+    "durationSeconds": 2.6667,
+    "loop": true,
+    "groundSpeed": {
+      "forward": 5.4
+    },
+    "loopSeamMm": 0.0,
+    "loopSeamDeg": 0.0,
+    "seatMean": [
+      0.0,
+      1.9514,
+      0.231
+    ],
+    "seatTravelMm": [
+      12.9,
+      92.2,
+      49.9
+    ],
+    "tailTipTravelMm": [
+      141,
+      428,
+      434
+    ],
+    "tailTipFastest": 3.9,
+    "tailWaveDegrees": 47.7,
+    "tailSharpestBendDegrees": 35.9,
+    "minMeshY": -0.0741,
+    "reachMin": [
+      -0.64,
+      -0.07,
+      -2.19
+    ],
+    "reachMax": [
+      0.62,
+      2.64,
+      2.16
+    ]
+  },
+  "canter_slow": {
+    "frames": 160,
+    "durationSeconds": 2.6667,
+    "loop": true,
+    "groundSpeed": {
+      "forward": 5.4
+    },
+    "footSlideCm": {
+      "lf": 0.0,
+      "rf": 0.0,
+      "lh": 0.38,
+      "rh": 0.0
+    },
+    "loopSeamMm": 0.0,
+    "loopSeamDeg": 0.0,
+    "seatMean": [
+      -0.0,
+      1.9514,
+      0.231
+    ],
+    "seatTravelMm": [
+      12.9,
+      92.2,
+      49.9
+    ],
+    "tailTipTravelMm": [
+      127,
+      415,
+      391
+    ],
+    "tailTipFastest": 3.8,
+    "tailWaveDegrees": 46.2,
+    "tailSharpestBendDegrees": 32.6,
+    "minMeshY": -0.0212,
+    "reachMin": [
+      -0.62,
+      -0.02,
+      -2.23
+    ],
+    "reachMax": [
+      0.64,
+      2.85,
+      2.14
+    ]
+  },
+  "canter_slow_down": {
+    "frames": 160,
+    "durationSeconds": 2.6667,
+    "loop": true,
+    "groundSpeed": {
+      "forward": 5.4
+    },
+    "loopSeamMm": 0.0,
+    "loopSeamDeg": 0.0,
+    "seatMean": [
+      -0.0,
+      1.9514,
+      0.231
+    ],
+    "seatTravelMm": [
+      12.9,
+      92.2,
+      49.9
+    ],
+    "tailTipTravelMm": [
+      138,
+      401,
+      412
+    ],
+    "tailTipFastest": 3.7,
+    "tailWaveDegrees": 43.3,
+    "tailSharpestBendDegrees": 35.0,
+    "minMeshY": -0.0212,
+    "reachMin": [
+      -0.62,
+      -0.03,
+      -2.1
+    ],
+    "reachMax": [
+      0.64,
+      2.91,
+      2.08
+    ]
+  },
+  "canter_slow_left": {
+    "frames": 160,
+    "durationSeconds": 2.6667,
+    "loop": true,
+    "groundSpeed": {
+      "forward": 5.4,
+      "turnLeftDegrees": 93.6
+    },
+    "footSlideCm": {
+      "lf": 0.01,
+      "rf": 0.01,
+      "lh": 0.44,
+      "rh": 0.33
+    },
+    "loopSeamMm": 0.0,
+    "loopSeamDeg": 0.0,
+    "seatMean": [
+      -0.2676,
+      1.9029,
+      0.2324
+    ],
+    "seatTravelMm": [
+      23.7,
+      90.2,
+      49.4
+    ],
+    "tailTipTravelMm": [
+      143,
+      429,
+      444
+    ],
+    "tailTipFastest": 3.9,
+    "tailWaveDegrees": 48.1,
+    "tailSharpestBendDegrees": 36.1,
+    "minMeshY": -0.0263,
+    "reachMin": [
+      -0.83,
+      -0.03,
+      -2.18
+    ],
+    "reachMax": [
+      0.44,
+      2.77,
+      2.09
+    ]
+  },
+  "canter_slow_right": {
+    "frames": 160,
+    "durationSeconds": 2.6667,
+    "loop": true,
+    "groundSpeed": {
+      "forward": 5.4,
+      "turnLeftDegrees": -93.6
+    },
+    "footSlideCm": {
+      "lf": 0.1,
+      "rf": 0.01,
+      "lh": 0.34,
+      "rh": 0.03
+    },
+    "loopSeamMm": 0.0,
+    "loopSeamDeg": 0.0,
+    "seatMean": [
+      0.2676,
+      1.9029,
+      0.2296
+    ],
+    "seatTravelMm": [
+      7.4,
+      92.4,
+      49.4
+    ],
+    "tailTipTravelMm": [
+      146,
+      418,
+      437
+    ],
+    "tailTipFastest": 3.9,
+    "tailWaveDegrees": 45.7,
+    "tailSharpestBendDegrees": 35.4,
+    "minMeshY": -0.0183,
+    "reachMin": [
+      -0.51,
+      -0.02,
+      -2.16
+    ],
+    "reachMax": [
+      0.85,
+      2.79,
+      2.08
+    ]
+  },
+  "canter_slow_up": {
+    "frames": 160,
+    "durationSeconds": 2.6667,
+    "loop": true,
+    "groundSpeed": {
+      "forward": 5.4
+    },
+    "loopSeamMm": 0.0,
+    "loopSeamDeg": 0.0,
+    "seatMean": [
+      -0.0,
+      1.9514,
+      0.231
+    ],
+    "seatTravelMm": [
+      12.9,
+      92.2,
+      49.9
+    ],
+    "tailTipTravelMm": [
+      145,
+      423,
+      433
+    ],
+    "tailTipFastest": 3.9,
+    "tailWaveDegrees": 46.9,
+    "tailSharpestBendDegrees": 35.8,
+    "minMeshY": -0.0741,
+    "reachMin": [
+      -0.62,
+      -0.07,
+      -2.19
+    ],
+    "reachMax": [
+      0.64,
+      2.63,
+      2.16
+    ]
+  },
+  "death": {
+    "frames": 192,
+    "durationSeconds": 3.2,
+    "loop": false,
+    "seatMean": [
+      0.5471,
+      0.8899,
+      0.3108
+    ],
+    "seatTravelMm": [
+      824.2,
+      1538.0,
+      207.7
+    ],
+    "tailTipTravelMm": [
+      875,
+      1462,
+      233
+    ],
+    "tailTipFastest": 3.3,
+    "tailWaveDegrees": 73.9,
+    "tailSharpestBendDegrees": 68.8,
+    "minMeshY": -0.2165,
+    "reachMin": [
+      -1.26,
+      -0.22,
+      -2.15
+    ],
+    "reachMax": [
+      1.5,
+      2.99,
+      2.28
+    ]
+  },
+  "eat_hand": {
+    "frames": 270,
+    "durationSeconds": 4.5,
+    "loop": false,
+    "seatMean": [
+      -0.002,
+      2.0035,
+      0.3157
+    ],
+    "seatTravelMm": [
+      16.0,
+      32.2,
+      134.0
+    ],
+    "tailTipTravelMm": [
+      269,
+      53,
+      93
+    ],
+    "tailTipFastest": 0.8,
+    "tailWaveDegrees": 4.5,
+    "tailSharpestBendDegrees": 12.3,
+    "minMeshY": -0.0054,
+    "reachMin": [
+      -0.63,
+      -0.01,
+      -1.35
+    ],
+    "reachMax": [
+      0.62,
+      2.76,
+      2.6
+    ]
+  },
+  "fall": {
+    "frames": 72,
+    "durationSeconds": 1.2,
+    "loop": true,
+    "loopSeamMm": 0.0,
+    "loopSeamDeg": 0.0,
+    "seatMean": [
+      0.0,
+      2.0753,
+      0.2127
+    ],
+    "seatTravelMm": [
+      0.0,
+      12.0,
+      10.9
+    ],
+    "tailTipTravelMm": [
+      90,
+      129,
+      47
+    ],
+    "tailTipFastest": 0.4,
+    "tailWaveDegrees": 11.7,
+    "tailSharpestBendDegrees": 21.5,
+    "minMeshY": 0.1665,
+    "reachMin": [
+      -0.62,
+      0.17,
+      -1.82
+    ],
+    "reachMax": [
+      0.62,
+      2.89,
+      2.09
+    ]
+  },
+  "gallop": {
+    "frames": 192,
+    "durationSeconds": 3.2,
+    "loop": true,
+    "groundSpeed": {
+      "forward": 12.0
+    },
+    "footSlideCm": {
+      "lf": 0.02,
+      "rf": 0.0,
+      "lh": 0.01,
+      "rh": 0.0
+    },
+    "loopSeamMm": 0.0,
+    "loopSeamDeg": 0.0,
+    "seatMean": [
+      0.0001,
+      1.9262,
+      0.2356
+    ],
+    "seatTravelMm": [
+      10.1,
+      57.3,
+      56.0
+    ],
+    "tailTipTravelMm": [
+      106,
+      685,
+      289
+    ],
+    "tailTipFastest": 5.3,
+    "tailWaveDegrees": 57.0,
+    "tailSharpestBendDegrees": 40.3,
+    "minMeshY": -0.0079,
+    "reachMin": [
+      -0.63,
+      -0.03,
+      -2.5
+    ],
+    "reachMax": [
+      0.63,
+      2.74,
+      2.21
+    ]
+  },
+  "gallop_down": {
+    "frames": 192,
+    "durationSeconds": 3.2,
+    "loop": true,
+    "groundSpeed": {
+      "forward": 12.0
+    },
+    "loopSeamMm": 0.0,
+    "loopSeamDeg": 0.0,
+    "seatMean": [
+      0.0001,
+      1.9262,
+      0.2356
+    ],
+    "seatTravelMm": [
+      10.1,
+      57.3,
+      56.0
+    ],
+    "tailTipTravelMm": [
+      103,
+      654,
+      296
+    ],
+    "tailTipFastest": 5.3,
+    "tailWaveDegrees": 55.4,
+    "tailSharpestBendDegrees": 39.6,
+    "minMeshY": -0.0079,
+    "reachMin": [
+      -0.63,
+      -0.03,
+      -2.48
+    ],
+    "reachMax": [
+      0.63,
+      2.81,
+      2.16
+    ]
+  },
+  "gallop_left": {
+    "frames": 192,
+    "durationSeconds": 3.2,
+    "loop": true,
+    "groundSpeed": {
+      "forward": 12.0,
+      "turnLeftDegrees": 58.0
+    },
+    "footSlideCm": {
+      "lf": 0.0,
+      "rf": 0.09,
+      "lh": 0.0,
+      "rh": 0.84
+    },
+    "loopSeamMm": 0.0,
+    "loopSeamDeg": 0.0,
+    "seatMean": [
+      -0.5954,
+      1.8019,
+      0.2371
+    ],
+    "seatTravelMm": [
+      26.4,
+      51.9,
+      53.3
+    ],
+    "tailTipTravelMm": [
+      179,
+      692,
+      296
+    ],
+    "tailTipFastest": 5.3,
+    "tailWaveDegrees": 57.3,
+    "tailSharpestBendDegrees": 40.7,
+    "minMeshY": -0.0111,
+    "reachMin": [
+      -1.05,
+      -0.03,
+      -2.5
+    ],
+    "reachMax": [
+      0.37,
+      2.58,
+      2.17
+    ]
+  },
+  "gallop_off": {
+    "frames": 192,
+    "durationSeconds": 3.2,
+    "loop": true,
+    "groundSpeed": {
+      "forward": 12.0
+    },
+    "footSlideCm": {
+      "lf": 0.0,
+      "rf": 0.0,
+      "lh": 0.0,
+      "rh": 0.0
+    },
+    "loopSeamMm": 0.0,
+    "loopSeamDeg": 0.0,
+    "seatMean": [
+      -0.0001,
+      1.9262,
+      0.2356
+    ],
+    "seatTravelMm": [
+      10.1,
+      57.3,
+      56.0
+    ],
+    "tailTipTravelMm": [
+      115,
+      686,
+      292
+    ],
+    "tailTipFastest": 5.3,
+    "tailWaveDegrees": 56.5,
+    "tailSharpestBendDegrees": 40.0,
+    "minMeshY": -0.0079,
+    "reachMin": [
+      -0.63,
+      -0.03,
+      -2.49
+    ],
+    "reachMax": [
+      0.63,
+      2.74,
+      2.21
+    ]
+  },
+  "gallop_off_down": {
+    "frames": 192,
+    "durationSeconds": 3.2,
+    "loop": true,
+    "groundSpeed": {
+      "forward": 12.0
+    },
+    "loopSeamMm": 0.0,
+    "loopSeamDeg": 0.0,
+    "seatMean": [
+      -0.0001,
+      1.9262,
+      0.2356
+    ],
+    "seatTravelMm": [
+      10.1,
+      57.3,
+      56.0
+    ],
+    "tailTipTravelMm": [
+      107,
+      655,
+      298
+    ],
+    "tailTipFastest": 5.3,
+    "tailWaveDegrees": 55.0,
+    "tailSharpestBendDegrees": 39.3,
+    "minMeshY": -0.0079,
+    "reachMin": [
+      -0.63,
+      -0.03,
+      -2.48
+    ],
+    "reachMax": [
+      0.63,
+      2.81,
+      2.16
+    ]
+  },
+  "gallop_off_left": {
+    "frames": 192,
+    "durationSeconds": 3.2,
+    "loop": true,
+    "groundSpeed": {
+      "forward": 12.0,
+      "turnLeftDegrees": 58.0
+    },
+    "footSlideCm": {
+      "lf": 0.0,
+      "rf": 0.0,
+      "lh": 0.06,
+      "rh": 0.0
+    },
+    "loopSeamMm": 0.0,
+    "loopSeamDeg": 0.0,
+    "seatMean": [
+      -0.5955,
+      1.8019,
+      0.2336
+    ],
+    "seatTravelMm": [
+      8.4,
+      57.2,
+      53.2
+    ],
+    "tailTipTravelMm": [
+      209,
+      677,
+      297
+    ],
+    "tailTipFastest": 5.2,
+    "tailWaveDegrees": 56.6,
+    "tailSharpestBendDegrees": 40.4,
+    "minMeshY": -0.0157,
+    "reachMin": [
+      -1.07,
+      -0.03,
+      -2.49
+    ],
+    "reachMax": [
+      0.36,
+      2.59,
+      2.17
+    ]
+  },
+  "gallop_off_right": {
+    "frames": 192,
+    "durationSeconds": 3.2,
+    "loop": true,
+    "groundSpeed": {
+      "forward": 12.0,
+      "turnLeftDegrees": -58.0
+    },
+    "footSlideCm": {
+      "lf": 0.09,
+      "rf": 0.24,
+      "lh": 0.0,
+      "rh": 0.0
+    },
+    "loopSeamMm": 0.0,
+    "loopSeamDeg": 0.0,
+    "seatMean": [
+      0.5954,
+      1.8019,
+      0.2371
+    ],
+    "seatTravelMm": [
+      26.4,
+      51.9,
+      53.3
+    ],
+    "tailTipTravelMm": [
+      183,
+      700,
+      301
+    ],
+    "tailTipFastest": 5.3,
+    "tailWaveDegrees": 54.5,
+    "tailSharpestBendDegrees": 39.0,
+    "minMeshY": -0.0111,
+    "reachMin": [
+      -0.37,
+      -0.02,
+      -2.49
+    ],
+    "reachMax": [
+      1.05,
+      2.58,
+      2.17
+    ]
+  },
+  "gallop_off_slow": {
+    "frames": 192,
+    "durationSeconds": 3.2,
+    "loop": true,
+    "groundSpeed": {
+      "forward": 7.8
+    },
+    "footSlideCm": {
+      "lf": 0.0,
+      "rf": 0.0,
+      "lh": 0.0,
+      "rh": 0.0
+    },
+    "loopSeamMm": 0.0,
+    "loopSeamDeg": 0.0,
+    "seatMean": [
+      -0.0001,
+      1.9262,
+      0.2356
+    ],
+    "seatTravelMm": [
+      10.1,
+      57.3,
+      56.0
+    ],
+    "tailTipTravelMm": [
+      115,
+      686,
+      292
+    ],
+    "tailTipFastest": 5.3,
+    "tailWaveDegrees": 56.5,
+    "tailSharpestBendDegrees": 40.0,
+    "minMeshY": -0.0079,
+    "reachMin": [
+      -0.63,
+      -0.03,
+      -2.49
+    ],
+    "reachMax": [
+      0.63,
+      2.74,
+      2.21
+    ]
+  },
+  "gallop_off_slow_down": {
+    "frames": 192,
+    "durationSeconds": 3.2,
+    "loop": true,
+    "groundSpeed": {
+      "forward": 7.8
+    },
+    "loopSeamMm": 0.0,
+    "loopSeamDeg": 0.0,
+    "seatMean": [
+      -0.0001,
+      1.9262,
+      0.2356
+    ],
+    "seatTravelMm": [
+      10.1,
+      57.3,
+      56.0
+    ],
+    "tailTipTravelMm": [
+      115,
+      652,
+      321
+    ],
+    "tailTipFastest": 4.9,
+    "tailWaveDegrees": 51.3,
+    "tailSharpestBendDegrees": 39.5,
+    "minMeshY": -0.008,
+    "reachMin": [
+      -0.63,
+      -0.04,
+      -2.46
+    ],
+    "reachMax": [
+      0.63,
+      2.81,
+      2.16
+    ]
+  },
+  "gallop_off_slow_left": {
+    "frames": 192,
+    "durationSeconds": 3.2,
+    "loop": true,
+    "groundSpeed": {
+      "forward": 7.8,
+      "turnLeftDegrees": 80.4
+    },
+    "footSlideCm": {
+      "lf": 0.0,
+      "rf": 0.01,
+      "lh": 0.06,
+      "rh": 1.65
+    },
+    "loopSeamMm": 0.0,
+    "loopSeamDeg": 0.0,
+    "seatMean": [
+      -0.4073,
+      1.8527,
+      0.2343
+    ],
+    "seatTravelMm": [
+      4.6,
+      57.9,
+      54.7
+    ],
+    "tailTipTravelMm": [
+      185,
+      682,
+      308
+    ],
+    "tailTipFastest": 4.9,
+    "tailWaveDegrees": 53.0,
+    "tailSharpestBendDegrees": 40.0,
+    "minMeshY": -0.0254,
+    "reachMin": [
+      -0.95,
+      -0.03,
+      -2.48
+    ],
+    "reachMax": [
+      0.43,
+      2.65,
+      2.17
+    ]
+  },
+  "gallop_off_slow_right": {
+    "frames": 192,
+    "durationSeconds": 3.2,
+    "loop": true,
+    "groundSpeed": {
+      "forward": 7.8,
+      "turnLeftDegrees": -80.4
+    },
+    "footSlideCm": {
+      "lf": 0.03,
+      "rf": 0.01,
+      "lh": 0.17,
+      "rh": 0.95
+    },
+    "loopSeamMm": 0.0,
+    "loopSeamDeg": 0.0,
+    "seatMean": [
+      0.4071,
+      1.8527,
+      0.2367
+    ],
+    "seatTravelMm": [
+      21.2,
+      54.2,
+      54.8
+    ],
+    "tailTipTravelMm": [
+      153,
+      694,
+      313
+    ],
+    "tailTipFastest": 5.0,
+    "tailWaveDegrees": 52.0,
+    "tailSharpestBendDegrees": 39.3,
+    "minMeshY": -0.0247,
+    "reachMin": [
+      -0.38,
+      -0.04,
+      -2.48
+    ],
+    "reachMax": [
+      0.93,
+      2.65,
+      2.18
+    ]
+  },
+  "gallop_off_slow_up": {
+    "frames": 192,
+    "durationSeconds": 3.2,
+    "loop": true,
+    "groundSpeed": {
+      "forward": 7.8
+    },
+    "loopSeamMm": 0.0,
+    "loopSeamDeg": 0.0,
+    "seatMean": [
+      -0.0001,
+      1.9262,
+      0.2356
+    ],
+    "seatTravelMm": [
+      10.1,
+      57.3,
+      56.0
+    ],
+    "tailTipTravelMm": [
+      123,
+      692,
+      298
+    ],
+    "tailTipFastest": 4.9,
+    "tailWaveDegrees": 52.9,
+    "tailSharpestBendDegrees": 39.8,
+    "minMeshY": -0.0587,
+    "reachMin": [
+      -0.63,
+      -0.06,
+      -2.49
+    ],
+    "reachMax": [
+      0.63,
+      2.52,
+      2.21
+    ]
+  },
+  "gallop_off_up": {
+    "frames": 192,
+    "durationSeconds": 3.2,
+    "loop": true,
+    "groundSpeed": {
+      "forward": 12.0
+    },
+    "loopSeamMm": 0.0,
+    "loopSeamDeg": 0.0,
+    "seatMean": [
+      -0.0001,
+      1.9262,
+      0.2356
+    ],
+    "seatTravelMm": [
+      10.1,
+      57.3,
+      56.0
+    ],
+    "tailTipTravelMm": [
+      117,
+      693,
+      285
+    ],
+    "tailTipFastest": 5.3,
+    "tailWaveDegrees": 56.3,
+    "tailSharpestBendDegrees": 40.1,
+    "minMeshY": -0.0587,
+    "reachMin": [
+      -0.63,
+      -0.06,
+      -2.5
+    ],
+    "reachMax": [
+      0.63,
+      2.52,
+      2.21
+    ]
+  },
+  "gallop_right": {
+    "frames": 192,
+    "durationSeconds": 3.2,
+    "loop": true,
+    "groundSpeed": {
+      "forward": 12.0,
+      "turnLeftDegrees": -58.0
+    },
+    "footSlideCm": {
+      "lf": 0.0,
+      "rf": 0.0,
+      "lh": 0.0,
+      "rh": 0.06
+    },
+    "loopSeamMm": 0.0,
+    "loopSeamDeg": 0.0,
+    "seatMean": [
+      0.5955,
+      1.8019,
+      0.2336
+    ],
+    "seatTravelMm": [
+      8.4,
+      57.2,
+      53.2
+    ],
+    "tailTipTravelMm": [
+      205,
+      686,
+      299
+    ],
+    "tailTipFastest": 5.2,
+    "tailWaveDegrees": 54.6,
+    "tailSharpestBendDegrees": 39.2,
+    "minMeshY": -0.0157,
+    "reachMin": [
+      -0.35,
+      -0.02,
+      -2.49
+    ],
+    "reachMax": [
+      1.07,
+      2.59,
+      2.17
+    ]
+  },
+  "gallop_slow": {
+    "frames": 192,
+    "durationSeconds": 3.2,
+    "loop": true,
+    "groundSpeed": {
+      "forward": 7.8
+    },
+    "footSlideCm": {
+      "lf": 0.02,
+      "rf": 0.0,
+      "lh": 0.01,
+      "rh": 0.0
+    },
+    "loopSeamMm": 0.0,
+    "loopSeamDeg": 0.0,
+    "seatMean": [
+      0.0001,
+      1.9262,
+      0.2356
+    ],
+    "seatTravelMm": [
+      10.1,
+      57.3,
+      56.0
+    ],
+    "tailTipTravelMm": [
+      106,
+      685,
+      289
+    ],
+    "tailTipFastest": 5.3,
+    "tailWaveDegrees": 57.0,
+    "tailSharpestBendDegrees": 40.3,
+    "minMeshY": -0.0079,
+    "reachMin": [
+      -0.63,
+      -0.03,
+      -2.5
+    ],
+    "reachMax": [
+      0.63,
+      2.74,
+      2.21
+    ]
+  },
+  "gallop_slow_down": {
+    "frames": 192,
+    "durationSeconds": 3.2,
+    "loop": true,
+    "groundSpeed": {
+      "forward": 7.8
+    },
+    "loopSeamMm": 0.0,
+    "loopSeamDeg": 0.0,
+    "seatMean": [
+      0.0001,
+      1.9262,
+      0.2356
+    ],
+    "seatTravelMm": [
+      10.1,
+      57.3,
+      56.0
+    ],
+    "tailTipTravelMm": [
+      112,
+      650,
+      318
+    ],
+    "tailTipFastest": 4.9,
+    "tailWaveDegrees": 51.7,
+    "tailSharpestBendDegrees": 39.8,
+    "minMeshY": -0.008,
+    "reachMin": [
+      -0.63,
+      -0.03,
+      -2.46
+    ],
+    "reachMax": [
+      0.63,
+      2.81,
+      2.16
+    ]
+  },
+  "gallop_slow_left": {
+    "frames": 192,
+    "durationSeconds": 3.2,
+    "loop": true,
+    "groundSpeed": {
+      "forward": 7.8,
+      "turnLeftDegrees": 80.4
+    },
+    "footSlideCm": {
+      "lf": 0.01,
+      "rf": 0.03,
+      "lh": 1.15,
+      "rh": 0.17
+    },
+    "loopSeamMm": 0.0,
+    "loopSeamDeg": 0.0,
+    "seatMean": [
+      -0.4071,
+      1.8527,
+      0.2367
+    ],
+    "seatTravelMm": [
+      21.2,
+      54.2,
+      54.8
+    ],
+    "tailTipTravelMm": [
+      163,
+      690,
+      306
+    ],
+    "tailTipFastest": 4.9,
+    "tailWaveDegrees": 53.6,
+    "tailSharpestBendDegrees": 40.3,
+    "minMeshY": -0.0247,
+    "reachMin": [
+      -0.93,
+      -0.03,
+      -2.49
+    ],
+    "reachMax": [
+      0.39,
+      2.65,
+      2.18
+    ]
+  },
+  "gallop_slow_right": {
+    "frames": 192,
+    "durationSeconds": 3.2,
+    "loop": true,
+    "groundSpeed": {
+      "forward": 7.8,
+      "turnLeftDegrees": -80.4
+    },
+    "footSlideCm": {
+      "lf": 0.01,
+      "rf": 0.0,
+      "lh": 1.65,
+      "rh": 0.06
+    },
+    "loopSeamMm": 0.0,
+    "loopSeamDeg": 0.0,
+    "seatMean": [
+      0.4073,
+      1.8527,
+      0.2343
+    ],
+    "seatTravelMm": [
+      4.6,
+      57.9,
+      54.7
+    ],
+    "tailTipTravelMm": [
+      176,
+      688,
+      312
+    ],
+    "tailTipFastest": 4.9,
+    "tailWaveDegrees": 52.3,
+    "tailSharpestBendDegrees": 39.7,
+    "minMeshY": -0.0254,
+    "reachMin": [
+      -0.43,
+      -0.03,
+      -2.48
+    ],
+    "reachMax": [
+      0.95,
+      2.65,
+      2.18
+    ]
+  },
+  "gallop_slow_up": {
+    "frames": 192,
+    "durationSeconds": 3.2,
+    "loop": true,
+    "groundSpeed": {
+      "forward": 7.8
+    },
+    "loopSeamMm": 0.0,
+    "loopSeamDeg": 0.0,
+    "seatMean": [
+      0.0001,
+      1.9262,
+      0.2356
+    ],
+    "seatTravelMm": [
+      10.1,
+      57.3,
+      56.0
+    ],
+    "tailTipTravelMm": [
+      114,
+      691,
+      295
+    ],
+    "tailTipFastest": 4.9,
+    "tailWaveDegrees": 53.2,
+    "tailSharpestBendDegrees": 40.1,
+    "minMeshY": -0.0587,
+    "reachMin": [
+      -0.63,
+      -0.06,
+      -2.49
+    ],
+    "reachMax": [
+      0.63,
+      2.52,
+      2.21
+    ]
+  },
+  "gallop_up": {
+    "frames": 192,
+    "durationSeconds": 3.2,
+    "loop": true,
+    "groundSpeed": {
+      "forward": 12.0
+    },
+    "loopSeamMm": 0.0,
+    "loopSeamDeg": 0.0,
+    "seatMean": [
+      0.0001,
+      1.9262,
+      0.2356
+    ],
+    "seatTravelMm": [
+      10.1,
+      57.3,
+      56.0
+    ],
+    "tailTipTravelMm": [
+      107,
+      693,
+      283
+    ],
+    "tailTipFastest": 5.3,
+    "tailWaveDegrees": 56.7,
+    "tailSharpestBendDegrees": 40.3,
+    "minMeshY": -0.0587,
+    "reachMin": [
+      -0.63,
+      -0.06,
+      -2.5
+    ],
+    "reachMax": [
+      0.63,
+      2.52,
+      2.21
+    ]
+  },
+  "graze_lift": {
+    "frames": 936,
+    "durationSeconds": 15.6,
+    "loop": false,
+    "seatMean": [
+      -0.0076,
+      1.9287,
+      0.2878
+    ],
+    "seatTravelMm": [
+      44.3,
+      125.0,
+      78.1
+    ],
+    "tailTipTravelMm": [
+      453,
+      47,
+      32
+    ],
+    "tailTipFastest": 1.6,
+    "tailWaveDegrees": 6.0,
+    "tailSharpestBendDegrees": 21.6,
+    "minMeshY": -0.0096,
+    "reachMin": [
+      -0.66,
+      -0.01,
+      -1.33
+    ],
+    "reachMax": [
+      0.63,
+      2.78,
+      2.3
+    ]
+  },
+  "graze_wide": {
+    "frames": 792,
+    "durationSeconds": 13.2,
+    "loop": false,
+    "seatMean": [
+      -0.0185,
+      1.9307,
+      0.2892
+    ],
+    "seatTravelMm": [
+      37.7,
+      125.3,
+      78.2
+    ],
+    "tailTipTravelMm": [
+      349,
+      29,
+      31
+    ],
+    "tailTipFastest": 1.1,
+    "tailWaveDegrees": 3.7,
+    "tailSharpestBendDegrees": 15.0,
+    "minMeshY": -0.0191,
+    "reachMin": [
+      -0.65,
+      -0.02,
+      -1.33
+    ],
+    "reachMax": [
+      0.62,
+      2.78,
+      2.26
+    ]
+  },
+  "hit": {
+    "frames": 48,
+    "durationSeconds": 0.8,
+    "loop": false,
+    "seatMean": [
+      0.0361,
+      2.0077,
+      0.2306
+    ],
+    "seatTravelMm": [
+      90.9,
+      55.1,
+      14.5
+    ],
+    "tailTipTravelMm": [
+      248,
+      155,
+      152
+    ],
+    "tailTipFastest": 5.3,
+    "tailWaveDegrees": 9.8,
+    "tailSharpestBendDegrees": 22.1,
+    "minMeshY": -0.0055,
+    "reachMin": [
+      -0.63,
+      -0.01,
+      -1.33
+    ],
+    "reachMax": [
+      0.71,
+      2.89,
+      2.14
+    ]
+  },
+  "idle": {
+    "frames": 480,
+    "durationSeconds": 8.0,
+    "loop": true,
+    "loopSeamMm": 0.0,
+    "loopSeamDeg": 0.0,
+    "seatMean": [
+      -0.0006,
+      2.022,
+      0.231
+    ],
+    "seatTravelMm": [
+      10.7,
+      7.0,
+      1.5
+    ],
+    "tailTipTravelMm": [
+      358,
+      16,
+      3
+    ],
+    "tailTipFastest": 1.1,
+    "tailWaveDegrees": 3.8,
+    "tailSharpestBendDegrees": 18.2,
+    "minMeshY": -0.0054,
+    "reachMin": [
+      -0.62,
+      -0.01,
+      -1.33
+    ],
+    "reachMax": [
+      0.62,
+      2.77,
+      2.12
+    ]
+  },
+  "idle_graze": {
+    "frames": 600,
+    "durationSeconds": 10.0,
+    "loop": false,
+    "seatMean": [
+      -0.0023,
+      1.9346,
+      0.2882
+    ],
+    "seatTravelMm": [
+      24.0,
+      125.9,
+      78.0
+    ],
+    "tailTipTravelMm": [
+      372,
+      25,
+      31
+    ],
+    "tailTipFastest": 1.2,
+    "tailWaveDegrees": 5.8,
+    "tailSharpestBendDegrees": 17.5,
+    "minMeshY": -0.0085,
+    "reachMin": [
+      -0.63,
+      -0.01,
+      -1.33
+    ],
+    "reachMax": [
+      0.63,
+      2.8,
+      2.34
+    ]
+  },
+  "idle_look": {
+    "frames": 384,
+    "durationSeconds": 6.4,
+    "loop": false,
+    "seatMean": [
+      -0.0293,
+      2.022,
+      0.231
+    ],
+    "seatTravelMm": [
+      26.7,
+      7.0,
+      1.5
+    ],
+    "tailTipTravelMm": [
+      319,
+      31,
+      23
+    ],
+    "tailTipFastest": 1.1,
+    "tailWaveDegrees": 2.3,
+    "tailSharpestBendDegrees": 14.2,
+    "minMeshY": -0.0191,
+    "reachMin": [
+      -0.87,
+      -0.02,
+      -1.33
+    ],
+    "reachMax": [
+      0.75,
+      2.83,
+      2.12
+    ]
+  },
+  "idle_winded": {
+    "frames": 240,
+    "durationSeconds": 4.0,
+    "loop": true,
+    "loopSeamMm": 0.0,
+    "loopSeamDeg": 0.0,
+    "seatMean": [
+      0.0,
+      2.022,
+      0.231
+    ],
+    "seatTravelMm": [
+      20.0,
+      16.1,
+      3.4
+    ],
+    "tailTipTravelMm": [
+      81,
+      2,
+      19
+    ],
+    "tailTipFastest": 0.1,
+    "tailWaveDegrees": 2.0,
+    "tailSharpestBendDegrees": 4.8,
+    "minMeshY": -0.0054,
+    "reachMin": [
+      -0.63,
+      -0.01,
+      -1.33
+    ],
+    "reachMax": [
+      0.63,
+      2.71,
+      2.17
+    ]
+  },
+  "jump": {
+    "frames": 42,
+    "durationSeconds": 0.7,
+    "loop": false,
+    "seatMean": [
+      0.0,
+      2.0833,
+      0.1857
+    ],
+    "seatTravelMm": [
+      0.0,
+      111.3,
+      49.2
+    ],
+    "tailTipTravelMm": [
+      22,
+      368,
+      387
+    ],
+    "tailTipFastest": 2.7,
+    "tailWaveDegrees": 43.4,
+    "tailSharpestBendDegrees": 34.2,
+    "minMeshY": -0.2278,
+    "reachMin": [
+      -0.62,
+      -0.23,
+      -1.69
+    ],
+    "reachMax": [
+      0.62,
+      3.26,
+      2.09
+    ]
+  },
+  "kick": {
+    "frames": 87,
+    "durationSeconds": 1.45,
+    "loop": false,
+    "seatMean": [
+      -0.0022,
+      1.9957,
+      0.3079
+    ],
+    "seatTravelMm": [
+      6.8,
+      65.0,
+      204.5
+    ],
+    "tailTipTravelMm": [
+      19,
+      1326,
+      508
+    ],
+    "tailTipFastest": 10.2,
+    "tailWaveDegrees": 104.3,
+    "tailSharpestBendDegrees": 58.3,
+    "minMeshY": -0.0301,
+    "reachMin": [
+      -0.62,
+      -0.03,
+      -2.23
+    ],
+    "reachMax": [
+      0.63,
+      2.82,
+      2.32
+    ]
+  },
+  "land": {
+    "frames": 45,
+    "durationSeconds": 0.75,
+    "loop": false,
+    "seatMean": [
+      0.0,
+      1.9904,
+      0.2358
+    ],
+    "seatTravelMm": [
+      0.0,
+      173.4,
+      48.6
+    ],
+    "tailTipTravelMm": [
+      0,
+      208,
+      558
+    ],
+    "tailTipFastest": 3.3,
+    "tailWaveDegrees": 48.1,
+    "tailSharpestBendDegrees": 39.7,
+    "minMeshY": -0.0238,
+    "reachMin": [
+      -0.62,
+      -0.02,
+      -1.76
+    ],
+    "reachMax": [
+      0.62,
+      2.87,
+      2.17
+    ]
+  },
+  "land_run": {
+    "frames": 40,
+    "durationSeconds": 0.6667,
+    "loop": false,
+    "seatMean": [
+      -0.0009,
+      1.9509,
+      0.2395
+    ],
+    "seatTravelMm": [
+      11.2,
+      154.8,
+      63.2
+    ],
+    "tailTipTravelMm": [
+      173,
+      265,
+      296
+    ],
+    "tailTipFastest": 2.8,
+    "tailWaveDegrees": 19.0,
+    "tailSharpestBendDegrees": 31.9,
+    "minMeshY": -0.0267,
+    "reachMin": [
+      -0.62,
+      -0.03,
+      -2.11
+    ],
+    "reachMax": [
+      0.64,
+      2.84,
+      2.16
+    ]
+  },
+  "land_run_fast": {
+    "frames": 40,
+    "durationSeconds": 0.6667,
+    "loop": false,
+    "seatMean": [
+      -0.0009,
+      1.9509,
+      0.2395
+    ],
+    "seatTravelMm": [
+      11.2,
+      154.8,
+      63.2
+    ],
+    "tailTipTravelMm": [
+      173,
+      265,
+      296
+    ],
+    "tailTipFastest": 2.8,
+    "tailWaveDegrees": 19.0,
+    "tailSharpestBendDegrees": 31.9,
+    "minMeshY": -0.0195,
+    "reachMin": [
+      -0.62,
+      -0.03,
+      -2.11
+    ],
+    "reachMax": [
+      0.64,
+      2.84,
+      2.16
+    ]
+  },
+  "land_run_left": {
+    "frames": 40,
+    "durationSeconds": 0.6667,
+    "loop": false,
+    "seatMean": [
+      -0.3941,
+      1.8978,
+      0.2414
+    ],
+    "seatTravelMm": [
+      29.9,
+      204.4,
+      61.7
+    ],
+    "tailTipTravelMm": [
+      111,
+      334,
+      268
+    ],
+    "tailTipFastest": 2.4,
+    "tailWaveDegrees": 17.4,
+    "tailSharpestBendDegrees": 32.7,
+    "minMeshY": -0.0248,
+    "reachMin": [
+      -0.92,
+      -0.02,
+      -2.09
+    ],
+    "reachMax": [
+      0.4,
+      2.72,
+      2.1
+    ]
+  },
+  "land_run_off": {
+    "frames": 40,
+    "durationSeconds": 0.6667,
+    "loop": false,
+    "seatMean": [
+      0.0009,
+      1.9509,
+      0.2395
+    ],
+    "seatTravelMm": [
+      11.2,
+      154.8,
+      63.2
+    ],
+    "tailTipTravelMm": [
+      127,
+      266,
+      293
+    ],
+    "tailTipFastest": 2.8,
+    "tailWaveDegrees": 19.5,
+    "tailSharpestBendDegrees": 31.4,
+    "minMeshY": -0.0267,
+    "reachMin": [
+      -0.64,
+      -0.03,
+      -2.12
+    ],
+    "reachMax": [
+      0.62,
+      2.84,
+      2.16
+    ]
+  },
+  "land_run_off_fast": {
+    "frames": 40,
+    "durationSeconds": 0.6667,
+    "loop": false,
+    "seatMean": [
+      0.0009,
+      1.9509,
+      0.2395
+    ],
+    "seatTravelMm": [
+      11.2,
+      154.8,
+      63.2
+    ],
+    "tailTipTravelMm": [
+      127,
+      266,
+      293
+    ],
+    "tailTipFastest": 2.8,
+    "tailWaveDegrees": 19.5,
+    "tailSharpestBendDegrees": 31.4,
+    "minMeshY": -0.0195,
+    "reachMin": [
+      -0.64,
+      -0.03,
+      -2.12
+    ],
+    "reachMax": [
+      0.62,
+      2.84,
+      2.16
+    ]
+  },
+  "land_run_off_left": {
+    "frames": 40,
+    "durationSeconds": 0.6667,
+    "loop": false,
+    "seatMean": [
+      -0.3948,
+      1.8978,
+      0.2372
+    ],
+    "seatTravelMm": [
+      10.1,
+      206.5,
+      61.7
+    ],
+    "tailTipTravelMm": [
+      82,
+      332,
+      253
+    ],
+    "tailTipFastest": 2.3,
+    "tailWaveDegrees": 17.2,
+    "tailSharpestBendDegrees": 32.5,
+    "minMeshY": -0.024,
+    "reachMin": [
+      -0.95,
+      -0.03,
+      -2.09
+    ],
+    "reachMax": [
+      0.44,
+      2.74,
+      2.09
+    ]
+  },
+  "land_run_off_right": {
+    "frames": 40,
+    "durationSeconds": 0.6667,
+    "loop": false,
+    "seatMean": [
+      0.3941,
+      1.8978,
+      0.2414
+    ],
+    "seatTravelMm": [
+      29.9,
+      204.4,
+      61.7
+    ],
+    "tailTipTravelMm": [
+      68,
+      335,
+      267
+    ],
+    "tailTipFastest": 2.5,
+    "tailWaveDegrees": 19.3,
+    "tailSharpestBendDegrees": 32.1,
+    "minMeshY": -0.0248,
+    "reachMin": [
+      -0.39,
+      -0.02,
+      -2.09
+    ],
+    "reachMax": [
+      0.92,
+      2.72,
+      2.1
+    ]
+  },
+  "land_run_off_slow": {
+    "frames": 40,
+    "durationSeconds": 0.6667,
+    "loop": false,
+    "seatMean": [
+      0.0009,
+      1.9509,
+      0.2395
+    ],
+    "seatTravelMm": [
+      11.2,
+      154.8,
+      63.2
+    ],
+    "tailTipTravelMm": [
+      127,
+      266,
+      293
+    ],
+    "tailTipFastest": 2.8,
+    "tailWaveDegrees": 19.5,
+    "tailSharpestBendDegrees": 31.4,
+    "minMeshY": -0.0212,
+    "reachMin": [
+      -0.64,
+      -0.03,
+      -2.12
+    ],
+    "reachMax": [
+      0.62,
+      2.84,
+      2.16
+    ]
+  },
+  "land_run_right": {
+    "frames": 40,
+    "durationSeconds": 0.6667,
+    "loop": false,
+    "seatMean": [
+      0.3948,
+      1.8978,
+      0.2372
+    ],
+    "seatTravelMm": [
+      10.1,
+      206.5,
+      61.7
+    ],
+    "tailTipTravelMm": [
+      30,
+      332,
+      254
+    ],
+    "tailTipFastest": 2.3,
+    "tailWaveDegrees": 18.5,
+    "tailSharpestBendDegrees": 32.0,
+    "minMeshY": -0.024,
+    "reachMin": [
+      -0.44,
+      -0.02,
+      -2.1
+    ],
+    "reachMax": [
+      0.95,
+      2.74,
+      2.09
+    ]
+  },
+  "land_run_slow": {
+    "frames": 40,
+    "durationSeconds": 0.6667,
+    "loop": false,
+    "seatMean": [
+      -0.0009,
+      1.9509,
+      0.2395
+    ],
+    "seatTravelMm": [
+      11.2,
+      154.8,
+      63.2
+    ],
+    "tailTipTravelMm": [
+      173,
+      265,
+      296
+    ],
+    "tailTipFastest": 2.8,
+    "tailWaveDegrees": 19.0,
+    "tailSharpestBendDegrees": 31.9,
+    "minMeshY": -0.0212,
+    "reachMin": [
+      -0.62,
+      -0.02,
+      -2.11
+    ],
+    "reachMax": [
+      0.64,
+      2.84,
+      2.16
+    ]
+  },
+  "leap": {
+    "frames": 48,
+    "durationSeconds": 0.8,
+    "loop": false,
+    "seatMean": [
+      0.0,
+      2.0805,
+      0.224
+    ],
+    "seatTravelMm": [
+      0.0,
+      109.5,
+      99.3
+    ],
+    "tailTipTravelMm": [
+      43,
+      396,
+      103
+    ],
+    "tailTipFastest": 1.8,
+    "tailWaveDegrees": 20.2,
+    "tailSharpestBendDegrees": 29.1,
+    "minMeshY": -0.2009,
+    "reachMin": [
+      -0.62,
+      -0.2,
+      -2.18
+    ],
+    "reachMax": [
+      0.62,
+      3.2,
+      2.15
+    ]
+  },
+  "leap_left": {
+    "frames": 48,
+    "durationSeconds": 0.8,
+    "loop": false,
+    "seatMean": [
+      -0.5468,
+      2.0074,
+      0.224
+    ],
+    "seatTravelMm": [
+      28.8,
+      105.6,
+      99.3
+    ],
+    "tailTipTravelMm": [
+      140,
+      374,
+      103
+    ],
+    "tailTipFastest": 1.8,
+    "tailWaveDegrees": 20.2,
+    "tailSharpestBendDegrees": 29.1,
+    "minMeshY": -0.27,
+    "reachMin": [
+      -0.99,
+      -0.27,
+      -2.18
+    ],
+    "reachMax": [
+      0.4,
+      3.11,
+      2.15
+    ]
+  },
+  "leap_right": {
+    "frames": 48,
+    "durationSeconds": 0.8,
+    "loop": false,
+    "seatMean": [
+      0.5468,
+      2.0074,
+      0.224
+    ],
+    "seatTravelMm": [
+      28.8,
+      105.6,
+      99.3
+    ],
+    "tailTipTravelMm": [
+      74,
+      391,
+      103
+    ],
+    "tailTipFastest": 1.8,
+    "tailWaveDegrees": 20.2,
+    "tailSharpestBendDegrees": 29.1,
+    "minMeshY": -0.2705,
+    "reachMin": [
+      -0.4,
+      -0.27,
+      -2.18
+    ],
+    "reachMax": [
+      0.99,
+      3.11,
+      2.15
+    ]
+  },
+  "rear": {
+    "frames": 150,
+    "durationSeconds": 2.5,
+    "loop": false,
+    "seatMean": [
+      -0.0002,
+      2.0992,
+      0.1041
+    ],
+    "seatTravelMm": [
+      10.9,
+      493.7,
+      530.1
+    ],
+    "tailTipTravelMm": [
+      290,
+      683,
+      410
+    ],
+    "tailTipFastest": 6.5,
+    "tailWaveDegrees": 72.9,
+    "tailSharpestBendDegrees": 44.6,
+    "minMeshY": -0.0288,
+    "reachMin": [
+      -0.63,
+      -0.09,
+      -1.42
+    ],
+    "reachMax": [
+      0.63,
+      3.98,
+      2.2
+    ]
+  },
+  "rise": {
+    "frames": 168,
+    "durationSeconds": 2.8,
+    "loop": false,
+    "seatMean": [
+      0.1842,
+      1.4191,
+      0.2282
+    ],
+    "seatTravelMm": [
+      810.1,
+      1551.9,
+      248.8
+    ],
+    "tailTipTravelMm": [
+      798,
+      1541,
+      198
+    ],
+    "tailTipFastest": 4.2,
+    "tailWaveDegrees": 117.1,
+    "tailSharpestBendDegrees": 70.3,
+    "minMeshY": -0.2053,
+    "reachMin": [
+      -1.26,
+      -0.21,
+      -2.17
+    ],
+    "reachMax": [
+      1.43,
+      2.74,
+      2.23
+    ]
+  },
+  "shake": {
+    "frames": 162,
+    "durationSeconds": 2.7,
+    "loop": false,
+    "seatMean": [
+      -0.005,
+      2.0022,
+      0.234
+    ],
+    "seatTravelMm": [
+      19.1,
+      32.8,
+      5.1
+    ],
+    "tailTipTravelMm": [
+      518,
+      87,
+      167
+    ],
+    "tailTipFastest": 3.9,
+    "tailWaveDegrees": 19.0,
+    "tailSharpestBendDegrees": 39.3,
+    "minMeshY": -0.0157,
+    "reachMin": [
+      -0.69,
+      -0.02,
+      -1.44
+    ],
+    "reachMax": [
+      0.68,
+      2.76,
+      2.2
+    ]
+  },
+  "startle": {
+    "frames": 78,
+    "durationSeconds": 1.3,
+    "loop": false,
+    "seatMean": [
+      0.0005,
+      1.957,
+      0.171
+    ],
+    "seatTravelMm": [
+      11.7,
+      85.2,
+      180.9
+    ],
+    "tailTipTravelMm": [
+      85,
+      969,
+      428
+    ],
+    "tailTipFastest": 4.0,
+    "tailWaveDegrees": 57.6,
+    "tailSharpestBendDegrees": 36.9,
+    "minMeshY": -0.0172,
+    "reachMin": [
+      -0.63,
+      -0.02,
+      -2.42
+    ],
+    "reachMax": [
+      0.64,
+      3.11,
+      2.14
+    ]
+  },
+  "startle_left": {
+    "frames": 78,
+    "durationSeconds": 1.3,
+    "loop": false,
+    "seatMean": [
+      -0.0126,
+      1.9562,
+      0.1711
+    ],
+    "seatTravelMm": [
+      46.3,
+      85.2,
+      180.3
+    ],
+    "tailTipTravelMm": [
+      458,
+      959,
+      797
+    ],
+    "tailTipFastest": 6.8,
+    "tailWaveDegrees": 80.9,
+    "tailSharpestBendDegrees": 47.0,
+    "minMeshY": -0.0172,
+    "reachMin": [
+      -0.72,
+      -0.02,
+      -2.42
+    ],
+    "reachMax": [
+      0.72,
+      3.07,
+      2.14
+    ]
+  },
+  "startle_right": {
+    "frames": 78,
+    "durationSeconds": 1.3,
+    "loop": false,
+    "seatMean": [
+      0.0126,
+      1.9562,
+      0.1711
+    ],
+    "seatTravelMm": [
+      46.3,
+      85.2,
+      180.3
+    ],
+    "tailTipTravelMm": [
+      458,
+      959,
+      797
+    ],
+    "tailTipFastest": 6.8,
+    "tailWaveDegrees": 80.9,
+    "tailSharpestBendDegrees": 47.0,
+    "minMeshY": -0.0172,
+    "reachMin": [
+      -0.66,
+      -0.02,
+      -2.42
+    ],
+    "reachMax": [
+      0.72,
+      3.07,
+      2.14
+    ]
+  },
+  "stop": {
+    "frames": 73,
+    "durationSeconds": 1.2167,
+    "loop": false,
+    "seatMean": [
+      0.0,
+      1.9415,
+      0.1878
+    ],
+    "seatTravelMm": [
+      0.0,
+      160.7,
+      113.7
+    ],
+    "tailTipTravelMm": [
+      40,
+      476,
+      434
+    ],
+    "tailTipFastest": 3.4,
+    "tailWaveDegrees": 52.4,
+    "tailSharpestBendDegrees": 40.2,
+    "minMeshY": -0.0129,
+    "reachMin": [
+      -0.62,
+      -0.01,
+      -2.17
+    ],
+    "reachMax": [
+      0.62,
+      2.76,
+      2.14
+    ]
+  },
+  "stop_short": {
+    "frames": 71,
+    "durationSeconds": 1.1833,
+    "loop": false,
+    "seatMean": [
+      0.0,
+      1.9588,
+      0.2035
+    ],
+    "seatTravelMm": [
+      0.0,
+      122.1,
+      69.8
+    ],
+    "tailTipTravelMm": [
+      29,
+      345,
+      338
+    ],
+    "tailTipFastest": 3.1,
+    "tailWaveDegrees": 46.5,
+    "tailSharpestBendDegrees": 38.2,
+    "minMeshY": -0.014,
+    "reachMin": [
+      -0.62,
+      -0.01,
+      -1.85
+    ],
+    "reachMax": [
+      0.62,
+      2.74,
+      2.14
+    ]
+  },
+  "strafe_back_left": {
+    "frames": 240,
+    "durationSeconds": 4.0,
+    "loop": true,
+    "groundSpeed": {
+      "forward": -1.697,
+      "right": -1.697
+    },
+    "footSlideCm": {
+      "lf": 0.0,
+      "rf": 0.0,
+      "lh": 0.0,
+      "rh": 0.0
+    },
+    "loopSeamMm": 0.0,
+    "loopSeamDeg": 0.0,
+    "seatMean": [
+      0.0055,
+      1.9519,
+      0.2308
+    ],
+    "seatTravelMm": [
+      14.9,
+      25.2,
+      1.4
+    ],
+    "tailTipTravelMm": [
+      86,
+      29,
+      44
+    ],
+    "tailTipFastest": 0.5,
+    "tailWaveDegrees": 3.3,
+    "tailSharpestBendDegrees": 16.9,
+    "minMeshY": -0.0108,
+    "reachMin": [
+      -0.63,
+      -0.01,
+      -1.25
+    ],
+    "reachMax": [
+      0.7,
+      2.69,
+      2.08
+    ]
+  },
+  "strafe_back_right": {
+    "frames": 240,
+    "durationSeconds": 4.0,
+    "loop": true,
+    "groundSpeed": {
+      "forward": -1.697,
+      "right": 1.697
+    },
+    "footSlideCm": {
+      "lf": 0.0,
+      "rf": 0.0,
+      "lh": 0.0,
+      "rh": 0.0
+    },
+    "loopSeamMm": 0.0,
+    "loopSeamDeg": 0.0,
+    "seatMean": [
+      -0.0055,
+      1.9519,
+      0.2308
+    ],
+    "seatTravelMm": [
+      14.9,
+      25.2,
+      1.4
+    ],
+    "tailTipTravelMm": [
+      95,
+      29,
+      44
+    ],
+    "tailTipFastest": 0.5,
+    "tailWaveDegrees": 3.4,
+    "tailSharpestBendDegrees": 16.9,
+    "minMeshY": -0.0108,
+    "reachMin": [
+      -0.7,
+      -0.01,
+      -1.25
+    ],
+    "reachMax": [
+      0.64,
+      2.69,
+      2.08
+    ]
+  },
+  "strafe_fore_left": {
+    "frames": 240,
+    "durationSeconds": 4.0,
+    "loop": true,
+    "groundSpeed": {
+      "forward": 1.697,
+      "right": -1.697
+    },
+    "footSlideCm": {
+      "lf": 0.0,
+      "rf": 0.0,
+      "lh": 0.0,
+      "rh": 0.0
+    },
+    "loopSeamMm": 0.0,
+    "loopSeamDeg": 0.0,
+    "seatMean": [
+      0.0055,
+      1.9519,
+      0.2308
+    ],
+    "seatTravelMm": [
+      14.9,
+      25.2,
+      1.4
+    ],
+    "tailTipTravelMm": [
+      79,
+      30,
+      21
+    ],
+    "tailTipFastest": 0.5,
+    "tailWaveDegrees": 1.9,
+    "tailSharpestBendDegrees": 14.3,
+    "minMeshY": -0.0108,
+    "reachMin": [
+      -0.63,
+      -0.01,
+      -1.28
+    ],
+    "reachMax": [
+      0.7,
+      2.7,
+      2.08
+    ]
+  },
+  "strafe_fore_right": {
+    "frames": 240,
+    "durationSeconds": 4.0,
+    "loop": true,
+    "groundSpeed": {
+      "forward": 1.697,
+      "right": 1.697
+    },
+    "footSlideCm": {
+      "lf": 0.0,
+      "rf": 0.0,
+      "lh": 0.0,
+      "rh": 0.0
+    },
+    "loopSeamMm": 0.0,
+    "loopSeamDeg": 0.0,
+    "seatMean": [
+      -0.0055,
+      1.9519,
+      0.2308
+    ],
+    "seatTravelMm": [
+      14.9,
+      25.2,
+      1.4
+    ],
+    "tailTipTravelMm": [
+      85,
+      30,
+      21
+    ],
+    "tailTipFastest": 0.5,
+    "tailWaveDegrees": 2.0,
+    "tailSharpestBendDegrees": 14.4,
+    "minMeshY": -0.0108,
+    "reachMin": [
+      -0.7,
+      -0.01,
+      -1.28
+    ],
+    "reachMax": [
+      0.64,
+      2.7,
+      2.08
+    ]
+  },
+  "strafe_left": {
+    "frames": 240,
+    "durationSeconds": 4.0,
+    "loop": true,
+    "groundSpeed": {
+      "right": -2.4
+    },
+    "footSlideCm": {
+      "lf": 0.0,
+      "rf": 0.0,
+      "lh": 0.0,
+      "rh": 0.0
+    },
+    "loopSeamMm": 0.0,
+    "loopSeamDeg": 0.0,
+    "seatMean": [
+      0.0055,
+      1.9519,
+      0.2308
+    ],
+    "seatTravelMm": [
+      14.9,
+      25.2,
+      1.4
+    ],
+    "tailTipTravelMm": [
+      100,
+      31,
+      23
+    ],
+    "tailTipFastest": 0.5,
+    "tailWaveDegrees": 2.0,
+    "tailSharpestBendDegrees": 12.5,
+    "minMeshY": -0.0108,
+    "reachMin": [
+      -0.74,
+      -0.01,
+      -1.35
+    ],
+    "reachMax": [
+      0.82,
+      2.69,
+      2.08
+    ]
+  },
+  "strafe_right": {
+    "frames": 240,
+    "durationSeconds": 4.0,
+    "loop": true,
+    "groundSpeed": {
+      "right": 2.4
+    },
+    "footSlideCm": {
+      "lf": 0.0,
+      "rf": 0.0,
+      "lh": 0.0,
+      "rh": 0.0
+    },
+    "loopSeamMm": 0.0,
+    "loopSeamDeg": 0.0,
+    "seatMean": [
+      -0.0055,
+      1.9519,
+      0.2308
+    ],
+    "seatTravelMm": [
+      14.9,
+      25.2,
+      1.4
+    ],
+    "tailTipTravelMm": [
+      91,
+      31,
+      23
+    ],
+    "tailTipFastest": 0.5,
+    "tailWaveDegrees": 1.8,
+    "tailSharpestBendDegrees": 12.5,
+    "minMeshY": -0.0108,
+    "reachMin": [
+      -0.82,
+      -0.01,
+      -1.34
+    ],
+    "reachMax": [
+      0.75,
+      2.69,
+      2.08
+    ]
+  },
+  "swim": {
+    "frames": 228,
+    "durationSeconds": 3.8,
+    "loop": true,
+    "groundSpeed": {
+      "forward": 3.8
+    },
+    "footSlideCm": {
+      "lf": 6.48,
+      "rf": 5.81,
+      "lh": 22.88,
+      "rh": 28.75
+    },
+    "loopSeamMm": 0.0,
+    "loopSeamDeg": 0.0,
+    "seatMean": [
+      -0.0,
+      1.8409,
+      0.2082
+    ],
+    "seatTravelMm": [
+      14.1,
+      21.5,
+      37.1
+    ],
+    "tailTipTravelMm": [
+      410,
+      236,
+      132
+    ],
+    "tailTipFastest": 1.6,
+    "tailWaveDegrees": 30.9,
+    "tailSharpestBendDegrees": 35.4,
+    "minMeshY": -0.2379,
+    "reachMin": [
+      -0.63,
+      -0.24,
+      -2.45
+    ],
+    "reachMax": [
+      0.63,
+      2.81,
+      2.16
+    ]
+  },
+  "swim_left": {
+    "frames": 228,
+    "durationSeconds": 3.8,
+    "loop": true,
+    "groundSpeed": {
+      "forward": 3.8,
+      "turnLeftDegrees": 45.0
+    },
+    "footSlideCm": {
+      "lf": 23.99,
+      "rf": 14.72,
+      "lh": 79.0,
+      "rh": 44.22
+    },
+    "loopSeamMm": 0.0,
+    "loopSeamDeg": 0.0,
+    "seatMean": [
+      -0.1605,
+      1.8039,
+      0.2083
+    ],
+    "seatTravelMm": [
+      14.1,
+      22.1,
+      37.6
+    ],
+    "tailTipTravelMm": [
+      306,
+      162,
+      74
+    ],
+    "tailTipFastest": 1.2,
+    "tailWaveDegrees": 17.7,
+    "tailSharpestBendDegrees": 35.4,
+    "minMeshY": -0.3299,
+    "reachMin": [
+      -0.79,
+      -0.33,
+      -2.51
+    ],
+    "reachMax": [
+      0.52,
+      2.75,
+      2.07
+    ]
+  },
+  "swim_right": {
+    "frames": 228,
+    "durationSeconds": 3.8,
+    "loop": true,
+    "groundSpeed": {
+      "forward": 3.8,
+      "turnLeftDegrees": -45.0
+    },
+    "footSlideCm": {
+      "lf": 13.99,
+      "rf": 22.33,
+      "lh": 37.67,
+      "rh": 71.91
+    },
+    "loopSeamMm": 0.0,
+    "loopSeamDeg": 0.0,
+    "seatMean": [
+      0.1605,
+      1.8039,
+      0.2083
+    ],
+    "seatTravelMm": [
+      14.1,
+      22.1,
+      37.5
+    ],
+    "tailTipTravelMm": [
+      287,
+      138,
+      67
+    ],
+    "tailTipFastest": 1.1,
+    "tailWaveDegrees": 16.4,
+    "tailSharpestBendDegrees": 35.5,
+    "minMeshY": -0.3321,
+    "reachMin": [
+      -0.52,
+      -0.33,
+      -2.51
+    ],
+    "reachMax": [
+      0.79,
+      2.75,
+      2.07
+    ]
+  },
+  "tread": {
+    "frames": 324,
+    "durationSeconds": 5.4,
+    "loop": true,
+    "loopSeamMm": 0.0,
+    "loopSeamDeg": 0.0,
+    "seatMean": [
+      0.0,
+      1.8394,
+      0.1946
+    ],
+    "seatTravelMm": [
+      8.9,
+      13.2,
+      23.0
+    ],
+    "tailTipTravelMm": [
+      459,
+      131,
+      44
+    ],
+    "tailTipFastest": 0.8,
+    "tailWaveDegrees": 8.8,
+    "tailSharpestBendDegrees": 37.1,
+    "minMeshY": -0.3202,
+    "reachMin": [
+      -0.63,
+      -0.32,
+      -2.52
+    ],
+    "reachMax": [
+      0.63,
+      2.92,
+      2.08
+    ]
+  },
+  "trot": {
+    "frames": 176,
+    "durationSeconds": 2.9333,
+    "loop": true,
+    "groundSpeed": {
+      "forward": 4.6
+    },
+    "footSlideCm": {
+      "lf": 0.0,
+      "rf": 0.0,
+      "lh": 0.01,
+      "rh": 0.0
+    },
+    "loopSeamMm": 0.0,
+    "loopSeamDeg": 0.0,
+    "seatMean": [
+      -0.0,
+      1.967,
+      0.231
+    ],
+    "seatTravelMm": [
+      9.6,
+      58.8,
+      0.0
+    ],
+    "tailTipTravelMm": [
+      163,
+      13,
+      44
+    ],
+    "tailTipFastest": 0.6,
+    "tailWaveDegrees": 6.0,
+    "tailSharpestBendDegrees": 19.7,
+    "minMeshY": -0.0103,
+    "reachMin": [
+      -0.63,
+      -0.02,
+      -1.66
+    ],
+    "reachMax": [
+      0.63,
+      2.73,
+      2.09
+    ]
+  },
+  "trot_fast": {
+    "frames": 176,
+    "durationSeconds": 2.9333,
+    "loop": true,
+    "groundSpeed": {
+      "forward": 6.0
+    },
+    "footSlideCm": {
+      "lf": 0.0,
+      "rf": 0.0,
+      "lh": 0.0,
+      "rh": 0.0
+    },
+    "loopSeamMm": 0.0,
+    "loopSeamDeg": 0.0,
+    "seatMean": [
+      -0.0,
+      1.967,
+      0.231
+    ],
+    "seatTravelMm": [
+      9.6,
+      58.8,
+      0.0
+    ],
+    "tailTipTravelMm": [
+      163,
+      13,
+      44
+    ],
+    "tailTipFastest": 0.6,
+    "tailWaveDegrees": 6.0,
+    "tailSharpestBendDegrees": 19.7,
+    "minMeshY": -0.0216,
+    "reachMin": [
+      -0.63,
+      -0.02,
+      -1.66
+    ],
+    "reachMax": [
+      0.63,
+      2.73,
+      2.09
+    ]
+  },
+  "trot_fast_down": {
+    "frames": 176,
+    "durationSeconds": 2.9333,
+    "loop": true,
+    "groundSpeed": {
+      "forward": 6.0
+    },
+    "loopSeamMm": 0.0,
+    "loopSeamDeg": 0.0,
+    "seatMean": [
+      -0.0,
+      1.967,
+      0.231
+    ],
+    "seatTravelMm": [
+      9.6,
+      58.8,
+      0.0
+    ],
+    "tailTipTravelMm": [
+      151,
+      18,
+      38
+    ],
+    "tailTipFastest": 0.6,
+    "tailWaveDegrees": 5.6,
+    "tailSharpestBendDegrees": 23.2,
+    "minMeshY": -0.0317,
+    "reachMin": [
+      -0.63,
+      -0.03,
+      -1.82
+    ],
+    "reachMax": [
+      0.63,
+      2.79,
+      2.02
+    ]
+  },
+  "trot_fast_left": {
+    "frames": 176,
+    "durationSeconds": 2.9333,
+    "loop": true,
+    "groundSpeed": {
+      "forward": 6.0,
+      "turnLeftDegrees": 90.3
+    },
+    "footSlideCm": {
+      "lf": 0.4,
+      "rf": 0.01,
+      "lh": 0.93,
+      "rh": 0.01
+    },
+    "loopSeamMm": 0.0,
+    "loopSeamDeg": 0.0,
+    "seatMean": [
+      -0.3063,
+      1.913,
+      0.231
+    ],
+    "seatTravelMm": [
+      15.5,
+      58.7,
+      0.0
+    ],
+    "tailTipTravelMm": [
+      149,
+      27,
+      54
+    ],
+    "tailTipFastest": 0.6,
+    "tailWaveDegrees": 6.6,
+    "tailSharpestBendDegrees": 22.7,
+    "minMeshY": -0.0254,
+    "reachMin": [
+      -0.88,
+      -0.03,
+      -1.83
+    ],
+    "reachMax": [
+      0.45,
+      2.64,
+      2.02
+    ]
+  },
+  "trot_fast_right": {
+    "frames": 176,
+    "durationSeconds": 2.9333,
+    "loop": true,
+    "groundSpeed": {
+      "forward": 6.0,
+      "turnLeftDegrees": -90.3
+    },
+    "footSlideCm": {
+      "lf": 0.01,
+      "rf": 0.4,
+      "lh": 0.01,
+      "rh": 0.93
+    },
+    "loopSeamMm": 0.0,
+    "loopSeamDeg": 0.0,
+    "seatMean": [
+      0.3063,
+      1.913,
+      0.231
+    ],
+    "seatTravelMm": [
+      15.5,
+      58.7,
+      0.0
+    ],
+    "tailTipTravelMm": [
+      150,
+      24,
+      54
+    ],
+    "tailTipFastest": 0.6,
+    "tailWaveDegrees": 5.6,
+    "tailSharpestBendDegrees": 22.6,
+    "minMeshY": -0.0254,
+    "reachMin": [
+      -0.45,
+      -0.03,
+      -1.84
+    ],
+    "reachMax": [
+      0.87,
+      2.64,
+      2.02
+    ]
+  },
+  "trot_fast_up": {
+    "frames": 176,
+    "durationSeconds": 2.9333,
+    "loop": true,
+    "groundSpeed": {
+      "forward": 6.0
+    },
+    "loopSeamMm": 0.0,
+    "loopSeamDeg": 0.0,
+    "seatMean": [
+      -0.0,
+      1.967,
+      0.231
+    ],
+    "seatTravelMm": [
+      9.6,
+      58.8,
+      0.0
+    ],
+    "tailTipTravelMm": [
+      151,
+      13,
+      46
+    ],
+    "tailTipFastest": 0.6,
+    "tailWaveDegrees": 6.2,
+    "tailSharpestBendDegrees": 22.3,
+    "minMeshY": -0.0201,
+    "reachMin": [
+      -0.63,
+      -0.02,
+      -1.84
+    ],
+    "reachMax": [
+      0.63,
+      2.51,
+      2.17
+    ]
+  },
+  "trot_slow": {
+    "frames": 176,
+    "durationSeconds": 2.9333,
+    "loop": true,
+    "groundSpeed": {
+      "forward": 2.8
+    },
+    "footSlideCm": {
+      "lf": 0.0,
+      "rf": 0.0,
+      "lh": 0.01,
+      "rh": 0.0
+    },
+    "loopSeamMm": 0.0,
+    "loopSeamDeg": 0.0,
+    "seatMean": [
+      -0.0,
+      1.967,
+      0.231
+    ],
+    "seatTravelMm": [
+      9.6,
+      58.8,
+      0.0
+    ],
+    "tailTipTravelMm": [
+      163,
+      13,
+      44
+    ],
+    "tailTipFastest": 0.6,
+    "tailWaveDegrees": 6.0,
+    "tailSharpestBendDegrees": 19.7,
+    "minMeshY": -0.0086,
+    "reachMin": [
+      -0.63,
+      -0.02,
+      -1.66
+    ],
+    "reachMax": [
+      0.63,
+      2.73,
+      2.09
+    ]
+  },
+  "trot_slow_down": {
+    "frames": 176,
+    "durationSeconds": 2.9333,
+    "loop": true,
+    "groundSpeed": {
+      "forward": 2.8
+    },
+    "loopSeamMm": 0.0,
+    "loopSeamDeg": 0.0,
+    "seatMean": [
+      -0.0,
+      1.967,
+      0.231
+    ],
+    "seatTravelMm": [
+      9.6,
+      58.8,
+      0.0
+    ],
+    "tailTipTravelMm": [
+      180,
+      24,
+      25
+    ],
+    "tailTipFastest": 0.7,
+    "tailWaveDegrees": 4.9,
+    "tailSharpestBendDegrees": 15.7,
+    "minMeshY": -0.0315,
+    "reachMin": [
+      -0.63,
+      -0.03,
+      -1.42
+    ],
+    "reachMax": [
+      0.63,
+      2.79,
+      2.02
+    ]
+  },
+  "trot_slow_left": {
+    "frames": 176,
+    "durationSeconds": 2.9333,
+    "loop": true,
+    "groundSpeed": {
+      "forward": 2.8,
+      "turnLeftDegrees": 106.2
+    },
+    "footSlideCm": {
+      "lf": 0.01,
+      "rf": 0.01,
+      "lh": 0.01,
+      "rh": 0.01
+    },
+    "loopSeamMm": 0.0,
+    "loopSeamDeg": 0.0,
+    "seatMean": [
+      -0.1098,
+      1.9339,
+      0.231
+    ],
+    "seatTravelMm": [
+      10.5,
+      58.9,
+      0.0
+    ],
+    "tailTipTravelMm": [
+      180,
+      29,
+      37
+    ],
+    "tailTipFastest": 0.7,
+    "tailWaveDegrees": 5.5,
+    "tailSharpestBendDegrees": 15.9,
+    "minMeshY": -0.0256,
+    "reachMin": [
+      -0.72,
+      -0.03,
+      -1.47
+    ],
+    "reachMax": [
+      0.56,
+      2.69,
+      2.03
+    ]
+  },
+  "trot_slow_right": {
+    "frames": 176,
+    "durationSeconds": 2.9333,
+    "loop": true,
+    "groundSpeed": {
+      "forward": 2.8,
+      "turnLeftDegrees": -106.2
+    },
+    "footSlideCm": {
+      "lf": 0.01,
+      "rf": 0.01,
+      "lh": 0.01,
+      "rh": 0.01
+    },
+    "loopSeamMm": 0.0,
+    "loopSeamDeg": 0.0,
+    "seatMean": [
+      0.1098,
+      1.9339,
+      0.231
+    ],
+    "seatTravelMm": [
+      10.5,
+      58.9,
+      0.0
+    ],
+    "tailTipTravelMm": [
+      180,
+      27,
+      38
+    ],
+    "tailTipFastest": 0.7,
+    "tailWaveDegrees": 5.6,
+    "tailSharpestBendDegrees": 16.0,
+    "minMeshY": -0.0256,
+    "reachMin": [
+      -0.56,
+      -0.03,
+      -1.47
+    ],
+    "reachMax": [
+      0.72,
+      2.68,
+      2.03
+    ]
+  },
+  "trot_slow_up": {
+    "frames": 176,
+    "durationSeconds": 2.9333,
+    "loop": true,
+    "groundSpeed": {
+      "forward": 2.8
+    },
+    "loopSeamMm": 0.0,
+    "loopSeamDeg": 0.0,
+    "seatMean": [
+      -0.0,
+      1.967,
+      0.231
+    ],
+    "seatTravelMm": [
+      9.6,
+      58.8,
+      0.0
+    ],
+    "tailTipTravelMm": [
+      181,
+      24,
+      26
+    ],
+    "tailTipFastest": 0.7,
+    "tailWaveDegrees": 5.6,
+    "tailSharpestBendDegrees": 15.7,
+    "minMeshY": -0.0114,
+    "reachMin": [
+      -0.63,
+      -0.01,
+      -1.49
+    ],
+    "reachMax": [
+      0.63,
+      2.51,
+      2.17
+    ]
+  },
+  "turn_left": {
+    "frames": 144,
+    "durationSeconds": 2.4,
+    "loop": true,
+    "groundSpeed": {
+      "turnLeftDegrees": 118.0
+    },
+    "footSlideCm": {
+      "lf": 0.01,
+      "rf": 0.01,
+      "lh": 0.01,
+      "rh": 0.01
+    },
+    "loopSeamMm": 0.0,
+    "loopSeamDeg": 0.0,
+    "seatMean": [
+      -0.0018,
+      1.977,
+      0.231
+    ],
+    "seatTravelMm": [
+      14.3,
+      1.4,
+      2.1
+    ],
+    "tailTipTravelMm": [
+      52,
+      13,
+      22
+    ],
+    "tailTipFastest": 0.3,
+    "tailWaveDegrees": 1.8,
+    "tailSharpestBendDegrees": 5.8,
+    "minMeshY": -0.0073,
+    "reachMin": [
+      -0.68,
+      -0.01,
+      -1.27
+    ],
+    "reachMax": [
+      0.76,
+      2.71,
+      2.05
+    ]
+  },
+  "turn_left_slow": {
+    "frames": 144,
+    "durationSeconds": 2.4,
+    "loop": true,
+    "groundSpeed": {
+      "turnLeftDegrees": 23.6
+    },
+    "footSlideCm": {
+      "lf": 0.0,
+      "rf": 0.0,
+      "lh": 0.0,
+      "rh": 0.0
+    },
+    "loopSeamMm": 0.0,
+    "loopSeamDeg": 0.0,
+    "seatMean": [
+      -0.0018,
+      1.977,
+      0.231
+    ],
+    "seatTravelMm": [
+      14.3,
+      1.4,
+      2.1
+    ],
+    "tailTipTravelMm": [
+      52,
+      12,
+      17
+    ],
+    "tailTipFastest": 0.3,
+    "tailWaveDegrees": 1.6,
+    "tailSharpestBendDegrees": 5.7,
+    "minMeshY": -0.0228,
+    "reachMin": [
+      -0.62,
+      -0.02,
+      -1.25
+    ],
+    "reachMax": [
+      0.63,
+      2.71,
+      2.09
+    ]
+  },
+  "turn_right": {
+    "frames": 144,
+    "durationSeconds": 2.4,
+    "loop": true,
+    "groundSpeed": {
+      "turnLeftDegrees": -118.0
+    },
+    "footSlideCm": {
+      "lf": 0.01,
+      "rf": 0.01,
+      "lh": 0.01,
+      "rh": 0.01
+    },
+    "loopSeamMm": 0.0,
+    "loopSeamDeg": 0.0,
+    "seatMean": [
+      0.0018,
+      1.977,
+      0.231
+    ],
+    "seatTravelMm": [
+      14.3,
+      1.4,
+      2.1
+    ],
+    "tailTipTravelMm": [
+      52,
+      13,
+      22
+    ],
+    "tailTipFastest": 0.3,
+    "tailWaveDegrees": 1.8,
+    "tailSharpestBendDegrees": 5.8,
+    "minMeshY": -0.0073,
+    "reachMin": [
+      -0.75,
+      -0.01,
+      -1.28
+    ],
+    "reachMax": [
+      0.68,
+      2.72,
+      2.04
+    ]
+  },
+  "turn_right_slow": {
+    "frames": 144,
+    "durationSeconds": 2.4,
+    "loop": true,
+    "groundSpeed": {
+      "turnLeftDegrees": -23.6
+    },
+    "footSlideCm": {
+      "lf": 0.0,
+      "rf": 0.0,
+      "lh": 0.0,
+      "rh": 0.0
+    },
+    "loopSeamMm": 0.0,
+    "loopSeamDeg": 0.0,
+    "seatMean": [
+      0.0018,
+      1.977,
+      0.231
+    ],
+    "seatTravelMm": [
+      14.3,
+      1.4,
+      2.1
+    ],
+    "tailTipTravelMm": [
+      52,
+      12,
+      17
+    ],
+    "tailTipFastest": 0.3,
+    "tailWaveDegrees": 1.6,
+    "tailSharpestBendDegrees": 5.7,
+    "minMeshY": -0.0228,
+    "reachMin": [
+      -0.63,
+      -0.02,
+      -1.25
+    ],
+    "reachMax": [
+      0.62,
+      2.72,
+      2.09
+    ]
+  },
+  "uneasy": {
+    "frames": 432,
+    "durationSeconds": 7.2,
+    "loop": true,
+    "loopSeamMm": 0.0,
+    "loopSeamDeg": 0.0,
+    "seatMean": [
+      -0.0038,
+      2.028,
+      0.1944
+    ],
+    "seatTravelMm": [
+      21.1,
+      9.1,
+      12.0
+    ],
+    "tailTipTravelMm": [
+      337,
+      18,
+      64
+    ],
+    "tailTipFastest": 1.2,
+    "tailWaveDegrees": 4.5,
+    "tailSharpestBendDegrees": 19.6,
+    "minMeshY": -0.0058,
+    "reachMin": [
+      -0.64,
+      -0.01,
+      -1.35
+    ],
+    "reachMax": [
+      0.63,
+      2.9,
+      2.1
+    ]
+  },
+  "uneasy_left": {
+    "frames": 192,
+    "durationSeconds": 3.2,
+    "loop": false,
+    "seatMean": [
+      -0.0085,
+      2.019,
+      0.1989
+    ],
+    "seatTravelMm": [
+      36.6,
+      49.0,
+      62.3
+    ],
+    "tailTipTravelMm": [
+      390,
+      204,
+      196
+    ],
+    "tailTipFastest": 2.2,
+    "tailWaveDegrees": 20.0,
+    "tailSharpestBendDegrees": 25.9,
+    "minMeshY": -0.012,
+    "reachMin": [
+      -0.69,
+      -0.01,
+      -1.34
+    ],
+    "reachMax": [
+      0.67,
+      2.93,
+      2.12
+    ]
+  },
+  "uneasy_right": {
+    "frames": 192,
+    "durationSeconds": 3.2,
+    "loop": false,
+    "seatMean": [
+      0.0085,
+      2.019,
+      0.1989
+    ],
+    "seatTravelMm": [
+      36.6,
+      49.0,
+      62.3
+    ],
+    "tailTipTravelMm": [
+      390,
+      204,
+      196
+    ],
+    "tailTipFastest": 2.2,
+    "tailWaveDegrees": 20.0,
+    "tailSharpestBendDegrees": 25.9,
+    "minMeshY": -0.012,
+    "reachMin": [
+      -0.62,
+      -0.01,
+      -1.33
+    ],
+    "reachMax": [
+      0.64,
+      2.93,
+      2.12
+    ]
+  },
+  "wade": {
+    "frames": 240,
+    "durationSeconds": 4.0,
+    "loop": true,
+    "groundSpeed": {
+      "forward": 2.4
+    },
+    "footSlideCm": {
+      "lf": 0.0,
+      "rf": 0.0,
+      "lh": 0.0,
+      "rh": 0.0
+    },
+    "loopSeamMm": 0.0,
+    "loopSeamDeg": 0.0,
+    "seatMean": [
+      -0.0,
+      1.9569,
+      0.2265
+    ],
+    "seatTravelMm": [
+      48.2,
+      8.1,
+      11.9
+    ],
+    "tailTipTravelMm": [
+      512,
+      140,
+      279
+    ],
+    "tailTipFastest": 2.8,
+    "tailWaveDegrees": 14.5,
+    "tailSharpestBendDegrees": 50.7,
+    "minMeshY": -0.0229,
+    "reachMin": [
+      -0.63,
+      -0.02,
+      -2.15
+    ],
+    "reachMax": [
+      0.63,
+      2.89,
+      2.19
+    ]
+  },
+  "wade_left": {
+    "frames": 240,
+    "durationSeconds": 4.0,
+    "loop": true,
+    "groundSpeed": {
+      "forward": 2.4,
+      "turnLeftDegrees": 108.0
+    },
+    "footSlideCm": {
+      "lf": 0.01,
+      "rf": 0.01,
+      "lh": 0.01,
+      "rh": 0.01
+    },
+    "loopSeamMm": 0.0,
+    "loopSeamDeg": 0.0,
+    "seatMean": [
+      -0.0854,
+      1.9,
+      0.2265
+    ],
+    "seatTravelMm": [
+      48.2,
+      8.5,
+      12.1
+    ],
+    "tailTipTravelMm": [
+      565,
+      297,
+      359
+    ],
+    "tailTipFastest": 3.5,
+    "tailWaveDegrees": 37.4,
+    "tailSharpestBendDegrees": 50.2,
+    "minMeshY": -0.0229,
+    "reachMin": [
+      -0.94,
+      -0.02,
+      -2.25
+    ],
+    "reachMax": [
+      0.6,
+      2.82,
+      2.08
+    ]
+  },
+  "wade_right": {
+    "frames": 240,
+    "durationSeconds": 4.0,
+    "loop": true,
+    "groundSpeed": {
+      "forward": 2.4,
+      "turnLeftDegrees": -108.0
+    },
+    "footSlideCm": {
+      "lf": 0.01,
+      "rf": 0.01,
+      "lh": 0.01,
+      "rh": 0.01
+    },
+    "loopSeamMm": 0.0,
+    "loopSeamDeg": 0.0,
+    "seatMean": [
+      0.0854,
+      1.9,
+      0.2265
+    ],
+    "seatTravelMm": [
+      48.2,
+      8.5,
+      12.1
+    ],
+    "tailTipTravelMm": [
+      545,
+      254,
+      349
+    ],
+    "tailTipFastest": 3.4,
+    "tailWaveDegrees": 35.6,
+    "tailSharpestBendDegrees": 49.4,
+    "minMeshY": -0.0229,
+    "reachMin": [
+      -0.6,
+      -0.02,
+      -2.23
+    ],
+    "reachMax": [
+      0.94,
+      2.82,
+      2.09
+    ]
+  },
+  "walk": {
+    "frames": 240,
+    "durationSeconds": 4.0,
+    "loop": true,
+    "groundSpeed": {
+      "forward": 2.4
+    },
+    "footSlideCm": {
+      "lf": 0.0,
+      "rf": 0.0,
+      "lh": 0.0,
+      "rh": 0.0
+    },
+    "loopSeamMm": 0.0,
+    "loopSeamDeg": 0.0,
+    "seatMean": [
+      -0.0,
+      1.9569,
+      0.2311
+    ],
+    "seatTravelMm": [
+      48.1,
+      8.2,
+      11.9
+    ],
+    "tailTipTravelMm": [
+      243,
+      89,
+      128
+    ],
+    "tailTipFastest": 1.5,
+    "tailWaveDegrees": 12.3,
+    "tailSharpestBendDegrees": 16.8,
+    "minMeshY": -0.0229,
+    "reachMin": [
+      -0.63,
+      -0.02,
+      -1.63
+    ],
+    "reachMax": [
+      0.63,
+      2.74,
+      2.15
+    ]
+  },
+  "walk_back": {
+    "frames": 240,
+    "durationSeconds": 4.0,
+    "loop": true,
+    "groundSpeed": {
+      "forward": -2.4
+    },
+    "footSlideCm": {
+      "lf": 0.0,
+      "rf": 0.0,
+      "lh": 0.0,
+      "rh": 0.0
+    },
+    "loopSeamMm": 0.0,
+    "loopSeamDeg": 0.0,
+    "seatMean": [
+      -0.0,
+      1.9469,
+      0.2255
+    ],
+    "seatTravelMm": [
+      22.5,
+      6.5,
+      1.3
+    ],
+    "tailTipTravelMm": [
+      220,
+      41,
+      71
+    ],
+    "tailTipFastest": 1.0,
+    "tailWaveDegrees": 3.9,
+    "tailSharpestBendDegrees": 21.1,
+    "minMeshY": -0.0132,
+    "reachMin": [
+      -0.63,
+      -0.01,
+      -1.26
+    ],
+    "reachMax": [
+      0.63,
+      2.66,
+      2.03
+    ]
+  },
+  "walk_down": {
+    "frames": 240,
+    "durationSeconds": 4.0,
+    "loop": true,
+    "groundSpeed": {
+      "forward": 2.4
+    },
+    "loopSeamMm": 0.0,
+    "loopSeamDeg": 0.0,
+    "seatMean": [
+      -0.0,
+      1.9569,
+      0.2311
+    ],
+    "seatTravelMm": [
+      48.1,
+      8.2,
+      11.9
+    ],
+    "tailTipTravelMm": [
+      246,
+      82,
+      118
+    ],
+    "tailTipFastest": 1.4,
+    "tailWaveDegrees": 8.0,
+    "tailSharpestBendDegrees": 20.7,
+    "minMeshY": -0.0297,
+    "reachMin": [
+      -0.63,
+      -0.03,
+      -1.45
+    ],
+    "reachMax": [
+      0.63,
+      2.8,
+      2.08
+    ]
+  },
+  "walk_left": {
+    "frames": 240,
+    "durationSeconds": 4.0,
+    "loop": true,
+    "groundSpeed": {
+      "forward": 2.4,
+      "turnLeftDegrees": 108.0
+    },
+    "footSlideCm": {
+      "lf": 0.01,
+      "rf": 0.01,
+      "lh": 0.01,
+      "rh": 0.01
+    },
+    "loopSeamMm": 0.0,
+    "loopSeamDeg": 0.0,
+    "seatMean": [
+      -0.0854,
+      1.9001,
+      0.2311
+    ],
+    "seatTravelMm": [
+      48.0,
+      8.7,
+      12.1
+    ],
+    "tailTipTravelMm": [
+      240,
+      90,
+      134
+    ],
+    "tailTipFastest": 1.5,
+    "tailWaveDegrees": 13.4,
+    "tailSharpestBendDegrees": 17.3,
+    "minMeshY": -0.0229,
+    "reachMin": [
+      -0.94,
+      -0.02,
+      -1.67
+    ],
+    "reachMax": [
+      0.6,
+      2.68,
+      2.07
+    ]
+  },
+  "walk_low": {
+    "frames": 360,
+    "durationSeconds": 6.0,
+    "loop": true,
+    "groundSpeed": {
+      "forward": 1.0
+    },
+    "footSlideCm": {
+      "lf": 39.01,
+      "rf": 39.0,
+      "lh": 0.13,
+      "rh": 0.13
+    },
+    "loopSeamMm": 0.0,
+    "loopSeamDeg": 0.0,
+    "seatMean": [
+      -0.0,
+      2.0018,
+      0.2402
+    ],
+    "seatTravelMm": [
+      53.2,
+      9.1,
+      15.9
+    ],
+    "tailTipTravelMm": [
+      323,
+      89,
+      68
+    ],
+    "tailTipFastest": 0.9,
+    "tailWaveDegrees": 10.5,
+    "tailSharpestBendDegrees": 16.6,
+    "minMeshY": -0.0293,
+    "reachMin": [
+      -0.64,
+      -0.03,
+      -1.32
+    ],
+    "reachMax": [
+      0.64,
+      2.32,
+      1.84
+    ]
+  },
+  "walk_right": {
+    "frames": 240,
+    "durationSeconds": 4.0,
+    "loop": true,
+    "groundSpeed": {
+      "forward": 2.4,
+      "turnLeftDegrees": -108.0
+    },
+    "footSlideCm": {
+      "lf": 0.01,
+      "rf": 0.01,
+      "lh": 0.01,
+      "rh": 0.01
+    },
+    "loopSeamMm": 0.0,
+    "loopSeamDeg": 0.0,
+    "seatMean": [
+      0.0854,
+      1.9001,
+      0.2311
+    ],
+    "seatTravelMm": [
+      48.0,
+      8.7,
+      12.1
+    ],
+    "tailTipTravelMm": [
+      245,
+      90,
+      139
+    ],
+    "tailTipFastest": 1.5,
+    "tailWaveDegrees": 12.7,
+    "tailSharpestBendDegrees": 17.5,
+    "minMeshY": -0.0229,
+    "reachMin": [
+      -0.6,
+      -0.02,
+      -1.68
+    ],
+    "reachMax": [
+      0.94,
+      2.67,
+      2.06
+    ]
+  },
+  "walk_up": {
+    "frames": 240,
+    "durationSeconds": 4.0,
+    "loop": true,
+    "groundSpeed": {
+      "forward": 2.4
+    },
+    "loopSeamMm": 0.0,
+    "loopSeamDeg": 0.0,
+    "seatMean": [
+      -0.0,
+      1.9569,
+      0.2311
+    ],
+    "seatTravelMm": [
+      48.1,
+      8.2,
+      11.9
+    ],
+    "tailTipTravelMm": [
+      242,
+      90,
+      123
+    ],
+    "tailTipFastest": 1.5,
+    "tailWaveDegrees": 12.7,
+    "tailSharpestBendDegrees": 15.9,
+    "minMeshY": -0.0374,
+    "reachMin": [
+      -0.63,
+      -0.04,
+      -1.76
+    ],
+    "reachMax": [
+      0.63,
+      2.53,
+      2.21
+    ]
+  }
+}

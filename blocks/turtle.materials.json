@@ -1,0 +1,38 @@
+{
+  "format": 1,
+  "comment": "The turtle's materials. The parts and their pictures are made by art/kit/model/build.py out of art/turtle/model.py, the saddle's by art/turtle/tack.py. One coat, turtle-moss in mounts/drafts/turtle.code.json.",
+  "materials": {
+    "turtle.shell": {
+      "albedo": "models/textures/turtle/shell_albedo.png",
+      "normal": "models/textures/turtle/shell_normal.png",
+      "metallicRoughness": "models/textures/turtle/shell_orm.png",
+      "occlusion": "models/textures/turtle/shell_orm.png"
+    },
+    "turtle.skin": {
+      "albedo": "models/textures/turtle/skin_albedo.png",
+      "normal": "models/textures/turtle/skin_normal.png",
+      "metallicRoughness": "models/textures/turtle/skin_orm.png",
+      "occlusion": "models/textures/turtle/skin_orm.png"
+    },
+    "turtle.head": {
+      "albedo": "models/textures/turtle/head_albedo.png",
+      "normal": "models/textures/turtle/head_normal.png",
+      "metallicRoughness": "models/textures/turtle/head_orm.png",
+      "occlusion": "models/textures/turtle/head_orm.png"
+    },
+    "turtle.fern": {
+      "albedo": "models/textures/turtle/fern_albedo.png",
+      "doubleSided": true,
+      "normal": "models/textures/turtle/fern_normal.png",
+      "metallicRoughness": "models/textures/turtle/fern_orm.png",
+      "occlusion": "models/textures/turtle/fern_orm.png"
+    },
+    "turtle.leather": {
+      "albedo": "models/textures/turtle/leather_albedo.png",
+      "doubleSided": true,
+      "normal": "models/textures/turtle/leather_normal.png",
+      "metallicRoughness": "models/textures/turtle/leather_orm.png",
+      "occlusion": "models/textures/turtle/leather_orm.png"
+    }
+  }
+}

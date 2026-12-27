@@ -1,0 +1,2702 @@
+{
+  "cmd/players-only": {
+    "en": "Only a player can do this.",
+    "text": "Das kann nur ein Spieler."
+  },
+  "cmd/no-window": {
+    "en": "Your game can't open the stable window here. Use /horse call, /horse home, /horse follow or /horse stay.",
+    "text": "Dein Spiel kann das Stallfenster hier nicht öffnen. Nutze /horse call, /horse home, /horse follow oder /horse stay."
+  },
+  "window/title": {
+    "en": "Riders of Embervale",
+    "text": "Riders of Embervale"
+  },
+  "window/key": {
+    "en": "Open your stable",
+    "text": "Deinen Stall öffnen"
+  },
+  "window/no-mod": {
+    "en": "This server doesn't have Riders of Embervale, or your game is still connecting to it.",
+    "text": "Dieser Server hat Riders of Embervale nicht, oder dein Spiel verbindet sich noch."
+  },
+  "window/loading": {
+    "en": "Asking the server about your mount…",
+    "text": "Der Server sucht dein Reittier…"
+  },
+  "window/no-horse": {
+    "en": "No mount yet",
+    "text": "Noch kein Reittier"
+  },
+  "window/home": {
+    "en": "At home",
+    "text": "Zu Hause"
+  },
+  "window/changing": {
+    "en": "On its way",
+    "text": "Unterwegs"
+  },
+  "window/dragon-out": {
+    "en": "Out",
+    "text": "Draußen"
+  },
+  "window/follow": {
+    "en": "Following you",
+    "text": "Folgt dir"
+  },
+  "window/stay": {
+    "en": "Waiting",
+    "text": "Wartet"
+  },
+  "window/defend": {
+    "en": "Guarding you",
+    "text": "Beschützt dich"
+  },
+  "window/fights-later": {
+    "en": "It won't go after your enemies until it has been home once.",
+    "text": "Erst wenn es einmal zu Hause war, greift es deine Gegner an."
+  },
+  "window/away": {
+    "en": "This version of the mod doesn't know its kind. It is safe here and comes back with a version that does.",
+    "text": "Diese Mod-Version kennt die Tierart nicht. Das Tier ist hier sicher und kommt mit einer Version zurück, die sie kennt."
+  },
+  "window/unread": {
+    "en": "Can't be read",
+    "text": "Nicht lesbar"
+  },
+  "window/riding": {
+    "en": "You ride it",
+    "text": "Du reitest es"
+  },
+  "window/friend-riding": {
+    "en": "With a friend",
+    "text": "Bei einem Freund"
+  },
+  "window/downed": {
+    "en": "Fallen",
+    "text": "Gestürzt"
+  },
+  "window/resting": {
+    "en": "Rests, {0} min",
+    "text": "Ruht, {0} Min."
+  },
+  "window/rested": {
+    "en": "Rested",
+    "text": "Ausgeruht"
+  },
+  "window/distance": {
+    "en": "{0} m away",
+    "text": "{0} m entfernt"
+  },
+  "window/health": {
+    "en": "Health {0} / {1}",
+    "text": "Lebenspunkte {0} / {1}"
+  },
+  "window/call": {
+    "en": "Call",
+    "text": "Rufen"
+  },
+  "window/call-wait": {
+    "en": "{0} ({1} s)",
+    "text": "{0} ({1} s)"
+  },
+  "window/first-horse": {
+    "en": "Call a horse",
+    "text": "Ein Pferd rufen"
+  },
+  "window/follow-button": {
+    "en": "Follow me",
+    "text": "Folge mir"
+  },
+  "window/stay-button": {
+    "en": "Wait here",
+    "text": "Warte hier"
+  },
+  "window/home-button": {
+    "en": "Send home",
+    "text": "Nach Hause schicken"
+  },
+  "window/help-up": {
+    "en": "Help it up",
+    "text": "Aufhelfen"
+  },
+  "window/name-placeholder": {
+    "en": "Up to {0} letters",
+    "text": "Bis zu {0} Zeichen"
+  },
+  "window/save-name": {
+    "en": "Save name",
+    "text": "Name speichern"
+  },
+  "window/name-button": {
+    "en": "Name",
+    "text": "Benennen"
+  },
+  "window/keep-name": {
+    "en": "Cancel",
+    "text": "Abbrechen"
+  },
+  "window/use-name": {
+    "en": "Use name",
+    "text": "Name verwenden"
+  },
+  "window/ride-help": {
+    "en": "Move as you do on foot. Gallop: {0} · Jump: {1} · Rear: {2} · Kick: {3} · Get off: {4}",
+    "text": "Beweg dich wie zu Fuß. Galoppieren: {0} · Springen: {1} · Aufbäumen: {2} · Auskeilen: {3} · Absteigen: {4}"
+  },
+  "window/close": {
+    "en": "Close",
+    "text": "Schließen"
+  },
+  "window/mount-button": {
+    "en": "Get on",
+    "text": "Aufsteigen"
+  },
+  "window/no-horse-note": {
+    "en": "Your first call brings you your own war horse.",
+    "text": "Dein erster Ruf bringt dir dein eigenes Streitross."
+  },
+  "window/downed-note": {
+    "en": "Stand beside it to help it up. Or let it rest: you can call it again in {0}.",
+    "text": "Stell dich neben das Pferd, um ihm aufzuhelfen. Oder lass es ruhen: In {0} kannst du es wieder rufen."
+  },
+  "window/downed-rested-note": {
+    "en": "Stand beside it to help it up, or call it back to you.",
+    "text": "Stell dich neben das Pferd, um ihm aufzuhelfen, oder ruf es zu dir zurück."
+  },
+  "window/resting-note": {
+    "en": "It has fallen. Help it up on open ground, or let it rest: you can call it again in {0}.",
+    "text": "Es ist gestürzt. Hilf ihm an einer freien Stelle auf oder lass es ruhen: In {0} kannst du es wieder rufen."
+  },
+  "window/resting-other-note": {
+    "en": "It has fallen and rests. You can call it in {0}.",
+    "text": "Es ist gestürzt und ruht sich aus. Du kannst es in {0} rufen."
+  },
+  "window/rested-note": {
+    "en": "It has rested after its fall. Call it back to you, or help it up on open ground.",
+    "text": "Es hat sich von seinem Sturz erholt. Ruf es zu dir zurück oder hilf ihm an einer freien Stelle auf."
+  },
+  "window/rested-other-note": {
+    "en": "It has rested after its fall. Call it to you.",
+    "text": "Es hat sich von seinem Sturz erholt. Ruf es zu dir."
+  },
+  "ride/tips": {
+    "en": "Gallop: {0}  ·  Jump: {1}  ·  Rear: {2}  ·  Kick: {3}  ·  Get off: {4}",
+    "text": "Galoppieren: {0}  ·  Springen: {1}  ·  Aufbäumen: {2}  ·  Auskeilen: {3}  ·  Absteigen: {4}"
+  },
+  "ride/closer": {
+    "en": "Stand closer to the horse.",
+    "text": "Geh näher ans Pferd."
+  },
+  "ride/ended-for-you": {
+    "en": "Something got you off your horse.",
+    "text": "Etwas hat dich aus dem Sattel geholt."
+  },
+  "ride/sent-home": {
+    "en": "The horse's owner sent it home.",
+    "text": "Das Pferd wurde nach Hause geschickt."
+  },
+  "ride/fallen": {
+    "en": "A fallen horse cannot carry you. Help it up first.",
+    "text": "Ein gestürztes Pferd kann dich nicht tragen. Hilf ihm zuerst auf."
+  },
+  "ride/needs-mod": {
+    "en": "You need Riders of Embervale in your game to ride.",
+    "text": "Du brauchst Riders of Embervale in deinem Spiel, um zu reiten."
+  },
+  "ride/not-now": {
+    "en": "You cannot get on right now.",
+    "text": "Du kannst gerade nicht aufsteigen."
+  },
+  "ride/not-yours": {
+    "en": "This horse belongs to someone else.",
+    "text": "Dieses Pferd gehört jemand anderem."
+  },
+  "ride/off": {
+    "en": "Riding does not work on this server right now.",
+    "text": "Reiten funktioniert auf diesem Server gerade nicht."
+  },
+  "ride/slipped": {
+    "en": "You slid out of the saddle.",
+    "text": "Du bist aus dem Sattel gerutscht."
+  },
+  "ride/taken": {
+    "en": "Someone is already in the saddle.",
+    "text": "Im Sattel sitzt schon jemand."
+  },
+  "ride/down": {
+    "en": "You are off your horse.",
+    "text": "Du bist abgestiegen."
+  },
+  "ride/on-foot": {
+    "en": "You are not riding.",
+    "text": "Du reitest gerade nicht."
+  },
+  "ride/horse-fell": {
+    "en": "The horse fell under you.",
+    "text": "Das Pferd ist unter dir gestürzt."
+  },
+  "ride/sinking": {
+    "en": "Your horse is sinking!",
+    "text": "Dein Pferd versinkt!"
+  },
+  "hud/follows": {
+    "en": "Following",
+    "text": "Folgt dir"
+  },
+  "hud/waits": {
+    "en": "Waiting",
+    "text": "Wartet"
+  },
+  "hud/grazes": {
+    "en": "Grazing",
+    "text": "Grast"
+  },
+  "hud/fights": {
+    "en": "Fighting",
+    "text": "Kämpft"
+  },
+  "hud/comes": {
+    "en": "Coming",
+    "text": "Kommt"
+  },
+  "hud/rests": {
+    "en": "Catching its breath",
+    "text": "Schöpft Atem"
+  },
+  "hud/spent": {
+    "en": "Out of breath",
+    "text": "Außer Atem"
+  },
+  "hud/leap": {
+    "en": "Leap",
+    "text": "Sprung"
+  },
+  "hud/hurt": {
+    "en": "Hurt",
+    "text": "Verletzt"
+  },
+  "hud/down": {
+    "en": "Down",
+    "text": "Am Boden"
+  },
+  "hud/gets-up": {
+    "en": "Getting up",
+    "text": "Steht auf"
+  },
+  "hud/with-friend": {
+    "en": "With a friend",
+    "text": "Bei einem Freund"
+  },
+  "hud/goes-home": {
+    "en": "Going home",
+    "text": "Geht heim"
+  },
+  "key/sprint": {
+    "en": "Sprint button",
+    "text": "Sprinten-Taste"
+  },
+  "key/jump": {
+    "en": "Jump button",
+    "text": "Springen-Taste"
+  },
+  "key/sneak": {
+    "en": "Sneak button or /dismount",
+    "text": "Schleichen-Taste oder /dismount"
+  },
+  "key/or-dismount": {
+    "en": "{0} or /dismount",
+    "text": "{0} oder /dismount"
+  },
+  "key/dodge": {
+    "en": "Dodge Roll button",
+    "text": "Ausweichrolle-Taste"
+  },
+  "key/back-and": {
+    "en": "Move Backward + {0}",
+    "text": "Zurück bewegen + {0}"
+  },
+  "prompt/ride": {
+    "en": "Ride",
+    "text": "Aufsteigen"
+  },
+  "prompt/help-up": {
+    "en": "Help up",
+    "text": "Aufhelfen"
+  },
+  "prompt/feed": {
+    "en": "Feed",
+    "text": "Füttern"
+  },
+  "prompt/get-on": {
+    "en": "Get on",
+    "text": "Aufsteigen"
+  },
+  "prompt/tug-tail": {
+    "en": "Tug its tail",
+    "text": "Am Schwanz ziehen"
+  },
+  "prompt/take-back": {
+    "en": "Take it back",
+    "text": "Zurücknehmen"
+  },
+  "prompt/lay-meat": {
+    "en": "Lay down the meat",
+    "text": "Fleisch hinlegen"
+  },
+  "prompt/take-along": {
+    "en": "Take along",
+    "text": "Mitnehmen"
+  },
+  "wild/no-food": {
+    "en": "Wild horses eat grain, vegetables, fruit and sugar. You have none of that with you.",
+    "text": "Wildpferde fressen Getreide, Gemüse, Obst und Zucker. Davon hast du nichts dabei."
+  },
+  "wild/sated": {
+    "en": "It has eaten enough. Stay calmly beside it until it trusts you.",
+    "text": "Es ist satt. Bleib ruhig neben ihm stehen, bis es dir vertraut."
+  },
+  "wild/too-quick": {
+    "en": "The herd ran from your steps. Don't sprint near it, and sneak the last stretch.",
+    "text": "Die Herde ist vor deinen Schritten geflohen. Sprinte nicht in ihrer Nähe und schleich das letzte Stück."
+  },
+  "wild/taken": {
+    "en": "Someone else is taming this horse. Try another one.",
+    "text": "Jemand anderes zähmt dieses Pferd gerade. Versuch es bei einem anderen."
+  },
+  "wild/threw": {
+    "en": "It threw you off. Let it calm down, feed it and try again.",
+    "text": "Es hat dich abgeworfen. Lass es ruhig werden, füttere es und versuch es noch einmal."
+  },
+  "wild/horse": {
+    "en": "Wild horse",
+    "text": "Wildpferd"
+  },
+  "wild/gone": {
+    "en": "It is gone until tomorrow.",
+    "text": "Es ist bis morgen fort."
+  },
+  "wild/let-go": {
+    "en": "You let go. Try again once it has calmed down.",
+    "text": "Du hast losgelassen. Versuch es wieder, wenn es ruhig ist."
+  },
+  "wild/to-bank": {
+    "en": "You have lost it. It takes you to the bank and shakes you off there.",
+    "text": "Du hast es verloren. Es bringt dich ans Ufer und schüttelt dich dort ab."
+  },
+  "wild/shaken-off": {
+    "en": "It has shaken you off. Let it calm down, feed it and try again.",
+    "text": "Es hat dich abgeschüttelt. Lass es ruhig werden, füttere es und versuch es noch einmal."
+  },
+  "wild/flew-off": {
+    "en": "It flew off. Look for it about {0} m {1} of here, and sneak the last steps.",
+    "text": "Es ist fortgeflogen. Such es etwa {0} m {1} von hier und schleich die letzten Schritte."
+  },
+  "wild/flew-up": {
+    "en": "It flew up. Keep still, and it comes down again.",
+    "text": "Es ist hochgeflogen. Bleib ruhig, dann kommt es wieder herunter."
+  },
+  "wild/carries-down": {
+    "en": "You have lost it. It takes you down and shakes you off there.",
+    "text": "Du hast es verloren. Es bringt dich hinunter und schüttelt dich dort ab."
+  },
+  "wild/yours-up-there": {
+    "en": "It is yours! Fly as long as you like, and press Sneak to land.",
+    "text": "Es gehört jetzt dir! Flieg, so lange du willst. Zum Landen drück Schleichen."
+  },
+  "wild/hold": {
+    "en": "Hold",
+    "text": "Halten"
+  },
+  "wild/hold-on": {
+    "en": "Holding on to a wild mount",
+    "text": "Festhalten auf einem wilden Reittier"
+  },
+  "wild/steals": {
+    "en": "The fox has a boot from your pack! (Your things are all still there.)",
+    "text": "Der Fuchs hat einen Stiefel aus deinem Rucksack! (Deine Sachen sind alle noch da.)"
+  },
+  "wild/thief-heard": {
+    "en": "It heard you coming. Don't sprint while it hides, and sneak the last steps.",
+    "text": "Er hat dich kommen gehört. Sprinte nicht, solange er sich versteckt, und schleich die letzten Schritte."
+  },
+  "wild/thief-friend": {
+    "en": "It gave the boot back. It likes you.",
+    "text": "Er hat den Stiefel zurückgebracht. Er mag dich."
+  },
+  "horse/not-ready": {
+    "en": "Mounts are not ready on this server yet. Try again in a moment.",
+    "text": "Reittiere sind auf diesem Server noch nicht bereit. Versuch es gleich noch einmal."
+  },
+  "horse/call-wait": {
+    "en": "You can call again in {0} s.",
+    "text": "Du kannst in {0} s wieder rufen."
+  },
+  "horse/at-home": {
+    "en": "{0} is at home already.",
+    "text": "{0} ist schon zu Hause."
+  },
+  "horse/busy": {
+    "en": "Your horse is still busy. Try again in a moment.",
+    "text": "Dein Pferd ist noch beschäftigt. Versuch es gleich noch einmal."
+  },
+  "horse/coming": {
+    "en": "{0} is on the way.",
+    "text": "{0} ist unterwegs."
+  },
+  "horse/fallen-first": {
+    "en": "{0} has fallen. Help it up first.",
+    "text": "{0} ist gestürzt. Hilf ihm zuerst auf."
+  },
+  "horse/fell": {
+    "en": "{0} has fallen! Go to it and help it up.",
+    "text": "{0} ist gestürzt! Geh hin und hilf ihm auf."
+  },
+  "horse/sank": {
+    "en": "{0} sank into the tar. You can call it again in {1} min.",
+    "text": "{0} ist im Teer versunken. Du kannst es in {1} Min. wieder rufen."
+  },
+  "horse/sank-rested": {
+    "en": "{0} sank into the tar. You can call it again.",
+    "text": "{0} ist im Teer versunken. Du kannst es wieder rufen."
+  },
+  "horse/first": {
+    "en": "Your war horse comes to you. Blow the War Horn to open your stable and call it again.",
+    "text": "Dein Streitross kommt zu dir. Blas das Kriegshorn, um deinen Stall zu öffnen und es wieder zu rufen."
+  },
+  "horse/follows": {
+    "en": "{0} follows you.",
+    "text": "{0} folgt dir."
+  },
+  "horse/friend-rides": {
+    "en": "{0} is being ridden by a friend.",
+    "text": "{0} wird gerade von einem Freund geritten."
+  },
+  "horse/get-down-first": {
+    "en": "Get off your mount first.",
+    "text": "Steig zuerst ab."
+  },
+  "horse/goes-home": {
+    "en": "{0} goes home.",
+    "text": "{0} läuft nach Hause."
+  },
+  "horse/help-stopped": {
+    "en": "{0} is still down: the help was interrupted.",
+    "text": "{0} liegt noch: Das Aufhelfen wurde unterbrochen."
+  },
+  "horse/helped-up": {
+    "en": "{0} is back on its feet.",
+    "text": "{0} steht wieder."
+  },
+  "horse/helping-up": {
+    "en": "{0} is being helped up. Stay close.",
+    "text": "{0} wird aufgerichtet. Bleib in der Nähe."
+  },
+  "horse/named": {
+    "en": "Your horse is now called {0}.",
+    "text": "Dein Pferd heißt jetzt {0}."
+  },
+  "horse/no-room": {
+    "en": "There is no room for a horse here. Find open ground.",
+    "text": "Hier ist kein Platz für ein Pferd. Such dir eine freie Stelle."
+  },
+  "horse/no-room-to-rise": {
+    "en": "{0} has no room to stand up here. Send it home, then help it up on open ground.",
+    "text": "{0} hat hier keinen Platz zum Aufstehen. Schick es nach Hause und hilf ihm dann an einer freien Stelle auf."
+  },
+  "horse/none": {
+    "en": "You have no war horse yet. Blow the War Horn to open your stable, and call one there.",
+    "text": "Du hast noch kein Streitross. Blas das Kriegshorn, um deinen Stall zu öffnen, und ruf dort eins."
+  },
+  "horse/in-the-wild": {
+    "en": "You have no mount yet. Mounts live in the wild: find one and win its trust.",
+    "text": "Du hast noch kein Reittier. Reittiere leben in der Wildnis: Finde eins und gewinne sein Vertrauen."
+  },
+  "horse/kind": {
+    "en": "War Horse",
+    "text": "Streitross"
+  },
+  "horse/none-here": {
+    "en": "You have no mount yet, and none live in this world. Ask whoever runs the server for one.",
+    "text": "Du hast noch kein Reittier, und in dieser Welt leben keine. Bitte die Person, die den Server betreibt, um eins."
+  },
+  "horse/on-its-feet": {
+    "en": "{0} is already on its feet.",
+    "text": "{0} steht schon."
+  },
+  "horse/rested": {
+    "en": "{0} has rested and comes back to you.",
+    "text": "{0} hat sich ausgeruht und kommt zu dir zurück."
+  },
+  "horse/rests": {
+    "en": "{0} is still resting. Try again in {1} min.",
+    "text": "{0} ruht sich noch aus. Versuch es in {1} Min. wieder."
+  },
+  "horse/riding": {
+    "en": "You are already in the saddle.",
+    "text": "Du sitzt schon im Sattel."
+  },
+  "horse/stays": {
+    "en": "{0} waits here.",
+    "text": "{0} wartet hier."
+  },
+  "horse/too-far": {
+    "en": "{0} is too far away. Go closer first.",
+    "text": "{0} ist zu weit weg. Geh zuerst näher heran."
+  },
+  "horse/try-again": {
+    "en": "That did not work. Try again in a moment.",
+    "text": "Das hat nicht geklappt. Versuch es gleich noch einmal."
+  },
+  "horse/unnamed": {
+    "en": "Your horse has no name of its own now.",
+    "text": "Dein Pferd hat keinen eigenen Namen mehr."
+  },
+  "horse/world-full": {
+    "en": "This world cannot hold another horse right now.",
+    "text": "Diese Welt fasst gerade kein weiteres Pferd."
+  },
+  "horse/yours": {
+    "en": "Your horse",
+    "text": "Dein Streitross"
+  },
+  "livery/bay": {
+    "en": "Crimson Bay",
+    "text": "Karmesinbrauner"
+  },
+  "livery/black": {
+    "en": "Raven Black",
+    "text": "Rabenrappe"
+  },
+  "livery/grey": {
+    "en": "Storm Gray",
+    "text": "Sturmschimmel"
+  },
+  "livery/chestnut": {
+    "en": "Autumn Chestnut",
+    "text": "Herbstfuchs"
+  },
+  "livery/cream": {
+    "en": "Ivory",
+    "text": "Elfenbein"
+  },
+  "livery/pegasus": {
+    "en": "Pegasus",
+    "text": "Pegasus"
+  },
+  "livery/croc-swamp": {
+    "en": "Crocodile",
+    "text": "Krokodil"
+  },
+  "livery/fox-red": {
+    "en": "Fox",
+    "text": "Fuchs"
+  },
+  "livery/fox-arctic": {
+    "en": "Arctic Fox",
+    "text": "Polarfuchs"
+  },
+  "livery/leopard-snow": {
+    "en": "Snow Leopard",
+    "text": "Schneeleopard"
+  },
+  "livery/scorpion-desert": {
+    "en": "Scorpion",
+    "text": "Skorpion"
+  },
+  "livery/turtle-moss": {
+    "en": "Turtle",
+    "text": "Schildkröte"
+  },
+  "livery/changed": {
+    "en": "{0} now wears {1}.",
+    "text": "{0} hat jetzt das Aussehen „{1}“."
+  },
+  "livery/changed-at-home": {
+    "en": "{0} now wears {1} and waits at home: there is no room for a horse here. Call it on open ground.",
+    "text": "{0} hat jetzt das Aussehen „{1}“ und wartet zu Hause: Hier ist kein Platz für ein Pferd. Ruf es an einer freien Stelle."
+  },
+  "livery/unknown": {
+    "en": "There is no such look.",
+    "text": "Dieses Aussehen gibt es nicht."
+  },
+  "livery/worn": {
+    "en": "{0} already wears {1}.",
+    "text": "{0} hat schon das Aussehen „{1}“."
+  },
+  "livery/its-own": {
+    "en": "A horse keeps the coat it was born with.",
+    "text": "Ein Pferd behält das Fell, mit dem es geboren wurde."
+  },
+  "stable/tamed": {
+    "en": "This horse is yours now.",
+    "text": "Dieses Pferd gehört jetzt dir."
+  },
+  "stable/tamed-first": {
+    "en": "This horse is yours now. The Hunter can make you a War Horn. Blow it anywhere to open your stable and call your horse.",
+    "text": "Dieses Pferd gehört jetzt dir. Die Jägerin kann dir ein Kriegshorn machen. Blas es, wo immer du bist, um deinen Stall zu öffnen und dein Pferd zu rufen."
+  },
+  "stable/title": {
+    "en": "Stable",
+    "text": "Stall"
+  },
+  "stable/count": {
+    "en": "{0} of {1} horses",
+    "text": "{0} von {1} Pferden"
+  },
+  "stable/empty": {
+    "en": "Empty stall",
+    "text": "Leere Box"
+  },
+  "stable/no-horse-note": {
+    "en": "Mounts live in the wild: find one and win its trust.",
+    "text": "Reittiere leben in der Wildnis: Finde eins und gewinne sein Vertrauen."
+  },
+  "stable/pick": {
+    "en": "Choose",
+    "text": "Auswählen"
+  },
+  "stable/free": {
+    "en": "Set free",
+    "text": "Freilassen"
+  },
+  "stable/free-sure": {
+    "en": "Really set free?",
+    "text": "Wirklich freilassen?"
+  },
+  "stable/free-note": {
+    "en": "It leaves for good and lives in the wild again. Press once more to set it free.",
+    "text": "Es geht für immer und lebt wieder in der Wildnis. Drück noch einmal, um es freizulassen."
+  },
+  "stable/free-note-armor": {
+    "en": "It leaves for good and lives in the wild again. Its armor stays with you. Press once more to set it free.",
+    "text": "Es geht für immer und lebt wieder in der Wildnis. Seine Rüstung bleibt bei dir. Drück noch einmal, um es freizulassen."
+  },
+  "stable/full": {
+    "en": "Your stable is full: you have {0} horses. Set one free first.",
+    "text": "Dein Stall ist voll: Du hast {0} Pferde. Lass zuerst eins frei."
+  },
+  "stable/away": {
+    "en": "{0} can't come: this server's version of the mod doesn't know its kind. It is safe in your stable and comes back when the mod does.",
+    "text": "{0} kann nicht kommen: Die Mod-Version auf diesem Server kennt diese Tierart nicht. Das Tier bleibt sicher in deinem Stall, bis sie es wieder tut."
+  },
+  "stable/unread": {
+    "en": "This animal's saved data can't be read. Nothing in it was changed. The server's log says what is wrong.",
+    "text": "Die gespeicherten Daten dieses Tiers sind nicht lesbar. Daran wurde nichts verändert. Was nicht stimmt, steht im Log des Servers."
+  },
+  "stable/unread-all": {
+    "en": "The saved data of your mounts can't be read. Nothing in it was changed. The server's log says what is wrong.",
+    "text": "Die gespeicherten Daten deiner Reittiere sind nicht lesbar. Daran wurde nichts verändert. Was nicht stimmt, steht im Log des Servers."
+  },
+  "stable/yours": {
+    "en": "Your mounts",
+    "text": "Deine Reittiere"
+  },
+  "stable/not-here": {
+    "en": "That horse is not in your stable any more.",
+    "text": "Dieses Pferd ist nicht mehr in deinem Stall."
+  },
+  "stable/set-free": {
+    "en": "{0} is free again.",
+    "text": "{0} ist wieder frei."
+  },
+  "armor/t1": {
+    "en": "Patched Hide Barding",
+    "text": "Geflickter Rossharnisch"
+  },
+  "armor/t2": {
+    "en": "Copper Barding",
+    "text": "Kupferner Rossharnisch"
+  },
+  "armor/t3": {
+    "en": "Bronze Barding",
+    "text": "Bronzener Rossharnisch"
+  },
+  "armor/t4": {
+    "en": "Steel Barding",
+    "text": "Stählerner Rossharnisch"
+  },
+  "armor/t4-crimson": {
+    "en": "Steel Barding, Crimson",
+    "text": "Stählerner Rossharnisch, karmesinrot"
+  },
+  "armor/t4-violet": {
+    "en": "Blackened Barding, Violet",
+    "text": "Geschwärzter Rossharnisch, violett"
+  },
+  "armor/t4-azure": {
+    "en": "Steel Barding, Azure",
+    "text": "Stählerner Rossharnisch, azurblau"
+  },
+  "armor/t4-forest": {
+    "en": "Bronzed Barding, Forest Green",
+    "text": "Bronzierter Rossharnisch, waldgrün"
+  },
+  "armor/t4-gilded": {
+    "en": "Gilded Barding, Teal",
+    "text": "Vergoldeter Rossharnisch, petrol"
+  },
+  "armor/t5": {
+    "en": "Frostfang Barding",
+    "text": "Frostfang-Rossharnisch"
+  },
+  "armor/t6": {
+    "en": "Sunfeather Barding",
+    "text": "Sonnenfeder-Rossharnisch"
+  },
+  "armor/t7": {
+    "en": "Emberflight Barding",
+    "text": "Glutschwingen-Rossharnisch"
+  },
+  "armor/l1": {
+    "en": "Oathlight Barding",
+    "text": "Eidlicht-Rossharnisch"
+  },
+  "armor/l2": {
+    "en": "Spellbound Barding",
+    "text": "Bannspruch-Rossharnisch"
+  },
+  "armor/l3": {
+    "en": "Hushblade Barding",
+    "text": "Flüsterklingen-Rossharnisch"
+  },
+  "armor/l4": {
+    "en": "Shroudgrown Barding",
+    "text": "Miasmawuchs-Rossharnisch"
+  },
+  "armor/night": {
+    "en": "The Stolen Night",
+    "text": "Die gestohlene Nacht"
+  },
+  "armor/l1-power": {
+    "en": "In the saddle you slowly heal, in a fight too.",
+    "text": "Im Sattel heilst du langsam, auch im Kampf."
+  },
+  "armor/l2-power": {
+    "en": "In the saddle your mana comes back faster.",
+    "text": "Im Sattel kehrt dein Mana schneller zurück."
+  },
+  "armor/l3-power": {
+    "en": "In the saddle enemies notice you later.",
+    "text": "Im Sattel bemerken dich Gegner später."
+  },
+  "armor/l4-power": {
+    "en": "In the saddle you last 2 minutes longer in the Shroud.",
+    "text": "Im Sattel hältst du es 2 Minuten länger im Miasma aus."
+  },
+  "armor/night-power": {
+    "en": "At night its stamina comes back a quarter faster.",
+    "text": "Nachts kehrt seine Ausdauer ein Viertel schneller zurück."
+  },
+  "armor/on": {
+    "en": "{0} now wears: {1}.",
+    "text": "{0} trägt jetzt: {1}."
+  },
+  "armor/off": {
+    "en": "{0} wears no armor now. It is in your bag.",
+    "text": "{0} trägt keine Rüstung mehr. Sie ist in deiner Tasche."
+  },
+  "armor/off-waits": {
+    "en": "{0} wears no armor now. Your bag is full: you get the armor as soon as there is room.",
+    "text": "{0} trägt keine Rüstung mehr. Deine Tasche ist voll: Du bekommst sie, sobald Platz ist."
+  },
+  "armor/not-carried": {
+    "en": "You don't have that armor with you.",
+    "text": "Diese Rüstung hast du nicht dabei."
+  },
+  "armor/stays": {
+    "en": "{0} can't take off what it wears on this server.",
+    "text": "{0} kann auf diesem Server nicht ablegen, was es trägt."
+  },
+  "armor/no-fit": {
+    "en": "The armor you have with you doesn't fit {0}.",
+    "text": "Die Rüstung, die du dabeihast, passt {0} nicht."
+  },
+  "armor/not-drawn": {
+    "en": "Your game can't show this armor. The horse wears it all the same.",
+    "text": "Dein Spiel kann diese Rüstung nicht zeigen. Das Pferd trägt sie trotzdem."
+  },
+  "armor/bare": {
+    "en": "It wears no armor.",
+    "text": "Es trägt keine Rüstung."
+  },
+  "armor/effect": {
+    "en": "{0}: hits hurt it {1} % less than without armor.",
+    "text": "{0}: Treffer tun ihm {1} % weniger weh als ohne Rüstung."
+  },
+  "armor/effect-waits": {
+    "en": "{0}: hits hurt it {1} % less than without armor. Waits for room in your bag.",
+    "text": "{0}: Treffer tun ihm {1} % weniger weh als ohne Rüstung. Wartet auf Platz in deiner Tasche."
+  },
+  "armor/unknown": {
+    "en": "Armor from a newer version",
+    "text": "Rüstung aus einer neueren Version"
+  },
+  "armor/take-off": {
+    "en": "Take off its armor",
+    "text": "Rüstung abnehmen"
+  },
+  "armor/pick": {
+    "en": "Choose an armor from your bag.",
+    "text": "Wähle eine Rüstung aus deiner Tasche."
+  },
+  "armor/none-here": {
+    "en": "You have no horse armor with you.",
+    "text": "Du hast keine Pferderüstung dabei."
+  },
+  "armor/none-other": {
+    "en": "You have no other horse armor with you.",
+    "text": "Du hast keine andere Pferderüstung dabei."
+  },
+  "armor/dragon-none": {
+    "en": "You have no dragon armor with you.",
+    "text": "Du hast keine Drachenrüstung dabei."
+  },
+  "gift/speed": {
+    "en": "Speed",
+    "text": "Tempo"
+  },
+  "gift/stamina": {
+    "en": "Stamina",
+    "text": "Ausdauer"
+  },
+  "gift/jump": {
+    "en": "Jump",
+    "text": "Sprung"
+  },
+  "gift/turning": {
+    "en": "Turning",
+    "text": "Wendigkeit"
+  },
+  "gift/health": {
+    "en": "Health",
+    "text": "Gesundheit"
+  },
+  "gift/strength": {
+    "en": "Strength",
+    "text": "Kraft"
+  },
+  "gift/flight": {
+    "en": "Flight",
+    "text": "Flug"
+  },
+  "air-gift/speed": {
+    "en": "Speed in the air: how fast it flies at most, on its own wings and in a dive.",
+    "text": "Tempo in der Luft: wie schnell dein Reittier höchstens fliegt, aus eigener Kraft und im Sturzflug."
+  },
+  "air-gift/stamina": {
+    "en": "Stamina in the air: how long its breath lasts, and how soon it comes back.",
+    "text": "Ausdauer in der Luft: wie lange der Atem reicht und wie schnell er zurückkommt."
+  },
+  "air-gift/jump": {
+    "en": "Jump in the air: how high it takes off, and how much height each beat of its wings gives.",
+    "text": "Sprung in der Luft: wie hoch das Abheben trägt und wie viel Höhe jeder Flügelschlag bringt."
+  },
+  "air-gift/turning": {
+    "en": "Turning in the air: how tight its turns are, and how soon it can roll again.",
+    "text": "Wendigkeit in der Luft: wie eng die Kurven sind und wie bald die nächste Rolle möglich ist."
+  },
+  "air-gift/health": {
+    "en": "Health: how much it can take, in the air as on the ground.",
+    "text": "Gesundheit: wie viel dein Reittier aushält, in der Luft wie am Boden."
+  },
+  "air-gift/strength": {
+    "en": "Strength in the air: how hard its wings push when you fly faster.",
+    "text": "Kraft in der Luft: wie stark die Flügel schieben, wenn du schneller fliegst."
+  },
+  "air-gift/flight": {
+    "en": "Flight: how well it climbs, and how far it glides.",
+    "text": "Flug: wie gut dein Reittier steigt und wie weit es gleitet."
+  },
+  "rarity/common": {
+    "en": "Common",
+    "text": "Gewöhnlich"
+  },
+  "rarity/uncommon": {
+    "en": "Uncommon",
+    "text": "Ungewöhnlich"
+  },
+  "rarity/rare": {
+    "en": "Rare",
+    "text": "Selten"
+  },
+  "rarity/epic": {
+    "en": "Epic",
+    "text": "Episch"
+  },
+  "rarity/legendary": {
+    "en": "Legendary",
+    "text": "Legendär"
+  },
+  "coat/bay": {
+    "en": "Bay",
+    "text": "Brauner"
+  },
+  "coat/black": {
+    "en": "Black",
+    "text": "Rappe"
+  },
+  "coat/grey": {
+    "en": "Gray",
+    "text": "Schimmel"
+  },
+  "coat/chestnut": {
+    "en": "Chestnut",
+    "text": "Fuchs"
+  },
+  "coat/cream": {
+    "en": "Cream",
+    "text": "Cremello"
+  },
+  "coat/pegasus": {
+    "en": "Pegasus",
+    "text": "Pegasus"
+  },
+  "coat/croc-swamp": {
+    "en": "Crocodile",
+    "text": "Krokodil"
+  },
+  "coat/fox-red": {
+    "en": "Fox",
+    "text": "Fuchs"
+  },
+  "coat/fox-arctic": {
+    "en": "Arctic Fox",
+    "text": "Polarfuchs"
+  },
+  "coat/leopard-snow": {
+    "en": "Snow Leopard",
+    "text": "Schneeleopard"
+  },
+  "coat/scorpion-desert": {
+    "en": "Scorpion",
+    "text": "Skorpion"
+  },
+  "coat/turtle-moss": {
+    "en": "Turtle",
+    "text": "Schildkröte"
+  },
+  "coat/unknown": {
+    "en": "Unknown animal",
+    "text": "Unbekanntes Tier"
+  },
+  "admin/given": {
+    "en": "That player has a new horse: {0}, {1}.",
+    "text": "Diese Person hat ein neues Pferd: {0}, {1}."
+  },
+  "admin/horse-words": {
+    "en": "Say what kind of mount, in any order: a coat ({0}); how good it is ({1} or random), or numbers from 0 to 100, one for all or six for speed, stamina, jump, turning, health and strength.",
+    "text": "Sag, was für ein Reittier, in beliebiger Reihenfolge: eine Farbe ({0}); wie gut es ist ({1} oder random), oder Zahlen von 0 bis 100, eine für alles oder sechs für Tempo, Ausdauer, Sprung, Wendigkeit, Gesundheit und Kraft."
+  },
+  "admin/mount-words": {
+    "en": "Say which animal: {0}.",
+    "text": "Sag, welches Tier: {0}."
+  },
+  "admin/also-called": {
+    "en": "pony, stallion, mare",
+    "text": "Pony, Hengst, Stute"
+  },
+  "admin/horse-line": {
+    "en": "{0}. {1}: {2}, {3}, {4}. {5}.",
+    "text": "{0}. {1}: {2}, {3}, {4}. {5}."
+  },
+  "admin/which-horse": {
+    "en": "That player has {0} horses. Put the number of the one to take away at the end.",
+    "text": "Diese Person hat {0} Pferde. Schreib die Nummer dessen, das weg soll, ans Ende."
+  },
+  "admin/stable-full": {
+    "en": "That player has {0} horses already, and no more fit in the stable.",
+    "text": "Diese Person hat schon {0} Pferde, mehr passen nicht in den Stall."
+  },
+  "admin/no-horse": {
+    "en": "That player has no mount.",
+    "text": "Diese Person hat kein Reittier."
+  },
+  "admin/removed": {
+    "en": "{0} is gone for good.",
+    "text": "{0} ist für immer weg."
+  },
+  "admin/look-none-out": {
+    "en": "Call your mount first, or get on one.",
+    "text": "Ruf erst dein Reittier, oder steig auf eins."
+  },
+  "admin/looks": {
+    "en": "Coats: {0}. Armor: {1}. Or both, like black-t1. With no name it looks as it should again.",
+    "text": "Felle: {0}. Harnische: {1}. Oder beides, etwa black-t1. Ohne Namen sieht es wieder aus, wie es soll."
+  },
+  "admin/look-set": {
+    "en": "Your horse looks like this now: {0}. /horse look without a name takes it back.",
+    "text": "Dein Pferd sieht jetzt so aus: {0}. /horse look ohne Namen nimmt es zurück."
+  },
+  "admin/look-own": {
+    "en": "Your horse looks as it should again.",
+    "text": "Dein Pferd sieht wieder aus, wie es soll."
+  },
+  "admin/look-cant": {
+    "en": "The horse's look can't change right now. Kiln's log says why.",
+    "text": "Das Aussehen des Pferdes lässt sich gerade nicht ändern. Kilns Protokoll sagt, warum."
+  },
+  "admin/herd": {
+    "en": "A wild herd is on its way to the ground in front of you. Don't sprint at it, and sneak the last stretch.",
+    "text": "Eine Wildherde kommt gleich auf den Boden vor dir. Sprinte nicht auf sie zu und schleich das letzte Stück."
+  },
+  "admin/herd-many": {
+    "en": "There are too many wild mounts here already.",
+    "text": "Hier sind schon zu viele wilde Reittiere."
+  },
+  "admin/herd-no-place": {
+    "en": "There is no level ground in front of you. Go to an open meadow and try again.",
+    "text": "Vor dir ist kein ebener Boden. Geh auf eine offene Wiese und versuch es noch einmal."
+  },
+  "admin/herd-no-tracks": {
+    "en": "No place for tracks here. Try flatter ground.",
+    "text": "Hier ist kein Platz für Spuren. Versuch es auf flacherem Boden."
+  },
+  "admin/herd-no-water": {
+    "en": "There is no water near you that it could live at. Go to the edge of a lake and try again.",
+    "text": "In deiner Nähe ist kein Wasser, an dem es leben könnte. Geh an ein Seeufer und versuch es noch einmal."
+  },
+  "admin/herd-water": {
+    "en": "It lies at the nearest water now. Go there on foot.",
+    "text": "Es liegt jetzt am nächsten Wasser. Geh zu Fuß hin."
+  },
+  "admin/herd-tracks": {
+    "en": "Its tracks begin {0} m {1} of you. Follow them to their end, on foot. It hunts you then.",
+    "text": "Seine Spuren beginnen {0} m {1} von dir. Folge ihnen zu Fuß bis zum Ende. Dann jagt es dich."
+  },
+  "admin/herd-none": {
+    "en": "This animal can't live in the wild on this server. Kiln's log says why.",
+    "text": "Dieses Tier kann auf diesem Server nicht wild leben. Kilns Protokoll sagt, warum."
+  },
+  "admin/find-horse": {
+    "en": "Horse",
+    "text": "Pferd"
+  },
+  "admin/find-looking": {
+    "en": "{0}: looking for the nearest one in the wild. This can take a few minutes.",
+    "text": "{0}: Der nächste Platz in der Wildnis wird gesucht. Das kann ein paar Minuten dauern."
+  },
+  "admin/find-busy": {
+    "en": "Still looking. /horse find off stops it.",
+    "text": "Die Suche läuft noch. /horse find off bricht sie ab."
+  },
+  "admin/find-off": {
+    "en": "Done. Nothing is looked for or marked for you now.",
+    "text": "Erledigt. Jetzt wird nichts mehr für dich gesucht oder markiert."
+  },
+  "admin/find-near": {
+    "en": "{0}: the nearest one in the wild lives {1} m {2} of you.",
+    "text": "{0}: Der nächste Platz in der Wildnis liegt {1} m {2} von dir."
+  },
+  "admin/find-far": {
+    "en": "{0}: the nearest one in the wild lives {1}.{2} km {3} of you.",
+    "text": "{0}: Der nächste Platz in der Wildnis liegt {1},{2} km {3} von dir."
+  },
+  "admin/find-springlands": {
+    "en": "It is in the Springlands, {0} m up.",
+    "text": "Er liegt in den Hochweiden, auf {0} m Höhe."
+  },
+  "admin/find-revelwood": {
+    "en": "It is in the Revelwood, {0} m up.",
+    "text": "Er liegt im Düsterdickicht, auf {0} m Höhe."
+  },
+  "admin/find-highlands": {
+    "en": "It is in the Nomad Highlands, {0} m up.",
+    "text": "Er liegt in den Nomaden-Anhöhen, auf {0} m Höhe."
+  },
+  "admin/find-kindlewastes": {
+    "en": "It is in the Kindlewastes, {0} m up.",
+    "text": "Er liegt im Ödland, auf {0} m Höhe."
+  },
+  "admin/find-summits": {
+    "en": "It is in the Albaneve Summits, {0} m up.",
+    "text": "Er liegt bei den Albapracht-Gipfeln, auf {0} m Höhe."
+  },
+  "admin/find-veilwater": {
+    "en": "It is in the Veilwater Basin, {0} m up.",
+    "text": "Er liegt im Wogschimmer-Grund, auf {0} m Höhe."
+  },
+  "admin/find-blackmire": {
+    "en": "It is in the Blackmire, {0} m up.",
+    "text": "Er liegt im Schwarzmoor, auf {0} m Höhe."
+  },
+  "admin/find-cradle": {
+    "en": "It is in Cinder's Cradle, {0} m up.",
+    "text": "Er liegt im Glimmkessel, auf {0} m Höhe."
+  },
+  "admin/find-height": {
+    "en": "It is {0} m up.",
+    "text": "Er liegt auf {0} m Höhe."
+  },
+  "admin/find-on-map": {
+    "en": "It is marked on your map.",
+    "text": "Er ist auf deiner Karte markiert."
+  },
+  "admin/find-on-compass": {
+    "en": "It is marked on your compass.",
+    "text": "Er ist auf deinem Kompass markiert."
+  },
+  "admin/find-mark": {
+    "en": "{0}: wild home",
+    "text": "{0}: Platz in der Wildnis"
+  },
+  "admin/find-nowhere": {
+    "en": "{0}: none lives in the wild of this world.",
+    "text": "{0}: Diese Welt hat dafür keinen Platz in der Wildnis."
+  },
+  "admin/find-back-tomorrow": {
+    "en": "{0}: none is at home today. The first one is back tomorrow.",
+    "text": "{0}: Heute ist keiner der Plätze besetzt. Der erste ist morgen wieder besetzt."
+  },
+  "admin/find-back": {
+    "en": "{0}: none is at home now. The first one is back in {1} days.",
+    "text": "{0}: Gerade ist keiner der Plätze besetzt. Der erste ist in {1} Tagen wieder besetzt."
+  },
+  "admin/find-gaps": {
+    "en": "Some ground didn't load, so a nearer one may have been missed. Ask again later.",
+    "text": "Ein Teil des Geländes wurde nicht geladen, ein näherer Platz könnte fehlen. Frag später noch einmal."
+  },
+  "admin/find-failed": {
+    "en": "Something went wrong while looking. Kiln's log says what.",
+    "text": "Bei der Suche ist etwas schiefgegangen. Kilns Protokoll sagt, was."
+  },
+  "admin/find-known-near": {
+    "en": "{0}: the nearest home known so far is {1} m {2} of you.",
+    "text": "{0}: Der nächste bisher bekannte Platz liegt {1} m {2} von dir."
+  },
+  "admin/find-known-far": {
+    "en": "{0}: the nearest home known so far is {1}.{2} km {3} of you.",
+    "text": "{0}: Der nächste bisher bekannte Platz liegt {1},{2} km {3} von dir."
+  },
+  "admin/find-still": {
+    "en": "Still looking for a nearer one. This can take a few minutes.",
+    "text": "Ein näherer wird noch gesucht. Das kann ein paar Minuten dauern."
+  },
+  "admin/find-stays": {
+    "en": "{0}: no nearer one was found.",
+    "text": "{0}: Es wurde kein näherer Platz gefunden."
+  },
+  "admin/find-dragon": {
+    "en": "A dragon has no home. It comes by itself to players who spend time under open sky close to the Shroud. While one is here, /horse dragon where says so.",
+    "text": "Ein Drache hat kein Zuhause. Er kommt von selbst zu Spielern, die sich unter freiem Himmel nahe am Miasma aufhalten. Solange einer da ist, sagt das /horse dragon where."
+  },
+  "admin/lean-none": {
+    "en": "Get on a horse that can fly first.",
+    "text": "Steig erst auf ein Pferd, das fliegen kann."
+  },
+  "admin/lean-on": {
+    "en": "Quick lean is on: your horse leans on your screen as soon as you steer. /horse lean switches it off.",
+    "text": "Schnelles Neigen ist an: Dein Pferd neigt sich auf deinem Bildschirm, sobald du lenkst. /horse lean schaltet es aus."
+  },
+  "admin/lean-off": {
+    "en": "Quick lean is off: your horse leans as before. /horse lean switches it on.",
+    "text": "Schnelles Neigen ist aus: Dein Pferd neigt sich wie bisher. /horse lean schaltet es ein."
+  },
+  "admin/lean-cant": {
+    "en": "This version of Kiln can't do that.",
+    "text": "Diese Version von Kiln kann das nicht."
+  },
+  "admin/dragon-none": {
+    "en": "There are no dragons in this world. Kiln's log says why.",
+    "text": "In dieser Welt gibt es keine Drachen. Warum, steht in Kilns Protokoll."
+  },
+  "admin/dragon-comes": {
+    "en": "A dragon comes for a creature of the Shroud near you. Look up.",
+    "text": "Ein Drache kommt und jagt eine Kreatur des Miasmas in deiner Nähe. Schau nach oben."
+  },
+  "admin/dragon-hunts-you": {
+    "en": "A dragon comes for you. Look up.",
+    "text": "Ein Drache kommt und jagt dich. Schau nach oben."
+  },
+  "admin/dragon-stands": {
+    "en": "A dragon circles {0} m above you, {1} m to the side. Look up. /horse dragon end sends it away.",
+    "text": "Ein Drache kreist {0} m über dir, {1} m zur Seite. Schau nach oben. /horse dragon end schickt ihn weg."
+  },
+  "admin/dragon-there": {
+    "en": "A dragon is here already. /horse dragon end sends it away.",
+    "text": "Ein Drache ist schon hier. /horse dragon end schickt ihn weg."
+  },
+  "admin/dragon-ridden": {
+    "en": "Somebody has the dragon in hand right now. Wait until that is over.",
+    "text": "Gerade hat jemand den Drachen in der Hand. Warte, bis das vorbei ist."
+  },
+  "admin/dragon-not-there": {
+    "en": "No dragon is here.",
+    "text": "Hier ist kein Drache."
+  },
+  "admin/dragon-leaves": {
+    "en": "The dragon flies away. The same command again takes it away at once.",
+    "text": "Der Drache fliegt weg. Derselbe Befehl noch einmal nimmt ihn sofort weg."
+  },
+  "admin/dragon-gone": {
+    "en": "The dragon is gone.",
+    "text": "Der Drache ist weg."
+  },
+  "admin/dragon-falls": {
+    "en": "That was its last blow. The dragon falls.",
+    "text": "Das war der letzte Schlag. Der Drache fällt."
+  },
+  "admin/dragon-no-prey": {
+    "en": "No creature of the Shroud stands under open sky within {0} m of you and at least {1} m away from every player. Go nearer to one and try again.",
+    "text": "Keine Kreatur des Miasmas steht unter freiem Himmel höchstens {0} m von dir und mindestens {1} m von jedem Spieler entfernt. Geh näher an eine heran und versuch es noch einmal."
+  },
+  "admin/dragon-not-setting": {
+    "en": "Wild dragons are off on this server.",
+    "text": "Wilde Drachen sind auf diesem Server deaktiviert."
+  },
+  "admin/dragon-not-level": {
+    "en": "You are below level {0}. Dragons leave you alone, and their fire does nothing to you.",
+    "text": "Du bist unter Stufe {0}. Drachen lassen dich in Ruhe, und ihr Feuer tut dir nichts."
+  },
+  "admin/dragon-not-spawn": {
+    "en": "New characters begin near here. Go at least {1} m away from that place: closer to it, dragons leave everybody alone.",
+    "text": "Hier in der Nähe beginnen neue Figuren. Geh mindestens {1} m von dort weg: Näher daran lassen Drachen jeden in Ruhe."
+  },
+  "admin/dragon-not-base": {
+    "en": "You are at a base. Dragons leave everybody alone there.",
+    "text": "Du bist an einer Basis. Dort lassen Drachen jeden in Ruhe."
+  },
+  "admin/dragon-not-roof": {
+    "en": "There is a roof over you. Go out into the open.",
+    "text": "Über dir ist ein Dach. Geh ins Freie."
+  },
+  "admin/dragon-not-flying": {
+    "en": "You are in the air. Dragons go for players on the ground.",
+    "text": "Du bist in der Luft. Drachen jagen Spieler am Boden."
+  },
+  "admin/dragon-not-hurt": {
+    "en": "You are hurt. Dragons leave players alone who have less than {2} % of their health.",
+    "text": "Du bist verletzt. Drachen lassen Spieler in Ruhe, die weniger als {2} % ihrer Gesundheit haben."
+  },
+  "admin/dragon-here": {
+    "en": "Dragon {0}: here, with {1} % of its health.",
+    "text": "Drache {0}: hier, mit {1} % seiner Gesundheit."
+  },
+  "admin/dragon-away": {
+    "en": "Dragon {0}: {2} km from you, with {1} % of its health.",
+    "text": "Drache {0}: {2} km von dir, mit {1} % seiner Gesundheit."
+  },
+  "admin/dragon-dead": {
+    "en": "Dragon {0}: dead. Another one comes after {1} more hours of play.",
+    "text": "Drache {0}: tot. Nach {1} weiteren Spielstunden kommt ein anderer."
+  },
+  "admin/dragon-off": {
+    "en": "No dragon comes by itself: Wild Dragons is Off in the settings.",
+    "text": "Von selbst kommt kein Drache: Die Einstellung „Wild Dragons“ steht auf Off."
+  },
+  "admin/dragon-wait-here": {
+    "en": "You have waited {0} of {1} hours for a dragon. Here the time counts.",
+    "text": "Du hast {0} von {1} Stunden auf einen Drachen gewartet. Hier zählt die Zeit."
+  },
+  "admin/dragon-wait-not-here": {
+    "en": "You have waited {0} of {1} hours for a dragon. Here the time doesn't count: only under open sky, near the Shroud and away from bases.",
+    "text": "Du hast {0} von {1} Stunden auf einen Drachen gewartet. Hier zählt die Zeit nicht: nur unter freiem Himmel, nahe am Miasma und abseits von Basen."
+  },
+  "air/no-room": {
+    "en": "There is no room to land here.",
+    "text": "Hier ist kein Platz zum Landen."
+  },
+  "air/not-here": {
+    "en": "You can't land here.",
+    "text": "Hier kannst du nicht landen."
+  },
+  "air/winded": {
+    "en": "Your pegasus is out of breath.",
+    "text": "Dein Pegasus ist außer Atem."
+  },
+  "dragon-ride/comes": {
+    "en": "A dragon is coming. As soon as it is over you, you sit on its back. Get ready!",
+    "text": "Ein Drache kommt. Sobald er über dir ist, sitzt du auf seinem Rücken. Mach dich bereit!"
+  },
+  "dragon-ride/needs-kiln": {
+    "en": "This server can't put anyone on a dragon right now. Kiln's log may say why.",
+    "text": "Dieser Server kann gerade niemanden auf einen Drachen setzen. Kilns Protokoll sagt vielleicht, warum."
+  },
+  "dragon-ride/needs-mod": {
+    "en": "You need Riders of Embervale in your game to ride a dragon.",
+    "text": "Du brauchst Riders of Embervale in deinem Spiel, um auf einem Drachen zu reiten."
+  },
+  "dragon-ride/none-came": {
+    "en": "No dragon came near enough. Try again in a moment.",
+    "text": "Kein Drache kam nah genug. Versuch es gleich noch einmal."
+  },
+  "dragon-ride/no-seat": {
+    "en": "You couldn't get a hold on the dragon. You are back where you were.",
+    "text": "Du hast am Drachen keinen Halt gefunden. Du bist wieder da, wo du warst."
+  },
+  "dragon-ride/thrown": {
+    "en": "It threw you off! Open your glider.",
+    "text": "Er hat dich abgeworfen! Öffne deinen Gleiter."
+  },
+  "dragon-ride/tamed": {
+    "en": "You have tamed it, but you already have a dragon. This one flies back into the wild.",
+    "text": "Du hast ihn gezähmt, aber du hast schon einen Drachen. Dieser fliegt in die Wildnis zurück."
+  },
+  "dragon-ride/stopped": {
+    "en": "The ride is over.",
+    "text": "Der Ritt ist vorbei."
+  },
+  "dragon-ride/strength": {
+    "en": "The dragon's strength",
+    "text": "Kraft des Drachen"
+  },
+  "dragon-ride/key": {
+    "en": "Keys for taming a dragon",
+    "text": "Tasten beim Zähmen eines Drachen"
+  },
+  "dragon-ride/roll-left": {
+    "en": "Roll left",
+    "text": "Rolle links"
+  },
+  "dragon-ride/roll-right": {
+    "en": "Roll right",
+    "text": "Rolle rechts"
+  },
+  "dragon-ride/rein": {
+    "en": "Hold it back",
+    "text": "Zurückhalten"
+  },
+  "dragon-ride/spur": {
+    "en": "Drive it on",
+    "text": "Antreiben"
+  },
+  "dragon-ride/beat": {
+    "en": "Beat of the wings",
+    "text": "Flügelschlag"
+  },
+  "dragon-ride/hold": {
+    "en": "Hold on",
+    "text": "Festhalten"
+  },
+  "dragon-ride/yours": {
+    "en": "It is yours.",
+    "text": "Er gehört dir."
+  },
+  "film/skip": {
+    "en": "Hold to skip",
+    "text": "Halten zum Überspringen"
+  },
+  "dragon-ride/let-go": {
+    "en": "Let go",
+    "text": "Loslassen"
+  },
+  "dragon-hunt/already": {
+    "en": "A trap stands already. /horse dragon end takes it away.",
+    "text": "Es steht schon eine Falle. /horse dragon end räumt sie weg."
+  },
+  "dragon-hunt/looks": {
+    "en": "Looking for a place for the trap. Stay where you are!",
+    "text": "Ein Platz für die Falle wird gesucht. Bleib, wo du bist!"
+  },
+  "dragon-hunt/walked-off": {
+    "en": "You have walked away. No trap was laid.",
+    "text": "Du bist weggegangen. Es wurde keine Falle aufgestellt."
+  },
+  "dragon-hunt/somebody-else": {
+    "en": "Somebody else is laying a trap now.",
+    "text": "Jemand anders stellt jetzt eine Falle auf."
+  },
+  "dragon-hunt/stands": {
+    "en": "The trap stands. As soon as a dragon has smelled the bait, hide!",
+    "text": "Die Falle steht. Sobald ein Drache den Köder gerochen hat: versteck dich!"
+  },
+  "dragon-hunt/uneven": {
+    "en": "The ground is too uneven here. A trap needs a flat place, {0} m across.",
+    "text": "Hier ist der Boden zu uneben. Eine Falle braucht einen flachen Platz von {0} m."
+  },
+  "dragon-hunt/blocked": {
+    "en": "Too many trees, rocks or walls here. Look for a clearing about {0} m wide.",
+    "text": "Zu viele Bäume, Felsen oder Mauern hier. Such eine Lichtung, die etwa {0} m breit ist."
+  },
+  "dragon-hunt/at-base": {
+    "en": "Dragons don't come to a base. Go at least {0} m away from it.",
+    "text": "Zu einer Basis kommen keine Drachen. Geh mindestens {0} m weit weg."
+  },
+  "dragon-hunt/deadly-shroud": {
+    "en": "The Shroud here is deadly. Set the trap up where you can stay alive.",
+    "text": "Hier ist das Miasma tödlich. Stell die Falle dort auf, wo du überleben kannst."
+  },
+  "dragon-hunt/cant-build": {
+    "en": "This server can't put up a trap right now. Kiln's log may say why.",
+    "text": "Dieser Server kann gerade keine Falle aufstellen. Kilns Protokoll sagt vielleicht, warum."
+  },
+  "dragon-hunt/not-here": {
+    "en": "The trap can't be put up here. Kiln's log says why.",
+    "text": "Die Falle lässt sich hier nicht aufstellen. Warum, steht in Kilns Log."
+  },
+  "dragon-hunt/fell-early": {
+    "en": "The net fell before the dragon was there. That was that.",
+    "text": "Das Netz ist gefallen, bevor der Drache da war. Das war's."
+  },
+  "dragon-hunt/stopped": {
+    "en": "The dragon fight is over.",
+    "text": "Der Drachenkampf ist vorbei."
+  },
+  "dragon-hunt/next-none": {
+    "en": "No dragon is at a trap now. /horse dragon trap brings one.",
+    "text": "Gerade ist kein Drache an einer Falle. /horse dragon trap holt einen."
+  },
+  "dragon-hunt/next-wait": {
+    "en": "Not now. Wait until it stands on the ground and fights.",
+    "text": "Jetzt nicht. Warte, bis er am Boden steht und kämpft."
+  },
+  "dragon-hunt/next-net": {
+    "en": "The net falls.",
+    "text": "Das Netz fällt."
+  },
+  "dragon-hunt/next-bursts": {
+    "en": "The net bursts in a moment.",
+    "text": "Das Netz reißt gleich."
+  },
+  "dragon-hunt/next-air": {
+    "en": "It takes to the air in a moment, if there is room for it.",
+    "text": "Er steigt gleich in die Luft, wenn dort Platz ist."
+  },
+  "dragon-hunt/next-beaten": {
+    "en": "It is beaten.",
+    "text": "Er ist besiegt."
+  },
+  "dragon-hunt/do-list": {
+    "en": "Name one, as in /horse dragon do slam. There are:",
+    "text": "Nenne einen, etwa /horse dragon do slam. Es gibt:"
+  },
+  "dragon-hunt/do-begins": {
+    "en": "It begins: {0}.",
+    "text": "Er beginnt: {0}."
+  },
+  "dragon-hunt/do-next": {
+    "en": "Next comes: {0}, when it is done with what it does now.",
+    "text": "Gleich kommt: {0}, sobald er mit dem fertig ist, was er gerade tut."
+  },
+  "dragon-hunt/do-takesoff": {
+    "en": "It takes off for: {0}.",
+    "text": "Er hebt ab für: {0}."
+  },
+  "dragon-hunt/do-notyet": {
+    "en": "Not now. Wait until it stands on the ground and fights.",
+    "text": "Jetzt nicht. Warte, bis er am Boden steht und kämpft."
+  },
+  "dragon-hunt/do-undernet": {
+    "en": "Not under the net: {0} needs room. /horse dragon next gets it out.",
+    "text": "Nicht unter dem Netz: {0} braucht Platz. /horse dragon next holt ihn heraus."
+  },
+  "dragon-hunt/do-onlynet": {
+    "en": "Only under the net: {0}.",
+    "text": "Nur unter dem Netz: {0}."
+  },
+  "dragon-hunt/do-noroom": {
+    "en": "There is no room here for: {0}.",
+    "text": "Hier ist kein Platz für: {0}."
+  },
+  "dragon-hunt/do-inair": {
+    "en": "It is in the air, and this is given on the ground: {0}.",
+    "text": "Er ist in der Luft, und das macht er nur am Boden: {0}."
+  },
+  "dragon-hunt/do-down": {
+    "en": "It is down. Not now: {0}.",
+    "text": "Er liegt am Boden. Jetzt nicht: {0}."
+  },
+  "dragon-hunt/do-nobody": {
+    "en": "There is nobody it could do this to: {0}.",
+    "text": "Es ist niemand da, den das treffen könnte: {0}."
+  },
+  "dragon-hunt/do-it": {
+    "en": "what you asked for",
+    "text": "das Gewünschte"
+  },
+  "dragon-blow/bite": {
+    "en": "Bite",
+    "text": "Biss"
+  },
+  "dragon-blow/wingleft": {
+    "en": "Wing blow, left",
+    "text": "Flügelschlag links"
+  },
+  "dragon-blow/wingright": {
+    "en": "Wing blow, right",
+    "text": "Flügelschlag rechts"
+  },
+  "dragon-blow/fire": {
+    "en": "Fire sweep",
+    "text": "Feuerschwenk"
+  },
+  "dragon-blow/fireback": {
+    "en": "Fire sweep, the other way",
+    "text": "Feuerschwenk andersherum"
+  },
+  "dragon-blow/drops": {
+    "en": "Drop with the breast",
+    "text": "Fallenlassen mit der Brust"
+  },
+  "dragon-blow/snaps": {
+    "en": "Snap under the neck",
+    "text": "Schnappen unter dem Hals"
+  },
+  "dragon-blow/lunge": {
+    "en": "Lunge",
+    "text": "Vorstoß"
+  },
+  "dragon-blow/leap": {
+    "en": "Leap",
+    "text": "Sprung"
+  },
+  "dragon-blow/swipeleft": {
+    "en": "Wing swipe, left",
+    "text": "Flügelfeger links"
+  },
+  "dragon-blow/swiperight": {
+    "en": "Wing swipe, right",
+    "text": "Flügelfeger rechts"
+  },
+  "dragon-blow/kickleft": {
+    "en": "Kick, left",
+    "text": "Tritt links"
+  },
+  "dragon-blow/kickright": {
+    "en": "Kick, right",
+    "text": "Tritt rechts"
+  },
+  "dragon-blow/lashleft": {
+    "en": "Tail lash, left",
+    "text": "Schwanzhieb links"
+  },
+  "dragon-blow/lashright": {
+    "en": "Tail lash, right",
+    "text": "Schwanzhieb rechts"
+  },
+  "dragon-blow/spit": {
+    "en": "Spat fire",
+    "text": "Feuerspucken"
+  },
+  "dragon-blow/biteleft": {
+    "en": "Side bite, left",
+    "text": "Biss zur Seite, links"
+  },
+  "dragon-blow/biteright": {
+    "en": "Side bite, right",
+    "text": "Biss zur Seite, rechts"
+  },
+  "dragon-blow/clawleft": {
+    "en": "Claw, left",
+    "text": "Krallenhieb links"
+  },
+  "dragon-blow/clawright": {
+    "en": "Claw, right",
+    "text": "Krallenhieb rechts"
+  },
+  "dragon-blow/slam": {
+    "en": "Slam with both claws",
+    "text": "Schlag mit beiden Pranken"
+  },
+  "dragon-blow/belly": {
+    "en": "Fire and belly drop",
+    "text": "Feuer und Bauchlandung"
+  },
+  "dragon-blow/rains": {
+    "en": "Rain of fire",
+    "text": "Feuerregen"
+  },
+  "dragon-blow/line": {
+    "en": "Line of fire",
+    "text": "Feuerlinie"
+  },
+  "dragon-blow/swipeboth": {
+    "en": "Swipe with both wings",
+    "text": "Feger mit beiden Flügeln"
+  },
+  "dragon-blow/gust": {
+    "en": "Gust of wind",
+    "text": "Windstoß"
+  },
+  "dragon-blow/snapup": {
+    "en": "Snap upwards",
+    "text": "Biss nach oben"
+  },
+  "dragon-blow/tailslap": {
+    "en": "Tail slap under the net",
+    "text": "Schwanzschlag unter dem Netz"
+  },
+  "dragon-act/strip": {
+    "en": "From the air: a strip of fire",
+    "text": "Aus der Luft: eine Feuerschneise"
+  },
+  "dragon-act/rains": {
+    "en": "From the air: rain of fire",
+    "text": "Aus der Luft: Feuerregen"
+  },
+  "dragon-act/storm": {
+    "en": "From the air: storm of the wings",
+    "text": "Aus der Luft: Sturm der Flügel"
+  },
+  "dragon-act/dive": {
+    "en": "From the air: dive",
+    "text": "Aus der Luft: Sturzflug"
+  },
+  "dragon-act/down": {
+    "en": "From the air: hard landing",
+    "text": "Aus der Luft: harte Landung"
+  },
+  "dragon-hunt/comes": {
+    "en": "A dragon has smelled the bait. Hide, and keep still!",
+    "text": "Ein Drache hat den Köder gerochen. Versteck dich und bleib still!"
+  },
+  "dragon-hunt/listens": {
+    "en": "It eats, and it listens. Sneak, and hit one of the two glowing cores: then the net flies.",
+    "text": "Er frisst und lauscht. Schleich dich an und triff einen der beiden glühenden Kerne: Dann fliegt das Netz."
+  },
+  "dragon-hunt/heard-you": {
+    "en": "It has heard you!",
+    "text": "Er hat dich gehört!"
+  },
+  "dragon-hunt/hunts": {
+    "en": "It is hunting you! Leap aside when it bites!",
+    "text": "Er hat es auf dich abgesehen! Spring zur Seite, wenn er zubeißt!"
+  },
+  "dragon-hunt/net-holds": {
+    "en": "The net holds it. Wear it down before the net bursts!",
+    "text": "Das Netz hält ihn. Mach ihn müde, bevor es reißt!"
+  },
+  "dragon-boss/name": {
+    "en": "Dragon",
+    "text": "Drache"
+  },
+  "dragon-boss/netted": {
+    "en": "Caught in the net",
+    "text": "Im Netz gefangen"
+  },
+  "dragon-boss/loose": {
+    "en": "Broken loose",
+    "text": "Losgerissen"
+  },
+  "dragon-boss/air": {
+    "en": "In the air",
+    "text": "In der Luft"
+  },
+  "dragon-boss/down": {
+    "en": "On the ground",
+    "text": "Am Boden"
+  },
+  "dragon-boss/rage": {
+    "en": "Raging",
+    "text": "Rasend"
+  },
+  "dragon-boss/dazed": {
+    "en": "Dazed",
+    "text": "Benommen"
+  },
+  "dragon-hunt/dazed": {
+    "en": "It lies there, dazed. Not for long!",
+    "text": "Er liegt benommen da. Nicht lange!"
+  },
+  "dragon-hunt/closer": {
+    "en": "Go up to its shoulders: that is where one sits.",
+    "text": "Geh an seine Schultern: Dort sitzt man auf."
+  },
+  "dragon-hunt/torn-loose": {
+    "en": "The net has burst!",
+    "text": "Das Netz ist gerissen!"
+  },
+  "dragon-hunt/came-to": {
+    "en": "It has come to again!",
+    "text": "Er ist wieder zu sich gekommen!"
+  },
+  "dragon-hunt/cant-be-killed": {
+    "en": "Dragons can't be killed in this world.",
+    "text": "In dieser Welt kann man Drachen nicht töten."
+  },
+  "dragon-hunt/flew": {
+    "en": "The dragon has flown away.",
+    "text": "Der Drache ist davongeflogen."
+  },
+  "trap/looks": {
+    "en": "Looking at the ground there…",
+    "text": "Der Boden dort wird angesehen …"
+  },
+  "trap/fits": {
+    "en": "The trap can stand here.",
+    "text": "Hier kann die Falle stehen."
+  },
+  "trap/keys": {
+    "en": "Attack: set it up · Block: turn it",
+    "text": "Angreifen: aufstellen · Blocken: drehen"
+  },
+  "trap/too-far": {
+    "en": "Too far away. Go closer.",
+    "text": "Zu weit weg. Geh näher heran."
+  },
+  "trap/no-sky": {
+    "en": "A dragon must be able to come down on the bait: the trap needs open sky.",
+    "text": "Ein Drache muss auf den Köder herabstoßen können: Die Falle braucht freien Himmel."
+  },
+  "trap/deadly-shroud": {
+    "en": "The Shroud is deadly {0}. Set the trap up farther away from there.",
+    "text": "{0} ist das Miasma tödlich. Stell die Falle weiter weg davon auf."
+  },
+  "trap/too-high": {
+    "en": "Too uneven: the ground is {0} m higher {1}.",
+    "text": "Zu uneben: Der Boden liegt {1} {0} m höher."
+  },
+  "trap/too-low": {
+    "en": "Too uneven: the ground is {0} m lower {1}.",
+    "text": "Zu uneben: Der Boden liegt {1} {0} m tiefer."
+  },
+  "trap/in-the-way": {
+    "en": "{0} is in the way, {1}.",
+    "text": "{0} ist im Weg, {1}."
+  },
+  "trap/and-more": {
+    "en": "And {0} more.",
+    "text": "Und noch {0} weitere."
+  },
+  "trap/land": {
+    "en": "The dragon would hit the hillside or a wall, {0}.",
+    "text": "Der Drache würde gegen den Hang oder eine Mauer stoßen, {0}."
+  },
+  "trap/ahead": {
+    "en": "{0} m ahead of you",
+    "text": "{0} m vor dir"
+  },
+  "trap/behind": {
+    "en": "{0} m behind you",
+    "text": "{0} m hinter dir"
+  },
+  "trap/left": {
+    "en": "{0} m to your left",
+    "text": "{0} m links von dir"
+  },
+  "trap/right": {
+    "en": "{0} m to your right",
+    "text": "{0} m rechts von dir"
+  },
+  "trap/thing": {
+    "en": "Something",
+    "text": "Etwas"
+  },
+  "trap/thing-tree": {
+    "en": "A tree",
+    "text": "Ein Baum"
+  },
+  "trap/thing-bush": {
+    "en": "A bush",
+    "text": "Ein Busch"
+  },
+  "trap/thing-rock": {
+    "en": "A rock",
+    "text": "Ein Felsen"
+  },
+  "trap/thing-ruin": {
+    "en": "A wall",
+    "text": "Eine Mauer"
+  },
+  "trap/near-trap": {
+    "en": "Another trap stands {0} m from here. Stay {1} m away from it.",
+    "text": "{0} m von hier steht schon eine Falle. Halte {1} m Abstand von ihr."
+  },
+  "trap/yours-stands": {
+    "en": "Your trap still stands, {0} m {1} of here. Take that one down first.",
+    "text": "Deine Falle steht noch, {0} m {1} von hier. Bau sie erst ab."
+  },
+  "trap/one-each": {
+    "en": "Your trap still stands. Take that one down first.",
+    "text": "Deine Falle steht noch. Bau sie erst ab."
+  },
+  "trap/north": {
+    "en": "north",
+    "text": "nördlich"
+  },
+  "trap/north-east": {
+    "en": "north-east",
+    "text": "nordöstlich"
+  },
+  "trap/east": {
+    "en": "east",
+    "text": "östlich"
+  },
+  "trap/south-east": {
+    "en": "south-east",
+    "text": "südöstlich"
+  },
+  "trap/south": {
+    "en": "south",
+    "text": "südlich"
+  },
+  "trap/south-west": {
+    "en": "south-west",
+    "text": "südwestlich"
+  },
+  "trap/west": {
+    "en": "west",
+    "text": "westlich"
+  },
+  "trap/north-west": {
+    "en": "north-west",
+    "text": "nordwestlich"
+  },
+  "trap/said": {
+    "en": "No trap here. {0}",
+    "text": "Hier geht keine Falle. {0}"
+  },
+  "trap/stands": {
+    "en": "The trap is set. Stay near, but out of sight: sooner or later a dragon smells the bait.",
+    "text": "Die Falle ist gestellt. Bleib in der Nähe, aber außer Sicht: Früher oder später riecht ein Drache den Köder."
+  },
+  "trap/none-comes": {
+    "en": "The bait is out, but no dragon is about just now. The trap stays set.",
+    "text": "Der Köder liegt aus, aber gerade ist kein Drache unterwegs. Die Falle bleibt gestellt."
+  },
+  "trap/base-now": {
+    "en": "There is a base less than {0} m from the trap now. No dragon comes there: take the trap down.",
+    "text": "Weniger als {0} m neben der Falle ist jetzt eine Basis. Dorthin kommt kein Drache: Bau die Falle ab."
+  },
+  "trap/fell": {
+    "en": "The net has fallen, and no dragon was in it. Take the trap down and set it up again.",
+    "text": "Das Netz ist gefallen, und kein Drache war darin. Bau die Falle ab und stell sie neu auf."
+  },
+  "trap/take-down": {
+    "en": "Take the trap down",
+    "text": "Falle abbauen"
+  },
+  "trap/taken-down": {
+    "en": "You have taken the trap down and have it back.",
+    "text": "Du hast die Falle abgebaut und wieder bei dir."
+  },
+  "trap/not-yours": {
+    "en": "This trap is somebody else's, and they are here.",
+    "text": "Diese Falle gehört jemand anderem, und der ist gerade im Spiel."
+  },
+  "trap/cant-stand": {
+    "en": "Your trap can't be put up where it stood. You get it back.",
+    "text": "Deine Falle lässt sich dort nicht mehr aufstellen. Du bekommst sie zurück."
+  },
+  "key/interact": {
+    "en": "Interact button",
+    "text": "Interagieren-Taste"
+  },
+  "key/sneak-only": {
+    "en": "Sneak button",
+    "text": "Schleichen-Taste"
+  },
+  "prompt/climb-on": {
+    "en": "Climb on",
+    "text": "Aufsteigen"
+  },
+  "prompt/finish-it": {
+    "en": "Finish it",
+    "text": "Den Rest geben"
+  },
+  "prompt/harpoon": {
+    "en": "Take the harpoon",
+    "text": "An die Harpune"
+  },
+  "harpoon/sign": {
+    "en": "Harpoon",
+    "text": "Harpune"
+  },
+  "harpoon/shoot": {
+    "en": "Shoot",
+    "text": "Schießen"
+  },
+  "harpoon/let-go": {
+    "en": "Let go",
+    "text": "Loslassen"
+  },
+  "harpoon/out-of-reach": {
+    "en": "Too far: {0} m",
+    "text": "Zu weit: {0} m"
+  },
+  "harpoon/hit": {
+    "en": "Hit! The chain holds the dragon.",
+    "text": "Treffer! Die Kette hält den Drachen."
+  },
+  "harpoon/too-far": {
+    "en": "Too far: {0} m. The chain reaches {1} m.",
+    "text": "Zu weit: {0} m. Die Kette reicht {1} m."
+  },
+  "harpoon/missed-by": {
+    "en": "Missed by {0} m",
+    "text": "{0} m vorbei"
+  },
+  "harpoon/missed": {
+    "en": "Missed",
+    "text": "Vorbei"
+  },
+  "harpoon/blocked": {
+    "en": "Something was in the way",
+    "text": "Da war etwas im Weg"
+  },
+  "harpoon/glanced": {
+    "en": "It bounced off the dragon",
+    "text": "Vom Drachen abgeprallt"
+  },
+  "harpoon/too-late": {
+    "en": "Too late to shoot",
+    "text": "Zu spät zum Schießen"
+  },
+  "dragon-hunt/down": {
+    "en": "The dragon is down",
+    "text": "Der Drache liegt am Boden"
+  },
+  "dragon-hunt/comes-down": {
+    "en": "It's worn out too: it's coming down where the trap was!",
+    "text": "Er ist auch am Ende: Er kommt dort herunter, wo die Falle stand!"
+  },
+  "dragon-hunt/falls-here": {
+    "en": "Keep clear: it's coming down here!",
+    "text": "Abstand halten: Hier kommt er herunter!"
+  },
+  "dragon-hunt/down-again": {
+    "en": "It's down once more. This is your last chance!",
+    "text": "Er liegt noch einmal am Boden. Das ist deine letzte Chance!"
+  },
+  "dragon-hunt/down-last": {
+    "en": "Down once more: last chance!",
+    "text": "Noch einmal am Boden: letzte Chance!"
+  },
+  "dragon-hunt/too-far": {
+    "en": "Your fire does nothing to it from so far away. Fly closer!",
+    "text": "Von so weit weg tut ihm dein Feuer nichts. Flieg näher heran!"
+  },
+  "dragon-hunt/down-both": {
+    "en": "Climb on at its shoulders, or finish it at its head.",
+    "text": "Steig an den Schultern auf, oder gib ihm am Kopf den Rest."
+  },
+  "dragon-hunt/down-climb": {
+    "en": "Climb on at its shoulders.",
+    "text": "Steig an den Schultern auf."
+  },
+  "dragon-hunt/down-full": {
+    "en": "You already have a dragon. Set it free first to climb on.",
+    "text": "Lass erst deinen eigenen Drachen frei, um aufzusteigen."
+  },
+  "dragon-hunt/down-finish": {
+    "en": "You can finish this one at its head.",
+    "text": "Diesem hier kannst du am Kopf den Rest geben."
+  },
+  "dragon-hunt/have-one": {
+    "en": "You already have a dragon. You can fight this one, but not tame it.",
+    "text": "Du hast schon einen Drachen. Diesen hier kannst du bekämpfen, aber nicht zähmen."
+  },
+  "own-dragon/yours": {
+    "en": "It is yours now! It flies where you look. Hold your Block button to aim and gather its fire, and hold Attack as well to breathe it. Blow the War Horn to open your stable and call it.",
+    "text": "Er gehört jetzt dir! Er fliegt, wohin du schaust. Halte deine Blocktaste, um zu zielen und sein Feuer zu sammeln, und halte dazu die Angriffstaste, um es zu speien. Blas das Kriegshorn, um deinen Stall zu öffnen und ihn zu rufen."
+  },
+  "own-dragon/comes": {
+    "en": "Your dragon is coming. In a moment you sit on its back, high up. Get ready!",
+    "text": "Dein Drache kommt. Gleich sitzt du hoch oben auf seinem Rücken. Mach dich bereit!"
+  },
+  "own-dragon/out": {
+    "en": "Your dragon is out already. /horse dragon end sends it away.",
+    "text": "Dein Drache ist schon da. /horse dragon end schickt ihn weg."
+  },
+  "own-dragon/which": {
+    "en": "There is no such dragon. You can choose: {0}.",
+    "text": "So einen Drachen gibt es nicht. Zur Wahl stehen: {0}."
+  },
+  "own-dragon/sky-full": {
+    "en": "{0} tamed dragons are out already. Wait until one of them has gone.",
+    "text": "Es sind schon {0} gezähmte Drachen unterwegs. Warte, bis einer davon weg ist."
+  },
+  "own-dragon/cant-land": {
+    "en": "There is no room to land here. Fly on to open, even ground and press Sneak again.",
+    "text": "Hier ist kein Platz zum Landen. Flieg weiter zu offenem, ebenem Boden und drücke noch einmal Schleichen."
+  },
+  "own-dragon/deadly-shroud": {
+    "en": "The Shroud down there is deadly. Your dragon will not land in it: fly on to open ground.",
+    "text": "Das Miasma dort unten ist tödlich. Dein Drache landet nicht darin: Flieg weiter zu offenem Boden."
+  },
+  "own-dragon/leaves": {
+    "en": "Your dragon flies away. The same command again takes it away at once.",
+    "text": "Dein Drache fliegt weg. Noch einmal derselbe Befehl, und er ist sofort weg."
+  },
+  "own-dragon/name": {
+    "en": "Your dragon",
+    "text": "Dein Drache"
+  },
+  "own-dragon/keys": {
+    "en": "Keys for flying your dragon",
+    "text": "Tasten für den Flug auf deinem Drachen"
+  },
+  "own-dragon/fire": {
+    "en": "Hold to charge, both: fire",
+    "text": "Halten: laden, beide: Feuer"
+  },
+  "own-dragon/both": {
+    "en": "Hold {0} too: fire",
+    "text": "Dazu {0} halten: Feuer"
+  },
+  "own-dragon/fast": {
+    "en": "Faster",
+    "text": "Schneller"
+  },
+  "own-dragon/up": {
+    "en": "Up",
+    "text": "Hoch"
+  },
+  "own-dragon/still": {
+    "en": "Stand in the air",
+    "text": "In der Luft stehen"
+  },
+  "own-dragon/roll": {
+    "en": "Roll: press twice",
+    "text": "Rolle: zweimal drücken"
+  },
+  "own-dragon/off": {
+    "en": "Let go",
+    "text": "Loslassen"
+  },
+  "own-dragon/landing": {
+    "en": "Landing",
+    "text": "Landung"
+  },
+  "own-dragon/looks": {
+    "en": "Looking for a place to land",
+    "text": "Sucht einen Platz zum Landen"
+  },
+  "own-dragon/fly-on": {
+    "en": "Fly on",
+    "text": "Weiterfliegen"
+  },
+  "own-dragon/diving": {
+    "en": "Dive strike",
+    "text": "Sturzangriff"
+  },
+  "own-dragon/pull-out": {
+    "en": "Pull out",
+    "text": "Hochziehen"
+  },
+  "own-dragon/dive-no-breath": {
+    "en": "Not enough breath for a dive strike.",
+    "text": "Nicht genug Atem für einen Sturzangriff."
+  },
+  "own-dragon/dive-wait": {
+    "en": "Your dragon needs {0} s before another dive strike.",
+    "text": "Dein Drache braucht {0} s bis zum nächsten Sturzangriff."
+  },
+  "own-dragon/dive-no-room": {
+    "en": "No room to climb out here.",
+    "text": "Hier ist kein Platz zum Herausklettern."
+  },
+  "own-dragon/dive-shroud": {
+    "en": "The Shroud down there is deadly. Your dragon will not dive into it.",
+    "text": "Der Nebel dort unten ist tödlich. Dein Drache stürzt sich nicht hinein."
+  },
+  "own-dragon/coming": {
+    "en": "Your dragon is coming.",
+    "text": "Dein Drache kommt."
+  },
+  "own-dragon/no-room": {
+    "en": "Your dragon finds no room to land here. Go to open, even ground.",
+    "text": "Dein Drache findet hier keinen Platz zum Landen. Geh auf offenen, ebenen Boden."
+  },
+  "own-dragon/no-way": {
+    "en": "Your dragon finds no way through there. Look another way, or take off.",
+    "text": "Dein Drache findet dort keinen Weg. Schau in eine andere Richtung oder flieg los."
+  },
+  "own-dragon/gave-up": {
+    "en": "Your dragon found no room to land and flew home. Call it on open, even ground.",
+    "text": "Dein Drache hat keinen Platz zum Landen gefunden und ist heimgeflogen. Ruf ihn auf offenem, ebenem Boden."
+  },
+  "own-dragon/no-sky": {
+    "en": "Your dragon can only come where you are under open sky.",
+    "text": "Dein Drache kann nur unter freiem Himmel zu dir kommen."
+  },
+  "own-dragon/not-yours": {
+    "en": "This dragon lets only its owner on.",
+    "text": "Dieser Drache lässt nur seinen Besitzer aufsteigen."
+  },
+  "own-dragon/no-hold": {
+    "en": "You couldn't get on your dragon. Try again.",
+    "text": "Du bist nicht auf deinen Drachen gekommen. Versuch es noch einmal."
+  },
+  "own-dragon/full": {
+    "en": "You already have a dragon. Set it free first if you want another one.",
+    "text": "Du hast schon einen Drachen. Lass ihn zuerst frei, wenn du einen anderen willst."
+  },
+  "own-dragon/here": {
+    "en": "Your dragon is right here.",
+    "text": "Dein Drache ist gleich hier."
+  },
+  "own-dragon/flies-home": {
+    "en": "You were far away, so your dragon flew home. You can call it again from your stable.",
+    "text": "Du warst weit weg, darum ist dein Drache heimgeflogen. Du kannst ihn im Stall wieder rufen."
+  },
+  "own-dragon/home": {
+    "en": "Your dragon flies home.",
+    "text": "Dein Drache fliegt heim."
+  },
+  "own-dragon/not-out": {
+    "en": "Your dragon isn't out.",
+    "text": "Dein Drache ist nicht draußen."
+  },
+  "own-dragon/get-off-first": {
+    "en": "Get off your dragon first.",
+    "text": "Steig zuerst von deinem Drachen ab."
+  },
+  "own-dragon/free": {
+    "en": "Your dragon is free. It flies back into the wild.",
+    "text": "Dein Drache ist frei. Er fliegt in die Wildnis zurück."
+  },
+  "own-dragon/none": {
+    "en": "You don't have a dragon of your own.",
+    "text": "Du hast keinen eigenen Drachen."
+  },
+  "own-dragon/unread": {
+    "en": "Your dragon's saved data can't be read. Nothing in it was changed. The server's log says what is wrong.",
+    "text": "Die gespeicherten Daten deines Drachen sind nicht lesbar. Daran wurde nichts verändert. Was nicht stimmt, steht im Log des Servers."
+  },
+  "own-dragon/busy": {
+    "en": "Your dragon is still busy. Try again in a moment.",
+    "text": "Dein Drache ist noch beschäftigt. Versuch es gleich noch einmal."
+  },
+  "own-dragon/riding": {
+    "en": "You ride it",
+    "text": "Du reitest ihn"
+  },
+  "own-dragon/ride-help": {
+    "en": "It flies where you look. Faster: {0} · Up: {1} · Land: {2} · Aim: hold Block · Fire: hold Attack too",
+    "text": "Er fliegt, wohin du schaust. Schneller: {0} · Hoch: {1} · Landen: {2} · Zielen: Blocktaste halten · Feuer: dazu Angriffstaste halten"
+  },
+  "own-dragon/closer": {
+    "en": "Go closer to your dragon to get on.",
+    "text": "Geh näher an deinen Drachen heran, um aufzusteigen."
+  },
+  "own-dragon/neck": {
+    "en": "Go to your dragon's neck to get on.",
+    "text": "Geh zum Hals deines Drachen, um aufzusteigen."
+  },
+  "own-dragon/named": {
+    "en": "Your dragon is now called {0}.",
+    "text": "Dein Drache heißt jetzt {0}."
+  },
+  "own-dragon/unnamed": {
+    "en": "Your dragon has no name of its own now.",
+    "text": "Dein Drache hat keinen eigenen Namen mehr."
+  },
+  "own-dragon/free-note": {
+    "en": "It leaves for good and lives in the wild again. Press once more to set it free.",
+    "text": "Er geht für immer und lebt wieder in der Wildnis. Drück noch einmal, um ihn freizulassen."
+  },
+  "own-dragon/free-note-armor": {
+    "en": "It leaves for good and lives in the wild again. Its armor stays with you. Press once more to set it free.",
+    "text": "Er geht für immer und lebt wieder in der Wildnis. Seine Rüstung bleibt bei dir. Drück noch einmal, um ihn freizulassen."
+  },
+  "own-dragon/bare": {
+    "en": "It wears no armor.",
+    "text": "Er trägt keine Rüstung."
+  },
+  "own-dragon/armor-stays": {
+    "en": "{0} can't take off what it wears on this server.",
+    "text": "{0} kann auf diesem Server nicht ablegen, was er trägt."
+  },
+  "own-dragon/given": {
+    "en": "You have a dragon of your own now. Call it from your stable.",
+    "text": "Du hast jetzt einen eigenen Drachen. Ruf ihn im Stall."
+  },
+  "own-dragon/size": {
+    "en": "Tamed dragons are at {0} % of their size now.",
+    "text": "Gezähmte Drachen haben jetzt {0} % ihrer Größe."
+  },
+  "own-dragon/sizes": {
+    "en": "Say a size from {0} to {1}.",
+    "text": "Gib eine Größe von {0} bis {1} an."
+  },
+  "own-dragon/land": {
+    "en": "Land",
+    "text": "Landen"
+  },
+  "own-dragon/walk": {
+    "en": "Walk",
+    "text": "Gehen"
+  },
+  "own-dragon/turn": {
+    "en": "Turn around",
+    "text": "Umdrehen"
+  },
+  "own-dragon/fly": {
+    "en": "Fly up",
+    "text": "Losfliegen"
+  },
+  "own-dragon/get-off": {
+    "en": "Get off",
+    "text": "Absteigen"
+  },
+  "own-dragon/bite": {
+    "en": "Bite",
+    "text": "Beißen"
+  },
+  "own-dragon/swipe": {
+    "en": "Wing swipe",
+    "text": "Flügelschlag"
+  },
+  "own-dragon/slam": {
+    "en": "Slam",
+    "text": "Aufschlag"
+  },
+  "own-dragon/tail": {
+    "en": "Tail lash",
+    "text": "Schwanzhieb"
+  },
+  "own-dragon/gust": {
+    "en": "Gust",
+    "text": "Windstoß"
+  },
+  "key/attack": {
+    "en": "Attack button",
+    "text": "Angriffstaste"
+  },
+  "key/block": {
+    "en": "Block button",
+    "text": "Blocktaste"
+  },
+  "key/forward": {
+    "en": "Move Forward",
+    "text": "Vorwärts"
+  },
+  "key/side": {
+    "en": "Left or right",
+    "text": "Links oder rechts"
+  },
+  "any:ride/closer": {
+    "en": "Go closer.",
+    "text": "Geh näher heran."
+  },
+  "any:ride/ended-for-you": {
+    "en": "Something got you off your mount.",
+    "text": "Etwas hat dich von deinem Reittier geholt."
+  },
+  "any:ride/sent-home": {
+    "en": "Its owner sent it home.",
+    "text": "Das Reittier wurde nach Hause geschickt."
+  },
+  "any:ride/fallen": {
+    "en": "A fallen mount cannot carry you. Help it up first.",
+    "text": "Ein gestürztes Reittier kann dich nicht tragen. Hilf ihm zuerst auf."
+  },
+  "any:ride/needs-mod": {
+    "en": "You need Riders of Embervale in your game to ride.",
+    "text": "Du brauchst Riders of Embervale in deinem Spiel, um zu reiten."
+  },
+  "any:ride/not-yours": {
+    "en": "This mount belongs to someone else.",
+    "text": "Dieses Reittier gehört jemand anderem."
+  },
+  "any:ride/off": {
+    "en": "Riding does not work on this server right now.",
+    "text": "Reiten funktioniert auf diesem Server gerade nicht."
+  },
+  "any:ride/slipped": {
+    "en": "You slid off your mount.",
+    "text": "Du bist von deinem Reittier gerutscht."
+  },
+  "any:ride/taken": {
+    "en": "Someone is already riding it.",
+    "text": "Auf dem Reittier sitzt schon jemand."
+  },
+  "any:ride/down": {
+    "en": "You are off your mount.",
+    "text": "Du bist abgestiegen."
+  },
+  "any:ride/horse-fell": {
+    "en": "The mount fell under you.",
+    "text": "Das Reittier ist unter dir gestürzt."
+  },
+  "any:ride/sinking": {
+    "en": "Your mount is sinking!",
+    "text": "Dein Reittier versinkt!"
+  },
+  "any:hud/hurt": {
+    "en": "Hurt",
+    "text": "Verletzt"
+  },
+  "any:window/riding": {
+    "en": "You ride it",
+    "text": "Du reitest es"
+  },
+  "any:window/rested": {
+    "en": "Rested",
+    "text": "Ausgeruht"
+  },
+  "any:window/fights-later": {
+    "en": "It won't go after your enemies until it has been home once.",
+    "text": "Erst wenn es einmal zu Hause war, greift es deine Gegner an."
+  },
+  "any:window/downed-note": {
+    "en": "Stand beside your mount to help it up. Or let it rest: you can call it again in {0}.",
+    "text": "Stell dich neben dein Reittier, um ihm aufzuhelfen. Oder lass es ruhen: In {0} kannst du es wieder rufen."
+  },
+  "any:window/downed-rested-note": {
+    "en": "Stand beside your mount to help it up, or call it back to you.",
+    "text": "Stell dich neben dein Reittier, um ihm aufzuhelfen, oder ruf es zu dir zurück."
+  },
+  "any:window/resting-note": {
+    "en": "It has fallen. Help it up on open ground, or let it rest: you can call it again in {0}.",
+    "text": "Es ist gestürzt. Hilf ihm an einer freien Stelle auf oder lass es ruhen: In {0} kannst du es wieder rufen."
+  },
+  "any:window/resting-other-note": {
+    "en": "It has fallen and rests. You can call it in {0}.",
+    "text": "Es ist gestürzt und ruht sich aus. Du kannst es in {0} rufen."
+  },
+  "any:window/rested-note": {
+    "en": "It has rested after its fall. Call it back to you, or help it up on open ground.",
+    "text": "Es hat sich von seinem Sturz erholt. Ruf es zu dir zurück oder hilf ihm an einer freien Stelle auf."
+  },
+  "any:window/rested-other-note": {
+    "en": "It has rested after its fall. Call it to you.",
+    "text": "Es hat sich von seinem Sturz erholt. Ruf es zu dir."
+  },
+  "fox:wild/taken": {
+    "en": "It has someone else's boot. You can help them look for it.",
+    "text": "Er hat den Stiefel von jemand anderem. Du kannst beim Suchen helfen."
+  },
+  "wild/trusts-another": {
+    "en": "It trusts someone else now. Try another one.",
+    "text": "Das Tier vertraut schon jemand anderem. Versuch es bei einem anderen."
+  },
+  "leopard:wild/no-food": {
+    "en": "It eats raw meat. You have none with you.",
+    "text": "Er frisst rohes Fleisch. Du hast keins dabei."
+  },
+  "croc:wild/no-food": {
+    "en": "It eats raw meat. You have none with you.",
+    "text": "Es frisst rohes Fleisch. Du hast keins dabei."
+  },
+  "turtle:admin/also-called": {
+    "en": "tortoise",
+    "text": "Landschildkröte"
+  },
+  "croc:admin/also-called": {
+    "en": "alligator",
+    "text": "Alligator"
+  },
+  "croc:wild/threw": {
+    "en": "Your air ran out and the tar took you. Bring meat again once it is back. After a second time, not before tomorrow.",
+    "text": "Dir ging die Luft aus, und der Teer hat dich verschluckt. Bring wieder Fleisch, wenn es zurück ist. Beim zweiten Mal erst morgen."
+  },
+  "croc:wild/gone": {
+    "en": "It has slipped away from the bank. It will not show itself before tomorrow.",
+    "text": "Es ist vom Ufer weggeglitten. Vor morgen zeigt es sich nicht mehr."
+  },
+  "croc:wild/let-go": {
+    "en": "You let go of it. Bring meat again once it is back.",
+    "text": "Du hast es losgelassen. Bring wieder Fleisch, wenn es zurück ist."
+  },
+  "croc:wild/to-bank": {
+    "en": "Your air ran out: you have lost it. It takes you to the bank and shakes you off there.",
+    "text": "Dir ging die Luft aus: Du hast es verloren. Es bringt dich ans Ufer und schüttelt dich dort ab."
+  },
+  "croc:wild/shaken-off": {
+    "en": "It has shaken you off. Bring meat again once it is back. After a second time, not before tomorrow.",
+    "text": "Es hat dich abgeschüttelt. Bring wieder Fleisch, wenn es zurück ist. Beim zweiten Mal erst morgen."
+  },
+  "croc:admin/herd-no-water": {
+    "en": "There is no tar pool near you that it could live in. Go up to one with open ground beside it and try again.",
+    "text": "In deiner Nähe ist kein Teerbecken, in dem es leben könnte. Geh zu einem mit freiem Boden daneben und versuch es noch einmal."
+  },
+  "croc:admin/herd-water": {
+    "en": "It lies in a tar pool near you now. Go there on foot, and keep clear of its jaws.",
+    "text": "Es liegt jetzt in einem Teerbecken in deiner Nähe. Geh zu Fuß hin und bleib von seinem Maul weg."
+  },
+  "any:wild/no-food": {
+    "en": "You have nothing with you that this animal eats.",
+    "text": "Du hast kein Futter für dieses Tier dabei."
+  },
+  "any:wild/sated": {
+    "en": "It has eaten enough. Stay calmly beside it until it trusts you.",
+    "text": "Es ist satt. Bleib ruhig neben ihm stehen, bis es dir vertraut."
+  },
+  "any:wild/taken": {
+    "en": "Someone else is taming this one. Try another.",
+    "text": "Jemand anderes zähmt dieses Tier gerade. Versuch es bei einem anderen."
+  },
+  "any:wild/threw": {
+    "en": "It threw you off. Let it calm down, feed it and try again.",
+    "text": "Es hat dich abgeworfen. Lass es ruhig werden, füttere es und versuch es noch einmal."
+  },
+  "prompt/jump-on": {
+    "en": "Jump on",
+    "text": "Aufspringen"
+  },
+  "duel/sticks": {
+    "en": "Its sting is stuck in the ground. Go to its left side and jump on!",
+    "text": "Sein Stachel steckt im Boden. Geh an seine linke Seite und spring auf!"
+  },
+  "duel/won": {
+    "en": "It has beaten you and lies down. Go well away from it before you try again.",
+    "text": "Er hat dich besiegt und legt sich hin. Geh ein gutes Stück weg, bevor du es noch einmal versuchst."
+  },
+  "scorpion:wild/threw": {
+    "en": "It threw you off, and the fight goes on. Wait until its sting is stuck again.",
+    "text": "Er hat dich abgeworfen, und der Kampf geht weiter. Warte, bis sein Stachel wieder feststeckt."
+  },
+  "any:wild/horse": {
+    "en": "Wild mount",
+    "text": "Wildes Reittier"
+  },
+  "any:horse/busy": {
+    "en": "Your mount is still busy. Try again in a moment.",
+    "text": "Dein Reittier ist noch beschäftigt. Versuch es gleich noch einmal."
+  },
+  "any:horse/first": {
+    "en": "Your mount comes to you. Blow the War Horn to open your stable and call it again.",
+    "text": "Dein Reittier kommt zu dir. Blas das Kriegshorn, um deinen Stall zu öffnen und es wieder zu rufen."
+  },
+  "any:horse/fallen-first": {
+    "en": "{0} has fallen. Help it up first.",
+    "text": "{0} ist gestürzt. Hilf ihm zuerst auf."
+  },
+  "any:horse/fell": {
+    "en": "{0} has fallen! Go to it and help it up.",
+    "text": "{0} ist gestürzt! Geh hin und hilf ihm auf."
+  },
+  "any:horse/friend-rides": {
+    "en": "{0} is being ridden by a friend.",
+    "text": "{0} wird gerade von einem Freund geritten."
+  },
+  "any:horse/helping-up": {
+    "en": "{0} is being helped up. Stay close.",
+    "text": "{0} wird aufgerichtet. Bleib in der Nähe."
+  },
+  "any:horse/named": {
+    "en": "Your mount is now called {0}.",
+    "text": "Dein Reittier heißt jetzt {0}."
+  },
+  "any:horse/no-room": {
+    "en": "There is no room for your mount here. Find open ground.",
+    "text": "Hier ist kein Platz für dein Reittier. Such dir eine freie Stelle."
+  },
+  "any:horse/no-room-to-rise": {
+    "en": "{0} has no room to stand up here. Send it home, then help it up on open ground.",
+    "text": "{0} hat hier keinen Platz zum Aufstehen. Schick es nach Hause und hilf ihm dann an einer freien Stelle auf."
+  },
+  "any:horse/kind": {
+    "en": "Mount",
+    "text": "Reittier"
+  },
+  "any:horse/rested": {
+    "en": "{0} has rested and comes back to you.",
+    "text": "{0} hat sich ausgeruht und kommt zu dir zurück."
+  },
+  "any:horse/riding": {
+    "en": "You are already riding.",
+    "text": "Du reitest schon."
+  },
+  "any:horse/unnamed": {
+    "en": "Your mount has no name of its own now.",
+    "text": "Dein Reittier hat keinen eigenen Namen mehr."
+  },
+  "any:horse/world-full": {
+    "en": "This world cannot hold another mount right now.",
+    "text": "Diese Welt fasst gerade kein weiteres Reittier."
+  },
+  "any:horse/yours": {
+    "en": "Your mount",
+    "text": "Dein Reittier"
+  },
+  "any:livery/changed-at-home": {
+    "en": "{0} now wears {1} and waits at home: there is no room for it here. Call it on open ground.",
+    "text": "{0} hat jetzt das Aussehen „{1}“ und wartet zu Hause: Hier ist kein Platz. Ruf es an einer freien Stelle."
+  },
+  "any:livery/its-own": {
+    "en": "A mount keeps the colors it was born with.",
+    "text": "Ein Reittier behält die Farben, mit denen es geboren wurde."
+  },
+  "any:stable/tamed": {
+    "en": "This mount is yours now.",
+    "text": "Dieses Reittier gehört jetzt dir."
+  },
+  "any:stable/tamed-first": {
+    "en": "This mount is yours now. The Hunter can make you a War Horn. Blow it anywhere to open your stable and call your mount.",
+    "text": "Dieses Reittier gehört jetzt dir. Die Jägerin kann dir ein Kriegshorn machen. Blas es, wo immer du bist, um deinen Stall zu öffnen und dein Reittier zu rufen."
+  },
+  "any:stable/count": {
+    "en": "{0} of {1} mounts",
+    "text": "{0} von {1} Reittieren"
+  },
+  "any:stable/full": {
+    "en": "Your stable is full: you have {0} mounts. Set one free first.",
+    "text": "Dein Stall ist voll: Du hast {0} Reittiere. Lass zuerst eins frei."
+  },
+  "any:stable/free-sure": {
+    "en": "Really set free?",
+    "text": "Wirklich freilassen?"
+  },
+  "any:stable/free-note": {
+    "en": "It leaves for good and lives in the wild again. Press once more to set it free.",
+    "text": "Es geht für immer und lebt wieder in der Wildnis. Drück noch einmal, um es freizulassen."
+  },
+  "any:stable/free-note-armor": {
+    "en": "It leaves for good and lives in the wild again. Its armor stays with you. Press once more to set it free.",
+    "text": "Es geht für immer und lebt wieder in der Wildnis. Seine Rüstung bleibt bei dir. Drück noch einmal, um es freizulassen."
+  },
+  "any:stable/not-here": {
+    "en": "That mount is not in your stable any more.",
+    "text": "Dieses Reittier ist nicht mehr in deinem Stall."
+  },
+  "any:armor/stays": {
+    "en": "{0} can't take off what it wears on this server.",
+    "text": "{0} kann auf diesem Server nicht ablegen, was es trägt."
+  },
+  "any:armor/no-fit": {
+    "en": "{0} can't wear the armor you have with you.",
+    "text": "{0} kann die Rüstung, die du dabeihast, nicht tragen."
+  },
+  "any:armor/not-drawn": {
+    "en": "Your game can't show this armor. Your mount wears it all the same.",
+    "text": "Dein Spiel kann diese Rüstung nicht zeigen. Dein Reittier trägt sie trotzdem."
+  },
+  "any:armor/bare": {
+    "en": "It wears no armor.",
+    "text": "Es trägt keine Rüstung."
+  },
+  "any:armor/none-here": {
+    "en": "You have no armor for your mount with you.",
+    "text": "Du hast keine Rüstung für dein Reittier dabei."
+  },
+  "any:armor/none-other": {
+    "en": "You have no other armor for your mount with you.",
+    "text": "Du hast keine andere Rüstung für dein Reittier dabei."
+  },
+  "any:admin/given": {
+    "en": "That player has a new mount: {0}, {1}.",
+    "text": "Diese Person hat ein neues Reittier: {0}, {1}."
+  },
+  "any:admin/which-horse": {
+    "en": "That player has {0} mounts. Put the number of the one to take away at the end.",
+    "text": "Diese Person hat {0} Reittiere. Schreib die Nummer dessen, das weg soll, ans Ende."
+  },
+  "any:admin/stable-full": {
+    "en": "That player has {0} mounts already, and no more fit in the stable.",
+    "text": "Diese Person hat schon {0} Reittiere, mehr passen nicht in den Stall."
+  },
+  "any:admin/removed": {
+    "en": "{0} is gone for good.",
+    "text": "{0} ist für immer weg."
+  },
+  "any:admin/looks": {
+    "en": "Coats: {0}. Armor: {1}. Or both, like black-t1. With no name it looks as it should again.",
+    "text": "Felle: {0}. Harnische: {1}. Oder beides, etwa black-t1. Ohne Namen sieht es wieder aus, wie es soll."
+  },
+  "any:admin/look-set": {
+    "en": "Your mount looks like this now: {0}. /horse look without a name takes it back.",
+    "text": "Dein Reittier sieht jetzt so aus: {0}. /horse look ohne Namen nimmt es zurück."
+  },
+  "any:admin/look-own": {
+    "en": "Your mount looks as it should again.",
+    "text": "Dein Reittier sieht wieder aus, wie es soll."
+  },
+  "any:admin/look-cant": {
+    "en": "Your mount's look can't change right now. Kiln's log says why.",
+    "text": "Das Aussehen deines Reittiers lässt sich gerade nicht ändern. Kilns Protokoll sagt, warum."
+  },
+  "any:admin/lean-none": {
+    "en": "Get on a mount that can fly first.",
+    "text": "Steig erst auf ein Reittier, das fliegen kann."
+  },
+  "any:admin/lean-on": {
+    "en": "Quick lean is on: your mount leans on your screen as soon as you steer. /horse lean switches it off.",
+    "text": "Schnelles Neigen ist an: Dein Reittier neigt sich auf deinem Bildschirm, sobald du lenkst. /horse lean schaltet es aus."
+  },
+  "any:admin/lean-off": {
+    "en": "Quick lean is off: your mount leans as before. /horse lean switches it on.",
+    "text": "Schnelles Neigen ist aus: Dein Reittier neigt sich wie bisher. /horse lean schaltet es ein."
+  },
+  "any:air/winded": {
+    "en": "Your mount is out of breath.",
+    "text": "Dein Reittier ist außer Atem."
+  },
+  "key/back": {
+    "en": "Move Backward",
+    "text": "Rückwärts"
+  },
+  "key/look": {
+    "en": "Look around",
+    "text": "Umsehen"
+  },
+  "own-dragon/steer": {
+    "en": "Steer, climb and dive",
+    "text": "Lenken, steigen und tauchen"
+  },
+  "own-dragon/brake": {
+    "en": "Slow down",
+    "text": "Langsamer"
+  },
+  "key/mount-attack": {
+    "en": "Mount: attack {0}",
+    "text": "Reittier: Angriff {0}"
+  },
+  "move/claws": {
+    "en": "Claws",
+    "text": "Scheren"
+  },
+  "move/sting": {
+    "en": "Sting",
+    "text": "Stich"
+  },
+  "move/guard": {
+    "en": "Guard",
+    "text": "Deckung"
+  },
+  "move/pounce": {
+    "en": "Pounce",
+    "text": "Ansprung"
+  },
+  "move/shell": {
+    "en": "Shell",
+    "text": "Panzer"
+  },
+  "move/lurk": {
+    "en": "Lie low",
+    "text": "Lauern"
+  },
+  "move/roll": {
+    "en": "Death roll",
+    "text": "Todesrolle"
+  },
+  "move/held": {
+    "en": "Hold: {0}",
+    "text": "Halten: {0}"
+  },
+  "turtle:prompt/feed": {
+    "en": "Offer water plants",
+    "text": "Wasserpflanzen anbieten"
+  },
+  "turtle:wild/no-food": {
+    "en": "It eats water plants. You have none with you.",
+    "text": "Sie frisst Wasserpflanzen. Du hast keine dabei."
+  },
+  "turtle:wild/gone": {
+    "en": "It sinks into the deep. It will not show itself before tomorrow.",
+    "text": "Sie versinkt in der Tiefe. Vor morgen zeigt sie sich nicht wieder."
+  },
+  "turtle:wild/let-go": {
+    "en": "You slid off its shell. It is still waiting for you.",
+    "text": "Du bist von ihrem Panzer gerutscht. Sie wartet noch auf dich."
+  },
+  "island/eye": {
+    "en": "It opens an eye.",
+    "text": "Sie öffnet ein Auge."
+  },
+  "island/coming": {
+    "en": "Something else has seen it. Keep them off while it hides in its shell!",
+    "text": "Noch etwas hat sie bemerkt. Halt es fern, solange sie sich in ihrem Panzer versteckt!"
+  },
+  "island/lost": {
+    "en": "They got through to it. It sinks away, and will not show itself before tomorrow.",
+    "text": "Sie sind zu ihr durchgekommen. Sie versinkt und zeigt sich vor morgen nicht wieder."
+  },
+  "music/plays": {
+    "en": "You hear {0} now. /horse music off ends it.",
+    "text": "Du hörst jetzt {0}. /horse music off beendet es."
+  },
+  "music/off": {
+    "en": "The music follows what happens again.",
+    "text": "Die Musik richtet sich wieder nach dem, was geschieht."
+  },
+  "music/cant": {
+    "en": "Your game can't play it.",
+    "text": "Dein Spiel kann das nicht abspielen."
+  },
+  "music/list": {
+    "en": "Name one, and after it the layers you want to hear alone, as in /horse music ground1 beat grand. There are:",
+    "text": "Nenne eins, und dahinter die Ebenen, die du allein hören willst, etwa /horse music ground1 beat grand. Es gibt:"
+  }
+}

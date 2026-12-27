@@ -1,0 +1,6 @@
+{"comment": "How the crocodile's legs grow into its trunk: art/kit/model/roots.py. Metres and shares.",
+ "skin": "hide", "lies_on_it": ["leather", "wood", "head"],
+ "paint": {"scales": [0.30, 0.46], "tone": [0.12, 0.60], "beside": 0.35, "even": 26, "sides": 9, "sharp": 22.0, "shade": 0.75, "from": [[40, 1615, 1250, 1755], [40, 935, 1250, 1080]]},
+ "legs": [
+  {"from": "thigh", "to": "lower_leg", "joints": ["thigh", "lower_leg", "hind_foot", "r_toe"], "reach": 0.5, "reach_ahead": 0.9, "round": 0.28, "share": [0.2, 0.1, 0.6], "flare": 0.07, "over": 0.22, "ahead": 1.6, "behind": 3.0, "up": 0.6, "deep": 0.05, "hold": [0.0, 0.12], "soft": 0.42, "evened": 12, "smooth": 16, "clear": [0.04, 0.16], "light": 0.07, "middle": [0.06, 0.26]},
+  {"from": "upper_arm", "to": "forearm", "joints": ["upper_arm", "forearm", "forefoot", "f_toe"], "reach": 0.34, "reach_ahead": 1.0, "round": 0.22, "share": [0.3, 0.0, 0.4], "flare": 0.05, "over": 0.18, "ahead": 1.8, "behind": 1.0, "up": 0.7, "deep": 0.05, "hold": [0.0, 0.10], "painted": 0.75, "soft": 0.32, "evened": 12, "smooth": 16, "clear": [0.04, 0.16], "light": 0.07, "middle": [0.06, 0.26]}]}

@@ -1,0 +1,3457 @@
+[
+  {
+    "tool": "animcook",
+    "op": "skeleton",
+    "name": "harpoon_chain",
+    "gltf": "../models/harpoon/chain.glb",
+    "comment": "Written by art/harpoon/lines.py"
+  },
+  {
+    "tool": "animcook",
+    "op": "clips",
+    "skeleton": "harpoon_chain",
+    "gltf": "../models/harpoon/chain-clips.glb",
+    "comment": "Written by art/harpoon/lines.py",
+    "tolerance": {
+      "rotation": 0.0004,
+      "position": 0.0015,
+      "scale": 0.002
+    },
+    "clips": {
+      "harpoon_chain.line_000_0": {
+        "animation": "line_000_0",
+        "loop": true
+      },
+      "harpoon_chain.line_000_1": {
+        "animation": "line_000_1",
+        "loop": true
+      },
+      "harpoon_chain.line_000_2": {
+        "animation": "line_000_2",
+        "loop": true
+      },
+      "harpoon_chain.line_001_0": {
+        "animation": "line_001_0",
+        "loop": true
+      },
+      "harpoon_chain.line_001_1": {
+        "animation": "line_001_1",
+        "loop": true
+      },
+      "harpoon_chain.line_001_2": {
+        "animation": "line_001_2",
+        "loop": true
+      },
+      "harpoon_chain.line_002_0": {
+        "animation": "line_002_0",
+        "loop": true
+      },
+      "harpoon_chain.line_002_1": {
+        "animation": "line_002_1",
+        "loop": true
+      },
+      "harpoon_chain.line_002_2": {
+        "animation": "line_002_2",
+        "loop": true
+      },
+      "harpoon_chain.line_003_0": {
+        "animation": "line_003_0",
+        "loop": true
+      },
+      "harpoon_chain.line_003_1": {
+        "animation": "line_003_1",
+        "loop": true
+      },
+      "harpoon_chain.line_003_2": {
+        "animation": "line_003_2",
+        "loop": true
+      },
+      "harpoon_chain.line_004_0": {
+        "animation": "line_004_0",
+        "loop": true
+      },
+      "harpoon_chain.line_004_1": {
+        "animation": "line_004_1",
+        "loop": true
+      },
+      "harpoon_chain.line_004_2": {
+        "animation": "line_004_2",
+        "loop": true
+      },
+      "harpoon_chain.line_005_0": {
+        "animation": "line_005_0",
+        "loop": true
+      },
+      "harpoon_chain.line_005_1": {
+        "animation": "line_005_1",
+        "loop": true
+      },
+      "harpoon_chain.line_005_2": {
+        "animation": "line_005_2",
+        "loop": true
+      },
+      "harpoon_chain.line_006_0": {
+        "animation": "line_006_0",
+        "loop": true
+      },
+      "harpoon_chain.line_006_1": {
+        "animation": "line_006_1",
+        "loop": true
+      },
+      "harpoon_chain.line_006_2": {
+        "animation": "line_006_2",
+        "loop": true
+      },
+      "harpoon_chain.line_007_0": {
+        "animation": "line_007_0",
+        "loop": true
+      },
+      "harpoon_chain.line_007_1": {
+        "animation": "line_007_1",
+        "loop": true
+      },
+      "harpoon_chain.line_007_2": {
+        "animation": "line_007_2",
+        "loop": true
+      },
+      "harpoon_chain.line_008_0": {
+        "animation": "line_008_0",
+        "loop": true
+      },
+      "harpoon_chain.line_008_1": {
+        "animation": "line_008_1",
+        "loop": true
+      },
+      "harpoon_chain.line_008_2": {
+        "animation": "line_008_2",
+        "loop": true
+      },
+      "harpoon_chain.line_009_0": {
+        "animation": "line_009_0",
+        "loop": true
+      },
+      "harpoon_chain.line_009_1": {
+        "animation": "line_009_1",
+        "loop": true
+      },
+      "harpoon_chain.line_009_2": {
+        "animation": "line_009_2",
+        "loop": true
+      },
+      "harpoon_chain.line_010_0": {
+        "animation": "line_010_0",
+        "loop": true
+      },
+      "harpoon_chain.line_010_1": {
+        "animation": "line_010_1",
+        "loop": true
+      },
+      "harpoon_chain.line_010_2": {
+        "animation": "line_010_2",
+        "loop": true
+      },
+      "harpoon_chain.line_011_0": {
+        "animation": "line_011_0",
+        "loop": true
+      },
+      "harpoon_chain.line_011_1": {
+        "animation": "line_011_1",
+        "loop": true
+      },
+      "harpoon_chain.line_011_2": {
+        "animation": "line_011_2",
+        "loop": true
+      },
+      "harpoon_chain.line_012_0": {
+        "animation": "line_012_0",
+        "loop": true
+      },
+      "harpoon_chain.line_012_1": {
+        "animation": "line_012_1",
+        "loop": true
+      },
+      "harpoon_chain.line_012_2": {
+        "animation": "line_012_2",
+        "loop": true
+      },
+      "harpoon_chain.line_013_0": {
+        "animation": "line_013_0",
+        "loop": true
+      },
+      "harpoon_chain.line_013_1": {
+        "animation": "line_013_1",
+        "loop": true
+      },
+      "harpoon_chain.line_013_2": {
+        "animation": "line_013_2",
+        "loop": true
+      },
+      "harpoon_chain.line_014_0": {
+        "animation": "line_014_0",
+        "loop": true
+      },
+      "harpoon_chain.line_014_1": {
+        "animation": "line_014_1",
+        "loop": true
+      },
+      "harpoon_chain.line_014_2": {
+        "animation": "line_014_2",
+        "loop": true
+      },
+      "harpoon_chain.line_015_0": {
+        "animation": "line_015_0",
+        "loop": true
+      },
+      "harpoon_chain.line_015_1": {
+        "animation": "line_015_1",
+        "loop": true
+      },
+      "harpoon_chain.line_015_2": {
+        "animation": "line_015_2",
+        "loop": true
+      },
+      "harpoon_chain.line_016_0": {
+        "animation": "line_016_0",
+        "loop": true
+      },
+      "harpoon_chain.line_016_1": {
+        "animation": "line_016_1",
+        "loop": true
+      },
+      "harpoon_chain.line_016_2": {
+        "animation": "line_016_2",
+        "loop": true
+      },
+      "harpoon_chain.line_017_0": {
+        "animation": "line_017_0",
+        "loop": true
+      },
+      "harpoon_chain.line_017_1": {
+        "animation": "line_017_1",
+        "loop": true
+      },
+      "harpoon_chain.line_017_2": {
+        "animation": "line_017_2",
+        "loop": true
+      },
+      "harpoon_chain.line_018_0": {
+        "animation": "line_018_0",
+        "loop": true
+      },
+      "harpoon_chain.line_018_1": {
+        "animation": "line_018_1",
+        "loop": true
+      },
+      "harpoon_chain.line_018_2": {
+        "animation": "line_018_2",
+        "loop": true
+      },
+      "harpoon_chain.line_019_0": {
+        "animation": "line_019_0",
+        "loop": true
+      },
+      "harpoon_chain.line_019_1": {
+        "animation": "line_019_1",
+        "loop": true
+      },
+      "harpoon_chain.line_019_2": {
+        "animation": "line_019_2",
+        "loop": true
+      },
+      "harpoon_chain.line_020_0": {
+        "animation": "line_020_0",
+        "loop": true
+      },
+      "harpoon_chain.line_020_1": {
+        "animation": "line_020_1",
+        "loop": true
+      },
+      "harpoon_chain.line_020_2": {
+        "animation": "line_020_2",
+        "loop": true
+      },
+      "harpoon_chain.line_021_0": {
+        "animation": "line_021_0",
+        "loop": true
+      },
+      "harpoon_chain.line_021_1": {
+        "animation": "line_021_1",
+        "loop": true
+      },
+      "harpoon_chain.line_021_2": {
+        "animation": "line_021_2",
+        "loop": true
+      },
+      "harpoon_chain.line_022_0": {
+        "animation": "line_022_0",
+        "loop": true
+      },
+      "harpoon_chain.line_022_1": {
+        "animation": "line_022_1",
+        "loop": true
+      },
+      "harpoon_chain.line_022_2": {
+        "animation": "line_022_2",
+        "loop": true
+      },
+      "harpoon_chain.line_023_0": {
+        "animation": "line_023_0",
+        "loop": true
+      },
+      "harpoon_chain.line_023_1": {
+        "animation": "line_023_1",
+        "loop": true
+      },
+      "harpoon_chain.line_023_2": {
+        "animation": "line_023_2",
+        "loop": true
+      },
+      "harpoon_chain.line_024_0": {
+        "animation": "line_024_0",
+        "loop": true
+      },
+      "harpoon_chain.line_024_1": {
+        "animation": "line_024_1",
+        "loop": true
+      },
+      "harpoon_chain.line_024_2": {
+        "animation": "line_024_2",
+        "loop": true
+      },
+      "harpoon_chain.line_025_0": {
+        "animation": "line_025_0",
+        "loop": true
+      },
+      "harpoon_chain.line_025_1": {
+        "animation": "line_025_1",
+        "loop": true
+      },
+      "harpoon_chain.line_025_2": {
+        "animation": "line_025_2",
+        "loop": true
+      },
+      "harpoon_chain.line_026_0": {
+        "animation": "line_026_0",
+        "loop": true
+      },
+      "harpoon_chain.line_026_1": {
+        "animation": "line_026_1",
+        "loop": true
+      },
+      "harpoon_chain.line_026_2": {
+        "animation": "line_026_2",
+        "loop": true
+      },
+      "harpoon_chain.line_027_0": {
+        "animation": "line_027_0",
+        "loop": true
+      },
+      "harpoon_chain.line_027_1": {
+        "animation": "line_027_1",
+        "loop": true
+      },
+      "harpoon_chain.line_027_2": {
+        "animation": "line_027_2",
+        "loop": true
+      },
+      "harpoon_chain.line_028_0": {
+        "animation": "line_028_0",
+        "loop": true
+      },
+      "harpoon_chain.line_028_1": {
+        "animation": "line_028_1",
+        "loop": true
+      },
+      "harpoon_chain.line_028_2": {
+        "animation": "line_028_2",
+        "loop": true
+      },
+      "harpoon_chain.line_029_0": {
+        "animation": "line_029_0",
+        "loop": true
+      },
+      "harpoon_chain.line_029_1": {
+        "animation": "line_029_1",
+        "loop": true
+      },
+      "harpoon_chain.line_029_2": {
+        "animation": "line_029_2",
+        "loop": true
+      },
+      "harpoon_chain.line_030_0": {
+        "animation": "line_030_0",
+        "loop": true
+      },
+      "harpoon_chain.line_030_1": {
+        "animation": "line_030_1",
+        "loop": true
+      },
+      "harpoon_chain.line_030_2": {
+        "animation": "line_030_2",
+        "loop": true
+      },
+      "harpoon_chain.line_031_0": {
+        "animation": "line_031_0",
+        "loop": true
+      },
+      "harpoon_chain.line_031_1": {
+        "animation": "line_031_1",
+        "loop": true
+      },
+      "harpoon_chain.line_031_2": {
+        "animation": "line_031_2",
+        "loop": true
+      },
+      "harpoon_chain.line_032_0": {
+        "animation": "line_032_0",
+        "loop": true
+      },
+      "harpoon_chain.line_032_1": {
+        "animation": "line_032_1",
+        "loop": true
+      },
+      "harpoon_chain.line_032_2": {
+        "animation": "line_032_2",
+        "loop": true
+      },
+      "harpoon_chain.line_033_0": {
+        "animation": "line_033_0",
+        "loop": true
+      },
+      "harpoon_chain.line_033_1": {
+        "animation": "line_033_1",
+        "loop": true
+      },
+      "harpoon_chain.line_033_2": {
+        "animation": "line_033_2",
+        "loop": true
+      },
+      "harpoon_chain.line_034_0": {
+        "animation": "line_034_0",
+        "loop": true
+      },
+      "harpoon_chain.line_034_1": {
+        "animation": "line_034_1",
+        "loop": true
+      },
+      "harpoon_chain.line_034_2": {
+        "animation": "line_034_2",
+        "loop": true
+      },
+      "harpoon_chain.line_035_0": {
+        "animation": "line_035_0",
+        "loop": true
+      },
+      "harpoon_chain.line_035_1": {
+        "animation": "line_035_1",
+        "loop": true
+      },
+      "harpoon_chain.line_035_2": {
+        "animation": "line_035_2",
+        "loop": true
+      },
+      "harpoon_chain.line_036_0": {
+        "animation": "line_036_0",
+        "loop": true
+      },
+      "harpoon_chain.line_036_1": {
+        "animation": "line_036_1",
+        "loop": true
+      },
+      "harpoon_chain.line_036_2": {
+        "animation": "line_036_2",
+        "loop": true
+      },
+      "harpoon_chain.line_037_0": {
+        "animation": "line_037_0",
+        "loop": true
+      },
+      "harpoon_chain.line_037_1": {
+        "animation": "line_037_1",
+        "loop": true
+      },
+      "harpoon_chain.line_037_2": {
+        "animation": "line_037_2",
+        "loop": true
+      },
+      "harpoon_chain.line_038_0": {
+        "animation": "line_038_0",
+        "loop": true
+      },
+      "harpoon_chain.line_038_1": {
+        "animation": "line_038_1",
+        "loop": true
+      },
+      "harpoon_chain.line_038_2": {
+        "animation": "line_038_2",
+        "loop": true
+      },
+      "harpoon_chain.line_039_0": {
+        "animation": "line_039_0",
+        "loop": true
+      },
+      "harpoon_chain.line_039_1": {
+        "animation": "line_039_1",
+        "loop": true
+      },
+      "harpoon_chain.line_039_2": {
+        "animation": "line_039_2",
+        "loop": true
+      },
+      "harpoon_chain.line_040_0": {
+        "animation": "line_040_0",
+        "loop": true
+      },
+      "harpoon_chain.line_040_1": {
+        "animation": "line_040_1",
+        "loop": true
+      },
+      "harpoon_chain.line_040_2": {
+        "animation": "line_040_2",
+        "loop": true
+      },
+      "harpoon_chain.line_041_0": {
+        "animation": "line_041_0",
+        "loop": true
+      },
+      "harpoon_chain.line_041_1": {
+        "animation": "line_041_1",
+        "loop": true
+      },
+      "harpoon_chain.line_041_2": {
+        "animation": "line_041_2",
+        "loop": true
+      },
+      "harpoon_chain.line_042_0": {
+        "animation": "line_042_0",
+        "loop": true
+      },
+      "harpoon_chain.line_042_1": {
+        "animation": "line_042_1",
+        "loop": true
+      },
+      "harpoon_chain.line_042_2": {
+        "animation": "line_042_2",
+        "loop": true
+      },
+      "harpoon_chain.line_043_0": {
+        "animation": "line_043_0",
+        "loop": true
+      },
+      "harpoon_chain.line_043_1": {
+        "animation": "line_043_1",
+        "loop": true
+      },
+      "harpoon_chain.line_043_2": {
+        "animation": "line_043_2",
+        "loop": true
+      },
+      "harpoon_chain.line_044_0": {
+        "animation": "line_044_0",
+        "loop": true
+      },
+      "harpoon_chain.line_044_1": {
+        "animation": "line_044_1",
+        "loop": true
+      },
+      "harpoon_chain.line_044_2": {
+        "animation": "line_044_2",
+        "loop": true
+      },
+      "harpoon_chain.line_045_0": {
+        "animation": "line_045_0",
+        "loop": true
+      },
+      "harpoon_chain.line_045_1": {
+        "animation": "line_045_1",
+        "loop": true
+      },
+      "harpoon_chain.line_045_2": {
+        "animation": "line_045_2",
+        "loop": true
+      },
+      "harpoon_chain.line_046_0": {
+        "animation": "line_046_0",
+        "loop": true
+      },
+      "harpoon_chain.line_046_1": {
+        "animation": "line_046_1",
+        "loop": true
+      },
+      "harpoon_chain.line_046_2": {
+        "animation": "line_046_2",
+        "loop": true
+      },
+      "harpoon_chain.line_047_0": {
+        "animation": "line_047_0",
+        "loop": true
+      },
+      "harpoon_chain.line_047_1": {
+        "animation": "line_047_1",
+        "loop": true
+      },
+      "harpoon_chain.line_047_2": {
+        "animation": "line_047_2",
+        "loop": true
+      },
+      "harpoon_chain.line_048_0": {
+        "animation": "line_048_0",
+        "loop": true
+      },
+      "harpoon_chain.line_048_1": {
+        "animation": "line_048_1",
+        "loop": true
+      },
+      "harpoon_chain.line_048_2": {
+        "animation": "line_048_2",
+        "loop": true
+      },
+      "harpoon_chain.line_049_0": {
+        "animation": "line_049_0",
+        "loop": true
+      },
+      "harpoon_chain.line_049_1": {
+        "animation": "line_049_1",
+        "loop": true
+      },
+      "harpoon_chain.line_049_2": {
+        "animation": "line_049_2",
+        "loop": true
+      },
+      "harpoon_chain.line_050_0": {
+        "animation": "line_050_0",
+        "loop": true
+      },
+      "harpoon_chain.line_050_1": {
+        "animation": "line_050_1",
+        "loop": true
+      },
+      "harpoon_chain.line_050_2": {
+        "animation": "line_050_2",
+        "loop": true
+      },
+      "harpoon_chain.line_051_0": {
+        "animation": "line_051_0",
+        "loop": true
+      },
+      "harpoon_chain.line_051_1": {
+        "animation": "line_051_1",
+        "loop": true
+      },
+      "harpoon_chain.line_051_2": {
+        "animation": "line_051_2",
+        "loop": true
+      },
+      "harpoon_chain.line_052_0": {
+        "animation": "line_052_0",
+        "loop": true
+      },
+      "harpoon_chain.line_052_1": {
+        "animation": "line_052_1",
+        "loop": true
+      },
+      "harpoon_chain.line_052_2": {
+        "animation": "line_052_2",
+        "loop": true
+      },
+      "harpoon_chain.line_053_0": {
+        "animation": "line_053_0",
+        "loop": true
+      },
+      "harpoon_chain.line_053_1": {
+        "animation": "line_053_1",
+        "loop": true
+      },
+      "harpoon_chain.line_053_2": {
+        "animation": "line_053_2",
+        "loop": true
+      },
+      "harpoon_chain.line_054_0": {
+        "animation": "line_054_0",
+        "loop": true
+      },
+      "harpoon_chain.line_054_1": {
+        "animation": "line_054_1",
+        "loop": true
+      },
+      "harpoon_chain.line_054_2": {
+        "animation": "line_054_2",
+        "loop": true
+      },
+      "harpoon_chain.line_055_0": {
+        "animation": "line_055_0",
+        "loop": true
+      },
+      "harpoon_chain.line_055_1": {
+        "animation": "line_055_1",
+        "loop": true
+      },
+      "harpoon_chain.line_055_2": {
+        "animation": "line_055_2",
+        "loop": true
+      },
+      "harpoon_chain.line_056_0": {
+        "animation": "line_056_0",
+        "loop": true
+      },
+      "harpoon_chain.line_056_1": {
+        "animation": "line_056_1",
+        "loop": true
+      },
+      "harpoon_chain.line_056_2": {
+        "animation": "line_056_2",
+        "loop": true
+      },
+      "harpoon_chain.line_057_0": {
+        "animation": "line_057_0",
+        "loop": true
+      },
+      "harpoon_chain.line_057_1": {
+        "animation": "line_057_1",
+        "loop": true
+      },
+      "harpoon_chain.line_057_2": {
+        "animation": "line_057_2",
+        "loop": true
+      },
+      "harpoon_chain.line_058_0": {
+        "animation": "line_058_0",
+        "loop": true
+      },
+      "harpoon_chain.line_058_1": {
+        "animation": "line_058_1",
+        "loop": true
+      },
+      "harpoon_chain.line_058_2": {
+        "animation": "line_058_2",
+        "loop": true
+      },
+      "harpoon_chain.line_059_0": {
+        "animation": "line_059_0",
+        "loop": true
+      },
+      "harpoon_chain.line_059_1": {
+        "animation": "line_059_1",
+        "loop": true
+      },
+      "harpoon_chain.line_059_2": {
+        "animation": "line_059_2",
+        "loop": true
+      },
+      "harpoon_chain.line_060_0": {
+        "animation": "line_060_0",
+        "loop": true
+      },
+      "harpoon_chain.line_060_1": {
+        "animation": "line_060_1",
+        "loop": true
+      },
+      "harpoon_chain.line_060_2": {
+        "animation": "line_060_2",
+        "loop": true
+      },
+      "harpoon_chain.line_061_0": {
+        "animation": "line_061_0",
+        "loop": true
+      },
+      "harpoon_chain.line_061_1": {
+        "animation": "line_061_1",
+        "loop": true
+      },
+      "harpoon_chain.line_061_2": {
+        "animation": "line_061_2",
+        "loop": true
+      },
+      "harpoon_chain.line_062_0": {
+        "animation": "line_062_0",
+        "loop": true
+      },
+      "harpoon_chain.line_062_1": {
+        "animation": "line_062_1",
+        "loop": true
+      },
+      "harpoon_chain.line_062_2": {
+        "animation": "line_062_2",
+        "loop": true
+      },
+      "harpoon_chain.line_063_0": {
+        "animation": "line_063_0",
+        "loop": true
+      },
+      "harpoon_chain.line_063_1": {
+        "animation": "line_063_1",
+        "loop": true
+      },
+      "harpoon_chain.line_063_2": {
+        "animation": "line_063_2",
+        "loop": true
+      },
+      "harpoon_chain.line_064_0": {
+        "animation": "line_064_0",
+        "loop": true
+      },
+      "harpoon_chain.line_064_1": {
+        "animation": "line_064_1",
+        "loop": true
+      },
+      "harpoon_chain.line_064_2": {
+        "animation": "line_064_2",
+        "loop": true
+      },
+      "harpoon_chain.line_065_0": {
+        "animation": "line_065_0",
+        "loop": true
+      },
+      "harpoon_chain.line_065_1": {
+        "animation": "line_065_1",
+        "loop": true
+      },
+      "harpoon_chain.line_065_2": {
+        "animation": "line_065_2",
+        "loop": true
+      },
+      "harpoon_chain.line_066_0": {
+        "animation": "line_066_0",
+        "loop": true
+      },
+      "harpoon_chain.line_066_1": {
+        "animation": "line_066_1",
+        "loop": true
+      },
+      "harpoon_chain.line_066_2": {
+        "animation": "line_066_2",
+        "loop": true
+      },
+      "harpoon_chain.line_067_0": {
+        "animation": "line_067_0",
+        "loop": true
+      },
+      "harpoon_chain.line_067_1": {
+        "animation": "line_067_1",
+        "loop": true
+      },
+      "harpoon_chain.line_067_2": {
+        "animation": "line_067_2",
+        "loop": true
+      },
+      "harpoon_chain.line_068_0": {
+        "animation": "line_068_0",
+        "loop": true
+      },
+      "harpoon_chain.line_068_1": {
+        "animation": "line_068_1",
+        "loop": true
+      },
+      "harpoon_chain.line_068_2": {
+        "animation": "line_068_2",
+        "loop": true
+      },
+      "harpoon_chain.line_069_0": {
+        "animation": "line_069_0",
+        "loop": true
+      },
+      "harpoon_chain.line_069_1": {
+        "animation": "line_069_1",
+        "loop": true
+      },
+      "harpoon_chain.line_069_2": {
+        "animation": "line_069_2",
+        "loop": true
+      },
+      "harpoon_chain.line_070_0": {
+        "animation": "line_070_0",
+        "loop": true
+      },
+      "harpoon_chain.line_070_1": {
+        "animation": "line_070_1",
+        "loop": true
+      },
+      "harpoon_chain.line_070_2": {
+        "animation": "line_070_2",
+        "loop": true
+      },
+      "harpoon_chain.line_071_0": {
+        "animation": "line_071_0",
+        "loop": true
+      },
+      "harpoon_chain.line_071_1": {
+        "animation": "line_071_1",
+        "loop": true
+      },
+      "harpoon_chain.line_071_2": {
+        "animation": "line_071_2",
+        "loop": true
+      },
+      "harpoon_chain.line_072_0": {
+        "animation": "line_072_0",
+        "loop": true
+      },
+      "harpoon_chain.line_072_1": {
+        "animation": "line_072_1",
+        "loop": true
+      },
+      "harpoon_chain.line_072_2": {
+        "animation": "line_072_2",
+        "loop": true
+      },
+      "harpoon_chain.line_073_0": {
+        "animation": "line_073_0",
+        "loop": true
+      },
+      "harpoon_chain.line_073_1": {
+        "animation": "line_073_1",
+        "loop": true
+      },
+      "harpoon_chain.line_073_2": {
+        "animation": "line_073_2",
+        "loop": true
+      },
+      "harpoon_chain.line_074_0": {
+        "animation": "line_074_0",
+        "loop": true
+      },
+      "harpoon_chain.line_074_1": {
+        "animation": "line_074_1",
+        "loop": true
+      },
+      "harpoon_chain.line_074_2": {
+        "animation": "line_074_2",
+        "loop": true
+      },
+      "harpoon_chain.line_075_0": {
+        "animation": "line_075_0",
+        "loop": true
+      },
+      "harpoon_chain.line_075_1": {
+        "animation": "line_075_1",
+        "loop": true
+      },
+      "harpoon_chain.line_075_2": {
+        "animation": "line_075_2",
+        "loop": true
+      },
+      "harpoon_chain.line_076_0": {
+        "animation": "line_076_0",
+        "loop": true
+      },
+      "harpoon_chain.line_076_1": {
+        "animation": "line_076_1",
+        "loop": true
+      },
+      "harpoon_chain.line_076_2": {
+        "animation": "line_076_2",
+        "loop": true
+      },
+      "harpoon_chain.line_077_0": {
+        "animation": "line_077_0",
+        "loop": true
+      },
+      "harpoon_chain.line_077_1": {
+        "animation": "line_077_1",
+        "loop": true
+      },
+      "harpoon_chain.line_077_2": {
+        "animation": "line_077_2",
+        "loop": true
+      },
+      "harpoon_chain.line_078_0": {
+        "animation": "line_078_0",
+        "loop": true
+      },
+      "harpoon_chain.line_078_1": {
+        "animation": "line_078_1",
+        "loop": true
+      },
+      "harpoon_chain.line_078_2": {
+        "animation": "line_078_2",
+        "loop": true
+      },
+      "harpoon_chain.line_079_0": {
+        "animation": "line_079_0",
+        "loop": true
+      },
+      "harpoon_chain.line_079_1": {
+        "animation": "line_079_1",
+        "loop": true
+      },
+      "harpoon_chain.line_079_2": {
+        "animation": "line_079_2",
+        "loop": true
+      },
+      "harpoon_chain.line_080_0": {
+        "animation": "line_080_0",
+        "loop": true
+      },
+      "harpoon_chain.line_080_1": {
+        "animation": "line_080_1",
+        "loop": true
+      },
+      "harpoon_chain.line_080_2": {
+        "animation": "line_080_2",
+        "loop": true
+      },
+      "harpoon_chain.line_081_0": {
+        "animation": "line_081_0",
+        "loop": true
+      },
+      "harpoon_chain.line_081_1": {
+        "animation": "line_081_1",
+        "loop": true
+      },
+      "harpoon_chain.line_081_2": {
+        "animation": "line_081_2",
+        "loop": true
+      },
+      "harpoon_chain.line_082_0": {
+        "animation": "line_082_0",
+        "loop": true
+      },
+      "harpoon_chain.line_082_1": {
+        "animation": "line_082_1",
+        "loop": true
+      },
+      "harpoon_chain.line_082_2": {
+        "animation": "line_082_2",
+        "loop": true
+      },
+      "harpoon_chain.line_083_0": {
+        "animation": "line_083_0",
+        "loop": true
+      },
+      "harpoon_chain.line_083_1": {
+        "animation": "line_083_1",
+        "loop": true
+      },
+      "harpoon_chain.line_083_2": {
+        "animation": "line_083_2",
+        "loop": true
+      },
+      "harpoon_chain.line_084_0": {
+        "animation": "line_084_0",
+        "loop": true
+      },
+      "harpoon_chain.line_084_1": {
+        "animation": "line_084_1",
+        "loop": true
+      },
+      "harpoon_chain.line_084_2": {
+        "animation": "line_084_2",
+        "loop": true
+      },
+      "harpoon_chain.line_085_0": {
+        "animation": "line_085_0",
+        "loop": true
+      },
+      "harpoon_chain.line_085_1": {
+        "animation": "line_085_1",
+        "loop": true
+      },
+      "harpoon_chain.line_085_2": {
+        "animation": "line_085_2",
+        "loop": true
+      },
+      "harpoon_chain.line_086_0": {
+        "animation": "line_086_0",
+        "loop": true
+      },
+      "harpoon_chain.line_086_1": {
+        "animation": "line_086_1",
+        "loop": true
+      },
+      "harpoon_chain.line_086_2": {
+        "animation": "line_086_2",
+        "loop": true
+      },
+      "harpoon_chain.line_087_0": {
+        "animation": "line_087_0",
+        "loop": true
+      },
+      "harpoon_chain.line_087_1": {
+        "animation": "line_087_1",
+        "loop": true
+      },
+      "harpoon_chain.line_087_2": {
+        "animation": "line_087_2",
+        "loop": true
+      },
+      "harpoon_chain.line_088_0": {
+        "animation": "line_088_0",
+        "loop": true
+      },
+      "harpoon_chain.line_088_1": {
+        "animation": "line_088_1",
+        "loop": true
+      },
+      "harpoon_chain.line_088_2": {
+        "animation": "line_088_2",
+        "loop": true
+      },
+      "harpoon_chain.line_089_0": {
+        "animation": "line_089_0",
+        "loop": true
+      },
+      "harpoon_chain.line_089_1": {
+        "animation": "line_089_1",
+        "loop": true
+      },
+      "harpoon_chain.line_089_2": {
+        "animation": "line_089_2",
+        "loop": true
+      },
+      "harpoon_chain.line_090_0": {
+        "animation": "line_090_0",
+        "loop": true
+      },
+      "harpoon_chain.line_090_1": {
+        "animation": "line_090_1",
+        "loop": true
+      },
+      "harpoon_chain.line_090_2": {
+        "animation": "line_090_2",
+        "loop": true
+      },
+      "harpoon_chain.line_091_0": {
+        "animation": "line_091_0",
+        "loop": true
+      },
+      "harpoon_chain.line_091_1": {
+        "animation": "line_091_1",
+        "loop": true
+      },
+      "harpoon_chain.line_091_2": {
+        "animation": "line_091_2",
+        "loop": true
+      },
+      "harpoon_chain.line_092_0": {
+        "animation": "line_092_0",
+        "loop": true
+      },
+      "harpoon_chain.line_092_1": {
+        "animation": "line_092_1",
+        "loop": true
+      },
+      "harpoon_chain.line_092_2": {
+        "animation": "line_092_2",
+        "loop": true
+      },
+      "harpoon_chain.line_093_0": {
+        "animation": "line_093_0",
+        "loop": true
+      },
+      "harpoon_chain.line_093_1": {
+        "animation": "line_093_1",
+        "loop": true
+      },
+      "harpoon_chain.line_093_2": {
+        "animation": "line_093_2",
+        "loop": true
+      },
+      "harpoon_chain.line_094_0": {
+        "animation": "line_094_0",
+        "loop": true
+      },
+      "harpoon_chain.line_094_1": {
+        "animation": "line_094_1",
+        "loop": true
+      },
+      "harpoon_chain.line_094_2": {
+        "animation": "line_094_2",
+        "loop": true
+      },
+      "harpoon_chain.line_095_0": {
+        "animation": "line_095_0",
+        "loop": true
+      },
+      "harpoon_chain.line_095_1": {
+        "animation": "line_095_1",
+        "loop": true
+      },
+      "harpoon_chain.line_095_2": {
+        "animation": "line_095_2",
+        "loop": true
+      },
+      "harpoon_chain.line_096_0": {
+        "animation": "line_096_0",
+        "loop": true
+      },
+      "harpoon_chain.line_096_1": {
+        "animation": "line_096_1",
+        "loop": true
+      },
+      "harpoon_chain.line_096_2": {
+        "animation": "line_096_2",
+        "loop": true
+      },
+      "harpoon_chain.line_097_0": {
+        "animation": "line_097_0",
+        "loop": true
+      },
+      "harpoon_chain.line_097_1": {
+        "animation": "line_097_1",
+        "loop": true
+      },
+      "harpoon_chain.line_097_2": {
+        "animation": "line_097_2",
+        "loop": true
+      },
+      "harpoon_chain.line_098_0": {
+        "animation": "line_098_0",
+        "loop": true
+      },
+      "harpoon_chain.line_098_1": {
+        "animation": "line_098_1",
+        "loop": true
+      },
+      "harpoon_chain.line_098_2": {
+        "animation": "line_098_2",
+        "loop": true
+      },
+      "harpoon_chain.line_099_0": {
+        "animation": "line_099_0",
+        "loop": true
+      },
+      "harpoon_chain.line_099_1": {
+        "animation": "line_099_1",
+        "loop": true
+      },
+      "harpoon_chain.line_099_2": {
+        "animation": "line_099_2",
+        "loop": true
+      },
+      "harpoon_chain.line_100_0": {
+        "animation": "line_100_0",
+        "loop": true
+      },
+      "harpoon_chain.line_100_1": {
+        "animation": "line_100_1",
+        "loop": true
+      },
+      "harpoon_chain.line_100_2": {
+        "animation": "line_100_2",
+        "loop": true
+      },
+      "harpoon_chain.line_101_0": {
+        "animation": "line_101_0",
+        "loop": true
+      },
+      "harpoon_chain.line_101_1": {
+        "animation": "line_101_1",
+        "loop": true
+      },
+      "harpoon_chain.line_101_2": {
+        "animation": "line_101_2",
+        "loop": true
+      },
+      "harpoon_chain.turn_-180": {
+        "animation": "turn_-180",
+        "loop": true
+      },
+      "harpoon_chain.turn_-165": {
+        "animation": "turn_-165",
+        "loop": true
+      },
+      "harpoon_chain.turn_-150": {
+        "animation": "turn_-150",
+        "loop": true
+      },
+      "harpoon_chain.turn_-135": {
+        "animation": "turn_-135",
+        "loop": true
+      },
+      "harpoon_chain.turn_-120": {
+        "animation": "turn_-120",
+        "loop": true
+      },
+      "harpoon_chain.turn_-105": {
+        "animation": "turn_-105",
+        "loop": true
+      },
+      "harpoon_chain.turn_-90": {
+        "animation": "turn_-90",
+        "loop": true
+      },
+      "harpoon_chain.turn_-75": {
+        "animation": "turn_-75",
+        "loop": true
+      },
+      "harpoon_chain.turn_-60": {
+        "animation": "turn_-60",
+        "loop": true
+      },
+      "harpoon_chain.turn_-45": {
+        "animation": "turn_-45",
+        "loop": true
+      },
+      "harpoon_chain.turn_-30": {
+        "animation": "turn_-30",
+        "loop": true
+      },
+      "harpoon_chain.turn_-15": {
+        "animation": "turn_-15",
+        "loop": true
+      },
+      "harpoon_chain.turn_0": {
+        "animation": "turn_0",
+        "loop": true
+      },
+      "harpoon_chain.turn_15": {
+        "animation": "turn_15",
+        "loop": true
+      },
+      "harpoon_chain.turn_30": {
+        "animation": "turn_30",
+        "loop": true
+      },
+      "harpoon_chain.turn_45": {
+        "animation": "turn_45",
+        "loop": true
+      },
+      "harpoon_chain.turn_60": {
+        "animation": "turn_60",
+        "loop": true
+      },
+      "harpoon_chain.turn_75": {
+        "animation": "turn_75",
+        "loop": true
+      },
+      "harpoon_chain.turn_90": {
+        "animation": "turn_90",
+        "loop": true
+      },
+      "harpoon_chain.turn_105": {
+        "animation": "turn_105",
+        "loop": true
+      },
+      "harpoon_chain.turn_120": {
+        "animation": "turn_120",
+        "loop": true
+      },
+      "harpoon_chain.turn_135": {
+        "animation": "turn_135",
+        "loop": true
+      },
+      "harpoon_chain.turn_150": {
+        "animation": "turn_150",
+        "loop": true
+      },
+      "harpoon_chain.turn_165": {
+        "animation": "turn_165",
+        "loop": true
+      },
+      "harpoon_chain.tilt_-15": {
+        "animation": "tilt_-15",
+        "loop": true
+      },
+      "harpoon_chain.tilt_0": {
+        "animation": "tilt_0",
+        "loop": true
+      },
+      "harpoon_chain.tilt_15": {
+        "animation": "tilt_15",
+        "loop": true
+      },
+      "harpoon_chain.tilt_30": {
+        "animation": "tilt_30",
+        "loop": true
+      },
+      "harpoon_chain.tilt_45": {
+        "animation": "tilt_45",
+        "loop": true
+      },
+      "harpoon_chain.tilt_60": {
+        "animation": "tilt_60",
+        "loop": true
+      },
+      "harpoon_chain.tilt_75": {
+        "animation": "tilt_75",
+        "loop": true
+      },
+      "harpoon_chain.tilt_90": {
+        "animation": "tilt_90",
+        "loop": true
+      },
+      "harpoon_chain.still": {
+        "animation": "still",
+        "loop": true
+      },
+      "harpoon_chain.snaps_03.once": {
+        "animation": "snaps_03",
+        "loop": false
+      },
+      "harpoon_chain.snaps_06.once": {
+        "animation": "snaps_06",
+        "loop": false
+      },
+      "harpoon_chain.snaps_09.once": {
+        "animation": "snaps_09",
+        "loop": false
+      },
+      "harpoon_chain.snaps_12.once": {
+        "animation": "snaps_12",
+        "loop": false
+      },
+      "harpoon_chain.snaps_16.once": {
+        "animation": "snaps_16",
+        "loop": false
+      },
+      "harpoon_chain.snaps_20.once": {
+        "animation": "snaps_20",
+        "loop": false
+      },
+      "harpoon_chain.snaps_25.once": {
+        "animation": "snaps_25",
+        "loop": false
+      },
+      "harpoon_chain.snaps_31.once": {
+        "animation": "snaps_31",
+        "loop": false
+      },
+      "harpoon_chain.snaps_38.once": {
+        "animation": "snaps_38",
+        "loop": false
+      },
+      "harpoon_chain.snaps_47.once": {
+        "animation": "snaps_47",
+        "loop": false
+      },
+      "harpoon_chain.holds_03": {
+        "animation": "holds_03",
+        "loop": true
+      },
+      "harpoon_chain.holds_06": {
+        "animation": "holds_06",
+        "loop": true
+      },
+      "harpoon_chain.holds_09": {
+        "animation": "holds_09",
+        "loop": true
+      },
+      "harpoon_chain.holds_12": {
+        "animation": "holds_12",
+        "loop": true
+      },
+      "harpoon_chain.holds_16": {
+        "animation": "holds_16",
+        "loop": true
+      },
+      "harpoon_chain.holds_20": {
+        "animation": "holds_20",
+        "loop": true
+      },
+      "harpoon_chain.holds_25": {
+        "animation": "holds_25",
+        "loop": true
+      },
+      "harpoon_chain.holds_31": {
+        "animation": "holds_31",
+        "loop": true
+      },
+      "harpoon_chain.holds_38": {
+        "animation": "holds_38",
+        "loop": true
+      },
+      "harpoon_chain.holds_47": {
+        "animation": "holds_47",
+        "loop": true
+      },
+      "harpoon_chain.strains_03": {
+        "animation": "strains_03",
+        "loop": true
+      },
+      "harpoon_chain.strains_06": {
+        "animation": "strains_06",
+        "loop": true
+      },
+      "harpoon_chain.strains_09": {
+        "animation": "strains_09",
+        "loop": true
+      },
+      "harpoon_chain.strains_12": {
+        "animation": "strains_12",
+        "loop": true
+      },
+      "harpoon_chain.strains_16": {
+        "animation": "strains_16",
+        "loop": true
+      },
+      "harpoon_chain.strains_20": {
+        "animation": "strains_20",
+        "loop": true
+      },
+      "harpoon_chain.strains_25": {
+        "animation": "strains_25",
+        "loop": true
+      },
+      "harpoon_chain.strains_31": {
+        "animation": "strains_31",
+        "loop": true
+      },
+      "harpoon_chain.strains_38": {
+        "animation": "strains_38",
+        "loop": true
+      },
+      "harpoon_chain.strains_47": {
+        "animation": "strains_47",
+        "loop": true
+      },
+      "harpoon_chain.flies_03": {
+        "animation": "flies_03",
+        "loop": true
+      },
+      "harpoon_chain.flies_06": {
+        "animation": "flies_06",
+        "loop": true
+      },
+      "harpoon_chain.flies_09": {
+        "animation": "flies_09",
+        "loop": true
+      },
+      "harpoon_chain.flies_12": {
+        "animation": "flies_12",
+        "loop": true
+      },
+      "harpoon_chain.flies_16": {
+        "animation": "flies_16",
+        "loop": true
+      },
+      "harpoon_chain.flies_20": {
+        "animation": "flies_20",
+        "loop": true
+      },
+      "harpoon_chain.flies_25": {
+        "animation": "flies_25",
+        "loop": true
+      },
+      "harpoon_chain.flies_31": {
+        "animation": "flies_31",
+        "loop": true
+      },
+      "harpoon_chain.flies_38": {
+        "animation": "flies_38",
+        "loop": true
+      },
+      "harpoon_chain.flies_47": {
+        "animation": "flies_47",
+        "loop": true
+      },
+      "harpoon_chain.falls_03.once": {
+        "animation": "falls_03",
+        "loop": false
+      },
+      "harpoon_chain.falls_06.once": {
+        "animation": "falls_06",
+        "loop": false
+      },
+      "harpoon_chain.falls_09.once": {
+        "animation": "falls_09",
+        "loop": false
+      },
+      "harpoon_chain.falls_12.once": {
+        "animation": "falls_12",
+        "loop": false
+      },
+      "harpoon_chain.falls_16.once": {
+        "animation": "falls_16",
+        "loop": false
+      },
+      "harpoon_chain.falls_20.once": {
+        "animation": "falls_20",
+        "loop": false
+      },
+      "harpoon_chain.falls_25.once": {
+        "animation": "falls_25",
+        "loop": false
+      },
+      "harpoon_chain.falls_31.once": {
+        "animation": "falls_31",
+        "loop": false
+      },
+      "harpoon_chain.falls_38.once": {
+        "animation": "falls_38",
+        "loop": false
+      },
+      "harpoon_chain.falls_47.once": {
+        "animation": "falls_47",
+        "loop": false
+      },
+      "harpoon_chain.whips_03.once": {
+        "animation": "whips_03",
+        "loop": false
+      },
+      "harpoon_chain.whips_06.once": {
+        "animation": "whips_06",
+        "loop": false
+      },
+      "harpoon_chain.whips_09.once": {
+        "animation": "whips_09",
+        "loop": false
+      },
+      "harpoon_chain.whips_12.once": {
+        "animation": "whips_12",
+        "loop": false
+      },
+      "harpoon_chain.whips_16.once": {
+        "animation": "whips_16",
+        "loop": false
+      },
+      "harpoon_chain.whips_20.once": {
+        "animation": "whips_20",
+        "loop": false
+      },
+      "harpoon_chain.whips_25.once": {
+        "animation": "whips_25",
+        "loop": false
+      },
+      "harpoon_chain.whips_31.once": {
+        "animation": "whips_31",
+        "loop": false
+      },
+      "harpoon_chain.whips_38.once": {
+        "animation": "whips_38",
+        "loop": false
+      },
+      "harpoon_chain.whips_47.once": {
+        "animation": "whips_47",
+        "loop": false
+      },
+      "harpoon_chain.hidden": {
+        "animation": "hidden",
+        "loop": true
+      },
+      "harpoon_chain.heat_000": {
+        "animation": "heat_000",
+        "loop": true
+      },
+      "harpoon_chain.heat_001": {
+        "animation": "heat_001",
+        "loop": true
+      },
+      "harpoon_chain.heat_002": {
+        "animation": "heat_002",
+        "loop": true
+      },
+      "harpoon_chain.heat_003": {
+        "animation": "heat_003",
+        "loop": true
+      },
+      "harpoon_chain.heat_004": {
+        "animation": "heat_004",
+        "loop": true
+      },
+      "harpoon_chain.heat_005": {
+        "animation": "heat_005",
+        "loop": true
+      },
+      "harpoon_chain.heat_006": {
+        "animation": "heat_006",
+        "loop": true
+      },
+      "harpoon_chain.heat_007": {
+        "animation": "heat_007",
+        "loop": true
+      },
+      "harpoon_chain.heat_008": {
+        "animation": "heat_008",
+        "loop": true
+      },
+      "harpoon_chain.heat_009": {
+        "animation": "heat_009",
+        "loop": true
+      },
+      "harpoon_chain.heat_010": {
+        "animation": "heat_010",
+        "loop": true
+      },
+      "harpoon_chain.heat_011": {
+        "animation": "heat_011",
+        "loop": true
+      },
+      "harpoon_chain.heat_012": {
+        "animation": "heat_012",
+        "loop": true
+      },
+      "harpoon_chain.heat_013": {
+        "animation": "heat_013",
+        "loop": true
+      },
+      "harpoon_chain.heat_014": {
+        "animation": "heat_014",
+        "loop": true
+      },
+      "harpoon_chain.heat_015": {
+        "animation": "heat_015",
+        "loop": true
+      },
+      "harpoon_chain.heat_016": {
+        "animation": "heat_016",
+        "loop": true
+      },
+      "harpoon_chain.heat_017": {
+        "animation": "heat_017",
+        "loop": true
+      },
+      "harpoon_chain.heat_018": {
+        "animation": "heat_018",
+        "loop": true
+      },
+      "harpoon_chain.heat_019": {
+        "animation": "heat_019",
+        "loop": true
+      },
+      "harpoon_chain.heat_020": {
+        "animation": "heat_020",
+        "loop": true
+      },
+      "harpoon_chain.heat_021": {
+        "animation": "heat_021",
+        "loop": true
+      },
+      "harpoon_chain.heat_022": {
+        "animation": "heat_022",
+        "loop": true
+      },
+      "harpoon_chain.heat_023": {
+        "animation": "heat_023",
+        "loop": true
+      },
+      "harpoon_chain.heat_024": {
+        "animation": "heat_024",
+        "loop": true
+      },
+      "harpoon_chain.heat_025": {
+        "animation": "heat_025",
+        "loop": true
+      },
+      "harpoon_chain.heat_026": {
+        "animation": "heat_026",
+        "loop": true
+      },
+      "harpoon_chain.heat_027": {
+        "animation": "heat_027",
+        "loop": true
+      },
+      "harpoon_chain.heat_028": {
+        "animation": "heat_028",
+        "loop": true
+      },
+      "harpoon_chain.heat_029": {
+        "animation": "heat_029",
+        "loop": true
+      },
+      "harpoon_chain.heat_030": {
+        "animation": "heat_030",
+        "loop": true
+      },
+      "harpoon_chain.heat_031": {
+        "animation": "heat_031",
+        "loop": true
+      },
+      "harpoon_chain.heat_032": {
+        "animation": "heat_032",
+        "loop": true
+      },
+      "harpoon_chain.heat_033": {
+        "animation": "heat_033",
+        "loop": true
+      },
+      "harpoon_chain.heat_034": {
+        "animation": "heat_034",
+        "loop": true
+      },
+      "harpoon_chain.heat_035": {
+        "animation": "heat_035",
+        "loop": true
+      },
+      "harpoon_chain.heat_036": {
+        "animation": "heat_036",
+        "loop": true
+      },
+      "harpoon_chain.heat_037": {
+        "animation": "heat_037",
+        "loop": true
+      },
+      "harpoon_chain.heat_038": {
+        "animation": "heat_038",
+        "loop": true
+      },
+      "harpoon_chain.heat_039": {
+        "animation": "heat_039",
+        "loop": true
+      },
+      "harpoon_chain.heat_040": {
+        "animation": "heat_040",
+        "loop": true
+      },
+      "harpoon_chain.heat_041": {
+        "animation": "heat_041",
+        "loop": true
+      },
+      "harpoon_chain.heat_042": {
+        "animation": "heat_042",
+        "loop": true
+      },
+      "harpoon_chain.heat_043": {
+        "animation": "heat_043",
+        "loop": true
+      },
+      "harpoon_chain.heat_044": {
+        "animation": "heat_044",
+        "loop": true
+      },
+      "harpoon_chain.heat_045": {
+        "animation": "heat_045",
+        "loop": true
+      },
+      "harpoon_chain.heat_046": {
+        "animation": "heat_046",
+        "loop": true
+      },
+      "harpoon_chain.heat_047": {
+        "animation": "heat_047",
+        "loop": true
+      },
+      "harpoon_chain.heat_048": {
+        "animation": "heat_048",
+        "loop": true
+      },
+      "harpoon_chain.heat_049": {
+        "animation": "heat_049",
+        "loop": true
+      },
+      "harpoon_chain.heat_050": {
+        "animation": "heat_050",
+        "loop": true
+      },
+      "harpoon_chain.heat_051": {
+        "animation": "heat_051",
+        "loop": true
+      },
+      "harpoon_chain.heat_052": {
+        "animation": "heat_052",
+        "loop": true
+      },
+      "harpoon_chain.heat_053": {
+        "animation": "heat_053",
+        "loop": true
+      },
+      "harpoon_chain.heat_054": {
+        "animation": "heat_054",
+        "loop": true
+      },
+      "harpoon_chain.heat_055": {
+        "animation": "heat_055",
+        "loop": true
+      },
+      "harpoon_chain.heat_056": {
+        "animation": "heat_056",
+        "loop": true
+      },
+      "harpoon_chain.heat_057": {
+        "animation": "heat_057",
+        "loop": true
+      },
+      "harpoon_chain.heat_058": {
+        "animation": "heat_058",
+        "loop": true
+      },
+      "harpoon_chain.heat_059": {
+        "animation": "heat_059",
+        "loop": true
+      },
+      "harpoon_chain.heat_060": {
+        "animation": "heat_060",
+        "loop": true
+      },
+      "harpoon_chain.heat_061": {
+        "animation": "heat_061",
+        "loop": true
+      },
+      "harpoon_chain.heat_062": {
+        "animation": "heat_062",
+        "loop": true
+      },
+      "harpoon_chain.heat_063": {
+        "animation": "heat_063",
+        "loop": true
+      },
+      "harpoon_chain.heat_064": {
+        "animation": "heat_064",
+        "loop": true
+      },
+      "harpoon_chain.heat_065": {
+        "animation": "heat_065",
+        "loop": true
+      },
+      "harpoon_chain.heat_066": {
+        "animation": "heat_066",
+        "loop": true
+      },
+      "harpoon_chain.heat_067": {
+        "animation": "heat_067",
+        "loop": true
+      },
+      "harpoon_chain.heat_068": {
+        "animation": "heat_068",
+        "loop": true
+      },
+      "harpoon_chain.heat_069": {
+        "animation": "heat_069",
+        "loop": true
+      },
+      "harpoon_chain.heat_070": {
+        "animation": "heat_070",
+        "loop": true
+      },
+      "harpoon_chain.heat_071": {
+        "animation": "heat_071",
+        "loop": true
+      },
+      "harpoon_chain.heat_072": {
+        "animation": "heat_072",
+        "loop": true
+      },
+      "harpoon_chain.heat_073": {
+        "animation": "heat_073",
+        "loop": true
+      },
+      "harpoon_chain.heat_074": {
+        "animation": "heat_074",
+        "loop": true
+      },
+      "harpoon_chain.heat_075": {
+        "animation": "heat_075",
+        "loop": true
+      },
+      "harpoon_chain.heat_076": {
+        "animation": "heat_076",
+        "loop": true
+      },
+      "harpoon_chain.heat_077": {
+        "animation": "heat_077",
+        "loop": true
+      },
+      "harpoon_chain.heat_078": {
+        "animation": "heat_078",
+        "loop": true
+      },
+      "harpoon_chain.heat_079": {
+        "animation": "heat_079",
+        "loop": true
+      },
+      "harpoon_chain.heat_080": {
+        "animation": "heat_080",
+        "loop": true
+      },
+      "harpoon_chain.heat_081": {
+        "animation": "heat_081",
+        "loop": true
+      },
+      "harpoon_chain.heat_082": {
+        "animation": "heat_082",
+        "loop": true
+      },
+      "harpoon_chain.heat_083": {
+        "animation": "heat_083",
+        "loop": true
+      },
+      "harpoon_chain.heat_084": {
+        "animation": "heat_084",
+        "loop": true
+      },
+      "harpoon_chain.heat_085": {
+        "animation": "heat_085",
+        "loop": true
+      },
+      "harpoon_chain.heat_086": {
+        "animation": "heat_086",
+        "loop": true
+      },
+      "harpoon_chain.heat_087": {
+        "animation": "heat_087",
+        "loop": true
+      },
+      "harpoon_chain.heat_088": {
+        "animation": "heat_088",
+        "loop": true
+      },
+      "harpoon_chain.heat_089": {
+        "animation": "heat_089",
+        "loop": true
+      },
+      "harpoon_chain.heat_090": {
+        "animation": "heat_090",
+        "loop": true
+      },
+      "harpoon_chain.heat_091": {
+        "animation": "heat_091",
+        "loop": true
+      },
+      "harpoon_chain.heat_092": {
+        "animation": "heat_092",
+        "loop": true
+      },
+      "harpoon_chain.heat_093": {
+        "animation": "heat_093",
+        "loop": true
+      },
+      "harpoon_chain.heat_094": {
+        "animation": "heat_094",
+        "loop": true
+      },
+      "harpoon_chain.heat_095": {
+        "animation": "heat_095",
+        "loop": true
+      },
+      "harpoon_chain.heat_096": {
+        "animation": "heat_096",
+        "loop": true
+      },
+      "harpoon_chain.heat_097": {
+        "animation": "heat_097",
+        "loop": true
+      },
+      "harpoon_chain.heat_098": {
+        "animation": "heat_098",
+        "loop": true
+      },
+      "harpoon_chain.heat_099": {
+        "animation": "heat_099",
+        "loop": true
+      },
+      "harpoon_chain.heat_100": {
+        "animation": "heat_100",
+        "loop": true
+      },
+      "harpoon_chain.heat_101": {
+        "animation": "heat_101",
+        "loop": true
+      },
+      "harpoon_chain.heat_102": {
+        "animation": "heat_102",
+        "loop": true
+      },
+      "harpoon_chain.heat_103": {
+        "animation": "heat_103",
+        "loop": true
+      },
+      "harpoon_chain.heat_104": {
+        "animation": "heat_104",
+        "loop": true
+      },
+      "harpoon_chain.heat_105": {
+        "animation": "heat_105",
+        "loop": true
+      },
+      "harpoon_chain.heat_106": {
+        "animation": "heat_106",
+        "loop": true
+      },
+      "harpoon_chain.heat_107": {
+        "animation": "heat_107",
+        "loop": true
+      },
+      "harpoon_chain.heat_108": {
+        "animation": "heat_108",
+        "loop": true
+      },
+      "harpoon_chain.heat_109": {
+        "animation": "heat_109",
+        "loop": true
+      },
+      "harpoon_chain.heat_110": {
+        "animation": "heat_110",
+        "loop": true
+      },
+      "harpoon_chain.heat_111": {
+        "animation": "heat_111",
+        "loop": true
+      },
+      "harpoon_chain.heat_112": {
+        "animation": "heat_112",
+        "loop": true
+      },
+      "harpoon_chain.heat_113": {
+        "animation": "heat_113",
+        "loop": true
+      },
+      "harpoon_chain.heat_114": {
+        "animation": "heat_114",
+        "loop": true
+      },
+      "harpoon_chain.heat_115": {
+        "animation": "heat_115",
+        "loop": true
+      },
+      "harpoon_chain.heat_116": {
+        "animation": "heat_116",
+        "loop": true
+      },
+      "harpoon_chain.heat_117": {
+        "animation": "heat_117",
+        "loop": true
+      },
+      "harpoon_chain.heat_118": {
+        "animation": "heat_118",
+        "loop": true
+      },
+      "harpoon_chain.heat_119": {
+        "animation": "heat_119",
+        "loop": true
+      },
+      "harpoon_chain.heat_120": {
+        "animation": "heat_120",
+        "loop": true
+      },
+      "harpoon_chain.heat_121": {
+        "animation": "heat_121",
+        "loop": true
+      },
+      "harpoon_chain.heat_122": {
+        "animation": "heat_122",
+        "loop": true
+      },
+      "harpoon_chain.heat_123": {
+        "animation": "heat_123",
+        "loop": true
+      },
+      "harpoon_chain.heat_124": {
+        "animation": "heat_124",
+        "loop": true
+      },
+      "harpoon_chain.heat_125": {
+        "animation": "heat_125",
+        "loop": true
+      },
+      "harpoon_chain.heat_126": {
+        "animation": "heat_126",
+        "loop": true
+      },
+      "harpoon_chain.heat_127": {
+        "animation": "heat_127",
+        "loop": true
+      },
+      "harpoon_chain.heat_128": {
+        "animation": "heat_128",
+        "loop": true
+      },
+      "harpoon_chain.heat_129": {
+        "animation": "heat_129",
+        "loop": true
+      },
+      "harpoon_chain.heat_130": {
+        "animation": "heat_130",
+        "loop": true
+      },
+      "harpoon_chain.heat_131": {
+        "animation": "heat_131",
+        "loop": true
+      },
+      "harpoon_chain.heat_132": {
+        "animation": "heat_132",
+        "loop": true
+      },
+      "harpoon_chain.heat_133": {
+        "animation": "heat_133",
+        "loop": true
+      },
+      "harpoon_chain.heat_134": {
+        "animation": "heat_134",
+        "loop": true
+      },
+      "harpoon_chain.heat_135": {
+        "animation": "heat_135",
+        "loop": true
+      },
+      "harpoon_chain.heat_136": {
+        "animation": "heat_136",
+        "loop": true
+      },
+      "harpoon_chain.heat_137": {
+        "animation": "heat_137",
+        "loop": true
+      },
+      "harpoon_chain.heat_138": {
+        "animation": "heat_138",
+        "loop": true
+      },
+      "harpoon_chain.heat_139": {
+        "animation": "heat_139",
+        "loop": true
+      },
+      "harpoon_chain.heat_140": {
+        "animation": "heat_140",
+        "loop": true
+      },
+      "harpoon_chain.heat_141": {
+        "animation": "heat_141",
+        "loop": true
+      },
+      "harpoon_chain.heat_142": {
+        "animation": "heat_142",
+        "loop": true
+      },
+      "harpoon_chain.heat_143": {
+        "animation": "heat_143",
+        "loop": true
+      },
+      "harpoon_chain.heat_144": {
+        "animation": "heat_144",
+        "loop": true
+      },
+      "harpoon_chain.heat_145": {
+        "animation": "heat_145",
+        "loop": true
+      },
+      "harpoon_chain.heat_146": {
+        "animation": "heat_146",
+        "loop": true
+      },
+      "harpoon_chain.heat_147": {
+        "animation": "heat_147",
+        "loop": true
+      },
+      "harpoon_chain.heat_148": {
+        "animation": "heat_148",
+        "loop": true
+      },
+      "harpoon_chain.heat_149": {
+        "animation": "heat_149",
+        "loop": true
+      },
+      "harpoon_chain.heat_150": {
+        "animation": "heat_150",
+        "loop": true
+      },
+      "harpoon_chain.heat_151": {
+        "animation": "heat_151",
+        "loop": true
+      },
+      "harpoon_chain.heat_152": {
+        "animation": "heat_152",
+        "loop": true
+      },
+      "harpoon_chain.heat_153": {
+        "animation": "heat_153",
+        "loop": true
+      },
+      "harpoon_chain.heat_154": {
+        "animation": "heat_154",
+        "loop": true
+      },
+      "harpoon_chain.heat_155": {
+        "animation": "heat_155",
+        "loop": true
+      },
+      "harpoon_chain.heat_156": {
+        "animation": "heat_156",
+        "loop": true
+      },
+      "harpoon_chain.heat_157": {
+        "animation": "heat_157",
+        "loop": true
+      },
+      "harpoon_chain.heat_158": {
+        "animation": "heat_158",
+        "loop": true
+      },
+      "harpoon_chain.heat_159": {
+        "animation": "heat_159",
+        "loop": true
+      },
+      "harpoon_chain.heat_160": {
+        "animation": "heat_160",
+        "loop": true
+      },
+      "harpoon_chain.heat_161": {
+        "animation": "heat_161",
+        "loop": true
+      },
+      "harpoon_chain.heat_162": {
+        "animation": "heat_162",
+        "loop": true
+      },
+      "harpoon_chain.heat_163": {
+        "animation": "heat_163",
+        "loop": true
+      },
+      "harpoon_chain.heat_164": {
+        "animation": "heat_164",
+        "loop": true
+      },
+      "harpoon_chain.heat_165": {
+        "animation": "heat_165",
+        "loop": true
+      },
+      "harpoon_chain.heat_166": {
+        "animation": "heat_166",
+        "loop": true
+      },
+      "harpoon_chain.melts_-15.once": {
+        "animation": "melts_-15",
+        "loop": false
+      },
+      "harpoon_chain.melts_0.once": {
+        "animation": "melts_0",
+        "loop": false
+      },
+      "harpoon_chain.melts_15.once": {
+        "animation": "melts_15",
+        "loop": false
+      },
+      "harpoon_chain.melts_30.once": {
+        "animation": "melts_30",
+        "loop": false
+      },
+      "harpoon_chain.melts_45.once": {
+        "animation": "melts_45",
+        "loop": false
+      },
+      "harpoon_chain.melts_60.once": {
+        "animation": "melts_60",
+        "loop": false
+      },
+      "harpoon_chain.melts_75.once": {
+        "animation": "melts_75",
+        "loop": false
+      },
+      "harpoon_chain.melts_90.once": {
+        "animation": "melts_90",
+        "loop": false
+      },
+      "harpoon_chain.tears_-15.once": {
+        "animation": "tears_-15",
+        "loop": false
+      },
+      "harpoon_chain.tears_0.once": {
+        "animation": "tears_0",
+        "loop": false
+      },
+      "harpoon_chain.tears_15.once": {
+        "animation": "tears_15",
+        "loop": false
+      },
+      "harpoon_chain.tears_30.once": {
+        "animation": "tears_30",
+        "loop": false
+      },
+      "harpoon_chain.tears_45.once": {
+        "animation": "tears_45",
+        "loop": false
+      },
+      "harpoon_chain.tears_60.once": {
+        "animation": "tears_60",
+        "loop": false
+      },
+      "harpoon_chain.tears_75.once": {
+        "animation": "tears_75",
+        "loop": false
+      },
+      "harpoon_chain.tears_90.once": {
+        "animation": "tears_90",
+        "loop": false
+      },
+      "harpoon_chain.torn_-15.once": {
+        "animation": "torn_-15",
+        "loop": false
+      },
+      "harpoon_chain.torn_0.once": {
+        "animation": "torn_0",
+        "loop": false
+      },
+      "harpoon_chain.torn_15.once": {
+        "animation": "torn_15",
+        "loop": false
+      },
+      "harpoon_chain.torn_30.once": {
+        "animation": "torn_30",
+        "loop": false
+      },
+      "harpoon_chain.torn_45.once": {
+        "animation": "torn_45",
+        "loop": false
+      },
+      "harpoon_chain.torn_60.once": {
+        "animation": "torn_60",
+        "loop": false
+      },
+      "harpoon_chain.torn_75.once": {
+        "animation": "torn_75",
+        "loop": false
+      },
+      "harpoon_chain.torn_90.once": {
+        "animation": "torn_90",
+        "loop": false
+      },
+      "harpoon_chain.still.once": {
+        "animation": "still",
+        "loop": false
+      }
+    }
+  },
+  {
+    "tool": "modelcook",
+    "op": "model",
+    "gltf": "../models/harpoon/chain.glb",
+    "lods": [
+      "../models/harpoon/chain_lod1.glb",
+      "../models/harpoon/chain_lod2.glb",
+      "../models/harpoon/chain_lod3.glb"
+    ],
+    "pixelSizes": [
+      0,
+      0.01,
+      0.026,
+      0.06
+    ],
+    "skeleton": "harpoon_chain",
+    "materialMap": {
+      "harpoon_chain": "harpoon.chain"
+    },
+    "bounds": {
+      "min": [
+        -52,
+        -52,
+        -52
+      ],
+      "max": [
+        52,
+        52,
+        52
+      ]
+    },
+    "name": "models/harpoon/chain",
+    "stem": "models_harpoon_chain",
+    "mode": "new",
+    "comment": "The chain and the bolt of a harpoon thrower (art/harpoon/chain.py)"
+  },
+  {
+    "tool": "modelcook",
+    "op": "model",
+    "gltf": "../models/harpoon/heat.glb",
+    "lods": [
+      "../models/harpoon/heat_lod1.glb",
+      "../models/harpoon/heat_lod2.glb",
+      "../models/harpoon/heat_lod3.glb"
+    ],
+    "pixelSizes": [
+      0,
+      0.01,
+      0.026,
+      0.06
+    ],
+    "skeleton": "harpoon_chain",
+    "materialMap": {
+      "harpoon_heat": "harpoon.heat"
+    },
+    "bounds": {
+      "min": [
+        -52,
+        -52,
+        -52
+      ],
+      "max": [
+        52,
+        52,
+        52
+      ]
+    },
+    "name": "models/harpoon/heat",
+    "stem": "models_harpoon_heat",
+    "mode": "new",
+    "comment": "The chain and the bolt of a harpoon thrower (art/harpoon/chain.py)"
+  },
+  {
+    "tool": "animcook",
+    "op": "skeleton",
+    "name": "harpoon_thrower",
+    "gltf": "../models/harpoon/thrower.glb",
+    "comment": "Written by art/harpoon/moves.py"
+  },
+  {
+    "tool": "animcook",
+    "op": "clips",
+    "skeleton": "harpoon_thrower",
+    "gltf": "../models/harpoon/thrower-clips.glb",
+    "comment": "Written by art/harpoon/moves.py",
+    "tolerance": {
+      "rotation": 0.0006,
+      "position": 0.0008,
+      "scale": 0.002
+    },
+    "clips": {
+      "harpoon_thrower.thrower_sleeps": {
+        "animation": "thrower_sleeps",
+        "loop": true
+      },
+      "harpoon_thrower.thrower_wakes.once": {
+        "animation": "thrower_wakes",
+        "loop": false
+      },
+      "harpoon_thrower.thrower_stands": {
+        "animation": "thrower_stands",
+        "loop": true
+      },
+      "harpoon_thrower.thrower_winds.once": {
+        "animation": "thrower_winds",
+        "loop": false
+      },
+      "harpoon_thrower.thrower_loaded": {
+        "animation": "thrower_loaded",
+        "loop": true
+      },
+      "harpoon_thrower.thrower_shoots.once": {
+        "animation": "thrower_shoots",
+        "loop": false
+      },
+      "harpoon_thrower.thrower_holds": {
+        "animation": "thrower_holds",
+        "loop": true
+      },
+      "harpoon_thrower.thrower_breaks.once": {
+        "animation": "thrower_breaks",
+        "loop": false
+      },
+      "harpoon_thrower.thrower_broken": {
+        "animation": "thrower_broken",
+        "loop": true
+      },
+      "harpoon_thrower.turn_-180": {
+        "animation": "turn_-180",
+        "loop": true
+      },
+      "harpoon_thrower.turn_-165": {
+        "animation": "turn_-165",
+        "loop": true
+      },
+      "harpoon_thrower.turn_-150": {
+        "animation": "turn_-150",
+        "loop": true
+      },
+      "harpoon_thrower.turn_-135": {
+        "animation": "turn_-135",
+        "loop": true
+      },
+      "harpoon_thrower.turn_-120": {
+        "animation": "turn_-120",
+        "loop": true
+      },
+      "harpoon_thrower.turn_-105": {
+        "animation": "turn_-105",
+        "loop": true
+      },
+      "harpoon_thrower.turn_-90": {
+        "animation": "turn_-90",
+        "loop": true
+      },
+      "harpoon_thrower.turn_-75": {
+        "animation": "turn_-75",
+        "loop": true
+      },
+      "harpoon_thrower.turn_-60": {
+        "animation": "turn_-60",
+        "loop": true
+      },
+      "harpoon_thrower.turn_-45": {
+        "animation": "turn_-45",
+        "loop": true
+      },
+      "harpoon_thrower.turn_-30": {
+        "animation": "turn_-30",
+        "loop": true
+      },
+      "harpoon_thrower.turn_-15": {
+        "animation": "turn_-15",
+        "loop": true
+      },
+      "harpoon_thrower.turn_0": {
+        "animation": "turn_0",
+        "loop": true
+      },
+      "harpoon_thrower.turn_15": {
+        "animation": "turn_15",
+        "loop": true
+      },
+      "harpoon_thrower.turn_30": {
+        "animation": "turn_30",
+        "loop": true
+      },
+      "harpoon_thrower.turn_45": {
+        "animation": "turn_45",
+        "loop": true
+      },
+      "harpoon_thrower.turn_60": {
+        "animation": "turn_60",
+        "loop": true
+      },
+      "harpoon_thrower.turn_75": {
+        "animation": "turn_75",
+        "loop": true
+      },
+      "harpoon_thrower.turn_90": {
+        "animation": "turn_90",
+        "loop": true
+      },
+      "harpoon_thrower.turn_105": {
+        "animation": "turn_105",
+        "loop": true
+      },
+      "harpoon_thrower.turn_120": {
+        "animation": "turn_120",
+        "loop": true
+      },
+      "harpoon_thrower.turn_135": {
+        "animation": "turn_135",
+        "loop": true
+      },
+      "harpoon_thrower.turn_150": {
+        "animation": "turn_150",
+        "loop": true
+      },
+      "harpoon_thrower.turn_165": {
+        "animation": "turn_165",
+        "loop": true
+      },
+      "harpoon_thrower.tilt_-15": {
+        "animation": "tilt_-15",
+        "loop": true
+      },
+      "harpoon_thrower.tilt_0": {
+        "animation": "tilt_0",
+        "loop": true
+      },
+      "harpoon_thrower.tilt_15": {
+        "animation": "tilt_15",
+        "loop": true
+      },
+      "harpoon_thrower.tilt_30": {
+        "animation": "tilt_30",
+        "loop": true
+      },
+      "harpoon_thrower.tilt_45": {
+        "animation": "tilt_45",
+        "loop": true
+      },
+      "harpoon_thrower.tilt_60": {
+        "animation": "tilt_60",
+        "loop": true
+      },
+      "harpoon_thrower.tilt_75": {
+        "animation": "tilt_75",
+        "loop": true
+      },
+      "harpoon_thrower.tilt_90": {
+        "animation": "tilt_90",
+        "loop": true
+      },
+      "harpoon_thrower.coil_000": {
+        "animation": "coil_000",
+        "loop": true
+      },
+      "harpoon_thrower.coil_001": {
+        "animation": "coil_001",
+        "loop": true
+      },
+      "harpoon_thrower.coil_002": {
+        "animation": "coil_002",
+        "loop": true
+      },
+      "harpoon_thrower.coil_003": {
+        "animation": "coil_003",
+        "loop": true
+      },
+      "harpoon_thrower.coil_004": {
+        "animation": "coil_004",
+        "loop": true
+      },
+      "harpoon_thrower.coil_005": {
+        "animation": "coil_005",
+        "loop": true
+      },
+      "harpoon_thrower.coil_006": {
+        "animation": "coil_006",
+        "loop": true
+      },
+      "harpoon_thrower.coil_007": {
+        "animation": "coil_007",
+        "loop": true
+      },
+      "harpoon_thrower.coil_008": {
+        "animation": "coil_008",
+        "loop": true
+      },
+      "harpoon_thrower.coil_009": {
+        "animation": "coil_009",
+        "loop": true
+      },
+      "harpoon_thrower.coil_010": {
+        "animation": "coil_010",
+        "loop": true
+      },
+      "harpoon_thrower.coil_011": {
+        "animation": "coil_011",
+        "loop": true
+      },
+      "harpoon_thrower.coil_012": {
+        "animation": "coil_012",
+        "loop": true
+      },
+      "harpoon_thrower.coil_013": {
+        "animation": "coil_013",
+        "loop": true
+      },
+      "harpoon_thrower.coil_014": {
+        "animation": "coil_014",
+        "loop": true
+      },
+      "harpoon_thrower.coil_015": {
+        "animation": "coil_015",
+        "loop": true
+      },
+      "harpoon_thrower.coil_016": {
+        "animation": "coil_016",
+        "loop": true
+      },
+      "harpoon_thrower.coil_017": {
+        "animation": "coil_017",
+        "loop": true
+      },
+      "harpoon_thrower.coil_018": {
+        "animation": "coil_018",
+        "loop": true
+      },
+      "harpoon_thrower.coil_019": {
+        "animation": "coil_019",
+        "loop": true
+      },
+      "harpoon_thrower.coil_020": {
+        "animation": "coil_020",
+        "loop": true
+      },
+      "harpoon_thrower.coil_021": {
+        "animation": "coil_021",
+        "loop": true
+      },
+      "harpoon_thrower.coil_022": {
+        "animation": "coil_022",
+        "loop": true
+      },
+      "harpoon_thrower.coil_023": {
+        "animation": "coil_023",
+        "loop": true
+      },
+      "harpoon_thrower.coil_024": {
+        "animation": "coil_024",
+        "loop": true
+      },
+      "harpoon_thrower.coil_025": {
+        "animation": "coil_025",
+        "loop": true
+      },
+      "harpoon_thrower.coil_026": {
+        "animation": "coil_026",
+        "loop": true
+      },
+      "harpoon_thrower.coil_027": {
+        "animation": "coil_027",
+        "loop": true
+      },
+      "harpoon_thrower.coil_028": {
+        "animation": "coil_028",
+        "loop": true
+      },
+      "harpoon_thrower.coil_029": {
+        "animation": "coil_029",
+        "loop": true
+      },
+      "harpoon_thrower.coil_030": {
+        "animation": "coil_030",
+        "loop": true
+      },
+      "harpoon_thrower.coil_031": {
+        "animation": "coil_031",
+        "loop": true
+      },
+      "harpoon_thrower.coil_032": {
+        "animation": "coil_032",
+        "loop": true
+      },
+      "harpoon_thrower.coil_033": {
+        "animation": "coil_033",
+        "loop": true
+      },
+      "harpoon_thrower.coil_034": {
+        "animation": "coil_034",
+        "loop": true
+      },
+      "harpoon_thrower.coil_035": {
+        "animation": "coil_035",
+        "loop": true
+      },
+      "harpoon_thrower.coil_036": {
+        "animation": "coil_036",
+        "loop": true
+      },
+      "harpoon_thrower.coil_037": {
+        "animation": "coil_037",
+        "loop": true
+      },
+      "harpoon_thrower.coil_038": {
+        "animation": "coil_038",
+        "loop": true
+      },
+      "harpoon_thrower.coil_039": {
+        "animation": "coil_039",
+        "loop": true
+      },
+      "harpoon_thrower.coil_040": {
+        "animation": "coil_040",
+        "loop": true
+      },
+      "harpoon_thrower.coil_041": {
+        "animation": "coil_041",
+        "loop": true
+      },
+      "harpoon_thrower.coil_042": {
+        "animation": "coil_042",
+        "loop": true
+      },
+      "harpoon_thrower.coil_043": {
+        "animation": "coil_043",
+        "loop": true
+      },
+      "harpoon_thrower.coil_044": {
+        "animation": "coil_044",
+        "loop": true
+      },
+      "harpoon_thrower.coil_045": {
+        "animation": "coil_045",
+        "loop": true
+      },
+      "harpoon_thrower.coil_046": {
+        "animation": "coil_046",
+        "loop": true
+      },
+      "harpoon_thrower.coil_047": {
+        "animation": "coil_047",
+        "loop": true
+      },
+      "harpoon_thrower.coil_048": {
+        "animation": "coil_048",
+        "loop": true
+      },
+      "harpoon_thrower.coil_049": {
+        "animation": "coil_049",
+        "loop": true
+      },
+      "harpoon_thrower.coil_050": {
+        "animation": "coil_050",
+        "loop": true
+      },
+      "harpoon_thrower.coil_051": {
+        "animation": "coil_051",
+        "loop": true
+      },
+      "harpoon_thrower.coil_052": {
+        "animation": "coil_052",
+        "loop": true
+      },
+      "harpoon_thrower.coil_053": {
+        "animation": "coil_053",
+        "loop": true
+      },
+      "harpoon_thrower.coil_054": {
+        "animation": "coil_054",
+        "loop": true
+      },
+      "harpoon_thrower.coil_055": {
+        "animation": "coil_055",
+        "loop": true
+      },
+      "harpoon_thrower.coil_056": {
+        "animation": "coil_056",
+        "loop": true
+      },
+      "harpoon_thrower.coil_057": {
+        "animation": "coil_057",
+        "loop": true
+      },
+      "harpoon_thrower.coil_058": {
+        "animation": "coil_058",
+        "loop": true
+      },
+      "harpoon_thrower.coil_059": {
+        "animation": "coil_059",
+        "loop": true
+      },
+      "harpoon_thrower.coil_060": {
+        "animation": "coil_060",
+        "loop": true
+      },
+      "harpoon_thrower.coil_061": {
+        "animation": "coil_061",
+        "loop": true
+      },
+      "harpoon_thrower.coil_062": {
+        "animation": "coil_062",
+        "loop": true
+      },
+      "harpoon_thrower.coil_063": {
+        "animation": "coil_063",
+        "loop": true
+      },
+      "harpoon_thrower.coil_064": {
+        "animation": "coil_064",
+        "loop": true
+      },
+      "harpoon_thrower.coil_065": {
+        "animation": "coil_065",
+        "loop": true
+      },
+      "harpoon_thrower.coil_066": {
+        "animation": "coil_066",
+        "loop": true
+      },
+      "harpoon_thrower.coil_067": {
+        "animation": "coil_067",
+        "loop": true
+      },
+      "harpoon_thrower.coil_068": {
+        "animation": "coil_068",
+        "loop": true
+      },
+      "harpoon_thrower.coil_069": {
+        "animation": "coil_069",
+        "loop": true
+      },
+      "harpoon_thrower.coil_070": {
+        "animation": "coil_070",
+        "loop": true
+      },
+      "harpoon_thrower.coil_071": {
+        "animation": "coil_071",
+        "loop": true
+      },
+      "harpoon_thrower.coil_072": {
+        "animation": "coil_072",
+        "loop": true
+      },
+      "harpoon_thrower.coil_073": {
+        "animation": "coil_073",
+        "loop": true
+      },
+      "harpoon_thrower.coil_074": {
+        "animation": "coil_074",
+        "loop": true
+      },
+      "harpoon_thrower.coil_075": {
+        "animation": "coil_075",
+        "loop": true
+      },
+      "harpoon_thrower.coil_076": {
+        "animation": "coil_076",
+        "loop": true
+      },
+      "harpoon_thrower.coil_077": {
+        "animation": "coil_077",
+        "loop": true
+      },
+      "harpoon_thrower.coil_078": {
+        "animation": "coil_078",
+        "loop": true
+      },
+      "harpoon_thrower.coil_079": {
+        "animation": "coil_079",
+        "loop": true
+      },
+      "harpoon_thrower.coil_080": {
+        "animation": "coil_080",
+        "loop": true
+      },
+      "harpoon_thrower.coil_081": {
+        "animation": "coil_081",
+        "loop": true
+      },
+      "harpoon_thrower.coil_082": {
+        "animation": "coil_082",
+        "loop": true
+      },
+      "harpoon_thrower.coil_083": {
+        "animation": "coil_083",
+        "loop": true
+      },
+      "harpoon_thrower.coil_084": {
+        "animation": "coil_084",
+        "loop": true
+      },
+      "harpoon_thrower.coil_085": {
+        "animation": "coil_085",
+        "loop": true
+      },
+      "harpoon_thrower.coil_086": {
+        "animation": "coil_086",
+        "loop": true
+      },
+      "harpoon_thrower.coil_087": {
+        "animation": "coil_087",
+        "loop": true
+      },
+      "harpoon_thrower.coil_088": {
+        "animation": "coil_088",
+        "loop": true
+      },
+      "harpoon_thrower.coil_089": {
+        "animation": "coil_089",
+        "loop": true
+      },
+      "harpoon_thrower.coil_090": {
+        "animation": "coil_090",
+        "loop": true
+      },
+      "harpoon_thrower.coil_091": {
+        "animation": "coil_091",
+        "loop": true
+      },
+      "harpoon_thrower.coil_092": {
+        "animation": "coil_092",
+        "loop": true
+      },
+      "harpoon_thrower.coil_093": {
+        "animation": "coil_093",
+        "loop": true
+      },
+      "harpoon_thrower.coil_094": {
+        "animation": "coil_094",
+        "loop": true
+      },
+      "harpoon_thrower.coil_095": {
+        "animation": "coil_095",
+        "loop": true
+      },
+      "harpoon_thrower.coil_096": {
+        "animation": "coil_096",
+        "loop": true
+      },
+      "harpoon_thrower.coil_097": {
+        "animation": "coil_097",
+        "loop": true
+      },
+      "harpoon_thrower.coil_098": {
+        "animation": "coil_098",
+        "loop": true
+      },
+      "harpoon_thrower.coil_099": {
+        "animation": "coil_099",
+        "loop": true
+      },
+      "harpoon_thrower.coil_100": {
+        "animation": "coil_100",
+        "loop": true
+      },
+      "harpoon_thrower.coil_101": {
+        "animation": "coil_101",
+        "loop": true
+      },
+      "harpoon_thrower.coil_102": {
+        "animation": "coil_102",
+        "loop": true
+      },
+      "harpoon_thrower.coil_103": {
+        "animation": "coil_103",
+        "loop": true
+      },
+      "harpoon_thrower.coil_104": {
+        "animation": "coil_104",
+        "loop": true
+      },
+      "harpoon_thrower.coil_105": {
+        "animation": "coil_105",
+        "loop": true
+      },
+      "harpoon_thrower.coil_106": {
+        "animation": "coil_106",
+        "loop": true
+      },
+      "harpoon_thrower.coil_107": {
+        "animation": "coil_107",
+        "loop": true
+      },
+      "harpoon_thrower.coil_108": {
+        "animation": "coil_108",
+        "loop": true
+      },
+      "harpoon_thrower.coil_109": {
+        "animation": "coil_109",
+        "loop": true
+      },
+      "harpoon_thrower.coil_110": {
+        "animation": "coil_110",
+        "loop": true
+      },
+      "harpoon_thrower.coil_111": {
+        "animation": "coil_111",
+        "loop": true
+      },
+      "harpoon_thrower.coil_112": {
+        "animation": "coil_112",
+        "loop": true
+      },
+      "harpoon_thrower.coil_113": {
+        "animation": "coil_113",
+        "loop": true
+      },
+      "harpoon_thrower.coil_114": {
+        "animation": "coil_114",
+        "loop": true
+      },
+      "harpoon_thrower.coil_115": {
+        "animation": "coil_115",
+        "loop": true
+      },
+      "harpoon_thrower.coil_116": {
+        "animation": "coil_116",
+        "loop": true
+      },
+      "harpoon_thrower.coil_117": {
+        "animation": "coil_117",
+        "loop": true
+      },
+      "harpoon_thrower.coil_118": {
+        "animation": "coil_118",
+        "loop": true
+      },
+      "harpoon_thrower.coil_119": {
+        "animation": "coil_119",
+        "loop": true
+      },
+      "harpoon_thrower.coil_120": {
+        "animation": "coil_120",
+        "loop": true
+      },
+      "harpoon_thrower.coil_121": {
+        "animation": "coil_121",
+        "loop": true
+      },
+      "harpoon_thrower.coil_122": {
+        "animation": "coil_122",
+        "loop": true
+      },
+      "harpoon_thrower.coil_123": {
+        "animation": "coil_123",
+        "loop": true
+      },
+      "harpoon_thrower.coil_124": {
+        "animation": "coil_124",
+        "loop": true
+      },
+      "harpoon_thrower.coil_125": {
+        "animation": "coil_125",
+        "loop": true
+      },
+      "harpoon_thrower.coil_126": {
+        "animation": "coil_126",
+        "loop": true
+      },
+      "harpoon_thrower.coil_127": {
+        "animation": "coil_127",
+        "loop": true
+      },
+      "harpoon_thrower.coil_128": {
+        "animation": "coil_128",
+        "loop": true
+      },
+      "harpoon_thrower.coil_129": {
+        "animation": "coil_129",
+        "loop": true
+      },
+      "harpoon_thrower.coil_130": {
+        "animation": "coil_130",
+        "loop": true
+      },
+      "harpoon_thrower.coil_131": {
+        "animation": "coil_131",
+        "loop": true
+      },
+      "harpoon_thrower.coil_132": {
+        "animation": "coil_132",
+        "loop": true
+      },
+      "harpoon_thrower.coil_133": {
+        "animation": "coil_133",
+        "loop": true
+      },
+      "harpoon_thrower.coil_134": {
+        "animation": "coil_134",
+        "loop": true
+      },
+      "harpoon_thrower.coil_135": {
+        "animation": "coil_135",
+        "loop": true
+      },
+      "harpoon_thrower.coil_136": {
+        "animation": "coil_136",
+        "loop": true
+      },
+      "harpoon_thrower.coil_137": {
+        "animation": "coil_137",
+        "loop": true
+      },
+      "harpoon_thrower.coil_138": {
+        "animation": "coil_138",
+        "loop": true
+      },
+      "harpoon_thrower.coil_139": {
+        "animation": "coil_139",
+        "loop": true
+      },
+      "harpoon_thrower.coil_140": {
+        "animation": "coil_140",
+        "loop": true
+      },
+      "harpoon_thrower.coil_141": {
+        "animation": "coil_141",
+        "loop": true
+      },
+      "harpoon_thrower.coil_142": {
+        "animation": "coil_142",
+        "loop": true
+      },
+      "harpoon_thrower.coil_143": {
+        "animation": "coil_143",
+        "loop": true
+      },
+      "harpoon_thrower.coil_144": {
+        "animation": "coil_144",
+        "loop": true
+      },
+      "harpoon_thrower.coil_145": {
+        "animation": "coil_145",
+        "loop": true
+      },
+      "harpoon_thrower.coil_146": {
+        "animation": "coil_146",
+        "loop": true
+      },
+      "harpoon_thrower.coil_147": {
+        "animation": "coil_147",
+        "loop": true
+      },
+      "harpoon_thrower.coil_148": {
+        "animation": "coil_148",
+        "loop": true
+      },
+      "harpoon_thrower.coil_149": {
+        "animation": "coil_149",
+        "loop": true
+      },
+      "harpoon_thrower.coil_150": {
+        "animation": "coil_150",
+        "loop": true
+      },
+      "harpoon_thrower.coil_151": {
+        "animation": "coil_151",
+        "loop": true
+      },
+      "harpoon_thrower.coil_152": {
+        "animation": "coil_152",
+        "loop": true
+      },
+      "harpoon_thrower.coil_153": {
+        "animation": "coil_153",
+        "loop": true
+      },
+      "harpoon_thrower.coil_154": {
+        "animation": "coil_154",
+        "loop": true
+      },
+      "harpoon_thrower.coil_155": {
+        "animation": "coil_155",
+        "loop": true
+      },
+      "harpoon_thrower.coil_156": {
+        "animation": "coil_156",
+        "loop": true
+      },
+      "harpoon_thrower.coil_157": {
+        "animation": "coil_157",
+        "loop": true
+      },
+      "harpoon_thrower.coil_158": {
+        "animation": "coil_158",
+        "loop": true
+      },
+      "harpoon_thrower.coil_159": {
+        "animation": "coil_159",
+        "loop": true
+      },
+      "harpoon_thrower.coil_160": {
+        "animation": "coil_160",
+        "loop": true
+      }
+    }
+  },
+  {
+    "tool": "modelcook",
+    "op": "model",
+    "gltf": "../models/harpoon/thrower.glb",
+    "lods": [
+      "../models/harpoon/thrower_lod1.glb",
+      "../models/harpoon/thrower_lod2.glb",
+      "../models/harpoon/thrower_lod3.glb"
+    ],
+    "pixelSizes": [
+      0,
+      0.008,
+      0.022,
+      0.055
+    ],
+    "skeleton": "harpoon_thrower",
+    "materialMap": {
+      "harpoon_thrower": "harpoon.thrower"
+    },
+    "bounds": {
+      "min": [
+        -2.6,
+        -0.5,
+        -2.6
+      ],
+      "max": [
+        2.6,
+        3.6,
+        2.6
+      ]
+    },
+    "name": "models/harpoon/thrower",
+    "stem": "models_harpoon_thrower",
+    "mode": "new",
+    "comment": "A bolt thrower at a post of the trap (art/harpoon/thrower.py)"
+  },
+  {
+    "tool": "animcook",
+    "op": "skeleton",
+    "name": "harpoon_bonds",
+    "gltf": "../models/harpoon/bonds.glb",
+    "comment": "Written by art/harpoon/bonds.py"
+  },
+  {
+    "tool": "animcook",
+    "op": "clips",
+    "skeleton": "harpoon_bonds",
+    "gltf": "../models/harpoon/bonds-clips.glb",
+    "comment": "Written by art/harpoon/bonds.py",
+    "tolerance": {
+      "rotation": 0.002,
+      "position": 0.003,
+      "scale": 0.004
+    },
+    "clips": {
+      "harpoon_bonds.hidden": {
+        "animation": "hidden",
+        "loop": true
+      },
+      "harpoon_bonds.burns_left.once": {
+        "animation": "burns_left",
+        "loop": false
+      },
+      "harpoon_bonds.burns_right.once": {
+        "animation": "burns_right",
+        "loop": false
+      },
+      "harpoon_bonds.crash_left.once": {
+        "animation": "crash_left",
+        "loop": false
+      },
+      "harpoon_bonds.crash_right.once": {
+        "animation": "crash_right",
+        "loop": false
+      },
+      "harpoon_bonds.free_left.once": {
+        "animation": "free_left",
+        "loop": false
+      },
+      "harpoon_bonds.free_right.once": {
+        "animation": "free_right",
+        "loop": false
+      },
+      "harpoon_bonds.lies_left": {
+        "animation": "lies_left",
+        "loop": true
+      },
+      "harpoon_bonds.lies_right": {
+        "animation": "lies_right",
+        "loop": true
+      }
+    }
+  },
+  {
+    "tool": "modelcook",
+    "op": "model",
+    "gltf": "../models/harpoon/bonds.glb",
+    "lods": [
+      "../models/harpoon/bonds_lod1.glb",
+      "../models/harpoon/bonds_lod2.glb",
+      "../models/harpoon/bonds_lod3.glb"
+    ],
+    "pixelSizes": [
+      0,
+      0.01,
+      0.026,
+      0.06
+    ],
+    "skeleton": "harpoon_bonds",
+    "materialMap": {
+      "harpoon_chain": "harpoon.chain"
+    },
+    "bounds": {
+      "min": [
+        -8,
+        -2,
+        -6
+      ],
+      "max": [
+        8,
+        10,
+        9
+      ]
+    },
+    "name": "models/harpoon/bonds",
+    "stem": "models_harpoon_bonds",
+    "mode": "new",
+    "comment": "The chains across a dragon that lies bound (art/harpoon/bonds.py)"
+  },
+  {
+    "tool": "modelcook",
+    "op": "model",
+    "gltf": "../models/harpoon/bonds_heat.glb",
+    "lods": [
+      "../models/harpoon/bonds_heat_lod1.glb",
+      "../models/harpoon/bonds_heat_lod2.glb",
+      "../models/harpoon/bonds_heat_lod3.glb"
+    ],
+    "pixelSizes": [
+      0,
+      0.01,
+      0.026,
+      0.06
+    ],
+    "skeleton": "harpoon_bonds",
+    "materialMap": {
+      "harpoon_heat": "harpoon.heat"
+    },
+    "bounds": {
+      "min": [
+        -8,
+        -2,
+        -6
+      ],
+      "max": [
+        8,
+        10,
+        9
+      ]
+    },
+    "name": "models/harpoon/bonds_heat",
+    "stem": "models_harpoon_bonds_heat",
+    "mode": "new",
+    "comment": "The chains across a dragon that lies bound (art/harpoon/bonds.py)"
+  }
+]

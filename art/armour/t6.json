@@ -1,0 +1,96 @@
+{
+  "format": 1,
+  "armour": "t6",
+  "about": "Sunfeather: a feathered serpent of gold and jade winds round the horse, night at its tail, sunrise in its hood. models/textures/armour/t6_feathers.png belongs to the effect (shed feathers): four in a row, 128 x 256 each, quill down.",
+  "model": {
+    "gltf": "models/armour/t6.glb",
+    "lods": ["models/armour/t6_lod1.glb", "models/armour/t6_lod2.glb", "models/armour/t6_lod3.glb"],
+    "pixelSizes": [0, 0.012, 0.028, 0.065]
+  },
+  "pegasus": {
+    "gltf": "models/armour/t6_pegasus.glb",
+    "lods": ["models/armour/t6_pegasus_lod1.glb", "models/armour/t6_pegasus_lod2.glb", "models/armour/t6_pegasus_lod3.glb"],
+    "pixelSizes": [0, 0.012, 0.028, 0.065]
+  },
+  "materials": {
+    "armour.t6.main": {
+      "kind": "opaque",
+      "albedo": "models/textures/armour/t6_main.png",
+      "normal": "models/textures/armour/t6_main_n.png",
+      "metallicRoughness": "models/textures/armour/t6_main_orm.png",
+      "occlusion": "models/textures/armour/t6_main_orm.png",
+      "emissive": { "map": "models/textures/armour/t6_main_glow.png", "strength": 1, "exposure": 0.75 },
+      "doubleSided": true
+    },
+    "armour.t6.soft": {
+      "kind": "dithered",
+      "albedo": "models/textures/armour/t6_soft.png",
+      "normal": "models/textures/armour/t6_soft_n.png",
+      "metallicRoughness": "models/textures/armour/t6_soft_orm.png",
+      "occlusion": "models/textures/armour/t6_soft_orm.png",
+      "doubleSided": true
+    },
+    "armour.t6.leather": {
+      "albedo": "models/textures/leather_albedo.png",
+      "tint": "#8f7468",
+      "normal": "models/textures/leather_normal.png",
+      "metallicRoughness": "models/textures/leather_orm.png",
+      "occlusion": "models/textures/leather_orm.png",
+      "doubleSided": true
+    },
+    "armour.t6.brass": {
+      "kind": "metal",
+      "albedo": "models/textures/metal_albedo.png",
+      "tint": "#f3cf83",
+      "normal": "models/textures/metal_normal.png",
+      "metallicRoughness": "models/textures/metal_orm.png",
+      "occlusion": "models/textures/metal_orm.png",
+      "doubleSided": true
+    },
+    "armour.t6.steel": {
+      "kind": "metal",
+      "albedo": "models/textures/metal_albedo.png",
+      "tint": "#dfb468",
+      "normal": "models/textures/metal_normal.png",
+      "metallicRoughness": "models/textures/metal_orm.png",
+      "occlusion": "models/textures/metal_orm.png",
+      "doubleSided": true
+    }
+  },
+  "items": [
+    {
+      "key": "t6",
+      "icon": "icons/horse-armor-t6.png",
+      "wears": {
+        "AR_Main": "armour.t6.main",
+        "AR_Soft": "armour.t6.soft",
+        "WH_Leather": "armour.t6.leather",
+        "WH_Brass": "armour.t6.brass",
+        "WH_Steel": "armour.t6.steel"
+      },
+      "name": {
+        "en": "Sunfeather Barding",
+        "de": "Sonnenfeder-Rossharnisch",
+        "fr": "Barde de Plume-soleil"
+      },
+      "description": {
+        "en": "A feathered serpent that is the day itself: night at its tail, sunrise in its hood. You always ride into the morning.",
+        "de": "Eine gefiederte Schlange, die der Tag selbst ist: am Schweif die Nacht, über dem Kopf der Sonnenaufgang. Du reitest immer in den Morgen.",
+        "fr": "Un serpent à plumes qui est le jour lui-même : la nuit à sa queue, l'aube à sa tête. Vous chevauchez toujours vers le matin."
+      },
+      "hit": 0.85,
+      "recipe": {
+        "station": "0x41bf48ce",
+        "menuGroup": "0x41bf48ce/b50bb867-6d23-4d69-8c51-9e61212e2aec",
+        "needs": {
+          "Material_T6_Gold_Bar": 3,
+          "Material_T6_Green_Vitriol_Dust": 6,
+          "Material_T6_Water_Reptile_Leather": 2,
+          "Material_T3_Feather": 10,
+          "Material_T4_Fabric_Red": 2
+        }
+      }
+    }
+  ],
+  "credits": "own work, no third-party files"
+}

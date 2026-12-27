@@ -1,0 +1,30 @@
+{
+  "format": 1,
+  "armour": "l2",
+  "mount": "leopard",
+  "about": "A book of spells takes itself apart round a snow leopard. Every time she stretches in the leap the crystal is whole again for one heartbeat, every time she arches it breaks over her back; what is lost the book has drawn in light from memory, and all it remembered were her spots. One gap holds a shard of the vase she pushed off the arch-mage's shelf.",
+  "model": {
+    "gltf": "models/mounts/leopard/armour/l2.glb",
+    "lods": ["models/mounts/leopard/armour/l2_lod1.glb", "models/mounts/leopard/armour/l2_lod2.glb", "models/mounts/leopard/armour/l2_lod3.glb"],
+    "pixelSizes": [0, 0.012, 0.028, 0.065]
+  },
+  "materials": {
+    "leopard.armour.l2": {
+      "kind": "opaque",
+      "albedo": "models/textures/leopard/armour_l2_albedo.png",
+      "normal": "models/textures/leopard/armour_l2_normal.png",
+      "metallicRoughness": "models/textures/leopard/armour_l2_orm.png",
+      "occlusion": "models/textures/leopard/armour_l2_orm.png",
+      "emissive": {
+        "map": "models/textures/leopard/armour_l2_glow.png",
+        "strength": 1.7,
+        "exposure": 0.75
+      },
+      "doubleSided": true
+    }
+  },
+  "wears": {
+    "armour": "leopard.armour.l2"
+  },
+  "coats": ["snow"]
+}

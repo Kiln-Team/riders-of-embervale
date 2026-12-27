@@ -1,0 +1,1397 @@
+{
+  "format": 1,
+  "comment": "Made by art/pegasus/make_blocks.py: the horse's graph (blocks/animations.json: change it there) without its hills, over the same clips with wings on, and its looks in the air from models/flight.json. Their clips are in models/pegasus-air-clips.glb: assets/cook.json names them.",
+  "animations": {
+    "pegasus-moves": {
+      "clips": "models/pegasus-ground-clips.glb",
+      "skeleton": "pegasus",
+      "retarget": {},
+      "idle": {
+        "clip": "idle",
+        "blendIn": 0.35
+      },
+      "idleCombat": {
+        "clip": "alert",
+        "blendIn": 0.35
+      },
+      "walk": {
+        "blendIn": 0.3,
+        "blend": {
+          "input": "moveDirection",
+          "clips": {
+            "-180": "walk_back",
+            "-135": "strafe_back_right",
+            "-90": "strafe_right",
+            "-45": "strafe_fore_right",
+            "-22": {
+              "blend": {
+                "input": "turn",
+                "circular": false,
+                "smoothing": -1,
+                "clips": {
+                  "-1": "walk_left",
+                  "0": "walk",
+                  "1": "walk_right"
+                }
+              }
+            },
+            "22": {
+              "blend": {
+                "input": "turn",
+                "circular": false,
+                "smoothing": -1,
+                "clips": {
+                  "-1": "walk_left",
+                  "0": "walk",
+                  "1": "walk_right"
+                }
+              }
+            },
+            "45": "strafe_fore_left",
+            "90": "strafe_left",
+            "135": "strafe_back_left",
+            "180": "walk_back"
+          },
+          "circular": true
+        }
+      },
+      "run": {
+        "blend": {
+          "input": "turn",
+          "circular": false,
+          "smoothing": -1,
+          "clips": {
+            "-1": {
+              "blend": {
+                "input": "0x251ea4f4",
+                "circular": false,
+                "smoothing": -1,
+                "clips": {
+                  "5.4": "canter_slow_left",
+                  "9": "canter_fast_left"
+                }
+              }
+            },
+            "0": {
+              "blend": {
+                "input": "0x251ea4f4",
+                "clips": {
+                  "5.4": "canter_slow",
+                  "7.5": "canter",
+                  "9": "canter_fast"
+                },
+                "circular": false,
+                "smoothing": -1
+              }
+            },
+            "1": {
+              "blend": {
+                "input": "0x251ea4f4",
+                "circular": false,
+                "smoothing": -1,
+                "clips": {
+                  "5.4": "canter_slow_right",
+                  "9": "canter_fast_right"
+                }
+              }
+            }
+          }
+        },
+        "blendIn": 0.2
+      },
+      "sprint": {
+        "blend": {
+          "input": "turn",
+          "circular": false,
+          "smoothing": -1,
+          "clips": {
+            "-1": {
+              "blend": {
+                "input": "0x251ea4f4",
+                "circular": false,
+                "smoothing": -1,
+                "clips": {
+                  "7.8": "gallop_slow_left",
+                  "12": "gallop_left"
+                }
+              }
+            },
+            "0": {
+              "blend": {
+                "input": "0x251ea4f4",
+                "clips": {
+                  "7.8": "gallop_slow",
+                  "12": "gallop"
+                },
+                "circular": false,
+                "smoothing": -1
+              }
+            },
+            "1": {
+              "blend": {
+                "input": "0x251ea4f4",
+                "circular": false,
+                "smoothing": -1,
+                "clips": {
+                  "7.8": "gallop_slow_right",
+                  "12": "gallop_right"
+                }
+              }
+            }
+          }
+        },
+        "blendIn": 0.3
+      },
+      "fall": {
+        "clip": "fall",
+        "loop": true,
+        "blendIn": 0.2
+      },
+      "dead": {
+        "clip": "death",
+        "blendIn": 0.1
+      },
+      "hit": "hit",
+      "stagger": {
+        "clip": "hit",
+        "blendIn": 0.06
+      },
+      "states": {
+        "trot": {
+          "blend": {
+            "input": "turn",
+            "circular": false,
+            "smoothing": -1,
+            "clips": {
+              "-1": {
+                "blend": {
+                  "input": "0x251ea4f4",
+                  "circular": false,
+                  "smoothing": -1,
+                  "clips": {
+                    "2.8": "trot_slow_left",
+                    "6": "trot_fast_left"
+                  }
+                }
+              },
+              "0": {
+                "blend": {
+                  "input": "0x251ea4f4",
+                  "clips": {
+                    "2.8": "trot_slow",
+                    "4.6": "trot",
+                    "6": "trot_fast"
+                  },
+                  "circular": false,
+                  "smoothing": -1
+                }
+              },
+              "1": {
+                "blend": {
+                  "input": "0x251ea4f4",
+                  "circular": false,
+                  "smoothing": -1,
+                  "clips": {
+                    "2.8": "trot_slow_right",
+                    "6": "trot_fast_right"
+                  }
+                }
+              }
+            }
+          },
+          "loop": true,
+          "blendIn": 0.18
+        },
+        "canter_off": {
+          "blend": {
+            "input": "turn",
+            "circular": false,
+            "smoothing": -1,
+            "clips": {
+              "-1": {
+                "blend": {
+                  "input": "0x251ea4f4",
+                  "circular": false,
+                  "smoothing": -1,
+                  "clips": {
+                    "5.4": "canter_off_slow_left",
+                    "9": "canter_off_fast_left"
+                  }
+                }
+              },
+              "0": {
+                "blend": {
+                  "input": "0x251ea4f4",
+                  "clips": {
+                    "5.4": "canter_off_slow",
+                    "7.5": "canter_off",
+                    "9": "canter_off_fast"
+                  },
+                  "circular": false,
+                  "smoothing": -1
+                }
+              },
+              "1": {
+                "blend": {
+                  "input": "0x251ea4f4",
+                  "circular": false,
+                  "smoothing": -1,
+                  "clips": {
+                    "5.4": "canter_off_slow_right",
+                    "9": "canter_off_fast_right"
+                  }
+                }
+              }
+            }
+          },
+          "loop": true,
+          "blendIn": 0.2
+        },
+        "gallop_off": {
+          "blend": {
+            "input": "turn",
+            "circular": false,
+            "smoothing": -1,
+            "clips": {
+              "-1": {
+                "blend": {
+                  "input": "0x251ea4f4",
+                  "circular": false,
+                  "smoothing": -1,
+                  "clips": {
+                    "7.8": "gallop_off_slow_left",
+                    "12": "gallop_off_left"
+                  }
+                }
+              },
+              "0": {
+                "blend": {
+                  "input": "0x251ea4f4",
+                  "clips": {
+                    "7.8": "gallop_off_slow",
+                    "12": "gallop_off"
+                  },
+                  "circular": false,
+                  "smoothing": -1
+                }
+              },
+              "1": {
+                "blend": {
+                  "input": "0x251ea4f4",
+                  "circular": false,
+                  "smoothing": -1,
+                  "clips": {
+                    "7.8": "gallop_off_slow_right",
+                    "12": "gallop_off_right"
+                  }
+                }
+              }
+            }
+          },
+          "loop": true,
+          "blendIn": 0.3
+        },
+        "turn_left": {
+          "blend": {
+            "input": "turn",
+            "clips": {
+              "-1": "turn_left",
+              "-0.2": "turn_left_slow"
+            },
+            "circular": false
+          },
+          "loop": true,
+          "blendIn": 0.25
+        },
+        "turn_right": {
+          "blend": {
+            "input": "turn",
+            "clips": {
+              "0.2": "turn_right_slow",
+              "1": "turn_right"
+            },
+            "circular": false
+          },
+          "loop": true,
+          "blendIn": 0.25
+        },
+        "rear": {
+          "clip": "rear",
+          "loop": false,
+          "blendIn": 0.12
+        },
+        "kick": {
+          "clip": "kick",
+          "loop": false,
+          "blendIn": 0.08
+        },
+        "jump": {
+          "clip": "jump",
+          "loop": false,
+          "blendIn": 0.12,
+          "then": "jump_air"
+        },
+        "jump_air": {
+          "clip": "fall",
+          "loop": true,
+          "blendIn": 0.2
+        },
+        "land": {
+          "clip": "land",
+          "loop": false,
+          "blendIn": 0.08
+        },
+        "leap": {
+          "blend": {
+            "input": "turn",
+            "clips": {
+              "-1": "leap_left",
+              "0": "leap",
+              "1": "leap_right"
+            },
+            "circular": false
+          },
+          "loop": false,
+          "blendIn": 0.12,
+          "then": "leap_air"
+        },
+        "leap_air": {
+          "clip": "fall",
+          "loop": true,
+          "blendIn": 0.2
+        },
+        "land_run": {
+          "blend": {
+            "input": "turn",
+            "circular": false,
+            "smoothing": -1,
+            "clips": {
+              "-1": "land_run_left",
+              "0": {
+                "blend": {
+                  "input": "0x251ea4f4",
+                  "clips": {
+                    "5.4": "land_run_slow",
+                    "7.5": "land_run",
+                    "12": "land_run_fast"
+                  },
+                  "circular": false,
+                  "smoothing": -1
+                }
+              },
+              "1": "land_run_right"
+            }
+          },
+          "loop": false,
+          "blendIn": 0.1
+        },
+        "land_run_off": {
+          "blend": {
+            "input": "turn",
+            "circular": false,
+            "smoothing": -1,
+            "clips": {
+              "-1": "land_run_off_left",
+              "0": {
+                "blend": {
+                  "input": "0x251ea4f4",
+                  "clips": {
+                    "5.4": "land_run_off_slow",
+                    "7.5": "land_run_off",
+                    "12": "land_run_off_fast"
+                  },
+                  "circular": false,
+                  "smoothing": -1
+                }
+              },
+              "1": "land_run_off_right"
+            }
+          },
+          "loop": false,
+          "blendIn": 0.1
+        },
+        "stop": {
+          "clip": "stop",
+          "loop": false,
+          "blendIn": 0.14
+        },
+        "stop_short": {
+          "clip": "stop_short",
+          "loop": false,
+          "blendIn": 0.14
+        },
+        "rise": {
+          "clip": "rise",
+          "loop": false,
+          "blendIn": 0.05
+        },
+        "alert": {
+          "clip": "alert",
+          "loop": true,
+          "blendIn": 0.35
+        },
+        "idle_winded": {
+          "clip": "idle_winded",
+          "loop": true,
+          "blendIn": 0.4
+        },
+        "idle_look": {
+          "clip": "idle_look",
+          "loop": false,
+          "blendIn": 0.3
+        },
+        "idle_graze": {
+          "clip": "idle_graze",
+          "loop": false,
+          "blendIn": 0.3
+        },
+        "wade": {
+          "blend": {
+            "input": "turn",
+            "clips": {
+              "-1": "wade_left",
+              "0": "wade",
+              "1": "wade_right"
+            },
+            "circular": false
+          },
+          "loop": true,
+          "blendIn": 0.6
+        },
+        "swim": {
+          "blend": {
+            "input": "turn",
+            "clips": {
+              "-1": "swim_left",
+              "0": "swim",
+              "1": "swim_right"
+            },
+            "circular": false
+          },
+          "loop": true,
+          "blendIn": 0.45
+        },
+        "tread": {
+          "clip": "tread",
+          "loop": true,
+          "blendIn": 0.45
+        },
+        "glide": {
+          "blend": {
+            "input": "turn",
+            "circular": false,
+            "smoothing": -1,
+            "clips": {
+              "-1": {
+                "blend": {
+                  "input": "climb",
+                  "circular": false,
+                  "smoothing": -1,
+                  "clips": {
+                    "-1": "glide_dive_left",
+                    "0": "glide_left",
+                    "1": "glide_climb_left"
+                  }
+                }
+              },
+              "0": {
+                "blend": {
+                  "input": "climb",
+                  "circular": false,
+                  "smoothing": -1,
+                  "clips": {
+                    "-1": "glide_dive",
+                    "0": "glide",
+                    "1": "glide_climb"
+                  }
+                }
+              },
+              "1": {
+                "blend": {
+                  "input": "climb",
+                  "circular": false,
+                  "smoothing": -1,
+                  "clips": {
+                    "-1": "glide_dive_right",
+                    "0": "glide_right",
+                    "1": "glide_climb_right"
+                  }
+                }
+              }
+            }
+          },
+          "loop": true,
+          "blendIn": 0.8
+        },
+        "flap": {
+          "blend": {
+            "input": "turn",
+            "circular": false,
+            "smoothing": -1,
+            "clips": {
+              "-1": {
+                "blend": {
+                  "input": "climb",
+                  "circular": false,
+                  "smoothing": -1,
+                  "clips": {
+                    "-1": "flap_dive_left",
+                    "0": "flap_left",
+                    "1": "flap_climb_left"
+                  }
+                }
+              },
+              "0": {
+                "blend": {
+                  "input": "climb",
+                  "circular": false,
+                  "smoothing": -1,
+                  "clips": {
+                    "-1": "flap_dive",
+                    "0": "flap",
+                    "1": "flap_climb"
+                  }
+                }
+              },
+              "1": {
+                "blend": {
+                  "input": "climb",
+                  "circular": false,
+                  "smoothing": -1,
+                  "clips": {
+                    "-1": "flap_dive_right",
+                    "0": "flap_right",
+                    "1": "flap_climb_right"
+                  }
+                }
+              }
+            }
+          },
+          "loop": true,
+          "blendIn": 0.9
+        },
+        "flap_hard": {
+          "blend": {
+            "input": "turn",
+            "circular": false,
+            "smoothing": -1,
+            "clips": {
+              "-1": {
+                "blend": {
+                  "input": "climb",
+                  "circular": false,
+                  "smoothing": -1,
+                  "clips": {
+                    "-1": "flap_hard_dive_left",
+                    "0": "flap_hard_left",
+                    "1": "flap_hard_climb_left"
+                  }
+                }
+              },
+              "0": {
+                "blend": {
+                  "input": "climb",
+                  "circular": false,
+                  "smoothing": -1,
+                  "clips": {
+                    "-1": "flap_hard_dive",
+                    "0": "flap_hard",
+                    "1": "flap_hard_climb"
+                  }
+                }
+              },
+              "1": {
+                "blend": {
+                  "input": "climb",
+                  "circular": false,
+                  "smoothing": -1,
+                  "clips": {
+                    "-1": "flap_hard_dive_right",
+                    "0": "flap_hard_right",
+                    "1": "flap_hard_climb_right"
+                  }
+                }
+              }
+            }
+          },
+          "loop": true,
+          "blendIn": 0.6
+        },
+        "hover": {
+          "blend": {
+            "input": "turn",
+            "circular": false,
+            "smoothing": -1,
+            "clips": {
+              "-1": {
+                "blend": {
+                  "input": "climb",
+                  "circular": false,
+                  "smoothing": -1,
+                  "clips": {
+                    "-1": "hover_sink_left",
+                    "0": "hover_left",
+                    "1": "hover_rise_left"
+                  }
+                }
+              },
+              "0": {
+                "blend": {
+                  "input": "climb",
+                  "circular": false,
+                  "smoothing": -1,
+                  "clips": {
+                    "-1": "hover_sink",
+                    "0": "hover",
+                    "1": "hover_rise"
+                  }
+                }
+              },
+              "1": {
+                "blend": {
+                  "input": "climb",
+                  "circular": false,
+                  "smoothing": -1,
+                  "clips": {
+                    "-1": "hover_sink_right",
+                    "0": "hover_right",
+                    "1": "hover_rise_right"
+                  }
+                }
+              }
+            }
+          },
+          "loop": true,
+          "blendIn": 0.85
+        },
+        "brake": {
+          "blend": {
+            "input": "turn",
+            "circular": false,
+            "smoothing": -1,
+            "clips": {
+              "-1": "brake_left",
+              "0": "brake",
+              "1": "brake_right"
+            }
+          },
+          "loop": true,
+          "blendIn": 0.6
+        },
+        "stoop": {
+          "blend": {
+            "input": "turn",
+            "circular": false,
+            "smoothing": -1,
+            "clips": {
+              "-1": {
+                "blend": {
+                  "input": "climb",
+                  "circular": false,
+                  "smoothing": -1,
+                  "clips": {
+                    "-1": "stoop_dive_left",
+                    "0": "stoop_left"
+                  }
+                }
+              },
+              "0": {
+                "blend": {
+                  "input": "climb",
+                  "circular": false,
+                  "smoothing": -1,
+                  "clips": {
+                    "-1": "stoop_dive",
+                    "0": "stoop"
+                  }
+                }
+              },
+              "1": {
+                "blend": {
+                  "input": "climb",
+                  "circular": false,
+                  "smoothing": -1,
+                  "clips": {
+                    "-1": "stoop_dive_right",
+                    "0": "stoop_right"
+                  }
+                }
+              }
+            }
+          },
+          "loop": true,
+          "blendIn": 0.45
+        },
+        "hover_off": {
+          "blend": {
+            "input": "turn",
+            "circular": false,
+            "smoothing": -1,
+            "clips": {
+              "-1": {
+                "blend": {
+                  "input": "climb",
+                  "circular": false,
+                  "smoothing": -1,
+                  "clips": {
+                    "-1": "hover_off_dive_left",
+                    "0": "hover_off_left",
+                    "1": "hover_off_climb_left"
+                  }
+                }
+              },
+              "0": {
+                "blend": {
+                  "input": "climb",
+                  "circular": false,
+                  "smoothing": -1,
+                  "clips": {
+                    "-1": "hover_off_dive",
+                    "0": "hover_off",
+                    "1": "hover_off_climb"
+                  }
+                }
+              },
+              "1": {
+                "blend": {
+                  "input": "climb",
+                  "circular": false,
+                  "smoothing": -1,
+                  "clips": {
+                    "-1": "hover_off_dive_right",
+                    "0": "hover_off_right",
+                    "1": "hover_off_climb_right"
+                  }
+                }
+              }
+            }
+          },
+          "loop": false,
+          "blendIn": 0.3
+        },
+        "harder": {
+          "blend": {
+            "input": "turn",
+            "circular": false,
+            "smoothing": -1,
+            "clips": {
+              "-1": {
+                "blend": {
+                  "input": "climb",
+                  "circular": false,
+                  "smoothing": -1,
+                  "clips": {
+                    "-1": "harder_dive_left",
+                    "0": "harder_left",
+                    "1": "harder_climb_left"
+                  }
+                }
+              },
+              "0": {
+                "blend": {
+                  "input": "climb",
+                  "circular": false,
+                  "smoothing": -1,
+                  "clips": {
+                    "-1": "harder_dive",
+                    "0": "harder",
+                    "1": "harder_climb"
+                  }
+                }
+              },
+              "1": {
+                "blend": {
+                  "input": "climb",
+                  "circular": false,
+                  "smoothing": -1,
+                  "clips": {
+                    "-1": "harder_dive_right",
+                    "0": "harder_right",
+                    "1": "harder_climb_right"
+                  }
+                }
+              }
+            }
+          },
+          "loop": false,
+          "blendIn": 0.35
+        },
+        "easier": {
+          "blend": {
+            "input": "turn",
+            "circular": false,
+            "smoothing": -1,
+            "clips": {
+              "-1": {
+                "blend": {
+                  "input": "climb",
+                  "circular": false,
+                  "smoothing": -1,
+                  "clips": {
+                    "-1": "easier_dive_left",
+                    "0": "easier_left",
+                    "1": "easier_climb_left"
+                  }
+                }
+              },
+              "0": {
+                "blend": {
+                  "input": "climb",
+                  "circular": false,
+                  "smoothing": -1,
+                  "clips": {
+                    "-1": "easier_dive",
+                    "0": "easier",
+                    "1": "easier_climb"
+                  }
+                }
+              },
+              "1": {
+                "blend": {
+                  "input": "climb",
+                  "circular": false,
+                  "smoothing": -1,
+                  "clips": {
+                    "-1": "easier_dive_right",
+                    "0": "easier_right",
+                    "1": "easier_climb_right"
+                  }
+                }
+              }
+            }
+          },
+          "loop": false,
+          "blendIn": 0.35
+        },
+        "rein_in": {
+          "blend": {
+            "input": "turn",
+            "circular": false,
+            "smoothing": -1,
+            "clips": {
+              "-1": {
+                "blend": {
+                  "input": "climb",
+                  "circular": false,
+                  "smoothing": -1,
+                  "clips": {
+                    "-1": "rein_in_dive_left",
+                    "0": "rein_in_left",
+                    "1": "rein_in_climb_left"
+                  }
+                }
+              },
+              "0": {
+                "blend": {
+                  "input": "climb",
+                  "circular": false,
+                  "smoothing": -1,
+                  "clips": {
+                    "-1": "rein_in_dive",
+                    "0": "rein_in",
+                    "1": "rein_in_climb"
+                  }
+                }
+              },
+              "1": {
+                "blend": {
+                  "input": "climb",
+                  "circular": false,
+                  "smoothing": -1,
+                  "clips": {
+                    "-1": "rein_in_dive_right",
+                    "0": "rein_in_right",
+                    "1": "rein_in_climb_right"
+                  }
+                }
+              }
+            }
+          },
+          "loop": false,
+          "blendIn": 0.3
+        },
+        "tuck": {
+          "blend": {
+            "input": "turn",
+            "circular": false,
+            "smoothing": -1,
+            "clips": {
+              "-1": {
+                "blend": {
+                  "input": "climb",
+                  "circular": false,
+                  "smoothing": -1,
+                  "clips": {
+                    "-1": "tuck_dive_left",
+                    "0": "tuck_left",
+                    "1": "tuck_climb_left"
+                  }
+                }
+              },
+              "0": {
+                "blend": {
+                  "input": "climb",
+                  "circular": false,
+                  "smoothing": -1,
+                  "clips": {
+                    "-1": "tuck_dive",
+                    "0": "tuck",
+                    "1": "tuck_climb"
+                  }
+                }
+              },
+              "1": {
+                "blend": {
+                  "input": "climb",
+                  "circular": false,
+                  "smoothing": -1,
+                  "clips": {
+                    "-1": "tuck_dive_right",
+                    "0": "tuck_right",
+                    "1": "tuck_climb_right"
+                  }
+                }
+              }
+            }
+          },
+          "loop": false,
+          "blendIn": 0.25
+        },
+        "unfurl": {
+          "blend": {
+            "input": "turn",
+            "circular": false,
+            "smoothing": -1,
+            "clips": {
+              "-1": {
+                "blend": {
+                  "input": "climb",
+                  "circular": false,
+                  "smoothing": -1,
+                  "clips": {
+                    "-1": "unfurl_dive_left",
+                    "0": "unfurl_left",
+                    "1": "unfurl_climb_left"
+                  }
+                }
+              },
+              "0": {
+                "blend": {
+                  "input": "climb",
+                  "circular": false,
+                  "smoothing": -1,
+                  "clips": {
+                    "-1": "unfurl_dive",
+                    "0": "unfurl",
+                    "1": "unfurl_climb"
+                  }
+                }
+              },
+              "1": {
+                "blend": {
+                  "input": "climb",
+                  "circular": false,
+                  "smoothing": -1,
+                  "clips": {
+                    "-1": "unfurl_dive_right",
+                    "0": "unfurl_right",
+                    "1": "unfurl_climb_right"
+                  }
+                }
+              }
+            }
+          },
+          "loop": false,
+          "blendIn": 0.25
+        },
+        "surge_up": {
+          "blend": {
+            "input": "turn",
+            "circular": false,
+            "smoothing": -1,
+            "clips": {
+              "-1": {
+                "blend": {
+                  "input": "climb",
+                  "circular": false,
+                  "smoothing": -1,
+                  "clips": {
+                    "-1": "surge_up_dive_left",
+                    "0": "surge_up_left",
+                    "1": "surge_up_climb_left"
+                  }
+                }
+              },
+              "0": {
+                "blend": {
+                  "input": "climb",
+                  "circular": false,
+                  "smoothing": -1,
+                  "clips": {
+                    "-1": "surge_up_dive",
+                    "0": "surge_up",
+                    "1": "surge_up_climb"
+                  }
+                }
+              },
+              "1": {
+                "blend": {
+                  "input": "climb",
+                  "circular": false,
+                  "smoothing": -1,
+                  "clips": {
+                    "-1": "surge_up_dive_right",
+                    "0": "surge_up_right",
+                    "1": "surge_up_climb_right"
+                  }
+                }
+              }
+            }
+          },
+          "loop": false,
+          "blendIn": 0.4
+        },
+        "leap_fly": {
+          "blend": {
+            "input": "turn",
+            "circular": false,
+            "smoothing": -1,
+            "clips": {
+              "-1": {
+                "blend": {
+                  "input": "climb",
+                  "circular": false,
+                  "smoothing": -1,
+                  "clips": {
+                    "-1": "leap_fly_dive_left",
+                    "0": "leap_fly_left",
+                    "1": "leap_fly_climb_left"
+                  }
+                }
+              },
+              "0": {
+                "blend": {
+                  "input": "climb",
+                  "circular": false,
+                  "smoothing": -1,
+                  "clips": {
+                    "-1": "leap_fly_dive",
+                    "0": "leap_fly",
+                    "1": "leap_fly_climb"
+                  }
+                }
+              },
+              "1": {
+                "blend": {
+                  "input": "climb",
+                  "circular": false,
+                  "smoothing": -1,
+                  "clips": {
+                    "-1": "leap_fly_dive_right",
+                    "0": "leap_fly_right",
+                    "1": "leap_fly_climb_right"
+                  }
+                }
+              }
+            }
+          },
+          "loop": false,
+          "blendIn": 0.24
+        },
+        "hit_air": {
+          "blend": {
+            "input": "turn",
+            "circular": false,
+            "smoothing": -1,
+            "clips": {
+              "-1": {
+                "blend": {
+                  "input": "climb",
+                  "circular": false,
+                  "smoothing": -1,
+                  "clips": {
+                    "-1": "hit_air_dive_left",
+                    "0": "hit_air_left",
+                    "1": "hit_air_climb_left"
+                  }
+                }
+              },
+              "0": {
+                "blend": {
+                  "input": "climb",
+                  "circular": false,
+                  "smoothing": -1,
+                  "clips": {
+                    "-1": "hit_air_dive",
+                    "0": "hit_air",
+                    "1": "hit_air_climb"
+                  }
+                }
+              },
+              "1": {
+                "blend": {
+                  "input": "climb",
+                  "circular": false,
+                  "smoothing": -1,
+                  "clips": {
+                    "-1": "hit_air_dive_right",
+                    "0": "hit_air_right",
+                    "1": "hit_air_climb_right"
+                  }
+                }
+              }
+            }
+          },
+          "loop": false,
+          "blendIn": 0.1
+        },
+        "water_off": {
+          "blend": {
+            "input": "turn",
+            "circular": false,
+            "smoothing": -1,
+            "clips": {
+              "-1": {
+                "blend": {
+                  "input": "climb",
+                  "circular": false,
+                  "smoothing": -1,
+                  "clips": {
+                    "-1": "water_off_dive_left",
+                    "0": "water_off_left",
+                    "1": "water_off_climb_left"
+                  }
+                }
+              },
+              "0": {
+                "blend": {
+                  "input": "climb",
+                  "circular": false,
+                  "smoothing": -1,
+                  "clips": {
+                    "-1": "water_off_dive",
+                    "0": "water_off",
+                    "1": "water_off_climb"
+                  }
+                }
+              },
+              "1": {
+                "blend": {
+                  "input": "climb",
+                  "circular": false,
+                  "smoothing": -1,
+                  "clips": {
+                    "-1": "water_off_dive_right",
+                    "0": "water_off_right",
+                    "1": "water_off_climb_right"
+                  }
+                }
+              }
+            }
+          },
+          "loop": false,
+          "blendIn": 0.22
+        },
+        "surge_again": {
+          "blend": {
+            "input": "turn",
+            "circular": false,
+            "smoothing": -1,
+            "clips": {
+              "-1": {
+                "blend": {
+                  "input": "climb",
+                  "circular": false,
+                  "smoothing": -1,
+                  "clips": {
+                    "-1": "surge_up_dive_left",
+                    "0": "surge_up_left",
+                    "1": "surge_up_climb_left"
+                  }
+                }
+              },
+              "0": {
+                "blend": {
+                  "input": "climb",
+                  "circular": false,
+                  "smoothing": -1,
+                  "clips": {
+                    "-1": "surge_up_dive",
+                    "0": "surge_up",
+                    "1": "surge_up_climb"
+                  }
+                }
+              },
+              "1": {
+                "blend": {
+                  "input": "climb",
+                  "circular": false,
+                  "smoothing": -1,
+                  "clips": {
+                    "-1": "surge_up_dive_right",
+                    "0": "surge_up_right",
+                    "1": "surge_up_climb_right"
+                  }
+                }
+              }
+            }
+          },
+          "loop": false,
+          "blendIn": 0.4
+        },
+        "hit_air_again": {
+          "blend": {
+            "input": "turn",
+            "circular": false,
+            "smoothing": -1,
+            "clips": {
+              "-1": {
+                "blend": {
+                  "input": "climb",
+                  "circular": false,
+                  "smoothing": -1,
+                  "clips": {
+                    "-1": "hit_air_dive_left",
+                    "0": "hit_air_left",
+                    "1": "hit_air_climb_left"
+                  }
+                }
+              },
+              "0": {
+                "blend": {
+                  "input": "climb",
+                  "circular": false,
+                  "smoothing": -1,
+                  "clips": {
+                    "-1": "hit_air_dive",
+                    "0": "hit_air",
+                    "1": "hit_air_climb"
+                  }
+                }
+              },
+              "1": {
+                "blend": {
+                  "input": "climb",
+                  "circular": false,
+                  "smoothing": -1,
+                  "clips": {
+                    "-1": "hit_air_dive_right",
+                    "0": "hit_air_right",
+                    "1": "hit_air_climb_right"
+                  }
+                }
+              }
+            }
+          },
+          "loop": false,
+          "blendIn": 0.1
+        },
+        "takeoff": {
+          "clip": "takeoff",
+          "loop": false,
+          "blendIn": 0.32
+        },
+        "landing": {
+          "clip": "landing",
+          "loop": false,
+          "blendIn": 0.5
+        },
+        "crash": {
+          "clip": "crash",
+          "loop": false,
+          "blendIn": 0.07
+        },
+        "crash_down": {
+          "clip": "crash_down",
+          "loop": false,
+          "blendIn": 0.07
+        },
+        "water_in": {
+          "clip": "water_in",
+          "loop": false,
+          "blendIn": 0.18
+        },
+        "takeoff_run": {
+          "clip": "takeoff_run",
+          "loop": true,
+          "blendIn": 0.45
+        },
+        "touchdown_run": {
+          "clip": "touchdown_run",
+          "loop": true,
+          "blendIn": 0.45
+        },
+        "roll_left": {
+          "clip": "roll_left",
+          "loop": false,
+          "blendIn": 0.12
+        },
+        "roll_right": {
+          "clip": "roll_right",
+          "loop": false,
+          "blendIn": 0.12
+        }
+      },
+      "gaits": [
+        {
+          "state": "Walk",
+          "enterAt": 0.35,
+          "leaveBelow": 0.2
+        },
+        {
+          "state": "trot",
+          "enterAt": 3.8,
+          "leaveBelow": 2.8
+        },
+        {
+          "state": "Run",
+          "enterAt": 6.2,
+          "leaveBelow": 5.4
+        },
+        {
+          "state": "Sprint",
+          "enterAt": 8.8,
+          "leaveBelow": 7.8
+        }
+      ],
+      "layers": [
+        {
+          "name": "hind",
+          "bones": [
+            "thigh_L",
+            "thigh_L_001",
+            "lower_leg_L",
+            "lower_leg_L_001",
+            "hind_foot_L",
+            "hind_foot_L_001",
+            "r_toe_L",
+            "r_hoof_L",
+            "thigh_R",
+            "thigh_R_001",
+            "lower_leg_R",
+            "lower_leg_R_001",
+            "hind_foot_R",
+            "hind_foot_R_001",
+            "r_toe_R",
+            "r_hoof_R",
+            "skirt_rl",
+            "skirt_rr"
+          ],
+          "blend": {
+            "input": "legs_turn",
+            "clips": {
+              "-1.25": "hind_hover_off_left",
+              "0.0": "hind_hover_off",
+              "1.25": "hind_hover_off_right"
+            },
+            "circular": false
+          }
+        }
+      ],
+      "flightRoles": {
+        "grounded": "Idle",
+        "looks": "mod"
+      }
+    }
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "format": 1,
+  "comment": "Burnt ground (src/Dragon/Show/BurntSeen.cs): a mod's own effects can't paint the ground, the game's can. So two small effects of the game's that only paint one picture on the ground, and that nothing in the game uses, are given another picture of the game's own. dragon-burnt-ground: VFX_SubEntity_Decal_BASE gets the burn mark of an explosion, black earth that takes the grass away. dragon-burnt-cracks: cinematic_vfx_elixir_decal gets the glowing cracks where a dragon's beam has gone. In both, bytes 208 to 211 are the seconds in which they fade once they are ended: 0.3 becomes 15 (0, 0, 112, 65), 3 becomes 8 (0, 0, 0, 65). They are seen from farther than 75 m, and are given the time to fade. Only what this player sees, so personal.",
+  "resourcePatches": {
+    "dragon-burnt-ground": {
+      "format": 1,
+      "personal": true,
+      "resource": "2940b593-3dfe-4865-83ca-6b115a77c7e2",
+      "type": "keen::VfxResource",
+      "set": {
+        "decals[0].decal": "c58eace6-e9bd-4b70-bfeb-86f3fd6fe525",
+        "gpuResourceData[208]": 0,
+        "gpuResourceData[209]": 0,
+        "gpuResourceData[210]": 112,
+        "gpuResourceData[211]": 65,
+        "cullingDistanceMin": 280,
+        "cullingDistanceMax": 340,
+        "killTimeInSeconds": 20
+      }
+    },
+    "dragon-burnt-cracks": {
+      "format": 1,
+      "personal": true,
+      "resource": "1a87c550-eb3a-4ba6-b2e6-387792b69a52",
+      "type": "keen::VfxResource",
+      "set": {
+        "decals[0].decal": "a250f1f4-f984-450f-8e27-7d1d7c989521",
+        "gpuResourceData[208]": 0,
+        "gpuResourceData[209]": 0,
+        "gpuResourceData[210]": 0,
+        "gpuResourceData[211]": 65,
+        "cullingDistanceMin": 280,
+        "cullingDistanceMax": 340,
+        "killTimeInSeconds": 20
+      }
+    }
+  }
+}

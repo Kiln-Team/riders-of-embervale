@@ -1,0 +1,108 @@
+{
+  "format": 1,
+  "comment": "The two wild dragons: a basalt grey, b iron brown. The pictures are half as large as the painter's own (models/textures/dragon): nobody sees the difference from 30 m on, and a graphics card holds a quarter of it. The wings let light through.",
+  "materials": {
+    "dragon.a.head": {
+      "albedo": "models/textures/dragon/half/head_albedo.png",
+      "normal": "models/textures/dragon/half/head_normal.png",
+      "metallicRoughness": "models/textures/dragon/half/head_orm.png",
+      "occlusion": "models/textures/dragon/half/head_orm.png",
+      "emissive": {
+        "map": "models/textures/dragon/half/head_glow.png",
+        "color": "#ff8c3a",
+        "strength": 0.6
+      }
+    },
+    "dragon.a.body": {
+      "albedo": "models/textures/dragon/half/body_albedo.png",
+      "normal": "models/textures/dragon/half/body_normal.png",
+      "metallicRoughness": "models/textures/dragon/half/body_orm.png",
+      "occlusion": "models/textures/dragon/half/body_orm.png"
+    },
+    "dragon.a.wing": {
+      "kind": "cutout",
+      "albedo": "models/textures/dragon/half/wing_albedo.png",
+      "doubleSided": true,
+      "translucent": 0.6,
+      "normal": "models/textures/dragon/half/wing_normal.png",
+      "metallicRoughness": "models/textures/dragon/half/wing_orm.png",
+      "occlusion": "models/textures/dragon/half/wing_orm.png"
+    },
+    "dragon.b.head": {
+      "albedo": "models/textures/dragon/half/head_albedo2.png",
+      "normal": "models/textures/dragon/half/head_normal.png",
+      "metallicRoughness": "models/textures/dragon/half/head_orm.png",
+      "occlusion": "models/textures/dragon/half/head_orm.png",
+      "emissive": {
+        "map": "models/textures/dragon/half/head_glow.png",
+        "color": "#ff8c3a",
+        "strength": 0.6
+      }
+    },
+    "dragon.b.body": {
+      "albedo": "models/textures/dragon/half/body_albedo2.png",
+      "normal": "models/textures/dragon/half/body_normal.png",
+      "metallicRoughness": "models/textures/dragon/half/body_orm.png",
+      "occlusion": "models/textures/dragon/half/body_orm.png"
+    },
+    "dragon.b.wing": {
+      "kind": "cutout",
+      "albedo": "models/textures/dragon/half/wing_albedo2.png",
+      "doubleSided": true,
+      "translucent": 0.6,
+      "normal": "models/textures/dragon/half/wing_normal.png",
+      "metallicRoughness": "models/textures/dragon/half/wing_orm.png",
+      "occlusion": "models/textures/dragon/half/wing_orm.png"
+    },
+    "dragon.horn": {
+      "albedo": "models/textures/dragon/half/horn_albedo.png",
+      "normal": "models/textures/dragon/half/horn_normal.png",
+      "metallicRoughness": "models/textures/dragon/half/horn_orm.png",
+      "occlusion": "models/textures/dragon/half/horn_orm.png"
+    },
+    "dragon.a.rage.head": {
+      "albedo": "models/textures/dragon/half/head_albedo.png",
+      "normal": "models/textures/dragon/half/head_normal.png",
+      "metallicRoughness": "models/textures/dragon/half/head_orm.png",
+      "occlusion": "models/textures/dragon/half/head_orm.png",
+      "emissive": {
+        "map": "models/textures/dragon/half/head_rage.png",
+        "color": "#ffffff",
+        "strength": 4
+      }
+    },
+    "dragon.a.rage.body": {
+      "albedo": "models/textures/dragon/half/body_albedo.png",
+      "normal": "models/textures/dragon/half/body_normal.png",
+      "metallicRoughness": "models/textures/dragon/half/body_orm.png",
+      "occlusion": "models/textures/dragon/half/body_orm.png",
+      "emissive": {
+        "map": "models/textures/dragon/half/body_rage.png",
+        "color": "#ffffff",
+        "strength": 4
+      }
+    },
+    "dragon.b.rage.head": {
+      "albedo": "models/textures/dragon/half/head_albedo2.png",
+      "normal": "models/textures/dragon/half/head_normal.png",
+      "metallicRoughness": "models/textures/dragon/half/head_orm.png",
+      "occlusion": "models/textures/dragon/half/head_orm.png",
+      "emissive": {
+        "map": "models/textures/dragon/half/head_rage.png",
+        "color": "#ffffff",
+        "strength": 4
+      }
+    },
+    "dragon.b.rage.body": {
+      "albedo": "models/textures/dragon/half/body_albedo2.png",
+      "normal": "models/textures/dragon/half/body_normal.png",
+      "metallicRoughness": "models/textures/dragon/half/body_orm.png",
+      "occlusion": "models/textures/dragon/half/body_orm.png",
+      "emissive": {
+        "map": "models/textures/dragon/half/body_rage.png",
+        "color": "#ffffff",
+        "strength": 4
+      }
+    }
+  }
+}

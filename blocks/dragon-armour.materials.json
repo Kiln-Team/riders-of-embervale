@@ -1,0 +1,95 @@
+{
+  "format": 1,
+  "comment": "Made by art/dragon/armour/join.py from art/dragon/armour/night.json: change it there.",
+  "materials": {
+    "dragon.armour.night": {
+      "kind": "opaque",
+      "albedo": "models/textures/dragon/armour/night_albedo.png",
+      "normal": "models/textures/dragon/armour/night_normal.png",
+      "metallicRoughness": "models/textures/dragon/armour/night_orm.png",
+      "occlusion": "models/textures/dragon/armour/night_orm.png",
+      "emissive": {
+        "map": "models/textures/dragon/armour/night_glow.png",
+        "strength": 1.6,
+        "exposure": 0.75
+      },
+      "doubleSided": true
+    },
+    "dragon.armour.night.a.head": {
+      "kind": "opaque",
+      "albedo": "models/textures/dragon/armour/night_head.png",
+      "normal": "models/textures/dragon/half/head_normal.png",
+      "metallicRoughness": "models/textures/dragon/half/head_orm.png",
+      "occlusion": "models/textures/dragon/half/head_orm.png",
+      "emissive": {
+        "map": "models/textures/dragon/half/head_glow.png",
+        "color": "#ff8c3a",
+        "strength": 0.6
+      }
+    },
+    "dragon.armour.night.a.body": {
+      "kind": "opaque",
+      "albedo": "models/textures/dragon/armour/night_body.png",
+      "normal": "models/textures/dragon/half/body_normal.png",
+      "metallicRoughness": "models/textures/dragon/half/body_orm.png",
+      "occlusion": "models/textures/dragon/half/body_orm.png",
+      "emissive": {
+        "map": "models/textures/dragon/armour/night_body_glow.png",
+        "strength": 1.6,
+        "exposure": 0.75
+      }
+    },
+    "dragon.armour.night.a.wing": {
+      "kind": "cutout",
+      "albedo": "models/textures/dragon/armour/night_wing.png",
+      "normal": "models/textures/dragon/half/wing_normal.png",
+      "metallicRoughness": "models/textures/dragon/armour/night_wing_orm.png",
+      "occlusion": "models/textures/dragon/armour/night_wing_orm.png",
+      "doubleSided": true,
+      "translucent": 0.6,
+      "emissive": {
+        "map": "models/textures/dragon/armour/night_wing_glow.png",
+        "strength": 1.6,
+        "exposure": 0.75
+      }
+    },
+    "dragon.armour.night.b.head": {
+      "kind": "opaque",
+      "albedo": "models/textures/dragon/armour/night_head2.png",
+      "normal": "models/textures/dragon/half/head_normal.png",
+      "metallicRoughness": "models/textures/dragon/half/head_orm.png",
+      "occlusion": "models/textures/dragon/half/head_orm.png",
+      "emissive": {
+        "map": "models/textures/dragon/half/head_glow.png",
+        "color": "#ff8c3a",
+        "strength": 0.6
+      }
+    },
+    "dragon.armour.night.b.body": {
+      "kind": "opaque",
+      "albedo": "models/textures/dragon/armour/night_body2.png",
+      "normal": "models/textures/dragon/half/body_normal.png",
+      "metallicRoughness": "models/textures/dragon/half/body_orm.png",
+      "occlusion": "models/textures/dragon/half/body_orm.png",
+      "emissive": {
+        "map": "models/textures/dragon/armour/night_body_glow.png",
+        "strength": 1.6,
+        "exposure": 0.75
+      }
+    },
+    "dragon.armour.night.b.wing": {
+      "kind": "cutout",
+      "albedo": "models/textures/dragon/armour/night_wing2.png",
+      "normal": "models/textures/dragon/half/wing_normal.png",
+      "metallicRoughness": "models/textures/dragon/armour/night_wing_orm.png",
+      "occlusion": "models/textures/dragon/armour/night_wing_orm.png",
+      "doubleSided": true,
+      "translucent": 0.6,
+      "emissive": {
+        "map": "models/textures/dragon/armour/night_wing_glow.png",
+        "strength": 1.6,
+        "exposure": 0.75
+      }
+    }
+  }
+}

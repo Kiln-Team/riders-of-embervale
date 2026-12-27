@@ -1,0 +1,24 @@
+{
+  "format": 1,
+  "comment": "The things of a wild fox's den (art/fox/den.py, written by art/fox/wire.py).",
+  "materials": {
+    "fox.den.leaves": {
+      "kind": "cutout",
+      "albedo": "models/textures/fox/den_leaves.png",
+      "doubleSided": true,
+      "roughness": 0.7,
+      "metallic": 0
+    },
+    "fox.den.snow": {
+      "albedo": "models/textures/fox/den_snow.png",
+      "roughness": 0.7,
+      "metallic": 0
+    },
+    "fox.den.boot": {
+      "albedo": "models/textures/fox/den_boot.png",
+      "doubleSided": true,
+      "roughness": 0.7,
+      "metallic": 0
+    }
+  }
+}

@@ -1,0 +1,3 @@
+# join.sh <name> [every n-th picture on the sheets]: the drawn pieces as one film, and its pictures on sheets. Stops if a picture is missing or older than the scene
+n=$1; e=${2:-1}; D=work/film/$n; P=$D/p; mkdir -p $OUT; N=$(find $P -name '*.jpg' -newer $D/scene.npz | wc -l | tr -d ' '); A=$(ls $P | wc -l | tr -d ' '); echo "pictures of this scene: $N of $A"; [ "$N" = "$A" ] || exit 4
+ffmpeg -v error -y -framerate 60 -i $P/%05d.jpg -c:v libx264 -preset medium -crf 16 -pix_fmt yuv420p -movflags +faststart $OUT/$n.mp4 & ffmpeg -v error -y -framerate 60 -i $P/%05d.jpg -vf "select='not(mod(n\,$e))',scale=320:-1,tile=8x10:padding=2:color=0x202020" -fps_mode passthrough -q:v 3 $OUT/$n-every-%02d.jpg & wait; ls -la $OUT

@@ -1,0 +1,2 @@
+N=work/net; P=$PWD/work/pics; forge skin $N/tongue.txt $N/tongue .007 0 && py src/close.py $N $P face,side,front ${HSTEP:-.0034} && . $N/close.sh || exit 1
+bl src/pics.py $OUT/s1e.jpg 3 1000 667 "" "$P/stand_quarter.npy|standing, beside a horse with its rider" "$P/stand_side.npy|from the side" "$P/stand_front.npy|from the front" "$P/spread_front.npy|wings open, 46 m from tip to tip; the horse and rider stand before it" "$P/spread_quarter.npy|from half to the side" "$P/glide_below.npy|gliding, from below" "$P/face.npy|the head" "$P/side.npy|side" "$P/front.npy|front"

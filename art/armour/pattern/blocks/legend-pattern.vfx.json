@@ -1,0 +1,11 @@
+{ "format": 1,
+  // The two smallest things worth copying: a circle of light that turns, and dust that only a gallop throws up.
+  // The circle is an upright picture that faces ahead ("quad", "faceCamera": false); "pitch" in pattern.effects.json lays it down. So "spin" turns it like a wheel.
+  // Not "quad-xz": Kiln turns every picture about its own z axis, and one that lies flat by itself tumbles head over heels.
+  "vfx": {
+    "pattern-ring": { "cullDistance": [35, 50],
+      "particles": [ { "burst": 1, "maxCount": 1, "lifetime": 3600, "speed": 0, "mesh": "quad", "faceCamera": false, "size": 1.7, "spin": 14, "color": "#b48cff", "intensity": 2.5, "emissive": 1, "blend": "additive", "sampler": "clamp", "texture": "vfx/legend-pattern/ring.png" } ],
+      "light": { "color": "#a070ff", "radius": 3.5, "brightness": 1.2, "fadeIn": 0.5, "fadeOut": 0.5, "flicker": 0.1, "fog": 0.3 } },
+    "pattern-dust": { "cullDistance": [35, 50],
+      "particles": [ { "rate": 26, "maxCount": 48, "lifetime": [0.8, 1.6], "speed": [0.2, 0.6], "shape": { "box": [0.7, 0.8, 1.6] }, "spread": "sphere", "gravity": -0.4, "drag": 0.8, "size": { "keys": [[0, 0], [0.15, 0.035], [1, 0]] }, "color": ["#fff0c0", "#ffb040"], "intensity": 5, "emissive": 1, "blend": "additive" } ] }
+  } }

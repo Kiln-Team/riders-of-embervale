@@ -1,0 +1,21 @@
+{
+  "key": "dragon",
+  "comment": "What is seen and heard of a dragon's flight (src/Dragon/Own/OwnInTheAir.cs). She is no animal of mounts/, but this is written as parts.flies.marks is there. Without speeds: when each begins and when there is all of it says src/Dragon/Own/OwnMoments.cs, for the view and her body go by the same. Metres, metres a second, seconds.",
+  "air": {
+    "comment": "left, right: the last joint of each wing that has a slot, and the one before it. The tip is `beyond` times as far again from the one as that is from the other. eye: from the camera.",
+    "left": ["HandPalmL", "FootRL"],
+    "right": ["HandPalmR", "FootRR"],
+    "beyond": 1.4,
+    "eye": { "own": 26, "halves": 140, "far": 300 },
+    "rush": { "effect": "dragon-air-rush" },
+    "pour": { "effect": "dragon-air-pour", "breath": 0.16, "breath_at": [16, 30] },
+    "tips": { "effect": "dragon-air-tips", "fine": 0.3, "fine_at": [30, 56] },
+    "cone": { "effect": "dragon-air-cone" },
+    "press": { "effect": "dragon-air-press", "lasts": 2.2 },
+    "thrown": { "effect": "dragon-air-thrown", "lasts": 2.2 },
+    "opens": { "effect": "dragon-air-opens", "lasts": 3.4 },
+    "water": { "comment": "The game's own water under her. strong: the one number for how deep and high it goes, 1 as it was made. reach: metres from the camera.", "strong": 1, "reach": 55 },
+    "wind": { "rush": "dragon-wind", "roar": "dragon-wind-roar", "gasps": 0.25, "near": 26, "far": 90 },
+    "cues": { "skin": "dragon-wing-skin", "boom": ["dragon-wing-boom", "dragon-wing-shudder"], "surge": ["dragon-wing-surge"], "shuts": ["dragon-wings-shut"] }
+  }
+}

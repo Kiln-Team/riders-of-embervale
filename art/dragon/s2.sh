@@ -1,0 +1,3 @@
+# s2.sh <name> <columns> <pose:view,view> ...: finished pictures, a few at a time (on the graphics chip, or on the processor with CPU=1); the single pictures stay in work/pics2 for the sheets, those of TONE=2 (the second dragon) in work/pics2/t2
+n=$1; cols=$2; shift 2; P=work/pics2${TONE:+/t$TONE}; mkdir -p $P; L=(); for j in "$@"; do py src/stance.py work ref $OUT ${j%%:*} > /dev/null || exit 1; for v in $(echo ${j#*:} | tr , ' '); do L+=("$P/${j%%:*}_$v.png|${j%%:*}, $v"); done; done
+bl src/shots.py ${LEVEL:-work/low/lod0.npz} work/models/textures/dragon work ref $P "$@" && bl src/pics.py $OUT/$n.jpg $cols ${CW:-1000} ${CH:-667} "" "${L[@]}"

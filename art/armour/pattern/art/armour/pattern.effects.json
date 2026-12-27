@@ -1,0 +1,9 @@
+{ "format": 1, "armour": "pattern",
+  "effects": [
+    { "vfx": "pattern-ring", "at": "Head", "offset": [0, -0.1, -0.22], "when": "worn", "pitch": 24, "size": 0.6 },
+    { "vfx": "pattern-ring", "at": "feet", "when": "step", "from": "walk", "pitch": 90, "size": 0.35 },
+    { "vfx": "pattern-dust", "at": "Pelvis", "when": "speed", "from": 7, "full": 11, "drives": "count" }
+  ],
+  "sounds": [
+    { "cue": "pattern-hum", "when": "speed", "from": 0, "full": 11, "volume": 0.3, "loop": true, "game": ["f96266bc-c488-4334-a617-3c4d044707d5"] }
+  ] }

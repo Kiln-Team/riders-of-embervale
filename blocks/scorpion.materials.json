@@ -1,0 +1,32 @@
+{
+  "format": 1,
+  "comment": "The desert scorpion's paint. The pictures are baked out of our own film model (out/mounts/scorpion/bake: bake.py, saddle.py, glb.py).",
+  "materials": {
+    "scorpion.body": {
+      "albedo": "models/textures/scorpion/body_albedo.png",
+      "normal": "models/textures/scorpion/body_normal.png",
+      "metallicRoughness": "models/textures/scorpion/body_orm.png",
+      "occlusion": "models/textures/scorpion/body_orm.png"
+    },
+    "scorpion.limbs": {
+      "albedo": "models/textures/scorpion/limbs_albedo.png",
+      "normal": "models/textures/scorpion/limbs_normal.png",
+      "metallicRoughness": "models/textures/scorpion/limbs_orm.png",
+      "occlusion": "models/textures/scorpion/limbs_orm.png"
+    },
+    "scorpion.hair": {
+      "albedo": "models/textures/scorpion/hair_albedo.png",
+      "normal": "models/textures/scorpion/hair_normal.png",
+      "metallicRoughness": "models/textures/scorpion/hair_orm.png",
+      "occlusion": "models/textures/scorpion/hair_orm.png",
+      "doubleSided": true
+    },
+    "scorpion.tack": {
+      "albedo": "models/textures/scorpion/tack_albedo.png",
+      "normal": "models/textures/scorpion/tack_normal.png",
+      "metallicRoughness": "models/textures/scorpion/tack_orm.png",
+      "occlusion": "models/textures/scorpion/tack_orm.png",
+      "doubleSided": true
+    }
+  }
+}

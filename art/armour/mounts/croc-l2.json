@@ -1,0 +1,54 @@
+{
+  "format": 1,
+  "armour": "l2",
+  "mount": "croc",
+  "about": "Its backbone is the spine of the book: the pages stand up from it like a crest and run out along the tail, the smashed armor hangs around them in the air, and from the bank one sees only an open book drifting by, with light in it.",
+  "model": {
+    "gltf": "models/mounts/croc/armour/l2.glb",
+    "lods": [
+      "models/mounts/croc/armour/l2_lod1.glb",
+      "models/mounts/croc/armour/l2_lod2.glb",
+      "models/mounts/croc/armour/l2_lod3.glb"
+    ],
+    "pixelSizes": [
+      0,
+      0.012,
+      0.028,
+      0.065
+    ]
+  },
+  "materials": {
+    "croc.armour.l2": {
+      "kind": "opaque",
+      "albedo": "models/textures/croc/armour_l2_albedo.png",
+      "normal": "models/textures/croc/armour_l2_normal.png",
+      "metallicRoughness": "models/textures/croc/armour_l2_orm.png",
+      "occlusion": "models/textures/croc/armour_l2_orm.png",
+      "emissive": {
+        "map": "models/textures/croc/armour_l2_glow.png",
+        "strength": 1.7,
+        "exposure": 0.75
+      },
+      "doubleSided": true
+    },
+    "croc.armour.l2.soft": {
+      "kind": "dithered",
+      "albedo": "models/textures/armour/l2_soft.png",
+      "roughness": 0.85,
+      "metallic": 0,
+      "emissive": {
+        "map": "models/textures/armour/l2_soft_glow.png",
+        "strength": 1.4,
+        "exposure": 0.75
+      },
+      "doubleSided": true
+    }
+  },
+  "wears": {
+    "armour": "croc.armour.l2",
+    "armour_soft": "croc.armour.l2.soft"
+  },
+  "coats": [
+    "croc-swamp"
+  ]
+}

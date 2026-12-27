@@ -1,0 +1,155 @@
+// How the seven armours of a horse are made. The items themselves are in the block file. Their recipes stand here for the same
+// reason as the War Horn's (content/horn.json): a recipe in a block file can't ask for a knowledge, and these are to show up with
+// the first horse, like the horn. The guids are chosen freely, once: the game remembers by them who has seen a recipe, so they
+// never change. knowledgeOrQueryId is quests/horn.json's "war-horn" (tests/WarHorse.Tests/HornRecipeTests.cs works it out).
+{
+  "format": 1,
+  "recipes": {
+    "add": [
+      {
+        "guid": "32bb3e4f-2085-4a7b-acc4-1e22058ec92f",
+        "name": "kiln-warhorse.horse-armor-t1.recipe",
+        "station": "0x41bf48ce",
+        "menuGroup": "0x41bf48ce/b50bb867-6d23-4d69-8c51-9e61212e2aec",
+        "inputs": [
+          { "item": "Material_T1_Animal_Fur", "count": 8 },
+          { "item": "Material_T1_String", "count": 8 },
+          { "item": "Material_T1_Torn_Cloth", "count": 6 },
+          { "item": "Material_T1_Metal_Scraps", "count": 4 }
+        ],
+        "outputs": [ { "item": "kiln-warhorse.horse-armor-t1", "count": 1 } ],
+        "fields": {
+          "knowledgeRequirement.knowledgeOrQueryId": 359877967,
+          "knowledgeRequirement.compareValue": 1,
+          "knowledgeRequirement.compareOperator": "Equals",
+          "knowledgeRequirement.type": "SimpleBool",
+          "knowledgeRequirement.isExplicitPlayerKnowledgeQuery": true
+        }
+      },
+      {
+        "guid": "fa02fd63-fd91-4b30-a3d6-7ee0b80136e3",
+        "name": "kiln-warhorse.horse-armor-t2.recipe",
+        "station": "0x41bf48ce",
+        "menuGroup": "0x41bf48ce/b50bb867-6d23-4d69-8c51-9e61212e2aec",
+        "inputs": [
+          { "item": "Material_T2_Copper_Bar", "count": 6 },
+          { "item": "Material_T2_Reptile_Leather", "count": 4 },
+          { "item": "Material_T2_Linen", "count": 4 },
+          { "item": "Material_T2_Amber", "count": 2 }
+        ],
+        "outputs": [ { "item": "kiln-warhorse.horse-armor-t2", "count": 1 } ],
+        "fields": {
+          "knowledgeRequirement.knowledgeOrQueryId": 359877967,
+          "knowledgeRequirement.compareValue": 1,
+          "knowledgeRequirement.compareOperator": "Equals",
+          "knowledgeRequirement.type": "SimpleBool",
+          "knowledgeRequirement.isExplicitPlayerKnowledgeQuery": true
+        }
+      },
+      {
+        "guid": "bba0853d-d979-4712-b043-3f5eb83c9c29",
+        "name": "kiln-warhorse.horse-armor-t3.recipe",
+        "station": "0x41bf48ce",
+        "menuGroup": "0x41bf48ce/b50bb867-6d23-4d69-8c51-9e61212e2aec",
+        "inputs": [
+          { "item": "Material_T3_Bronze_Bar", "count": 6 },
+          { "item": "Material_T3_Leather", "count": 4 },
+          { "item": "Material_T3_Tin_Bars", "count": 1 },
+          { "item": "Material_T3_PetrifiedFellShell", "count": 2 }
+        ],
+        "outputs": [ { "item": "kiln-warhorse.horse-armor-t3", "count": 1 } ],
+        "fields": {
+          "knowledgeRequirement.knowledgeOrQueryId": 359877967,
+          "knowledgeRequirement.compareValue": 1,
+          "knowledgeRequirement.compareOperator": "Equals",
+          "knowledgeRequirement.type": "SimpleBool",
+          "knowledgeRequirement.isExplicitPlayerKnowledgeQuery": true
+        }
+      },
+      {
+        "guid": "cec4d61d-c124-4b0e-b401-4b20b26f1bcd",
+        "name": "kiln-warhorse.horse-armor-t4.recipe",
+        "station": "0x41bf48ce",
+        "menuGroup": "0x41bf48ce/b50bb867-6d23-4d69-8c51-9e61212e2aec",
+        "inputs": [
+          { "item": "Material_T4_Iron_Bar", "count": 5 },
+          { "item": "Material_T4_Padding_Kit", "count": 1 },
+          { "item": "Material_T4_Blue_Fabric", "count": 2 },
+          { "item": "Material_T4_Fabric_Green", "count": 2 },
+          { "item": "Material_T3_Leather", "count": 2 }
+        ],
+        "outputs": [ { "item": "kiln-warhorse.horse-armor-t4", "count": 1 } ],
+        "fields": {
+          "knowledgeRequirement.knowledgeOrQueryId": 359877967,
+          "knowledgeRequirement.compareValue": 1,
+          "knowledgeRequirement.compareOperator": "Equals",
+          "knowledgeRequirement.type": "SimpleBool",
+          "knowledgeRequirement.isExplicitPlayerKnowledgeQuery": true
+        }
+      },
+      {
+        "guid": "8b462e6c-fddc-4c43-a656-6b3872455fe7",
+        "name": "kiln-warhorse.horse-armor-t5.recipe",
+        "station": "0x41bf48ce",
+        "menuGroup": "0x41bf48ce/b50bb867-6d23-4d69-8c51-9e61212e2aec",
+        "inputs": [
+          { "item": "Material_T5_Steel_Bar", "count": 4 },
+          { "item": "Material_T5_Silver_Bar", "count": 2 },
+          { "item": "Material_T5_Padding_Kit_Warm", "count": 3 },
+          { "item": "Material_T5_Amethyst", "count": 3 },
+          { "item": "Material_T5_Obsidian_Dust", "count": 2 }
+        ],
+        "outputs": [ { "item": "kiln-warhorse.horse-armor-t5", "count": 1 } ],
+        "fields": {
+          "knowledgeRequirement.knowledgeOrQueryId": 359877967,
+          "knowledgeRequirement.compareValue": 1,
+          "knowledgeRequirement.compareOperator": "Equals",
+          "knowledgeRequirement.type": "SimpleBool",
+          "knowledgeRequirement.isExplicitPlayerKnowledgeQuery": true
+        }
+      },
+      {
+        "guid": "c4283da7-4032-4a8e-86a6-dda2edac099d",
+        "name": "kiln-warhorse.horse-armor-t6.recipe",
+        "station": "0x41bf48ce",
+        "menuGroup": "0x41bf48ce/b50bb867-6d23-4d69-8c51-9e61212e2aec",
+        "inputs": [
+          { "item": "Material_T6_Gold_Bar", "count": 3 },
+          { "item": "Material_T6_Green_Vitriol_Dust", "count": 6 },
+          { "item": "Material_T6_Water_Reptile_Leather", "count": 2 },
+          { "item": "Material_T3_Feather", "count": 10 },
+          { "item": "Material_T4_Fabric_Red", "count": 2 }
+        ],
+        "outputs": [ { "item": "kiln-warhorse.horse-armor-t6", "count": 1 } ],
+        "fields": {
+          "knowledgeRequirement.knowledgeOrQueryId": 359877967,
+          "knowledgeRequirement.compareValue": 1,
+          "knowledgeRequirement.compareOperator": "Equals",
+          "knowledgeRequirement.type": "SimpleBool",
+          "knowledgeRequirement.isExplicitPlayerKnowledgeQuery": true
+        }
+      },
+      {
+        "guid": "a449727c-cfe0-4758-b80c-1e7e11e312dc",
+        "name": "kiln-warhorse.horse-armor-t7.recipe",
+        "station": "0x41bf48ce",
+        "menuGroup": "0x41bf48ce/b50bb867-6d23-4d69-8c51-9e61212e2aec",
+        "inputs": [
+          { "item": "Material_T7_Celesthium_Bar", "count": 5 },
+          { "item": "Material_T6_Gold_Bar", "count": 2 },
+          { "item": "Material_T4_Blue_Fabric", "count": 4 },
+          { "item": "Material_T7_Ancient_Infusion", "count": 1 },
+          { "item": "Material_T7_Archaic_Core", "count": 1 }
+        ],
+        "outputs": [ { "item": "kiln-warhorse.horse-armor-t7", "count": 1 } ],
+        "fields": {
+          "knowledgeRequirement.knowledgeOrQueryId": 359877967,
+          "knowledgeRequirement.compareValue": 1,
+          "knowledgeRequirement.compareOperator": "Equals",
+          "knowledgeRequirement.type": "SimpleBool",
+          "knowledgeRequirement.isExplicitPlayerKnowledgeQuery": true
+        }
+      }
+    ]
+  }
+}

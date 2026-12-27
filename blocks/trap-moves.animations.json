@@ -1,0 +1,148 @@
+{
+  "format": 1,
+  "comment": "Made by art/trap/moves.py: change it there and run it again. Every state begins at once: the net hands over from one to the next where both look the same.",
+  "animations": {
+    "trap-net-moves": {
+      "clips": "models/trap/net-moves-clips.glb",
+      "skeleton": "trap_net",
+      "retarget": {},
+      "idle": {
+        "clip": "waits",
+        "blendIn": 0
+      },
+      "walk": {
+        "clip": "waits",
+        "blendIn": 0
+      },
+      "run": {
+        "clip": "waits",
+        "blendIn": 0
+      },
+      "states": {
+        "trap_waits": {
+          "clip": "waits",
+          "loop": true,
+          "blendIn": 0
+        },
+        "trap_hangs": {
+          "clip": "hangs",
+          "loop": true,
+          "blendIn": 0
+        },
+        "trap_falls": {
+          "clip": "falls",
+          "loop": false,
+          "blendIn": 0
+        },
+        "trap_alone": {
+          "clip": "alone",
+          "loop": false,
+          "blendIn": 0
+        },
+        "trap_gives": {
+          "clip": "gives",
+          "loop": false,
+          "blendIn": 0
+        },
+        "trap_bursts": {
+          "clip": "bursts",
+          "loop": false,
+          "blendIn": 0
+        },
+        "trap_beaten": {
+          "clip": "beaten",
+          "loop": false,
+          "blendIn": 0
+        },
+        "trap_beaten_half": {
+          "clip": "beaten_half",
+          "loop": false,
+          "blendIn": 0
+        },
+        "trap_lies_alone": {
+          "clip": "lies_alone",
+          "loop": true,
+          "blendIn": 0
+        },
+        "trap_lies_gives": {
+          "clip": "lies_gives",
+          "loop": true,
+          "blendIn": 0
+        },
+        "trap_lies_bursts": {
+          "clip": "lies_bursts",
+          "loop": true,
+          "blendIn": 0
+        },
+        "trap_lies_beaten": {
+          "clip": "lies_beaten",
+          "loop": true,
+          "blendIn": 0
+        },
+        "trap_lies_beaten_half": {
+          "clip": "lies_beaten_half",
+          "loop": true,
+          "blendIn": 0
+        }
+      }
+    },
+    "trap-post-a-moves": {
+      "clips": "models/trap/post_a-whips-clips.glb",
+      "skeleton": "trap_post_a",
+      "retarget": {},
+      "idle": {
+        "clip": "waits",
+        "blendIn": 0
+      },
+      "walk": {
+        "clip": "waits",
+        "blendIn": 0
+      },
+      "run": {
+        "clip": "waits",
+        "blendIn": 0
+      },
+      "states": {
+        "trap_waits": {
+          "clip": "waits",
+          "loop": true,
+          "blendIn": 0
+        },
+        "trap_whips": {
+          "clip": "whips",
+          "loop": false,
+          "blendIn": 0
+        }
+      }
+    },
+    "trap-post-b-moves": {
+      "clips": "models/trap/post_b-whips-clips.glb",
+      "skeleton": "trap_post_b",
+      "retarget": {},
+      "idle": {
+        "clip": "waits",
+        "blendIn": 0
+      },
+      "walk": {
+        "clip": "waits",
+        "blendIn": 0
+      },
+      "run": {
+        "clip": "waits",
+        "blendIn": 0
+      },
+      "states": {
+        "trap_waits": {
+          "clip": "waits",
+          "loop": true,
+          "blendIn": 0
+        },
+        "trap_whips": {
+          "clip": "whips",
+          "loop": false,
+          "blendIn": 0
+        }
+      }
+    }
+  }
+}

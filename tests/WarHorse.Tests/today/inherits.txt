@@ -1,0 +1,348 @@
+creature.follows 4
+creature.pet horse-
+creature.runs 9
+creature.title War Horse
+fights.behind.again 4
+fights.behind.ahead -2.2
+fights.behind.clip kick
+fights.behind.hits_at 0.55
+fights.behind.push 40
+fights.behind.radius 1.6
+fights.behind.reaction medium
+fights.behind.strength 1
+fights.behind.top_speed 4.5
+fights.front.again 7
+fights.front.ahead 1.6
+fights.front.clip rear
+fights.front.hits_at 1.5
+fights.front.push 60
+fights.front.radius 1.7
+fights.front.reaction heavy
+fights.front.strength 1.5
+fights.front.top_speed 2.5
+fights.trample.again 1.2
+fights.trample.ahead 1.3
+fights.trample.fast 0.8
+fights.trample.full_at 12
+fights.trample.radius 1.5
+fights.trample.slow 0.35
+gaits.canter.also.fast.speed 9
+gaits.canter.also.slow.speed 5.4
+gaits.canter.frames 40
+gaits.canter.from 6.2
+gaits.canter.other_lead canter_off
+gaits.canter.speed 7.5
+gaits.canter.turns_at slow fast
+gaits.canter.until 5.4
+gaits.gallop.also.slow.speed 7.8
+gaits.gallop.frames 32
+gaits.gallop.from 8.8
+gaits.gallop.other_lead gallop_off
+gaits.gallop.speed 12
+gaits.gallop.turns_at slow 
+gaits.gallop.until 7.8
+gaits.trot.also.fast.speed 6
+gaits.trot.also.slow.speed 2.8
+gaits.trot.frames 44
+gaits.trot.from 3.8
+gaits.trot.speed 4.6
+gaits.trot.turns_at slow fast
+gaits.trot.until 2.8
+gaits.walk.frames 60
+gaits.walk.from 0.35
+gaits.walk.speed 2.4
+gaits.walk.until 0.2
+gifts.health 0.75 1.4
+gifts.jump 0.8 1.3
+gifts.recovery 0.85 1.25
+gifts.speed 0.85 1.15
+gifts.stamina 0.7 1.5
+gifts.strength 0.75 1.4
+gifts.turning 0.85 1.15
+handling.back 1.6
+handling.back_after 0.35
+handling.back_push 4
+handling.bend_ahead 0.11
+handling.bend_ease 0.1
+handling.bend_ease_in_air 0.45
+handling.breathes_at 2.25
+handling.build 70
+handling.ease_in 3.6
+handling.footing.folds 0.16
+handling.footing.legs_take 4
+handling.footing.off_the_ground 0.15
+handling.footing.shares 0.8 0.25
+handling.footing.sinks 0.12
+handling.full_rein_after 0.35
+handling.hard_stop_from 5.4
+handling.hop 2.6
+handling.leap_from 3
+handling.light_rein 0.5
+handling.long_stop_from 9.75
+handling.push 6.5
+handling.rate_ease 0.11 0.12 0.14 0.17 0.23
+handling.run_out 5
+handling.run_out_per_speed 0.5
+handling.set_off 1.1
+handling.settle 5
+handling.sprint_push 9
+handling.sprint_push_at_gallop 6.5
+handling.stand 0.55
+handling.turn_costs 0.14
+handling.turn_in_air 0.3
+handling.water.brakes 0.8 0.25
+handling.water.drag 12
+handling.water.ease 0.35
+handling.water.pull 5
+handling.water.push 2.6
+handling.water.strokes.swim.push 0.04 0.096
+handling.water.strokes.swim.pushes 8
+handling.water.strokes.swim.share 0
+handling.water.swims_until 1.7
+handling.water.wades_from 1.1
+handling.water.wades_until 1
+handling.water.wake.chest 1.1
+handling.water.wake.half 0.4
+handling.water.wake.push 0.4
+handling.water.wake.rump 1.2
+handling.water.wet_from 0.4
+idles[0].clip idle_look
+idles[1].clip idle_graze
+idles[1].water 0.15
+made.begins.canter.canter 0.78
+made.begins.canter.canter_off 0.78
+made.begins.canter.gallop 0.78
+made.begins.canter.gallop_off 0.78
+made.begins.canter.trot 0.03
+made.begins.canter_off.canter 0.78
+made.begins.canter_off.canter_off 0.78
+made.begins.canter_off.gallop 0.78
+made.begins.canter_off.gallop_off 0.78
+made.begins.canter_off.trot 0.78
+made.begins.gallop.canter 0.62
+made.begins.gallop.canter_off 0.62
+made.begins.gallop.gallop 0.55
+made.begins.gallop.gallop_off 0.55
+made.begins.gallop.trot 0.03
+made.begins.gallop_off.canter 0.62
+made.begins.gallop_off.canter_off 0.62
+made.begins.gallop_off.gallop 0.55
+made.begins.gallop_off.gallop_off 0.55
+made.begins.gallop_off.trot 0.78
+made.begins.trot.canter 0.95
+made.begins.trot.canter_off 0.45
+made.begins.trot.gallop 0.95
+made.begins.trot.gallop_off 0.45
+made.begins.trot.wade 0.35
+made.begins.trot.walk 0.35
+made.begins.wade.trot 0.35
+made.begins.wade.walk 0
+made.begins.walk.canter 0.25
+made.begins.walk.canter_off 0.75
+made.begins.walk.gallop 0.25
+made.begins.walk.gallop_off 0.75
+made.begins.walk.trot 0.35
+made.begins.walk.wade 0
+made.land_run_until 0.477
+made.leap_and_land_lean_like 10 7.5
+made.room.headroom 3.4
+made.room.view_from -0.85 -0.15 -2.42
+made.room.view_to 0.85 3.45 2.42
+made.seconds.eat_hand 4.5
+made.seconds.graze_lift 15.6
+made.seconds.graze_wide 13.2
+made.seconds.idle_graze 10
+made.seconds.idle_look 6.4
+made.seconds.idle_winded 4
+made.seconds.kick 1.45
+made.seconds.land 0.75
+made.seconds.rear 2.5
+made.seconds.rest 0.8
+made.seconds.rise 2.8
+made.seconds.shake 2.7
+made.seconds.startle 1.3
+made.seconds.startle_low 1.3
+made.seconds.stop 1.2167
+made.seconds.stop_short 1.1833
+made.seconds.swim 3.8
+made.seconds.uneasy 7.2
+made.seconds.uneasy_left 3.2
+made.seconds.uneasy_right 3.2
+made.seconds.walk_low 6
+mounting.behind.feet_down 1.04
+mounting.behind.move 0.12 1.06
+mounting.behind.ramp 0.18
+mounting.behind.stands 1.36
+mounting.behind.z -2.1
+mounting.down.aside 0.18 0.76
+mounting.down.back 0.86 1.18
+mounting.down.back_metres 0.42
+mounting.down.back_ramp 0.12
+mounting.down.clear 1.29
+mounting.down.drop 0.12 0.8
+mounting.down.feet_down 0.8
+mounting.down.land -0.98 0.22
+mounting.down.ramp 0.17
+mounting.down.stands 1.2
+mounting.down.turn 0.15 0.68
+mounting.down.yaw 55
+mounting.fall.lands 0.8
+mounting.fall.stands 2.62
+mounting.fall.way 0 0 1.56 0.23 0 0.1 0.1 1.545 0.26 0 0.25 0.34 1.39 0.32 0 0.4 0.62 1.12 0.37 0 0.55 0.89 0.74 0.42 0 0.7 1.13 0.3 0.46 0 0.8 1.25 0 0.48 0 1.35 1.32 0 0.5 0 2.15 1.3 0 0.5 72
+mounting.outline 0.35 2.35 0.8 1.35 0.8 -1.2 0.4 -1.75 -0.4 -1.75 -0.8 -1.2 -0.8 1.35 -0.35 2.35
+mounting.up.cross 0.28 1.02
+mounting.up.ramp 0.2
+mounting.up.rise 0.2 1.06
+mounting.up.seated 1.16
+mounting.up.stand -0.98 0.2
+mounting.up.stirrup 0.36
+mounting.up.turn 0.28 1
+mounting.up.yaw 60
+mounting.walk.fastest 4.4
+mounting.walk.ramp 0.22
+mounting.walk.ups[0].metres 0
+mounting.walk.ups[0].name 0
+mounting.walk.ups[0].seconds 0.28
+mounting.walk.ups[0].steps 0.13 0.26
+mounting.walk.ups[10].lead 70
+mounting.walk.ups[10].metres 1.1
+mounting.walk.ups[10].name 2s
+mounting.walk.ups[10].seconds 0.56
+mounting.walk.ups[10].steps 0.25 0.52
+mounting.walk.ups[11].lead 130
+mounting.walk.ups[11].metres 1.1
+mounting.walk.ups[11].name 2b
+mounting.walk.ups[11].seconds 0.56
+mounting.walk.ups[11].steps 0.25 0.52
+mounting.walk.ups[1].metres 0.6
+mounting.walk.ups[1].name 1
+mounting.walk.ups[1].seconds 0.46
+mounting.walk.ups[1].steps 0.2 0.42
+mounting.walk.ups[2].metres 1.1
+mounting.walk.ups[2].name 2
+mounting.walk.ups[2].seconds 0.56
+mounting.walk.ups[2].steps 0.25 0.52
+mounting.walk.ups[3].metres 1.8
+mounting.walk.ups[3].name 3
+mounting.walk.ups[3].seconds 0.68
+mounting.walk.ups[3].steps 0.32 0.64
+mounting.walk.ups[4].metres 2.7
+mounting.walk.ups[4].name 4
+mounting.walk.ups[4].seconds 0.88
+mounting.walk.ups[4].steps 0.27 0.56 0.84
+mounting.walk.ups[5].metres 3.8
+mounting.walk.ups[5].name 5
+mounting.walk.ups[5].seconds 1.12
+mounting.walk.ups[5].steps 0.27 0.54 0.81 1.08
+mounting.walk.ups[6].lead -60
+mounting.walk.ups[6].metres 0.6
+mounting.walk.ups[6].name 1h
+mounting.walk.ups[6].seconds 0.46
+mounting.walk.ups[6].steps 0.2 0.42
+mounting.walk.ups[7].lead 70
+mounting.walk.ups[7].metres 0.6
+mounting.walk.ups[7].name 1s
+mounting.walk.ups[7].seconds 0.46
+mounting.walk.ups[7].steps 0.2 0.42
+mounting.walk.ups[8].lead 130
+mounting.walk.ups[8].metres 0.6
+mounting.walk.ups[8].name 1b
+mounting.walk.ups[8].seconds 0.46
+mounting.walk.ups[8].steps 0.2 0.42
+mounting.walk.ups[9].lead -60
+mounting.walk.ups[9].metres 1.1
+mounting.walk.ups[9].name 2h
+mounting.walk.ups[9].seconds 0.56
+mounting.walk.ups[9].steps 0.25 0.52
+parts.herds.acts.aside.from 0.14
+parts.herds.acts.aside.left uneasy_left
+parts.herds.acts.aside.metres 0.34
+parts.herds.acts.aside.right uneasy_right
+parts.herds.acts.aside.stands 0.9
+parts.herds.acts.aside.until 0.78
+parts.herds.acts.browse walk_low
+parts.herds.acts.eat.clip eat_hand
+parts.herds.acts.eat.takes 1.25
+parts.herds.acts.graze idle_graze graze_wide graze_lift
+parts.herds.acts.look idle_look
+parts.herds.acts.rest rest
+parts.herds.acts.shake shake
+parts.herds.acts.startle.about -0.62
+parts.herds.acts.startle.clip startle
+parts.herds.acts.startle.degrees 150
+parts.herds.acts.startle.goes_from 0.5
+parts.herds.acts.startle.low startle_low
+parts.herds.acts.startle.push 6
+parts.herds.acts.startle.turns 0.13 0.86
+parts.herds.acts.uneasy uneasy
+parts.herds.acts.winded idle_winded
+parts.herds.avoids village camp farm mine cave enemy-camp flame-shrine ancient-spire fast-travel ancient-obelisk night-sanctum balefire gem-forge hollow-halls dungeon ancient-vault tomb shroud-lair elixir-well
+parts.herds.browses 1
+parts.herds.flees 45 70
+parts.herds.nerves.falls 0.08
+parts.herds.nerves.grows 1.2
+parts.herds.nerves.notices 40
+parts.herds.nerves.startles 3.7
+parts.herds.nerves.startles_within 6
+parts.herds.room.apart 4.5
+parts.herds.room.clear 2.9
+parts.herds.room.clear_running 2.6
+parts.herds.room.needs 1.6
+parts.herds.room.reaches 2.4
+parts.herds.tamed.comes_to 3.13
+parts.herds.tamed.food 2435149273 1 3118804138 1 3542827745 1 4234426543 1 1682430863 1 3707271437 1 206667189 1 3044969758 1 2456844314 1.5 3479563223 1.5 2626897582 1.5 4231900495 1.5 1800945978 1.5
+parts.herds.tamed.nervous 1 1.1 1.2 1.35 1.5
+parts.herds.tamed.offers_at 0.25 1.95 2.2
+parts.herds.tamed.offers_within 4
+parts.herds.turns 85
+rider.clips 
+rider.short 
+seat.place 0 1.56 0.23
+sounds.answers.cue whinny
+sounds.answers.seconds 3.2
+sounds.blows.cue breath-heavy
+sounds.blows.seconds 1.05
+sounds.dismounted dismount
+sounds.flees.cue whinny
+sounds.flees.seconds 3.2
+sounds.greets.cue nicker
+sounds.greets.seconds 1.8
+sounds.hits hoof-hit
+sounds.lands land
+sounds.mounted mount
+sounds.on_clips.steps.hoof-canter canter
+sounds.on_clips.steps.hoof-canter-heavy canter
+sounds.on_clips.steps.hoof-gallop gallop
+sounds.on_clips.steps.hoof-gallop-heavy gallop
+sounds.on_clips.steps.hoof-trot trot
+sounds.on_clips.steps.hoof-trot-heavy trot
+sounds.on_clips.steps.hoof-walk walk
+sounds.on_clips.steps.hoof-walk-heavy walk
+sounds.on_clips.tells.death-groan fell
+sounds.on_clips.tells.kick-grunt kick
+sounds.on_clips.tells.land land
+sounds.on_clips.tells.rear-stomp stomp
+sounds.on_clips.tells.snort snort
+sounds.on_clips.tells.squeal rear
+sounds.on_clips.tells.tack-canter canter
+sounds.on_clips.tells.tack-gallop gallop
+sounds.on_clips.tells.tack-shift rose
+sounds.on_clips.tells.tack-trot trot
+sounds.on_clips.tells.tack-walk walk
+sounds.shifts tack-shift
+sounds.snorts.cue snort
+sounds.snorts.seconds 1
+sounds.stirrup stirrup
+sounds.tramples trample-hit
+sounds.trusts.cue nicker
+sounds.trusts.seconds 1.8
+stop.build 170
+stop.pull 9
+stop.pull_at_gallop 17
+turns.lean 0 0 2.4 2.5 2.8 3.2 7.8 12.2 12 18
+turns.rate 0 118 2.4 108 4.6 98 7.5 82 12 58
+turns.sink 0 0 2.4 0.055 2.8 0.03 12 0.03
+water.floats 1.85
+water.rate 45
+water.speed 3.8
+water.swim.seconds 0.95

@@ -1,0 +1,8 @@
+// What a player has to know to make the dragon's armour: that a dragon of their own is theirs. content/dragon-armor.json asks for it, and
+// src/Kit/DragonArmorRecipe.cs gives it. Its id follows from the mod's id and this name: never rename it.
+{
+  "format": 1,
+  "knowledge": {
+    "dragon-armor": { "scope": "player" }
+  }
+}

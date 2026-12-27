@@ -1,0 +1,92 @@
+{
+  "format": 1,
+  "armour": "t5",
+  "about": "Frostfang: something tore this armour open, and winter grew the missing half back. The horse's eyes glow (WH_Eye has a block of its own). For a pegasus the model is built with NOWINGS=1: the wound and its claw then sit further forward on the breast; the pictures are the same.",
+  "model": {
+    "gltf": "models/armour/t5.glb",
+    "lods": ["models/armour/t5_lod1.glb", "models/armour/t5_lod2.glb", "models/armour/t5_lod3.glb"],
+    "pixelSizes": [0, 0.012, 0.028, 0.065]
+  },
+  "pegasus": {
+    "gltf": "models/armour/t5_pegasus.glb",
+    "lods": ["models/armour/t5_pegasus_lod1.glb", "models/armour/t5_pegasus_lod2.glb", "models/armour/t5_pegasus_lod3.glb"],
+    "pixelSizes": [0, 0.012, 0.028, 0.065]
+  },
+  "materials": {
+    "armour.t5.main": {
+      "kind": "opaque",
+      "albedo": "models/textures/armour/t5_main.png",
+      "normal": "models/textures/armour/t5_main_n.png",
+      "metallicRoughness": "models/textures/armour/t5_main_orm.png",
+      "occlusion": "models/textures/armour/t5_main_orm.png",
+      "emissive": { "map": "models/textures/armour/t5_main_glow.png", "strength": 2, "exposure": 0.75 },
+      "doubleSided": true
+    },
+    "armour.t5.soft": {
+      "kind": "dithered",
+      "albedo": "models/textures/armour/t5_soft.png",
+      "roughness": 0.9,
+      "metallic": 0,
+      "doubleSided": true
+    },
+    "armour.t5.eye": {
+      "albedo": "models/textures/armour/t5_eye.png",
+      "roughness": 0.08,
+      "metallic": 0,
+      "emissive": { "map": "models/textures/armour/t5_eye.png", "strength": 1.6, "exposure": 0.75 }
+    },
+    "armour.t5.leather": {
+      "albedo": "models/textures/leather_albedo.png",
+      "tint": "#5d6675",
+      "normal": "models/textures/leather_normal.png",
+      "metallicRoughness": "models/textures/leather_orm.png",
+      "occlusion": "models/textures/leather_orm.png",
+      "doubleSided": true
+    },
+    "armour.t5.brass": {
+      "kind": "metal",
+      "albedo": "models/textures/metal_albedo.png",
+      "tint": "#8d7a5c",
+      "normal": "models/textures/metal_normal.png",
+      "metallicRoughness": "models/textures/metal_orm.png",
+      "occlusion": "models/textures/metal_orm.png",
+      "doubleSided": true
+    },
+    "armour.t5.steel": {
+      "kind": "metal",
+      "albedo": "models/textures/metal_albedo.png",
+      "tint": "#5c6270",
+      "normal": "models/textures/metal_normal.png",
+      "metallicRoughness": "models/textures/metal_orm.png",
+      "occlusion": "models/textures/metal_orm.png",
+      "doubleSided": true
+    }
+  },
+  "items": [
+    {
+      "key": "t5",
+      "icon": "icons/horse-armor-t5.png",
+      "wears": {
+        "AR_Main": "armour.t5.main",
+        "AR_Soft": "armour.t5.soft",
+        "WH_Eye": "armour.t5.eye",
+        "WH_Leather": "armour.t5.leather",
+        "WH_Brass": "armour.t5.brass",
+        "WH_Steel": "armour.t5.steel"
+      },
+      "name": { "en": "Frostfang Barding", "de": "Frostfang-Rossharnisch", "fr": "Barde de Croc-de-givre" },
+      "description": {
+        "en": "Something bigger than a wolf tore this armor open. Winter grew the missing half back, and left the claw in it.",
+        "de": "Etwas Größeres als ein Wolf hat diesen Harnisch aufgerissen. Der Winter ließ die fehlende Hälfte nachwachsen und die Kralle stecken.",
+        "fr": "Quelque chose de plus grand qu'un loup a déchiré cette armure. L'hiver a fait repousser la moitié manquante, et y a laissé la griffe."
+      },
+      "hit": 0.92,
+      "recipe": {
+        "station": "0x41bf48ce",
+        "menuGroup": "0x41bf48ce/b50bb867-6d23-4d69-8c51-9e61212e2aec",
+        "needs": { "Material_T5_Steel_Bar": 4, "Material_T5_Silver_Bar": 2, "Material_T5_Padding_Kit_Warm": 3, "Material_T5_Amethyst": 3, "Material_T5_Obsidian_Dust": 2 }
+      }
+    }
+  ],
+  "credits": "own work, no third-party files"
+}

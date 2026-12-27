@@ -1,0 +1,17 @@
+{
+  "format": 1,
+  "comment": "The burning rocks of the dragon's dive (art/rocks, written by art/rocks/wire.py): black stone with cracks that glow.",
+  "materials": {
+    "rocks.burning": {
+      "albedo": "models/textures/rocks/rock_albedo.png",
+      "normal": "models/textures/rocks/rock_normal.png",
+      "roughness": 0.95,
+      "metallic": 0,
+      "emissive": {
+        "map": "models/textures/rocks/rock_glow.png",
+        "color": "#ffffff",
+        "strength": 6
+      }
+    }
+  }
+}

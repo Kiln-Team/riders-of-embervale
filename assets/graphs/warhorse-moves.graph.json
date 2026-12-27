@@ -1,0 +1,299 @@
+{
+ "states": {
+  "Idle": {
+   "id": "0x1490bed7",
+   "guid": "2e701760-3fb1-4e08-b14a-4e012cac15d0",
+   "engine": "Idle"
+  },
+  "Walk": {
+   "id": "0x1a8dbbbb",
+   "guid": "a26eaa64-1902-496c-bc67-070c87a32303",
+   "engine": "Walk"
+  },
+  "Run": {
+   "id": "0x28689701",
+   "guid": null,
+   "engine": "Run"
+  },
+  "Sprint": {
+   "id": "0x25369c6d",
+   "guid": null,
+   "engine": "Sprint"
+  },
+  "IdleCombat": {
+   "id": "0x5d8fed2b",
+   "guid": "3f4d9c3e-9ca3-45aa-8f84-7249920bc26b",
+   "engine": "IdleCombat"
+  },
+  "Fall": {
+   "id": "0xdd657be9",
+   "guid": "979ffb20-6612-4c72-a443-b7d99cc25688",
+   "engine": "Fall"
+  },
+  "Dead": {
+   "id": "0x5e840c07",
+   "guid": "7e2728b2-32b2-4481-a470-5d5848409427",
+   "engine": "Dead"
+  },
+  "trot": {
+   "id": "0x184c1880",
+   "guid": "8b5c78aa-9845-5e1f-a588-7dab727b34fc",
+   "engine": null
+  },
+  "canter_off": {
+   "id": "0x89bb54cc",
+   "guid": "9c934ec5-10e7-58fb-ac71-e97b1fdda4b6",
+   "engine": null
+  },
+  "gallop_off": {
+   "id": "0xa5f86c24",
+   "guid": "e258b2b6-7aad-5dfb-80c9-7071b44034e8",
+   "engine": null
+  },
+  "turn_left": {
+   "id": "0x96f3244f",
+   "guid": "50893f06-adca-55ff-a6fc-9a03ed146cef",
+   "engine": null
+  },
+  "turn_right": {
+   "id": "0xb52f7f52",
+   "guid": "c64376a5-1342-5b64-b75c-3654b5e34ac4",
+   "engine": null
+  },
+  "rear": {
+   "id": "0x7c236d3f",
+   "guid": "0f0b57a9-59ae-5407-a7ae-adf71c826322",
+   "engine": null
+  },
+  "kick": {
+   "id": "0x929cfcf6",
+   "guid": "04a304ba-6c4b-5af3-b3e9-db3fe6157aeb",
+   "engine": null
+  },
+  "jump": {
+   "id": "0x00c6a944",
+   "guid": "464d2941-3635-5fc7-9a4e-ec469c6631b8",
+   "engine": null
+  },
+  "jump_air": {
+   "id": "0x38235944",
+   "guid": "f2dc3a8c-42cb-5363-ab89-8dcff6784488",
+   "engine": null
+  },
+  "land": {
+   "id": "0x0674593f",
+   "guid": "ca83c4d4-bdca-5487-97b4-f7afe3fa5acd",
+   "engine": null
+  },
+  "leap": {
+   "id": "0xe68ba4c2",
+   "guid": "ae6df1b8-46f3-58f6-a762-fa429d7b2920",
+   "engine": null
+  },
+  "leap_air": {
+   "id": "0x753d4573",
+   "guid": "eb0e5bab-5d1a-5d41-9736-7949df8cc0a4",
+   "engine": null
+  },
+  "land_run": {
+   "id": "0xc7ead84e",
+   "guid": "6624ba15-8149-516c-b321-760c7388fcce",
+   "engine": null
+  },
+  "land_run_off": {
+   "id": "0x3127d9dc",
+   "guid": "89f2172a-0f91-5af3-bcd7-855f3be271e1",
+   "engine": null
+  },
+  "stop": {
+   "id": "0x0d0ef34d",
+   "guid": "da348fcc-493f-5916-94b7-828aec71ea96",
+   "engine": null
+  },
+  "stop_short": {
+   "id": "0xa09e15d6",
+   "guid": "facea6db-4d05-5b72-bb57-71f16138abdf",
+   "engine": null
+  },
+  "rise": {
+   "id": "0xd6fc7512",
+   "guid": "860de493-c319-5804-be2c-92171d2daffd",
+   "engine": null
+  },
+  "alert": {
+   "id": "0x7380db1e",
+   "guid": "ba8c0ac5-42f6-511f-95fe-e433404913f8",
+   "engine": null
+  },
+  "idle_winded": {
+   "id": "0xca7c6de3",
+   "guid": "68091fb0-9aa8-55d5-ad37-92953afbc355",
+   "engine": null
+  },
+  "idle_look": {
+   "id": "0x44f8e980",
+   "guid": "250367ca-bf07-50a0-b124-cb63c4edca92",
+   "engine": null
+  },
+  "idle_graze": {
+   "id": "0xd7e25925",
+   "guid": "a219dde7-30b0-5fe5-a98c-40222fff5a34",
+   "engine": null
+  },
+  "wade": {
+   "id": "0x0fdaef72",
+   "guid": "9f2cee26-16ed-5e35-9b1c-0e44a74af32b",
+   "engine": null
+  },
+  "swim": {
+   "id": "0x82d56c98",
+   "guid": "b0a9d113-6a66-5c63-9c71-c46d073dc996",
+   "engine": null
+  },
+  "tread": {
+   "id": "0x76467ce8",
+   "guid": "60627da8-f4ee-580b-ab59-b68253928973",
+   "engine": null
+  },
+  "graze_wide": {
+   "id": "0x87d6a316",
+   "guid": "f2bc2169-5a26-5ed1-ac42-2b86d7d6f3b7",
+   "engine": null
+  },
+  "graze_lift": {
+   "id": "0xe1b8fcc9",
+   "guid": "e09d6bf9-7c85-5ff4-ba99-26903f47a3cd",
+   "engine": null
+  },
+  "walk_low": {
+   "id": "0xa57f49e0",
+   "guid": "9b35c3e4-31a3-5279-964f-03b1075a8497",
+   "engine": null
+  },
+  "rest": {
+   "id": "0x5b129608",
+   "guid": "6a12283d-19f4-5438-8525-d74a7f525e61",
+   "engine": null
+  },
+  "uneasy": {
+   "id": "0x103167a7",
+   "guid": "e0a84c59-2579-5ef4-a75f-9eef2dec3542",
+   "engine": null
+  },
+  "uneasy_left": {
+   "id": "0xafbec070",
+   "guid": "0d5f017b-5994-5738-ade2-42a44fc36a7a",
+   "engine": null
+  },
+  "uneasy_right": {
+   "id": "0xd0e7aeba",
+   "guid": "86dc194d-4fbf-5553-84b4-0146f7d44138",
+   "engine": null
+  },
+  "startle": {
+   "id": "0xbfc2e33a",
+   "guid": "4ff73513-d596-56df-81ac-b034d7f759e9",
+   "engine": null
+  },
+  "startle_low": {
+   "id": "0x22ff9deb",
+   "guid": "e2983c0e-ebdc-566e-be1e-864d162a3969",
+   "engine": null
+  },
+  "shake": {
+   "id": "0xb4d97b25",
+   "guid": "156a9fb0-8a57-5cdf-ae88-915a92824edf",
+   "engine": null
+  },
+  "eat_hand": {
+   "id": "0x0f6608e9",
+   "guid": "1f429b8f-be85-5aa2-b7b6-d1d373e6c35f",
+   "engine": null
+  },
+  "buck_in": {
+   "id": "0x794ba5ee",
+   "guid": "3db125f3-d18b-558e-9173-c1f9a839ad18",
+   "engine": null
+  },
+  "buck_set": {
+   "id": "0xe7e65704",
+   "guid": "1005a2c1-6783-5d8c-8e29-8e276808686c",
+   "engine": null
+  },
+  "buck_won": {
+   "id": "0xe3060bfc",
+   "guid": "538e0573-9873-5bcd-a9c7-eb0befe2b7db",
+   "engine": null
+  },
+  "buck": {
+   "id": "0x61ac2930",
+   "guid": "ca45e042-ed40-533c-b509-d2df84687dca",
+   "engine": null
+  },
+  "buck_left": {
+   "id": "0x89c71883",
+   "guid": "ae24d502-e2ad-5577-931a-856667f13395",
+   "engine": null
+  },
+  "buck_right": {
+   "id": "0xb7a0eb20",
+   "guid": "d6264b16-d6ca-566a-a09b-10e1675c9dce",
+   "engine": null
+  },
+  "buck_up": {
+   "id": "0xf8deeb61",
+   "guid": "a5389b6f-9257-571e-8e1e-236c34491d06",
+   "engine": null
+  },
+  "buck_hop": {
+   "id": "0xc1f47b93",
+   "guid": "00653bba-a1a9-5c91-b918-064c935dac54",
+   "engine": null
+  },
+  "Stagger": {
+   "id": "0x9f142e86",
+   "guid": "730d999c-c1de-5e04-a476-59dadaba3d9d",
+   "engine": null
+  },
+  "Stun": {
+   "id": "0xe5699bcd",
+   "guid": "1477d689-8d8c-424c-bb5e-6f4cf42b2ac8",
+   "engine": "Stun"
+  }
+ },
+ "entry": "Idle",
+ "nested": true,
+ "nodes": 311,
+ "floatInputs": [
+  "0x2204c6bc",
+  "0x60095ea1",
+  "0x28bb2ff6",
+  "0x251ea4f4"
+ ],
+ "overlays": {
+  "hit": "0xc6b6f9d4"
+ },
+ "slots": {},
+ "jointCount": 110,
+ "slotJoints": {},
+ "warnings": [],
+ "starts": {
+  "buck_in": "0x3411b75e",
+  "buck_set": "0xc0753e88",
+  "buck_won": "0xf1400950",
+  "buck": "0x22a6cd4c",
+  "buck_left": "0xc367fdf1",
+  "buck_right": "0xb075591c",
+  "buck_up": "0x2ea55e93",
+  "buck_hop": "0x3ea4dc21"
+ },
+ "poses": {
+  "most": 6,
+  "room": 24
+ },
+ "format": 1,
+ "tool": "animcook",
+ "guid": "f3a69855-09bf-55fd-bb0a-75b659a5c5a2",
+ "skeleton": "98dfb31e-670e-5272-b374-59877fc77695",
+ "mod": "kiln-warhorse"
+}

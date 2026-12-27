@@ -1,0 +1,78 @@
+{
+  "format": 1,
+  "comment": "Pictures: art/leopard/pelt.py (coat, layers and strips of fur), game.py, saddle.py and mouth.py. fur_1, fur_2 ... are one paint, cut because a part has room for 65,535 corners (art/leopard/strips.py fills them); the corners' colours belong to it.",
+  "materials": {
+    "leopard.coat.snow": {
+      "albedo": "models/textures/leopard/coat_albedo.png",
+      "normal": "models/textures/leopard/coat_normal.png",
+      "metallicRoughness": "models/textures/leopard/coat_orm.png",
+      "occlusion": "models/textures/leopard/coat_orm.png",
+      "vertexColor": true
+    },
+    "leopard.face.snow": {
+      "albedo": "models/textures/leopard/face_albedo.png",
+      "normal": "models/textures/leopard/face_normal.png",
+      "metallicRoughness": "models/textures/leopard/face_orm.png",
+      "occlusion": "models/textures/leopard/face_orm.png",
+      "vertexColor": true
+    },
+    "leopard.fur.snow": {
+      "kind": "dithered",
+      "albedo": "models/textures/leopard/pelt_albedo.png",
+      "normal": "models/textures/leopard/pelt_normal.png",
+      "metallicRoughness": "models/textures/leopard/pelt_orm.png",
+      "occlusion": "models/textures/leopard/pelt_orm.png",
+      "doubleSided": true,
+      "vertexColor": true
+    },
+    "leopard.layer_1.snow": {
+      "kind": "dithered",
+      "albedo": "models/textures/leopard/layer_1_albedo.png",
+      "normal": "models/textures/leopard/coat_normal.png",
+      "metallicRoughness": "models/textures/leopard/coat_orm.png",
+      "occlusion": "models/textures/leopard/coat_orm.png"
+    },
+    "leopard.layer_face.snow": {
+      "kind": "dithered",
+      "albedo": "models/textures/leopard/layer_face_albedo.png",
+      "normal": "models/textures/leopard/face_normal.png",
+      "metallicRoughness": "models/textures/leopard/face_orm.png",
+      "occlusion": "models/textures/leopard/face_orm.png"
+    },
+    "leopard.mouth": {
+      "albedo": "models/textures/leopard/mouth_albedo.png",
+      "doubleSided": true,
+      "normal": "models/textures/leopard/mouth_normal.png",
+      "metallicRoughness": "models/textures/leopard/mouth_orm.png",
+      "occlusion": "models/textures/leopard/mouth_orm.png"
+    },
+    "leopard.eye": {
+      "albedo": "models/textures/leopard/eye_albedo.png",
+      "roughness": 0.16,
+      "metallic": 0
+    },
+    "leopard.leather": {
+      "albedo": "models/textures/leopard/leather_albedo.png",
+      "doubleSided": true,
+      "normal": "models/textures/leopard/leather_normal.png",
+      "metallicRoughness": "models/textures/leopard/leather_orm.png",
+      "occlusion": "models/textures/leopard/leather_orm.png"
+    },
+    "leopard.cloth": {
+      "kind": "cloth",
+      "albedo": "models/textures/leopard/cloth_albedo.png",
+      "doubleSided": true,
+      "normal": "models/textures/leopard/cloth_normal.png",
+      "metallicRoughness": "models/textures/leopard/cloth_orm.png",
+      "occlusion": "models/textures/leopard/cloth_orm.png"
+    },
+    "leopard.metal": {
+      "kind": "metal",
+      "albedo": "models/textures/leopard/metal_albedo.png",
+      "doubleSided": true,
+      "normal": "models/textures/leopard/metal_normal.png",
+      "metallicRoughness": "models/textures/leopard/metal_orm.png",
+      "occlusion": "models/textures/leopard/metal_orm.png"
+    }
+  }
+}

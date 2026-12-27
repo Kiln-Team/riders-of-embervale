@@ -1,0 +1,9 @@
+{ "format": 1, "armour": "t7",
+  "effects": [
+    { "vfx": "armor-embers", "at": "Pelvis", "offset": [0, 0.90, -0.60], "only": "horse",
+      "when": "gait", "per_second": { "stand": 8, "walk": 8, "trot": 20, "canter": 40, "gallop": 70 } },
+    { "vfx": "armor-embers-croup", "at": "Pelvis", "offset": [0, 0.30, -0.45], "only": "pegasus",
+      "when": "gait", "per_second": { "stand": 4, "walk": 4, "trot": 10, "canter": 20, "gallop": 35 } },
+    { "vfx": "armor-glow-wide", "at": "Chest", "offset": [0, -0.16, 0.75], "color": "#ff9448",
+      "when": "breath", "up": 1.75, "down": 1.75, "gallop": 1.2, "from": 0.35 }
+  ] }

@@ -1,0 +1,12 @@
+// kiln-warhorse-client: client config of mod "kiln-warhorse", written by Kiln from the mod's schema.
+// Edit and save while the server runs: Kiln reloads it. Entries marked "Requires a restart" apply after the
+// mod reloads. Values outside a range are clamped; keys the mod does not know are kept.
+{
+  // Shows the keys for riding on your screen during your first few rides.
+  // Default: true
+  "showRidingTips": false,
+
+  // Shows how your horse is: its health and stamina while you ride, and what it is doing while it is near you. Off: you see nothing of that on your screen.
+  // Default: true
+  "showHorseOnScreen": false
+}

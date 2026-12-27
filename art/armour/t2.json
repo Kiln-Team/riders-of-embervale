@@ -1,0 +1,53 @@
+{
+  "format": 1,
+  "armour": "t2",
+  "about": "Copper Barding: the bellwether, the lead ram of a war flock, with a fleece of hand-wound copper wire and the village's cracked bell at its throat.",
+  "model": {
+    "gltf": "models/armour/t2.glb",
+    "lods": ["models/armour/t2_lod1.glb", "models/armour/t2_lod2.glb", "models/armour/t2_lod3.glb"],
+    "pixelSizes": [0, 0.012, 0.028, 0.065]
+  },
+  "pegasus": {
+    "gltf": "models/armour/t2_pegasus.glb",
+    "lods": ["models/armour/t2_pegasus_lod1.glb", "models/armour/t2_pegasus_lod2.glb", "models/armour/t2_pegasus_lod3.glb"],
+    "pixelSizes": [0, 0.012, 0.028, 0.065]
+  },
+  "materials": {
+    "armour.t2.main": {
+      "kind": "opaque",
+      "albedo": "models/textures/armour/t2_main.png",
+      "normal": "models/textures/armour/t2_main_n.png",
+      "metallicRoughness": "models/textures/armour/t2_main_orm.png",
+      "occlusion": "models/textures/armour/t2_main_orm.png",
+      "doubleSided": true
+    },
+    "armour.t2.soft": {
+      "kind": "dithered",
+      "albedo": "models/textures/armour/t2_soft.png",
+      "normal": "models/textures/armour/t2_soft_n.png",
+      "metallicRoughness": "models/textures/armour/t2_soft_orm.png",
+      "occlusion": "models/textures/armour/t2_soft_orm.png",
+      "doubleSided": true
+    }
+  },
+  "items": [
+    {
+      "key": "t2",
+      "icon": "icons/horse-armor-t2.png",
+      "wears": { "AR_Main": "armour.t2.main", "AR_Soft": "armour.t2.soft" },
+      "name": { "en": "Copper Barding", "de": "Kupferner Rossharnisch", "fr": "Barde de cuivre" },
+      "description": {
+        "en": "The lead ram of a war flock, beaten out of copper ring by ring. Where the village's cracked bell sounds, the flock follows.",
+        "de": "Der Leithammel einer Kriegsherde, Ring um Ring aus Kupfer getrieben. Wo die gesprungene Glocke des Dorfes schlägt, folgt die Herde.",
+        "fr": "Le bélier de tête d'un troupeau de guerre, battu dans le cuivre anneau par anneau. Où sonne la cloche fêlée du village, le troupeau suit."
+      },
+      "hit": 1.12,
+      "recipe": {
+        "station": "0x41bf48ce",
+        "menuGroup": "0x41bf48ce/b50bb867-6d23-4d69-8c51-9e61212e2aec",
+        "needs": { "Material_T2_Copper_Bar": 6, "Material_T2_Reptile_Leather": 4, "Material_T2_Linen": 4, "Material_T2_Amber": 2 }
+      }
+    }
+  ],
+  "credits": "own work, no third-party files"
+}

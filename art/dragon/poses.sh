@@ -1,0 +1,3 @@
+# poses.sh: all poses in small views, drawn on the processor from the finished net with its own weights
+P=work/pics3; mkdir -p $P; V=(walk:quarter,side crouch:quarter,side lookback:quarter,above roar:quarter sleep:quarter,above glide:below,high dive:front,side spread:quarter,back); Q=(); for j in "${V[@]}"; do py src/stance.py work ref $OUT ${j%%:*} || exit 1; for v in $(echo ${j#*:} | tr , ' '); do Q+=("$P/${j%%:*}_$v.png|${j%%:*}, $v"); done; done
+CPU=1 SIZE="840 560" SAMPLES=16 bl src/shots.py work/low/lod0.npz work/models/textures/dragon work ref $P "${V[@]}" && bl src/pics.py $OUT/poses.jpg 4 840 560 "" "${Q[@]}"

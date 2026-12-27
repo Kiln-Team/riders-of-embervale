@@ -1,0 +1,1020 @@
+{
+  "comment": "The code's half of mounts/scorpion.json; the makers' half is scorpion.json beside it, and art/kit/game.py joins the two.",
+  "order": 4,
+  "in_step": false,
+  "mounting": {"longest_walk": 6.9},
+  "handling": {
+    "water": {
+      "drift": 0.2,
+      "strokes": false,
+      "wake": {"half": 0.7, "chest": 1.1, "rump": 1.2}
+    },
+    "breathes_at": 1.7,
+    "sinks_for": 9
+  },
+  "coats": [
+    {
+      "key": "scorpion-desert",
+      "names": {
+        "en": "Scorpion",
+        "de": "Skorpion",
+        "fr": "Scorpion"
+      },
+      "plate": [
+        "#8a5a2e",
+        "#c9a45c"
+      ]
+    }
+  ],
+  "creature": {
+    "title": "Scorpion",
+    "follows": 6,
+    "runs": 10
+  },
+  "parts": {
+    "armour": {"made": ["t1", "t4", "l2"]},
+    "herds": false
+  },
+  "fights": {
+    "front": false,
+    "behind": false,
+    "trample": {
+      "ahead": 1.8
+    }
+  },
+  "idles": [
+    {
+      "clip": "idle_look"
+    }
+  ],
+  "words": false,
+  "rider": {
+    "short": "2"
+  },
+  "sounds": {
+    "answers": {
+      "cue": "scorpion-call",
+      "seconds": 2.2
+    },
+    "greets": {
+      "cue": "scorpion-rattle",
+      "seconds": 4.1
+    },
+    "trusts": {
+      "cue": "scorpion-rattle",
+      "seconds": 4.1
+    },
+    "flees": {
+      "cue": "scorpion-call",
+      "seconds": 2.2
+    },
+    "blows": false,
+    "snorts": false,
+    "lands": "scorpion-land",
+    "stings": "scorpion-sign",
+    "hits": "paw-hit"
+  },
+  "steps": {
+    "walk": {
+      "dust": null
+    },
+    "run": {
+      "dust": "hoof-walk"
+    }
+  },
+  "blocks": {
+    "slots": {
+      "Head": "head",
+      "Pelvis": "pelvis",
+      "Chest": "spine_005",
+      "Generic19": "sting"
+    },
+    "gaps_like": "horse"
+  },
+  "moves": {
+    "claws": {
+      "states": {
+        "claws": {
+          "clip": "claws",
+          "loop": false,
+          "blendIn": 0.12
+        },
+        "claws_walk": {
+          "over": "walk",
+          "loop": true,
+          "sync": true,
+          "blendIn": 0.12
+        },
+        "claws_run": {
+          "over": "gallop",
+          "loop": true,
+          "sync": true,
+          "blendIn": 0.12
+        }
+      },
+      "blows": [
+        {
+          "name": "claws",
+          "slot": 1,
+          "clip": "claws",
+          "hits_at": 0.5,
+          "ahead": 2.8,
+          "radius": 2.0,
+          "height": 2,
+          "strength": 1.2,
+          "reaction": "Medium",
+          "push": 40,
+          "again": 1.6,
+          "stamina": 0.05,
+          "speed": 5,
+          "over": {
+            "walk": {
+              "clip": "claws_walk",
+              "hits_at": 0.44,
+              "ahead": 2.4
+            },
+            "run": {
+              "clip": "claws_run",
+              "hits_at": 0.44,
+              "ahead": 2.4
+            }
+          }
+        }
+      ],
+      "layers": [
+        {
+          "name": "blow_walk",
+          "mode": "additive",
+          "reference": "walk_held",
+          "bones": [
+            "pelvis",
+            "spine_001",
+            "spine_002",
+            "spine_003",
+            "spine_004",
+            "spine_005",
+            "spine_006",
+            "head",
+            "jaw_L",
+            "jaw_R",
+            "seat",
+            "claw_1_L",
+            "claw_2_L",
+            "claw_3_L",
+            "claw_1_R",
+            "claw_2_R",
+            "claw_3_R",
+            "claw_finger_L",
+            "claw_finger_R"
+          ],
+          "states": {
+            "claws_walk": {
+              "clip": "claws_walk",
+              "loop": false,
+              "blendIn": 0.0
+            }
+          }
+        },
+        {
+          "name": "blow_run",
+          "mode": "additive",
+          "reference": "run_held",
+          "bones": [
+            "pelvis",
+            "spine_001",
+            "spine_002",
+            "spine_003",
+            "spine_004",
+            "spine_005",
+            "spine_006",
+            "head",
+            "jaw_L",
+            "jaw_R",
+            "seat",
+            "claw_1_L",
+            "claw_2_L",
+            "claw_3_L",
+            "claw_1_R",
+            "claw_2_R",
+            "claw_3_R",
+            "claw_finger_L",
+            "claw_finger_R"
+          ],
+          "states": {
+            "claws_run": {
+              "clip": "claws_run",
+              "loop": false,
+              "blendIn": 0.0
+            }
+          }
+        }
+      ]
+    },
+    "sting": {
+      "states": {
+        "sting": {
+          "clip": "sting",
+          "loop": false,
+          "blendIn": 0.12
+        },
+        "sting_walk": {
+          "over": "walk",
+          "loop": true,
+          "sync": true,
+          "blendIn": 0.12
+        },
+        "sting_run": {
+          "over": "gallop",
+          "loop": true,
+          "sync": true,
+          "blendIn": 0.12
+        }
+      },
+      "blows": [
+        {
+          "name": "sting",
+          "slot": 2,
+          "clip": "sting",
+          "hits_at": 0.74,
+          "ahead": 3.4,
+          "radius": 1.4,
+          "height": 2.5,
+          "strength": 1.4,
+          "reaction": "Medium",
+          "push": 20,
+          "again": 8,
+          "stamina": 0.12,
+          "speed": 2.4,
+          "holds": {
+            "seconds": 3,
+            "again": 12
+          },
+          "poisons": {
+            "seconds": 6,
+            "strength": 1.2
+          },
+          "over": {
+            "walk": {
+              "clip": "sting_walk",
+              "hits_at": 0.62,
+              "ahead": 2.7
+            },
+            "run": {
+              "clip": "sting_run",
+              "hits_at": 0.62,
+              "ahead": 2.7
+            }
+          }
+        }
+      ],
+      "layers": [
+        {
+          "name": "blow_walk",
+          "mode": "additive",
+          "reference": "walk_held",
+          "bones": [
+            "pelvis",
+            "spine_001",
+            "spine_002",
+            "spine_003",
+            "spine_004",
+            "spine_005",
+            "spine_006",
+            "head",
+            "jaw_L",
+            "jaw_R",
+            "seat",
+            "claw_1_L",
+            "claw_2_L",
+            "claw_3_L",
+            "claw_1_R",
+            "claw_2_R",
+            "claw_3_R",
+            "claw_finger_L",
+            "claw_finger_R"
+          ],
+          "states": {
+            "sting_walk": {
+              "clip": "sting_walk",
+              "loop": false,
+              "blendIn": 0.0
+            }
+          }
+        },
+        {
+          "name": "blow_run",
+          "mode": "additive",
+          "reference": "run_held",
+          "bones": [
+            "pelvis",
+            "spine_001",
+            "spine_002",
+            "spine_003",
+            "spine_004",
+            "spine_005",
+            "spine_006",
+            "head",
+            "jaw_L",
+            "jaw_R",
+            "seat",
+            "claw_1_L",
+            "claw_2_L",
+            "claw_3_L",
+            "claw_1_R",
+            "claw_2_R",
+            "claw_3_R",
+            "claw_finger_L",
+            "claw_finger_R"
+          ],
+          "states": {
+            "sting_run": {
+              "clip": "sting_run",
+              "loop": false,
+              "blendIn": 0.0
+            }
+          }
+        },
+        {
+          "name": "blow_tail",
+          "mode": "override",
+          "bones": [
+            "tail_001",
+            "tail_002",
+            "tail_003",
+            "tail_004",
+            "tail_005",
+            "tail_006",
+            "sting"
+          ],
+          "states": {
+            "sting_walk": {
+              "clip": "sting_walk",
+              "loop": false,
+              "blendIn": 0.15
+            },
+            "sting_run": {
+              "clip": "sting_run",
+              "loop": false,
+              "blendIn": 0.15
+            }
+          }
+        }
+      ]
+    },
+    "guard": {
+      "states": {
+        "guard_up": {
+          "clip": "guard_up",
+          "loop": false,
+          "blendIn": 0.1
+        },
+        "guard": {
+          "clip": "guard",
+          "loop": true,
+          "blendIn": 0.2
+        },
+        "guard_hit": {
+          "clip": "guard_hit",
+          "loop": false,
+          "blendIn": 0.05
+        },
+        "guard_down": {
+          "clip": "guard_down",
+          "loop": false,
+          "blendIn": 0.1
+        },
+        "guard_turn_left": {
+          "over": "turn_left",
+          "loop": true,
+          "blendIn": 0.25
+        },
+        "guard_turn_right": {
+          "over": "turn_right",
+          "loop": true,
+          "blendIn": 0.25
+        },
+        "guard_stop": {
+          "over": "stop",
+          "loop": false,
+          "blendIn": 0.14
+        },
+        "guard_walk": {
+          "over": "walk",
+          "loop": true,
+          "sync": true,
+          "blendIn": 0.2
+        },
+        "guard_to_walk": {
+          "over": "walk",
+          "loop": true,
+          "blendIn": 0.2
+        },
+        "guard_hit_walk": {
+          "over": "walk",
+          "loop": true,
+          "sync": true,
+          "blendIn": 0.1
+        },
+        "walk_on": {
+          "over": "walk",
+          "loop": true,
+          "sync": true,
+          "blendIn": 0.25
+        },
+        "guard_run": {
+          "over": "gallop",
+          "loop": true,
+          "sync": true,
+          "blendIn": 0.2
+        },
+        "guard_to_run": {
+          "over": "gallop",
+          "loop": true,
+          "blendIn": 0.2
+        },
+        "guard_hit_run": {
+          "over": "gallop",
+          "loop": true,
+          "sync": true,
+          "blendIn": 0.1
+        },
+        "gallop_on": {
+          "over": "gallop",
+          "loop": true,
+          "sync": true,
+          "blendIn": 0.25
+        }
+      },
+      "layers": [
+        {
+          "name": "guard",
+          "mode": "override",
+          "bones": [
+            "head",
+            "jaw_L",
+            "jaw_R",
+            "claw_1_L",
+            "claw_2_L",
+            "claw_3_L",
+            "claw_1_R",
+            "claw_2_R",
+            "claw_3_R",
+            "claw_finger_L",
+            "claw_finger_R"
+          ],
+          "states": {
+            "guard": {
+              "clip": "guard",
+              "loop": true
+            },
+            "guard_turn_left": {
+              "clip": "guard",
+              "loop": true
+            },
+            "guard_turn_right": {
+              "clip": "guard",
+              "loop": true
+            },
+            "guard_stop": {
+              "clip": "guard",
+              "loop": true
+            },
+            "guard_walk": {
+              "turns": "guard_walk",
+              "loop": true,
+              "sync": true
+            },
+            "guard_run": {
+              "turns": "guard_run",
+              "loop": true,
+              "sync": true
+            },
+            "guard_to_walk": {
+              "turns": "guard_walk",
+              "loop": true
+            },
+            "guard_to_run": {
+              "turns": "guard_run",
+              "loop": true
+            },
+            "guard_hit_walk": {
+              "turns": "guard_walk",
+              "loop": true,
+              "sync": true
+            },
+            "guard_hit_run": {
+              "turns": "guard_run",
+              "loop": true,
+              "sync": true
+            }
+          }
+        },
+        {
+          "name": "guard_struck",
+          "mode": "additive",
+          "reference": "guard_held",
+          "bones": [
+            "pelvis",
+            "spine_001",
+            "spine_002",
+            "spine_003",
+            "spine_004",
+            "spine_005",
+            "spine_006",
+            "head",
+            "jaw_L",
+            "jaw_R",
+            "seat",
+            "claw_1_L",
+            "claw_2_L",
+            "claw_3_L",
+            "claw_1_R",
+            "claw_2_R",
+            "claw_3_R",
+            "claw_finger_L",
+            "claw_finger_R"
+          ],
+          "states": {
+            "guard_hit_walk": {
+              "clip": "guard_hit_run",
+              "loop": false,
+              "blendIn": 0.0
+            },
+            "guard_hit_run": {
+              "clip": "guard_hit_run",
+              "loop": false,
+              "blendIn": 0.0
+            }
+          }
+        }
+      ],
+      "blows": [
+        {
+          "name": "guard",
+          "slot": 3,
+          "again": 0.3,
+          "held": {
+            "covers": {
+              "from": 0.2,
+              "angle": 80,
+              "lets": 0.25,
+              "stamina": 0.04
+            },
+            "looks": {
+              "idle": {
+                "in": "guard_up",
+                "stays": "guard",
+                "struck": "guard_hit",
+                "out": "guard_down"
+              },
+              "turn_left": {
+                "stays": "guard_turn_left"
+              },
+              "turn_right": {
+                "stays": "guard_turn_right"
+              },
+              "stop": {
+                "stays": "guard_stop"
+              },
+              "walk": {
+                "stays": "guard_walk",
+                "begins": "guard_to_walk",
+                "struck": "guard_hit_walk",
+                "struck_lasts": 0.6,
+                "out": "walk_on"
+              },
+              "gallop": {
+                "stays": "guard_run",
+                "begins": "guard_to_run",
+                "struck": "guard_hit_run",
+                "struck_lasts": 0.6,
+                "out": "gallop_on"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "fights alone": {
+      "states": {
+        "lie": {
+          "clip": "lie",
+          "loop": true,
+          "blendIn": 0.3
+        },
+        "get_up": {
+          "clip": "get_up",
+          "loop": false,
+          "blendIn": 0.2
+        },
+        "lie_down": {
+          "clip": "lie_down",
+          "loop": false,
+          "blendIn": 0.3
+        },
+        "claw_left": {
+          "clip": "claw_left",
+          "loop": false,
+          "blendIn": 0.12
+        },
+        "claw_right": {
+          "clip": "claw_right",
+          "loop": false,
+          "blendIn": 0.12
+        },
+        "sting_ready": {
+          "clip": "sting_ready",
+          "loop": false,
+          "blendIn": 0.12
+        },
+        "sting_strike": {
+          "clip": "sting_strike",
+          "loop": false,
+          "blendIn": 0.03
+        },
+        "sting_strike_miss": {
+          "clip": "sting_strike_miss",
+          "loop": false,
+          "blendIn": 0.03
+        },
+        "sting_stuck": {
+          "clip": "sting_stuck",
+          "loop": true,
+          "blendIn": 0.25
+        },
+        "sting_free": {
+          "clip": "sting_free",
+          "loop": false,
+          "blendIn": 0.2
+        }
+      },
+      "lay": {
+        "blocks": {
+          "models": {
+            "wild": "models/mounts/scorpion/scorpion_bare"
+          }
+        },
+        "parts": {
+          "herds": {
+            "map": "scorpion",
+            "size": [
+              1,
+              1
+            ],
+            "chance": 0.35,
+            "likes": {"Desert": 1, "Grassland": false, "Steppes": false, "Wetland": false, "Deepforest": false, "ColdHeights": false, "AncientLand": false},
+            "avoids": [
+              "village",
+              "camp",
+              "farm",
+              "mine",
+              "cave",
+              "enemy-camp",
+              "flame-shrine",
+              "ancient-spire",
+              "fast-travel",
+              "ancient-obelisk",
+              "night-sanctum",
+              "balefire",
+              "gem-forge",
+              "hollow-halls",
+              "dungeon",
+              "ancient-vault",
+              "tomb",
+              "shroud-lair",
+              "elixir-well"
+            ],
+            "ground_comment": "The Kindlewastes, as in horse.json.",
+            "ground": [
+              1558115984,
+              2517406505,
+              2732808327,
+              3787344002,
+              4095370049,
+              1422307195,
+              3937186197,
+              459345780,
+              3585782303,
+              2493843175,
+              2925726773,
+              2080424991,
+              2541805223,
+              2421105715,
+              4044361518,
+              1458330217
+            ],
+            "room": {
+              "needs": 2.2,
+              "reaches": 4.1,
+              "apart": 6,
+              "clear": 3.2,
+              "clear_running": 3
+            },
+            "browses": 1,
+            "turns": 75,
+            "nerves": {
+              "notices": 40,
+              "grows": 1.2,
+              "falls": 0.08,
+              "startles_within": 3,
+              "startles": 3.7
+            },
+            "flees": [
+              45,
+              70
+            ],
+            "tamed": {
+              "food_comment": "For one that was set free again, as in leopard.json: raw meat. A wild one is won by its fight alone.",
+              "food": [
+                [
+                  2512460235,
+                  1
+                ],
+                [
+                  1492892444,
+                  1
+                ],
+                [
+                  2968802610,
+                  1
+                ],
+                [
+                  385885887,
+                  1
+                ],
+                [
+                  1460600097,
+                  1
+                ],
+                [
+                  2306767560,
+                  1.5
+                ]
+              ],
+              "comes_to": 4.4,
+              "offers_within": 5.2, "offers_at": [0.35, 1.1, 1.9],
+              "meals": [
+                2,
+                2,
+                3,
+                4,
+                5
+              ],
+              "nervous": [
+                1,
+                1.1,
+                1.2,
+                1.35,
+                1.5
+              ]
+            },
+            "acts": {
+              "graze": false,
+              "browse": false,
+              "rest": false,
+              "uneasy": false,
+              "aside": false,
+              "startle": false,
+              "shake": false,
+              "look": "idle_look",
+              "winded": "idle_winded",
+              "eat": {
+                "clip": "idle_look",
+                "takes": 2
+              }
+            },
+            "duels": {
+              "wakes_within": 14,
+              "threatens": 2.5,
+              "lets_go_beyond": 18,
+              "leash": 30,
+              "loses_after": 6,
+              "over": 3,
+              "wins": 4,
+              "forgets_beyond": 25,
+              "leaves": 0.1,
+              "falls_free": 3,
+              "shell": 0.2,
+              "strikes": {
+                "height": 0.9,
+                "reach": 3.6,
+                "aims": 16,
+                "aims_both": 6,
+                "runs_beyond": 8,
+                "pauses": [
+                  0.7,
+                  1.3
+                ],
+                "between": [
+                  1,
+                  2
+                ],
+                "claws": {
+                  "at": 0.5,
+                  "ahead": [
+                    1.0,
+                    3.6
+                  ],
+                  "within": 1.2,
+                  "harm": 0.15
+                }
+              },
+              "sting": {
+                "reach": 3.6,
+                "aims": 10,
+                "follows": 0.45,
+                "signs": 0.31,
+                "at": 0.3,
+                "ahead": [
+                  1.4,
+                  3.4
+                ],
+                "within": 0.9,
+                "harm": 0.25,
+                "lands": [
+                  1.21,
+                  1.7
+                ],
+                "lands_within": 0.7,
+                "edge": 6,
+                "drop": 3
+              },
+              "stuck": {
+                "seconds": 6.4,
+                "opens": 0.3,
+                "within": 4.2,
+                "left": 0.4
+              },
+              "clips": {
+                "lies": "lie",
+                "gets_up": "get_up",
+                "lies_down": "lie_down",
+                "alert": "alert",
+                "stands": "idle",
+                "claws": "claws",
+                "claw_left": "claw_left",
+                "claw_right": "claw_right",
+                "draws": "sting_ready",
+                "strikes": "sting_strike",
+                "misses": "sting_strike_miss",
+                "stuck": "sting_stuck",
+                "tears_loose": "sting_free"
+              }
+            },
+            "bucks": false,
+            "runs": false,
+            "stabs": false
+          }
+        }
+      }
+    },
+    "stabs its rider": {
+      "states": {
+        "stab_left": {
+          "clip": "stab_left",
+          "loop": false,
+          "blendIn": 0.12,
+          "timed": true
+        },
+        "stab_right": {
+          "clip": "stab_right",
+          "loop": false,
+          "blendIn": 0.12,
+          "timed": true
+        },
+        "sting_hold": {
+          "clip": "sting_hold",
+          "loop": true,
+          "blendIn": 0.25
+        }
+      },
+      "lay": {
+        "rider": {
+          "bare": [
+            "alert",
+            "idle",
+            "sting_stuck",
+            "sting_free",
+            "stab_left",
+            "stab_right",
+            "lean_left",
+            "lean_right",
+            "off_l",
+            "off_r",
+            "down_l",
+            "down_r",
+            "on_l0",
+            "on_l1",
+            "on_l1b",
+            "on_l1h",
+            "on_l1s",
+            "on_l2",
+            "on_l2b",
+            "on_l2h",
+            "on_l2s",
+            "on_l3",
+            "on_l4",
+            "on_l5"
+          ]
+        },
+        "parts": {
+          "herds": {
+            "bucks": {
+              "throws": [
+                3,
+                3,
+                3,
+                3,
+                3
+              ],
+              "answer": [
+                0.85,
+                0.76,
+                0.68,
+                0.6,
+                0.54
+              ],
+              "pauses": [
+                [
+                  0.6,
+                  1.6
+                ],
+                [
+                  0.55,
+                  1.5
+                ],
+                [
+                  0.5,
+                  1.4
+                ],
+                [
+                  0.45,
+                  1.3
+                ],
+                [
+                  0.4,
+                  1.2
+                ]
+              ],
+              "costs": [
+                0.6,
+                0.6,
+                1,
+                1,
+                1
+              ],
+              "gives": [
+                0.05,
+                0.05,
+                0.05,
+                0.05,
+                0.05
+              ],
+              "calms": [
+                30,
+                30,
+                30,
+                30,
+                30
+              ]
+            },
+            "stabs": {
+              "counts": [
+                0.6,
+                0.7
+              ],
+              "kick": 0.7,
+              "clips": {
+                "left": "stab_left",
+                "right": "stab_right",
+                "holds": "sting_hold",
+                "pulls": "sting_stuck",
+                "tears_loose": "sting_free",
+                "waits": "alert",
+                "gives_up": [
+                  "idle_winded"
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "gaits": {
+    "canter": {
+      "clip": "run_slow",
+      "state": "Run",
+      "fade": 0.25,
+      "starts": 0.0,
+      "speed": 4.0,
+      "from": 3.2,
+      "until": 2.6,
+      "frames": 32
+    },
+    "gallop": {
+      "from": 5.8,
+      "until": 5.0
+    }
+  }
+}

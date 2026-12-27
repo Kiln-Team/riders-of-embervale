@@ -1,0 +1,119 @@
+{
+  "format": 1,
+  "armour": "l1",
+  "about": "Oathlight Barding: a sun burns in the horse's breast and a smaller one on each haunch, and blades of polished gold stream back from them over deep blue cloth. Light stands in every seam, and the front blades open with the horse's breath. The feather pictures are for the pegasus' wings.",
+  "model": {
+    "gltf": "models/armour/l1.glb",
+    "lods": [
+      "models/armour/l1_lod1.glb",
+      "models/armour/l1_lod2.glb",
+      "models/armour/l1_lod3.glb"
+    ],
+    "pixelSizes": [
+      0,
+      0.012,
+      0.028,
+      0.065
+    ]
+  },
+  "pegasus": {
+    "gltf": "models/armour/l1_pegasus.glb",
+    "lods": [
+      "models/armour/l1_pegasus_lod1.glb",
+      "models/armour/l1_pegasus_lod2.glb",
+      "models/armour/l1_pegasus_lod3.glb"
+    ],
+    "pixelSizes": [
+      0,
+      0.012,
+      0.028,
+      0.065
+    ]
+  },
+  "materials": {
+    "armour.l1.main": {
+      "kind": "opaque",
+      "albedo": "models/textures/armour/l1_main.png",
+      "normal": "models/textures/armour/l1_main_n.png",
+      "metallicRoughness": "models/textures/armour/l1_main_orm.png",
+      "occlusion": "models/textures/armour/l1_main_orm.png",
+      "emissive": {
+        "map": "models/textures/armour/l1_main_glow.png",
+        "strength": 2.0,
+        "exposure": 0.75
+      },
+      "doubleSided": true
+    },
+    "armour.l1.fine": {
+      "kind": "opaque",
+      "albedo": "models/textures/armour/l1_fine.png",
+      "normal": "models/textures/armour/l1_fine_n.png",
+      "metallicRoughness": "models/textures/armour/l1_fine_orm.png",
+      "occlusion": "models/textures/armour/l1_fine_orm.png",
+      "emissive": {
+        "map": "models/textures/armour/l1_fine_glow.png",
+        "strength": 2.0,
+        "exposure": 0.75
+      },
+      "doubleSided": true
+    },
+    "armour.l1.steel": {
+      "kind": "metal",
+      "albedo": "models/textures/metal_albedo.png",
+      "tint": "#d2b584",
+      "normal": "models/textures/metal_normal.png",
+      "metallicRoughness": "models/textures/metal_orm.png",
+      "occlusion": "models/textures/metal_orm.png",
+      "doubleSided": true
+    },
+    "armour.l1.leather": {
+      "albedo": "models/textures/leather_albedo.png",
+      "tint": "#6e4836",
+      "normal": "models/textures/leather_normal.png",
+      "metallicRoughness": "models/textures/leather_orm.png",
+      "occlusion": "models/textures/leather_orm.png",
+      "doubleSided": true
+    },
+    "armour.l1.feather": {
+      "kind": "dithered",
+      "albedo": "models/textures/armour/l1_feather.png",
+      "doubleSided": true,
+      "translucent": 0.3,
+      "normal": "models/textures/feather_normal.png",
+      "metallicRoughness": "models/textures/feather_orm.png",
+      "occlusion": "models/textures/feather_orm.png",
+      "emissive": {
+        "map": "models/textures/armour/l1_feather_glow.png",
+        "strength": 1.5,
+        "exposure": 0.75
+      }
+    }
+  },
+  "items": [
+    {
+      "key": "l1",
+      "icon": "icons/horse-armor-l1.png",
+      "wears": {
+        "AR_Main": "armour.l1.main",
+        "AR_Fine": "armour.l1.fine",
+        "WH_Steel": "armour.l1.steel",
+        "WH_Leather": "armour.l1.leather",
+        "WH_Feather": "armour.l1.feather"
+      },
+      "name": {
+        "en": "Oathlight Barding",
+        "de": "Eidlicht-Rossharnisch",
+        "fr": "Barde de Serment-de-lumière"
+      },
+      "description": {
+        "en": "Blades of gold around a small sun. Its light stands in every seam and breathes with the horse. It wants to be seen.",
+        "de": "Goldene Klingen um eine kleine Sonne. Ihr Licht steht in jeder Fuge und atmet mit dem Pferd. Er will gesehen werden.",
+        "fr": "Des lames d'or autour d'un petit soleil. Sa lumière brille à chaque jointure et respire avec le cheval. Elle veut être vue."
+      },
+      "rarity": "Legendary",
+      "hit": 0.72
+    }
+  ],
+  "effects": "art/armour/l1.effects.json",
+  "credits": "own work, no third-party files"
+}

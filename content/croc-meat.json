@@ -1,0 +1,23 @@
+// The meat somebody lays down for a wild crocodile (src/Wild/Bait), as it lies there: the game's own raw meat, as it lies on the ground when an animal has dropped it. A thing from the game's
+// building menu with that model, that nobody bumps into and that needs no ground right under it, as in fox-den.json. Never change a guid.
+{
+  "format": 1,
+  "templates": {
+    "add": [
+      {
+        "guid": "71e6fc09-806b-5b3b-849b-ad8f90c16e25",
+        "name": "kiln-warhorse.croc-meat",
+        "base": "item:Prop_Decoration_T6_Fence_Bamboo_01",
+        "removeComponents": [
+          "AttachToSurface",
+          "AttachToSurfaceIsSleeping",
+          "StaticCollider",
+          "StaticClientCollider"
+        ],
+        "fields": {
+          "ModelResource.model": "item:Food_T1_raw_bad_meat_LeanMeat.iconModel"
+        }
+      }
+    ]
+  }
+}

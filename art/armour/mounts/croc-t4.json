@@ -1,0 +1,45 @@
+{
+  "format": 1,
+  "armour": "t4",
+  "mount": "croc",
+  "about": "Steel Barding for the crocodile: swords stand in its back, the knights' cloaks between them are its sail.",
+  "model": {
+    "gltf": "models/mounts/croc/armour/t4.glb",
+    "lods": [
+      "models/mounts/croc/armour/t4_lod1.glb",
+      "models/mounts/croc/armour/t4_lod2.glb",
+      "models/mounts/croc/armour/t4_lod3.glb"
+    ],
+    "pixelSizes": [
+      0,
+      0.012,
+      0.028,
+      0.065
+    ]
+  },
+  "materials": {
+    "croc.armour.t4": {
+      "kind": "opaque",
+      "albedo": "models/textures/croc/armour_t4_albedo.png",
+      "normal": "models/textures/croc/armour_t4_normal.png",
+      "metallicRoughness": "models/textures/croc/armour_t4_orm.png",
+      "occlusion": "models/textures/croc/armour_t4_orm.png",
+      "doubleSided": true
+    },
+    "croc.armour.t4.soft": {
+      "kind": "dithered",
+      "albedo": "models/textures/armour/t4_soft.png",
+      "normal": "models/textures/armour/t4_soft_n.png",
+      "metallicRoughness": "models/textures/armour/t4_soft_orm.png",
+      "occlusion": "models/textures/armour/t4_soft_orm.png",
+      "doubleSided": true
+    }
+  },
+  "wears": {
+    "armour": "croc.armour.t4",
+    "armour_soft": "croc.armour.t4.soft"
+  },
+  "coats": [
+    "croc-swamp"
+  ]
+}

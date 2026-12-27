@@ -1,0 +1,80 @@
+{
+  "format": 1,
+  "comment": "Made by art/harpoon/bonds.py: change it there and run it again. As the chain of a thrower: no mind, nothing to strike, never in a save.",
+  "creatures": {
+    "harpoon-bonds": {
+      "name": "The chains across a dragon",
+      "body": "harpoon-bonds-body",
+      "animation": "harpoon-bonds-moves",
+      "ai": {
+        "like": "vukah",
+        "faction": "Wildlife",
+        "threat": 0,
+        "relations": {
+          "Player": "neutral",
+          "AutomatedPlayer": "neutral",
+          "PlayerAlly": "neutral",
+          "Fogger": "neutral",
+          "Vukah": "neutral",
+          "Scavenger": "neutral",
+          "WildBeast": "neutral",
+          "Skeleton": "neutral",
+          "Cyclops": "neutral",
+          "Drak": "neutral",
+          "Ancients": "neutral",
+          "FarmAnimal": "neutral"
+        },
+        "hears": false,
+        "returnsHome": false,
+        "callsForHelp": false,
+        "disable": "Roaming, RunAround, Prowl, Patrol, Investigate, Circling, SearchForCover, MoveToMarker, Interact, TriggerAlarm, Awareness",
+        "tune": {
+          "ServerTarget.hardLockTarget": "false",
+          "TargetingTransform.offset.localOffset.y": "-60",
+          "ColliderResourceComponent.colliders[*].dataArray[CapsuleColliderData#0].offset.y": "-60",
+          "ColliderResourceComponent.colliders[*].dataArray[CapsuleColliderData#1].offset.y": "-60"
+        }
+      },
+      "stats": {
+        "level": 1
+      }
+    },
+    "harpoon-bonds-heat": {
+      "name": "The glow of the chains across a dragon",
+      "body": "harpoon-bonds-body",
+      "animation": "harpoon-bonds-heat-moves",
+      "ai": {
+        "like": "vukah",
+        "faction": "Wildlife",
+        "threat": 0,
+        "relations": {
+          "Player": "neutral",
+          "AutomatedPlayer": "neutral",
+          "PlayerAlly": "neutral",
+          "Fogger": "neutral",
+          "Vukah": "neutral",
+          "Scavenger": "neutral",
+          "WildBeast": "neutral",
+          "Skeleton": "neutral",
+          "Cyclops": "neutral",
+          "Drak": "neutral",
+          "Ancients": "neutral",
+          "FarmAnimal": "neutral"
+        },
+        "hears": false,
+        "returnsHome": false,
+        "callsForHelp": false,
+        "disable": "Roaming, RunAround, Prowl, Patrol, Investigate, Circling, SearchForCover, MoveToMarker, Interact, TriggerAlarm, Awareness",
+        "tune": {
+          "ServerTarget.hardLockTarget": "false",
+          "TargetingTransform.offset.localOffset.y": "-60",
+          "ColliderResourceComponent.colliders[*].dataArray[CapsuleColliderData#0].offset.y": "-60",
+          "ColliderResourceComponent.colliders[*].dataArray[CapsuleColliderData#1].offset.y": "-60"
+        }
+      },
+      "stats": {
+        "level": 1
+      }
+    }
+  }
+}

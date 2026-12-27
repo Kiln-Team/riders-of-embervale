@@ -1,0 +1,63 @@
+{
+  "format": 1,
+  "comment": "The horse's body: the skinned model, its slots, colliders and bounds. The model's levels and the liveries are model steps in assets/cook.json.",
+  "bodies": {
+    "warhorse-body": {
+      "model": "models/warhorse.glb",
+      "slots": {
+        "Head": "skull",
+        "Pelvis": "spine_002",
+        "Chest": "chest",
+        "FootL": "f_hoof_L",
+        "FootR": "f_hoof_R",
+        "FootRL": "r_hoof_L",
+        "FootRR": "r_hoof_R",
+        "Generic00": "seat",
+        "Generic01": "nose_L",
+        "Generic02": "f_sole_L",
+        "Generic03": "f_sole_R",
+        "Generic04": "r_sole_L",
+        "Generic05": "r_sole_R"
+      },
+      "size": {
+        "radius": 0.65,
+        "height": 1.35
+      },
+      "colliders": [
+        {
+          "shape": "capsule",
+          "radius": 0.72,
+          "height": 2.25
+        },
+        {
+          "shape": "capsule",
+          "radius": 0.62,
+          "height": 1.4
+        }
+      ],
+      "attachmentPoints": [
+        {
+          "name": "saddle",
+          "slot": "Generic00",
+          "offset": [
+            0,
+            0.1,
+            0
+          ]
+        }
+      ],
+      "visualBounds": {
+        "min": [
+          -0.85,
+          -0.15,
+          -2.42
+        ],
+        "max": [
+          0.85,
+          3.2,
+          2.42
+        ]
+      }
+    }
+  }
+}

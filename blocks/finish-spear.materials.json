@@ -1,0 +1,12 @@
+{
+  "format": 1,
+  "comment": "Made by art/dragon/spear.py: change it there and run it again. The spear a dragon is finished with.",
+  "materials": {
+    "finish.spear": {
+      "albedo": "models/textures/finish/spear_albedo.png",
+      "normal": "models/textures/finish/spear_normal.png",
+      "metallicRoughness": "models/textures/finish/spear_orm.png",
+      "occlusion": "models/textures/finish/spear_orm.png"
+    }
+  }
+}

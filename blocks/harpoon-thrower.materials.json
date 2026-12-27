@@ -1,0 +1,17 @@
+{
+  "format": 1,
+  "comment": "Made by art/harpoon/moves.py: change it there and run it again. A bolt thrower; what glows of it are the lantern and the signs in the rail, and those two are as small as nothing while they are out.",
+  "materials": {
+    "harpoon.thrower": {
+      "albedo": "models/textures/harpoon/thrower_albedo.png",
+      "normal": "models/textures/harpoon/thrower_normal.png",
+      "metallicRoughness": "models/textures/harpoon/thrower_orm.png",
+      "occlusion": "models/textures/harpoon/thrower_orm.png",
+      "emissive": {
+        "map": "models/textures/harpoon/thrower_glow.png",
+        "color": "#ffffff",
+        "strength": 8
+      }
+    }
+  }
+}

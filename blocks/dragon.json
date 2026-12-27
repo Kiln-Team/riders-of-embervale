@@ -1,0 +1,93 @@
+{
+  "format": 1,
+  "comment": "The wild dragons: a basalt grey, b iron brown, the same body with the other model. The code flies them (src/Dragon) and makes them as strong as they are; without it they would do nothing. What one leaves that was beaten is only what the game itself has, so nothing strange stays in a world without this mod. Her own scales come with the armour made of them. Tab locks on her parts (content/dragon-targets.json), so her trunk takes no lock of its own.",
+  "creatures": {
+    "dragon-a": {
+      "name": "Dragon",
+      "body": "dragon-a-body",
+      "animation": "dragon-moves",
+      "ai": {
+        "template": "Base_Enemy_Vukah_Melee",
+        "faction": "Wildlife",
+        "threat": 0,
+        "relations": {
+          "Player": "neutral",
+          "AutomatedPlayer": "neutral",
+          "PlayerAlly": "neutral",
+          "Fogger": "neutral",
+          "Vukah": "neutral",
+          "Scavenger": "neutral",
+          "WildBeast": "neutral",
+          "Skeleton": "neutral",
+          "Cyclops": "neutral",
+          "Drak": "neutral",
+          "Ancients": "neutral",
+          "FarmAnimal": "neutral"
+        },
+        "hears": false,
+        "returnsHome": false,
+        "callsForHelp": false,
+        "disable": "Roaming, RunAround, Prowl, Patrol, Investigate, Circling, SearchForCover, MoveToMarker, Interact, TriggerAlarm, Awareness",
+        "flight": {
+          "startsFlying": true,
+          "fallsWhenHit": false
+        },
+        "tune": {
+          "ServerTarget.hardLockTarget": "false"
+        }
+      },
+      "stats": {
+        "level": 12
+      }
+    },
+    "dragon-b": {
+      "name": "Dragon",
+      "body": "dragon-a-body",
+      "animation": "dragon-moves",
+      "ai": {
+        "template": "Base_Enemy_Vukah_Melee",
+        "faction": "Wildlife",
+        "threat": 0,
+        "relations": {
+          "Player": "neutral",
+          "AutomatedPlayer": "neutral",
+          "PlayerAlly": "neutral",
+          "Fogger": "neutral",
+          "Vukah": "neutral",
+          "Scavenger": "neutral",
+          "WildBeast": "neutral",
+          "Skeleton": "neutral",
+          "Cyclops": "neutral",
+          "Drak": "neutral",
+          "Ancients": "neutral",
+          "FarmAnimal": "neutral"
+        },
+        "hears": false,
+        "returnsHome": false,
+        "callsForHelp": false,
+        "disable": "Roaming, RunAround, Prowl, Patrol, Investigate, Circling, SearchForCover, MoveToMarker, Interact, TriggerAlarm, Awareness",
+        "flight": {
+          "startsFlying": true,
+          "fallsWhenHit": false
+        },
+        "tune": {
+          "ModelResource.model": "a0eeb04e-7a72-549b-b7d4-6424b1ab1b6e",
+          "ServerTarget.hardLockTarget": "false"
+        }
+      },
+      "stats": {
+        "level": 12
+      }
+    }
+  },
+  "lootTables": {
+    "dragon-loot": {
+      "entries": [
+        { "item": "Material_T4_Scales", "countMin": 6, "countMax": 10 },
+        { "item": "Material_T2_Giant_Bones", "countMin": 4, "countMax": 8 },
+        { "item": "Material_T2_Reptile_Hide", "countMin": 5, "countMax": 9 },
+        { "item": "Material_T4_Sulfur", "countMin": 5, "countMax": 10 }
+      ]
+    }
+  }
+}

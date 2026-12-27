@@ -1,0 +1,8 @@
+note horse
+tips riding-tips {"RidesWithTips":2}
+pet bay kiln-warhorse:horse-bay war-horse
+pet black kiln-warhorse:horse-black war-horse-black
+pet grey kiln-warhorse:horse-grey war-horse-grey
+pet chestnut kiln-warhorse:horse-chestnut war-horse-chestnut
+pet cream kiln-warhorse:horse-cream war-horse-cream
+horn kiln-warhorse:war-horn 10c5424d-fd1f-512d-b1e9-4ff4bfbf0a8a

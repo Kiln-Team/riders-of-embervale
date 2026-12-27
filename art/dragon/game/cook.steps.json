@@ -1,0 +1,5460 @@
+[
+  {
+    "tool": "animcook",
+    "op": "skeleton",
+    "name": "dragon",
+    "gltf": "../models/sized/dragon.glb",
+    "comment": "Written by art/dragon/game.py from models/dragon-flight.json; don't edit by hand."
+  },
+  {
+    "tool": "animcook",
+    "op": "clips",
+    "skeleton": "dragon",
+    "gltf": "../models/sized/dragon-clips.glb",
+    "comment": "Written by art/dragon/game.py from models/dragon-flight.json; don't edit by hand.",
+    "tolerance": {
+      "rotation": 0.0003
+    },
+    "clips": {
+      "dragon.beat": {
+        "animation": "beat",
+        "loop": true
+      },
+      "dragon.beat_in.once": {
+        "animation": "beat_in",
+        "loop": false
+      },
+      "dragon.beat_in_left.once": {
+        "animation": "beat_in_left",
+        "loop": false
+      },
+      "dragon.beat_in_right.once": {
+        "animation": "beat_in_right",
+        "loop": false
+      },
+      "dragon.beat_left": {
+        "animation": "beat_left",
+        "loop": true
+      },
+      "dragon.beat_out.once": {
+        "animation": "beat_out",
+        "loop": false
+      },
+      "dragon.beat_out_left.once": {
+        "animation": "beat_out_left",
+        "loop": false
+      },
+      "dragon.beat_out_right.once": {
+        "animation": "beat_out_right",
+        "loop": false
+      },
+      "dragon.beat_right": {
+        "animation": "beat_right",
+        "loop": true
+      },
+      "dragon.beat_rise": {
+        "animation": "beat_rise",
+        "loop": true
+      },
+      "dragon.beat_rise_left": {
+        "animation": "beat_rise_left",
+        "loop": true
+      },
+      "dragon.beat_rise_right": {
+        "animation": "beat_rise_right",
+        "loop": true
+      },
+      "dragon.beat_sink": {
+        "animation": "beat_sink",
+        "loop": true
+      },
+      "dragon.beat_sink_left": {
+        "animation": "beat_sink_left",
+        "loop": true
+      },
+      "dragon.beat_sink_right": {
+        "animation": "beat_sink_right",
+        "loop": true
+      },
+      "dragon.crash.once": {
+        "animation": "crash",
+        "loop": false
+      },
+      "dragon.crash_left.once": {
+        "animation": "crash_left",
+        "loop": false
+      },
+      "dragon.crash_low.once": {
+        "animation": "crash_low",
+        "loop": false
+      },
+      "dragon.crash_low_left.once": {
+        "animation": "crash_low_left",
+        "loop": false
+      },
+      "dragon.crash_low_right.once": {
+        "animation": "crash_low_right",
+        "loop": false
+      },
+      "dragon.crash_low_rise.once": {
+        "animation": "crash_low_rise",
+        "loop": false
+      },
+      "dragon.crash_low_sink.once": {
+        "animation": "crash_low_sink",
+        "loop": false
+      },
+      "dragon.crash_right.once": {
+        "animation": "crash_right",
+        "loop": false
+      },
+      "dragon.crash_rise.once": {
+        "animation": "crash_rise",
+        "loop": false
+      },
+      "dragon.crash_sink.once": {
+        "animation": "crash_sink",
+        "loop": false
+      },
+      "dragon.dead": {
+        "animation": "dead",
+        "loop": true
+      },
+      "dragon.dead_ground": {
+        "animation": "dead_ground",
+        "loop": true
+      },
+      "dragon.dead_left": {
+        "animation": "dead_left",
+        "loop": true
+      },
+      "dragon.dead_low": {
+        "animation": "dead_low",
+        "loop": true
+      },
+      "dragon.dead_low_left": {
+        "animation": "dead_low_left",
+        "loop": true
+      },
+      "dragon.dead_low_right": {
+        "animation": "dead_low_right",
+        "loop": true
+      },
+      "dragon.dead_low_rise": {
+        "animation": "dead_low_rise",
+        "loop": true
+      },
+      "dragon.dead_low_sink": {
+        "animation": "dead_low_sink",
+        "loop": true
+      },
+      "dragon.dead_right": {
+        "animation": "dead_right",
+        "loop": true
+      },
+      "dragon.dead_rise": {
+        "animation": "dead_rise",
+        "loop": true
+      },
+      "dragon.dead_sink": {
+        "animation": "dead_sink",
+        "loop": true
+      },
+      "dragon.die_dazed.once": {
+        "animation": "die_dazed",
+        "loop": false
+      },
+      "dragon.dive": {
+        "animation": "dive",
+        "loop": true
+      },
+      "dragon.dive_fire": {
+        "animation": "dive_fire",
+        "loop": true
+      },
+      "dragon.dive_fire_in.once": {
+        "animation": "dive_fire_in",
+        "loop": false
+      },
+      "dragon.dive_fire_in_left.once": {
+        "animation": "dive_fire_in_left",
+        "loop": false
+      },
+      "dragon.dive_fire_in_right.once": {
+        "animation": "dive_fire_in_right",
+        "loop": false
+      },
+      "dragon.dive_fire_left": {
+        "animation": "dive_fire_left",
+        "loop": true
+      },
+      "dragon.dive_fire_out.once": {
+        "animation": "dive_fire_out",
+        "loop": false
+      },
+      "dragon.dive_fire_out_left.once": {
+        "animation": "dive_fire_out_left",
+        "loop": false
+      },
+      "dragon.dive_fire_out_right.once": {
+        "animation": "dive_fire_out_right",
+        "loop": false
+      },
+      "dragon.dive_fire_right": {
+        "animation": "dive_fire_right",
+        "loop": true
+      },
+      "dragon.dive_in_right.once": {
+        "animation": "dive_in_right",
+        "loop": false
+      },
+      "dragon.dive_left": {
+        "animation": "dive_left",
+        "loop": true
+      },
+      "dragon.dive_right": {
+        "animation": "dive_right",
+        "loop": true
+      },
+      "dragon.easier.once": {
+        "animation": "easier",
+        "loop": false
+      },
+      "dragon.easier_left.once": {
+        "animation": "easier_left",
+        "loop": false
+      },
+      "dragon.easier_right.once": {
+        "animation": "easier_right",
+        "loop": false
+      },
+      "dragon.fall": {
+        "animation": "fall",
+        "loop": true
+      },
+      "dragon.fall_in.once": {
+        "animation": "fall_in",
+        "loop": false
+      },
+      "dragon.fire": {
+        "animation": "fire",
+        "loop": true
+      },
+      "dragon.fire_in.once": {
+        "animation": "fire_in",
+        "loop": false
+      },
+      "dragon.fire_in_left.once": {
+        "animation": "fire_in_left",
+        "loop": false
+      },
+      "dragon.fire_in_right.once": {
+        "animation": "fire_in_right",
+        "loop": false
+      },
+      "dragon.fire_left": {
+        "animation": "fire_left",
+        "loop": true
+      },
+      "dragon.fire_out.once": {
+        "animation": "fire_out",
+        "loop": false
+      },
+      "dragon.fire_out_left.once": {
+        "animation": "fire_out_left",
+        "loop": false
+      },
+      "dragon.fire_out_right.once": {
+        "animation": "fire_out_right",
+        "loop": false
+      },
+      "dragon.fire_right": {
+        "animation": "fire_right",
+        "loop": true
+      },
+      "dragon.follow_left": {
+        "animation": "follow_left",
+        "loop": true
+      },
+      "dragon.follow_right": {
+        "animation": "follow_right",
+        "loop": true
+      },
+      "dragon.glide": {
+        "animation": "glide",
+        "loop": true
+      },
+      "dragon.glide_left": {
+        "animation": "glide_left",
+        "loop": true
+      },
+      "dragon.glide_right": {
+        "animation": "glide_right",
+        "loop": true
+      },
+      "dragon.glide_rise": {
+        "animation": "glide_rise",
+        "loop": true
+      },
+      "dragon.glide_rise_left": {
+        "animation": "glide_rise_left",
+        "loop": true
+      },
+      "dragon.glide_rise_right": {
+        "animation": "glide_rise_right",
+        "loop": true
+      },
+      "dragon.glide_sink": {
+        "animation": "glide_sink",
+        "loop": true
+      },
+      "dragon.glide_sink_left": {
+        "animation": "glide_sink_left",
+        "loop": true
+      },
+      "dragon.glide_sink_right": {
+        "animation": "glide_sink_right",
+        "loop": true
+      },
+      "dragon.harder.once": {
+        "animation": "harder",
+        "loop": false
+      },
+      "dragon.harder_left.once": {
+        "animation": "harder_left",
+        "loop": false
+      },
+      "dragon.harder_right.once": {
+        "animation": "harder_right",
+        "loop": false
+      },
+      "dragon.hit_air.once": {
+        "animation": "hit_air",
+        "loop": false
+      },
+      "dragon.hit_air_left.once": {
+        "animation": "hit_air_left",
+        "loop": false
+      },
+      "dragon.hit_air_right.once": {
+        "animation": "hit_air_right",
+        "loop": false
+      },
+      "dragon.hover": {
+        "animation": "hover",
+        "loop": true
+      },
+      "dragon.hover_fire": {
+        "animation": "hover_fire",
+        "loop": true
+      },
+      "dragon.hover_fire_in.once": {
+        "animation": "hover_fire_in",
+        "loop": false
+      },
+      "dragon.hover_fire_in_left.once": {
+        "animation": "hover_fire_in_left",
+        "loop": false
+      },
+      "dragon.hover_fire_in_right.once": {
+        "animation": "hover_fire_in_right",
+        "loop": false
+      },
+      "dragon.hover_fire_left": {
+        "animation": "hover_fire_left",
+        "loop": true
+      },
+      "dragon.hover_fire_out.once": {
+        "animation": "hover_fire_out",
+        "loop": false
+      },
+      "dragon.hover_fire_out_left.once": {
+        "animation": "hover_fire_out_left",
+        "loop": false
+      },
+      "dragon.hover_fire_out_right.once": {
+        "animation": "hover_fire_out_right",
+        "loop": false
+      },
+      "dragon.hover_fire_right": {
+        "animation": "hover_fire_right",
+        "loop": true
+      },
+      "dragon.hover_in.once": {
+        "animation": "hover_in",
+        "loop": false
+      },
+      "dragon.hover_in_left.once": {
+        "animation": "hover_in_left",
+        "loop": false
+      },
+      "dragon.hover_in_right.once": {
+        "animation": "hover_in_right",
+        "loop": false
+      },
+      "dragon.hover_left": {
+        "animation": "hover_left",
+        "loop": true
+      },
+      "dragon.hover_out.once": {
+        "animation": "hover_out",
+        "loop": false
+      },
+      "dragon.hover_out_left.once": {
+        "animation": "hover_out_left",
+        "loop": false
+      },
+      "dragon.hover_out_right.once": {
+        "animation": "hover_out_right",
+        "loop": false
+      },
+      "dragon.hover_right": {
+        "animation": "hover_right",
+        "loop": true
+      },
+      "dragon.launch": {
+        "animation": "launch",
+        "loop": true
+      },
+      "dragon.launch_left": {
+        "animation": "launch_left",
+        "loop": true
+      },
+      "dragon.launch_right": {
+        "animation": "launch_right",
+        "loop": true
+      },
+      "dragon.look_ahead": {
+        "animation": "look_ahead",
+        "loop": true
+      },
+      "dragon.look_ahead.once": {
+        "animation": "look_ahead",
+        "loop": false
+      },
+      "dragon.look_back": {
+        "animation": "look_back",
+        "loop": true
+      },
+      "dragon.look_down": {
+        "animation": "look_down",
+        "loop": true
+      },
+      "dragon.look_down_left": {
+        "animation": "look_down_left",
+        "loop": true
+      },
+      "dragon.look_down_right": {
+        "animation": "look_down_right",
+        "loop": true
+      },
+      "dragon.plunge": {
+        "animation": "plunge",
+        "loop": true
+      },
+      "dragon.plunge_fire": {
+        "animation": "plunge_fire",
+        "loop": true
+      },
+      "dragon.plunge_fire_in.once": {
+        "animation": "plunge_fire_in",
+        "loop": false
+      },
+      "dragon.plunge_fire_in_left.once": {
+        "animation": "plunge_fire_in_left",
+        "loop": false
+      },
+      "dragon.plunge_fire_in_right.once": {
+        "animation": "plunge_fire_in_right",
+        "loop": false
+      },
+      "dragon.plunge_fire_left": {
+        "animation": "plunge_fire_left",
+        "loop": true
+      },
+      "dragon.plunge_fire_out.once": {
+        "animation": "plunge_fire_out",
+        "loop": false
+      },
+      "dragon.plunge_fire_out_left.once": {
+        "animation": "plunge_fire_out_left",
+        "loop": false
+      },
+      "dragon.plunge_fire_out_right.once": {
+        "animation": "plunge_fire_out_right",
+        "loop": false
+      },
+      "dragon.plunge_fire_right": {
+        "animation": "plunge_fire_right",
+        "loop": true
+      },
+      "dragon.plunge_in_right.once": {
+        "animation": "plunge_in_right",
+        "loop": false
+      },
+      "dragon.plunge_left": {
+        "animation": "plunge_left",
+        "loop": true
+      },
+      "dragon.plunge_out.once": {
+        "animation": "plunge_out",
+        "loop": false
+      },
+      "dragon.plunge_out_fire.once": {
+        "animation": "plunge_out_fire",
+        "loop": false
+      },
+      "dragon.plunge_right": {
+        "animation": "plunge_right",
+        "loop": true
+      },
+      "dragon.pull_out.once": {
+        "animation": "pull_out",
+        "loop": false
+      },
+      "dragon.pull_out_fire.once": {
+        "animation": "pull_out_fire",
+        "loop": false
+      },
+      "dragon.ridden": {
+        "animation": "ridden",
+        "loop": true
+      },
+      "dragon.rise.once": {
+        "animation": "rise",
+        "loop": false
+      },
+      "dragon.rise_left.once": {
+        "animation": "rise_left",
+        "loop": false
+      },
+      "dragon.rise_right.once": {
+        "animation": "rise_right",
+        "loop": false
+      },
+      "dragon.roar_air.once": {
+        "animation": "roar_air",
+        "loop": false
+      },
+      "dragon.roar_air_left.once": {
+        "animation": "roar_air_left",
+        "loop": false
+      },
+      "dragon.roar_air_right.once": {
+        "animation": "roar_air_right",
+        "loop": false
+      },
+      "dragon.roar_short.once": {
+        "animation": "roar_short",
+        "loop": false
+      },
+      "dragon.roar_short_left.once": {
+        "animation": "roar_short_left",
+        "loop": false
+      },
+      "dragon.roar_short_right.once": {
+        "animation": "roar_short_right",
+        "loop": false
+      },
+      "dragon.roll_left.once": {
+        "animation": "roll_left",
+        "loop": false
+      },
+      "dragon.roll_right.once": {
+        "animation": "roll_right",
+        "loop": false
+      },
+      "dragon.slip_1": {
+        "animation": "slip_1",
+        "loop": true
+      },
+      "dragon.slip_2": {
+        "animation": "slip_2",
+        "loop": true
+      },
+      "dragon.slip_3": {
+        "animation": "slip_3",
+        "loop": true
+      },
+      "dragon.slip_4": {
+        "animation": "slip_4",
+        "loop": true
+      },
+      "dragon.slip_5": {
+        "animation": "slip_5",
+        "loop": true
+      },
+      "dragon.slip_6": {
+        "animation": "slip_6",
+        "loop": true
+      },
+      "dragon.stop.once": {
+        "animation": "stop",
+        "loop": false
+      },
+      "dragon.stop_left.once": {
+        "animation": "stop_left",
+        "loop": false
+      },
+      "dragon.stop_right.once": {
+        "animation": "stop_right",
+        "loop": false
+      },
+      "dragon.surge.once": {
+        "animation": "surge",
+        "loop": false
+      },
+      "dragon.surge_left.once": {
+        "animation": "surge_left",
+        "loop": false
+      },
+      "dragon.surge_right.once": {
+        "animation": "surge_right",
+        "loop": false
+      }
+    }
+  },
+  {
+    "tool": "animcook",
+    "op": "clips",
+    "skeleton": "dragon",
+    "gltf": "../models/sized/dragon-ground-clips.glb",
+    "comment": "Written by art/dragon/game.py from models/dragon-flight.json; don't edit by hand.",
+    "tolerance": {
+      "rotation": 0.0003
+    },
+    "clips": {
+      "dragon.bite.once": {
+        "animation": "bite",
+        "loop": false,
+        "events": [
+          {
+            "at": 0.975,
+            "sound": "c9634576-70dd-5a80-874d-8591e44def4d",
+            "slot": "Generic01",
+            "volumeHint": "Pet",
+            "comment": "dragon-jaws"
+          },
+          {
+            "at": 1.05,
+            "sound": "6ef7e628-5b37-5fb2-9c3a-dc3293c1bb64",
+            "slot": "Generic01",
+            "volumeHint": "Pet",
+            "comment": "dragon-teeth"
+          }
+        ]
+      },
+      "dragon.dazed": {
+        "animation": "dazed",
+        "loop": true,
+        "events": [
+          {
+            "at": 2.35,
+            "sound": "60c0455a-0457-54cc-a9d5-fb2bdcf38fc3",
+            "slot": "Generic01",
+            "volumeHint": "Pet",
+            "comment": "dragon-breathes-short"
+          },
+          {
+            "at": 5.95,
+            "sound": "e14a7eb2-07df-54fe-bf4e-5ef4ccf6ab85",
+            "slot": "Generic01",
+            "volumeHint": "Pet",
+            "comment": "dragon-breathes"
+          }
+        ]
+      },
+      "dragon.dazed_in.once": {
+        "animation": "dazed_in",
+        "loop": false,
+        "events": [
+          {
+            "at": 0.448,
+            "sound": "463de5d4-f933-562e-94c3-3f6812cd23a2",
+            "slot": "FootRL",
+            "volumeHint": "Pet",
+            "comment": "dragon-hand"
+          },
+          {
+            "at": 0.94,
+            "sound": "f42c8e8d-d109-56a5-b57a-5ad6fb443c90",
+            "slot": "Chest",
+            "volumeHint": "Pet",
+            "comment": "dragon-sinks"
+          },
+          {
+            "at": 2.05,
+            "sound": "e14a7eb2-07df-54fe-bf4e-5ef4ccf6ab85",
+            "slot": "Generic01",
+            "volumeHint": "Pet",
+            "comment": "dragon-breathes"
+          }
+        ]
+      },
+      "dragon.dazed_out.once": {
+        "animation": "dazed_out",
+        "loop": false,
+        "events": [
+          {
+            "at": 2.608,
+            "sound": "463de5d4-f933-562e-94c3-3f6812cd23a2",
+            "slot": "FootRR",
+            "volumeHint": "Pet",
+            "comment": "dragon-hand"
+          },
+          {
+            "at": 3.048,
+            "sound": "463de5d4-f933-562e-94c3-3f6812cd23a2",
+            "slot": "FootRL",
+            "volumeHint": "Pet",
+            "comment": "dragon-hand"
+          }
+        ]
+      },
+      "dragon.drop.once": {
+        "animation": "drop",
+        "loop": false,
+        "events": [
+          {
+            "at": 0.91,
+            "sound": "f42c8e8d-d109-56a5-b57a-5ad6fb443c90",
+            "slot": "Chest",
+            "volumeHint": "Pet",
+            "comment": "dragon-sinks"
+          }
+        ]
+      },
+      "dragon.eat": {
+        "animation": "eat",
+        "loop": true,
+        "events": [
+          {
+            "at": 3.448,
+            "sound": "463de5d4-f933-562e-94c3-3f6812cd23a2",
+            "slot": "FootRR",
+            "volumeHint": "Pet",
+            "comment": "dragon-hand"
+          }
+        ]
+      },
+      "dragon.finish.once": {
+        "animation": "finish",
+        "loop": false,
+        "events": [
+          {
+            "at": 1.07,
+            "sound": "f42c8e8d-d109-56a5-b57a-5ad6fb443c90",
+            "slot": "Chest",
+            "volumeHint": "Pet",
+            "comment": "dragon-sinks"
+          }
+        ]
+      },
+      "dragon.ground_fire.once": {
+        "animation": "ground_fire",
+        "loop": false
+      },
+      "dragon.land.once": {
+        "animation": "land",
+        "loop": false,
+        "events": [
+          {
+            "at": 2.924,
+            "sound": "d7693627-e4a4-5166-acc2-f8fa6d239be4",
+            "slot": "Pelvis",
+            "volumeHint": "Pet",
+            "comment": "dragon-touch"
+          },
+          {
+            "at": 2.966,
+            "sound": "1ca5634c-a8f2-57f9-b308-2f3c5e942fdd",
+            "slot": "FootL",
+            "volumeHint": "Pet",
+            "comment": "dragon-step"
+          },
+          {
+            "at": 3.246,
+            "sound": "1ca5634c-a8f2-57f9-b308-2f3c5e942fdd",
+            "slot": "FootR",
+            "volumeHint": "Pet",
+            "comment": "dragon-step"
+          },
+          {
+            "at": 4.29,
+            "sound": "f42c8e8d-d109-56a5-b57a-5ad6fb443c90",
+            "slot": "Chest",
+            "volumeHint": "Pet",
+            "comment": "dragon-sinks"
+          },
+          {
+            "at": 4.338,
+            "sound": "463de5d4-f933-562e-94c3-3f6812cd23a2",
+            "slot": "FootRR",
+            "volumeHint": "Pet",
+            "comment": "dragon-hand"
+          },
+          {
+            "at": 4.478,
+            "sound": "463de5d4-f933-562e-94c3-3f6812cd23a2",
+            "slot": "FootRL",
+            "volumeHint": "Pet",
+            "comment": "dragon-hand"
+          }
+        ]
+      },
+      "dragon.land_beat.once": {
+        "animation": "land_beat",
+        "loop": false,
+        "events": [
+          {
+            "at": 3.674,
+            "sound": "d7693627-e4a4-5166-acc2-f8fa6d239be4",
+            "slot": "Pelvis",
+            "volumeHint": "Pet",
+            "comment": "dragon-touch"
+          },
+          {
+            "at": 3.716,
+            "sound": "1ca5634c-a8f2-57f9-b308-2f3c5e942fdd",
+            "slot": "FootL",
+            "volumeHint": "Pet",
+            "comment": "dragon-step"
+          },
+          {
+            "at": 3.996,
+            "sound": "1ca5634c-a8f2-57f9-b308-2f3c5e942fdd",
+            "slot": "FootR",
+            "volumeHint": "Pet",
+            "comment": "dragon-step"
+          },
+          {
+            "at": 5.04,
+            "sound": "f42c8e8d-d109-56a5-b57a-5ad6fb443c90",
+            "slot": "Chest",
+            "volumeHint": "Pet",
+            "comment": "dragon-sinks"
+          },
+          {
+            "at": 5.088,
+            "sound": "463de5d4-f933-562e-94c3-3f6812cd23a2",
+            "slot": "FootRR",
+            "volumeHint": "Pet",
+            "comment": "dragon-hand"
+          },
+          {
+            "at": 5.228,
+            "sound": "463de5d4-f933-562e-94c3-3f6812cd23a2",
+            "slot": "FootRL",
+            "volumeHint": "Pet",
+            "comment": "dragon-hand"
+          }
+        ]
+      },
+      "dragon.leap_air": {
+        "animation": "leap_air",
+        "loop": true
+      },
+      "dragon.leap_land.once": {
+        "animation": "leap_land",
+        "loop": false,
+        "events": [
+          {
+            "at": 0.824,
+            "sound": "d7693627-e4a4-5166-acc2-f8fa6d239be4",
+            "slot": "Pelvis",
+            "volumeHint": "Pet",
+            "comment": "dragon-touch"
+          },
+          {
+            "at": 0.866,
+            "sound": "1ca5634c-a8f2-57f9-b308-2f3c5e942fdd",
+            "slot": "FootL",
+            "volumeHint": "Pet",
+            "comment": "dragon-step"
+          },
+          {
+            "at": 0.91,
+            "sound": "f42c8e8d-d109-56a5-b57a-5ad6fb443c90",
+            "slot": "Chest",
+            "volumeHint": "Pet",
+            "comment": "dragon-sinks"
+          },
+          {
+            "at": 1.046,
+            "sound": "1ca5634c-a8f2-57f9-b308-2f3c5e942fdd",
+            "slot": "FootR",
+            "volumeHint": "Pet",
+            "comment": "dragon-step"
+          },
+          {
+            "at": 1.088,
+            "sound": "463de5d4-f933-562e-94c3-3f6812cd23a2",
+            "slot": "FootRR",
+            "volumeHint": "Pet",
+            "comment": "dragon-hand"
+          },
+          {
+            "at": 1.158,
+            "sound": "463de5d4-f933-562e-94c3-3f6812cd23a2",
+            "slot": "FootRL",
+            "volumeHint": "Pet",
+            "comment": "dragon-hand"
+          }
+        ]
+      },
+      "dragon.leap_off.once": {
+        "animation": "leap_off",
+        "loop": false
+      },
+      "dragon.lie": {
+        "animation": "lie",
+        "loop": true
+      },
+      "dragon.lie_in.once": {
+        "animation": "lie_in",
+        "loop": false,
+        "events": [
+          {
+            "at": 1.76,
+            "sound": "f42c8e8d-d109-56a5-b57a-5ad6fb443c90",
+            "slot": "Chest",
+            "volumeHint": "Pet",
+            "comment": "dragon-sinks"
+          }
+        ]
+      },
+      "dragon.lie_out.once": {
+        "animation": "lie_out",
+        "loop": false
+      },
+      "dragon.listen": {
+        "animation": "listen",
+        "loop": true
+      },
+      "dragon.lunge.once": {
+        "animation": "lunge",
+        "loop": false,
+        "events": [
+          {
+            "at": 1.065,
+            "sound": "c9634576-70dd-5a80-874d-8591e44def4d",
+            "slot": "Generic01",
+            "volumeHint": "Pet",
+            "comment": "dragon-jaws"
+          },
+          {
+            "at": 1.14,
+            "sound": "6ef7e628-5b37-5fb2-9c3a-dc3293c1bb64",
+            "slot": "Generic01",
+            "volumeHint": "Pet",
+            "comment": "dragon-teeth"
+          },
+          {
+            "at": 1.158,
+            "sound": "463de5d4-f933-562e-94c3-3f6812cd23a2",
+            "slot": "FootRR",
+            "volumeHint": "Pet",
+            "comment": "dragon-hand"
+          },
+          {
+            "at": 1.228,
+            "sound": "463de5d4-f933-562e-94c3-3f6812cd23a2",
+            "slot": "FootRL",
+            "volumeHint": "Pet",
+            "comment": "dragon-hand"
+          },
+          {
+            "at": 1.406,
+            "sound": "1ca5634c-a8f2-57f9-b308-2f3c5e942fdd",
+            "slot": "FootR",
+            "volumeHint": "Pet",
+            "comment": "dragon-step"
+          },
+          {
+            "at": 1.486,
+            "sound": "1ca5634c-a8f2-57f9-b308-2f3c5e942fdd",
+            "slot": "FootL",
+            "volumeHint": "Pet",
+            "comment": "dragon-step"
+          }
+        ]
+      },
+      "dragon.rise_up.once": {
+        "animation": "rise_up",
+        "loop": false,
+        "events": [
+          {
+            "at": 0.116,
+            "sound": "1ca5634c-a8f2-57f9-b308-2f3c5e942fdd",
+            "slot": "Pelvis",
+            "volumeHint": "Pet",
+            "comment": "dragon-step"
+          }
+        ]
+      },
+      "dragon.roar_ground.once": {
+        "animation": "roar_ground",
+        "loop": false,
+        "events": [
+          {
+            "at": 3.908,
+            "sound": "463de5d4-f933-562e-94c3-3f6812cd23a2",
+            "slot": "FootRL",
+            "volumeHint": "Pet",
+            "comment": "dragon-hand"
+          },
+          {
+            "at": 3.988,
+            "sound": "463de5d4-f933-562e-94c3-3f6812cd23a2",
+            "slot": "FootRR",
+            "volumeHint": "Pet",
+            "comment": "dragon-hand"
+          }
+        ]
+      },
+      "dragon.snap.once": {
+        "animation": "snap",
+        "loop": false,
+        "events": [
+          {
+            "at": 1.025,
+            "sound": "c9634576-70dd-5a80-874d-8591e44def4d",
+            "slot": "Generic01",
+            "volumeHint": "Pet",
+            "comment": "dragon-jaws"
+          },
+          {
+            "at": 1.1,
+            "sound": "6ef7e628-5b37-5fb2-9c3a-dc3293c1bb64",
+            "slot": "Generic01",
+            "volumeHint": "Pet",
+            "comment": "dragon-teeth"
+          }
+        ]
+      },
+      "dragon.stagger_left.once": {
+        "animation": "stagger_left",
+        "loop": false,
+        "events": [
+          {
+            "at": 0.448,
+            "sound": "463de5d4-f933-562e-94c3-3f6812cd23a2",
+            "slot": "FootRL",
+            "volumeHint": "Pet",
+            "comment": "dragon-hand"
+          },
+          {
+            "at": 1.548,
+            "sound": "463de5d4-f933-562e-94c3-3f6812cd23a2",
+            "slot": "FootRL",
+            "volumeHint": "Pet",
+            "comment": "dragon-hand"
+          }
+        ]
+      },
+      "dragon.stagger_right.once": {
+        "animation": "stagger_right",
+        "loop": false,
+        "events": [
+          {
+            "at": 0.448,
+            "sound": "463de5d4-f933-562e-94c3-3f6812cd23a2",
+            "slot": "FootRR",
+            "volumeHint": "Pet",
+            "comment": "dragon-hand"
+          },
+          {
+            "at": 1.548,
+            "sound": "463de5d4-f933-562e-94c3-3f6812cd23a2",
+            "slot": "FootRR",
+            "volumeHint": "Pet",
+            "comment": "dragon-hand"
+          }
+        ]
+      },
+      "dragon.stand": {
+        "animation": "stand",
+        "loop": true
+      },
+      "dragon.step_left.once": {
+        "animation": "step_left",
+        "loop": false,
+        "events": [
+          {
+            "at": 1.266,
+            "sound": "1ca5634c-a8f2-57f9-b308-2f3c5e942fdd",
+            "slot": "FootL",
+            "volumeHint": "Pet",
+            "comment": "dragon-step"
+          },
+          {
+            "at": 1.808,
+            "sound": "463de5d4-f933-562e-94c3-3f6812cd23a2",
+            "slot": "FootRL",
+            "volumeHint": "Pet",
+            "comment": "dragon-hand"
+          },
+          {
+            "at": 2.316,
+            "sound": "1ca5634c-a8f2-57f9-b308-2f3c5e942fdd",
+            "slot": "FootR",
+            "volumeHint": "Pet",
+            "comment": "dragon-step"
+          },
+          {
+            "at": 2.868,
+            "sound": "463de5d4-f933-562e-94c3-3f6812cd23a2",
+            "slot": "FootRR",
+            "volumeHint": "Pet",
+            "comment": "dragon-hand"
+          }
+        ]
+      },
+      "dragon.step_right.once": {
+        "animation": "step_right",
+        "loop": false,
+        "events": [
+          {
+            "at": 1.266,
+            "sound": "1ca5634c-a8f2-57f9-b308-2f3c5e942fdd",
+            "slot": "FootL",
+            "volumeHint": "Pet",
+            "comment": "dragon-step"
+          },
+          {
+            "at": 1.808,
+            "sound": "463de5d4-f933-562e-94c3-3f6812cd23a2",
+            "slot": "FootRL",
+            "volumeHint": "Pet",
+            "comment": "dragon-hand"
+          },
+          {
+            "at": 2.316,
+            "sound": "1ca5634c-a8f2-57f9-b308-2f3c5e942fdd",
+            "slot": "FootR",
+            "volumeHint": "Pet",
+            "comment": "dragon-step"
+          },
+          {
+            "at": 2.868,
+            "sound": "463de5d4-f933-562e-94c3-3f6812cd23a2",
+            "slot": "FootRR",
+            "volumeHint": "Pet",
+            "comment": "dragon-hand"
+          }
+        ]
+      },
+      "dragon.strike": {
+        "animation": "strike",
+        "loop": true
+      },
+      "dragon.strike_land.once": {
+        "animation": "strike_land",
+        "loop": false,
+        "events": [
+          {
+            "at": 1.594,
+            "sound": "d7693627-e4a4-5166-acc2-f8fa6d239be4",
+            "slot": "Pelvis",
+            "volumeHint": "Pet",
+            "comment": "dragon-touch"
+          },
+          {
+            "at": 1.636,
+            "sound": "1ca5634c-a8f2-57f9-b308-2f3c5e942fdd",
+            "slot": "FootL",
+            "volumeHint": "Pet",
+            "comment": "dragon-step"
+          },
+          {
+            "at": 1.76,
+            "sound": "f42c8e8d-d109-56a5-b57a-5ad6fb443c90",
+            "slot": "Chest",
+            "volumeHint": "Pet",
+            "comment": "dragon-sinks"
+          },
+          {
+            "at": 1.788,
+            "sound": "463de5d4-f933-562e-94c3-3f6812cd23a2",
+            "slot": "FootRL",
+            "volumeHint": "Pet",
+            "comment": "dragon-hand"
+          },
+          {
+            "at": 1.836,
+            "sound": "1ca5634c-a8f2-57f9-b308-2f3c5e942fdd",
+            "slot": "FootR",
+            "volumeHint": "Pet",
+            "comment": "dragon-step"
+          },
+          {
+            "at": 1.878,
+            "sound": "463de5d4-f933-562e-94c3-3f6812cd23a2",
+            "slot": "FootRR",
+            "volumeHint": "Pet",
+            "comment": "dragon-hand"
+          }
+        ]
+      },
+      "dragon.sweep_fire.once": {
+        "animation": "sweep_fire",
+        "loop": false,
+        "events": [
+          {
+            "at": 0.648,
+            "sound": "463de5d4-f933-562e-94c3-3f6812cd23a2",
+            "slot": "FootRL",
+            "volumeHint": "Pet",
+            "comment": "dragon-hand"
+          },
+          {
+            "at": 5.448,
+            "sound": "463de5d4-f933-562e-94c3-3f6812cd23a2",
+            "slot": "FootRL",
+            "volumeHint": "Pet",
+            "comment": "dragon-hand"
+          }
+        ]
+      },
+      "dragon.sweep_fire_back.once": {
+        "animation": "sweep_fire_back",
+        "loop": false,
+        "events": [
+          {
+            "at": 0.648,
+            "sound": "463de5d4-f933-562e-94c3-3f6812cd23a2",
+            "slot": "FootRR",
+            "volumeHint": "Pet",
+            "comment": "dragon-hand"
+          },
+          {
+            "at": 5.448,
+            "sound": "463de5d4-f933-562e-94c3-3f6812cd23a2",
+            "slot": "FootRR",
+            "volumeHint": "Pet",
+            "comment": "dragon-hand"
+          }
+        ]
+      },
+      "dragon.tail.once": {
+        "animation": "tail",
+        "loop": false
+      },
+      "dragon.take_off.once": {
+        "animation": "take_off",
+        "loop": false
+      },
+      "dragon.turn_left": {
+        "animation": "turn_left",
+        "loop": true,
+        "events": [
+          {
+            "at": 0.518,
+            "sound": "463de5d4-f933-562e-94c3-3f6812cd23a2",
+            "slot": "FootRL",
+            "volumeHint": "Pet",
+            "comment": "dragon-hand"
+          },
+          {
+            "at": 1.016,
+            "sound": "1ca5634c-a8f2-57f9-b308-2f3c5e942fdd",
+            "slot": "FootR",
+            "volumeHint": "Pet",
+            "comment": "dragon-step"
+          },
+          {
+            "at": 1.558,
+            "sound": "463de5d4-f933-562e-94c3-3f6812cd23a2",
+            "slot": "FootRR",
+            "volumeHint": "Pet",
+            "comment": "dragon-hand"
+          },
+          {
+            "at": 2.066,
+            "sound": "1ca5634c-a8f2-57f9-b308-2f3c5e942fdd",
+            "slot": "FootL",
+            "volumeHint": "Pet",
+            "comment": "dragon-step"
+          },
+          {
+            "at": 2.608,
+            "sound": "463de5d4-f933-562e-94c3-3f6812cd23a2",
+            "slot": "FootRL",
+            "volumeHint": "Pet",
+            "comment": "dragon-hand"
+          },
+          {
+            "at": 3.116,
+            "sound": "1ca5634c-a8f2-57f9-b308-2f3c5e942fdd",
+            "slot": "FootR",
+            "volumeHint": "Pet",
+            "comment": "dragon-step"
+          },
+          {
+            "at": 3.658,
+            "sound": "463de5d4-f933-562e-94c3-3f6812cd23a2",
+            "slot": "FootRR",
+            "volumeHint": "Pet",
+            "comment": "dragon-hand"
+          },
+          {
+            "at": 4.166,
+            "sound": "1ca5634c-a8f2-57f9-b308-2f3c5e942fdd",
+            "slot": "FootL",
+            "volumeHint": "Pet",
+            "comment": "dragon-step"
+          }
+        ]
+      },
+      "dragon.turn_left_in.once": {
+        "animation": "turn_left_in",
+        "loop": false,
+        "events": [
+          {
+            "at": 1.266,
+            "sound": "1ca5634c-a8f2-57f9-b308-2f3c5e942fdd",
+            "slot": "FootL",
+            "volumeHint": "Pet",
+            "comment": "dragon-step"
+          },
+          {
+            "at": 1.808,
+            "sound": "463de5d4-f933-562e-94c3-3f6812cd23a2",
+            "slot": "FootRL",
+            "volumeHint": "Pet",
+            "comment": "dragon-hand"
+          },
+          {
+            "at": 2.316,
+            "sound": "1ca5634c-a8f2-57f9-b308-2f3c5e942fdd",
+            "slot": "FootR",
+            "volumeHint": "Pet",
+            "comment": "dragon-step"
+          },
+          {
+            "at": 2.868,
+            "sound": "463de5d4-f933-562e-94c3-3f6812cd23a2",
+            "slot": "FootRR",
+            "volumeHint": "Pet",
+            "comment": "dragon-hand"
+          }
+        ]
+      },
+      "dragon.turn_left_out.once": {
+        "animation": "turn_left_out",
+        "loop": false,
+        "events": [
+          {
+            "at": 0.005,
+            "sound": "1ca5634c-a8f2-57f9-b308-2f3c5e942fdd",
+            "slot": "FootL",
+            "volumeHint": "Pet",
+            "comment": "dragon-step"
+          },
+          {
+            "at": 0.518,
+            "sound": "463de5d4-f933-562e-94c3-3f6812cd23a2",
+            "slot": "FootRL",
+            "volumeHint": "Pet",
+            "comment": "dragon-hand"
+          },
+          {
+            "at": 1.016,
+            "sound": "1ca5634c-a8f2-57f9-b308-2f3c5e942fdd",
+            "slot": "FootR",
+            "volumeHint": "Pet",
+            "comment": "dragon-step"
+          },
+          {
+            "at": 1.558,
+            "sound": "463de5d4-f933-562e-94c3-3f6812cd23a2",
+            "slot": "FootRR",
+            "volumeHint": "Pet",
+            "comment": "dragon-hand"
+          },
+          {
+            "at": 2.056,
+            "sound": "1ca5634c-a8f2-57f9-b308-2f3c5e942fdd",
+            "slot": "FootL",
+            "volumeHint": "Pet",
+            "comment": "dragon-step"
+          },
+          {
+            "at": 2.608,
+            "sound": "463de5d4-f933-562e-94c3-3f6812cd23a2",
+            "slot": "FootRL",
+            "volumeHint": "Pet",
+            "comment": "dragon-hand"
+          }
+        ]
+      },
+      "dragon.turn_right": {
+        "animation": "turn_right",
+        "loop": true,
+        "events": [
+          {
+            "at": 0.518,
+            "sound": "463de5d4-f933-562e-94c3-3f6812cd23a2",
+            "slot": "FootRL",
+            "volumeHint": "Pet",
+            "comment": "dragon-hand"
+          },
+          {
+            "at": 1.016,
+            "sound": "1ca5634c-a8f2-57f9-b308-2f3c5e942fdd",
+            "slot": "FootR",
+            "volumeHint": "Pet",
+            "comment": "dragon-step"
+          },
+          {
+            "at": 1.558,
+            "sound": "463de5d4-f933-562e-94c3-3f6812cd23a2",
+            "slot": "FootRR",
+            "volumeHint": "Pet",
+            "comment": "dragon-hand"
+          },
+          {
+            "at": 2.066,
+            "sound": "1ca5634c-a8f2-57f9-b308-2f3c5e942fdd",
+            "slot": "FootL",
+            "volumeHint": "Pet",
+            "comment": "dragon-step"
+          },
+          {
+            "at": 2.608,
+            "sound": "463de5d4-f933-562e-94c3-3f6812cd23a2",
+            "slot": "FootRL",
+            "volumeHint": "Pet",
+            "comment": "dragon-hand"
+          },
+          {
+            "at": 3.116,
+            "sound": "1ca5634c-a8f2-57f9-b308-2f3c5e942fdd",
+            "slot": "FootR",
+            "volumeHint": "Pet",
+            "comment": "dragon-step"
+          },
+          {
+            "at": 3.658,
+            "sound": "463de5d4-f933-562e-94c3-3f6812cd23a2",
+            "slot": "FootRR",
+            "volumeHint": "Pet",
+            "comment": "dragon-hand"
+          },
+          {
+            "at": 4.166,
+            "sound": "1ca5634c-a8f2-57f9-b308-2f3c5e942fdd",
+            "slot": "FootL",
+            "volumeHint": "Pet",
+            "comment": "dragon-step"
+          }
+        ]
+      },
+      "dragon.turn_right_in.once": {
+        "animation": "turn_right_in",
+        "loop": false,
+        "events": [
+          {
+            "at": 1.266,
+            "sound": "1ca5634c-a8f2-57f9-b308-2f3c5e942fdd",
+            "slot": "FootL",
+            "volumeHint": "Pet",
+            "comment": "dragon-step"
+          },
+          {
+            "at": 1.808,
+            "sound": "463de5d4-f933-562e-94c3-3f6812cd23a2",
+            "slot": "FootRL",
+            "volumeHint": "Pet",
+            "comment": "dragon-hand"
+          },
+          {
+            "at": 2.316,
+            "sound": "1ca5634c-a8f2-57f9-b308-2f3c5e942fdd",
+            "slot": "FootR",
+            "volumeHint": "Pet",
+            "comment": "dragon-step"
+          },
+          {
+            "at": 2.868,
+            "sound": "463de5d4-f933-562e-94c3-3f6812cd23a2",
+            "slot": "FootRR",
+            "volumeHint": "Pet",
+            "comment": "dragon-hand"
+          }
+        ]
+      },
+      "dragon.turn_right_out.once": {
+        "animation": "turn_right_out",
+        "loop": false,
+        "events": [
+          {
+            "at": 0.005,
+            "sound": "1ca5634c-a8f2-57f9-b308-2f3c5e942fdd",
+            "slot": "FootL",
+            "volumeHint": "Pet",
+            "comment": "dragon-step"
+          },
+          {
+            "at": 0.518,
+            "sound": "463de5d4-f933-562e-94c3-3f6812cd23a2",
+            "slot": "FootRL",
+            "volumeHint": "Pet",
+            "comment": "dragon-hand"
+          },
+          {
+            "at": 1.016,
+            "sound": "1ca5634c-a8f2-57f9-b308-2f3c5e942fdd",
+            "slot": "FootR",
+            "volumeHint": "Pet",
+            "comment": "dragon-step"
+          },
+          {
+            "at": 1.558,
+            "sound": "463de5d4-f933-562e-94c3-3f6812cd23a2",
+            "slot": "FootRR",
+            "volumeHint": "Pet",
+            "comment": "dragon-hand"
+          },
+          {
+            "at": 2.066,
+            "sound": "1ca5634c-a8f2-57f9-b308-2f3c5e942fdd",
+            "slot": "FootL",
+            "volumeHint": "Pet",
+            "comment": "dragon-step"
+          },
+          {
+            "at": 2.608,
+            "sound": "463de5d4-f933-562e-94c3-3f6812cd23a2",
+            "slot": "FootRL",
+            "volumeHint": "Pet",
+            "comment": "dragon-hand"
+          }
+        ]
+      },
+      "dragon.waits": {
+        "animation": "waits",
+        "loop": true
+      },
+      "dragon.walk": {
+        "animation": "walk",
+        "loop": true,
+        "events": [
+          {
+            "at": 0.518,
+            "sound": "463de5d4-f933-562e-94c3-3f6812cd23a2",
+            "slot": "FootRL",
+            "volumeHint": "Pet",
+            "comment": "dragon-hand"
+          },
+          {
+            "at": 1.016,
+            "sound": "1ca5634c-a8f2-57f9-b308-2f3c5e942fdd",
+            "slot": "FootR",
+            "volumeHint": "Pet",
+            "comment": "dragon-step"
+          },
+          {
+            "at": 1.558,
+            "sound": "463de5d4-f933-562e-94c3-3f6812cd23a2",
+            "slot": "FootRR",
+            "volumeHint": "Pet",
+            "comment": "dragon-hand"
+          },
+          {
+            "at": 2.066,
+            "sound": "1ca5634c-a8f2-57f9-b308-2f3c5e942fdd",
+            "slot": "FootL",
+            "volumeHint": "Pet",
+            "comment": "dragon-step"
+          },
+          {
+            "at": 2.608,
+            "sound": "463de5d4-f933-562e-94c3-3f6812cd23a2",
+            "slot": "FootRL",
+            "volumeHint": "Pet",
+            "comment": "dragon-hand"
+          },
+          {
+            "at": 3.116,
+            "sound": "1ca5634c-a8f2-57f9-b308-2f3c5e942fdd",
+            "slot": "FootR",
+            "volumeHint": "Pet",
+            "comment": "dragon-step"
+          },
+          {
+            "at": 3.658,
+            "sound": "463de5d4-f933-562e-94c3-3f6812cd23a2",
+            "slot": "FootRR",
+            "volumeHint": "Pet",
+            "comment": "dragon-hand"
+          },
+          {
+            "at": 4.166,
+            "sound": "1ca5634c-a8f2-57f9-b308-2f3c5e942fdd",
+            "slot": "FootL",
+            "volumeHint": "Pet",
+            "comment": "dragon-step"
+          }
+        ]
+      },
+      "dragon.walk_in.once": {
+        "animation": "walk_in",
+        "loop": false,
+        "events": [
+          {
+            "at": 1.266,
+            "sound": "1ca5634c-a8f2-57f9-b308-2f3c5e942fdd",
+            "slot": "FootL",
+            "volumeHint": "Pet",
+            "comment": "dragon-step"
+          },
+          {
+            "at": 1.808,
+            "sound": "463de5d4-f933-562e-94c3-3f6812cd23a2",
+            "slot": "FootRL",
+            "volumeHint": "Pet",
+            "comment": "dragon-hand"
+          },
+          {
+            "at": 2.316,
+            "sound": "1ca5634c-a8f2-57f9-b308-2f3c5e942fdd",
+            "slot": "FootR",
+            "volumeHint": "Pet",
+            "comment": "dragon-step"
+          },
+          {
+            "at": 2.868,
+            "sound": "463de5d4-f933-562e-94c3-3f6812cd23a2",
+            "slot": "FootRR",
+            "volumeHint": "Pet",
+            "comment": "dragon-hand"
+          }
+        ]
+      },
+      "dragon.walk_left": {
+        "animation": "walk_left",
+        "loop": true,
+        "events": [
+          {
+            "at": 0.518,
+            "sound": "463de5d4-f933-562e-94c3-3f6812cd23a2",
+            "slot": "FootRL",
+            "volumeHint": "Pet",
+            "comment": "dragon-hand"
+          },
+          {
+            "at": 1.016,
+            "sound": "1ca5634c-a8f2-57f9-b308-2f3c5e942fdd",
+            "slot": "FootR",
+            "volumeHint": "Pet",
+            "comment": "dragon-step"
+          },
+          {
+            "at": 1.558,
+            "sound": "463de5d4-f933-562e-94c3-3f6812cd23a2",
+            "slot": "FootRR",
+            "volumeHint": "Pet",
+            "comment": "dragon-hand"
+          },
+          {
+            "at": 2.066,
+            "sound": "1ca5634c-a8f2-57f9-b308-2f3c5e942fdd",
+            "slot": "FootL",
+            "volumeHint": "Pet",
+            "comment": "dragon-step"
+          },
+          {
+            "at": 2.608,
+            "sound": "463de5d4-f933-562e-94c3-3f6812cd23a2",
+            "slot": "FootRL",
+            "volumeHint": "Pet",
+            "comment": "dragon-hand"
+          },
+          {
+            "at": 3.116,
+            "sound": "1ca5634c-a8f2-57f9-b308-2f3c5e942fdd",
+            "slot": "FootR",
+            "volumeHint": "Pet",
+            "comment": "dragon-step"
+          },
+          {
+            "at": 3.658,
+            "sound": "463de5d4-f933-562e-94c3-3f6812cd23a2",
+            "slot": "FootRR",
+            "volumeHint": "Pet",
+            "comment": "dragon-hand"
+          },
+          {
+            "at": 4.166,
+            "sound": "1ca5634c-a8f2-57f9-b308-2f3c5e942fdd",
+            "slot": "FootL",
+            "volumeHint": "Pet",
+            "comment": "dragon-step"
+          }
+        ]
+      },
+      "dragon.walk_out.once": {
+        "animation": "walk_out",
+        "loop": false,
+        "events": [
+          {
+            "at": 0.005,
+            "sound": "1ca5634c-a8f2-57f9-b308-2f3c5e942fdd",
+            "slot": "FootL",
+            "volumeHint": "Pet",
+            "comment": "dragon-step"
+          },
+          {
+            "at": 0.518,
+            "sound": "463de5d4-f933-562e-94c3-3f6812cd23a2",
+            "slot": "FootRL",
+            "volumeHint": "Pet",
+            "comment": "dragon-hand"
+          },
+          {
+            "at": 1.016,
+            "sound": "1ca5634c-a8f2-57f9-b308-2f3c5e942fdd",
+            "slot": "FootR",
+            "volumeHint": "Pet",
+            "comment": "dragon-step"
+          },
+          {
+            "at": 1.558,
+            "sound": "463de5d4-f933-562e-94c3-3f6812cd23a2",
+            "slot": "FootRR",
+            "volumeHint": "Pet",
+            "comment": "dragon-hand"
+          },
+          {
+            "at": 2.066,
+            "sound": "1ca5634c-a8f2-57f9-b308-2f3c5e942fdd",
+            "slot": "FootL",
+            "volumeHint": "Pet",
+            "comment": "dragon-step"
+          },
+          {
+            "at": 2.608,
+            "sound": "463de5d4-f933-562e-94c3-3f6812cd23a2",
+            "slot": "FootRL",
+            "volumeHint": "Pet",
+            "comment": "dragon-hand"
+          }
+        ]
+      },
+      "dragon.walk_right": {
+        "animation": "walk_right",
+        "loop": true,
+        "events": [
+          {
+            "at": 0.518,
+            "sound": "463de5d4-f933-562e-94c3-3f6812cd23a2",
+            "slot": "FootRL",
+            "volumeHint": "Pet",
+            "comment": "dragon-hand"
+          },
+          {
+            "at": 1.016,
+            "sound": "1ca5634c-a8f2-57f9-b308-2f3c5e942fdd",
+            "slot": "FootR",
+            "volumeHint": "Pet",
+            "comment": "dragon-step"
+          },
+          {
+            "at": 1.558,
+            "sound": "463de5d4-f933-562e-94c3-3f6812cd23a2",
+            "slot": "FootRR",
+            "volumeHint": "Pet",
+            "comment": "dragon-hand"
+          },
+          {
+            "at": 2.066,
+            "sound": "1ca5634c-a8f2-57f9-b308-2f3c5e942fdd",
+            "slot": "FootL",
+            "volumeHint": "Pet",
+            "comment": "dragon-step"
+          },
+          {
+            "at": 2.608,
+            "sound": "463de5d4-f933-562e-94c3-3f6812cd23a2",
+            "slot": "FootRL",
+            "volumeHint": "Pet",
+            "comment": "dragon-hand"
+          },
+          {
+            "at": 3.116,
+            "sound": "1ca5634c-a8f2-57f9-b308-2f3c5e942fdd",
+            "slot": "FootR",
+            "volumeHint": "Pet",
+            "comment": "dragon-step"
+          },
+          {
+            "at": 3.658,
+            "sound": "463de5d4-f933-562e-94c3-3f6812cd23a2",
+            "slot": "FootRR",
+            "volumeHint": "Pet",
+            "comment": "dragon-hand"
+          },
+          {
+            "at": 4.166,
+            "sound": "1ca5634c-a8f2-57f9-b308-2f3c5e942fdd",
+            "slot": "FootL",
+            "volumeHint": "Pet",
+            "comment": "dragon-step"
+          }
+        ]
+      },
+      "dragon.wing_left.once": {
+        "animation": "wing_left",
+        "loop": false,
+        "events": [
+          {
+            "at": 1.848,
+            "sound": "463de5d4-f933-562e-94c3-3f6812cd23a2",
+            "slot": "FootRL",
+            "volumeHint": "Pet",
+            "comment": "dragon-hand"
+          }
+        ]
+      },
+      "dragon.wing_right.once": {
+        "animation": "wing_right",
+        "loop": false,
+        "events": [
+          {
+            "at": 1.848,
+            "sound": "463de5d4-f933-562e-94c3-3f6812cd23a2",
+            "slot": "FootRR",
+            "volumeHint": "Pet",
+            "comment": "dragon-hand"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "tool": "animcook",
+    "op": "clips",
+    "skeleton": "dragon",
+    "gltf": "../models/sized/dragon-ride-clips.glb",
+    "comment": "Written by art/dragon/game.py from models/dragon-flight.json; don't edit by hand.",
+    "tolerance": {
+      "rotation": 0.0003
+    },
+    "clips": {
+      "dragon.ride_beat": {
+        "animation": "ride_beat",
+        "loop": true
+      },
+      "dragon.ride_beat_left": {
+        "animation": "ride_beat_left",
+        "loop": true
+      },
+      "dragon.ride_beat_right": {
+        "animation": "ride_beat_right",
+        "loop": true
+      },
+      "dragon.ride_beat_rise": {
+        "animation": "ride_beat_rise",
+        "loop": true
+      },
+      "dragon.ride_beat_rise_left": {
+        "animation": "ride_beat_rise_left",
+        "loop": true
+      },
+      "dragon.ride_beat_rise_right": {
+        "animation": "ride_beat_rise_right",
+        "loop": true
+      },
+      "dragon.ride_beat_sink": {
+        "animation": "ride_beat_sink",
+        "loop": true
+      },
+      "dragon.ride_beat_sink_left": {
+        "animation": "ride_beat_sink_left",
+        "loop": true
+      },
+      "dragon.ride_beat_sink_right": {
+        "animation": "ride_beat_sink_right",
+        "loop": true
+      },
+      "dragon.ride_brake.once": {
+        "animation": "ride_brake",
+        "loop": false
+      },
+      "dragon.ride_brake_left.once": {
+        "animation": "ride_brake_left",
+        "loop": false
+      },
+      "dragon.ride_brake_low.once": {
+        "animation": "ride_brake_low",
+        "loop": false
+      },
+      "dragon.ride_brake_low_left.once": {
+        "animation": "ride_brake_low_left",
+        "loop": false
+      },
+      "dragon.ride_brake_low_right.once": {
+        "animation": "ride_brake_low_right",
+        "loop": false
+      },
+      "dragon.ride_brake_right.once": {
+        "animation": "ride_brake_right",
+        "loop": false
+      },
+      "dragon.ride_bump.once": {
+        "animation": "ride_bump",
+        "loop": false
+      },
+      "dragon.ride_bump_left.once": {
+        "animation": "ride_bump_left",
+        "loop": false
+      },
+      "dragon.ride_bump_right.once": {
+        "animation": "ride_bump_right",
+        "loop": false
+      },
+      "dragon.ride_burst.once": {
+        "animation": "ride_burst",
+        "loop": false
+      },
+      "dragon.ride_burst_left.once": {
+        "animation": "ride_burst_left",
+        "loop": false
+      },
+      "dragon.ride_burst_right.once": {
+        "animation": "ride_burst_right",
+        "loop": false
+      },
+      "dragon.ride_dive": {
+        "animation": "ride_dive",
+        "loop": true
+      },
+      "dragon.ride_dive_left": {
+        "animation": "ride_dive_left",
+        "loop": true
+      },
+      "dragon.ride_dive_right": {
+        "animation": "ride_dive_right",
+        "loop": true
+      },
+      "dragon.ride_dive_steep": {
+        "animation": "ride_dive_steep",
+        "loop": true
+      },
+      "dragon.ride_dive_steep_left": {
+        "animation": "ride_dive_steep_left",
+        "loop": true
+      },
+      "dragon.ride_dive_steep_right": {
+        "animation": "ride_dive_steep_right",
+        "loop": true
+      },
+      "dragon.ride_drive": {
+        "animation": "ride_drive",
+        "loop": true
+      },
+      "dragon.ride_drive_left": {
+        "animation": "ride_drive_left",
+        "loop": true
+      },
+      "dragon.ride_drive_right": {
+        "animation": "ride_drive_right",
+        "loop": true
+      },
+      "dragon.ride_drive_rise": {
+        "animation": "ride_drive_rise",
+        "loop": true
+      },
+      "dragon.ride_drive_rise_left": {
+        "animation": "ride_drive_rise_left",
+        "loop": true
+      },
+      "dragon.ride_drive_rise_right": {
+        "animation": "ride_drive_rise_right",
+        "loop": true
+      },
+      "dragon.ride_drive_sink": {
+        "animation": "ride_drive_sink",
+        "loop": true
+      },
+      "dragon.ride_drive_sink_left": {
+        "animation": "ride_drive_sink_left",
+        "loop": true
+      },
+      "dragon.ride_drive_sink_right": {
+        "animation": "ride_drive_sink_right",
+        "loop": true
+      },
+      "dragon.ride_flap.once": {
+        "animation": "ride_flap",
+        "loop": false
+      },
+      "dragon.ride_flap_left.once": {
+        "animation": "ride_flap_left",
+        "loop": false
+      },
+      "dragon.ride_flap_low.once": {
+        "animation": "ride_flap_low",
+        "loop": false
+      },
+      "dragon.ride_flap_low_left.once": {
+        "animation": "ride_flap_low_left",
+        "loop": false
+      },
+      "dragon.ride_flap_low_right.once": {
+        "animation": "ride_flap_low_right",
+        "loop": false
+      },
+      "dragon.ride_flap_right.once": {
+        "animation": "ride_flap_right",
+        "loop": false
+      },
+      "dragon.ride_fold.once": {
+        "animation": "ride_fold",
+        "loop": false
+      },
+      "dragon.ride_fold_left.once": {
+        "animation": "ride_fold_left",
+        "loop": false
+      },
+      "dragon.ride_fold_right.once": {
+        "animation": "ride_fold_right",
+        "loop": false
+      },
+      "dragon.ride_glide": {
+        "animation": "ride_glide",
+        "loop": true
+      },
+      "dragon.ride_glide_left": {
+        "animation": "ride_glide_left",
+        "loop": true
+      },
+      "dragon.ride_glide_right": {
+        "animation": "ride_glide_right",
+        "loop": true
+      },
+      "dragon.ride_glide_rise": {
+        "animation": "ride_glide_rise",
+        "loop": true
+      },
+      "dragon.ride_glide_rise_left": {
+        "animation": "ride_glide_rise_left",
+        "loop": true
+      },
+      "dragon.ride_glide_rise_right": {
+        "animation": "ride_glide_rise_right",
+        "loop": true
+      },
+      "dragon.ride_glide_sink": {
+        "animation": "ride_glide_sink",
+        "loop": true
+      },
+      "dragon.ride_glide_sink_left": {
+        "animation": "ride_glide_sink_left",
+        "loop": true
+      },
+      "dragon.ride_glide_sink_right": {
+        "animation": "ride_glide_sink_right",
+        "loop": true
+      },
+      "dragon.ride_hover": {
+        "animation": "ride_hover",
+        "loop": true
+      },
+      "dragon.ride_hover_left": {
+        "animation": "ride_hover_left",
+        "loop": true
+      },
+      "dragon.ride_hover_right": {
+        "animation": "ride_hover_right",
+        "loop": true
+      },
+      "dragon.ride_hover_rise": {
+        "animation": "ride_hover_rise",
+        "loop": true
+      },
+      "dragon.ride_hover_rise_left": {
+        "animation": "ride_hover_rise_left",
+        "loop": true
+      },
+      "dragon.ride_hover_rise_right": {
+        "animation": "ride_hover_rise_right",
+        "loop": true
+      },
+      "dragon.ride_hover_sink": {
+        "animation": "ride_hover_sink",
+        "loop": true
+      },
+      "dragon.ride_hover_sink_left": {
+        "animation": "ride_hover_sink_left",
+        "loop": true
+      },
+      "dragon.ride_hover_sink_right": {
+        "animation": "ride_hover_sink_right",
+        "loop": true
+      },
+      "dragon.ride_plunge": {
+        "animation": "ride_plunge",
+        "loop": true
+      },
+      "dragon.ride_plunge_left": {
+        "animation": "ride_plunge_left",
+        "loop": true
+      },
+      "dragon.ride_plunge_right": {
+        "animation": "ride_plunge_right",
+        "loop": true
+      },
+      "dragon.ride_race": {
+        "animation": "ride_race",
+        "loop": true
+      },
+      "dragon.ride_race_left": {
+        "animation": "ride_race_left",
+        "loop": true
+      },
+      "dragon.ride_race_right": {
+        "animation": "ride_race_right",
+        "loop": true
+      },
+      "dragon.ride_race_rise": {
+        "animation": "ride_race_rise",
+        "loop": true
+      },
+      "dragon.ride_race_rise_left": {
+        "animation": "ride_race_rise_left",
+        "loop": true
+      },
+      "dragon.ride_race_rise_right": {
+        "animation": "ride_race_rise_right",
+        "loop": true
+      },
+      "dragon.ride_race_sink": {
+        "animation": "ride_race_sink",
+        "loop": true
+      },
+      "dragon.ride_race_sink_left": {
+        "animation": "ride_race_sink_left",
+        "loop": true
+      },
+      "dragon.ride_race_sink_right": {
+        "animation": "ride_race_sink_right",
+        "loop": true
+      },
+      "dragon.ride_rise_up.once": {
+        "animation": "ride_rise_up",
+        "loop": false,
+        "events": [
+          {
+            "at": 0.056,
+            "sound": "1ca5634c-a8f2-57f9-b308-2f3c5e942fdd",
+            "slot": "Pelvis",
+            "volumeHint": "Pet",
+            "comment": "dragon-step"
+          }
+        ]
+      },
+      "dragon.ride_roll_left.once": {
+        "animation": "ride_roll_left",
+        "loop": false
+      },
+      "dragon.ride_roll_right.once": {
+        "animation": "ride_roll_right",
+        "loop": false
+      },
+      "dragon.ride_soar_left": {
+        "animation": "ride_soar_left",
+        "loop": true
+      },
+      "dragon.ride_soar_right": {
+        "animation": "ride_soar_right",
+        "loop": true
+      },
+      "dragon.ride_surge.once": {
+        "animation": "ride_surge",
+        "loop": false
+      },
+      "dragon.ride_surge_left.once": {
+        "animation": "ride_surge_left",
+        "loop": false
+      },
+      "dragon.ride_surge_low.once": {
+        "animation": "ride_surge_low",
+        "loop": false
+      },
+      "dragon.ride_surge_low_left.once": {
+        "animation": "ride_surge_low_left",
+        "loop": false
+      },
+      "dragon.ride_surge_low_right.once": {
+        "animation": "ride_surge_low_right",
+        "loop": false
+      },
+      "dragon.ride_surge_right.once": {
+        "animation": "ride_surge_right",
+        "loop": false
+      },
+      "dragon.ride_tail_left_left": {
+        "animation": "ride_tail_left_left",
+        "loop": true
+      },
+      "dragon.ride_tail_left_right": {
+        "animation": "ride_tail_left_right",
+        "loop": true
+      },
+      "dragon.ride_tail_right_left": {
+        "animation": "ride_tail_right_left",
+        "loop": true
+      },
+      "dragon.ride_tail_right_right": {
+        "animation": "ride_tail_right_right",
+        "loop": true
+      },
+      "dragon.ride_take_off.once": {
+        "animation": "ride_take_off",
+        "loop": false
+      },
+      "dragon.ride_tip.once": {
+        "animation": "ride_tip",
+        "loop": false
+      },
+      "dragon.ride_tip_left.once": {
+        "animation": "ride_tip_left",
+        "loop": false
+      },
+      "dragon.ride_tip_low.once": {
+        "animation": "ride_tip_low",
+        "loop": false
+      },
+      "dragon.ride_tip_low_left.once": {
+        "animation": "ride_tip_low_left",
+        "loop": false
+      },
+      "dragon.ride_tip_low_right.once": {
+        "animation": "ride_tip_low_right",
+        "loop": false
+      },
+      "dragon.ride_tip_right.once": {
+        "animation": "ride_tip_right",
+        "loop": false
+      },
+      "dragon.ride_tuck.once": {
+        "animation": "ride_tuck",
+        "loop": false
+      },
+      "dragon.ride_tuck_left.once": {
+        "animation": "ride_tuck_left",
+        "loop": false
+      },
+      "dragon.ride_tuck_right.once": {
+        "animation": "ride_tuck_right",
+        "loop": false
+      },
+      "dragon.ride_unfold.once": {
+        "animation": "ride_unfold",
+        "loop": false
+      },
+      "dragon.ride_unfold_left.once": {
+        "animation": "ride_unfold_left",
+        "loop": false
+      },
+      "dragon.ride_unfold_right.once": {
+        "animation": "ride_unfold_right",
+        "loop": false
+      },
+      "dragon.ride_whip_left.once": {
+        "animation": "ride_whip_left",
+        "loop": false
+      },
+      "dragon.ride_whip_right.once": {
+        "animation": "ride_whip_right",
+        "loop": false
+      }
+    }
+  },
+  {
+    "tool": "animcook",
+    "op": "clips",
+    "skeleton": "dragon",
+    "gltf": "../models/sized/dragon-aim-clips.glb",
+    "comment": "Written by art/dragon/game.py from models/dragon-flight.json; don't edit by hand.",
+    "tolerance": {
+      "rotation": 0.0003
+    },
+    "clips": {
+      "dragon.aim_down105": {
+        "animation": "aim_down105",
+        "loop": true
+      },
+      "dragon.aim_down20": {
+        "animation": "aim_down20",
+        "loop": true
+      },
+      "dragon.aim_down55": {
+        "animation": "aim_down55",
+        "loop": true
+      },
+      "dragon.aim_down80": {
+        "animation": "aim_down80",
+        "loop": true
+      },
+      "dragon.aim_left22_down105": {
+        "animation": "aim_left22_down105",
+        "loop": true
+      },
+      "dragon.aim_left22_down20": {
+        "animation": "aim_left22_down20",
+        "loop": true
+      },
+      "dragon.aim_left22_down55": {
+        "animation": "aim_left22_down55",
+        "loop": true
+      },
+      "dragon.aim_left22_down80": {
+        "animation": "aim_left22_down80",
+        "loop": true
+      },
+      "dragon.aim_left22_up30": {
+        "animation": "aim_left22_up30",
+        "loop": true
+      },
+      "dragon.aim_left22_up5": {
+        "animation": "aim_left22_up5",
+        "loop": true
+      },
+      "dragon.aim_left45_down105": {
+        "animation": "aim_left45_down105",
+        "loop": true
+      },
+      "dragon.aim_left45_down20": {
+        "animation": "aim_left45_down20",
+        "loop": true
+      },
+      "dragon.aim_left45_down55": {
+        "animation": "aim_left45_down55",
+        "loop": true
+      },
+      "dragon.aim_left45_down80": {
+        "animation": "aim_left45_down80",
+        "loop": true
+      },
+      "dragon.aim_left45_up30": {
+        "animation": "aim_left45_up30",
+        "loop": true
+      },
+      "dragon.aim_left45_up5": {
+        "animation": "aim_left45_up5",
+        "loop": true
+      },
+      "dragon.aim_left70_down105": {
+        "animation": "aim_left70_down105",
+        "loop": true
+      },
+      "dragon.aim_left70_down20": {
+        "animation": "aim_left70_down20",
+        "loop": true
+      },
+      "dragon.aim_left70_down55": {
+        "animation": "aim_left70_down55",
+        "loop": true
+      },
+      "dragon.aim_left70_down80": {
+        "animation": "aim_left70_down80",
+        "loop": true
+      },
+      "dragon.aim_left70_up30": {
+        "animation": "aim_left70_up30",
+        "loop": true
+      },
+      "dragon.aim_left70_up5": {
+        "animation": "aim_left70_up5",
+        "loop": true
+      },
+      "dragon.aim_right22_down105": {
+        "animation": "aim_right22_down105",
+        "loop": true
+      },
+      "dragon.aim_right22_down20": {
+        "animation": "aim_right22_down20",
+        "loop": true
+      },
+      "dragon.aim_right22_down55": {
+        "animation": "aim_right22_down55",
+        "loop": true
+      },
+      "dragon.aim_right22_down80": {
+        "animation": "aim_right22_down80",
+        "loop": true
+      },
+      "dragon.aim_right22_up30": {
+        "animation": "aim_right22_up30",
+        "loop": true
+      },
+      "dragon.aim_right22_up5": {
+        "animation": "aim_right22_up5",
+        "loop": true
+      },
+      "dragon.aim_right45_down105": {
+        "animation": "aim_right45_down105",
+        "loop": true
+      },
+      "dragon.aim_right45_down20": {
+        "animation": "aim_right45_down20",
+        "loop": true
+      },
+      "dragon.aim_right45_down55": {
+        "animation": "aim_right45_down55",
+        "loop": true
+      },
+      "dragon.aim_right45_down80": {
+        "animation": "aim_right45_down80",
+        "loop": true
+      },
+      "dragon.aim_right45_up30": {
+        "animation": "aim_right45_up30",
+        "loop": true
+      },
+      "dragon.aim_right45_up5": {
+        "animation": "aim_right45_up5",
+        "loop": true
+      },
+      "dragon.aim_right70_down105": {
+        "animation": "aim_right70_down105",
+        "loop": true
+      },
+      "dragon.aim_right70_down20": {
+        "animation": "aim_right70_down20",
+        "loop": true
+      },
+      "dragon.aim_right70_down55": {
+        "animation": "aim_right70_down55",
+        "loop": true
+      },
+      "dragon.aim_right70_down80": {
+        "animation": "aim_right70_down80",
+        "loop": true
+      },
+      "dragon.aim_right70_up30": {
+        "animation": "aim_right70_up30",
+        "loop": true
+      },
+      "dragon.aim_right70_up5": {
+        "animation": "aim_right70_up5",
+        "loop": true
+      },
+      "dragon.aim_up30": {
+        "animation": "aim_up30",
+        "loop": true
+      },
+      "dragon.aim_up5": {
+        "animation": "aim_up5",
+        "loop": true
+      },
+      "dragon.burn_beat": {
+        "animation": "burn_beat",
+        "loop": true
+      },
+      "dragon.burn_beat_left": {
+        "animation": "burn_beat_left",
+        "loop": true
+      },
+      "dragon.burn_beat_right": {
+        "animation": "burn_beat_right",
+        "loop": true
+      },
+      "dragon.burn_breath": {
+        "animation": "burn_breath",
+        "loop": true
+      },
+      "dragon.burn_breath_in.once": {
+        "animation": "burn_breath_in",
+        "loop": false
+      },
+      "dragon.burn_breath_out.once": {
+        "animation": "burn_breath_out",
+        "loop": false
+      },
+      "dragon.burn_dive": {
+        "animation": "burn_dive",
+        "loop": true
+      },
+      "dragon.burn_dive_left": {
+        "animation": "burn_dive_left",
+        "loop": true
+      },
+      "dragon.burn_dive_right": {
+        "animation": "burn_dive_right",
+        "loop": true
+      },
+      "dragon.burn_drive": {
+        "animation": "burn_drive",
+        "loop": true
+      },
+      "dragon.burn_drive_left": {
+        "animation": "burn_drive_left",
+        "loop": true
+      },
+      "dragon.burn_drive_right": {
+        "animation": "burn_drive_right",
+        "loop": true
+      },
+      "dragon.burn_glide": {
+        "animation": "burn_glide",
+        "loop": true
+      },
+      "dragon.burn_glide_left": {
+        "animation": "burn_glide_left",
+        "loop": true
+      },
+      "dragon.burn_glide_right": {
+        "animation": "burn_glide_right",
+        "loop": true
+      },
+      "dragon.burn_hover": {
+        "animation": "burn_hover",
+        "loop": true
+      },
+      "dragon.burn_hover_left": {
+        "animation": "burn_hover_left",
+        "loop": true
+      },
+      "dragon.burn_hover_right": {
+        "animation": "burn_hover_right",
+        "loop": true
+      },
+      "dragon.burn_breath_held.once": {
+        "from": "dragon.burn_breath_in.once",
+        "trim": [
+          0,
+          0.28333
+        ],
+        "speed": 0.177083,
+        "loop": false
+      },
+      "dragon.burn_breath_go.once": {
+        "from": "dragon.burn_breath_in.once",
+        "trim": [
+          0.28333,
+          6
+        ],
+        "loop": false
+      },
+      "dragon.burn_breath_still.once": {
+        "from": "dragon.burn_breath_held.once",
+        "trim": [
+          1.58333,
+          1.6
+        ],
+        "loop": false
+      },
+      "dragon.burn_breath_full": {
+        "from": "dragon.burn_breath",
+        "blend": {
+          "with": "dragon.burn_breath_still.once",
+          "weight": 0.7
+        },
+        "loop": true
+      }
+    }
+  },
+  {
+    "tool": "animcook",
+    "op": "clips",
+    "skeleton": "dragon",
+    "gltf": "../models/sized/dragon-stand-fire-clips.glb",
+    "comment": "Written by art/dragon/game.py from models/dragon-flight.json; don't edit by hand.",
+    "tolerance": {
+      "rotation": 0.0003
+    },
+    "clips": {
+      "dragon.aim_stand_down105": {
+        "animation": "aim_stand_down105",
+        "loop": true
+      },
+      "dragon.aim_stand_down20": {
+        "animation": "aim_stand_down20",
+        "loop": true
+      },
+      "dragon.aim_stand_down55": {
+        "animation": "aim_stand_down55",
+        "loop": true
+      },
+      "dragon.aim_stand_down80": {
+        "animation": "aim_stand_down80",
+        "loop": true
+      },
+      "dragon.aim_stand_left22_down105": {
+        "animation": "aim_stand_left22_down105",
+        "loop": true
+      },
+      "dragon.aim_stand_left22_down20": {
+        "animation": "aim_stand_left22_down20",
+        "loop": true
+      },
+      "dragon.aim_stand_left22_down55": {
+        "animation": "aim_stand_left22_down55",
+        "loop": true
+      },
+      "dragon.aim_stand_left22_down80": {
+        "animation": "aim_stand_left22_down80",
+        "loop": true
+      },
+      "dragon.aim_stand_left22_up30": {
+        "animation": "aim_stand_left22_up30",
+        "loop": true
+      },
+      "dragon.aim_stand_left22_up5": {
+        "animation": "aim_stand_left22_up5",
+        "loop": true
+      },
+      "dragon.aim_stand_left45_down105": {
+        "animation": "aim_stand_left45_down105",
+        "loop": true
+      },
+      "dragon.aim_stand_left45_down20": {
+        "animation": "aim_stand_left45_down20",
+        "loop": true
+      },
+      "dragon.aim_stand_left45_down55": {
+        "animation": "aim_stand_left45_down55",
+        "loop": true
+      },
+      "dragon.aim_stand_left45_down80": {
+        "animation": "aim_stand_left45_down80",
+        "loop": true
+      },
+      "dragon.aim_stand_left45_up30": {
+        "animation": "aim_stand_left45_up30",
+        "loop": true
+      },
+      "dragon.aim_stand_left45_up5": {
+        "animation": "aim_stand_left45_up5",
+        "loop": true
+      },
+      "dragon.aim_stand_left70_down105": {
+        "animation": "aim_stand_left70_down105",
+        "loop": true
+      },
+      "dragon.aim_stand_left70_down20": {
+        "animation": "aim_stand_left70_down20",
+        "loop": true
+      },
+      "dragon.aim_stand_left70_down55": {
+        "animation": "aim_stand_left70_down55",
+        "loop": true
+      },
+      "dragon.aim_stand_left70_down80": {
+        "animation": "aim_stand_left70_down80",
+        "loop": true
+      },
+      "dragon.aim_stand_left70_up30": {
+        "animation": "aim_stand_left70_up30",
+        "loop": true
+      },
+      "dragon.aim_stand_left70_up5": {
+        "animation": "aim_stand_left70_up5",
+        "loop": true
+      },
+      "dragon.aim_stand_right22_down105": {
+        "animation": "aim_stand_right22_down105",
+        "loop": true
+      },
+      "dragon.aim_stand_right22_down20": {
+        "animation": "aim_stand_right22_down20",
+        "loop": true
+      },
+      "dragon.aim_stand_right22_down55": {
+        "animation": "aim_stand_right22_down55",
+        "loop": true
+      },
+      "dragon.aim_stand_right22_down80": {
+        "animation": "aim_stand_right22_down80",
+        "loop": true
+      },
+      "dragon.aim_stand_right22_up30": {
+        "animation": "aim_stand_right22_up30",
+        "loop": true
+      },
+      "dragon.aim_stand_right22_up5": {
+        "animation": "aim_stand_right22_up5",
+        "loop": true
+      },
+      "dragon.aim_stand_right45_down105": {
+        "animation": "aim_stand_right45_down105",
+        "loop": true
+      },
+      "dragon.aim_stand_right45_down20": {
+        "animation": "aim_stand_right45_down20",
+        "loop": true
+      },
+      "dragon.aim_stand_right45_down55": {
+        "animation": "aim_stand_right45_down55",
+        "loop": true
+      },
+      "dragon.aim_stand_right45_down80": {
+        "animation": "aim_stand_right45_down80",
+        "loop": true
+      },
+      "dragon.aim_stand_right45_up30": {
+        "animation": "aim_stand_right45_up30",
+        "loop": true
+      },
+      "dragon.aim_stand_right45_up5": {
+        "animation": "aim_stand_right45_up5",
+        "loop": true
+      },
+      "dragon.aim_stand_right70_down105": {
+        "animation": "aim_stand_right70_down105",
+        "loop": true
+      },
+      "dragon.aim_stand_right70_down20": {
+        "animation": "aim_stand_right70_down20",
+        "loop": true
+      },
+      "dragon.aim_stand_right70_down55": {
+        "animation": "aim_stand_right70_down55",
+        "loop": true
+      },
+      "dragon.aim_stand_right70_down80": {
+        "animation": "aim_stand_right70_down80",
+        "loop": true
+      },
+      "dragon.aim_stand_right70_up30": {
+        "animation": "aim_stand_right70_up30",
+        "loop": true
+      },
+      "dragon.aim_stand_right70_up5": {
+        "animation": "aim_stand_right70_up5",
+        "loop": true
+      },
+      "dragon.aim_stand_up30": {
+        "animation": "aim_stand_up30",
+        "loop": true
+      },
+      "dragon.aim_stand_up5": {
+        "animation": "aim_stand_up5",
+        "loop": true
+      },
+      "dragon.aim_walk_down105": {
+        "animation": "aim_walk_down105",
+        "loop": true
+      },
+      "dragon.aim_walk_down20": {
+        "animation": "aim_walk_down20",
+        "loop": true
+      },
+      "dragon.aim_walk_down55": {
+        "animation": "aim_walk_down55",
+        "loop": true
+      },
+      "dragon.aim_walk_down80": {
+        "animation": "aim_walk_down80",
+        "loop": true
+      },
+      "dragon.aim_walk_left22_down105": {
+        "animation": "aim_walk_left22_down105",
+        "loop": true
+      },
+      "dragon.aim_walk_left22_down20": {
+        "animation": "aim_walk_left22_down20",
+        "loop": true
+      },
+      "dragon.aim_walk_left22_down55": {
+        "animation": "aim_walk_left22_down55",
+        "loop": true
+      },
+      "dragon.aim_walk_left22_down80": {
+        "animation": "aim_walk_left22_down80",
+        "loop": true
+      },
+      "dragon.aim_walk_left22_up30": {
+        "animation": "aim_walk_left22_up30",
+        "loop": true
+      },
+      "dragon.aim_walk_left22_up5": {
+        "animation": "aim_walk_left22_up5",
+        "loop": true
+      },
+      "dragon.aim_walk_left45_down105": {
+        "animation": "aim_walk_left45_down105",
+        "loop": true
+      },
+      "dragon.aim_walk_left45_down20": {
+        "animation": "aim_walk_left45_down20",
+        "loop": true
+      },
+      "dragon.aim_walk_left45_down55": {
+        "animation": "aim_walk_left45_down55",
+        "loop": true
+      },
+      "dragon.aim_walk_left45_down80": {
+        "animation": "aim_walk_left45_down80",
+        "loop": true
+      },
+      "dragon.aim_walk_left45_up30": {
+        "animation": "aim_walk_left45_up30",
+        "loop": true
+      },
+      "dragon.aim_walk_left45_up5": {
+        "animation": "aim_walk_left45_up5",
+        "loop": true
+      },
+      "dragon.aim_walk_left70_down105": {
+        "animation": "aim_walk_left70_down105",
+        "loop": true
+      },
+      "dragon.aim_walk_left70_down20": {
+        "animation": "aim_walk_left70_down20",
+        "loop": true
+      },
+      "dragon.aim_walk_left70_down55": {
+        "animation": "aim_walk_left70_down55",
+        "loop": true
+      },
+      "dragon.aim_walk_left70_down80": {
+        "animation": "aim_walk_left70_down80",
+        "loop": true
+      },
+      "dragon.aim_walk_left70_up30": {
+        "animation": "aim_walk_left70_up30",
+        "loop": true
+      },
+      "dragon.aim_walk_left70_up5": {
+        "animation": "aim_walk_left70_up5",
+        "loop": true
+      },
+      "dragon.aim_walk_right22_down105": {
+        "animation": "aim_walk_right22_down105",
+        "loop": true
+      },
+      "dragon.aim_walk_right22_down20": {
+        "animation": "aim_walk_right22_down20",
+        "loop": true
+      },
+      "dragon.aim_walk_right22_down55": {
+        "animation": "aim_walk_right22_down55",
+        "loop": true
+      },
+      "dragon.aim_walk_right22_down80": {
+        "animation": "aim_walk_right22_down80",
+        "loop": true
+      },
+      "dragon.aim_walk_right22_up30": {
+        "animation": "aim_walk_right22_up30",
+        "loop": true
+      },
+      "dragon.aim_walk_right22_up5": {
+        "animation": "aim_walk_right22_up5",
+        "loop": true
+      },
+      "dragon.aim_walk_right45_down105": {
+        "animation": "aim_walk_right45_down105",
+        "loop": true
+      },
+      "dragon.aim_walk_right45_down20": {
+        "animation": "aim_walk_right45_down20",
+        "loop": true
+      },
+      "dragon.aim_walk_right45_down55": {
+        "animation": "aim_walk_right45_down55",
+        "loop": true
+      },
+      "dragon.aim_walk_right45_down80": {
+        "animation": "aim_walk_right45_down80",
+        "loop": true
+      },
+      "dragon.aim_walk_right45_up30": {
+        "animation": "aim_walk_right45_up30",
+        "loop": true
+      },
+      "dragon.aim_walk_right45_up5": {
+        "animation": "aim_walk_right45_up5",
+        "loop": true
+      },
+      "dragon.aim_walk_right70_down105": {
+        "animation": "aim_walk_right70_down105",
+        "loop": true
+      },
+      "dragon.aim_walk_right70_down20": {
+        "animation": "aim_walk_right70_down20",
+        "loop": true
+      },
+      "dragon.aim_walk_right70_down55": {
+        "animation": "aim_walk_right70_down55",
+        "loop": true
+      },
+      "dragon.aim_walk_right70_down80": {
+        "animation": "aim_walk_right70_down80",
+        "loop": true
+      },
+      "dragon.aim_walk_right70_up30": {
+        "animation": "aim_walk_right70_up30",
+        "loop": true
+      },
+      "dragon.aim_walk_right70_up5": {
+        "animation": "aim_walk_right70_up5",
+        "loop": true
+      },
+      "dragon.aim_walk_up30": {
+        "animation": "aim_walk_up30",
+        "loop": true
+      },
+      "dragon.aim_walk_up5": {
+        "animation": "aim_walk_up5",
+        "loop": true
+      },
+      "dragon.bow_land.once": {
+        "animation": "bow_land",
+        "loop": false
+      },
+      "dragon.bow_land_beat.once": {
+        "animation": "bow_land_beat",
+        "loop": false
+      },
+      "dragon.bow_lie_in.once": {
+        "animation": "bow_lie_in",
+        "loop": false
+      },
+      "dragon.bow_lie_out.once": {
+        "animation": "bow_lie_out",
+        "loop": false
+      },
+      "dragon.bow_ride_take_off.once": {
+        "animation": "bow_ride_take_off",
+        "loop": false
+      },
+      "dragon.bow_stand": {
+        "animation": "bow_stand",
+        "loop": true
+      },
+      "dragon.bow_step_left.once": {
+        "animation": "bow_step_left",
+        "loop": false
+      },
+      "dragon.bow_step_right.once": {
+        "animation": "bow_step_right",
+        "loop": false
+      },
+      "dragon.bow_turn_left_in.once": {
+        "animation": "bow_turn_left_in",
+        "loop": false
+      },
+      "dragon.bow_turn_left_out.once": {
+        "animation": "bow_turn_left_out",
+        "loop": false
+      },
+      "dragon.bow_turn_right_in.once": {
+        "animation": "bow_turn_right_in",
+        "loop": false
+      },
+      "dragon.bow_turn_right_out.once": {
+        "animation": "bow_turn_right_out",
+        "loop": false
+      },
+      "dragon.bow_walk": {
+        "animation": "bow_walk",
+        "loop": true
+      },
+      "dragon.bow_walk_in.once": {
+        "animation": "bow_walk_in",
+        "loop": false
+      },
+      "dragon.bow_walk_out.once": {
+        "animation": "bow_walk_out",
+        "loop": false
+      },
+      "dragon.burn_stand": {
+        "animation": "burn_stand",
+        "loop": true
+      },
+      "dragon.burn_step_left.once": {
+        "animation": "burn_step_left",
+        "loop": false,
+        "events": [
+          {
+            "at": 1.266,
+            "sound": "1ca5634c-a8f2-57f9-b308-2f3c5e942fdd",
+            "slot": "FootL",
+            "volumeHint": "Pet",
+            "comment": "dragon-step"
+          },
+          {
+            "at": 1.808,
+            "sound": "463de5d4-f933-562e-94c3-3f6812cd23a2",
+            "slot": "FootRL",
+            "volumeHint": "Pet",
+            "comment": "dragon-hand"
+          },
+          {
+            "at": 2.316,
+            "sound": "1ca5634c-a8f2-57f9-b308-2f3c5e942fdd",
+            "slot": "FootR",
+            "volumeHint": "Pet",
+            "comment": "dragon-step"
+          },
+          {
+            "at": 2.868,
+            "sound": "463de5d4-f933-562e-94c3-3f6812cd23a2",
+            "slot": "FootRR",
+            "volumeHint": "Pet",
+            "comment": "dragon-hand"
+          }
+        ]
+      },
+      "dragon.burn_step_right.once": {
+        "animation": "burn_step_right",
+        "loop": false,
+        "events": [
+          {
+            "at": 1.266,
+            "sound": "1ca5634c-a8f2-57f9-b308-2f3c5e942fdd",
+            "slot": "FootL",
+            "volumeHint": "Pet",
+            "comment": "dragon-step"
+          },
+          {
+            "at": 1.808,
+            "sound": "463de5d4-f933-562e-94c3-3f6812cd23a2",
+            "slot": "FootRL",
+            "volumeHint": "Pet",
+            "comment": "dragon-hand"
+          },
+          {
+            "at": 2.316,
+            "sound": "1ca5634c-a8f2-57f9-b308-2f3c5e942fdd",
+            "slot": "FootR",
+            "volumeHint": "Pet",
+            "comment": "dragon-step"
+          },
+          {
+            "at": 2.868,
+            "sound": "463de5d4-f933-562e-94c3-3f6812cd23a2",
+            "slot": "FootRR",
+            "volumeHint": "Pet",
+            "comment": "dragon-hand"
+          }
+        ]
+      },
+      "dragon.burn_walk_out.once": {
+        "animation": "burn_walk_out",
+        "loop": false,
+        "events": [
+          {
+            "at": 0.005,
+            "sound": "1ca5634c-a8f2-57f9-b308-2f3c5e942fdd",
+            "slot": "FootL",
+            "volumeHint": "Pet",
+            "comment": "dragon-step"
+          },
+          {
+            "at": 0.518,
+            "sound": "463de5d4-f933-562e-94c3-3f6812cd23a2",
+            "slot": "FootRL",
+            "volumeHint": "Pet",
+            "comment": "dragon-hand"
+          },
+          {
+            "at": 1.016,
+            "sound": "1ca5634c-a8f2-57f9-b308-2f3c5e942fdd",
+            "slot": "FootR",
+            "volumeHint": "Pet",
+            "comment": "dragon-step"
+          },
+          {
+            "at": 1.558,
+            "sound": "463de5d4-f933-562e-94c3-3f6812cd23a2",
+            "slot": "FootRR",
+            "volumeHint": "Pet",
+            "comment": "dragon-hand"
+          },
+          {
+            "at": 2.066,
+            "sound": "1ca5634c-a8f2-57f9-b308-2f3c5e942fdd",
+            "slot": "FootL",
+            "volumeHint": "Pet",
+            "comment": "dragon-step"
+          },
+          {
+            "at": 2.608,
+            "sound": "463de5d4-f933-562e-94c3-3f6812cd23a2",
+            "slot": "FootRL",
+            "volumeHint": "Pet",
+            "comment": "dragon-hand"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "tool": "animcook",
+    "op": "clips",
+    "skeleton": "dragon",
+    "gltf": "../models/sized/dragon-fight-clips.glb",
+    "comment": "Written by art/dragon/game.py from models/dragon-flight.json; don't edit by hand.",
+    "tolerance": {
+      "rotation": 0.0003
+    },
+    "clips": {
+      "dragon.belly_fire.once": {
+        "animation": "belly_fire",
+        "loop": false,
+        "events": [
+          {
+            "at": 2.77,
+            "sound": "f42c8e8d-d109-56a5-b57a-5ad6fb443c90",
+            "slot": "Chest",
+            "volumeHint": "Pet",
+            "comment": "dragon-sinks"
+          },
+          {
+            "at": 3.028,
+            "sound": "463de5d4-f933-562e-94c3-3f6812cd23a2",
+            "slot": "FootRL",
+            "volumeHint": "Pet",
+            "comment": "dragon-hand"
+          },
+          {
+            "at": 3.068,
+            "sound": "463de5d4-f933-562e-94c3-3f6812cd23a2",
+            "slot": "FootRR",
+            "volumeHint": "Pet",
+            "comment": "dragon-hand"
+          }
+        ]
+      },
+      "dragon.bite_left.once": {
+        "animation": "bite_left",
+        "loop": false,
+        "events": [
+          {
+            "at": 0.605,
+            "sound": "c9634576-70dd-5a80-874d-8591e44def4d",
+            "slot": "Generic01",
+            "volumeHint": "Pet",
+            "comment": "dragon-jaws"
+          },
+          {
+            "at": 0.68,
+            "sound": "6ef7e628-5b37-5fb2-9c3a-dc3293c1bb64",
+            "slot": "Generic01",
+            "volumeHint": "Pet",
+            "comment": "dragon-teeth"
+          }
+        ]
+      },
+      "dragon.bite_right.once": {
+        "animation": "bite_right",
+        "loop": false,
+        "events": [
+          {
+            "at": 0.605,
+            "sound": "c9634576-70dd-5a80-874d-8591e44def4d",
+            "slot": "Generic01",
+            "volumeHint": "Pet",
+            "comment": "dragon-jaws"
+          },
+          {
+            "at": 0.68,
+            "sound": "6ef7e628-5b37-5fb2-9c3a-dc3293c1bb64",
+            "slot": "Generic01",
+            "volumeHint": "Pet",
+            "comment": "dragon-teeth"
+          }
+        ]
+      },
+      "dragon.chokes.once": {
+        "animation": "chokes",
+        "loop": false,
+        "events": [
+          {
+            "at": 0.17,
+            "sound": "a051847c-a997-5bdc-9e6d-96caf3392fe2",
+            "slot": "Head",
+            "volumeHint": "Pet",
+            "comment": "dragon-coughs"
+          },
+          {
+            "at": 0.608,
+            "sound": "463de5d4-f933-562e-94c3-3f6812cd23a2",
+            "slot": "FootRL",
+            "volumeHint": "Pet",
+            "comment": "dragon-hand"
+          },
+          {
+            "at": 0.948,
+            "sound": "463de5d4-f933-562e-94c3-3f6812cd23a2",
+            "slot": "FootRR",
+            "volumeHint": "Pet",
+            "comment": "dragon-hand"
+          },
+          {
+            "at": 2.728,
+            "sound": "463de5d4-f933-562e-94c3-3f6812cd23a2",
+            "slot": "FootRL",
+            "volumeHint": "Pet",
+            "comment": "dragon-hand"
+          },
+          {
+            "at": 3.008,
+            "sound": "463de5d4-f933-562e-94c3-3f6812cd23a2",
+            "slot": "FootRR",
+            "volumeHint": "Pet",
+            "comment": "dragon-hand"
+          }
+        ]
+      },
+      "dragon.claw_left.once": {
+        "animation": "claw_left",
+        "loop": false,
+        "events": [
+          {
+            "at": 0.658,
+            "sound": "463de5d4-f933-562e-94c3-3f6812cd23a2",
+            "slot": "FootRL",
+            "volumeHint": "Pet",
+            "comment": "dragon-hand"
+          },
+          {
+            "at": 1.168,
+            "sound": "463de5d4-f933-562e-94c3-3f6812cd23a2",
+            "slot": "FootRL",
+            "volumeHint": "Pet",
+            "comment": "dragon-hand"
+          }
+        ]
+      },
+      "dragon.claw_right.once": {
+        "animation": "claw_right",
+        "loop": false,
+        "events": [
+          {
+            "at": 0.658,
+            "sound": "463de5d4-f933-562e-94c3-3f6812cd23a2",
+            "slot": "FootRR",
+            "volumeHint": "Pet",
+            "comment": "dragon-hand"
+          },
+          {
+            "at": 1.168,
+            "sound": "463de5d4-f933-562e-94c3-3f6812cd23a2",
+            "slot": "FootRR",
+            "volumeHint": "Pet",
+            "comment": "dragon-hand"
+          }
+        ]
+      },
+      "dragon.gust.once": {
+        "animation": "gust",
+        "loop": false,
+        "events": [
+          {
+            "at": 0.79,
+            "sound": "389d34b7-9c57-5c1e-afbb-2804f721e9c7",
+            "slot": "Chest",
+            "volumeHint": "Pet",
+            "comment": "dragon-gust"
+          },
+          {
+            "at": 1.38,
+            "sound": "8c644545-6128-5247-8158-8339e0ebf829",
+            "slot": "HandPalmL",
+            "volumeHint": "Pet",
+            "comment": "dragon-lays"
+          },
+          {
+            "at": 1.41,
+            "sound": "8c644545-6128-5247-8158-8339e0ebf829",
+            "slot": "HandPalmR",
+            "volumeHint": "Pet",
+            "comment": "dragon-lays"
+          },
+          {
+            "at": 2.108,
+            "sound": "463de5d4-f933-562e-94c3-3f6812cd23a2",
+            "slot": "FootRL",
+            "volumeHint": "Pet",
+            "comment": "dragon-hand"
+          },
+          {
+            "at": 2.168,
+            "sound": "463de5d4-f933-562e-94c3-3f6812cd23a2",
+            "slot": "FootRR",
+            "volumeHint": "Pet",
+            "comment": "dragon-hand"
+          }
+        ]
+      },
+      "dragon.kick_left.once": {
+        "animation": "kick_left",
+        "loop": false,
+        "events": [
+          {
+            "at": 0.826,
+            "sound": "1ca5634c-a8f2-57f9-b308-2f3c5e942fdd",
+            "slot": "FootL",
+            "volumeHint": "Pet",
+            "comment": "dragon-step"
+          }
+        ]
+      },
+      "dragon.kick_right.once": {
+        "animation": "kick_right",
+        "loop": false,
+        "events": [
+          {
+            "at": 0.826,
+            "sound": "1ca5634c-a8f2-57f9-b308-2f3c5e942fdd",
+            "slot": "FootR",
+            "volumeHint": "Pet",
+            "comment": "dragon-step"
+          }
+        ]
+      },
+      "dragon.line_breath.once": {
+        "animation": "line_breath",
+        "loop": false,
+        "events": [
+          {
+            "at": 0.588,
+            "sound": "463de5d4-f933-562e-94c3-3f6812cd23a2",
+            "slot": "FootRL",
+            "volumeHint": "Pet",
+            "comment": "dragon-hand"
+          },
+          {
+            "at": 2.226,
+            "sound": "1ca5634c-a8f2-57f9-b308-2f3c5e942fdd",
+            "slot": "FootR",
+            "volumeHint": "Pet",
+            "comment": "dragon-step"
+          },
+          {
+            "at": 3.766,
+            "sound": "1ca5634c-a8f2-57f9-b308-2f3c5e942fdd",
+            "slot": "FootR",
+            "volumeHint": "Pet",
+            "comment": "dragon-step"
+          },
+          {
+            "at": 3.948,
+            "sound": "463de5d4-f933-562e-94c3-3f6812cd23a2",
+            "slot": "FootRL",
+            "volumeHint": "Pet",
+            "comment": "dragon-hand"
+          }
+        ]
+      },
+      "dragon.pounce_off.once": {
+        "animation": "pounce_off",
+        "loop": false
+      },
+      "dragon.slam.once": {
+        "animation": "slam",
+        "loop": false,
+        "events": [
+          {
+            "at": 1.72,
+            "sound": "f42c8e8d-d109-56a5-b57a-5ad6fb443c90",
+            "slot": "Chest",
+            "volumeHint": "Pet",
+            "comment": "dragon-sinks"
+          },
+          {
+            "at": 1.98,
+            "sound": "b119a29e-5ac8-5d71-bd21-4c284331ed5f",
+            "slot": "Chest",
+            "volumeHint": "Pet",
+            "comment": "dragon-slam"
+          },
+          {
+            "at": 1.988,
+            "sound": "463de5d4-f933-562e-94c3-3f6812cd23a2",
+            "slot": "FootRL",
+            "volumeHint": "Pet",
+            "comment": "dragon-hand"
+          },
+          {
+            "at": 1.988,
+            "sound": "463de5d4-f933-562e-94c3-3f6812cd23a2",
+            "slot": "FootRR",
+            "volumeHint": "Pet",
+            "comment": "dragon-hand"
+          }
+        ]
+      },
+      "dragon.slam_again.once": {
+        "animation": "slam_again",
+        "loop": false,
+        "events": [
+          {
+            "at": 0.94,
+            "sound": "f42c8e8d-d109-56a5-b57a-5ad6fb443c90",
+            "slot": "Chest",
+            "volumeHint": "Pet",
+            "comment": "dragon-sinks"
+          },
+          {
+            "at": 1.2,
+            "sound": "b119a29e-5ac8-5d71-bd21-4c284331ed5f",
+            "slot": "Chest",
+            "volumeHint": "Pet",
+            "comment": "dragon-slam"
+          },
+          {
+            "at": 1.208,
+            "sound": "463de5d4-f933-562e-94c3-3f6812cd23a2",
+            "slot": "FootRL",
+            "volumeHint": "Pet",
+            "comment": "dragon-hand"
+          },
+          {
+            "at": 1.208,
+            "sound": "463de5d4-f933-562e-94c3-3f6812cd23a2",
+            "slot": "FootRR",
+            "volumeHint": "Pet",
+            "comment": "dragon-hand"
+          }
+        ]
+      },
+      "dragon.slam_tired.once": {
+        "animation": "slam_tired",
+        "loop": false,
+        "events": [
+          {
+            "at": 0.368,
+            "sound": "463de5d4-f933-562e-94c3-3f6812cd23a2",
+            "slot": "FootRL",
+            "volumeHint": "Pet",
+            "comment": "dragon-hand"
+          },
+          {
+            "at": 0.788,
+            "sound": "463de5d4-f933-562e-94c3-3f6812cd23a2",
+            "slot": "FootRR",
+            "volumeHint": "Pet",
+            "comment": "dragon-hand"
+          },
+          {
+            "at": 2.888,
+            "sound": "463de5d4-f933-562e-94c3-3f6812cd23a2",
+            "slot": "FootRL",
+            "volumeHint": "Pet",
+            "comment": "dragon-hand"
+          },
+          {
+            "at": 3.228,
+            "sound": "463de5d4-f933-562e-94c3-3f6812cd23a2",
+            "slot": "FootRR",
+            "volumeHint": "Pet",
+            "comment": "dragon-hand"
+          }
+        ]
+      },
+      "dragon.snap_up.once": {
+        "animation": "snap_up",
+        "loop": false,
+        "events": [
+          {
+            "at": 0.845,
+            "sound": "c9634576-70dd-5a80-874d-8591e44def4d",
+            "slot": "Generic01",
+            "volumeHint": "Pet",
+            "comment": "dragon-jaws"
+          },
+          {
+            "at": 0.92,
+            "sound": "6ef7e628-5b37-5fb2-9c3a-dc3293c1bb64",
+            "slot": "Generic01",
+            "volumeHint": "Pet",
+            "comment": "dragon-teeth"
+          },
+          {
+            "at": 1.22,
+            "sound": "f42c8e8d-d109-56a5-b57a-5ad6fb443c90",
+            "slot": "Chest",
+            "volumeHint": "Pet",
+            "comment": "dragon-sinks"
+          },
+          {
+            "at": 1.518,
+            "sound": "463de5d4-f933-562e-94c3-3f6812cd23a2",
+            "slot": "FootRL",
+            "volumeHint": "Pet",
+            "comment": "dragon-hand"
+          },
+          {
+            "at": 1.548,
+            "sound": "463de5d4-f933-562e-94c3-3f6812cd23a2",
+            "slot": "FootRR",
+            "volumeHint": "Pet",
+            "comment": "dragon-hand"
+          }
+        ]
+      },
+      "dragon.spit.once": {
+        "animation": "spit",
+        "loop": false,
+        "events": [
+          {
+            "at": 0.7,
+            "sound": "9c973574-a2ab-5e15-8605-c001e6bbe7fe",
+            "slot": "Generic01",
+            "volumeHint": "Pet",
+            "comment": "dragon-spits"
+          }
+        ]
+      },
+      "dragon.spit_up.once": {
+        "animation": "spit_up",
+        "loop": false,
+        "events": [
+          {
+            "at": 0.8,
+            "sound": "9c973574-a2ab-5e15-8605-c001e6bbe7fe",
+            "slot": "Generic01",
+            "volumeHint": "Pet",
+            "comment": "dragon-spits"
+          },
+          {
+            "at": 1.2,
+            "sound": "9c973574-a2ab-5e15-8605-c001e6bbe7fe",
+            "slot": "Generic01",
+            "volumeHint": "Pet",
+            "comment": "dragon-spits"
+          },
+          {
+            "at": 1.6,
+            "sound": "9c973574-a2ab-5e15-8605-c001e6bbe7fe",
+            "slot": "Generic01",
+            "volumeHint": "Pet",
+            "comment": "dragon-spits"
+          }
+        ]
+      },
+      "dragon.swipe_both.once": {
+        "animation": "swipe_both",
+        "loop": false,
+        "events": [
+          {
+            "at": 0.58,
+            "sound": "1166f5c4-fa43-520a-8adf-cbde3ad47c50",
+            "slot": "HandPalmL",
+            "volumeHint": "Pet",
+            "comment": "dragon-swing"
+          },
+          {
+            "at": 0.62,
+            "sound": "1166f5c4-fa43-520a-8adf-cbde3ad47c50",
+            "slot": "HandPalmR",
+            "volumeHint": "Pet",
+            "comment": "dragon-swing"
+          },
+          {
+            "at": 0.86,
+            "sound": "f42c8e8d-d109-56a5-b57a-5ad6fb443c90",
+            "slot": "Chest",
+            "volumeHint": "Pet",
+            "comment": "dragon-sinks"
+          },
+          {
+            "at": 1.5,
+            "sound": "8c644545-6128-5247-8158-8339e0ebf829",
+            "slot": "HandPalmL",
+            "volumeHint": "Pet",
+            "comment": "dragon-lays"
+          },
+          {
+            "at": 1.53,
+            "sound": "8c644545-6128-5247-8158-8339e0ebf829",
+            "slot": "HandPalmR",
+            "volumeHint": "Pet",
+            "comment": "dragon-lays"
+          },
+          {
+            "at": 2.128,
+            "sound": "463de5d4-f933-562e-94c3-3f6812cd23a2",
+            "slot": "FootRL",
+            "volumeHint": "Pet",
+            "comment": "dragon-hand"
+          },
+          {
+            "at": 2.268,
+            "sound": "463de5d4-f933-562e-94c3-3f6812cd23a2",
+            "slot": "FootRR",
+            "volumeHint": "Pet",
+            "comment": "dragon-hand"
+          }
+        ]
+      },
+      "dragon.swipe_left.once": {
+        "animation": "swipe_left",
+        "loop": false,
+        "events": [
+          {
+            "at": 0.36,
+            "sound": "1166f5c4-fa43-520a-8adf-cbde3ad47c50",
+            "slot": "HandPalmL",
+            "volumeHint": "Pet",
+            "comment": "dragon-swing"
+          },
+          {
+            "at": 1.006,
+            "sound": "1ca5634c-a8f2-57f9-b308-2f3c5e942fdd",
+            "slot": "FootR",
+            "volumeHint": "Pet",
+            "comment": "dragon-step"
+          },
+          {
+            "at": 1.34,
+            "sound": "8c644545-6128-5247-8158-8339e0ebf829",
+            "slot": "HandPalmL",
+            "volumeHint": "Pet",
+            "comment": "dragon-lays"
+          },
+          {
+            "at": 1.386,
+            "sound": "1ca5634c-a8f2-57f9-b308-2f3c5e942fdd",
+            "slot": "FootL",
+            "volumeHint": "Pet",
+            "comment": "dragon-step"
+          },
+          {
+            "at": 1.768,
+            "sound": "463de5d4-f933-562e-94c3-3f6812cd23a2",
+            "slot": "FootRR",
+            "volumeHint": "Pet",
+            "comment": "dragon-hand"
+          },
+          {
+            "at": 2.168,
+            "sound": "463de5d4-f933-562e-94c3-3f6812cd23a2",
+            "slot": "FootRL",
+            "volumeHint": "Pet",
+            "comment": "dragon-hand"
+          }
+        ]
+      },
+      "dragon.swipe_right.once": {
+        "animation": "swipe_right",
+        "loop": false,
+        "events": [
+          {
+            "at": 0.36,
+            "sound": "1166f5c4-fa43-520a-8adf-cbde3ad47c50",
+            "slot": "HandPalmR",
+            "volumeHint": "Pet",
+            "comment": "dragon-swing"
+          },
+          {
+            "at": 1.006,
+            "sound": "1ca5634c-a8f2-57f9-b308-2f3c5e942fdd",
+            "slot": "FootL",
+            "volumeHint": "Pet",
+            "comment": "dragon-step"
+          },
+          {
+            "at": 1.34,
+            "sound": "8c644545-6128-5247-8158-8339e0ebf829",
+            "slot": "HandPalmR",
+            "volumeHint": "Pet",
+            "comment": "dragon-lays"
+          },
+          {
+            "at": 1.386,
+            "sound": "1ca5634c-a8f2-57f9-b308-2f3c5e942fdd",
+            "slot": "FootR",
+            "volumeHint": "Pet",
+            "comment": "dragon-step"
+          },
+          {
+            "at": 1.768,
+            "sound": "463de5d4-f933-562e-94c3-3f6812cd23a2",
+            "slot": "FootRL",
+            "volumeHint": "Pet",
+            "comment": "dragon-hand"
+          },
+          {
+            "at": 2.168,
+            "sound": "463de5d4-f933-562e-94c3-3f6812cd23a2",
+            "slot": "FootRR",
+            "volumeHint": "Pet",
+            "comment": "dragon-hand"
+          }
+        ]
+      },
+      "dragon.tail_lash_left.once": {
+        "animation": "tail_lash_left",
+        "loop": false,
+        "events": [
+          {
+            "at": 0.586,
+            "sound": "1ca5634c-a8f2-57f9-b308-2f3c5e942fdd",
+            "slot": "FootR",
+            "volumeHint": "Pet",
+            "comment": "dragon-step"
+          },
+          {
+            "at": 1.246,
+            "sound": "1ca5634c-a8f2-57f9-b308-2f3c5e942fdd",
+            "slot": "FootL",
+            "volumeHint": "Pet",
+            "comment": "dragon-step"
+          },
+          {
+            "at": 1.42,
+            "sound": "f42c8e8d-d109-56a5-b57a-5ad6fb443c90",
+            "slot": "Generic07",
+            "volumeHint": "Pet",
+            "comment": "dragon-sinks"
+          },
+          {
+            "at": 1.666,
+            "sound": "1ca5634c-a8f2-57f9-b308-2f3c5e942fdd",
+            "slot": "FootR",
+            "volumeHint": "Pet",
+            "comment": "dragon-step"
+          },
+          {
+            "at": 1.81,
+            "sound": "1303769c-3c89-5cf1-b039-f798fdeea559",
+            "slot": "Generic07",
+            "volumeHint": "Pet",
+            "comment": "dragon-tail"
+          },
+          {
+            "at": 2.226,
+            "sound": "1ca5634c-a8f2-57f9-b308-2f3c5e942fdd",
+            "slot": "FootL",
+            "volumeHint": "Pet",
+            "comment": "dragon-step"
+          }
+        ]
+      },
+      "dragon.tail_lash_left_back.once": {
+        "animation": "tail_lash_left_back",
+        "loop": false,
+        "events": [
+          {
+            "at": 0.846,
+            "sound": "1ca5634c-a8f2-57f9-b308-2f3c5e942fdd",
+            "slot": "FootR",
+            "volumeHint": "Pet",
+            "comment": "dragon-step"
+          },
+          {
+            "at": 1.02,
+            "sound": "f42c8e8d-d109-56a5-b57a-5ad6fb443c90",
+            "slot": "Generic07",
+            "volumeHint": "Pet",
+            "comment": "dragon-sinks"
+          },
+          {
+            "at": 1.266,
+            "sound": "1ca5634c-a8f2-57f9-b308-2f3c5e942fdd",
+            "slot": "FootL",
+            "volumeHint": "Pet",
+            "comment": "dragon-step"
+          },
+          {
+            "at": 1.41,
+            "sound": "1303769c-3c89-5cf1-b039-f798fdeea559",
+            "slot": "Generic07",
+            "volumeHint": "Pet",
+            "comment": "dragon-tail"
+          },
+          {
+            "at": 1.826,
+            "sound": "1ca5634c-a8f2-57f9-b308-2f3c5e942fdd",
+            "slot": "FootR",
+            "volumeHint": "Pet",
+            "comment": "dragon-step"
+          }
+        ]
+      },
+      "dragon.tail_lash_right.once": {
+        "animation": "tail_lash_right",
+        "loop": false,
+        "events": [
+          {
+            "at": 0.586,
+            "sound": "1ca5634c-a8f2-57f9-b308-2f3c5e942fdd",
+            "slot": "FootL",
+            "volumeHint": "Pet",
+            "comment": "dragon-step"
+          },
+          {
+            "at": 1.246,
+            "sound": "1ca5634c-a8f2-57f9-b308-2f3c5e942fdd",
+            "slot": "FootR",
+            "volumeHint": "Pet",
+            "comment": "dragon-step"
+          },
+          {
+            "at": 1.42,
+            "sound": "f42c8e8d-d109-56a5-b57a-5ad6fb443c90",
+            "slot": "Generic07",
+            "volumeHint": "Pet",
+            "comment": "dragon-sinks"
+          },
+          {
+            "at": 1.666,
+            "sound": "1ca5634c-a8f2-57f9-b308-2f3c5e942fdd",
+            "slot": "FootL",
+            "volumeHint": "Pet",
+            "comment": "dragon-step"
+          },
+          {
+            "at": 1.81,
+            "sound": "1303769c-3c89-5cf1-b039-f798fdeea559",
+            "slot": "Generic07",
+            "volumeHint": "Pet",
+            "comment": "dragon-tail"
+          },
+          {
+            "at": 2.226,
+            "sound": "1ca5634c-a8f2-57f9-b308-2f3c5e942fdd",
+            "slot": "FootR",
+            "volumeHint": "Pet",
+            "comment": "dragon-step"
+          }
+        ]
+      },
+      "dragon.tail_lash_right_back.once": {
+        "animation": "tail_lash_right_back",
+        "loop": false,
+        "events": [
+          {
+            "at": 0.846,
+            "sound": "1ca5634c-a8f2-57f9-b308-2f3c5e942fdd",
+            "slot": "FootL",
+            "volumeHint": "Pet",
+            "comment": "dragon-step"
+          },
+          {
+            "at": 1.02,
+            "sound": "f42c8e8d-d109-56a5-b57a-5ad6fb443c90",
+            "slot": "Generic07",
+            "volumeHint": "Pet",
+            "comment": "dragon-sinks"
+          },
+          {
+            "at": 1.266,
+            "sound": "1ca5634c-a8f2-57f9-b308-2f3c5e942fdd",
+            "slot": "FootR",
+            "volumeHint": "Pet",
+            "comment": "dragon-step"
+          },
+          {
+            "at": 1.41,
+            "sound": "1303769c-3c89-5cf1-b039-f798fdeea559",
+            "slot": "Generic07",
+            "volumeHint": "Pet",
+            "comment": "dragon-tail"
+          },
+          {
+            "at": 1.826,
+            "sound": "1ca5634c-a8f2-57f9-b308-2f3c5e942fdd",
+            "slot": "FootL",
+            "volumeHint": "Pet",
+            "comment": "dragon-step"
+          }
+        ]
+      },
+      "dragon.turn_step_left.once": {
+        "animation": "turn_step_left",
+        "loop": false,
+        "events": [
+          {
+            "at": 0.466,
+            "sound": "1ca5634c-a8f2-57f9-b308-2f3c5e942fdd",
+            "slot": "FootR",
+            "volumeHint": "Pet",
+            "comment": "dragon-step"
+          },
+          {
+            "at": 0.508,
+            "sound": "463de5d4-f933-562e-94c3-3f6812cd23a2",
+            "slot": "FootRL",
+            "volumeHint": "Pet",
+            "comment": "dragon-hand"
+          },
+          {
+            "at": 0.926,
+            "sound": "1ca5634c-a8f2-57f9-b308-2f3c5e942fdd",
+            "slot": "FootL",
+            "volumeHint": "Pet",
+            "comment": "dragon-step"
+          },
+          {
+            "at": 0.968,
+            "sound": "463de5d4-f933-562e-94c3-3f6812cd23a2",
+            "slot": "FootRR",
+            "volumeHint": "Pet",
+            "comment": "dragon-hand"
+          },
+          {
+            "at": 1.386,
+            "sound": "1ca5634c-a8f2-57f9-b308-2f3c5e942fdd",
+            "slot": "FootR",
+            "volumeHint": "Pet",
+            "comment": "dragon-step"
+          },
+          {
+            "at": 1.428,
+            "sound": "463de5d4-f933-562e-94c3-3f6812cd23a2",
+            "slot": "FootRL",
+            "volumeHint": "Pet",
+            "comment": "dragon-hand"
+          },
+          {
+            "at": 1.866,
+            "sound": "1ca5634c-a8f2-57f9-b308-2f3c5e942fdd",
+            "slot": "FootL",
+            "volumeHint": "Pet",
+            "comment": "dragon-step"
+          },
+          {
+            "at": 1.908,
+            "sound": "463de5d4-f933-562e-94c3-3f6812cd23a2",
+            "slot": "FootRR",
+            "volumeHint": "Pet",
+            "comment": "dragon-hand"
+          }
+        ]
+      },
+      "dragon.turn_step_right.once": {
+        "animation": "turn_step_right",
+        "loop": false,
+        "events": [
+          {
+            "at": 0.466,
+            "sound": "1ca5634c-a8f2-57f9-b308-2f3c5e942fdd",
+            "slot": "FootL",
+            "volumeHint": "Pet",
+            "comment": "dragon-step"
+          },
+          {
+            "at": 0.508,
+            "sound": "463de5d4-f933-562e-94c3-3f6812cd23a2",
+            "slot": "FootRR",
+            "volumeHint": "Pet",
+            "comment": "dragon-hand"
+          },
+          {
+            "at": 0.926,
+            "sound": "1ca5634c-a8f2-57f9-b308-2f3c5e942fdd",
+            "slot": "FootR",
+            "volumeHint": "Pet",
+            "comment": "dragon-step"
+          },
+          {
+            "at": 0.968,
+            "sound": "463de5d4-f933-562e-94c3-3f6812cd23a2",
+            "slot": "FootRL",
+            "volumeHint": "Pet",
+            "comment": "dragon-hand"
+          },
+          {
+            "at": 1.386,
+            "sound": "1ca5634c-a8f2-57f9-b308-2f3c5e942fdd",
+            "slot": "FootL",
+            "volumeHint": "Pet",
+            "comment": "dragon-step"
+          },
+          {
+            "at": 1.428,
+            "sound": "463de5d4-f933-562e-94c3-3f6812cd23a2",
+            "slot": "FootRR",
+            "volumeHint": "Pet",
+            "comment": "dragon-hand"
+          },
+          {
+            "at": 1.866,
+            "sound": "1ca5634c-a8f2-57f9-b308-2f3c5e942fdd",
+            "slot": "FootR",
+            "volumeHint": "Pet",
+            "comment": "dragon-step"
+          },
+          {
+            "at": 1.908,
+            "sound": "463de5d4-f933-562e-94c3-3f6812cd23a2",
+            "slot": "FootRL",
+            "volumeHint": "Pet",
+            "comment": "dragon-hand"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "tool": "animcook",
+    "op": "clips",
+    "skeleton": "dragon",
+    "gltf": "../models/sized/dragon-storm-clips.glb",
+    "comment": "Written by art/dragon/game.py from models/dragon-flight.json; don't edit by hand.",
+    "tolerance": {
+      "rotation": 0.0003
+    },
+    "clips": {
+      "dragon.bomb": {
+        "animation": "bomb",
+        "loop": true
+      },
+      "dragon.bomb_land.once": {
+        "animation": "bomb_land",
+        "loop": false,
+        "events": [
+          {
+            "at": 0.666,
+            "sound": "1ca5634c-a8f2-57f9-b308-2f3c5e942fdd",
+            "slot": "FootL",
+            "volumeHint": "Pet",
+            "comment": "dragon-step"
+          },
+          {
+            "at": 0.806,
+            "sound": "1ca5634c-a8f2-57f9-b308-2f3c5e942fdd",
+            "slot": "FootR",
+            "volumeHint": "Pet",
+            "comment": "dragon-step"
+          },
+          {
+            "at": 1.568,
+            "sound": "463de5d4-f933-562e-94c3-3f6812cd23a2",
+            "slot": "FootRL",
+            "volumeHint": "Pet",
+            "comment": "dragon-hand"
+          }
+        ]
+      },
+      "dragon.bomb_out.once": {
+        "animation": "bomb_out",
+        "loop": false,
+        "events": [
+          {
+            "at": 0.466,
+            "sound": "1ca5634c-a8f2-57f9-b308-2f3c5e942fdd",
+            "slot": "FootL",
+            "volumeHint": "Pet",
+            "comment": "dragon-step"
+          },
+          {
+            "at": 0.716,
+            "sound": "1ca5634c-a8f2-57f9-b308-2f3c5e942fdd",
+            "slot": "FootR",
+            "volumeHint": "Pet",
+            "comment": "dragon-step"
+          },
+          {
+            "at": 1.388,
+            "sound": "463de5d4-f933-562e-94c3-3f6812cd23a2",
+            "slot": "FootRL",
+            "volumeHint": "Pet",
+            "comment": "dragon-hand"
+          },
+          {
+            "at": 1.388,
+            "sound": "463de5d4-f933-562e-94c3-3f6812cd23a2",
+            "slot": "FootRR",
+            "volumeHint": "Pet",
+            "comment": "dragon-hand"
+          },
+          {
+            "at": 1.436,
+            "sound": "1ca5634c-a8f2-57f9-b308-2f3c5e942fdd",
+            "slot": "FootL",
+            "volumeHint": "Pet",
+            "comment": "dragon-step"
+          },
+          {
+            "at": 1.566,
+            "sound": "1ca5634c-a8f2-57f9-b308-2f3c5e942fdd",
+            "slot": "FootR",
+            "volumeHint": "Pet",
+            "comment": "dragon-step"
+          },
+          {
+            "at": 2.308,
+            "sound": "463de5d4-f933-562e-94c3-3f6812cd23a2",
+            "slot": "FootRR",
+            "volumeHint": "Pet",
+            "comment": "dragon-hand"
+          },
+          {
+            "at": 2.326,
+            "sound": "1ca5634c-a8f2-57f9-b308-2f3c5e942fdd",
+            "slot": "FootL",
+            "volumeHint": "Pet",
+            "comment": "dragon-step"
+          },
+          {
+            "at": 2.706,
+            "sound": "1ca5634c-a8f2-57f9-b308-2f3c5e942fdd",
+            "slot": "FootR",
+            "volumeHint": "Pet",
+            "comment": "dragon-step"
+          },
+          {
+            "at": 2.728,
+            "sound": "463de5d4-f933-562e-94c3-3f6812cd23a2",
+            "slot": "FootRL",
+            "volumeHint": "Pet",
+            "comment": "dragon-hand"
+          }
+        ]
+      },
+      "dragon.bomb_stuck": {
+        "animation": "bomb_stuck",
+        "loop": true,
+        "events": [
+          {
+            "at": 0.108,
+            "sound": "463de5d4-f933-562e-94c3-3f6812cd23a2",
+            "slot": "FootRR",
+            "volumeHint": "Pet",
+            "comment": "dragon-hand"
+          },
+          {
+            "at": 0.87,
+            "sound": "f42c8e8d-d109-56a5-b57a-5ad6fb443c90",
+            "slot": "Chest",
+            "volumeHint": "Pet",
+            "comment": "dragon-sinks"
+          },
+          {
+            "at": 1.628,
+            "sound": "463de5d4-f933-562e-94c3-3f6812cd23a2",
+            "slot": "FootRL",
+            "volumeHint": "Pet",
+            "comment": "dragon-hand"
+          },
+          {
+            "at": 2.41,
+            "sound": "f42c8e8d-d109-56a5-b57a-5ad6fb443c90",
+            "slot": "Chest",
+            "volumeHint": "Pet",
+            "comment": "dragon-sinks"
+          }
+        ]
+      },
+      "dragon.bomb_tips.once": {
+        "animation": "bomb_tips",
+        "loop": false
+      },
+      "dragon.spit_air.once": {
+        "animation": "spit_air",
+        "loop": false,
+        "events": [
+          {
+            "at": 0.74,
+            "sound": "9c973574-a2ab-5e15-8605-c001e6bbe7fe",
+            "slot": "Generic01",
+            "volumeHint": "Pet",
+            "comment": "dragon-spits"
+          }
+        ]
+      },
+      "dragon.storm": {
+        "animation": "storm",
+        "loop": true
+      },
+      "dragon.storm_in.once": {
+        "animation": "storm_in",
+        "loop": false
+      },
+      "dragon.storm_out.once": {
+        "animation": "storm_out",
+        "loop": false
+      }
+    }
+  },
+  {
+    "tool": "animcook",
+    "op": "clips",
+    "skeleton": "dragon",
+    "gltf": "../models/sized/dragon-stalk-clips.glb",
+    "comment": "Written by art/dragon/game.py from models/dragon-flight.json; don't edit by hand.",
+    "tolerance": {
+      "rotation": 0.0003
+    },
+    "clips": {
+      "dragon.rage_bite_left.once": {
+        "animation": "rage_bite_left",
+        "loop": false,
+        "events": [
+          {
+            "at": 0.508,
+            "sound": "463de5d4-f933-562e-94c3-3f6812cd23a2",
+            "slot": "FootRL",
+            "volumeHint": "Pet",
+            "comment": "dragon-hand"
+          },
+          {
+            "at": 0.526,
+            "sound": "1ca5634c-a8f2-57f9-b308-2f3c5e942fdd",
+            "slot": "FootR",
+            "volumeHint": "Pet",
+            "comment": "dragon-step"
+          },
+          {
+            "at": 1.408,
+            "sound": "463de5d4-f933-562e-94c3-3f6812cd23a2",
+            "slot": "FootRR",
+            "volumeHint": "Pet",
+            "comment": "dragon-hand"
+          },
+          {
+            "at": 1.426,
+            "sound": "1ca5634c-a8f2-57f9-b308-2f3c5e942fdd",
+            "slot": "FootL",
+            "volumeHint": "Pet",
+            "comment": "dragon-step"
+          }
+        ]
+      },
+      "dragon.rage_bite_right.once": {
+        "animation": "rage_bite_right",
+        "loop": false,
+        "events": [
+          {
+            "at": 0.508,
+            "sound": "463de5d4-f933-562e-94c3-3f6812cd23a2",
+            "slot": "FootRR",
+            "volumeHint": "Pet",
+            "comment": "dragon-hand"
+          },
+          {
+            "at": 0.526,
+            "sound": "1ca5634c-a8f2-57f9-b308-2f3c5e942fdd",
+            "slot": "FootL",
+            "volumeHint": "Pet",
+            "comment": "dragon-step"
+          },
+          {
+            "at": 1.408,
+            "sound": "463de5d4-f933-562e-94c3-3f6812cd23a2",
+            "slot": "FootRL",
+            "volumeHint": "Pet",
+            "comment": "dragon-hand"
+          },
+          {
+            "at": 1.426,
+            "sound": "1ca5634c-a8f2-57f9-b308-2f3c5e942fdd",
+            "slot": "FootR",
+            "volumeHint": "Pet",
+            "comment": "dragon-step"
+          }
+        ]
+      },
+      "dragon.roar_hard.once": {
+        "animation": "roar_hard",
+        "loop": false,
+        "events": [
+          {
+            "at": 0.388,
+            "sound": "463de5d4-f933-562e-94c3-3f6812cd23a2",
+            "slot": "FootRL",
+            "volumeHint": "Pet",
+            "comment": "dragon-hand"
+          },
+          {
+            "at": 0.406,
+            "sound": "1ca5634c-a8f2-57f9-b308-2f3c5e942fdd",
+            "slot": "FootR",
+            "volumeHint": "Pet",
+            "comment": "dragon-step"
+          },
+          {
+            "at": 1.288,
+            "sound": "463de5d4-f933-562e-94c3-3f6812cd23a2",
+            "slot": "FootRR",
+            "volumeHint": "Pet",
+            "comment": "dragon-hand"
+          },
+          {
+            "at": 1.296,
+            "sound": "1ca5634c-a8f2-57f9-b308-2f3c5e942fdd",
+            "slot": "FootL",
+            "volumeHint": "Pet",
+            "comment": "dragon-step"
+          }
+        ]
+      },
+      "dragon.stalk": {
+        "animation": "stalk",
+        "loop": true,
+        "events": [
+          {
+            "at": 0.588,
+            "sound": "463de5d4-f933-562e-94c3-3f6812cd23a2",
+            "slot": "FootRL",
+            "volumeHint": "Pet",
+            "comment": "dragon-hand"
+          },
+          {
+            "at": 1.166,
+            "sound": "1ca5634c-a8f2-57f9-b308-2f3c5e942fdd",
+            "slot": "FootR",
+            "volumeHint": "Pet",
+            "comment": "dragon-step"
+          },
+          {
+            "at": 1.788,
+            "sound": "463de5d4-f933-562e-94c3-3f6812cd23a2",
+            "slot": "FootRR",
+            "volumeHint": "Pet",
+            "comment": "dragon-hand"
+          },
+          {
+            "at": 2.366,
+            "sound": "1ca5634c-a8f2-57f9-b308-2f3c5e942fdd",
+            "slot": "FootL",
+            "volumeHint": "Pet",
+            "comment": "dragon-step"
+          }
+        ]
+      },
+      "dragon.stalk_in.once": {
+        "animation": "stalk_in",
+        "loop": false,
+        "events": [
+          {
+            "at": 0.788,
+            "sound": "463de5d4-f933-562e-94c3-3f6812cd23a2",
+            "slot": "FootRL",
+            "volumeHint": "Pet",
+            "comment": "dragon-hand"
+          },
+          {
+            "at": 1.366,
+            "sound": "1ca5634c-a8f2-57f9-b308-2f3c5e942fdd",
+            "slot": "FootR",
+            "volumeHint": "Pet",
+            "comment": "dragon-step"
+          },
+          {
+            "at": 1.988,
+            "sound": "463de5d4-f933-562e-94c3-3f6812cd23a2",
+            "slot": "FootRR",
+            "volumeHint": "Pet",
+            "comment": "dragon-hand"
+          },
+          {
+            "at": 2.566,
+            "sound": "1ca5634c-a8f2-57f9-b308-2f3c5e942fdd",
+            "slot": "FootL",
+            "volumeHint": "Pet",
+            "comment": "dragon-step"
+          }
+        ]
+      },
+      "dragon.stalk_left": {
+        "animation": "stalk_left",
+        "loop": true,
+        "events": [
+          {
+            "at": 0.588,
+            "sound": "463de5d4-f933-562e-94c3-3f6812cd23a2",
+            "slot": "FootRL",
+            "volumeHint": "Pet",
+            "comment": "dragon-hand"
+          },
+          {
+            "at": 1.166,
+            "sound": "1ca5634c-a8f2-57f9-b308-2f3c5e942fdd",
+            "slot": "FootR",
+            "volumeHint": "Pet",
+            "comment": "dragon-step"
+          },
+          {
+            "at": 1.788,
+            "sound": "463de5d4-f933-562e-94c3-3f6812cd23a2",
+            "slot": "FootRR",
+            "volumeHint": "Pet",
+            "comment": "dragon-hand"
+          },
+          {
+            "at": 2.366,
+            "sound": "1ca5634c-a8f2-57f9-b308-2f3c5e942fdd",
+            "slot": "FootL",
+            "volumeHint": "Pet",
+            "comment": "dragon-step"
+          }
+        ]
+      },
+      "dragon.stalk_right": {
+        "animation": "stalk_right",
+        "loop": true,
+        "events": [
+          {
+            "at": 0.588,
+            "sound": "463de5d4-f933-562e-94c3-3f6812cd23a2",
+            "slot": "FootRL",
+            "volumeHint": "Pet",
+            "comment": "dragon-hand"
+          },
+          {
+            "at": 1.166,
+            "sound": "1ca5634c-a8f2-57f9-b308-2f3c5e942fdd",
+            "slot": "FootR",
+            "volumeHint": "Pet",
+            "comment": "dragon-step"
+          },
+          {
+            "at": 1.788,
+            "sound": "463de5d4-f933-562e-94c3-3f6812cd23a2",
+            "slot": "FootRR",
+            "volumeHint": "Pet",
+            "comment": "dragon-hand"
+          },
+          {
+            "at": 2.366,
+            "sound": "1ca5634c-a8f2-57f9-b308-2f3c5e942fdd",
+            "slot": "FootL",
+            "volumeHint": "Pet",
+            "comment": "dragon-step"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "tool": "animcook",
+    "op": "clips",
+    "skeleton": "dragon",
+    "gltf": "../models/sized/dragon-net-clips.glb",
+    "comment": "Written by art/dragon/game.py from models/dragon-flight.json; don't edit by hand.",
+    "tolerance": {
+      "rotation": 0.0003
+    },
+    "clips": {
+      "dragon.net_bite.once": {
+        "animation": "net_bite",
+        "loop": false
+      },
+      "dragon.net_bite_left.once": {
+        "animation": "net_bite_left",
+        "loop": false
+      },
+      "dragon.net_bite_right.once": {
+        "animation": "net_bite_right",
+        "loop": false
+      },
+      "dragon.net_chokes.once": {
+        "animation": "net_chokes",
+        "loop": false,
+        "events": [
+          {
+            "at": 0.17,
+            "sound": "a051847c-a997-5bdc-9e6d-96caf3392fe2",
+            "slot": "Head",
+            "volumeHint": "Pet",
+            "comment": "dragon-coughs"
+          },
+          {
+            "at": 0.608,
+            "sound": "463de5d4-f933-562e-94c3-3f6812cd23a2",
+            "slot": "FootRL",
+            "volumeHint": "Pet",
+            "comment": "dragon-hand"
+          },
+          {
+            "at": 0.948,
+            "sound": "463de5d4-f933-562e-94c3-3f6812cd23a2",
+            "slot": "FootRR",
+            "volumeHint": "Pet",
+            "comment": "dragon-hand"
+          },
+          {
+            "at": 2.728,
+            "sound": "463de5d4-f933-562e-94c3-3f6812cd23a2",
+            "slot": "FootRL",
+            "volumeHint": "Pet",
+            "comment": "dragon-hand"
+          },
+          {
+            "at": 3.008,
+            "sound": "463de5d4-f933-562e-94c3-3f6812cd23a2",
+            "slot": "FootRR",
+            "volumeHint": "Pet",
+            "comment": "dragon-hand"
+          }
+        ]
+      },
+      "dragon.net_claw_right.once": {
+        "animation": "net_claw_right",
+        "loop": false,
+        "events": [
+          {
+            "at": 0.658,
+            "sound": "463de5d4-f933-562e-94c3-3f6812cd23a2",
+            "slot": "FootRR",
+            "volumeHint": "Pet",
+            "comment": "dragon-hand"
+          },
+          {
+            "at": 1.168,
+            "sound": "463de5d4-f933-562e-94c3-3f6812cd23a2",
+            "slot": "FootRR",
+            "volumeHint": "Pet",
+            "comment": "dragon-hand"
+          }
+        ]
+      },
+      "dragon.net_drop.once": {
+        "animation": "net_drop",
+        "loop": false,
+        "events": [
+          {
+            "at": 0.91,
+            "sound": "f42c8e8d-d109-56a5-b57a-5ad6fb443c90",
+            "slot": "Chest",
+            "volumeHint": "Pet",
+            "comment": "dragon-sinks"
+          }
+        ]
+      },
+      "dragon.net_falls.once": {
+        "animation": "net_falls",
+        "loop": false,
+        "events": [
+          {
+            "at": 0.98,
+            "sound": "f42c8e8d-d109-56a5-b57a-5ad6fb443c90",
+            "slot": "Chest",
+            "volumeHint": "Pet",
+            "comment": "dragon-sinks"
+          },
+          {
+            "at": 1.228,
+            "sound": "463de5d4-f933-562e-94c3-3f6812cd23a2",
+            "slot": "FootRR",
+            "volumeHint": "Pet",
+            "comment": "dragon-hand"
+          }
+        ]
+      },
+      "dragon.net_kick_left.once": {
+        "animation": "net_kick_left",
+        "loop": false,
+        "events": [
+          {
+            "at": 0.826,
+            "sound": "1ca5634c-a8f2-57f9-b308-2f3c5e942fdd",
+            "slot": "FootL",
+            "volumeHint": "Pet",
+            "comment": "dragon-step"
+          }
+        ]
+      },
+      "dragon.net_kick_right.once": {
+        "animation": "net_kick_right",
+        "loop": false,
+        "events": [
+          {
+            "at": 0.826,
+            "sound": "1ca5634c-a8f2-57f9-b308-2f3c5e942fdd",
+            "slot": "FootR",
+            "volumeHint": "Pet",
+            "comment": "dragon-step"
+          }
+        ]
+      },
+      "dragon.net_snap.once": {
+        "animation": "net_snap",
+        "loop": false
+      },
+      "dragon.net_stagger_left.once": {
+        "animation": "net_stagger_left",
+        "loop": false,
+        "events": [
+          {
+            "at": 0.448,
+            "sound": "463de5d4-f933-562e-94c3-3f6812cd23a2",
+            "slot": "FootRL",
+            "volumeHint": "Pet",
+            "comment": "dragon-hand"
+          },
+          {
+            "at": 1.548,
+            "sound": "463de5d4-f933-562e-94c3-3f6812cd23a2",
+            "slot": "FootRL",
+            "volumeHint": "Pet",
+            "comment": "dragon-hand"
+          }
+        ]
+      },
+      "dragon.net_stagger_right.once": {
+        "animation": "net_stagger_right",
+        "loop": false,
+        "events": [
+          {
+            "at": 0.448,
+            "sound": "463de5d4-f933-562e-94c3-3f6812cd23a2",
+            "slot": "FootRR",
+            "volumeHint": "Pet",
+            "comment": "dragon-hand"
+          },
+          {
+            "at": 1.548,
+            "sound": "463de5d4-f933-562e-94c3-3f6812cd23a2",
+            "slot": "FootRR",
+            "volumeHint": "Pet",
+            "comment": "dragon-hand"
+          }
+        ]
+      },
+      "dragon.net_stand": {
+        "animation": "net_stand",
+        "loop": true
+      },
+      "dragon.net_sweep_fire.once": {
+        "animation": "net_sweep_fire",
+        "loop": false,
+        "events": [
+          {
+            "at": 0.648,
+            "sound": "463de5d4-f933-562e-94c3-3f6812cd23a2",
+            "slot": "FootRL",
+            "volumeHint": "Pet",
+            "comment": "dragon-hand"
+          },
+          {
+            "at": 5.448,
+            "sound": "463de5d4-f933-562e-94c3-3f6812cd23a2",
+            "slot": "FootRL",
+            "volumeHint": "Pet",
+            "comment": "dragon-hand"
+          }
+        ]
+      },
+      "dragon.net_sweep_fire_back.once": {
+        "animation": "net_sweep_fire_back",
+        "loop": false,
+        "events": [
+          {
+            "at": 0.648,
+            "sound": "463de5d4-f933-562e-94c3-3f6812cd23a2",
+            "slot": "FootRR",
+            "volumeHint": "Pet",
+            "comment": "dragon-hand"
+          },
+          {
+            "at": 5.448,
+            "sound": "463de5d4-f933-562e-94c3-3f6812cd23a2",
+            "slot": "FootRR",
+            "volumeHint": "Pet",
+            "comment": "dragon-hand"
+          }
+        ]
+      },
+      "dragon.net_tail_slap.once": {
+        "animation": "net_tail_slap",
+        "loop": false
+      },
+      "dragon.rope_gives_left.once": {
+        "animation": "rope_gives_left",
+        "loop": false,
+        "events": [
+          {
+            "at": 0.438,
+            "sound": "463de5d4-f933-562e-94c3-3f6812cd23a2",
+            "slot": "FootRL",
+            "volumeHint": "Pet",
+            "comment": "dragon-hand"
+          }
+        ]
+      },
+      "dragon.rope_gives_right.once": {
+        "animation": "rope_gives_right",
+        "loop": false,
+        "events": [
+          {
+            "at": 0.438,
+            "sound": "463de5d4-f933-562e-94c3-3f6812cd23a2",
+            "slot": "FootRR",
+            "volumeHint": "Pet",
+            "comment": "dragon-hand"
+          }
+        ]
+      },
+      "dragon.struggle.once": {
+        "animation": "struggle",
+        "loop": false,
+        "events": [
+          {
+            "at": 0.01,
+            "sound": "07c02810-db79-55ce-a8fe-b220d044bc05",
+            "slot": "Chest",
+            "volumeHint": "Pet",
+            "comment": "trap-creak"
+          },
+          {
+            "at": 0.446,
+            "sound": "1ca5634c-a8f2-57f9-b308-2f3c5e942fdd",
+            "slot": "FootL",
+            "volumeHint": "Pet",
+            "comment": "dragon-step"
+          },
+          {
+            "at": 1.48,
+            "sound": "2497d1ae-61a7-552c-bba8-35b0b1a65340",
+            "slot": "Chest",
+            "volumeHint": "Pet",
+            "comment": "trap-creak-deep"
+          },
+          {
+            "at": 2.01,
+            "sound": "f42c8e8d-d109-56a5-b57a-5ad6fb443c90",
+            "slot": "Chest",
+            "volumeHint": "Pet",
+            "comment": "dragon-sinks"
+          },
+          {
+            "at": 2.318,
+            "sound": "463de5d4-f933-562e-94c3-3f6812cd23a2",
+            "slot": "FootRR",
+            "volumeHint": "Pet",
+            "comment": "dragon-hand"
+          },
+          {
+            "at": 2.61,
+            "sound": "07c02810-db79-55ce-a8fe-b220d044bc05",
+            "slot": "Chest",
+            "volumeHint": "Pet",
+            "comment": "trap-creak"
+          },
+          {
+            "at": 2.926,
+            "sound": "1ca5634c-a8f2-57f9-b308-2f3c5e942fdd",
+            "slot": "FootR",
+            "volumeHint": "Pet",
+            "comment": "dragon-step"
+          },
+          {
+            "at": 4.08,
+            "sound": "2497d1ae-61a7-552c-bba8-35b0b1a65340",
+            "slot": "Chest",
+            "volumeHint": "Pet",
+            "comment": "trap-creak-deep"
+          },
+          {
+            "at": 4.766,
+            "sound": "1ca5634c-a8f2-57f9-b308-2f3c5e942fdd",
+            "slot": "FootL",
+            "volumeHint": "Pet",
+            "comment": "dragon-step"
+          },
+          {
+            "at": 4.8,
+            "sound": "f42c8e8d-d109-56a5-b57a-5ad6fb443c90",
+            "slot": "Chest",
+            "volumeHint": "Pet",
+            "comment": "dragon-sinks"
+          },
+          {
+            "at": 5.108,
+            "sound": "463de5d4-f933-562e-94c3-3f6812cd23a2",
+            "slot": "FootRL",
+            "volumeHint": "Pet",
+            "comment": "dragon-hand"
+          },
+          {
+            "at": 5.466,
+            "sound": "1ca5634c-a8f2-57f9-b308-2f3c5e942fdd",
+            "slot": "FootR",
+            "volumeHint": "Pet",
+            "comment": "dragon-step"
+          }
+        ]
+      },
+      "dragon.tear_loose.once": {
+        "animation": "tear_loose",
+        "loop": false,
+        "events": [
+          {
+            "at": 4.508,
+            "sound": "463de5d4-f933-562e-94c3-3f6812cd23a2",
+            "slot": "FootRL",
+            "volumeHint": "Pet",
+            "comment": "dragon-hand"
+          },
+          {
+            "at": 4.588,
+            "sound": "463de5d4-f933-562e-94c3-3f6812cd23a2",
+            "slot": "FootRR",
+            "volumeHint": "Pet",
+            "comment": "dragon-hand"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "tool": "animcook",
+    "op": "clips",
+    "skeleton": "dragon",
+    "gltf": "../models/sized/dragon-finish-clips.glb",
+    "comment": "Written by art/dragon/game.py from models/dragon-flight.json; don't edit by hand.",
+    "tolerance": {
+      "rotation": 0.0003
+    },
+    "clips": {
+      "dragon.slain.once": {
+        "animation": "slain",
+        "loop": false
+      },
+      "dragon.slain_lies": {
+        "animation": "slain_lies",
+        "loop": true
+      }
+    }
+  },
+  {
+    "tool": "animcook",
+    "op": "clips",
+    "skeleton": "dragon",
+    "gltf": "../models/sized/dragon-rage-clips.glb",
+    "comment": "Written by art/dragon/game.py from models/dragon-flight.json; don't edit by hand.",
+    "tolerance": {
+      "rotation": 0.0003
+    },
+    "clips": {
+      "dragon.rage_blow.once": {
+        "animation": "rage_blow",
+        "loop": false,
+        "events": [
+          {
+            "at": 0.576,
+            "sound": "1ca5634c-a8f2-57f9-b308-2f3c5e942fdd",
+            "slot": "FootL",
+            "volumeHint": "Pet",
+            "comment": "dragon-step"
+          },
+          {
+            "at": 0.676,
+            "sound": "1ca5634c-a8f2-57f9-b308-2f3c5e942fdd",
+            "slot": "FootR",
+            "volumeHint": "Pet",
+            "comment": "dragon-step"
+          },
+          {
+            "at": 1.568,
+            "sound": "463de5d4-f933-562e-94c3-3f6812cd23a2",
+            "slot": "FootRL",
+            "volumeHint": "Pet",
+            "comment": "dragon-hand"
+          },
+          {
+            "at": 1.908,
+            "sound": "463de5d4-f933-562e-94c3-3f6812cd23a2",
+            "slot": "FootRR",
+            "volumeHint": "Pet",
+            "comment": "dragon-hand"
+          }
+        ]
+      },
+      "dragon.rage_braced": {
+        "animation": "rage_braced",
+        "loop": true
+      },
+      "dragon.rage_charge.once": {
+        "animation": "rage_charge",
+        "loop": false,
+        "events": [
+          {
+            "at": 0.988,
+            "sound": "463de5d4-f933-562e-94c3-3f6812cd23a2",
+            "slot": "FootRR",
+            "volumeHint": "Pet",
+            "comment": "dragon-hand"
+          },
+          {
+            "at": 3.988,
+            "sound": "463de5d4-f933-562e-94c3-3f6812cd23a2",
+            "slot": "FootRR",
+            "volumeHint": "Pet",
+            "comment": "dragon-hand"
+          },
+          {
+            "at": 4.988,
+            "sound": "463de5d4-f933-562e-94c3-3f6812cd23a2",
+            "slot": "FootRL",
+            "volumeHint": "Pet",
+            "comment": "dragon-hand"
+          },
+          {
+            "at": 8.76,
+            "sound": "f42c8e8d-d109-56a5-b57a-5ad6fb443c90",
+            "slot": "Chest",
+            "volumeHint": "Pet",
+            "comment": "dragon-sinks"
+          },
+          {
+            "at": 8.968,
+            "sound": "463de5d4-f933-562e-94c3-3f6812cd23a2",
+            "slot": "FootRL",
+            "volumeHint": "Pet",
+            "comment": "dragon-hand"
+          },
+          {
+            "at": 9.018,
+            "sound": "463de5d4-f933-562e-94c3-3f6812cd23a2",
+            "slot": "FootRR",
+            "volumeHint": "Pet",
+            "comment": "dragon-hand"
+          },
+          {
+            "at": 9.746,
+            "sound": "1ca5634c-a8f2-57f9-b308-2f3c5e942fdd",
+            "slot": "FootL",
+            "volumeHint": "Pet",
+            "comment": "dragon-step"
+          },
+          {
+            "at": 10.226,
+            "sound": "1ca5634c-a8f2-57f9-b308-2f3c5e942fdd",
+            "slot": "FootR",
+            "volumeHint": "Pet",
+            "comment": "dragon-step"
+          }
+        ]
+      },
+      "dragon.rage_charge_bound_left.once": {
+        "animation": "rage_charge_bound_left",
+        "loop": false,
+        "events": [
+          {
+            "at": 1.06,
+            "sound": "f42c8e8d-d109-56a5-b57a-5ad6fb443c90",
+            "slot": "Chest",
+            "volumeHint": "Pet",
+            "comment": "dragon-sinks"
+          },
+          {
+            "at": 3.826,
+            "sound": "1ca5634c-a8f2-57f9-b308-2f3c5e942fdd",
+            "slot": "FootR",
+            "volumeHint": "Pet",
+            "comment": "dragon-step"
+          },
+          {
+            "at": 3.988,
+            "sound": "463de5d4-f933-562e-94c3-3f6812cd23a2",
+            "slot": "FootRR",
+            "volumeHint": "Pet",
+            "comment": "dragon-hand"
+          },
+          {
+            "at": 4.226,
+            "sound": "1ca5634c-a8f2-57f9-b308-2f3c5e942fdd",
+            "slot": "FootL",
+            "volumeHint": "Pet",
+            "comment": "dragon-step"
+          },
+          {
+            "at": 4.988,
+            "sound": "463de5d4-f933-562e-94c3-3f6812cd23a2",
+            "slot": "FootRL",
+            "volumeHint": "Pet",
+            "comment": "dragon-hand"
+          },
+          {
+            "at": 8.76,
+            "sound": "f42c8e8d-d109-56a5-b57a-5ad6fb443c90",
+            "slot": "Chest",
+            "volumeHint": "Pet",
+            "comment": "dragon-sinks"
+          },
+          {
+            "at": 8.968,
+            "sound": "463de5d4-f933-562e-94c3-3f6812cd23a2",
+            "slot": "FootRL",
+            "volumeHint": "Pet",
+            "comment": "dragon-hand"
+          },
+          {
+            "at": 9.018,
+            "sound": "463de5d4-f933-562e-94c3-3f6812cd23a2",
+            "slot": "FootRR",
+            "volumeHint": "Pet",
+            "comment": "dragon-hand"
+          },
+          {
+            "at": 9.746,
+            "sound": "1ca5634c-a8f2-57f9-b308-2f3c5e942fdd",
+            "slot": "FootL",
+            "volumeHint": "Pet",
+            "comment": "dragon-step"
+          },
+          {
+            "at": 10.226,
+            "sound": "1ca5634c-a8f2-57f9-b308-2f3c5e942fdd",
+            "slot": "FootR",
+            "volumeHint": "Pet",
+            "comment": "dragon-step"
+          }
+        ]
+      },
+      "dragon.rage_charge_bound_right.once": {
+        "animation": "rage_charge_bound_right",
+        "loop": false,
+        "events": [
+          {
+            "at": 1.06,
+            "sound": "f42c8e8d-d109-56a5-b57a-5ad6fb443c90",
+            "slot": "Chest",
+            "volumeHint": "Pet",
+            "comment": "dragon-sinks"
+          },
+          {
+            "at": 3.826,
+            "sound": "1ca5634c-a8f2-57f9-b308-2f3c5e942fdd",
+            "slot": "FootL",
+            "volumeHint": "Pet",
+            "comment": "dragon-step"
+          },
+          {
+            "at": 3.988,
+            "sound": "463de5d4-f933-562e-94c3-3f6812cd23a2",
+            "slot": "FootRL",
+            "volumeHint": "Pet",
+            "comment": "dragon-hand"
+          },
+          {
+            "at": 4.226,
+            "sound": "1ca5634c-a8f2-57f9-b308-2f3c5e942fdd",
+            "slot": "FootR",
+            "volumeHint": "Pet",
+            "comment": "dragon-step"
+          },
+          {
+            "at": 4.988,
+            "sound": "463de5d4-f933-562e-94c3-3f6812cd23a2",
+            "slot": "FootRR",
+            "volumeHint": "Pet",
+            "comment": "dragon-hand"
+          },
+          {
+            "at": 8.76,
+            "sound": "f42c8e8d-d109-56a5-b57a-5ad6fb443c90",
+            "slot": "Chest",
+            "volumeHint": "Pet",
+            "comment": "dragon-sinks"
+          },
+          {
+            "at": 8.968,
+            "sound": "463de5d4-f933-562e-94c3-3f6812cd23a2",
+            "slot": "FootRL",
+            "volumeHint": "Pet",
+            "comment": "dragon-hand"
+          },
+          {
+            "at": 9.018,
+            "sound": "463de5d4-f933-562e-94c3-3f6812cd23a2",
+            "slot": "FootRR",
+            "volumeHint": "Pet",
+            "comment": "dragon-hand"
+          },
+          {
+            "at": 9.746,
+            "sound": "1ca5634c-a8f2-57f9-b308-2f3c5e942fdd",
+            "slot": "FootL",
+            "volumeHint": "Pet",
+            "comment": "dragon-step"
+          },
+          {
+            "at": 10.226,
+            "sound": "1ca5634c-a8f2-57f9-b308-2f3c5e942fdd",
+            "slot": "FootR",
+            "volumeHint": "Pet",
+            "comment": "dragon-step"
+          }
+        ]
+      },
+      "dragon.rage_charge_land.once": {
+        "animation": "rage_charge_land",
+        "loop": false,
+        "events": [
+          {
+            "at": 0.005,
+            "sound": "1ca5634c-a8f2-57f9-b308-2f3c5e942fdd",
+            "slot": "FootL",
+            "volumeHint": "Pet",
+            "comment": "dragon-step"
+          },
+          {
+            "at": 0.206,
+            "sound": "1ca5634c-a8f2-57f9-b308-2f3c5e942fdd",
+            "slot": "FootR",
+            "volumeHint": "Pet",
+            "comment": "dragon-step"
+          },
+          {
+            "at": 0.93,
+            "sound": "f42c8e8d-d109-56a5-b57a-5ad6fb443c90",
+            "slot": "Chest",
+            "volumeHint": "Pet",
+            "comment": "dragon-sinks"
+          },
+          {
+            "at": 1.018,
+            "sound": "463de5d4-f933-562e-94c3-3f6812cd23a2",
+            "slot": "FootRL",
+            "volumeHint": "Pet",
+            "comment": "dragon-hand"
+          },
+          {
+            "at": 1.148,
+            "sound": "463de5d4-f933-562e-94c3-3f6812cd23a2",
+            "slot": "FootRR",
+            "volumeHint": "Pet",
+            "comment": "dragon-hand"
+          },
+          {
+            "at": 2.316,
+            "sound": "1ca5634c-a8f2-57f9-b308-2f3c5e942fdd",
+            "slot": "FootR",
+            "volumeHint": "Pet",
+            "comment": "dragon-step"
+          },
+          {
+            "at": 2.896,
+            "sound": "1ca5634c-a8f2-57f9-b308-2f3c5e942fdd",
+            "slot": "FootL",
+            "volumeHint": "Pet",
+            "comment": "dragon-step"
+          },
+          {
+            "at": 3.988,
+            "sound": "463de5d4-f933-562e-94c3-3f6812cd23a2",
+            "slot": "FootRR",
+            "volumeHint": "Pet",
+            "comment": "dragon-hand"
+          },
+          {
+            "at": 4.988,
+            "sound": "463de5d4-f933-562e-94c3-3f6812cd23a2",
+            "slot": "FootRL",
+            "volumeHint": "Pet",
+            "comment": "dragon-hand"
+          },
+          {
+            "at": 8.76,
+            "sound": "f42c8e8d-d109-56a5-b57a-5ad6fb443c90",
+            "slot": "Chest",
+            "volumeHint": "Pet",
+            "comment": "dragon-sinks"
+          },
+          {
+            "at": 8.968,
+            "sound": "463de5d4-f933-562e-94c3-3f6812cd23a2",
+            "slot": "FootRL",
+            "volumeHint": "Pet",
+            "comment": "dragon-hand"
+          },
+          {
+            "at": 9.018,
+            "sound": "463de5d4-f933-562e-94c3-3f6812cd23a2",
+            "slot": "FootRR",
+            "volumeHint": "Pet",
+            "comment": "dragon-hand"
+          },
+          {
+            "at": 9.746,
+            "sound": "1ca5634c-a8f2-57f9-b308-2f3c5e942fdd",
+            "slot": "FootL",
+            "volumeHint": "Pet",
+            "comment": "dragon-step"
+          },
+          {
+            "at": 10.226,
+            "sound": "1ca5634c-a8f2-57f9-b308-2f3c5e942fdd",
+            "slot": "FootR",
+            "volumeHint": "Pet",
+            "comment": "dragon-step"
+          }
+        ]
+      },
+      "dragon.rage_crouch": {
+        "animation": "rage_crouch",
+        "loop": true
+      },
+      "dragon.rage_land.once": {
+        "animation": "rage_land",
+        "loop": false
+      },
+      "dragon.rage_launch.once": {
+        "animation": "rage_launch",
+        "loop": false
+      },
+      "dragon.rage_out.once": {
+        "animation": "rage_out",
+        "loop": false,
+        "events": [
+          {
+            "at": 0.466,
+            "sound": "1ca5634c-a8f2-57f9-b308-2f3c5e942fdd",
+            "slot": "FootL",
+            "volumeHint": "Pet",
+            "comment": "dragon-step"
+          },
+          {
+            "at": 0.716,
+            "sound": "1ca5634c-a8f2-57f9-b308-2f3c5e942fdd",
+            "slot": "FootR",
+            "volumeHint": "Pet",
+            "comment": "dragon-step"
+          },
+          {
+            "at": 1.388,
+            "sound": "463de5d4-f933-562e-94c3-3f6812cd23a2",
+            "slot": "FootRL",
+            "volumeHint": "Pet",
+            "comment": "dragon-hand"
+          },
+          {
+            "at": 1.388,
+            "sound": "463de5d4-f933-562e-94c3-3f6812cd23a2",
+            "slot": "FootRR",
+            "volumeHint": "Pet",
+            "comment": "dragon-hand"
+          },
+          {
+            "at": 1.436,
+            "sound": "1ca5634c-a8f2-57f9-b308-2f3c5e942fdd",
+            "slot": "FootL",
+            "volumeHint": "Pet",
+            "comment": "dragon-step"
+          },
+          {
+            "at": 1.566,
+            "sound": "1ca5634c-a8f2-57f9-b308-2f3c5e942fdd",
+            "slot": "FootR",
+            "volumeHint": "Pet",
+            "comment": "dragon-step"
+          },
+          {
+            "at": 2.308,
+            "sound": "463de5d4-f933-562e-94c3-3f6812cd23a2",
+            "slot": "FootRR",
+            "volumeHint": "Pet",
+            "comment": "dragon-hand"
+          },
+          {
+            "at": 2.326,
+            "sound": "1ca5634c-a8f2-57f9-b308-2f3c5e942fdd",
+            "slot": "FootL",
+            "volumeHint": "Pet",
+            "comment": "dragon-step"
+          },
+          {
+            "at": 2.706,
+            "sound": "1ca5634c-a8f2-57f9-b308-2f3c5e942fdd",
+            "slot": "FootR",
+            "volumeHint": "Pet",
+            "comment": "dragon-step"
+          },
+          {
+            "at": 2.728,
+            "sound": "463de5d4-f933-562e-94c3-3f6812cd23a2",
+            "slot": "FootRL",
+            "volumeHint": "Pet",
+            "comment": "dragon-hand"
+          }
+        ]
+      },
+      "dragon.rage_top.once": {
+        "animation": "rage_top",
+        "loop": false
+      }
+    }
+  },
+  {
+    "tool": "animcook",
+    "op": "clips",
+    "skeleton": "dragon",
+    "gltf": "../models/sized/dragon-chain-clips.glb",
+    "comment": "Written by art/dragon/game.py from models/dragon-flight.json; don't edit by hand.",
+    "tolerance": {
+      "rotation": 0.0003
+    },
+    "clips": {
+      "dragon.chained_crash_left.once": {
+        "animation": "chained_crash_left",
+        "loop": false
+      },
+      "dragon.chained_crash_right.once": {
+        "animation": "chained_crash_right",
+        "loop": false
+      },
+      "dragon.chained_down_left.once": {
+        "animation": "chained_down_left",
+        "loop": false
+      },
+      "dragon.chained_down_right.once": {
+        "animation": "chained_down_right",
+        "loop": false
+      },
+      "dragon.chained_free_left.once": {
+        "animation": "chained_free_left",
+        "loop": false,
+        "events": [
+          {
+            "at": 0.636,
+            "sound": "1ca5634c-a8f2-57f9-b308-2f3c5e942fdd",
+            "slot": "FootR",
+            "volumeHint": "Pet",
+            "comment": "dragon-step"
+          },
+          {
+            "at": 0.7,
+            "sound": "f42c8e8d-d109-56a5-b57a-5ad6fb443c90",
+            "slot": "Chest",
+            "volumeHint": "Pet",
+            "comment": "dragon-sinks"
+          },
+          {
+            "at": 1.508,
+            "sound": "463de5d4-f933-562e-94c3-3f6812cd23a2",
+            "slot": "FootRR",
+            "volumeHint": "Pet",
+            "comment": "dragon-hand"
+          },
+          {
+            "at": 2.216,
+            "sound": "1ca5634c-a8f2-57f9-b308-2f3c5e942fdd",
+            "slot": "FootL",
+            "volumeHint": "Pet",
+            "comment": "dragon-step"
+          },
+          {
+            "at": 2.328,
+            "sound": "463de5d4-f933-562e-94c3-3f6812cd23a2",
+            "slot": "FootRL",
+            "volumeHint": "Pet",
+            "comment": "dragon-hand"
+          }
+        ]
+      },
+      "dragon.chained_free_right.once": {
+        "animation": "chained_free_right",
+        "loop": false,
+        "events": [
+          {
+            "at": 0.636,
+            "sound": "1ca5634c-a8f2-57f9-b308-2f3c5e942fdd",
+            "slot": "FootL",
+            "volumeHint": "Pet",
+            "comment": "dragon-step"
+          },
+          {
+            "at": 0.7,
+            "sound": "f42c8e8d-d109-56a5-b57a-5ad6fb443c90",
+            "slot": "Chest",
+            "volumeHint": "Pet",
+            "comment": "dragon-sinks"
+          },
+          {
+            "at": 1.508,
+            "sound": "463de5d4-f933-562e-94c3-3f6812cd23a2",
+            "slot": "FootRL",
+            "volumeHint": "Pet",
+            "comment": "dragon-hand"
+          },
+          {
+            "at": 2.216,
+            "sound": "1ca5634c-a8f2-57f9-b308-2f3c5e942fdd",
+            "slot": "FootR",
+            "volumeHint": "Pet",
+            "comment": "dragon-step"
+          },
+          {
+            "at": 2.328,
+            "sound": "463de5d4-f933-562e-94c3-3f6812cd23a2",
+            "slot": "FootRR",
+            "volumeHint": "Pet",
+            "comment": "dragon-hand"
+          }
+        ]
+      },
+      "dragon.chained_lies_left": {
+        "animation": "chained_lies_left",
+        "loop": true
+      },
+      "dragon.chained_lies_right": {
+        "animation": "chained_lies_right",
+        "loop": true
+      }
+    }
+  },
+  {
+    "tool": "animcook",
+    "op": "clips",
+    "skeleton": "dragon",
+    "gltf": "../models/sized/dragon-tug-clips.glb",
+    "comment": "Written by art/dragon/game.py from models/dragon-flight.json; don't edit by hand.",
+    "tolerance": {
+      "rotation": 0.0003
+    },
+    "clips": {
+      "dragon.chained_between_left": {
+        "animation": "chained_between_left",
+        "loop": true
+      },
+      "dragon.chained_between_right": {
+        "animation": "chained_between_right",
+        "loop": true
+      },
+      "dragon.chained_jerk_left.once": {
+        "animation": "chained_jerk_left",
+        "loop": false
+      },
+      "dragon.chained_jerk_right.once": {
+        "animation": "chained_jerk_right",
+        "loop": false
+      },
+      "dragon.chained_pulls_left": {
+        "animation": "chained_pulls_left",
+        "loop": true
+      },
+      "dragon.chained_pulls_right": {
+        "animation": "chained_pulls_right",
+        "loop": true
+      }
+    }
+  },
+  {
+    "tool": "animcook",
+    "op": "clips",
+    "skeleton": "dragon",
+    "gltf": "../models/sized/dragon-feel-clips.glb",
+    "comment": "Written by art/dragon/game.py from models/dragon-flight.json; don't edit by hand.",
+    "tolerance": {
+      "rotation": 0.0003
+    },
+    "clips": {
+      "dragon.feel_burst.once": {
+        "animation": "feel_burst",
+        "loop": false
+      },
+      "dragon.feel_fold.once": {
+        "animation": "feel_fold",
+        "loop": false
+      },
+      "dragon.feel_plunge": {
+        "animation": "feel_plunge",
+        "loop": true
+      },
+      "dragon.feel_surge.once": {
+        "animation": "feel_surge",
+        "loop": false
+      },
+      "dragon.feel_unfold.once": {
+        "animation": "feel_unfold",
+        "loop": false
+      }
+    }
+  }
+]

@@ -1,0 +1,1 @@
+export JOBS=12 && rm -rf work/lep && mkdir -p work/lep && $PY src/lepgrey.py work/lep ref/leopard.npz && blender -b --factory-startup --python-exit-code 1 --python src/draw.py -- work/lep/shots.json work/lep "$KILN_OUT/r" ref

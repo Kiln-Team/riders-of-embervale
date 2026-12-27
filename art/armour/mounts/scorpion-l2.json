@@ -1,0 +1,26 @@
+{
+  "format": 1,
+  "armour": "l2",
+  "mount": "scorpion",
+  "about": "The armor was smashed long ago, and the scorpion's tail is the quill the arch-mage's book writes it back with: splinters hang along it like the vane of a feather, the needle is the nib, and what is lost it has drawn in light.",
+  "model": {
+    "gltf": "models/mounts/scorpion/armour/l2.glb",
+    "lods": ["models/mounts/scorpion/armour/l2_lod1.glb", "models/mounts/scorpion/armour/l2_lod2.glb", "models/mounts/scorpion/armour/l2_lod3.glb"],
+    "pixelSizes": [0, 0.012, 0.028, 0.065]
+  },
+  "materials": {
+    "scorpion.armour.l2": {
+      "kind": "opaque",
+      "albedo": "models/textures/scorpion/armour_l2_albedo.png",
+      "normal": "models/textures/scorpion/armour_l2_normal.png",
+      "metallicRoughness": "models/textures/scorpion/armour_l2_orm.png",
+      "occlusion": "models/textures/scorpion/armour_l2_orm.png",
+      "emissive": { "map": "models/textures/scorpion/armour_l2_glow.png", "strength": 1.7, "exposure": 0.75 },
+      "doubleSided": true
+    }
+  },
+  "wears": {
+    "armour": "scorpion.armour.l2"
+  },
+  "coats": ["desert"]
+}

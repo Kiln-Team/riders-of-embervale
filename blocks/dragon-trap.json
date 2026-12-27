@@ -1,0 +1,49 @@
+{
+  "format": 1,
+  "comment": "The Dragon Trap: an ability with an item, as the War Horn is (blocks/items.json), so that it goes on the action bar and is held in the hand. charges 0: the cast itself takes nothing; src/Dragon/Trap/LiveTraps.cs takes the trap out of the bag once it stands. While it is held the player's own game shows a ghost of it and keeps the attack key for itself (TrapHandPanel.cs), so nobody drinks a trap; a game that can't do that casts it, and the server sets it up ahead of the player. equipment.maxDistance is how far the crosshair reaches with it in hand, at most 31 m in the game. An ability needs something in onCast; this one never happens (chance 0). The recipe is on the list of whoever knows dragon-trap (quests/dragon-trap.json).",
+  "abilities": {
+    "dragon-trap": {
+      "name": "Dragon Trap",
+      "texts": {
+        "fr": { "name": "Piège à dragon" },
+        "de": { "name": "Drachenfalle" }
+      },
+      "cast": { "charges": 0 },
+      "onCast": [ { "chance": 0, "restores": { "stamina": 1 } } ],
+      "item": {
+        "name": "Dragon Trap",
+        "description": "Two trunks, a weighted net and a bait no dragon can resist. Set it up under open sky, far from any base, and hide. When the dragon eats, shoot one of the glowing cores.",
+        "texts": {
+          "en": { "primaryAction": "Set up" },
+          "fr": {
+            "name": "Piège à dragon",
+            "primaryAction": "Poser",
+            "description": "Deux troncs, un filet lesté et un appât auquel aucun dragon ne résiste. Posez-le à ciel ouvert, loin de toute base, et cachez-vous. Quand le dragon mange, tirez sur l'un des noyaux ardents."
+          },
+          "de": {
+            "name": "Drachenfalle",
+            "primaryAction": "Aufstellen",
+            "description": "Zwei Stämme, ein beschwertes Netz und ein Köder, dem kein Drache widersteht. Stell sie unter freiem Himmel auf, weit weg von jeder Basis, und versteck dich. Wenn der Drache frisst, schieß auf einen der glühenden Kerne."
+          }
+        },
+        "stack": 5,
+        "rarity": "epic",
+        "visual": { "icon": "icons/dragon-trap.png" },
+        "tweak": { "equipment.maxDistance": 31 },
+        "recipe": {
+          "station": "0x841ad755",
+          "needs": {
+            "Material_TX_Trophy_Fell_Dragon_head": 1,
+            "Material_T7_Celesthium_Bar": 12,
+            "Material_T7_Archaic_Core": 2,
+            "Material_T7_LavaPlant_Magma_Gel": 16,
+            "Material_T6_Water_Reptile_Leather": 20,
+            "Material_T6_Wood_Logs_Tropical": 60
+          },
+          "menuGroup": "0x841ad755/8c91ca52-be38-468c-ae74-bc6a5ffab28e",
+          "unlock": "knowledge:dragon-trap"
+        }
+      }
+    }
+  }
+}

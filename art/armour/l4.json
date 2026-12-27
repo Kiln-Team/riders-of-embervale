@@ -1,0 +1,132 @@
+{
+  "format": 1,
+  "armour": "l4",
+  "about": "Shroudgrown Barding: two went into the Shroud, a horse and its knight, and the Shroud grew them back together without knowing whose parts were whose. Ribs have closed round the horse from outside, his hand holds the lantern out from between them, half its face is his visor, his helm looks out behind the saddle. The feather pictures are for the pegasus' wings.",
+  "model": {
+    "gltf": "models/armour/l4.glb",
+    "lods": [
+      "models/armour/l4_lod1.glb",
+      "models/armour/l4_lod2.glb",
+      "models/armour/l4_lod3.glb"
+    ],
+    "pixelSizes": [
+      0,
+      0.012,
+      0.028,
+      0.065
+    ]
+  },
+  "pegasus": {
+    "gltf": "models/armour/l4_pegasus.glb",
+    "lods": [
+      "models/armour/l4_pegasus_lod1.glb",
+      "models/armour/l4_pegasus_lod2.glb",
+      "models/armour/l4_pegasus_lod3.glb"
+    ],
+    "pixelSizes": [
+      0,
+      0.012,
+      0.028,
+      0.065
+    ]
+  },
+  "materials": {
+    "armour.l4.main": {
+      "kind": "opaque",
+      "albedo": "models/textures/armour/l4_main.png",
+      "normal": "models/textures/armour/l4_main_n.png",
+      "metallicRoughness": "models/textures/armour/l4_main_orm.png",
+      "occlusion": "models/textures/armour/l4_main_orm.png",
+      "emissive": {
+        "map": "models/textures/armour/l4_main_glow.png",
+        "strength": 2,
+        "exposure": 0.75
+      },
+      "doubleSided": true
+    },
+    "armour.l4.fine": {
+      "kind": "opaque",
+      "albedo": "models/textures/armour/l4_fine.png",
+      "normal": "models/textures/armour/l4_fine_n.png",
+      "metallicRoughness": "models/textures/armour/l4_fine_orm.png",
+      "occlusion": "models/textures/armour/l4_fine_orm.png",
+      "emissive": {
+        "map": "models/textures/armour/l4_fine_glow.png",
+        "strength": 2,
+        "exposure": 0.75
+      },
+      "doubleSided": true
+    },
+    "armour.l4.soft": {
+      "kind": "dithered",
+      "albedo": "models/textures/armour/l4_soft.png",
+      "roughness": 0.95,
+      "metallic": 0,
+      "emissive": {
+        "map": "models/textures/armour/l4_soft_glow.png",
+        "strength": 1,
+        "exposure": 0.75
+      },
+      "doubleSided": true
+    },
+    "armour.l4.steel": {
+      "kind": "metal",
+      "albedo": "models/textures/metal_albedo.png",
+      "tint": "#7d8a8c",
+      "normal": "models/textures/metal_normal.png",
+      "metallicRoughness": "models/textures/metal_orm.png",
+      "occlusion": "models/textures/metal_orm.png",
+      "doubleSided": true
+    },
+    "armour.l4.leather": {
+      "albedo": "models/textures/leather_albedo.png",
+      "tint": "#59636e",
+      "normal": "models/textures/leather_normal.png",
+      "metallicRoughness": "models/textures/leather_orm.png",
+      "occlusion": "models/textures/leather_orm.png",
+      "doubleSided": true
+    },
+    "armour.l4.feather": {
+      "kind": "dithered",
+      "albedo": "models/textures/armour/l4_feather.png",
+      "doubleSided": true,
+      "translucent": 0.3,
+      "normal": "models/textures/feather_normal.png",
+      "metallicRoughness": "models/textures/feather_orm.png",
+      "occlusion": "models/textures/feather_orm.png",
+      "emissive": {
+        "map": "models/textures/armour/l4_feather_glow.png",
+        "strength": 1.2,
+        "exposure": 0.75
+      }
+    }
+  },
+  "items": [
+    {
+      "key": "l4",
+      "icon": "icons/horse-armor-l4.png",
+      "wears": {
+        "AR_Main": "armour.l4.main",
+        "AR_Fine": "armour.l4.fine",
+        "AR_Soft": "armour.l4.soft",
+        "WH_Steel": "armour.l4.steel",
+        "WH_Leather": "armour.l4.leather",
+        "WH_Feather": "armour.l4.feather"
+      },
+      "name": {
+        "en": "Shroudgrown Barding",
+        "de": "Miasmawuchs-Rossharnisch",
+        "fr": "Barde de Brume-racine"
+      },
+      "description": {
+        "en": "Two went into the Shroud, a horse and its knight. This is what came back, and the lantern is still burning.",
+        "de": "Zwei gingen ins Miasma, ein Pferd und sein Ritter. Das hier kam zurück, und die Laterne brennt noch.",
+        "fr": "Ils étaient deux à entrer dans la Brume, un cheval et son chevalier. Voilà ce qui en est revenu, et la lanterne brûle toujours."
+      },
+      "rarity": "Legendary",
+      "hit": 0.72
+    }
+  ],
+  "effects": "art/armour/l4.effects.json",
+  "credits": "own work, no third-party files"
+}

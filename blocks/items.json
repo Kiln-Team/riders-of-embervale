@@ -1,0 +1,46 @@
+{
+  "format": 1,
+  "comment": "The War Horn: an ability with an item, because that is the item Kiln can keep. Its item is potion-kind, so it goes on the action bar and is raised to the mouth when used, and charges 0 means a use takes nothing: the horn never leaves its slot. primaryAction is the word beside the button while the horn is in the hand; without it that is the potion's, \"Drink\", and the English one is also every other language's. What a blow does is src/Kit/Horn.cs, which hears the cast. An ability needs something in onCast; this one never happens (chance 0). visual.model is the war-horn step of assets/cook.json (Kiln makes the GUID from the mod and that name). With visual.vfx Kiln makes the item a template for the right hand, and tweak has the horn carried as a great sword is, the hand before the shoulder: the only way to stand and walk in which one grip points the bell ahead and up and also brings the mouthpiece to the lips in the drinking clip. art/horn/make_model.py has the numbers. How it is made: content/horn.json.",
+  "abilities": {
+    "war-horn": {
+      "name": "War Horn",
+      "texts": {
+        "fr": { "name": "Cor de guerre" },
+        "de": { "name": "Kriegshorn" }
+      },
+      "cast": { "charges": 0 },
+      "onCast": [ { "chance": 0, "restores": { "stamina": 1 } } ],
+      "item": {
+        "name": "War Horn",
+        "description": "Blow it to open your stable. From there you call your mount to you. The horn is never used up.",
+        "texts": {
+          "en": { "primaryAction": "Blow" },
+          "fr": { "name": "Cor de guerre", "primaryAction": "Souffler", "description": "Sonnez du cor pour ouvrir votre écurie. De là, vous appelez votre monture. Le cor ne s'use jamais." },
+          "de": { "name": "Kriegshorn", "primaryAction": "Blasen", "description": "Blas hinein, um deinen Stall zu öffnen. Von dort rufst du dein Reittier zu dir. Das Horn wird nie verbraucht." }
+        },
+        "stack": 1,
+        "rarity": "rare",
+        "visual": { "model": "c4326810-fae5-5655-b5f8-8ca1d3f3f9b8", "icon": "icons/war-horn.png", "vfx": "horn-in-hand" },
+        "tweak": { "equipment.primaryAnimationSet": "GreatSword" }
+      }
+    }
+  },
+  "vfx": {
+    "horn-in-hand": {
+      "comment": "Shows nothing, on purpose. A potion-kind item has nothing in the hand: Kiln 33.25 makes a template for the hand only for a look with an effect, so the horn's look has one.",
+      "cullDistance": [0.5, 1],
+      "particles": [{ "burst": 1, "lifetime": 0.05, "speed": 0, "size": 0.001, "alpha": 0, "color": "#000000" }]
+    }
+  },
+  "materials": {
+    "horn.surface": {
+      "comment": "One surface for the whole horn: art/horn/make_model.py.",
+      "albedo": "models/textures/horn_albedo.png",
+      "normal": "models/textures/horn_normal.png",
+      "metallicRoughness": "models/textures/horn_orm.png",
+      "occlusion": "models/textures/horn_orm.png",
+      "roughness": 1,
+      "metallic": 1
+    }
+  }
+}

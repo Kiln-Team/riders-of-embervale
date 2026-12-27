@@ -1,0 +1,392 @@
+// What the trap for a dragon needs that the game doesn't have, made by art/trap/wire.py: change it there. Its pieces are things from the game's building menu with a model and a body of their own, in the size
+// they have in the model, so nothing about them is measured or guessed (src/Dragon/Hunt/TrapParts.cs). The game takes a thing away within three seconds when there is no ground right under it; these are without that rule.
+// Nobody bumps into the net: it falls onto hunters and dragon, and once lifted her off the ground. The cores are the training doll, because the game says who hit that. The last piece is a post that may hang as
+// well: a splinter of it in a dazed dragon's head carries "Finish it" (src/Dragon/Hunt/HuntDown.cs). A post that is only solid stands where the post one sees moves on its own (art/trap/moves.py). Never change a guid.
+{
+  "format": 1,
+  "templates": {
+    "add": [
+      {
+        "guid": "f9e61cf0-4c51-57b5-9143-ca316e884619",
+        "name": "kiln-warhorse.trap-net",
+        "base": "item:Prop_Decoration_T6_Fence_Bamboo_01",
+        "removeComponents": [
+          "AttachToSurface",
+          "AttachToSurfaceIsSleeping",
+          "StaticCollider",
+          "StaticClientCollider"
+        ],
+        "fields": {
+          "ModelResource.model": "337ba361-4c32-53a7-a37a-deafac68b78c"
+        }
+      },
+      {
+        "guid": "a561f181-78cd-5fef-a897-3a93b0427340",
+        "name": "kiln-warhorse.finish-prompt",
+        "base": "item:Prop_Decoration_T6_Fence_Wood_Pole_01",
+        "removeComponents": [
+          "AttachToSurface",
+          "AttachToSurfaceIsSleeping"
+        ]
+      },
+      {
+        "guid": "f259c243-1529-5c9f-9ea9-cdb05fc0ad77",
+        "name": "kiln-warhorse.trap-net-lies",
+        "base": "item:Prop_Decoration_T6_Fence_Bamboo_01",
+        "removeComponents": [
+          "AttachToSurface",
+          "AttachToSurfaceIsSleeping",
+          "StaticCollider",
+          "StaticClientCollider"
+        ],
+        "fields": {
+          "ModelResource.model": "5106e826-712f-5537-b227-14a77ca98fe2"
+        }
+      },
+      {
+        "guid": "e26f730b-c42c-587a-a458-6ff0dd1e1f64",
+        "name": "kiln-warhorse.trap-post-a",
+        "base": "item:Prop_Decoration_T6_Fence_Wood_Pole_01",
+        "removeComponents": [
+          "AttachToSurface",
+          "AttachToSurfaceIsSleeping"
+        ],
+        "growArrays": {
+          "ColliderResourceComponent.colliders[0].dataArray": 5,
+          "ColliderResourceComponent.colliders[0].joltObjects[0].shapeIndexList": 5
+        },
+        "fields": {
+          "ModelResource.model": "39f695ab-1f74-5804-a5d4-37f474004e8c",
+          "ColliderResourceComponent.colliders[0].dataArray[0].offset.x": 0.0,
+          "ColliderResourceComponent.colliders[0].dataArray[0].offset.y": 0.45,
+          "ColliderResourceComponent.colliders[0].dataArray[0].offset.z": 0.0,
+          "ColliderResourceComponent.colliders[0].dataArray[0].orientation.y": 0,
+          "ColliderResourceComponent.colliders[0].dataArray[0].orientation.w": 1,
+          "ColliderResourceComponent.colliders[0].dataArray[0].shape.halfSize.x": 0.72,
+          "ColliderResourceComponent.colliders[0].dataArray[0].shape.halfSize.y": 0.85,
+          "ColliderResourceComponent.colliders[0].dataArray[0].shape.halfSize.z": 0.8,
+          "ColliderResourceComponent.colliders[0].joltObjects[0].shapeIndexList[0]": 0,
+          "ColliderResourceComponent.colliders[0].dataArray[1].offset.x": 0.08,
+          "ColliderResourceComponent.colliders[0].dataArray[1].offset.y": 1.95,
+          "ColliderResourceComponent.colliders[0].dataArray[1].offset.z": 0.04,
+          "ColliderResourceComponent.colliders[0].dataArray[1].orientation.y": 0,
+          "ColliderResourceComponent.colliders[0].dataArray[1].orientation.w": 1,
+          "ColliderResourceComponent.colliders[0].dataArray[1].shape.halfSize.x": 0.48,
+          "ColliderResourceComponent.colliders[0].dataArray[1].shape.halfSize.y": 0.85,
+          "ColliderResourceComponent.colliders[0].dataArray[1].shape.halfSize.z": 0.5,
+          "ColliderResourceComponent.colliders[0].joltObjects[0].shapeIndexList[1]": 1,
+          "ColliderResourceComponent.colliders[0].dataArray[2].offset.x": 0.33,
+          "ColliderResourceComponent.colliders[0].dataArray[2].offset.y": 3.9,
+          "ColliderResourceComponent.colliders[0].dataArray[2].offset.z": 0.0,
+          "ColliderResourceComponent.colliders[0].dataArray[2].orientation.y": 0,
+          "ColliderResourceComponent.colliders[0].dataArray[2].orientation.w": 1,
+          "ColliderResourceComponent.colliders[0].dataArray[2].shape.halfSize.x": 0.5,
+          "ColliderResourceComponent.colliders[0].dataArray[2].shape.halfSize.y": 1.2,
+          "ColliderResourceComponent.colliders[0].dataArray[2].shape.halfSize.z": 0.46,
+          "ColliderResourceComponent.colliders[0].joltObjects[0].shapeIndexList[2]": 2,
+          "ColliderResourceComponent.colliders[0].dataArray[3].offset.x": 0.62,
+          "ColliderResourceComponent.colliders[0].dataArray[3].offset.y": 6.6,
+          "ColliderResourceComponent.colliders[0].dataArray[3].offset.z": 0.04,
+          "ColliderResourceComponent.colliders[0].dataArray[3].orientation.y": 0,
+          "ColliderResourceComponent.colliders[0].dataArray[3].orientation.w": 1,
+          "ColliderResourceComponent.colliders[0].dataArray[3].shape.halfSize.x": 0.43,
+          "ColliderResourceComponent.colliders[0].dataArray[3].shape.halfSize.y": 1.7,
+          "ColliderResourceComponent.colliders[0].dataArray[3].shape.halfSize.z": 0.42,
+          "ColliderResourceComponent.colliders[0].joltObjects[0].shapeIndexList[3]": 3,
+          "ColliderResourceComponent.colliders[0].dataArray[4].offset.x": -1.6,
+          "ColliderResourceComponent.colliders[0].dataArray[4].offset.y": 0.25,
+          "ColliderResourceComponent.colliders[0].dataArray[4].offset.z": 0.0,
+          "ColliderResourceComponent.colliders[0].dataArray[4].orientation.y": 0,
+          "ColliderResourceComponent.colliders[0].dataArray[4].orientation.w": 1,
+          "ColliderResourceComponent.colliders[0].dataArray[4].shape.halfSize.x": 0.95,
+          "ColliderResourceComponent.colliders[0].dataArray[4].shape.halfSize.y": 0.25,
+          "ColliderResourceComponent.colliders[0].dataArray[4].shape.halfSize.z": 0.13,
+          "ColliderResourceComponent.colliders[0].joltObjects[0].shapeIndexList[4]": 4,
+          "ColliderResourceComponent.colliders[0].joltObjects[0].hash.value": 4103993521
+        }
+      },
+      {
+        "guid": "23235f4b-6237-522d-bd11-eca3a6181fc2",
+        "name": "kiln-warhorse.trap-post-b",
+        "base": "item:Prop_Decoration_T6_Fence_Wood_Pole_01",
+        "removeComponents": [
+          "AttachToSurface",
+          "AttachToSurfaceIsSleeping"
+        ],
+        "growArrays": {
+          "ColliderResourceComponent.colliders[0].dataArray": 5,
+          "ColliderResourceComponent.colliders[0].joltObjects[0].shapeIndexList": 5
+        },
+        "fields": {
+          "ModelResource.model": "406ddb6d-68b6-56b3-ac80-e50a4fc92520",
+          "ColliderResourceComponent.colliders[0].dataArray[0].offset.x": 0.0,
+          "ColliderResourceComponent.colliders[0].dataArray[0].offset.y": 0.45,
+          "ColliderResourceComponent.colliders[0].dataArray[0].offset.z": 0.0,
+          "ColliderResourceComponent.colliders[0].dataArray[0].orientation.y": 0,
+          "ColliderResourceComponent.colliders[0].dataArray[0].orientation.w": 1,
+          "ColliderResourceComponent.colliders[0].dataArray[0].shape.halfSize.x": 0.72,
+          "ColliderResourceComponent.colliders[0].dataArray[0].shape.halfSize.y": 0.85,
+          "ColliderResourceComponent.colliders[0].dataArray[0].shape.halfSize.z": 0.8,
+          "ColliderResourceComponent.colliders[0].joltObjects[0].shapeIndexList[0]": 0,
+          "ColliderResourceComponent.colliders[0].dataArray[1].offset.x": -0.08,
+          "ColliderResourceComponent.colliders[0].dataArray[1].offset.y": 1.95,
+          "ColliderResourceComponent.colliders[0].dataArray[1].offset.z": 0.04,
+          "ColliderResourceComponent.colliders[0].dataArray[1].orientation.y": 0,
+          "ColliderResourceComponent.colliders[0].dataArray[1].orientation.w": 1,
+          "ColliderResourceComponent.colliders[0].dataArray[1].shape.halfSize.x": 0.48,
+          "ColliderResourceComponent.colliders[0].dataArray[1].shape.halfSize.y": 0.85,
+          "ColliderResourceComponent.colliders[0].dataArray[1].shape.halfSize.z": 0.5,
+          "ColliderResourceComponent.colliders[0].joltObjects[0].shapeIndexList[1]": 1,
+          "ColliderResourceComponent.colliders[0].dataArray[2].offset.x": -0.33,
+          "ColliderResourceComponent.colliders[0].dataArray[2].offset.y": 3.9,
+          "ColliderResourceComponent.colliders[0].dataArray[2].offset.z": 0.0,
+          "ColliderResourceComponent.colliders[0].dataArray[2].orientation.y": 0,
+          "ColliderResourceComponent.colliders[0].dataArray[2].orientation.w": 1,
+          "ColliderResourceComponent.colliders[0].dataArray[2].shape.halfSize.x": 0.5,
+          "ColliderResourceComponent.colliders[0].dataArray[2].shape.halfSize.y": 1.2,
+          "ColliderResourceComponent.colliders[0].dataArray[2].shape.halfSize.z": 0.46,
+          "ColliderResourceComponent.colliders[0].joltObjects[0].shapeIndexList[2]": 2,
+          "ColliderResourceComponent.colliders[0].dataArray[3].offset.x": -0.62,
+          "ColliderResourceComponent.colliders[0].dataArray[3].offset.y": 6.6,
+          "ColliderResourceComponent.colliders[0].dataArray[3].offset.z": 0.04,
+          "ColliderResourceComponent.colliders[0].dataArray[3].orientation.y": 0,
+          "ColliderResourceComponent.colliders[0].dataArray[3].orientation.w": 1,
+          "ColliderResourceComponent.colliders[0].dataArray[3].shape.halfSize.x": 0.43,
+          "ColliderResourceComponent.colliders[0].dataArray[3].shape.halfSize.y": 1.7,
+          "ColliderResourceComponent.colliders[0].dataArray[3].shape.halfSize.z": 0.42,
+          "ColliderResourceComponent.colliders[0].joltObjects[0].shapeIndexList[3]": 3,
+          "ColliderResourceComponent.colliders[0].dataArray[4].offset.x": 1.6,
+          "ColliderResourceComponent.colliders[0].dataArray[4].offset.y": 0.25,
+          "ColliderResourceComponent.colliders[0].dataArray[4].offset.z": 0.0,
+          "ColliderResourceComponent.colliders[0].dataArray[4].orientation.y": 0,
+          "ColliderResourceComponent.colliders[0].dataArray[4].orientation.w": 1,
+          "ColliderResourceComponent.colliders[0].dataArray[4].shape.halfSize.x": 0.95,
+          "ColliderResourceComponent.colliders[0].dataArray[4].shape.halfSize.y": 0.25,
+          "ColliderResourceComponent.colliders[0].dataArray[4].shape.halfSize.z": 0.13,
+          "ColliderResourceComponent.colliders[0].joltObjects[0].shapeIndexList[4]": 4,
+          "ColliderResourceComponent.colliders[0].joltObjects[0].hash.value": 2568495244
+        }
+      },
+      {
+        "guid": "54468e99-879d-5815-ab9f-e260484af018",
+        "name": "kiln-warhorse.trap-post-a-solid",
+        "base": "item:Prop_Decoration_T6_Fence_Wood_Pole_01",
+        "removeComponents": [
+          "AttachToSurface",
+          "AttachToSurfaceIsSleeping"
+        ],
+        "growArrays": {
+          "ColliderResourceComponent.colliders[0].dataArray": 5,
+          "ColliderResourceComponent.colliders[0].joltObjects[0].shapeIndexList": 5
+        },
+        "fields": {
+          "ModelResource.model": "00e7403d-7b13-5abb-97bd-15a9de16aeea",
+          "ColliderResourceComponent.colliders[0].dataArray[0].offset.x": 0.0,
+          "ColliderResourceComponent.colliders[0].dataArray[0].offset.y": 0.45,
+          "ColliderResourceComponent.colliders[0].dataArray[0].offset.z": 0.0,
+          "ColliderResourceComponent.colliders[0].dataArray[0].orientation.y": 0,
+          "ColliderResourceComponent.colliders[0].dataArray[0].orientation.w": 1,
+          "ColliderResourceComponent.colliders[0].dataArray[0].shape.halfSize.x": 0.72,
+          "ColliderResourceComponent.colliders[0].dataArray[0].shape.halfSize.y": 0.85,
+          "ColliderResourceComponent.colliders[0].dataArray[0].shape.halfSize.z": 0.8,
+          "ColliderResourceComponent.colliders[0].joltObjects[0].shapeIndexList[0]": 0,
+          "ColliderResourceComponent.colliders[0].dataArray[1].offset.x": 0.08,
+          "ColliderResourceComponent.colliders[0].dataArray[1].offset.y": 1.95,
+          "ColliderResourceComponent.colliders[0].dataArray[1].offset.z": 0.04,
+          "ColliderResourceComponent.colliders[0].dataArray[1].orientation.y": 0,
+          "ColliderResourceComponent.colliders[0].dataArray[1].orientation.w": 1,
+          "ColliderResourceComponent.colliders[0].dataArray[1].shape.halfSize.x": 0.48,
+          "ColliderResourceComponent.colliders[0].dataArray[1].shape.halfSize.y": 0.85,
+          "ColliderResourceComponent.colliders[0].dataArray[1].shape.halfSize.z": 0.5,
+          "ColliderResourceComponent.colliders[0].joltObjects[0].shapeIndexList[1]": 1,
+          "ColliderResourceComponent.colliders[0].dataArray[2].offset.x": 0.33,
+          "ColliderResourceComponent.colliders[0].dataArray[2].offset.y": 3.9,
+          "ColliderResourceComponent.colliders[0].dataArray[2].offset.z": 0.0,
+          "ColliderResourceComponent.colliders[0].dataArray[2].orientation.y": 0,
+          "ColliderResourceComponent.colliders[0].dataArray[2].orientation.w": 1,
+          "ColliderResourceComponent.colliders[0].dataArray[2].shape.halfSize.x": 0.5,
+          "ColliderResourceComponent.colliders[0].dataArray[2].shape.halfSize.y": 1.2,
+          "ColliderResourceComponent.colliders[0].dataArray[2].shape.halfSize.z": 0.46,
+          "ColliderResourceComponent.colliders[0].joltObjects[0].shapeIndexList[2]": 2,
+          "ColliderResourceComponent.colliders[0].dataArray[3].offset.x": 0.62,
+          "ColliderResourceComponent.colliders[0].dataArray[3].offset.y": 6.6,
+          "ColliderResourceComponent.colliders[0].dataArray[3].offset.z": 0.04,
+          "ColliderResourceComponent.colliders[0].dataArray[3].orientation.y": 0,
+          "ColliderResourceComponent.colliders[0].dataArray[3].orientation.w": 1,
+          "ColliderResourceComponent.colliders[0].dataArray[3].shape.halfSize.x": 0.43,
+          "ColliderResourceComponent.colliders[0].dataArray[3].shape.halfSize.y": 1.7,
+          "ColliderResourceComponent.colliders[0].dataArray[3].shape.halfSize.z": 0.42,
+          "ColliderResourceComponent.colliders[0].joltObjects[0].shapeIndexList[3]": 3,
+          "ColliderResourceComponent.colliders[0].dataArray[4].offset.x": -1.6,
+          "ColliderResourceComponent.colliders[0].dataArray[4].offset.y": 0.25,
+          "ColliderResourceComponent.colliders[0].dataArray[4].offset.z": 0.0,
+          "ColliderResourceComponent.colliders[0].dataArray[4].orientation.y": 0,
+          "ColliderResourceComponent.colliders[0].dataArray[4].orientation.w": 1,
+          "ColliderResourceComponent.colliders[0].dataArray[4].shape.halfSize.x": 0.95,
+          "ColliderResourceComponent.colliders[0].dataArray[4].shape.halfSize.y": 0.25,
+          "ColliderResourceComponent.colliders[0].dataArray[4].shape.halfSize.z": 0.13,
+          "ColliderResourceComponent.colliders[0].joltObjects[0].shapeIndexList[4]": 4,
+          "ColliderResourceComponent.colliders[0].joltObjects[0].hash.value": 4103993521
+        }
+      },
+      {
+        "guid": "b79767ff-04f5-5a06-9d6e-af95e5147ffe",
+        "name": "kiln-warhorse.trap-post-b-solid",
+        "base": "item:Prop_Decoration_T6_Fence_Wood_Pole_01",
+        "removeComponents": [
+          "AttachToSurface",
+          "AttachToSurfaceIsSleeping"
+        ],
+        "growArrays": {
+          "ColliderResourceComponent.colliders[0].dataArray": 5,
+          "ColliderResourceComponent.colliders[0].joltObjects[0].shapeIndexList": 5
+        },
+        "fields": {
+          "ModelResource.model": "00e7403d-7b13-5abb-97bd-15a9de16aeea",
+          "ColliderResourceComponent.colliders[0].dataArray[0].offset.x": 0.0,
+          "ColliderResourceComponent.colliders[0].dataArray[0].offset.y": 0.45,
+          "ColliderResourceComponent.colliders[0].dataArray[0].offset.z": 0.0,
+          "ColliderResourceComponent.colliders[0].dataArray[0].orientation.y": 0,
+          "ColliderResourceComponent.colliders[0].dataArray[0].orientation.w": 1,
+          "ColliderResourceComponent.colliders[0].dataArray[0].shape.halfSize.x": 0.72,
+          "ColliderResourceComponent.colliders[0].dataArray[0].shape.halfSize.y": 0.85,
+          "ColliderResourceComponent.colliders[0].dataArray[0].shape.halfSize.z": 0.8,
+          "ColliderResourceComponent.colliders[0].joltObjects[0].shapeIndexList[0]": 0,
+          "ColliderResourceComponent.colliders[0].dataArray[1].offset.x": -0.08,
+          "ColliderResourceComponent.colliders[0].dataArray[1].offset.y": 1.95,
+          "ColliderResourceComponent.colliders[0].dataArray[1].offset.z": 0.04,
+          "ColliderResourceComponent.colliders[0].dataArray[1].orientation.y": 0,
+          "ColliderResourceComponent.colliders[0].dataArray[1].orientation.w": 1,
+          "ColliderResourceComponent.colliders[0].dataArray[1].shape.halfSize.x": 0.48,
+          "ColliderResourceComponent.colliders[0].dataArray[1].shape.halfSize.y": 0.85,
+          "ColliderResourceComponent.colliders[0].dataArray[1].shape.halfSize.z": 0.5,
+          "ColliderResourceComponent.colliders[0].joltObjects[0].shapeIndexList[1]": 1,
+          "ColliderResourceComponent.colliders[0].dataArray[2].offset.x": -0.33,
+          "ColliderResourceComponent.colliders[0].dataArray[2].offset.y": 3.9,
+          "ColliderResourceComponent.colliders[0].dataArray[2].offset.z": 0.0,
+          "ColliderResourceComponent.colliders[0].dataArray[2].orientation.y": 0,
+          "ColliderResourceComponent.colliders[0].dataArray[2].orientation.w": 1,
+          "ColliderResourceComponent.colliders[0].dataArray[2].shape.halfSize.x": 0.5,
+          "ColliderResourceComponent.colliders[0].dataArray[2].shape.halfSize.y": 1.2,
+          "ColliderResourceComponent.colliders[0].dataArray[2].shape.halfSize.z": 0.46,
+          "ColliderResourceComponent.colliders[0].joltObjects[0].shapeIndexList[2]": 2,
+          "ColliderResourceComponent.colliders[0].dataArray[3].offset.x": -0.62,
+          "ColliderResourceComponent.colliders[0].dataArray[3].offset.y": 6.6,
+          "ColliderResourceComponent.colliders[0].dataArray[3].offset.z": 0.04,
+          "ColliderResourceComponent.colliders[0].dataArray[3].orientation.y": 0,
+          "ColliderResourceComponent.colliders[0].dataArray[3].orientation.w": 1,
+          "ColliderResourceComponent.colliders[0].dataArray[3].shape.halfSize.x": 0.43,
+          "ColliderResourceComponent.colliders[0].dataArray[3].shape.halfSize.y": 1.7,
+          "ColliderResourceComponent.colliders[0].dataArray[3].shape.halfSize.z": 0.42,
+          "ColliderResourceComponent.colliders[0].joltObjects[0].shapeIndexList[3]": 3,
+          "ColliderResourceComponent.colliders[0].dataArray[4].offset.x": 1.6,
+          "ColliderResourceComponent.colliders[0].dataArray[4].offset.y": 0.25,
+          "ColliderResourceComponent.colliders[0].dataArray[4].offset.z": 0.0,
+          "ColliderResourceComponent.colliders[0].dataArray[4].orientation.y": 0,
+          "ColliderResourceComponent.colliders[0].dataArray[4].orientation.w": 1,
+          "ColliderResourceComponent.colliders[0].dataArray[4].shape.halfSize.x": 0.95,
+          "ColliderResourceComponent.colliders[0].dataArray[4].shape.halfSize.y": 0.25,
+          "ColliderResourceComponent.colliders[0].dataArray[4].shape.halfSize.z": 0.13,
+          "ColliderResourceComponent.colliders[0].joltObjects[0].shapeIndexList[4]": 4,
+          "ColliderResourceComponent.colliders[0].joltObjects[0].hash.value": 2568495244
+        }
+      },
+      {
+        "guid": "44f79f84-51b8-56eb-82c5-ae0a8433ee66",
+        "name": "kiln-warhorse.trap-core-a",
+        "base": "item:Prop_Decoration_T3_TrainingDoll_01",
+        "removeComponents": [
+          "AttachToSurface",
+          "AttachToSurfaceIsSleeping",
+          "SubEntities"
+        ],
+        "addComponents": [
+          "VfxComponent",
+          "VfxComponentResource"
+        ],
+        "fields": {
+          "ModelResource.model": "c624a5dc-2429-59a3-a5d5-d912e690c8a6",
+          "VfxComponentResource.vfx": "06a7b6e9-7de3-500c-b4a6-8ba2be1c5d50",
+          "VfxComponent.slot": "Root",
+          "VfxComponent.attachmentOffset.orientationOffset.w": 1,
+          "ColliderResourceComponent.colliders[0].dataArray[0].offset.y": -1.47,
+          "ColliderResourceComponent.colliders[0].dataArray[0].shape.radius": 0.45,
+          "ColliderResourceComponent.colliders[0].dataArray[0].shape.length": 1.48,
+          "ColliderResourceComponent.colliders[0].joltObjects[0].hash.value": 2468423858,
+          "TargetingTransform.offset.localOffset.y": 0,
+          "UiOffsets.healthBarOffset.worldOffset.y": 0.7
+        }
+      },
+      {
+        "guid": "34e6c69f-6121-5292-aef0-1408b6806bf4",
+        "name": "kiln-warhorse.trap-core-b",
+        "base": "item:Prop_Decoration_T3_TrainingDoll_01",
+        "removeComponents": [
+          "AttachToSurface",
+          "AttachToSurfaceIsSleeping",
+          "SubEntities"
+        ],
+        "addComponents": [
+          "VfxComponent",
+          "VfxComponentResource"
+        ],
+        "fields": {
+          "ModelResource.model": "ba074f7c-df96-5a27-8447-c1b27e1db449",
+          "VfxComponentResource.vfx": "06a7b6e9-7de3-500c-b4a6-8ba2be1c5d50",
+          "VfxComponent.slot": "Root",
+          "VfxComponent.attachmentOffset.orientationOffset.w": 1,
+          "ColliderResourceComponent.colliders[0].dataArray[0].offset.y": -1.47,
+          "ColliderResourceComponent.colliders[0].dataArray[0].shape.radius": 0.45,
+          "ColliderResourceComponent.colliders[0].dataArray[0].shape.length": 1.48,
+          "ColliderResourceComponent.colliders[0].joltObjects[0].hash.value": 242901292,
+          "TargetingTransform.offset.localOffset.y": 0,
+          "UiOffsets.healthBarOffset.worldOffset.y": 0.7
+        }
+      },
+      {
+        "guid": "b0f951af-de90-5975-9556-53961620f3d8",
+        "name": "kiln-warhorse.trap-bait",
+        "base": "item:Prop_Decoration_T6_Fence_Wood_Pole_01",
+        "removeComponents": [
+          "AttachToSurface",
+          "AttachToSurfaceIsSleeping"
+        ],
+        "growArrays": {
+          "ColliderResourceComponent.colliders[0].dataArray": 3,
+          "ColliderResourceComponent.colliders[0].joltObjects[0].shapeIndexList": 3
+        },
+        "fields": {
+          "ModelResource.model": "72a68205-c4cc-568c-b600-6ea905d17d3e",
+          "ColliderResourceComponent.colliders[0].dataArray[0].offset.x": 0.0,
+          "ColliderResourceComponent.colliders[0].dataArray[0].offset.y": 1.05,
+          "ColliderResourceComponent.colliders[0].dataArray[0].offset.z": 0.0,
+          "ColliderResourceComponent.colliders[0].dataArray[0].orientation.y": 0,
+          "ColliderResourceComponent.colliders[0].dataArray[0].orientation.w": 1,
+          "ColliderResourceComponent.colliders[0].dataArray[0].shape.halfSize.x": 0.18,
+          "ColliderResourceComponent.colliders[0].dataArray[0].shape.halfSize.y": 1.75,
+          "ColliderResourceComponent.colliders[0].dataArray[0].shape.halfSize.z": 0.18,
+          "ColliderResourceComponent.colliders[0].joltObjects[0].shapeIndexList[0]": 0,
+          "ColliderResourceComponent.colliders[0].dataArray[1].offset.x": 0.0,
+          "ColliderResourceComponent.colliders[0].dataArray[1].offset.y": 0.05,
+          "ColliderResourceComponent.colliders[0].dataArray[1].offset.z": 0.0,
+          "ColliderResourceComponent.colliders[0].dataArray[1].orientation.y": 0,
+          "ColliderResourceComponent.colliders[0].dataArray[1].orientation.w": 1,
+          "ColliderResourceComponent.colliders[0].dataArray[1].shape.halfSize.x": 0.45,
+          "ColliderResourceComponent.colliders[0].dataArray[1].shape.halfSize.y": 0.45,
+          "ColliderResourceComponent.colliders[0].dataArray[1].shape.halfSize.z": 0.45,
+          "ColliderResourceComponent.colliders[0].joltObjects[0].shapeIndexList[1]": 1,
+          "ColliderResourceComponent.colliders[0].dataArray[2].offset.x": 0.09,
+          "ColliderResourceComponent.colliders[0].dataArray[2].offset.y": 2.35,
+          "ColliderResourceComponent.colliders[0].dataArray[2].offset.z": -0.12,
+          "ColliderResourceComponent.colliders[0].dataArray[2].orientation.y": 0,
+          "ColliderResourceComponent.colliders[0].dataArray[2].orientation.w": 1,
+          "ColliderResourceComponent.colliders[0].dataArray[2].shape.halfSize.x": 1.26,
+          "ColliderResourceComponent.colliders[0].dataArray[2].shape.halfSize.y": 0.45,
+          "ColliderResourceComponent.colliders[0].dataArray[2].shape.halfSize.z": 0.3,
+          "ColliderResourceComponent.colliders[0].joltObjects[0].shapeIndexList[2]": 2,
+          "ColliderResourceComponent.colliders[0].joltObjects[0].hash.value": 789797773
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,35 @@
+// How the dragon's armour is made (out/dragon/armour/PROPOSAL.md): blacksmith, tab Armour, like the horse's legendary ones. It waits for a knowledge of its own,
+// which whoever has tamed a dragon gets (src/Kit/DragonArmorRecipe.cs; knowledgeOrQueryId is quests/dragon-armor.json's "dragon-armor"). Here and not in
+// blocks/, like the horn's (content/horn.json). The guid is chosen freely, once, and never changes.
+{
+  "format": 1,
+  "recipes": {
+    "add": [
+      {
+        "guid": "d31a3350-4f2d-47fa-ab28-581e767100ca",
+        "name": "kiln-warhorse.dragon-armor-night.recipe",
+        "station": "0x41bf48ce",
+        "menuGroup": "0x41bf48ce/b50bb867-6d23-4d69-8c51-9e61212e2aec",
+        "inputs": [
+          { "item": "Material_T7_Celesthium_Bar", "count": 20 },
+          { "item": "Material_T7_Moonstone", "count": 20 },
+          { "item": "Material_T7_Diamond", "count": 10 },
+          { "item": "Material_T7_Sparkling_Dust", "count": 6 },
+          { "item": "Material_T7_Ancient_Infusion", "count": 4 },
+          { "item": "Material_T7_Archaic_Core", "count": 4 },
+          { "item": "Material_T7_WildBeast_Scales", "count": 15 }
+        ],
+        "outputs": [
+          { "item": "kiln-warhorse.dragon-armor-night", "count": 1 }
+        ],
+        "fields": {
+          "knowledgeRequirement.knowledgeOrQueryId": 653903124,
+          "knowledgeRequirement.compareValue": 1,
+          "knowledgeRequirement.compareOperator": "Equals",
+          "knowledgeRequirement.type": "SimpleBool",
+          "knowledgeRequirement.isExplicitPlayerKnowledgeQuery": true
+        }
+      }
+    ]
+  }
+}

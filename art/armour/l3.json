@@ -1,0 +1,119 @@
+{
+  "format": 1,
+  "armour": "l3",
+  "about": "Hushblade: a magpie the size of a horse has robbed a coronation and wears the king's mantle inside out. WH_Hair: the tail is dyed black on every coat, for on the pegasus and the grey white hair would show through the wedge of plumes that lies over it; the block is the black horse's own.",
+  "model": {
+    "gltf": "models/armour/l3.glb",
+    "lods": [
+      "models/armour/l3_lod1.glb",
+      "models/armour/l3_lod2.glb",
+      "models/armour/l3_lod3.glb"
+    ],
+    "pixelSizes": [
+      0,
+      0.012,
+      0.028,
+      0.065
+    ]
+  },
+  "pegasus": {
+    "gltf": "models/armour/l3_pegasus.glb",
+    "lods": [
+      "models/armour/l3_pegasus_lod1.glb",
+      "models/armour/l3_pegasus_lod2.glb",
+      "models/armour/l3_pegasus_lod3.glb"
+    ],
+    "pixelSizes": [
+      0,
+      0.012,
+      0.028,
+      0.065
+    ]
+  },
+  "materials": {
+    "armour.l3.main": {
+      "kind": "opaque",
+      "albedo": "models/textures/armour/l3_main.png",
+      "normal": "models/textures/armour/l3_main_n.png",
+      "metallicRoughness": "models/textures/armour/l3_main_orm.png",
+      "occlusion": "models/textures/armour/l3_main_orm.png",
+      "doubleSided": true
+    },
+    "armour.l3.fine": {
+      "kind": "opaque",
+      "albedo": "models/textures/armour/l3_fine.png",
+      "normal": "models/textures/armour/l3_fine_n.png",
+      "metallicRoughness": "models/textures/armour/l3_fine_orm.png",
+      "occlusion": "models/textures/armour/l3_fine_orm.png",
+      "doubleSided": true,
+      "emissive": {
+        "map": "models/textures/armour/l3_fine_glow.png",
+        "strength": 1.6,
+        "exposure": 0.75
+      }
+    },
+    "armour.l3.soft": {
+      "kind": "dithered",
+      "albedo": "models/textures/armour/l3_soft.png",
+      "normal": "models/textures/armour/l3_soft_n.png",
+      "metallicRoughness": "models/textures/armour/l3_soft_orm.png",
+      "occlusion": "models/textures/armour/l3_soft_orm.png",
+      "doubleSided": true
+    },
+    "armour.l3.steel": {
+      "kind": "metal",
+      "albedo": "models/textures/metal_albedo.png",
+      "tint": "#56627c",
+      "normal": "models/textures/metal_normal.png",
+      "metallicRoughness": "models/textures/metal_orm.png",
+      "occlusion": "models/textures/metal_orm.png",
+      "doubleSided": true
+    },
+    "armour.l3.leather": {
+      "albedo": "models/textures/leather_albedo.png",
+      "tint": "#5a5454",
+      "normal": "models/textures/leather_normal.png",
+      "metallicRoughness": "models/textures/leather_orm.png",
+      "occlusion": "models/textures/leather_orm.png",
+      "doubleSided": true
+    },
+    "armour.l3.feather": {
+      "kind": "dithered",
+      "albedo": "models/textures/armour/l3_feather.png",
+      "doubleSided": true,
+      "translucent": 0.3,
+      "normal": "models/textures/feather_normal.png",
+      "metallicRoughness": "models/textures/feather_orm.png",
+      "occlusion": "models/textures/feather_orm.png"
+    }
+  },
+  "items": [
+    {
+      "key": "l3",
+      "icon": "icons/horse-armor-l3.png",
+      "wears": {
+        "AR_Main": "armour.l3.main",
+        "AR_Fine": "armour.l3.fine",
+        "AR_Soft": "armour.l3.soft",
+        "WH_Steel": "armour.l3.steel",
+        "WH_Leather": "armour.l3.leather",
+        "WH_Feather": "armour.l3.feather",
+        "WH_Hair": "warhorse.hair.black"
+      },
+      "name": {
+        "en": "Hushblade Barding",
+        "de": "Flüsterklingen-Rossharnisch",
+        "fr": "Barde de Lame-muette"
+      },
+      "description": {
+        "en": "A king's mantle, worn inside out, and other people's things. Nobody heard this horse.",
+        "de": "Ein Königsmantel, auf links getragen, und Dinge, die anderen gehörten. Dieses Pferd hat niemand gehört.",
+        "fr": "Un manteau de roi porté à l'envers et les affaires des autres. Personne n'a entendu ce cheval."
+      },
+      "rarity": "Legendary",
+      "hit": 0.72
+    }
+  ],
+  "effects": "art/armour/l3.effects.json",
+  "credits": "own work, no third-party files"
+}

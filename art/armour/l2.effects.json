@@ -1,0 +1,29 @@
+{
+  "format": 1,
+  "armour": "l2",
+  "effects": [
+    {"vfx": "l2-letters", "at": "Chest", "offset": [-0.42, 0.6, 0.12], "when": "worn", "pitch": 38},
+    {"vfx": "l2-heart", "at": "Chest", "offset": [0.1, 0, 0.45], "when": "worn"},
+    {"vfx": "l2-croup", "at": "Pelvis", "offset": [0, 0.3, -0.1], "when": "worn"},
+    {"vfx": "l2-wake", "at": "ground", "when": "speed", "from": 5, "full": 11, "drives": "count"},
+    {"vfx": "l2-print", "at": "feet", "offset": [0, 0.02, 0], "when": "step", "from": "walk", "pitch": 90, "size": 1},
+    {"vfx": "l2-script", "at": "wing_tips", "when": "flying", "from": 10, "full": 24, "drives": "count"},
+    {"vfx": "l2-beat", "at": "wing_hands", "when": "beat", "pitch": 180},
+    {"vfx": "l2-gather", "at": "ground", "when": "arrive"},
+    {"vfx": "l2-gather", "at": "ground", "when": "revived"},
+    {"vfx": "l2-scatter", "at": "ground", "when": "leave"},
+    {"vfx": "l2-seal", "at": "ground", "offset": [0, 0.05, 0], "when": "mount", "pitch": 90},
+    {"vfx": "l2-seal", "at": "ground", "offset": [0, 0.05, 0], "when": "land", "pitch": 90, "size": 1.3},
+    {"vfx": "l2-seal", "at": "ground", "offset": [0, 0.05, 0], "when": "stop", "pitch": 90},
+    {"vfx": "l2-kick", "at": "Pelvis", "offset": [0, -0.55, -1.25], "when": "kick"},
+    {"vfx": "l2-fall", "at": "ground", "when": "downed"}
+  ],
+  "sounds": [
+    {"cue": "l2-hum", "when": "speed", "from": 0.5, "full": 7, "loop": true, "game": ["e6896451-afb2-4cfa-a865-2fe1a6df4cc9"], "volume": 0.1, "pitch": 1},
+    {"cue": "l2-ring", "when": "speed", "from": 5.5, "full": 11, "loop": true, "game": ["f96266bc-c488-4334-a617-3c4d044707d5"], "volume": 0.2, "pitch": 1},
+    {"cue": "l2-chord", "when": "arrive", "game": ["65239f1b-0357-467a-8596-5e0b321b647f", "67d0c973-dc70-4d2f-a2a2-ddfa90c9e76d", "ac26a6c1-2466-49e8-95ec-c8bf01bc3d0c"], "volume": 0.4, "pitch": 0.8, "vary": 0.04, "near": 4, "far": 60, "at": "Chest"},
+    {"cue": "l2-open", "when": "mount", "game": ["4651f38a-8e06-488c-997b-280d28a9b70c"], "volume": 0.4, "pitch": 1, "vary": 0.03, "near": 1, "far": 18, "at": "Chest", "instead_of": "stirrup"},
+    {"cue": "l2-leaf", "when": "stop", "game": ["8dfd6369-35e4-44cb-969d-2bf8436927e5", "5b6c7ed2-c6e0-48a6-9e4d-e9efe3cdbfc1", "ec6e2ffe-ed36-4337-a902-f7444924c111", "0ac43886-d733-4a87-8e71-2003d2dbfc9b", "267313a1-9816-48b3-9981-cbc40e58a069"], "volume": 0.34, "pitch": 1, "vary": 0.06, "near": 1, "far": 20, "at": "Chest"},
+    {"cue": "l2-crack", "when": "kick", "game": ["7c1b9bef-86a6-4de8-8c5d-68c04323fe6c", "e1e814f2-4e22-4313-966b-5e0eea83b5cb", "94c8b875-f862-4c9e-aca6-2089cebead01", "21e3848f-c91c-424c-9aa8-fa033c219513"], "volume": 0.45, "pitch": 0.9, "vary": 0.06, "near": 3, "far": 45, "at": "Pelvis"}
+  ]
+}

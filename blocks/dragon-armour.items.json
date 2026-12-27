@@ -1,0 +1,18 @@
+// The Stolen Night, the armour of a player's own tamed dragon. In a file of
+// its own: armour.items.json is written anew by art/tools/join_armours.py. It is made at the blacksmith (content/dragon-armor.json) and put on in the stable window.
+{
+  "format": 1,
+  "items": {
+    "dragon-armor-night": {
+      "name": "The Stolen Night",
+      "description": "Nobody born under the Shroud has ever seen a star. The last stargazers painted the whole sky on her wings, so that it is night again for a moment where she flies.",
+      "texts": {
+        "de": { "name": "Die gestohlene Nacht", "description": "Niemand, der unter dem Miasma geboren wurde, hat je einen Stern gesehen. Die letzten Sternkundigen haben den ganzen Himmel auf ihre Schwingen gemalt, damit dort, wo sie fliegt, für einen Augenblick wieder Nacht ist." },
+        "fr": { "name": "La Nuit volée", "description": "Personne né sous la Brume n'a jamais vu d'étoile. Les derniers guetteurs d'étoiles ont peint tout le ciel sur ses ailes, pour que, là où elle vole, il fasse de nouveau nuit un instant." }
+      },
+      "stack": 1,
+      "rarity": "legendary",
+      "visual": { "icon": "icons/dragon-armor-night.png" }
+    }
+  }
+}

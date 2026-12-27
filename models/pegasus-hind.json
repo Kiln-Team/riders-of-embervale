@@ -1,0 +1,701 @@
+{
+ "comment": "Made by art/pegasus/anim/hind.py. The hind legs in the air: a layer over the looks of models/flight.json, of these joints alone. Every other look leaves them as its clip has them. turn and climb are numbers of their own in the graph, legs_turn and legs_climb: the body's, but late.",
+ "clips": "pegasus-hind-clips.glb",
+ "joints": [
+  "thigh_L",
+  "thigh_L_001",
+  "lower_leg_L",
+  "lower_leg_L_001",
+  "hind_foot_L",
+  "hind_foot_L_001",
+  "r_toe_L",
+  "r_hoof_L",
+  "thigh_R",
+  "thigh_R_001",
+  "lower_leg_R",
+  "lower_leg_R_001",
+  "hind_foot_R",
+  "hind_foot_R_001",
+  "r_toe_R",
+  "r_hoof_R",
+  "skirt_rl",
+  "skirt_rr"
+ ],
+ "far": 1.25,
+ "late": {
+  "turn": {
+   "spring": 4.6,
+   "damping": 0.22,
+   "behind": 0.05
+  },
+  "climb": {
+   "spring": 4.6,
+   "damping": 0.3,
+   "behind": 0.03
+  }
+ },
+ "up": {
+  "spring": 2.6,
+  "damping": 1.0,
+  "over": 0.35
+ },
+ "looks": {
+  "glide": {
+   "seconds": 16.0,
+   "loop": true,
+   "clips": {
+    "hind_glide_dive_left": {
+     "turn": -1.25,
+     "climb": -1.25
+    },
+    "hind_glide_left": {
+     "turn": -1.25,
+     "climb": 0.0
+    },
+    "hind_glide_climb_left": {
+     "turn": -1.25,
+     "climb": 1.25
+    },
+    "hind_glide_dive": {
+     "turn": 0.0,
+     "climb": -1.25
+    },
+    "hind_glide": {
+     "turn": 0.0,
+     "climb": 0.0
+    },
+    "hind_glide_climb": {
+     "turn": 0.0,
+     "climb": 1.25
+    },
+    "hind_glide_dive_right": {
+     "turn": 1.25,
+     "climb": -1.25
+    },
+    "hind_glide_right": {
+     "turn": 1.25,
+     "climb": 0.0
+    },
+    "hind_glide_climb_right": {
+     "turn": 1.25,
+     "climb": 1.25
+    }
+   }
+  },
+  "flap": {
+   "seconds": 6.3,
+   "loop": true,
+   "clips": {
+    "hind_flap_dive_left": {
+     "turn": -1.25,
+     "climb": -1.25
+    },
+    "hind_flap_left": {
+     "turn": -1.25,
+     "climb": 0.0
+    },
+    "hind_flap_climb_left": {
+     "turn": -1.25,
+     "climb": 1.25
+    },
+    "hind_flap_dive": {
+     "turn": 0.0,
+     "climb": -1.25
+    },
+    "hind_flap": {
+     "turn": 0.0,
+     "climb": 0.0
+    },
+    "hind_flap_climb": {
+     "turn": 0.0,
+     "climb": 1.25
+    },
+    "hind_flap_dive_right": {
+     "turn": 1.25,
+     "climb": -1.25
+    },
+    "hind_flap_right": {
+     "turn": 1.25,
+     "climb": 0.0
+    },
+    "hind_flap_climb_right": {
+     "turn": 1.25,
+     "climb": 1.25
+    }
+   }
+  },
+  "flap_hard": {
+   "seconds": 6.8,
+   "loop": true,
+   "clips": {
+    "hind_flap_hard_dive_left": {
+     "turn": -1.25,
+     "climb": -1.25
+    },
+    "hind_flap_hard_left": {
+     "turn": -1.25,
+     "climb": 0.0
+    },
+    "hind_flap_hard_climb_left": {
+     "turn": -1.25,
+     "climb": 1.25
+    },
+    "hind_flap_hard_dive": {
+     "turn": 0.0,
+     "climb": -1.25
+    },
+    "hind_flap_hard": {
+     "turn": 0.0,
+     "climb": 0.0
+    },
+    "hind_flap_hard_climb": {
+     "turn": 0.0,
+     "climb": 1.25
+    },
+    "hind_flap_hard_dive_right": {
+     "turn": 1.25,
+     "climb": -1.25
+    },
+    "hind_flap_hard_right": {
+     "turn": 1.25,
+     "climb": 0.0
+    },
+    "hind_flap_hard_climb_right": {
+     "turn": 1.25,
+     "climb": 1.25
+    }
+   }
+  },
+  "hover": {
+   "seconds": 5.5,
+   "loop": true,
+   "clips": {
+    "hind_hover_sink_left": {
+     "turn": -1.25,
+     "climb": -1.25
+    },
+    "hind_hover_left": {
+     "turn": -1.25,
+     "climb": 0.0
+    },
+    "hind_hover_rise_left": {
+     "turn": -1.25,
+     "climb": 1.25
+    },
+    "hind_hover_sink": {
+     "turn": 0.0,
+     "climb": -1.25
+    },
+    "hind_hover": {
+     "turn": 0.0,
+     "climb": 0.0
+    },
+    "hind_hover_rise": {
+     "turn": 0.0,
+     "climb": 1.25
+    },
+    "hind_hover_sink_right": {
+     "turn": 1.25,
+     "climb": -1.25
+    },
+    "hind_hover_right": {
+     "turn": 1.25,
+     "climb": 0.0
+    },
+    "hind_hover_rise_right": {
+     "turn": 1.25,
+     "climb": 1.25
+    }
+   }
+  },
+  "brake": {
+   "seconds": 3.6,
+   "loop": true,
+   "fade": 1.2,
+   "clips": {
+    "hind_brake_left": {
+     "turn": -1.25,
+     "climb": 0.0
+    },
+    "hind_brake": {
+     "turn": 0.0,
+     "climb": 0.0
+    },
+    "hind_brake_right": {
+     "turn": 1.25,
+     "climb": 0.0
+    }
+   }
+  },
+  "stoop": {
+   "seconds": 4.8,
+   "loop": true,
+   "clips": {
+    "hind_stoop_dive_left": {
+     "turn": -1.25,
+     "climb": -1.25
+    },
+    "hind_stoop_left": {
+     "turn": -1.25,
+     "climb": 0.0
+    },
+    "hind_stoop_dive": {
+     "turn": 0.0,
+     "climb": -1.25
+    },
+    "hind_stoop": {
+     "turn": 0.0,
+     "climb": 0.0
+    },
+    "hind_stoop_dive_right": {
+     "turn": 1.25,
+     "climb": -1.25
+    },
+    "hind_stoop_right": {
+     "turn": 1.25,
+     "climb": 0.0
+    }
+   }
+  },
+  "hover_off": {
+   "seconds": 2.6333,
+   "loop": false,
+   "clips": {
+    "hind_hover_off_dive_left": {
+     "turn": -1.25,
+     "climb": -1.25
+    },
+    "hind_hover_off_left": {
+     "turn": -1.25,
+     "climb": 0.0
+    },
+    "hind_hover_off_climb_left": {
+     "turn": -1.25,
+     "climb": 1.25
+    },
+    "hind_hover_off_dive": {
+     "turn": 0.0,
+     "climb": -1.25
+    },
+    "hind_hover_off": {
+     "turn": 0.0,
+     "climb": 0.0
+    },
+    "hind_hover_off_climb": {
+     "turn": 0.0,
+     "climb": 1.25
+    },
+    "hind_hover_off_dive_right": {
+     "turn": 1.25,
+     "climb": -1.25
+    },
+    "hind_hover_off_right": {
+     "turn": 1.25,
+     "climb": 0.0
+    },
+    "hind_hover_off_climb_right": {
+     "turn": 1.25,
+     "climb": 1.25
+    }
+   }
+  },
+  "easier": {
+   "seconds": 2.0833,
+   "loop": false,
+   "clips": {
+    "hind_easier_dive_left": {
+     "turn": -1.25,
+     "climb": -1.25
+    },
+    "hind_easier_left": {
+     "turn": -1.25,
+     "climb": 0.0
+    },
+    "hind_easier_climb_left": {
+     "turn": -1.25,
+     "climb": 1.25
+    },
+    "hind_easier_dive": {
+     "turn": 0.0,
+     "climb": -1.25
+    },
+    "hind_easier": {
+     "turn": 0.0,
+     "climb": 0.0
+    },
+    "hind_easier_climb": {
+     "turn": 0.0,
+     "climb": 1.25
+    },
+    "hind_easier_dive_right": {
+     "turn": 1.25,
+     "climb": -1.25
+    },
+    "hind_easier_right": {
+     "turn": 1.25,
+     "climb": 0.0
+    },
+    "hind_easier_climb_right": {
+     "turn": 1.25,
+     "climb": 1.25
+    }
+   }
+  },
+  "surge_up": {
+   "seconds": 1.6167,
+   "loop": false,
+   "clips": {
+    "hind_surge_up_dive_left": {
+     "turn": -1.25,
+     "climb": -1.25
+    },
+    "hind_surge_up_left": {
+     "turn": -1.25,
+     "climb": 0.0
+    },
+    "hind_surge_up_climb_left": {
+     "turn": -1.25,
+     "climb": 1.25
+    },
+    "hind_surge_up_dive": {
+     "turn": 0.0,
+     "climb": -1.25
+    },
+    "hind_surge_up": {
+     "turn": 0.0,
+     "climb": 0.0
+    },
+    "hind_surge_up_climb": {
+     "turn": 0.0,
+     "climb": 1.25
+    },
+    "hind_surge_up_dive_right": {
+     "turn": 1.25,
+     "climb": -1.25
+    },
+    "hind_surge_up_right": {
+     "turn": 1.25,
+     "climb": 0.0
+    },
+    "hind_surge_up_climb_right": {
+     "turn": 1.25,
+     "climb": 1.25
+    }
+   }
+  },
+  "harder": {
+   "seconds": 1.9,
+   "loop": false,
+   "clips": {
+    "hind_harder_dive_left": {
+     "turn": -1.25,
+     "climb": -1.25
+    },
+    "hind_harder_left": {
+     "turn": -1.25,
+     "climb": 0.0
+    },
+    "hind_harder_climb_left": {
+     "turn": -1.25,
+     "climb": 1.25
+    },
+    "hind_harder_dive": {
+     "turn": 0.0,
+     "climb": -1.25
+    },
+    "hind_harder": {
+     "turn": 0.0,
+     "climb": 0.0
+    },
+    "hind_harder_climb": {
+     "turn": 0.0,
+     "climb": 1.25
+    },
+    "hind_harder_dive_right": {
+     "turn": 1.25,
+     "climb": -1.25
+    },
+    "hind_harder_right": {
+     "turn": 1.25,
+     "climb": 0.0
+    },
+    "hind_harder_climb_right": {
+     "turn": 1.25,
+     "climb": 1.25
+    }
+   }
+  },
+  "tuck": {
+   "seconds": 1.75,
+   "loop": false,
+   "clips": {
+    "hind_tuck_dive_left": {
+     "turn": -1.25,
+     "climb": -1.25
+    },
+    "hind_tuck_left": {
+     "turn": -1.25,
+     "climb": 0.0
+    },
+    "hind_tuck_climb_left": {
+     "turn": -1.25,
+     "climb": 1.25
+    },
+    "hind_tuck_dive": {
+     "turn": 0.0,
+     "climb": -1.25
+    },
+    "hind_tuck": {
+     "turn": 0.0,
+     "climb": 0.0
+    },
+    "hind_tuck_climb": {
+     "turn": 0.0,
+     "climb": 1.25
+    },
+    "hind_tuck_dive_right": {
+     "turn": 1.25,
+     "climb": -1.25
+    },
+    "hind_tuck_right": {
+     "turn": 1.25,
+     "climb": 0.0
+    },
+    "hind_tuck_climb_right": {
+     "turn": 1.25,
+     "climb": 1.25
+    }
+   }
+  },
+  "unfurl": {
+   "seconds": 2.0,
+   "loop": false,
+   "clips": {
+    "hind_unfurl_dive_left": {
+     "turn": -1.25,
+     "climb": -1.25
+    },
+    "hind_unfurl_left": {
+     "turn": -1.25,
+     "climb": 0.0
+    },
+    "hind_unfurl_climb_left": {
+     "turn": -1.25,
+     "climb": 1.25
+    },
+    "hind_unfurl_dive": {
+     "turn": 0.0,
+     "climb": -1.25
+    },
+    "hind_unfurl": {
+     "turn": 0.0,
+     "climb": 0.0
+    },
+    "hind_unfurl_climb": {
+     "turn": 0.0,
+     "climb": 1.25
+    },
+    "hind_unfurl_dive_right": {
+     "turn": 1.25,
+     "climb": -1.25
+    },
+    "hind_unfurl_right": {
+     "turn": 1.25,
+     "climb": 0.0
+    },
+    "hind_unfurl_climb_right": {
+     "turn": 1.25,
+     "climb": 1.25
+    }
+   }
+  },
+  "rein_in": {
+   "seconds": 1.8167,
+   "loop": false,
+   "clips": {
+    "hind_rein_in_dive_left": {
+     "turn": -1.25,
+     "climb": -1.25
+    },
+    "hind_rein_in_left": {
+     "turn": -1.25,
+     "climb": 0.0
+    },
+    "hind_rein_in_climb_left": {
+     "turn": -1.25,
+     "climb": 1.25
+    },
+    "hind_rein_in_dive": {
+     "turn": 0.0,
+     "climb": -1.25
+    },
+    "hind_rein_in": {
+     "turn": 0.0,
+     "climb": 0.0
+    },
+    "hind_rein_in_climb": {
+     "turn": 0.0,
+     "climb": 1.25
+    },
+    "hind_rein_in_dive_right": {
+     "turn": 1.25,
+     "climb": -1.25
+    },
+    "hind_rein_in_right": {
+     "turn": 1.25,
+     "climb": 0.0
+    },
+    "hind_rein_in_climb_right": {
+     "turn": 1.25,
+     "climb": 1.25
+    }
+   }
+  },
+  "hit_air": {
+   "seconds": 1.75,
+   "loop": false,
+   "clips": {
+    "hind_hit_air_dive_left": {
+     "turn": -1.25,
+     "climb": -1.25
+    },
+    "hind_hit_air_left": {
+     "turn": -1.25,
+     "climb": 0.0
+    },
+    "hind_hit_air_climb_left": {
+     "turn": -1.25,
+     "climb": 1.25
+    },
+    "hind_hit_air_dive": {
+     "turn": 0.0,
+     "climb": -1.25
+    },
+    "hind_hit_air": {
+     "turn": 0.0,
+     "climb": 0.0
+    },
+    "hind_hit_air_climb": {
+     "turn": 0.0,
+     "climb": 1.25
+    },
+    "hind_hit_air_dive_right": {
+     "turn": 1.25,
+     "climb": -1.25
+    },
+    "hind_hit_air_right": {
+     "turn": 1.25,
+     "climb": 0.0
+    },
+    "hind_hit_air_climb_right": {
+     "turn": 1.25,
+     "climb": 1.25
+    }
+   }
+  },
+  "roll_left": {
+   "seconds": 1.35,
+   "loop": false,
+   "clips": {
+    "hind_roll_left": {
+     "turn": 0,
+     "climb": 0
+    }
+   }
+  },
+  "roll_right": {
+   "seconds": 1.35,
+   "loop": false,
+   "clips": {
+    "hind_roll_right": {
+     "turn": 0,
+     "climb": 0
+    }
+   }
+  },
+  "surge_again": {
+   "seconds": 1.6167,
+   "loop": false,
+   "clips": {
+    "hind_surge_up_dive_left": {
+     "turn": -1.25,
+     "climb": -1.25
+    },
+    "hind_surge_up_left": {
+     "turn": -1.25,
+     "climb": 0.0
+    },
+    "hind_surge_up_climb_left": {
+     "turn": -1.25,
+     "climb": 1.25
+    },
+    "hind_surge_up_dive": {
+     "turn": 0.0,
+     "climb": -1.25
+    },
+    "hind_surge_up": {
+     "turn": 0.0,
+     "climb": 0.0
+    },
+    "hind_surge_up_climb": {
+     "turn": 0.0,
+     "climb": 1.25
+    },
+    "hind_surge_up_dive_right": {
+     "turn": 1.25,
+     "climb": -1.25
+    },
+    "hind_surge_up_right": {
+     "turn": 1.25,
+     "climb": 0.0
+    },
+    "hind_surge_up_climb_right": {
+     "turn": 1.25,
+     "climb": 1.25
+    }
+   }
+  },
+  "hit_air_again": {
+   "seconds": 1.75,
+   "loop": false,
+   "clips": {
+    "hind_hit_air_dive_left": {
+     "turn": -1.25,
+     "climb": -1.25
+    },
+    "hind_hit_air_left": {
+     "turn": -1.25,
+     "climb": 0.0
+    },
+    "hind_hit_air_climb_left": {
+     "turn": -1.25,
+     "climb": 1.25
+    },
+    "hind_hit_air_dive": {
+     "turn": 0.0,
+     "climb": -1.25
+    },
+    "hind_hit_air": {
+     "turn": 0.0,
+     "climb": 0.0
+    },
+    "hind_hit_air_climb": {
+     "turn": 0.0,
+     "climb": 1.25
+    },
+    "hind_hit_air_dive_right": {
+     "turn": 1.25,
+     "climb": -1.25
+    },
+    "hind_hit_air_right": {
+     "turn": 1.25,
+     "climb": 0.0
+    },
+    "hind_hit_air_climb_right": {
+     "turn": 1.25,
+     "climb": 1.25
+    }
+   }
+  }
+ }
+}

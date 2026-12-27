@@ -1,0 +1,1 @@
+export JOBS=12 REF=$KILN_KEEP/ref && rm -rf work/grey && mkdir -p work/grey && $PY src/grey.py work/grey d $VIEWS && blender -b --factory-startup --python-exit-code 1 --python src/draw.py -- work/grey/shots.json work/grey "$KILN_OUT/r" ref

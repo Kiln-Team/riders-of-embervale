@@ -1,0 +1,4 @@
+# cook.sh: cooks the clips and the graph alone on the Mac, with the tools of Kiln in ref/kiln and without the game, in a small mod made for it; then checks the cooked clips against the file. $OUT gets the cooked files and the report.
+M=work/cook; rm -rf work/cook; mkdir -p work/first; py src/clips.py work/clips write work/first/dragon- ${SETS:-first} && py src/game.py make work/first/dragon-flight.json && cp work/models/dragon.glb work/first/ && py src/game.py stand $M work/first && md5 -q work/models/dragon.glb work/first/dragon-clips.glb || exit 1
+S=$(date +%s); (cd ref/kiln/animcook && nice -n 10 "$BPY" animcook.py --no-game recipe $KILN_KEEP/$M/assets/cook.json --no-dispatch --update-manifest) || exit 2
+echo "cooked in $(( $(date +%s) - S )) s"; py src/gamecheck.py ref/kiln $M; r=$?; rm -rf $OUT/cooked; cp -R $M/assets/cooked $OUT/ && cp $M/blocks/dragon.animations.json work/first/dragon-clips.glb work/first/dragon-flight.json $OUT/; du -sh $OUT/cooked; exit $r

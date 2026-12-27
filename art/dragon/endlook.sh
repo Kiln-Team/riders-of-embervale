@@ -1,0 +1,3 @@
+# endlook.sh <scene> [cols] [width] [rows] [film]: on the card: every picture of a scene small, on sheets; the second of the gap stands in none of them, the list is beside the sheets
+D=work/film/$1; P=$D/p; mkdir -p $OUT; rm -rf "${P:?}"; SIZE="${SIZE:-640 360}" SAMPLES=${SAMPLES:-6} PLAIN=1 bl src/draw.py $D/scene.npz work/low work/models/textures/dragon $P | grep -vE "use_nodes" | tail -4
+ffmpeg -v error -y -pattern_type glob -i "$P/*.jpg" -vf "scale=${3:-480}:-1,tile=${2:-4}x${4:-6}:padding=3:color=0x202020" -q:v 3 $OUT/sheet-%02d.jpg; [ -n "$5" ] && ffmpeg -v error -y -framerate 60 -pattern_type glob -i "$P/*.jpg" -c:v libx264 -crf 20 -pix_fmt yuv420p $OUT/film.mp4; ls $OUT

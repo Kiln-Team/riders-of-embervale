@@ -1,0 +1,46 @@
+{
+  "format": 1,
+  "armour": "t1",
+  "mount": "fox",
+  "about": "The beast swallowed it whole. It bit its way out at the back and has worn the beast ever since, back to front: out of the hole behind looks the fox, over its rump gapes the head, and the brush is the tongue. From the beast's lip hangs a child's toy hen the fox has stolen back.",
+  "model": {
+    "gltf": "models/mounts/fox/armour/t1.glb",
+    "lods": [
+      "models/mounts/fox/armour/t1_lod1.glb",
+      "models/mounts/fox/armour/t1_lod2.glb",
+      "models/mounts/fox/armour/t1_lod3.glb"
+    ],
+    "pixelSizes": [
+      0,
+      0.012,
+      0.028,
+      0.065
+    ]
+  },
+  "materials": {
+    "fox.armour.t1": {
+      "kind": "opaque",
+      "albedo": "models/textures/fox/armour_t1_albedo.png",
+      "normal": "models/textures/fox/armour_t1_normal.png",
+      "metallicRoughness": "models/textures/fox/armour_t1_orm.png",
+      "occlusion": "models/textures/fox/armour_t1_orm.png",
+      "doubleSided": true
+    },
+    "fox.armour.t1.soft": {
+      "kind": "dithered",
+      "albedo": "models/textures/armour/t1_soft.png",
+      "normal": "models/textures/armour/t1_soft_n.png",
+      "metallicRoughness": "models/textures/armour/t1_soft_orm.png",
+      "occlusion": "models/textures/armour/t1_soft_orm.png",
+      "doubleSided": true
+    }
+  },
+  "wears": {
+    "armour": "fox.armour.t1",
+    "armour_soft": "fox.armour.t1.soft"
+  },
+  "coats": [
+    "red",
+    "arctic"
+  ]
+}

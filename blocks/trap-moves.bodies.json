@@ -1,0 +1,122 @@
+{
+  "format": 1,
+  "comment": "Made by art/trap/moves.py: change it there and run it again. The net of the trap and its two posts, on joints of their own.",
+  "bodies": {
+    "trap-net-body": {
+      "model": "models/trap/net_moves.glb",
+      "skeleton": "trap_net",
+      "slots": {
+        "FootL": "n002",
+        "FootR": "n005",
+        "FootRL": "n010",
+        "FootRR": "n009",
+        "HandL": "n039",
+        "HandR": "n029",
+        "Chest": "n049",
+        "Pelvis": "n167"
+      },
+      "size": {
+        "radius": 0.15,
+        "height": 0.3
+      },
+      "colliders": [
+        {
+          "shape": "capsule",
+          "radius": 0.1,
+          "height": 0.2
+        },
+        {
+          "shape": "capsule",
+          "radius": 0.1,
+          "height": 0.2
+        }
+      ],
+      "visualBounds": {
+        "min": [
+          -18.5,
+          -1,
+          -20
+        ],
+        "max": [
+          18.5,
+          12,
+          6
+        ]
+      }
+    },
+    "trap-post-a-body": {
+      "model": "models/trap/post_a_whips.glb",
+      "skeleton": "trap_post_a",
+      "slots": {
+        "Head": "wheel",
+        "Chest": "middle",
+        "Pelvis": "low"
+      },
+      "size": {
+        "radius": 0.15,
+        "height": 0.3
+      },
+      "colliders": [
+        {
+          "shape": "capsule",
+          "radius": 0.1,
+          "height": 0.2
+        },
+        {
+          "shape": "capsule",
+          "radius": 0.1,
+          "height": 0.2
+        }
+      ],
+      "visualBounds": {
+        "min": [
+          -7.5,
+          -1.2,
+          -7.5
+        ],
+        "max": [
+          7.5,
+          11.5,
+          4
+        ]
+      }
+    },
+    "trap-post-b-body": {
+      "model": "models/trap/post_b_whips.glb",
+      "skeleton": "trap_post_b",
+      "slots": {
+        "Head": "wheel",
+        "Chest": "middle",
+        "Pelvis": "low"
+      },
+      "size": {
+        "radius": 0.15,
+        "height": 0.3
+      },
+      "colliders": [
+        {
+          "shape": "capsule",
+          "radius": 0.1,
+          "height": 0.2
+        },
+        {
+          "shape": "capsule",
+          "radius": 0.1,
+          "height": 0.2
+        }
+      ],
+      "visualBounds": {
+        "min": [
+          -7.5,
+          -1.2,
+          -7.5
+        ],
+        "max": [
+          7.5,
+          11.5,
+          4
+        ]
+      }
+    }
+  }
+}

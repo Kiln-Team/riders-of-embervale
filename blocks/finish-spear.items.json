@@ -1,0 +1,17 @@
+{
+  "format": 1,
+  "comment": "Only a main-hand visual, never given to a player. The same potion starter and invisible effect as the War Horn make Kiln put this model in HandR. A use does nothing.",
+  "items": {
+    "finish-spear-hand": {
+      "name": "Barbed Spear",
+      "texts": {
+        "de": { "name": "Speer mit Widerhaken" },
+        "fr": { "name": "Épieu à barbelures" }
+      },
+      "stack": 1,
+      "onUse": [ { "chance": 0, "restores": { "stamina": 1 } } ],
+      "visual": { "model": "4184233d-3156-5c39-b908-b9913c8b56a4", "vfx": "horn-in-hand" },
+      "tweak": { "equipment.primaryAnimationSet": "GreatSword" }
+    }
+  }
+}

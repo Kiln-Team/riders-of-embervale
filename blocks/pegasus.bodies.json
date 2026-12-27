@@ -1,0 +1,63 @@
+{
+  "format": 1,
+  "comment": "Made by art/pegasus/make_blocks.py. The war horse's body with the winged model; the colliders are the horse's own, wings hit nothing.",
+  "bodies": {
+    "pegasus-body": {
+      "model": "models/pegasus.glb",
+      "slots": {
+        "Head": "skull",
+        "Pelvis": "spine_002",
+        "Chest": "chest",
+        "FootL": "f_hoof_L",
+        "FootR": "f_hoof_R",
+        "FootRL": "r_hoof_L",
+        "FootRR": "r_hoof_R",
+        "Generic00": "seat",
+        "Generic01": "nose_L",
+        "Generic02": "wing_hand_L",
+        "Generic03": "wing_hand_R",
+        "Generic04": "wing_primary08_tip_L",
+        "Generic05": "wing_primary08_tip_R"
+      },
+      "size": {
+        "radius": 0.65,
+        "height": 1.35
+      },
+      "colliders": [
+        {
+          "shape": "capsule",
+          "radius": 0.72,
+          "height": 2.25
+        },
+        {
+          "shape": "capsule",
+          "radius": 0.62,
+          "height": 1.4
+        }
+      ],
+      "attachmentPoints": [
+        {
+          "name": "saddle",
+          "slot": "Generic00",
+          "offset": [
+            0,
+            0.1,
+            0
+          ]
+        }
+      ],
+      "visualBounds": {
+        "min": [
+          -0.9,
+          -0.15,
+          -2.42
+        ],
+        "max": [
+          0.9,
+          3.2,
+          2.42
+        ]
+      }
+    }
+  }
+}

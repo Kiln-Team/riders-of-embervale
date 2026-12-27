@@ -1,0 +1,5 @@
+{
+  "comment": "Her body's lengths that are in no model, at the size she is modelled in. art/dragon/size.py writes them, times DragonNumbers.MadeAt, into blocks/dragon.bodies.json (body) and assets/cook.json (the box the cook gives both models: wide enough for the whole beat of her wings).",
+  "body": {"size": {"radius": 1.6, "height": 4.5}, "colliders": [{"shape": "capsule", "radius": 1.7, "height": 6}, {"shape": "capsule", "radius": 1.5, "height": 4}], "visualBounds": {"min": [-26, -4, -15], "max": [26, 22, 11]}},
+  "box": { "min": [-27, -7, -15], "max": [27, 22, 12] }
+}

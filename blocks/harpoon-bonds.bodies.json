@@ -1,0 +1,43 @@
+{
+  "format": 1,
+  "comment": "Made by art/harpoon/bonds.py: change it there and run it again. A joint for each link; the root stands where she has hers. What glows of it wears the model models/harpoon/bonds_heat (LiveLooks) on the same body.",
+  "bodies": {
+    "harpoon-bonds-body": {
+      "model": "models/harpoon/bonds.glb",
+      "skeleton": "harpoon_bonds",
+      "slots": {
+        "Head": "neck_16",
+        "Chest": "wing_18",
+        "Pelvis": "root"
+      },
+      "size": {
+        "radius": 0.15,
+        "height": 0.3
+      },
+      "colliders": [
+        {
+          "shape": "capsule",
+          "radius": 0.1,
+          "height": 0.2
+        },
+        {
+          "shape": "capsule",
+          "radius": 0.1,
+          "height": 0.2
+        }
+      ],
+      "visualBounds": {
+        "min": [
+          -8,
+          -2,
+          -6
+        ],
+        "max": [
+          8,
+          10,
+          9
+        ]
+      }
+    }
+  }
+}

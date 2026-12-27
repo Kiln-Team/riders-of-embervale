@@ -1,0 +1,303 @@
+{
+  "comment": "The code's half of mounts/turtle.json; the makers' half is turtle.json beside it, and art/kit/game.py joins the two.",
+  "order": 6,
+  "handling": {
+    "water": {
+      "brakes": [
+        0.7,
+        0.08
+      ],
+      "drift": 0.3,
+      "strokes": {
+        "swim": {
+          "share": 0.18,
+          "pushes": 8,
+          "push": [
+            0.063,
+            0.111
+          ]
+        },
+        "swim_fast": {
+          "share": 0.04,
+          "pushes": 8,
+          "push": [
+            0.023,
+            0.083
+          ]
+        }
+      },
+      "wake": {"half": 0.95, "chest": 1.2, "rump": 2, "push": 0.6}
+    },
+    "breathes_at": 2.0,
+    "sinks_for": 12
+  },
+  "mounting": {"reach": 4.75, "longest_walk": 6.1},
+  "coats": [
+    {
+      "key": "turtle-moss",
+      "names": {
+        "en": "Turtle",
+        "de": "Schildkröte",
+        "fr": "Tortue"
+      },
+      "plate": [
+        "#2f5a4a",
+        "#c9a45c"
+      ]
+    }
+  ],
+  "tack": ["leather"],
+  "creature": {
+    "title": "Turtle",
+    "follows": 6,
+    "runs": 10
+  },
+  "parts": {
+    "armour": {"made": ["t1", "t4", "l2"]},
+    "slam": {"up": "jump", "down": "land", "gather": 0.32, "height": 1.8, "ahead": 4, "radius": 2.8, "strength": 2, "push": 55, "again": 5.5},
+    "herds": false,
+    "swims": {
+      "sprint": 12,
+      "sprint_push": 6,
+      "turn_costs": 0.1,
+      "breath": [
+        0,
+        0
+      ],
+      "turns": [
+        [
+          0,
+          70,
+          0.25
+        ],
+        [
+          3,
+          60,
+          0.3
+        ],
+        [
+          12,
+          40,
+          0.4
+        ]
+      ],
+      "steady": true,
+      "aims": true,
+      "splash": {
+        "effect": "air-splash",
+        "lasts": 1.4
+      }
+    }
+  },
+  "fights": {
+    "front": false,
+    "behind": false,
+    "trample": {
+      "ahead": 1.6
+    }
+  },
+  "idles": [
+    {
+      "clip": "idle_look"
+    }
+  ],
+  "words": false,
+  "rider": {
+    "short": "4",
+    "on_foot": ["feed"]
+  },
+  "sounds": {
+    "answers": {
+      "cue": "turtle-call",
+      "seconds": 2.45
+    },
+    "greets": {
+      "cue": "turtle-sigh",
+      "seconds": 2.4
+    },
+    "trusts": {
+      "cue": "turtle-sigh",
+      "seconds": 2.4
+    },
+    "flees": {
+      "cue": "turtle-call",
+      "seconds": 2.45
+    },
+    "blows": false,
+    "snorts": {
+      "cue": "turtle-breath",
+      "seconds": 2.6
+    },
+    "lands": "turtle-land",
+    "hits": "turtle-land"
+  },
+  "steps": {},
+  "blocks": {
+    "slots": {
+      "Head": "head",
+      "Pelvis": "pelvis",
+      "Chest": "spine_005"
+    },
+    "gaps_like": "horse"
+  },
+  "moves": {
+    "fast stroke": {
+      "states": {
+        "swim_fast": {
+          "turns": "swim_fast",
+          "loop": true,
+          "blendIn": 0.3
+        }
+      },
+      "lay": {
+        "parts": {
+          "swims": {
+            "clips": {
+              "fast": "swim_fast"
+            }
+          }
+        }
+      }
+    },
+    "shell": {
+      "states": {
+        "shell_in": {
+          "clip": "shell_in",
+          "loop": false,
+          "blendIn": 0.12
+        },
+        "shell": {
+          "clip": "shell",
+          "loop": true,
+          "blendIn": 0.1
+        },
+        "shell_hit": {
+          "clip": "shell_hit",
+          "loop": false,
+          "blendIn": 0.05
+        },
+        "shell_out": {
+          "clip": "shell_out",
+          "loop": false,
+          "blendIn": 0.1
+        },
+        "shell_water_in": {
+          "clip": "shell_water_in",
+          "loop": false,
+          "blendIn": 0.12
+        },
+        "shell_water": {
+          "clip": "shell_water",
+          "loop": true,
+          "blendIn": 0.1
+        },
+        "shell_water_hit": {
+          "clip": "shell_water_hit",
+          "loop": false,
+          "blendIn": 0.05
+        },
+        "shell_water_out": {
+          "clip": "shell_water_out",
+          "loop": false,
+          "blendIn": 0.1
+        }
+      },
+      "blows": [
+        {
+          "name": "shell",
+          "slot": 1,
+          "again": 0.5,
+          "held": {
+            "speed": 0,
+            "holds": 0.85,
+            "shuts": true,
+            "covers": {
+              "from": 0.3,
+              "until": 0.2,
+              "angle": 180,
+              "lets": 0.05
+            },
+            "looks": {
+              "idle": {
+                "in": "shell_in",
+                "stays": "shell",
+                "struck": "shell_hit",
+                "out": "shell_out"
+              },
+              "tread": {
+                "in": "shell_water_in",
+                "stays": "shell_water",
+                "struck": "shell_water_hit",
+                "out": "shell_water_out"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "taming": {
+      "comment": "Fed water plants where it lies asleep like an island, then kept safe in its shell (src/Wild/Island). The clips and seconds are its maker's (out/mounts/water/NOTES.md). Its shell's states are those of the move \"shell\".",
+      "states": {
+        "doze": {"clip": "doze", "loop": true, "blendIn": 0.5},
+        "doze_eat": {"clip": "doze_eat", "loop": false, "blendIn": 0.3},
+        "doze_peek": {"clip": "doze_peek", "loop": false, "blendIn": 0.3},
+        "wake": {"clip": "wake", "loop": false, "blendIn": 0.3},
+        "trust": {"clip": "trust", "loop": false, "blendIn": 0.4}
+      },
+      "lay": {
+        "blocks": {"models": {"wild": "models/mounts/turtle/turtle_bare"}},
+        "parts": {
+          "herds": {
+            "map": "turtle",
+            "size": [1, 1],
+            "chance_comment": "About 7 on the whole map at the default setting, which takes 0.6 of this (lab/homes_worlds.py). It may go up, never down: whoever has a home keeps it then.",
+            "chance": 0.7,
+            "likes": {"Wetland": 1, "Grassland": false, "Steppes": false, "Deepforest": false, "Desert": false, "ColdHeights": false, "TallTrees": false, "AncientLand": false},
+            "bucks": false,
+            "waters": {"depth": [0.85, 1.05], "before": 1.6, "lands": 25},
+            "avoids": ["village", "camp", "farm", "mine", "cave", "enemy-camp", "flame-shrine", "ancient-spire", "fast-travel", "ancient-obelisk", "night-sanctum", "balefire", "gem-forge", "hollow-halls", "dungeon", "ancient-vault", "tomb", "shroud-lair", "elixir-well"],
+            "ground_comment": "As horse.json's: nothing asks for it with one that lives at the water.",
+            "ground": [1558115984, 2517406505, 2732808327, 3787344002, 4095370049, 1422307195, 3937186197, 459345780, 3585782303, 2493843175, 2925726773, 2080424991, 2541805223, 2421105715, 4044361518, 1458330217],
+            "room": {"needs": 2, "reaches": 3, "apart": 6, "clear": 2.4, "clear_running": 2.4},
+            "browses": 1,
+            "turns": 30,
+            "nerves": {"notices": 30, "grows": 1, "falls": 0.1, "startles_within": 2.5, "startles": 3},
+            "flees": [25, 40],
+            "tamed": {
+              "food_comment": "Plants of the water and the swamp first (Algae, Raw Taro, Raw Rice, Gleam Root are worth more), other greens as a plain meal: Algae Buds, Algae, Raw Taro, Forest Beet, Grandleaf Cabbage, Aurora Beans, Raw Rice, Paper Reed, Daylily, Gleam Root.",
+              "food": [[2448218322, 1], [806123624, 1.5], [2417552370, 1.5], [2374813707, 1.5], [1026141130, 1], [2145533653, 1.5], [3542827745, 1], [1682430863, 1], [3317538148, 1], [1897605064, 1]],
+              "comes_to": 3.42,
+              "offers_within": 5, "offers_at": [0.25, 0.95, 2.2],
+              "meals": [3, 3, 4, 5, 6],
+              "nervous": [1, 1.1, 1.2, 1.35, 1.5]
+            },
+            "acts": {"graze": false, "browse": false, "rest": false, "uneasy": false, "aside": false, "startle": false, "shake": false, "look": "idle_look", "winded": "idle_winded", "eat": {"clip": "doze_eat", "takes": 1.42}},
+            "islands": {
+              "height": 0.9,
+              "meal": {"clip": "feed", "stands": [-0.39, 3.44], "gives": 1.42, "lasts": 4.5, "reaches": 1.2, "wades": 1.2},
+              "feeding": {"before": [5, 50], "glides": [1, 0.4], "peace": 10, "forgets": [40, 240]},
+              "struck": {"shut": 30, "times": 3, "takes": 0.05, "sinks": [8, 0.6]},
+              "defence": {
+                "raiders": ["Enemy_LizardpeopleDrak01_Melee_Spear"],
+                "comers": [2, 3, 3, 4, 5],
+                "gap": [2, 5],
+                "from": [25, 30],
+                "spread": 60,
+                "reach": [3.2, 4],
+                "lasts": 62,
+                "gives_up": [60, 180],
+                "left": [40, 8],
+                "sounds": "turtle-hiss"
+              },
+              "trust": {"prompt": 3.15, "waits": 60, "beside": 4.5, "sits": 3},
+              "clips": {
+                "lies": "doze", "eats": "doze_eat", "peeks": "doze_peek", "wakes": "wake", "trusts": "trust",
+                "draws_in": "shell_water_in", "hidden": "shell_water", "struck": "shell_water_hit", "comes_out": "shell_water_out"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

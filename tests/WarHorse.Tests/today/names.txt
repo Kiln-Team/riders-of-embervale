@@ -1,0 +1,876 @@
+coat Livery { Key = bay, NameKey = livery/bay, CoatKey = coat/bay, Armor = t4-crimson, InHerds = True }  flies False
+coat bay pet kiln-warhorse:horse-bay creature war-horse takes wild-horse wild wild-horse back bay
+coat bay definition {"Id":"kiln-warhorse:horse-bay","Creature":"kiln-warhorse:war-horse","AlsoTakes":["kiln-warhorse:wild-horse"],"Name":"War Horse","Level":{"Mode":2,"Level":1,"Scale":1},"Movement":{"Mode":0,"FollowDistance":4,"repathSeconds":2,"RunDistance":9,"CatchUpDistance":50,"stuckSeconds":6,"GroundSearchMeters":6,"AllowCatchUp":true},"Revive":{"Allowed":true,"channelSeconds":4,"RangeMeters":4,"HealthFraction":0.4,"Cost":null,"CancelOnObservedOwnerDamage":true,"CancelOnMovement":true,"MaxOwnerDisplacement":1},"Targets":{"Pvp":0,"HostileFactions":null},"Downed":{"Outcome":3},"Limits":{"RetainedPerCharacter":2,"LivePerCharacter":8,"LivePerWorld":64},"Hud":{"Bar":false,"RecoveryMarker":true}}
+coat bay model models/tack_bay 96d2b6e6-3c1f-5723-af60-61b8f8eaa148
+coat bay armor t1 fits True model models/looks/bay-t1 99c7327a-e807-5540-aa2c-9725ba0cec5a lets 1.18000
+coat bay armor t2 fits True model models/looks/bay-t2 ae3c2938-a1e3-53b7-9bb1-acdcb68f1041 lets 1.12000
+coat bay armor t3 fits True model models/looks/bay-t3 57c6bb70-7ba5-5a8d-92d3-276aba15ae9d lets 1.06000
+coat bay armor t4 fits True model models/looks/bay-t4 5c30b36a-b856-5cd0-9cf5-a4a4716a2f9d lets 1.00000
+coat bay armor t4-crimson fits True model models/looks/bay-t4-crimson 4b35c576-07c2-528b-bb56-0953ea1f7c46 lets 1.00000
+coat bay armor t4-violet fits True model models/looks/bay-t4-violet 42709522-d99d-57c6-83f6-65c7c382e05c lets 1.00000
+coat bay armor t4-azure fits True model models/looks/bay-t4-azure d82e2e8f-f94f-541a-9edb-4a6e53223487 lets 1.00000
+coat bay armor t4-forest fits True model models/looks/bay-t4-forest dc9448a5-ff0e-51b0-9716-13e52c760779 lets 1.00000
+coat bay armor t4-gilded fits True model models/looks/bay-t4-gilded 15a332e0-e820-5cb2-aac7-cfade43565b8 lets 1.00000
+coat bay armor t5 fits True model models/looks/bay-t5 4e25f411-a2b7-5697-bb09-6b4704539f6e lets 0.92000
+coat bay armor t6 fits True model models/looks/bay-t6 7b3c8039-b953-5d28-8ad6-35177aa61049 lets 0.85000
+coat bay armor t7 fits True model models/looks/bay-t7 c13c3f08-7613-5fde-bfbb-6399f28f4458 lets 0.78000
+coat bay armor l1 fits True model models/looks/bay-l1 5fdab7b0-d33f-517a-96e5-e5f54187642a lets 0.72000
+coat bay armor l2 fits True model models/looks/bay-l2 14f5580b-2345-53fa-9b67-f699b39664a1 lets 0.72000
+coat bay armor l3 fits True model models/looks/bay-l3 8055fceb-cf82-5ac5-abd2-9eff0f15f6a2 lets 0.72000
+coat bay armor l4 fits True model models/looks/bay-l4 9f174703-fded-5991-8839-d2545a15e1b0 lets 0.72000
+coat bay bare lets 1.25000
+coat Livery { Key = black, NameKey = livery/black, CoatKey = coat/black, Armor = t4-violet, InHerds = True }  flies False
+coat black pet kiln-warhorse:horse-black creature war-horse-black takes wild-horse-black wild wild-horse-black back black
+coat black definition {"Id":"kiln-warhorse:horse-black","Creature":"kiln-warhorse:war-horse-black","AlsoTakes":["kiln-warhorse:wild-horse-black"],"Name":"War Horse","Level":{"Mode":2,"Level":1,"Scale":1},"Movement":{"Mode":0,"FollowDistance":4,"repathSeconds":2,"RunDistance":9,"CatchUpDistance":50,"stuckSeconds":6,"GroundSearchMeters":6,"AllowCatchUp":true},"Revive":{"Allowed":true,"channelSeconds":4,"RangeMeters":4,"HealthFraction":0.4,"Cost":null,"CancelOnObservedOwnerDamage":true,"CancelOnMovement":true,"MaxOwnerDisplacement":1},"Targets":{"Pvp":0,"HostileFactions":null},"Downed":{"Outcome":3},"Limits":{"RetainedPerCharacter":2,"LivePerCharacter":8,"LivePerWorld":64},"Hud":{"Bar":false,"RecoveryMarker":true}}
+coat black model models/tack_black a2ddca46-b04d-599d-be3a-35d8c7e3398a
+coat black armor t1 fits True model models/looks/black-t1 92d0c73c-3447-5925-96c8-c60805a589ae lets 1.18000
+coat black armor t2 fits True model models/looks/black-t2 83f0bc96-c887-534e-9e8e-383af2572158 lets 1.12000
+coat black armor t3 fits True model models/looks/black-t3 2bdea0f3-c5c8-5700-99da-08c4a5b3dffa lets 1.06000
+coat black armor t4 fits True model models/looks/black-t4 c1504a81-546d-5a7e-8622-fde3ac8942dd lets 1.00000
+coat black armor t4-crimson fits True model models/looks/black-t4-crimson 81004936-b5e8-5b29-ae79-c7cfbfda49b6 lets 1.00000
+coat black armor t4-violet fits True model models/looks/black-t4-violet 5aa4fc09-bfe3-5f19-bfcd-378a2f55c3e4 lets 1.00000
+coat black armor t4-azure fits True model models/looks/black-t4-azure 2970f1a9-884a-5246-ada3-ac4589888c4b lets 1.00000
+coat black armor t4-forest fits True model models/looks/black-t4-forest 22197fb9-69bf-55d2-b70c-8270c4546b27 lets 1.00000
+coat black armor t4-gilded fits True model models/looks/black-t4-gilded 222fd6ea-df16-5be5-b555-b791f0b4a0a0 lets 1.00000
+coat black armor t5 fits True model models/looks/black-t5 d6269c5f-8394-5056-8e78-e2a93e222d86 lets 0.92000
+coat black armor t6 fits True model models/looks/black-t6 d623dc33-d0a8-5b30-ab7f-2b0b40aa4a38 lets 0.85000
+coat black armor t7 fits True model models/looks/black-t7 79c8c9af-db68-5f39-96a1-a77994ed54e0 lets 0.78000
+coat black armor l1 fits True model models/looks/black-l1 e1db99af-5f08-5dcb-8ad5-5b85e04df3bf lets 0.72000
+coat black armor l2 fits True model models/looks/black-l2 e7ac74ac-3e1e-5093-a32b-86673d1fe36a lets 0.72000
+coat black armor l3 fits True model models/looks/black-l3 ae8a8923-1010-54c1-b85e-c15376d9d242 lets 0.72000
+coat black armor l4 fits True model models/looks/black-l4 ff0b5c26-a2c0-5fc7-ad29-172701451b7c lets 0.72000
+coat black bare lets 1.25000
+coat Livery { Key = grey, NameKey = livery/grey, CoatKey = coat/grey, Armor = t4-azure, InHerds = True }  flies False
+coat grey pet kiln-warhorse:horse-grey creature war-horse-grey takes wild-horse-grey wild wild-horse-grey back grey
+coat grey definition {"Id":"kiln-warhorse:horse-grey","Creature":"kiln-warhorse:war-horse-grey","AlsoTakes":["kiln-warhorse:wild-horse-grey"],"Name":"War Horse","Level":{"Mode":2,"Level":1,"Scale":1},"Movement":{"Mode":0,"FollowDistance":4,"repathSeconds":2,"RunDistance":9,"CatchUpDistance":50,"stuckSeconds":6,"GroundSearchMeters":6,"AllowCatchUp":true},"Revive":{"Allowed":true,"channelSeconds":4,"RangeMeters":4,"HealthFraction":0.4,"Cost":null,"CancelOnObservedOwnerDamage":true,"CancelOnMovement":true,"MaxOwnerDisplacement":1},"Targets":{"Pvp":0,"HostileFactions":null},"Downed":{"Outcome":3},"Limits":{"RetainedPerCharacter":2,"LivePerCharacter":8,"LivePerWorld":64},"Hud":{"Bar":false,"RecoveryMarker":true}}
+coat grey model models/tack_grey 809e262c-0fd5-5a68-8123-0a1a6c35cfc8
+coat grey armor t1 fits True model models/looks/grey-t1 116b1ff7-72db-54c4-8e93-e515a9124cad lets 1.18000
+coat grey armor t2 fits True model models/looks/grey-t2 b8e37e94-b434-5803-8fb9-a3fc409ed30c lets 1.12000
+coat grey armor t3 fits True model models/looks/grey-t3 8ac74d7c-89f9-58f5-a3d8-0d44c5be263a lets 1.06000
+coat grey armor t4 fits True model models/looks/grey-t4 135d13ef-4d7c-533b-a6c9-44a5a2e9eef3 lets 1.00000
+coat grey armor t4-crimson fits True model models/looks/grey-t4-crimson 2c26da16-d778-56b1-9763-9a2a21fc0faf lets 1.00000
+coat grey armor t4-violet fits True model models/looks/grey-t4-violet b1ce1c85-f47d-56f5-b822-0ca39bb5abbe lets 1.00000
+coat grey armor t4-azure fits True model models/looks/grey-t4-azure 97bafeea-de4a-5be0-8d0b-6a9aee75ef4b lets 1.00000
+coat grey armor t4-forest fits True model models/looks/grey-t4-forest c6ea60c9-f72a-54cd-8e2d-76bfff21d81e lets 1.00000
+coat grey armor t4-gilded fits True model models/looks/grey-t4-gilded e261e5e9-0680-5770-83c1-b1c5a3f12b6f lets 1.00000
+coat grey armor t5 fits True model models/looks/grey-t5 5cdd4358-ae9a-53f0-a4de-4c172ca8d79b lets 0.92000
+coat grey armor t6 fits True model models/looks/grey-t6 c9255c5c-35e9-5ddf-b580-f197dbce5454 lets 0.85000
+coat grey armor t7 fits True model models/looks/grey-t7 2250fc7c-667f-5f69-943b-70dea98f5b18 lets 0.78000
+coat grey armor l1 fits True model models/looks/grey-l1 acfc6d88-2f20-5dd4-ad67-3c889fedc8a7 lets 0.72000
+coat grey armor l2 fits True model models/looks/grey-l2 8b517b0f-7d03-5b97-8f21-ee4fe02496e8 lets 0.72000
+coat grey armor l3 fits True model models/looks/grey-l3 62909416-75ce-5ca6-8914-f880d77ceddb lets 0.72000
+coat grey armor l4 fits True model models/looks/grey-l4 2e36ca62-2097-5bbe-8b1a-46cf743c092c lets 0.72000
+coat grey bare lets 1.25000
+coat Livery { Key = chestnut, NameKey = livery/chestnut, CoatKey = coat/chestnut, Armor = t4-forest, InHerds = True }  flies False
+coat chestnut pet kiln-warhorse:horse-chestnut creature war-horse-chestnut takes wild-horse-chestnut wild wild-horse-chestnut back chestnut
+coat chestnut definition {"Id":"kiln-warhorse:horse-chestnut","Creature":"kiln-warhorse:war-horse-chestnut","AlsoTakes":["kiln-warhorse:wild-horse-chestnut"],"Name":"War Horse","Level":{"Mode":2,"Level":1,"Scale":1},"Movement":{"Mode":0,"FollowDistance":4,"repathSeconds":2,"RunDistance":9,"CatchUpDistance":50,"stuckSeconds":6,"GroundSearchMeters":6,"AllowCatchUp":true},"Revive":{"Allowed":true,"channelSeconds":4,"RangeMeters":4,"HealthFraction":0.4,"Cost":null,"CancelOnObservedOwnerDamage":true,"CancelOnMovement":true,"MaxOwnerDisplacement":1},"Targets":{"Pvp":0,"HostileFactions":null},"Downed":{"Outcome":3},"Limits":{"RetainedPerCharacter":2,"LivePerCharacter":8,"LivePerWorld":64},"Hud":{"Bar":false,"RecoveryMarker":true}}
+coat chestnut model models/tack_chestnut 06a3fbe9-a5bd-56da-a8d4-fcf1e64b3fe7
+coat chestnut armor t1 fits True model models/looks/chestnut-t1 285a46cc-e0ff-5559-9b0c-e54a983a566e lets 1.18000
+coat chestnut armor t2 fits True model models/looks/chestnut-t2 18339a55-41c3-5959-88d4-118daad8ac80 lets 1.12000
+coat chestnut armor t3 fits True model models/looks/chestnut-t3 72162eb8-135f-5f00-99c1-63d4df26ca94 lets 1.06000
+coat chestnut armor t4 fits True model models/looks/chestnut-t4 3e5bf469-8e3a-5103-8746-7f4474bd3185 lets 1.00000
+coat chestnut armor t4-crimson fits True model models/looks/chestnut-t4-crimson 089f2f5b-e520-59df-a5c9-8b1759057318 lets 1.00000
+coat chestnut armor t4-violet fits True model models/looks/chestnut-t4-violet bd82edd9-31f4-5d44-b9e4-c199f37b2a67 lets 1.00000
+coat chestnut armor t4-azure fits True model models/looks/chestnut-t4-azure ef93c8b1-2239-5ce8-b8ff-738e55103f15 lets 1.00000
+coat chestnut armor t4-forest fits True model models/looks/chestnut-t4-forest 0b966c21-6f32-51b0-b03e-1c400f548fbc lets 1.00000
+coat chestnut armor t4-gilded fits True model models/looks/chestnut-t4-gilded b007f8d1-f660-574a-8a22-fc6bd6c66fc1 lets 1.00000
+coat chestnut armor t5 fits True model models/looks/chestnut-t5 3afd61cf-c3ce-5095-823a-7c2597b22cfc lets 0.92000
+coat chestnut armor t6 fits True model models/looks/chestnut-t6 39e9f353-78e8-5114-b0a6-e8f93f5261da lets 0.85000
+coat chestnut armor t7 fits True model models/looks/chestnut-t7 8019cc97-12b2-5ae5-aed7-37d458b718b3 lets 0.78000
+coat chestnut armor l1 fits True model models/looks/chestnut-l1 9ed526ce-2e4b-51b4-ad3c-7f3f70720ecb lets 0.72000
+coat chestnut armor l2 fits True model models/looks/chestnut-l2 2d92a5a7-0aa0-5d23-b20d-0233b3fed574 lets 0.72000
+coat chestnut armor l3 fits True model models/looks/chestnut-l3 cb251506-0b90-5561-9072-cc7db5ed6d40 lets 0.72000
+coat chestnut armor l4 fits True model models/looks/chestnut-l4 c799faa2-f91b-5193-b8de-301c73880230 lets 0.72000
+coat chestnut bare lets 1.25000
+coat Livery { Key = cream, NameKey = livery/cream, CoatKey = coat/cream, Armor = t4-gilded, InHerds = True }  flies False
+coat cream pet kiln-warhorse:horse-cream creature war-horse-cream takes wild-horse-cream wild wild-horse-cream back cream
+coat cream definition {"Id":"kiln-warhorse:horse-cream","Creature":"kiln-warhorse:war-horse-cream","AlsoTakes":["kiln-warhorse:wild-horse-cream"],"Name":"War Horse","Level":{"Mode":2,"Level":1,"Scale":1},"Movement":{"Mode":0,"FollowDistance":4,"repathSeconds":2,"RunDistance":9,"CatchUpDistance":50,"stuckSeconds":6,"GroundSearchMeters":6,"AllowCatchUp":true},"Revive":{"Allowed":true,"channelSeconds":4,"RangeMeters":4,"HealthFraction":0.4,"Cost":null,"CancelOnObservedOwnerDamage":true,"CancelOnMovement":true,"MaxOwnerDisplacement":1},"Targets":{"Pvp":0,"HostileFactions":null},"Downed":{"Outcome":3},"Limits":{"RetainedPerCharacter":2,"LivePerCharacter":8,"LivePerWorld":64},"Hud":{"Bar":false,"RecoveryMarker":true}}
+coat cream model models/tack_cream 7729cf2e-039e-5e18-8abc-c344ac24d6a0
+coat cream armor t1 fits True model models/looks/cream-t1 be2d6776-4125-5615-b22e-6473e41a1dfc lets 1.18000
+coat cream armor t2 fits True model models/looks/cream-t2 cd0b86f6-95ef-56f4-9990-aa522dfd6cfc lets 1.12000
+coat cream armor t3 fits True model models/looks/cream-t3 10475020-fb67-52d1-895c-81108f796fcf lets 1.06000
+coat cream armor t4 fits True model models/looks/cream-t4 192f50cf-4fb9-59cb-b976-f4de59768540 lets 1.00000
+coat cream armor t4-crimson fits True model models/looks/cream-t4-crimson 3362a14a-ef9a-5f49-b65c-7b4a811c1854 lets 1.00000
+coat cream armor t4-violet fits True model models/looks/cream-t4-violet 18503ae1-7ce2-5f57-bedd-89a555790671 lets 1.00000
+coat cream armor t4-azure fits True model models/looks/cream-t4-azure 1d26e82b-7434-56f1-a6c7-382835ed2e1b lets 1.00000
+coat cream armor t4-forest fits True model models/looks/cream-t4-forest 8ea46707-cc64-58c3-8cd6-43f5d3cba461 lets 1.00000
+coat cream armor t4-gilded fits True model models/looks/cream-t4-gilded 605f98d4-5b3e-545c-b39b-1fc21f7f1289 lets 1.00000
+coat cream armor t5 fits True model models/looks/cream-t5 3db07d57-78e3-5bbe-aff2-2554124cf134 lets 0.92000
+coat cream armor t6 fits True model models/looks/cream-t6 a9ac304b-8781-566a-a076-1b6d43118f7f lets 0.85000
+coat cream armor t7 fits True model models/looks/cream-t7 048b3d0d-64ba-533e-a08a-768760f8a2ab lets 0.78000
+coat cream armor l1 fits True model models/looks/cream-l1 5c0b9aa4-4860-5751-b9fb-eb01126d972a lets 0.72000
+coat cream armor l2 fits True model models/looks/cream-l2 779c9b8b-45e7-5c72-b3ab-15f865b111b7 lets 0.72000
+coat cream armor l3 fits True model models/looks/cream-l3 1fbdf771-136c-5f52-99be-eb09508cea80 lets 0.72000
+coat cream armor l4 fits True model models/looks/cream-l4 2b812009-8db4-5f8c-8486-fb7a386fabf2 lets 0.72000
+coat cream bare lets 1.25000
+coat Livery { Key = pegasus, NameKey = livery/pegasus, CoatKey = coat/pegasus, Armor = , InHerds = True }  flies True
+coat pegasus pet kiln-warhorse:horse-pegasus creature war-horse-pegasus takes wild-horse-pegasus wild wild-horse-pegasus back pegasus
+coat pegasus definition {"Id":"kiln-warhorse:horse-pegasus","Creature":"kiln-warhorse:war-horse-pegasus","AlsoTakes":["kiln-warhorse:wild-horse-pegasus"],"Name":"War Horse","Level":{"Mode":2,"Level":1,"Scale":1},"Movement":{"Mode":0,"FollowDistance":4,"repathSeconds":2,"RunDistance":9,"CatchUpDistance":50,"stuckSeconds":6,"GroundSearchMeters":6,"AllowCatchUp":true},"Revive":{"Allowed":true,"channelSeconds":4,"RangeMeters":4,"HealthFraction":0.4,"Cost":null,"CancelOnObservedOwnerDamage":true,"CancelOnMovement":true,"MaxOwnerDisplacement":1},"Targets":{"Pvp":0,"HostileFactions":null},"Downed":{"Outcome":3},"Limits":{"RetainedPerCharacter":2,"LivePerCharacter":8,"LivePerWorld":64},"Hud":{"Bar":false,"RecoveryMarker":true}}
+coat pegasus model models/wild_pegasus 7c8a4980-9f9d-5a40-9495-b33e89749d32
+coat pegasus armor t1 fits True model models/looks/pegasus-t1 006f47c5-b05b-5037-862f-a4df4d537293 lets 0.94400
+coat pegasus armor t2 fits True model models/looks/pegasus-t2 661a50d0-e527-5a0f-b903-972c8029c533 lets 0.89600
+coat pegasus armor t3 fits True model models/looks/pegasus-t3 f1495418-2b60-5179-bb42-452138f494a5 lets 0.84800
+coat pegasus armor t4 fits True model models/looks/pegasus-t4 26281371-7e93-5e28-86b0-0f66ae90edb6 lets 0.80000
+coat pegasus armor t4-crimson fits False model models/wild_pegasus 7c8a4980-9f9d-5a40-9495-b33e89749d32 lets 0.80000
+coat pegasus armor t4-violet fits False model models/wild_pegasus 7c8a4980-9f9d-5a40-9495-b33e89749d32 lets 0.80000
+coat pegasus armor t4-azure fits False model models/wild_pegasus 7c8a4980-9f9d-5a40-9495-b33e89749d32 lets 0.80000
+coat pegasus armor t4-forest fits False model models/wild_pegasus 7c8a4980-9f9d-5a40-9495-b33e89749d32 lets 0.80000
+coat pegasus armor t4-gilded fits False model models/wild_pegasus 7c8a4980-9f9d-5a40-9495-b33e89749d32 lets 0.80000
+coat pegasus armor t5 fits True model models/looks/pegasus-t5 51f034af-85bc-54c1-bc40-f68fe28a8ee2 lets 0.73600
+coat pegasus armor t6 fits True model models/looks/pegasus-t6 32c1c2a9-e705-5a16-b62b-4fcdf71762b2 lets 0.68000
+coat pegasus armor t7 fits True model models/looks/pegasus-t7 b73146ed-e396-513d-8161-b7582969fca0 lets 0.62400
+coat pegasus armor l1 fits True model models/looks/pegasus-l1 48cb29e3-471e-58b3-a931-d41a8d45e667 lets 0.57600
+coat pegasus armor l2 fits True model models/looks/pegasus-l2 1a8d1ed8-1d27-50e4-a5d7-36ac4a5a2ecb lets 0.57600
+coat pegasus armor l3 fits True model models/looks/pegasus-l3 1377c1ab-bcf2-5fdb-bb96-899d45c3223a lets 0.57600
+coat pegasus armor l4 fits True model models/looks/pegasus-l4 59484e19-a12f-55c7-aad5-3ce2e187aba0 lets 0.57600
+coat pegasus bare lets 1.00000
+armor HorseArmor { Key = t1, Tier = 1, NameKey = armor/t1, PowerKey = , LeavesWingsFree = False } item horse-armor-t1
+armor HorseArmor { Key = t2, Tier = 2, NameKey = armor/t2, PowerKey = , LeavesWingsFree = False } item horse-armor-t2
+armor HorseArmor { Key = t3, Tier = 3, NameKey = armor/t3, PowerKey = , LeavesWingsFree = False } item horse-armor-t3
+armor HorseArmor { Key = t4, Tier = 4, NameKey = armor/t4, PowerKey = , LeavesWingsFree = False } item horse-armor-t4
+armor HorseArmor { Key = t4-crimson, Tier = 4, NameKey = armor/t4-crimson, PowerKey = , LeavesWingsFree = False } item horse-armor-t4-crimson
+armor HorseArmor { Key = t4-violet, Tier = 4, NameKey = armor/t4-violet, PowerKey = , LeavesWingsFree = False } item horse-armor-t4-violet
+armor HorseArmor { Key = t4-azure, Tier = 4, NameKey = armor/t4-azure, PowerKey = , LeavesWingsFree = False } item horse-armor-t4-azure
+armor HorseArmor { Key = t4-forest, Tier = 4, NameKey = armor/t4-forest, PowerKey = , LeavesWingsFree = False } item horse-armor-t4-forest
+armor HorseArmor { Key = t4-gilded, Tier = 4, NameKey = armor/t4-gilded, PowerKey = , LeavesWingsFree = False } item horse-armor-t4-gilded
+armor HorseArmor { Key = t5, Tier = 5, NameKey = armor/t5, PowerKey = , LeavesWingsFree = False } item horse-armor-t5
+armor HorseArmor { Key = t6, Tier = 6, NameKey = armor/t6, PowerKey = , LeavesWingsFree = False } item horse-armor-t6
+armor HorseArmor { Key = t7, Tier = 7, NameKey = armor/t7, PowerKey = , LeavesWingsFree = False } item horse-armor-t7
+armor HorseArmor { Key = l1, Tier = 8, NameKey = armor/l1, PowerKey = armor/l1-power, LeavesWingsFree = True } item horse-armor-l1
+armor HorseArmor { Key = l2, Tier = 8, NameKey = armor/l2, PowerKey = armor/l2-power, LeavesWingsFree = True } item horse-armor-l2
+armor HorseArmor { Key = l3, Tier = 8, NameKey = armor/l3, PowerKey = armor/l3-power, LeavesWingsFree = True } item horse-armor-l3
+armor HorseArmor { Key = l4, Tier = 8, NameKey = armor/l4, PowerKey = armor/l4-power, LeavesWingsFree = True } item horse-armor-l4
+record horse
+record stable
+tag kiln-warhorse.wild
+clip rear 0f0b57a9-59ae-5407-a7ae-adf71c826322 2.50000
+clip kick 04a304ba-6c4b-5af3-b3e9-db3fe6157aeb 1.45000
+clip rise 860de493-c319-5804-be2c-92171d2daffd 2.80000
+clip idle_winded 68091fb0-9aa8-55d5-ad37-92953afbc355 8.00000
+clip idle_look 250367ca-bf07-50a0-b124-cb63c4edca92 6.40000
+clip idle_graze a219dde7-30b0-5fe5-a98c-40222fff5a34 10.00000
+timed buck_in 3db125f3-d18b-558e-9173-c1f9a839ad18 0.71667
+timed buck_set 1005a2c1-6783-5d8c-8e29-8e276808686c 1.20000
+timed buck ca45e042-ed40-533c-b509-d2df84687dca 1.00000
+timed buck_left ae24d502-e2ad-5577-931a-856667f13395 1.05000
+timed buck_right d6264b16-d6ca-566a-a09b-10e1675c9dce 1.05000
+timed buck_up a5389b6f-9257-571e-8e1e-236c34491d06 1.10000
+timed buck_hop 00653bba-a1a9-5c91-b918-064c935dac54 0.80000
+timed buck_won 538e0573-9873-5bcd-a9c7-eb0befe2b7db 4.20000
+state TurnLeft turn_left 50893f06-adca-55ff-a6fc-9a03ed146cef
+state TurnRight turn_right c64376a5-1342-5b64-b75c-3654b5e34ac4
+state Trot trot 8b5c78aa-9845-5e1f-a588-7dab727b34fc
+state CanterOff canter_off 9c934ec5-10e7-58fb-ac71-e97b1fdda4b6
+state GallopOff gallop_off e258b2b6-7aad-5dfb-80c9-7071b44034e8
+state Leap leap ae6df1b8-46f3-58f6-a762-fa429d7b2920
+state Hop jump 464d2941-3635-5fc7-9a4e-ec469c6631b8
+state Fall jump_air f2dc3a8c-42cb-5363-ab89-8dcff6784488
+state LandRunning land_run 6624ba15-8149-516c-b321-760c7388fcce
+state LandRunningOff land_run_off 89f2172a-0f91-5af3-bcd7-855f3be271e1
+state Land land ca83c4d4-bdca-5487-97b4-f7afe3fa5acd
+state Stop stop da348fcc-493f-5916-94b7-828aec71ea96
+state StopShort stop_short facea6db-4d05-5b72-bb57-71f16138abdf
+state Wade wade 9f2cee26-16ed-5e35-9b1c-0e44a74af32b
+state Swim swim b0a9d113-6a66-5c63-9c71-c46d073dc996
+state Tread tread 60627da8-f4ee-580b-ab59-b68253928973
+act Graze WildAct { Name = idle_graze, State = a219dde7-30b0-5fe5-a98c-40222fff5a34, Seconds = 10, Loops = False, Low = True, Until = 0 }
+act GrazeWide WildAct { Name = graze_wide, State = f2bc2169-5a26-5ed1-ac42-2b86d7d6f3b7, Seconds = 13.2, Loops = False, Low = True, Until = 0 }
+act GrazeLift WildAct { Name = graze_lift, State = e09d6bf9-7c85-5ff4-ba99-26903f47a3cd, Seconds = 15.6, Loops = False, Low = True, Until = 0 }
+act WalkLow WildAct { Name = walk_low, State = 9b35c3e4-31a3-5279-964f-03b1075a8497, Seconds = 6, Loops = True, Low = True, Until = 0 }
+act Rest WildAct { Name = rest, State = 6a12283d-19f4-5438-8525-d74a7f525e61, Seconds = 0.8, Loops = True, Low = False, Until = 0 }
+act Look WildAct { Name = idle_look, State = 250367ca-bf07-50a0-b124-cb63c4edca92, Seconds = 6.4, Loops = False, Low = False, Until = 0 }
+act Winded WildAct { Name = idle_winded, State = 68091fb0-9aa8-55d5-ad37-92953afbc355, Seconds = 4, Loops = True, Low = False, Until = 0 }
+act Uneasy WildAct { Name = uneasy, State = e0a84c59-2579-5ef4-a75f-9eef2dec3542, Seconds = 7.2, Loops = True, Low = False, Until = 0 }
+act UneasyLeft WildAct { Name = uneasy_left, State = 0d5f017b-5994-5738-ade2-42a44fc36a7a, Seconds = 3.2, Loops = False, Low = False, Until = 0.9 }
+act UneasyRight WildAct { Name = uneasy_right, State = 86dc194d-4fbf-5553-84b4-0146f7d44138, Seconds = 3.2, Loops = False, Low = False, Until = 0.9 }
+act Startle WildAct { Name = startle, State = 4ff73513-d596-56df-81ac-b034d7f759e9, Seconds = 1.3, Loops = False, Low = False, Until = 1.3 }
+act StartleLow WildAct { Name = startle_low, State = e2983c0e-ebdc-566e-be1e-864d162a3969, Seconds = 1.3, Loops = False, Low = False, Until = 1.3 }
+act Shake WildAct { Name = shake, State = 156a9fb0-8a57-5cdf-ae88-915a92824edf, Seconds = 2.7, Loops = False, Low = False, Until = 2.7 }
+act EatHand WildAct { Name = eat_hand, State = 1f429b8f-be85-5aa2-b7b6-d1d373e6c35f, Seconds = 4.5, Loops = False, Low = False, Until = 4.5 }
+rider saddle 5135e057-1fc8-5a15-b424-05d75ee05dfe state sit
+rider saddle_walk cda3e5f4-b699-51be-b978-723dad0f7391 state w
+rider saddle_trot 6a23eaee-4d5d-5a7c-80db-3a42f8175db6 state t
+rider saddle_canter 82574ad2-990a-5372-b9a1-50843e3764cd state c
+rider saddle_gallop 20d161b4-8bba-5332-80ff-7c04f74c5ab3 state g
+rider saddle_rear f186d0d8-ec9b-5a1f-aff2-fa40aff8e0b2 state re
+rider saddle_kick 1cc25cf9-4afb-56e1-a510-0b7077cd38a6 state ki
+rider saddle_jump ba015207-56a4-573d-806e-1441ccdc9e80 state ju
+rider saddle_land fc29fc62-2227-59a7-aa6f-c4fb5d2b4933 state ln
+rider saddle_land_run fde05b29-bf18-57de-9944-5c0179218951 state lnr
+rider saddle_stop b51f1a96-09bd-5347-af44-e042e42d9273 state st
+rider saddle_leap c3a0ba2f-f720-5aac-8ae1-99b7be30dbcb state le
+rider saddle_stop_short ec9b86d5-4a1b-5dd6-a4c0-7d2706e3dbd6 state sts
+rider saddle_canter_off bf8dadea-22d7-53ca-9d05-5e238926f097 state co
+rider saddle_gallop_off 84cc9ea4-0ee5-5d21-8d43-a3a93e398b4e state go
+rider saddle_land_run_off de4ddaf0-4f4b-5ae3-9ce4-03c68a01f5a0 state lnro
+rider saddle_walk_left 580398ca-767c-5ecd-9c78-65d338c1b8dc state wl
+rider saddle_walk_right de7cdbd2-32b3-5bda-a7e6-21ec54c00ecf state wr
+rider saddle_trot_left 087e82ab-d28a-573a-bde9-9aa994e9390a state tl
+rider saddle_trot_right ff902eb9-a262-519e-9906-7df8c2886f04 state tr
+rider saddle_canter_left 5b7549a7-10a1-5226-8abc-bb21ea3c8e7f state cl
+rider saddle_canter_right 1e8f720c-4ee6-528e-9860-b86dab13fbb0 state cr
+rider saddle_gallop_left 9fa3fed6-edf6-535e-9205-00fc198a26df state gl
+rider saddle_gallop_right 32780025-8270-5fa9-8050-f9d0a2c35195 state gr
+rider saddle_swim d1f086b1-6873-53d7-a2be-82ce4d053be6 state sw
+rider saddle_swim_left 1cb4bc07-4f5b-579f-831b-1af579983862 state swl
+rider saddle_swim_right b17b6961-069a-51c4-ab11-9891c3f94338 state swr
+rider saddle_tread edf0c77d-8c3f-5d31-8e9f-1cea4ba8a186 state td
+rider saddle_up_l0 91ad9548-2684-5963-a076-fee671bd2383 state ul0
+rider saddle_up_l1 1eef0ebc-5f32-51fe-8d4b-f61e87c50f97 state ul1
+rider saddle_up_l2 34603f61-2297-5d77-858e-ef1bc57e033d state ul2
+rider saddle_up_l3 e1f6e373-1d05-594d-b11d-ba191fa01c31 state ul3
+rider saddle_up_l4 78932815-9bc9-5655-b458-8430a6a1d2b2 state ul4
+rider saddle_up_l5 19b273c6-eac3-5d8c-af18-0c7ae0491ff1 state ul5
+rider saddle_up_l1h 7ad99219-7a78-5c73-a6b0-ffc9e86beecb state ul1h
+rider saddle_up_l1s 3bcc7e04-8568-5f01-8408-edcb2d470478 state ul1s
+rider saddle_up_l1b 45862e0a-a4ca-5c0e-9877-9acf3d15de39 state ul1b
+rider saddle_up_l2h 67320552-7e69-5c63-a564-f01f120df9ec state ul2h
+rider saddle_up_l2s 00495f65-38e6-5338-ae38-d52602bc7564 state ul2s
+rider saddle_up_l2b 6bf8cb03-abca-53fc-9fb7-dcc59adac1f9 state ul2b
+rider saddle_up_r0 88aa4a3c-248a-58e2-a6dd-502d2af3dc06 state ur0
+rider saddle_up_r1 f908ca08-d7fb-5bdf-a402-7040f454674f state ur1
+rider saddle_up_r2 9c50b107-c26d-53ae-a3ea-838edf32c250 state ur2
+rider saddle_up_r3 76f933f9-068c-5afe-b70b-0432f5faa63c state ur3
+rider saddle_up_r4 a1e633a1-a125-5620-b44c-e28c3309f2fd state ur4
+rider saddle_up_r5 83e256b6-9a8a-554c-9638-8fd0a41311c3 state ur5
+rider saddle_up_r1h b0a0976c-acdc-51ca-bf1b-594a95ff7198 state ur1h
+rider saddle_up_r1s 39986353-a87c-5f34-b9da-33e451571fb6 state ur1s
+rider saddle_up_r1b e8cd9fe7-823f-5e87-ada1-0177b9ca4b9c state ur1b
+rider saddle_up_r2h f9a76538-0ec7-5001-abfb-d58c6f911bc7 state ur2h
+rider saddle_up_r2s 508274b5-98c5-50d9-bf2e-d963ec074681 state ur2s
+rider saddle_up_r2b 400789e8-991e-5a15-915d-849aa51d9eed state ur2b
+rider saddle_down_l d2378181-b592-5300-b355-0fd767ac7954 state dl
+rider saddle_down_r dfa5bd09-5726-5f89-aec7-0d8de6ae6181 state dr
+rider saddle_down_b 6d92f29f-d6c5-5fde-b01f-bb7aaa0855f4 state db
+rider saddle_air_glide 1fad0f14-db6b-5cc4-8cfa-282c44ff3ceb state yg
+rider saddle_air_glide_left 518e8888-7b5a-5804-aa9d-54a57758bc6f state ygl
+rider saddle_air_glide_right 6a53e6ff-2d18-5fa9-9dbb-d26fb307b7be state ygr
+rider saddle_air_glide_up 7cad3d3b-9172-51ff-9861-d5f362551af2 state ygu
+rider saddle_air_glide_down eaa72929-3c46-52b8-8147-20227bf0ba82 state ygd
+rider saddle_air_flap b0740a2a-28fd-5c09-83c6-f97751b9d1f8 state yf
+rider saddle_air_flap_left 4caf1266-669b-5879-83bb-7f1d8b6c5bb0 state yfl
+rider saddle_air_flap_right a5c722fb-515d-5208-9e31-36995bb4590e state yfr
+rider saddle_air_flap_up fa8a9ae1-af50-50a2-a4e1-13add9f4c098 state yfu
+rider saddle_air_flap_down 17b2f2b0-3891-51f4-aab1-7be9b588def1 state yfd
+rider saddle_air_hard 7c78fdfd-c326-59ac-8b29-b2e1e35f2f74 state yh
+rider saddle_air_hard_left 37c55dda-d0a7-5e31-950c-a4d9d5cffbaa state yhl
+rider saddle_air_hard_right 173c2945-884e-59c9-8952-b32d5e3f7370 state yhr
+rider saddle_air_hard_up b546d084-149f-5e82-baf8-4ee5c8c6889b state yhu
+rider saddle_air_hard_down 01d0228c-46dd-563b-b78d-ba829b381e7b state yhd
+rider saddle_air_hover 00c95534-061c-5997-804a-d275ad21f8e6 state yo
+rider saddle_air_hover_left 95e0881a-3918-5cba-a6bd-acc75a809d7d state yol
+rider saddle_air_hover_right 18a7269f-a38a-5872-aab4-9731a67c45cf state yor
+rider saddle_air_hover_up fca60315-89c4-587b-a60d-764c620a9f39 state you
+rider saddle_air_hover_down 17e02497-9272-540d-a98b-14041d5ad38f state yod
+rider saddle_air_brake d2a1413b-ece6-5c75-ad20-c19ea9aaa3ea state yb
+rider saddle_air_brake_left 36aa3082-9a51-50fb-9679-bbd2d4a976d5 state ybl
+rider saddle_air_brake_right 90db26ba-52cd-5f90-b98b-d4524c139a3c state ybr
+rider saddle_air_stoop bb683c9e-b781-5469-a92b-fd1da2217769 state yz
+rider saddle_air_stoop_left 2b63c221-f224-5fb9-b0d1-da57a0d46358 state yzl
+rider saddle_air_stoop_right 87884462-b745-5b7f-b921-fa8b407baed0 state yzr
+rider saddle_air_takeoff f3548111-2840-50c1-bb25-b12fe0515135 state yt
+rider saddle_air_landing 49fafb0b-51dc-540f-81fb-38fa322aecb5 state yl
+rider saddle_air_offrun 8fbc6cb4-5a04-5f65-9aba-0db5bf5b63e1 state yq
+rider saddle_air_downrun fedf4996-e38f-57db-ae35-86e2742c53c1 state ye
+rider saddle_air_surge 06b9e3f6-f545-5564-8b5b-6676de03550d state yx
+rider saddle_air_again b621b0e8-30c1-5669-bbc0-b03d6c1836bb state yv
+rider saddle_air_leap 3d14b2e3-0471-54a1-aad7-7f89b41b3403 state yle
+rider saddle_air_struck e6e61781-925e-5ad4-9a70-07195d27fe0e state yj
+rider saddle_air_struck_again 994d104a-a0b6-5b64-9ef9-24016a81c4b7 state yjv
+rider saddle_air_crash e08d1761-9afe-58fa-81ba-77631ad87a6d state yn
+rider saddle_air_crash_down 8af596a6-c01d-5c12-ad0c-84633b456110 state ynd
+rider saddle_air_wateroff fe7da8cc-bbb5-52f1-86bb-52beca26819e state ywo
+rider saddle_air_waterin 038777a2-6564-5e40-930b-c04fdd98e7c6 state ywi
+rider saddle_air_roll_left 964c7d6e-d667-5473-8d64-fd837f9f9824 state ykl
+rider saddle_air_roll_right e6f76db7-f7aa-5260-8d01-57a5e8216c01 state ykr
+blow Rear rear 1.50000 2.50000 1.60000 1.70000 7.00000 1.50000 2.50000 Heavy 60
+blow Kick kick 0.55000 1.45000 -2.20000 1.60000 4.00000 1.00000 4.50000 Medium 40
+call whinny 3.20000
+call nicker 1.80000
+call breath-heavy 1.05000
+call snort 1.00000
+step hoof-walk Walk
+step hoof-walk-heavy Walk
+step hoof-trot Trot
+step hoof-trot-heavy Trot
+step hoof-canter Canter
+step hoof-canter-heavy Canter
+step hoof-gallop Gallop
+step hoof-gallop-heavy Gallop
+cue tack-walk Walk
+cue tack-trot Trot
+cue tack-canter Canter
+cue tack-gallop Gallop
+cue land Land
+cue rear-stomp Stomp
+cue kick-grunt Kick
+cue squeal Rear
+cue snort Snort
+cue death-groan Fell
+cue tack-shift Rose
+beat wing-beat
+beat wing-strong
+beat wing-hard
+beat wing-hover
+hushed hoof-walk
+hushed hoof-walk-heavy
+hushed hoof-trot
+hushed hoof-trot-heavy
+hushed hoof-canter
+hushed hoof-canter-heavy
+hushed hoof-gallop
+hushed hoof-gallop-heavy
+hushed hoof-grass
+hushed tack-walk
+hushed tack-trot
+hushed tack-canter
+hushed tack-gallop
+bare bare_set state nset of bare_set bare_set_to_left bare_set_to_right bare_set_to_ahead bare_set_to_back
+bare bare_buck state nb of bare_buck bare_buck_to_left bare_buck_to_right bare_buck_to_ahead bare_buck_to_back
+bare bare_left state nl of bare_left bare_left_to_left bare_left_to_right bare_left_to_ahead bare_left_to_back
+bare bare_right state nr of bare_right bare_right_to_left bare_right_to_right bare_right_to_ahead bare_right_to_back
+bare bare_up state nu of bare_up bare_up_to_left bare_up_to_right bare_up_to_ahead bare_up_to_back
+bare bare_hop state nh of bare_hop bare_hop_to_left bare_hop_to_right bare_hop_to_ahead bare_hop_to_back
+bare bare_in state nin of bare_in
+bare bare_won state nwon of bare_won
+bare bare_off_l state nol of bare_off_l
+bare bare_off_r state nor of bare_off_r
+bare bare_on_l0 state nl0 of bare_on_l0
+bare bare_on_l1 state nl1 of bare_on_l1
+bare bare_on_l2 state nl2 of bare_on_l2
+bare bare_on_l3 state nl3 of bare_on_l3
+bare bare_on_l4 state nl4 of bare_on_l4
+bare bare_on_l5 state nl5 of bare_on_l5
+bare bare_on_l1h state nl1h of bare_on_l1h
+bare bare_on_l1s state nl1s of bare_on_l1s
+bare bare_on_l1b state nl1b of bare_on_l1b
+bare bare_on_l2h state nl2h of bare_on_l2h
+bare bare_on_l2s state nl2s of bare_on_l2s
+bare bare_on_l2b state nl2b of bare_on_l2b
+bare bare_on_r0 state nr0 of bare_on_r0
+bare bare_on_r1 state nr1 of bare_on_r1
+bare bare_on_r2 state nr2 of bare_on_r2
+bare bare_on_r3 state nr3 of bare_on_r3
+bare bare_on_r4 state nr4 of bare_on_r4
+bare bare_on_r5 state nr5 of bare_on_r5
+bare bare_on_r1h state nr1h of bare_on_r1h
+bare bare_on_r1s state nr1s of bare_on_r1s
+bare bare_on_r1b state nr1b of bare_on_r1b
+bare bare_on_r2h state nr2h of bare_on_r2h
+bare bare_on_r2s state nr2s of bare_on_r2s
+bare bare_on_r2b state nr2b of bare_on_r2b
+bare feed state feed of feed
+air Glide 2935124477
+air Flap 1686977948
+air FlapHard 528659345
+air Hover 3009021057
+air Brake 3742386242
+air Stoop 370294442
+air HoverOff 1591213288
+air Harder 694956725
+air Easier 2806578538
+air ReinIn 3616150159
+air Tuck 3846390633
+air Unfurl 953997157
+air SurgeUp 323244225
+air SurgeAgain 1489416914
+air LeapFly 206277434
+air RollLeft 1006949103
+air RollRight 310836372
+air TakeOff 2028469936
+air Landing 3488353354
+air TakeOffRun 638546176
+air TouchDownRun 640841086
+air HitAir 981306523
+air HitAirAgain 2409820119
+air Crash 503968731
+air CrashDown 3414902202
+air WaterOff 2358084279
+air WaterIn 3785273980
+setting server.Taming.HorsesMustBeTamed True
+setting server.Taming.HorsesPerPlayer 8
+setting server.Taming.WildHerds Some
+setting server.Taming.StayingOn Normal
+setting server.Taming.WildHorsesCanBeHurt True
+setting server.Riding.FriendsMayRide False
+setting server.Riding.HorseTakesYourHits True
+setting server.Riding.ArmourPowers True
+setting server.Riding.HorsesGetTired True
+setting server.Riding.GallopTime 25
+setting server.Riding.TimeToRecover 12
+setting server.Riding.FlightStamina Normal
+setting server.Riding.FlightAnimation Blended
+setting server.Riding.BarrelRoll Both
+setting server.Riding.CrashHarm False
+setting server.Fighting.HorseDefendsYou True
+setting server.Fighting.HorseDamage 1
+setting server.Health.HorseToughness 1
+setting server.Health.HitsThroughHorseArmor [1.25,1.18,1.12,1.06,1,0.92,0.85,0.78,0.72]
+setting server.Health.HealingPerMinute 10
+setting server.Health.HelpUpTime 4
+setting server.Health.HealthAfterHelp 40
+setting server.Health.RestTime 5
+setting server.Health.HealthAfterRest 30
+setting server.Horn.WaitBetweenCalls 3
+setting server.Sound.HorseCallsAndHornVolume 100
+setting server.Effects.HorseEffects Full
+setting player.ShowRidingTips True
+setting player.ShowHorseOnScreen True
+setting player.FlightFeel Full
+command /horse warhorse Everyone
+command /horse call  Everyone
+command /horse home  Everyone
+command /horse follow  Everyone
+command /horse stay  Everyone
+command /horse give  Admin
+command /horse list  Admin
+command /horse look  Admin
+command /horse herd  Admin
+command /horse lean  Admin
+command /horse remove  Admin
+command /dismount  Everyone
+block animations warhorse-moves
+block vfx armor-mist
+block vfx armor-glow-near
+block vfx armor-glow-wide
+block vfx armor-embers
+block vfx armor-embers-croup
+block vfx armor-feathers
+block items horse-armor-t1
+block items horse-armor-t2
+block items horse-armor-t3
+block items horse-armor-t4
+block items horse-armor-t4-crimson
+block items horse-armor-t4-violet
+block items horse-armor-t4-azure
+block items horse-armor-t4-forest
+block items horse-armor-t4-gilded
+block items horse-armor-t5
+block items horse-armor-t6
+block items horse-armor-t7
+block items horse-armor-l1
+block items horse-armor-l2
+block items horse-armor-l3
+block items horse-armor-l4
+block materials armour.t1.main
+block materials armour.t1.soft
+block materials armour.t2.main
+block materials armour.t2.soft
+block materials armour.t3.main
+block materials armour.t3.soft
+block materials armour.t3.brass
+block materials armour.t3.steel
+block materials armour.t4.main
+block materials armour.t4.soft
+block materials armour.t5.main
+block materials armour.t5.soft
+block materials armour.t5.eye
+block materials armour.t5.leather
+block materials armour.t5.brass
+block materials armour.t5.steel
+block materials armour.t6.main
+block materials armour.t6.soft
+block materials armour.t6.leather
+block materials armour.t6.brass
+block materials armour.t6.steel
+block materials armour.t7.main
+block materials armour.t7.soft
+block materials armour.t7.leather
+block materials armour.t7.brass
+block materials armour.t7.steel
+block materials armour.l1.main
+block materials armour.l1.fine
+block materials armour.l1.steel
+block materials armour.l1.leather
+block materials armour.l1.feather
+block materials armour.l2.main
+block materials armour.l2.fine
+block materials armour.l2.soft
+block materials armour.l2.steel
+block materials armour.l2.leather
+block materials armour.l2.feather
+block materials armour.l3.main
+block materials armour.l3.fine
+block materials armour.l3.soft
+block materials armour.l3.steel
+block materials armour.l3.leather
+block materials armour.l3.feather
+block materials armour.l4.main
+block materials armour.l4.fine
+block materials armour.l4.soft
+block materials armour.l4.steel
+block materials armour.l4.leather
+block materials armour.l4.feather
+block animations warhorse-bare
+block bodies warhorse-body
+block creatures war-horse
+block creatures war-horse-black
+block creatures war-horse-grey
+block creatures war-horse-chestnut
+block creatures war-horse-cream
+block creatures war-horse-pegasus
+block abilities war-horn
+block vfx horn-in-hand
+block materials horn.surface
+block vfx l1-heart
+block vfx l1-flank
+block vfx l1-motes
+block vfx l1-wake
+block vfx l1-print
+block vfx l1-flare
+block vfx l1-pinion
+block vfx l1-dawn
+block vfx l2-letters
+block vfx l2-heart
+block vfx l2-croup
+block vfx l2-wake
+block vfx l2-print
+block vfx l2-script
+block vfx l2-beat
+block vfx l2-gather
+block vfx l2-scatter
+block vfx l2-seal
+block vfx l2-kick
+block vfx l2-fall
+block vfx l3-lantern
+block vfx l3-hem
+block vfx l3-tail
+block vfx l3-gilt
+block vfx l4-creep
+block vfx l4-mane
+block vfx l4-breath
+block vfx l4-wake
+block vfx l4-torn
+block vfx l4-print
+block vfx l4-overtake
+block vfx l4-trail
+block vfx l4-beat
+block vfx l4-rise
+block vfx l4-sink
+block vfx l4-flare
+block animations pegasus-moves
+block bodies pegasus-body
+block materials pegasus.coat.pearl
+block materials pegasus.hoof.pearl
+block materials pegasus.hair.pearl
+block materials pegasus.steel.pearl
+block materials pegasus.brass.pearl
+block materials pegasus.leather.pearl
+block materials pegasus.cloth.pearl
+block materials pegasus.feather.pearl
+block statuses armor-power-l1
+block statuses armor-power-l2
+block statuses armor-power-l3
+block statuses armor-power-l4
+block resourcePatches slope-alignment
+block vfx hoof-walk
+block vfx hoof-trot
+block vfx hoof-canter
+block vfx hoof-gallop
+block vfx hoof-skid
+block vfx land-dust
+block vfx rear-slam
+block vfx kick-dirt
+block vfx kick-swing
+block vfx fall-dust
+block vfx breath
+block vfx breath-hard
+block vfx arrive-gather
+block vfx arrive-burst
+block vfx arrive-trail
+block vfx leave-scatter
+block vfx downed-embers
+block vfx revive-rise
+block vfx trample-hit
+block vfx blow-hit
+block vfx steel-sparks
+block vfx tip-streak
+block vfx wing-press
+block vfx dive-flash
+block vfx wing-breath
+block vfx air-rush
+block vfx boost-gust
+block vfx dive-vapour
+block vfx air-wash
+block vfx air-spray
+block vfx air-blast
+block vfx air-crash
+block vfx air-turf
+block vfx air-splash
+block vfx air-drips
+block vfx feathers-loose
+block materials warhorse.coat.bay
+block materials warhorse.hoof.bay
+block materials warhorse.eye
+block materials warhorse.mouth
+block materials warhorse.hair.bay
+block materials warhorse.steel.bay
+block materials warhorse.brass.bay
+block materials warhorse.leather.bay
+block materials warhorse.cloth.bay
+block materials warhorse.coat.black
+block materials warhorse.hoof.black
+block materials warhorse.hair.black
+block materials warhorse.steel.black
+block materials warhorse.brass.black
+block materials warhorse.leather.black
+block materials warhorse.cloth.black
+block materials warhorse.coat.grey
+block materials warhorse.hoof.grey
+block materials warhorse.hair.grey
+block materials warhorse.steel.grey
+block materials warhorse.brass.grey
+block materials warhorse.leather.grey
+block materials warhorse.cloth.grey
+block materials warhorse.coat.chestnut
+block materials warhorse.hoof.chestnut
+block materials warhorse.hair.chestnut
+block materials warhorse.steel.chestnut
+block materials warhorse.brass.chestnut
+block materials warhorse.leather.chestnut
+block materials warhorse.cloth.chestnut
+block materials warhorse.coat.cream
+block materials warhorse.hoof.cream
+block materials warhorse.hair.cream
+block materials warhorse.steel.cream
+block materials warhorse.brass.cream
+block materials warhorse.leather.cream
+block materials warhorse.cloth.cream
+block materials warhorse.wild.coat.bay
+block materials warhorse.wild.hoof.bay
+block materials warhorse.wild.eye.bay
+block materials warhorse.wild.coat.black
+block materials warhorse.wild.hoof.black
+block materials warhorse.wild.coat.grey
+block materials warhorse.wild.hoof.grey
+block materials warhorse.wild.tuftf.grey
+block materials warhorse.wild.coat.chestnut
+block materials warhorse.wild.hoof.chestnut
+block materials warhorse.wild.tuftf.chestnut
+block materials warhorse.wild.coat.cream
+block materials warhorse.wild.hoof.cream
+block materials warhorse.wild.tuftf.cream
+block creatures wild-horse
+block creatures wild-horse-black
+block creatures wild-horse-grey
+block creatures wild-horse-chestnut
+block creatures wild-horse-cream
+text cmd/players-only
+text cmd/no-window
+text window/title
+text window/key
+text window/no-mod
+text window/loading
+text window/no-horse
+text window/home
+text window/changing
+text window/follow
+text window/stay
+text window/defend
+text window/fights-later
+text window/riding
+text window/friend-riding
+text window/downed
+text window/resting
+text window/rested
+text window/distance
+text window/health
+text window/call
+text window/call-wait
+text window/follow-button
+text window/stay-button
+text window/home-button
+text window/help-up
+text window/name-placeholder
+text window/save-name
+text window/name-button
+text window/keep-name
+text window/use-name
+text window/ride-help
+text window/close
+text window/mount-button
+text window/no-horse-note
+text window/downed-note
+text window/downed-rested-note
+text window/resting-note
+text window/resting-other-note
+text window/rested-note
+text window/rested-other-note
+text ride/tips
+text ride/closer
+text ride/ended-for-you
+text ride/sent-home
+text ride/fallen
+text ride/needs-mod
+text ride/not-now
+text ride/not-yours
+text ride/off
+text ride/slipped
+text ride/taken
+text ride/down
+text ride/on-foot
+text ride/horse-fell
+text hud/follows
+text hud/waits
+text hud/grazes
+text hud/fights
+text hud/comes
+text hud/rests
+text hud/spent
+text hud/hurt
+text hud/down
+text hud/gets-up
+text hud/with-friend
+text hud/goes-home
+text key/sprint
+text key/jump
+text key/sneak
+text key/or-dismount
+text key/dodge
+text key/back-and
+text prompt/ride
+text prompt/help-up
+text prompt/feed
+text prompt/get-on
+text prompt/take-along
+text wild/no-food
+text wild/sated
+text wild/too-quick
+text wild/taken
+text wild/threw
+text wild/horse
+text wild/hold-on
+text horse/not-ready
+text horse/call-wait
+text horse/at-home
+text horse/busy
+text horse/coming
+text horse/fallen-first
+text horse/fell
+text horse/first
+text horse/follows
+text horse/friend-rides
+text horse/get-down-first
+text horse/goes-home
+text horse/help-stopped
+text horse/helped-up
+text horse/helping-up
+text horse/named
+text horse/no-room
+text horse/no-room-to-rise
+text horse/none
+text horse/in-the-wild
+text horse/kind
+text horse/none-here
+text horse/on-its-feet
+text horse/rested
+text horse/rests
+text horse/riding
+text horse/sank
+text horse/sank-rested
+text horse/stays
+text horse/too-far
+text horse/try-again
+text horse/unnamed
+text horse/world-full
+text horse/yours
+text livery/bay
+text livery/black
+text livery/grey
+text livery/chestnut
+text livery/cream
+text livery/pegasus
+text livery/changed
+text livery/changed-at-home
+text livery/unknown
+text livery/worn
+text livery/its-own
+text stable/tamed
+text stable/tamed-first
+text stable/title
+text stable/count
+text stable/empty
+text stable/no-horse-note
+text stable/pick
+text stable/free
+text stable/free-sure
+text stable/free-note
+text stable/free-note-armor
+text stable/full
+text stable/not-here
+text stable/set-free
+text armor/t1
+text armor/t2
+text armor/t3
+text armor/t4
+text armor/t4-crimson
+text armor/t4-violet
+text armor/t4-azure
+text armor/t4-forest
+text armor/t4-gilded
+text armor/t5
+text armor/t6
+text armor/t7
+text armor/l1
+text armor/l2
+text armor/l3
+text armor/l4
+text armor/l1-power
+text armor/l2-power
+text armor/l3-power
+text armor/l4-power
+text armor/on
+text armor/off
+text armor/off-waits
+text armor/not-carried
+text armor/stays
+text armor/no-fit
+text armor/not-drawn
+text armor/bare
+text armor/effect
+text armor/effect-waits
+text armor/unknown
+text armor/take-off
+text armor/pick
+text armor/none-here
+text armor/none-other
+text gift/speed
+text gift/stamina
+text gift/jump
+text gift/turning
+text gift/health
+text gift/strength
+text gift/flight
+text rarity/common
+text rarity/uncommon
+text rarity/rare
+text rarity/epic
+text rarity/legendary
+text coat/bay
+text coat/black
+text coat/grey
+text coat/chestnut
+text coat/cream
+text coat/pegasus
+text admin/given
+text admin/horse-words
+text admin/horse-line
+text admin/which-horse
+text admin/stable-full
+text admin/no-horse
+text admin/removed
+text admin/look-none-out
+text admin/looks
+text admin/look-set
+text admin/look-own
+text admin/look-cant
+text admin/herd
+text admin/herd-many
+text admin/herd-no-place
+text admin/lean-none
+text admin/lean-on
+text admin/lean-off
+text admin/lean-cant
+text air/no-room
+text air/not-here
+text air/winded

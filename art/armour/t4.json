@@ -1,0 +1,66 @@
+{
+  "format": 1,
+  "armour": "t4",
+  "about": "The dragon no knight could kill: their swords still stand in its back, and it has made its wings of the rest. On a pegasus: build with NOWINGS=1.",
+  "model": {
+    "gltf": "models/armour/t4.glb",
+    "lods": ["models/armour/t4_lod1.glb", "models/armour/t4_lod2.glb", "models/armour/t4_lod3.glb"],
+    "pixelSizes": [0, 0.012, 0.028, 0.065]
+  },
+  "pegasus": {
+    "gltf": "models/armour/t4_pegasus.glb",
+    "lods": ["models/armour/t4_pegasus_lod1.glb", "models/armour/t4_pegasus_lod2.glb", "models/armour/t4_pegasus_lod3.glb"],
+    "pixelSizes": [0, 0.012, 0.028, 0.065]
+  },
+  "materials": {
+    "armour.t4.main": {
+      "kind": "opaque",
+      "albedo": "models/textures/armour/t4_main.png",
+      "normal": "models/textures/armour/t4_main_n.png",
+      "metallicRoughness": "models/textures/armour/t4_main_orm.png",
+      "occlusion": "models/textures/armour/t4_main_orm.png",
+      "doubleSided": true
+    },
+    "armour.t4.soft": {
+      "kind": "dithered",
+      "albedo": "models/textures/armour/t4_soft.png",
+      "normal": "models/textures/armour/t4_soft_n.png",
+      "metallicRoughness": "models/textures/armour/t4_soft_orm.png",
+      "occlusion": "models/textures/armour/t4_soft_orm.png",
+      "doubleSided": true
+    }
+  },
+  "items": [
+    {
+      "key": "t4",
+      "icon": "icons/horse-armor-t4.png",
+      "wears": {
+        "AR_Main": "armour.t4.main",
+        "AR_Soft": "armour.t4.soft"
+      },
+      "name": {
+        "en": "Steel Barding",
+        "de": "Stählerner Rossharnisch",
+        "fr": "Barde d'acier"
+      },
+      "description": {
+        "en": "The dragon no knight could kill. It wears their swords and flies on their cloaks.",
+        "de": "Der Drache, den kein Ritter bezwang. Er trägt ihre Schwerter und fliegt auf ihren Umhängen.",
+        "fr": "Le dragon qu'aucun chevalier n'a pu tuer. Il porte leurs épées et vole sur leurs capes."
+      },
+      "hit": 1.0,
+      "recipe": {
+        "station": "0x41bf48ce",
+        "menuGroup": "0x41bf48ce/b50bb867-6d23-4d69-8c51-9e61212e2aec",
+        "needs": {
+          "Material_T4_Iron_Bar": 5,
+          "Material_T4_Padding_Kit": 1,
+          "Material_T4_Blue_Fabric": 2,
+          "Material_T4_Fabric_Green": 2,
+          "Material_T3_Leather": 2
+        }
+      }
+    }
+  ],
+  "credits": "own work, no third-party files"
+}

@@ -1,0 +1,535 @@
+{
+  "comment": "The code's half of mounts/croc.json; the makers' half is croc.json beside it, and art/kit/game.py joins the two.",
+  "order": 5,
+  "handling": {
+    "water": {
+      "brakes": [
+        0.8,
+        0.07
+      ],
+      "drift": 0.25,
+      "strokes": {
+        "swim": {
+          "share": 0.12,
+          "pushes": 8,
+          "push": [
+            0.014,
+            0.076
+          ]
+        },
+        "swim_fast": {
+          "share": 0.02,
+          "pushes": 8,
+          "push": [
+            0.014,
+            0.076
+          ]
+        },
+        "dive": {
+          "share": 0.08,
+          "pushes": 8,
+          "push": [
+            0.014,
+            0.076
+          ]
+        }
+      },
+      "wake": {"half": 0.7, "chest": 1.3, "rump": 4.1, "push": -4.1}
+    },
+    "breathes_at": 1.7
+  },
+  "gaits": {
+    "walk": {
+      "next": [
+        "trot"
+      ]
+    },
+    "gallop": {
+      "next": [
+        "trot"
+      ]
+    }
+  },
+  "mounting": {"reach": 4.75, "longest_walk": 6.7},
+  "coats": [
+    {
+      "key": "croc-swamp",
+      "names": {
+        "en": "Crocodile",
+        "de": "Krokodil",
+        "fr": "Crocodile"
+      },
+      "plate": [
+        "#3f4f2c",
+        "#b08d57"
+      ]
+    }
+  ],
+  "tack": ["leather"],
+  "creature": {
+    "title": "Crocodile",
+    "follows": 7,
+    "runs": 10
+  },
+  "parts": {
+    "armour": {"made": ["t1", "t4", "l2"]},
+    "herds": false,
+    "swims": {
+      "sprint": 13,
+      "sprint_push": 8,
+      "turn_costs": 0.1,
+      "breath": [0, 0.5],
+      "turns": [
+        [0, 80, 0.2],
+        [4, 70, 0.25],
+        [13, 48, 0.35]
+      ],
+      "steady": false,
+      "aims": true,
+      "tar": {
+        "comment": "The game's tar (Material_T1_Tar is what one digs out of it) is its water in Blackmire. goes: metres a second down and up; low: metres deeper with only its eyes out (in the clip low they are 0.92 to 0.95 over its feet, its back 1.04, and it floats 0.86 deep); under: metres deeper when a wild one leaves, 1.2 altogether as the game itself sinks it; home: metres from the edge.",
+        "item": 1714627847,
+        "goes": [1.6, 1.8],
+        "low": 0.04,
+        "under": 0.34,
+        "home": 3,
+        "effects_comment": "Tarred (slower), Tarred from a quarter under, Asphyxiated from nine tenths under.",
+        "effects": [959210608, 2086492295, 1123258204],
+        "holds_comment": "What it is to all the others (TarHold): under, takes and every are a player's on foot (lab tar-5: in it for 7.1 s and dead, 15 of 100 health every half second); bank: metres to firm ground where it is shallow; edge, steps: so close to it it is only so many metres deep, for the crocodile too, or its step of 0.85 m would not be left it (tar-14); wades, flies: shares of the way to its mouth; chokes: metres a player is under when they choke.",
+        "holds": {"under": 7.1, "every": 0.5, "takes": 0.15, "bank": 2.5, "wades": 0.35, "edge": 1.8, "steps": 0.1, "rises": 1.6, "jumps": 0.3, "flies": 0.5, "chokes": 1.82}
+      },
+      "splash": {
+        "effect": "air-splash",
+        "lasts": 1.4
+      },
+      "dive": {
+        "speed": 6,
+        "sprint": 10,
+        "climb": 3,
+        "depth": 15,
+        "air": 25,
+        "air_back": 5
+      }
+    }
+  },
+  "fights": {
+    "front": false,
+    "behind": false,
+    "trample": {
+      "ahead": 2.2
+    }
+  },
+  "idles": [
+    {
+      "clip": "idle_look"
+    }
+  ],
+  "words": false,
+  "rider": {
+    "short": "3",
+    "on_foot": ["feed"]
+  },
+  "sounds": {
+    "answers": {
+      "cue": "croc-roar",
+      "seconds": 2.65
+    },
+    "greets": {
+      "cue": "croc-rumble",
+      "seconds": 3.55
+    },
+    "trusts": {
+      "cue": "croc-rumble",
+      "seconds": 3.55
+    },
+    "flees": {
+      "cue": "croc-roar",
+      "seconds": 2.65
+    },
+    "warns": {
+      "cue": "croc-hiss",
+      "seconds": 2
+    },
+    "blows": {
+      "cue": "croc-breath",
+      "seconds": 1.1
+    },
+    "snorts": false,
+    "lands": "croc-land",
+    "hits": "croc-snap",
+    "dives": "dive",
+    "surfaces": "surface"
+  },
+  "steps": {
+    "walk": {
+      "dust": null
+    },
+    "trot": {
+      "dust": "hoof-walk"
+    },
+    "gallop": {
+      "dust": "hoof-trot"
+    }
+  },
+  "blocks": {
+    "slots": {
+      "Head": "head",
+      "Pelvis": "spine_002",
+      "Chest": "spine_005",
+      "Generic19": "jaw"
+    },
+    "gaps_like": "horse"
+  },
+  "moves": {
+    "fast stroke": {
+      "states": {
+        "swim_fast": {
+          "turns": "swim_fast",
+          "loop": true,
+          "blendIn": 0.25
+        }
+      },
+      "lay": {
+        "parts": {
+          "swims": {
+            "clips": {
+              "fast": "swim_fast"
+            }
+          }
+        }
+      }
+    },
+    "clip under water": {
+      "states": {
+        "dive": {
+          "clip": "dive",
+          "loop": true,
+          "blendIn": 0.35
+        }
+      },
+      "lay": {
+        "parts": {
+          "swims": {
+            "clips": {
+              "dive": "dive"
+            }
+          }
+        }
+      }
+    },
+    "lying low": {
+      "states": {
+        "lie_in": {
+          "clip": "lie_in",
+          "loop": false,
+          "blendIn": 0.12
+        },
+        "lie": {
+          "clip": "lie",
+          "loop": true,
+          "blendIn": 0.25
+        },
+        "lie_walk": {
+          "clip": "lie_walk",
+          "loop": true,
+          "blendIn": 0.3
+        },
+        "lie_out": {
+          "clip": "lie_out",
+          "loop": false,
+          "blendIn": 0.1
+        },
+        "low": {
+          "clip": "low",
+          "loop": true,
+          "blendIn": 0.35
+        },
+        "low_swim": {
+          "clip": "low_swim",
+          "loop": true,
+          "blendIn": 0.35
+        }
+      },
+      "blows": [
+        {
+          "name": "lurk",
+          "slot": 2,
+          "again": 0.5,
+          "held": {
+            "speed": 0.75,
+            "swims": 1.3,
+            "hides": 6,
+            "covers": {
+              "from": 0.45,
+              "angle": 180,
+              "lets": 1
+            },
+            "looks": {
+              "idle": {
+                "in": "lie_in",
+                "stays": "lie",
+                "out": "lie_out"
+              },
+              "walk": {
+                "stays": "lie_walk"
+              },
+              "tread": {
+                "stays": "low"
+              },
+              "swim": {
+                "stays": "low_swim"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "death roll": {
+      "states": {
+        "roll": {
+          "clip": "roll",
+          "loop": false,
+          "blendIn": 0.08
+        },
+        "roll_slip": {
+          "clip": "roll_slip",
+          "loop": false,
+          "blendIn": 0.08
+        },
+        "roll_miss": {
+          "clip": "roll_miss",
+          "loop": false,
+          "blendIn": 0.08
+        },
+        "roll_water": {
+          "clip": "roll_water",
+          "loop": false,
+          "blendIn": 0.15
+        },
+        "roll_water_slip": {
+          "clip": "roll_water_slip",
+          "loop": false,
+          "blendIn": 0.15
+        },
+        "roll_water_miss": {
+          "clip": "roll_water_miss",
+          "loop": false,
+          "blendIn": 0.15
+        }
+      },
+      "blows": [
+        {
+          "name": "roll",
+          "slot": 1,
+          "height": 2,
+          "strength": 0.8,
+          "reaction": "Medium",
+          "push": 30,
+          "again": 10,
+          "stamina": 0.15,
+          "grabs": {
+            "reach": 5,
+            "angle": 50,
+            "turns": 160,
+            "bites": 0.3,
+            "catches": 1.6,
+            "stops": 0.28,
+            "holds": 0.44,
+            "throws": {
+              "strength": 1.2,
+              "push": 120
+            },
+            "land": {
+              "rolls": "roll",
+              "slips": "roll_slip",
+              "misses": "roll_miss",
+              "hits": [0.5, 0.9, 1.3],
+              "lets_go": 1.62,
+              "slips_at": 1.1,
+              "way": [
+                [0.3, -0.0, 0.444, 3.289, 0],
+                [0.35, -0.027, 0.401, 3.271, -5],
+                [0.4, -0.226, 0.388, 3.236, -22],
+                [0.45, -0.62, 0.318, 3.103, -53],
+                [0.5, -0.958, 0.278, 2.919, -84],
+                [0.55, -1.082, 0.29, 2.83, -97],
+                [0.6, -1.001, 0.323, 2.877, -102],
+                [0.65, -0.997, 0.306, 2.877, -96],
+                [0.7, -0.832, 0.282, 2.955, -85],
+                [0.75, -0.546, 0.306, 3.042, -54],
+                [0.8, -0.065, 0.419, 3.089, -12],
+                [0.85, 0.49, 0.452, 2.987, 34],
+                [0.9, 0.888, 0.28, 2.778, 77],
+                [0.95, 1.042, 0.281, 2.703, 96],
+                [1.0, 1.0, 0.305, 2.742, 100],
+                [1.05, 0.961, 0.308, 2.77, 97],
+                [1.1, 0.82, 0.286, 2.83, 85],
+                [1.15, 0.529, 0.3, 2.908, 53],
+                [1.2, 0.043, 0.434, 2.952, 11],
+                [1.25, -0.528, 0.46, 2.841, -37],
+                [1.3, -0.945, 0.285, 2.618, -81],
+                [1.35, -1.088, 0.309, 2.556, -101],
+                [1.4, -1.079, 0.3, 2.566, -103],
+                [1.45, -1.005, 0.323, 2.623, -99],
+                [1.5, -0.798, 0.293, 2.72, -73],
+                [1.55, -0.305, 0.455, 2.87, -24],
+                [1.6, 0.352, 0.679, 2.868, 34],
+                [1.65, 0.98, 0.498, 2.673, 86]
+              ]
+            },
+            "water": {
+              "rolls": "roll_water",
+              "slips": "roll_water_slip",
+              "misses": "roll_water_miss",
+              "hits": [1.44, 2.35, 3.36],
+              "lets_go": 3.42,
+              "slips_at": 1.1,
+              "way": [
+                [0.3, -0.038, 0.67, 3.389, 0],
+                [0.35, -0.202, 0.619, 3.364, -4],
+                [0.4, -0.471, 0.541, 3.284, -17],
+                [0.45, -0.769, 0.471, 3.145, -35],
+                [0.5, -1.018, 0.487, 2.988, -44],
+                [0.55, -1.153, 0.639, 2.888, -38],
+                [0.6, -1.163, 0.891, 2.853, -23],
+                [0.65, -1.058, 1.213, 2.833, -2],
+                [0.7, -0.811, 1.541, 2.813, 23],
+                [0.75, -0.439, 1.779, 2.792, 49],
+                [0.8, 0.0, 1.872, 2.773, 75],
+                [0.85, 0.447, 1.801, 2.756, 101],
+                [0.9, 0.838, 1.574, 2.742, 125],
+                [0.95, 1.121, 1.225, 2.733, 147],
+                [1.0, 1.261, 0.806, 2.726, 167],
+                [1.05, 1.249, 0.365, 2.72, -173],
+                [1.1, 1.088, -0.045, 2.713, -153],
+                [1.15, 0.796, -0.376, 2.706, -133],
+                [1.2, 0.41, -0.588, 2.698, -113],
+                [1.25, -0.026, -0.655, 2.69, -93],
+                [1.3, -0.459, -0.57, 2.682, -73],
+                [1.35, -0.836, -0.343, 2.674, -53],
+                [1.4, -1.114, -0.001, 2.665, -33],
+                [1.45, -1.259, 0.416, 2.657, -13],
+                [1.5, -1.253, 0.857, 2.648, 7],
+                [1.55, -1.098, 1.27, 2.639, 27],
+                [1.6, -0.811, 1.605, 2.63, 47],
+                [1.65, -0.427, 1.822, 2.621, 66],
+                [1.7, 0.008, 1.895, 2.611, 86],
+                [1.75, 0.442, 1.817, 2.602, 106],
+                [1.8, 0.823, 1.595, 2.593, 126],
+                [1.85, 1.105, 1.256, 2.583, 146],
+                [1.9, 1.256, 0.841, 2.574, 166],
+                [1.95, 1.256, 0.401, 2.564, -174],
+                [2.0, 1.106, -0.014, 2.555, -155],
+                [2.05, 0.824, -0.353, 2.546, -135],
+                [2.1, 0.443, -0.575, 2.536, -115],
+                [2.15, 0.009, -0.654, 2.527, -95],
+                [2.2, -0.425, -0.581, 2.518, -75],
+                [2.25, -0.809, -0.365, 2.509, -55],
+                [2.3, -1.096, -0.03, 2.501, -35],
+                [2.35, -1.252, 0.382, 2.492, -16],
+                [2.4, -1.258, 0.823, 2.484, 4],
+                [2.45, -1.113, 1.239, 2.475, 24],
+                [2.5, -0.836, 1.581, 2.467, 44],
+                [2.55, -0.458, 1.809, 2.46, 64],
+                [2.6, -0.026, 1.894, 2.452, 84],
+                [2.65, 0.41, 1.826, 2.445, 104],
+                [2.7, 0.796, 1.614, 2.438, 124],
+                [2.75, 1.087, 1.284, 2.431, 144],
+                [2.8, 1.248, 0.874, 2.425, 164],
+                [2.85, 1.26, 0.433, 2.419, -176],
+                [2.9, 1.121, 0.015, 2.413, -157],
+                [2.95, 0.848, -0.331, 2.408, -137],
+                [3.0, 0.476, -0.564, 2.402, -116],
+                [3.05, 0.057, -0.66, 2.392, -94],
+                [3.1, -0.349, -0.62, 2.38, -71],
+                [3.15, -0.694, -0.476, 2.367, -49],
+                [3.2, -0.949, -0.267, 2.362, -29],
+                [3.25, -1.094, -0.037, 2.383, -11],
+                [3.3, -1.132, 0.172, 2.434, 3],
+                [3.35, -1.074, 0.29, 2.49, 12],
+                [3.4, -0.956, 0.312, 2.525, 18],
+                [3.45, -0.81, 0.344, 2.595, 21]
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "taming": {
+      "comment": "Won with meat at the water (src/Wild/Bait): it lies at the edge of the swamp, gets up for whoever comes and warns them, snaps at who comes near without meat, and slides back into the water from a blow.",
+      "states": {
+        "meat_in": {"clip": "meat_in", "loop": false, "blendIn": 0.15},
+        "meat": {"clip": "meat", "loop": true, "blendIn": 0.25},
+        "meat_out": {"clip": "meat_out", "loop": false, "blendIn": 0.2},
+        "buck_in": {"clip": "buck_in", "loop": false, "blendIn": 0.15, "timed": true},
+        "buck_set": {"clip": "buck_set", "loop": true, "blendIn": 0.15, "timed": true},
+        "buck_left": {"clip": "buck_left", "loop": false, "blendIn": 0.15, "timed": true},
+        "buck_right": {"clip": "buck_right", "loop": false, "blendIn": 0.15, "timed": true},
+        "buck_left_held": {"clip": "buck_left_held", "loop": false, "blendIn": 0.15, "timed": true},
+        "buck_right_held": {"clip": "buck_right_held", "loop": false, "blendIn": 0.15, "timed": true},
+        "buck_won": {"clip": "buck_won", "loop": false, "blendIn": 0.15, "timed": true}
+      },
+      "lay": {
+        "blocks": {"models": {"wild": "models/mounts/croc/croc_bare"}},
+        "rider": {
+          "comment": "Under it (src/Wild/Bait/BaitRider.cs): holds begin when they are asked for, the ones that go round and those played once from their start; all the others but up and off are the rolls, on the server's clock in one state.",
+          "bare": ["on_l0", "on_l1", "on_l1b", "on_l1h", "on_l1s", "on_l2", "on_l2b", "on_l2h", "on_l2s", "on_l3", "on_l4", "on_l5", "on_r0", "on_r1", "on_r1b", "on_r1h", "on_r1s", "on_r2", "on_r2b", "on_r2h", "on_r2s", "on_r3", "on_r4", "on_r5",
+            "in", "set", "set_to_left", "set_to_right", "left", "right", "left_held", "right_held", "left_to_left", "left_to_right", "right_to_left", "right_to_right", "off_l", "off_r", "won", "sit"],
+          "holds": ["set", "set_to_left", "set_to_right", "sit", "in", "won"]
+        },
+        "parts": {
+          "herds": {
+            "map": "croc",
+            "size": [1, 1],
+            "chance_comment": "Out of 320 places in Blackmire none has a shore of water: its homes are the tar pools (waters.known). Only five squares have such a pool: at the default setting, which takes 0.6 of this, four of them have one.", "chance": 1.33,
+            "likes": {"TallTrees": 1, "Grassland": false, "Steppes": false, "Wetland": false, "Deepforest": false, "Desert": false, "ColdHeights": false, "AncientLand": false},
+            "bucks": false,
+            "waters": {
+              "depth": [0, 0.35], "beside": [12, 2.5],
+              "known_comment": "Three metres out in open tar with a bank somebody can walk up to, read out of the game's map: a line for each square of 384 m, the first is its home and the others are for when somebody built there. The other pools of Blackmire lie in shafts and under rock.",
+              "known": [[3204, 4640], [3294, 4686], [3176, 4910],
+              [3261, 5023], [3211, 5013],
+              [3186, 5436], [3080, 5588], [3145, 5429],
+              [3283, 6027], [3288, 5832], [3387, 6015],
+              [3538, 5718], [3726, 5758], [3770, 5758],
+              [3639, 5935], [3587, 5797], [3489, 5939],
+              [3594, 6180], [3549, 6201]]
+            },
+            "avoids": ["village", "camp", "farm", "mine", "cave", "enemy-camp", "flame-shrine", "ancient-spire", "fast-travel", "ancient-obelisk", "night-sanctum", "balefire", "gem-forge", "hollow-halls", "dungeon", "ancient-vault", "tomb", "shroud-lair", "elixir-well"],
+            "ground_comment": "As horse.json's: nothing asks for it with one that lives at the water.",
+            "ground": [1558115984, 2517406505, 2732808327, 3787344002, 4095370049, 1422307195, 3937186197, 459345780, 3585782303, 2493843175, 2925726773, 2080424991, 2541805223, 2421105715, 4044361518, 1458330217],
+            "room": {"needs": 1.5, "reaches": 3.6, "apart": 6, "clear": 2.4, "clear_running": 2.4},
+            "browses": 1,
+            "turns": 60,
+            "nerves": {"notices": 30, "grows": 1, "falls": 0.1, "startles_within": 2.5, "startles": 3},
+            "flees": [25, 40],
+            "tamed": {
+              "food_comment": "Raw meat: lean, game, wolf, bird, dune armadillo, fatty. The item list says no land for any of them; game, the best of the middle lands, is worth more to it.",
+              "food": [[1492892444, 1], [2512460235, 1.5], [2968802610, 1], [385885887, 1], [1460600097, 1], [2306767560, 1]],
+              "comes_to": 4.2, "offers_within": 5, "offers_at": [0.3, 0.6, 2.5], "meals": [2, 2, 3, 4, 5], "nervous": [1, 1.1, 1.2, 1.35, 1.5]
+            },
+            "acts": {"graze": false, "browse": false, "rest": false, "uneasy": false, "aside": false, "startle": false, "shake": false, "look": "idle_look", "winded": "idle_winded", "eat": {"clip": "meat_in", "takes": 0.56}},
+            "baits": {
+              "snout": 3.45,
+              "height": 0.7,
+              "notices": 15,
+              "forgets": [18, 4],
+              "snap": {"within": 3, "at": 0.3, "harm": 0.1, "leaves": 0.1, "pause": 4},
+              "slides": {"back": 3, "moves": [0.55, 1.55], "swims": 8},
+              "meat": {"within": [6.6, 8.6], "landward": 110, "lies": [-0.4, 3.67], "laid": [0.08, 0.6], "sounds": "croc-meal", "thing": "kiln-warhorse.croc-meat", "held": {"look": "croc-meat-held", "model": "item:Food_T1_raw_bad_meat_LeanMeat", "at": "jaw", "hangs": [0, -0.0176, 0.8306], "hangs_turned": [0, 0, 0, 1], "shuts": 0.53, "swallows": 0.54, "drops": 0.2}, "waits": 2.8, "speed": 1.1, "home": 8, "rounds": [4, 3, 3, 2, 2], "side": [4, 40, 140]},
+              "meal": {"clip": "feed", "stands": [-0.66, 4.28], "gives": 1.3, "lasts": 4.5, "reaches": 0},
+              "clips": {"lies": "lie", "lies_down": "lie_in", "rises": "lie_out", "snaps": "roll_miss", "slides": "buck_in", "swims": "low_swim", "lurks": "low", "takes": "meat_in", "eats": "meat", "spits": "meat_out"},
+              "ride": {
+                "rolls": [3, 3, 4, 4, 5], "air": [40, 37, 35, 33, 32], "costs": [0.1, 0.11, 0.12, 0.13, 0.14], "answer": [0.85, 0.75, 0.65, 0.55, 0.48], "kick": 0.75,
+                "deep": 1.6, "axis": 0.7, "bed": 0.3, "glides": 1.2, "rises": 1.2, "turns": 30,
+                "surfaces": 2.95, "sits": 3, "drowns": 2, "sits_pose": "sit",
+                "off": [[0, 0, 0.968, 0.5, 0], [0.16, 0.1, 0.985, 0.49, 0], [0.34, 0.48, 0.93, 0.44, 4], [0.55, 0.93, 0.76, 0.36, 18], [0.8, 1.3, 0.54, 0.28, 40], [1.1, 1.56, 0.35, 0.22, 60], [1.5, 1.74, 0.22, 0.18, 72], [2, 1.82, 0.16, 0.16, 75], [2.62, 1.84, 0.15, 0.16, 75]],
+                "clips": {"gets": "buck_in", "glides": "buck_set", "left": "buck_left", "right": "buck_right", "left_held": "buck_left_held", "right_held": "buck_right_held", "won": "buck_won"}
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

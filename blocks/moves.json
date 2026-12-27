@@ -1,0 +1,16 @@
+{
+  "format": 1,
+  "comment": "What a mount's move leaves on an enemy (src/Ails.cs, src/LiveSaddle.cs). How long is the move's own number; the seconds here are the most. A boss shrugs the hold off: the game marks one with its Boss component or its boss health bar. The poison status only shows it: the mod does the harm.",
+  "statuses": {
+    "mount-held": {
+      "name": "Held fast",
+      "texts": { "fr": { "name": "Immobilisé" }, "de": { "name": "Festgehalten" } },
+      "kind": "debuff", "seconds": 10, "controls": "stun", "stunImmune": "boss", "vfx": { "name": "held-fast", "slot": "chest" }
+    },
+    "mount-poisoned": {
+      "name": "Poisoned",
+      "texts": { "fr": { "name": "Empoisonné" }, "de": { "name": "Vergiftet" } },
+      "kind": "debuff", "seconds": 30, "look": "poison"
+    }
+  }
+}

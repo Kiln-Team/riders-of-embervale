@@ -1,0 +1,13 @@
+bin/
+obj/
+dist/
+.nuget-packages/
+kiln-sdk
+art/downloads/**/*.blend
+# Blender sources are over GitHub's file limit; they stay on disk (art/README.md says where).
+art/*.blend
+art/*.blend1
+__pycache__/
+art/blender/_strands_*.npy
+# built beside raster.c when it is first used
+art/pegasus/look/raster_loop.lib

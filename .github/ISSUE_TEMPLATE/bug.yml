@@ -1,0 +1,37 @@
+name: Something is wrong
+description: A bug, a crash, or something that looks or feels broken
+title: "[Bug] "
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What did you do, what did you see, and what did you expect? A film of ten seconds helps most. Drop it in here.
+    validations: { required: true }
+  - type: input
+    id: kiln
+    attributes: { label: Kiln version, placeholder: 0.2.0-dev.33.39 }
+    validations: { required: true }
+  - type: input
+    id: mod
+    attributes: { label: Version of Riders of Embervale, placeholder: 1.0.0-beta.4 }
+    validations: { required: true }
+  - type: dropdown
+    id: how
+    attributes:
+      label: How do you play?
+      options: [Alone, I host for friends, I joined a friend, Dedicated server of my own, Rented server]
+    validations: { required: true }
+  - type: input
+    id: players
+    attributes: { label: "How many players were there?" }
+  - type: input
+    id: pc
+    attributes: { label: Graphics card and system, placeholder: "RTX 3080 Ti, Windows 11" }
+  - type: textarea
+    id: log
+    attributes:
+      label: kiln.log
+      description: Drop the file in here, or a support report from the Logs page of the Kiln Launcher. This page is public. Look through the file first for names you don't want to share.
+    validations: { required: true }

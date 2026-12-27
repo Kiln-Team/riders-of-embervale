@@ -1,0 +1,75 @@
+{
+  "format": 1,
+  "comment": "The wild dragon's body, for both colours. Its graph is in dragon.animations.json, its creatures are in dragon.json.",
+  "bodies": {
+    "dragon-a-body": {
+      "model": "models/dragon.glb",
+      "skeleton": "dragon",
+      "slots": {
+        "ArmL": "wing_arm_L",
+        "Block": "wing_arm_R",
+        "Chest": "spine_004",
+        "FootL": "lower_leg_L",
+        "FootR": "lower_leg_R",
+        "FootRL": "wing_finger1_2_L",
+        "FootRR": "wing_finger1_2_R",
+        "HandL": "wing_forearm_L",
+        "HandPalmL": "wing_finger1_3_L",
+        "HandPalmR": "wing_finger1_3_R",
+        "HandR": "wing_forearm_R",
+        "Head": "head",
+        "KneeL": "thigh_L",
+        "KneeR": "thigh_R",
+        "Pelvis": "pelvis",
+        "Generic00": "neck_005",
+        "Generic01": "mouth_fire",
+        "Generic02": "neck_011",
+        "Generic03": "neck_008",
+        "Generic04": "neck_002",
+        "Generic05": "tail_002",
+        "Generic06": "tail_005",
+        "Generic07": "tail_008",
+        "Generic08": "tail_011",
+        "Generic09": "tail_015",
+        "Generic10": "wing_finger2_2_L",
+        "Generic11": "wing_finger2_2_R",
+        "Generic12": "wing_finger2_3_L",
+        "Generic13": "wing_finger2_3_R",
+        "Generic14": "wing_finger3_2_L",
+        "Generic15": "wing_finger3_2_R",
+        "Generic16": "wing_finger3_3_L",
+        "Generic17": "wing_finger3_3_R",
+        "Generic18": "wing_finger4_2_L",
+        "Generic19": "wing_finger4_2_R"
+      },
+      "size": {
+        "radius": 1.2,
+        "height": 3.375
+      },
+      "colliders": [
+        {
+          "shape": "capsule",
+          "radius": 1.275,
+          "height": 4.5
+        },
+        {
+          "shape": "capsule",
+          "radius": 1.125,
+          "height": 3.0
+        }
+      ],
+      "visualBounds": {
+        "min": [
+          -19.5,
+          -3.0,
+          -11.25
+        ],
+        "max": [
+          19.5,
+          16.5,
+          8.25
+        ]
+      }
+    }
+  }
+}

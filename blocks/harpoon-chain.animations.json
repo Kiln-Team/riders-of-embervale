@@ -1,0 +1,3429 @@
+{
+  "format": 1,
+  "comment": "Made by art/harpoon/lines.py: change it there and run it again. The line comes out of four numbers, what runs along it out of the state.",
+  "animations": {
+    "harpoon-chain-moves": {
+      "clips": "models/harpoon/chain-clips.glb",
+      "skeleton": "harpoon_chain",
+      "retarget": {},
+      "idle": {
+        "clip": "still",
+        "blendIn": 0
+      },
+      "walk": {
+        "clip": "still",
+        "blendIn": 0
+      },
+      "run": {
+        "clip": "still",
+        "blendIn": 0
+      },
+      "states": {
+        "chain_rests": {
+          "clip": "still",
+          "loop": true,
+          "blendIn": 0.0
+        },
+        "chain_flies": {
+          "clip": "still",
+          "loop": true,
+          "blendIn": 0.06
+        },
+        "chain_snaps": {
+          "clip": "still",
+          "loop": true,
+          "blendIn": 0.0
+        },
+        "chain_holds": {
+          "clip": "still",
+          "loop": true,
+          "blendIn": 0.1
+        },
+        "chain_strains": {
+          "clip": "still",
+          "loop": true,
+          "blendIn": 0.5
+        },
+        "chain_melts": {
+          "clip": "still",
+          "loop": true,
+          "blendIn": 0.03
+        },
+        "chain_waits": {
+          "clip": "still",
+          "loop": true,
+          "blendIn": 0.0
+        },
+        "chain_falls": {
+          "clip": "still",
+          "loop": true,
+          "blendIn": 0.06
+        },
+        "chain_lies": {
+          "clip": "still",
+          "loop": true,
+          "blendIn": 0.15
+        },
+        "chain_bursts": {
+          "clip": "still",
+          "loop": true,
+          "blendIn": 0.0
+        },
+        "chain_tears": {
+          "clip": "still",
+          "loop": true,
+          "blendIn": 0.0
+        }
+      },
+      "layers": [
+        {
+          "name": "line",
+          "mode": "override",
+          "bones": [
+            "bolt",
+            "pair_00",
+            "pair_01",
+            "pair_02",
+            "pair_03",
+            "pair_04",
+            "pair_05",
+            "pair_06",
+            "pair_07",
+            "pair_08",
+            "pair_09",
+            "pair_10",
+            "pair_11",
+            "pair_12",
+            "pair_13",
+            "pair_14",
+            "pair_15",
+            "pair_16",
+            "pair_17",
+            "pair_18",
+            "pair_19",
+            "pair_20",
+            "pair_21",
+            "pair_22",
+            "pair_23",
+            "pair_24",
+            "pair_25",
+            "pair_26",
+            "pair_27",
+            "pair_28",
+            "pair_29",
+            "pair_30",
+            "pair_31",
+            "pair_32",
+            "pair_33",
+            "pair_34",
+            "pair_35",
+            "pair_36",
+            "pair_37",
+            "pair_38",
+            "pair_39",
+            "pair_40",
+            "pair_41",
+            "pair_42",
+            "pair_43",
+            "pair_44",
+            "pair_45",
+            "pair_46",
+            "pair_47",
+            "pair_48",
+            "pair_49",
+            "pair_50",
+            "pair_51",
+            "pair_52",
+            "pair_53",
+            "pair_54",
+            "pair_55",
+            "pair_56",
+            "pair_57",
+            "pair_58",
+            "pair_59",
+            "pair_60",
+            "pair_61",
+            "pair_62",
+            "pair_63",
+            "pair_64",
+            "pair_65",
+            "pair_66",
+            "pair_67",
+            "pair_68",
+            "pair_69",
+            "pair_70",
+            "pair_71",
+            "pair_72",
+            "pair_73",
+            "pair_74",
+            "pair_75",
+            "pair_76",
+            "pair_77",
+            "pair_78",
+            "pair_79",
+            "pair_80",
+            "pair_81",
+            "pair_82",
+            "own_000",
+            "own_001",
+            "own_002",
+            "own_003",
+            "own_004",
+            "own_005",
+            "own_006",
+            "own_007",
+            "own_008",
+            "own_009",
+            "own_010",
+            "own_011",
+            "own_012",
+            "own_013",
+            "own_014",
+            "own_015",
+            "own_016",
+            "own_017",
+            "own_018",
+            "own_019",
+            "own_020",
+            "own_021",
+            "own_022",
+            "own_023",
+            "own_024",
+            "own_025",
+            "own_026",
+            "own_027",
+            "own_028",
+            "own_029",
+            "own_030",
+            "own_031",
+            "own_032",
+            "own_033",
+            "own_034",
+            "own_035",
+            "own_036",
+            "own_037",
+            "own_038",
+            "own_039",
+            "own_040",
+            "own_041",
+            "own_042",
+            "own_043",
+            "own_044",
+            "own_045",
+            "own_046",
+            "own_047",
+            "own_048",
+            "own_049",
+            "own_050",
+            "own_051",
+            "own_052",
+            "own_053",
+            "own_054",
+            "own_055",
+            "own_056",
+            "own_057",
+            "own_058",
+            "own_059",
+            "own_060",
+            "own_061",
+            "own_062",
+            "own_063",
+            "own_064",
+            "own_065",
+            "own_066",
+            "own_067",
+            "own_068",
+            "own_069",
+            "own_070",
+            "own_071",
+            "own_072",
+            "own_073",
+            "own_074",
+            "own_075",
+            "own_076",
+            "own_077",
+            "own_078",
+            "own_079",
+            "own_080",
+            "own_081",
+            "own_082",
+            "own_083",
+            "own_084",
+            "own_085",
+            "own_086",
+            "own_087",
+            "own_088",
+            "own_089",
+            "own_090",
+            "own_091",
+            "own_092",
+            "own_093",
+            "own_094",
+            "own_095",
+            "own_096",
+            "own_097",
+            "own_098",
+            "own_099",
+            "own_100",
+            "own_101",
+            "own_102",
+            "own_103",
+            "own_104",
+            "own_105",
+            "own_106",
+            "own_107",
+            "own_108",
+            "own_109",
+            "own_110",
+            "own_111",
+            "own_112",
+            "own_113",
+            "own_114",
+            "own_115",
+            "own_116",
+            "own_117",
+            "own_118",
+            "own_119",
+            "own_120",
+            "own_121",
+            "own_122",
+            "own_123",
+            "own_124",
+            "own_125",
+            "own_126",
+            "own_127",
+            "own_128",
+            "own_129",
+            "own_130",
+            "own_131",
+            "own_132",
+            "own_133",
+            "own_134",
+            "own_135",
+            "own_136",
+            "own_137",
+            "own_138",
+            "own_139",
+            "own_140",
+            "own_141",
+            "own_142",
+            "own_143",
+            "own_144",
+            "own_145",
+            "own_146",
+            "own_147",
+            "own_148",
+            "own_149",
+            "own_150",
+            "own_151",
+            "own_152",
+            "own_153",
+            "own_154",
+            "own_155",
+            "own_156",
+            "own_157",
+            "own_158",
+            "own_159",
+            "own_160",
+            "own_161",
+            "own_162",
+            "own_163",
+            "own_164",
+            "own_165"
+          ],
+          "blend": {
+            "input": "chainLong",
+            "circular": false,
+            "smoothing": -1,
+            "clips": {
+              "-0.5": {
+                "blend": {
+                  "input": "chainSlack",
+                  "circular": false,
+                  "smoothing": -1,
+                  "clips": {
+                    "0": "line_000_0",
+                    "0.1": "line_000_1",
+                    "0.25": "line_000_2"
+                  }
+                }
+              },
+              "0": {
+                "blend": {
+                  "input": "chainSlack",
+                  "circular": false,
+                  "smoothing": -1,
+                  "clips": {
+                    "0": "line_001_0",
+                    "0.1": "line_001_1",
+                    "0.25": "line_001_2"
+                  }
+                }
+              },
+              "0.5": {
+                "blend": {
+                  "input": "chainSlack",
+                  "circular": false,
+                  "smoothing": -1,
+                  "clips": {
+                    "0": "line_002_0",
+                    "0.1": "line_002_1",
+                    "0.25": "line_002_2"
+                  }
+                }
+              },
+              "1": {
+                "blend": {
+                  "input": "chainSlack",
+                  "circular": false,
+                  "smoothing": -1,
+                  "clips": {
+                    "0": "line_003_0",
+                    "0.1": "line_003_1",
+                    "0.25": "line_003_2"
+                  }
+                }
+              },
+              "1.5": {
+                "blend": {
+                  "input": "chainSlack",
+                  "circular": false,
+                  "smoothing": -1,
+                  "clips": {
+                    "0": "line_004_0",
+                    "0.1": "line_004_1",
+                    "0.25": "line_004_2"
+                  }
+                }
+              },
+              "2": {
+                "blend": {
+                  "input": "chainSlack",
+                  "circular": false,
+                  "smoothing": -1,
+                  "clips": {
+                    "0": "line_005_0",
+                    "0.1": "line_005_1",
+                    "0.25": "line_005_2"
+                  }
+                }
+              },
+              "2.5": {
+                "blend": {
+                  "input": "chainSlack",
+                  "circular": false,
+                  "smoothing": -1,
+                  "clips": {
+                    "0": "line_006_0",
+                    "0.1": "line_006_1",
+                    "0.25": "line_006_2"
+                  }
+                }
+              },
+              "3": {
+                "blend": {
+                  "input": "chainSlack",
+                  "circular": false,
+                  "smoothing": -1,
+                  "clips": {
+                    "0": "line_007_0",
+                    "0.1": "line_007_1",
+                    "0.25": "line_007_2"
+                  }
+                }
+              },
+              "3.5": {
+                "blend": {
+                  "input": "chainSlack",
+                  "circular": false,
+                  "smoothing": -1,
+                  "clips": {
+                    "0": "line_008_0",
+                    "0.1": "line_008_1",
+                    "0.25": "line_008_2"
+                  }
+                }
+              },
+              "4": {
+                "blend": {
+                  "input": "chainSlack",
+                  "circular": false,
+                  "smoothing": -1,
+                  "clips": {
+                    "0": "line_009_0",
+                    "0.1": "line_009_1",
+                    "0.25": "line_009_2"
+                  }
+                }
+              },
+              "4.5": {
+                "blend": {
+                  "input": "chainSlack",
+                  "circular": false,
+                  "smoothing": -1,
+                  "clips": {
+                    "0": "line_010_0",
+                    "0.1": "line_010_1",
+                    "0.25": "line_010_2"
+                  }
+                }
+              },
+              "5": {
+                "blend": {
+                  "input": "chainSlack",
+                  "circular": false,
+                  "smoothing": -1,
+                  "clips": {
+                    "0": "line_011_0",
+                    "0.1": "line_011_1",
+                    "0.25": "line_011_2"
+                  }
+                }
+              },
+              "5.5": {
+                "blend": {
+                  "input": "chainSlack",
+                  "circular": false,
+                  "smoothing": -1,
+                  "clips": {
+                    "0": "line_012_0",
+                    "0.1": "line_012_1",
+                    "0.25": "line_012_2"
+                  }
+                }
+              },
+              "6": {
+                "blend": {
+                  "input": "chainSlack",
+                  "circular": false,
+                  "smoothing": -1,
+                  "clips": {
+                    "0": "line_013_0",
+                    "0.1": "line_013_1",
+                    "0.25": "line_013_2"
+                  }
+                }
+              },
+              "6.5": {
+                "blend": {
+                  "input": "chainSlack",
+                  "circular": false,
+                  "smoothing": -1,
+                  "clips": {
+                    "0": "line_014_0",
+                    "0.1": "line_014_1",
+                    "0.25": "line_014_2"
+                  }
+                }
+              },
+              "7": {
+                "blend": {
+                  "input": "chainSlack",
+                  "circular": false,
+                  "smoothing": -1,
+                  "clips": {
+                    "0": "line_015_0",
+                    "0.1": "line_015_1",
+                    "0.25": "line_015_2"
+                  }
+                }
+              },
+              "7.5": {
+                "blend": {
+                  "input": "chainSlack",
+                  "circular": false,
+                  "smoothing": -1,
+                  "clips": {
+                    "0": "line_016_0",
+                    "0.1": "line_016_1",
+                    "0.25": "line_016_2"
+                  }
+                }
+              },
+              "8": {
+                "blend": {
+                  "input": "chainSlack",
+                  "circular": false,
+                  "smoothing": -1,
+                  "clips": {
+                    "0": "line_017_0",
+                    "0.1": "line_017_1",
+                    "0.25": "line_017_2"
+                  }
+                }
+              },
+              "8.5": {
+                "blend": {
+                  "input": "chainSlack",
+                  "circular": false,
+                  "smoothing": -1,
+                  "clips": {
+                    "0": "line_018_0",
+                    "0.1": "line_018_1",
+                    "0.25": "line_018_2"
+                  }
+                }
+              },
+              "9": {
+                "blend": {
+                  "input": "chainSlack",
+                  "circular": false,
+                  "smoothing": -1,
+                  "clips": {
+                    "0": "line_019_0",
+                    "0.1": "line_019_1",
+                    "0.25": "line_019_2"
+                  }
+                }
+              },
+              "9.5": {
+                "blend": {
+                  "input": "chainSlack",
+                  "circular": false,
+                  "smoothing": -1,
+                  "clips": {
+                    "0": "line_020_0",
+                    "0.1": "line_020_1",
+                    "0.25": "line_020_2"
+                  }
+                }
+              },
+              "10": {
+                "blend": {
+                  "input": "chainSlack",
+                  "circular": false,
+                  "smoothing": -1,
+                  "clips": {
+                    "0": "line_021_0",
+                    "0.1": "line_021_1",
+                    "0.25": "line_021_2"
+                  }
+                }
+              },
+              "10.5": {
+                "blend": {
+                  "input": "chainSlack",
+                  "circular": false,
+                  "smoothing": -1,
+                  "clips": {
+                    "0": "line_022_0",
+                    "0.1": "line_022_1",
+                    "0.25": "line_022_2"
+                  }
+                }
+              },
+              "11": {
+                "blend": {
+                  "input": "chainSlack",
+                  "circular": false,
+                  "smoothing": -1,
+                  "clips": {
+                    "0": "line_023_0",
+                    "0.1": "line_023_1",
+                    "0.25": "line_023_2"
+                  }
+                }
+              },
+              "11.5": {
+                "blend": {
+                  "input": "chainSlack",
+                  "circular": false,
+                  "smoothing": -1,
+                  "clips": {
+                    "0": "line_024_0",
+                    "0.1": "line_024_1",
+                    "0.25": "line_024_2"
+                  }
+                }
+              },
+              "12": {
+                "blend": {
+                  "input": "chainSlack",
+                  "circular": false,
+                  "smoothing": -1,
+                  "clips": {
+                    "0": "line_025_0",
+                    "0.1": "line_025_1",
+                    "0.25": "line_025_2"
+                  }
+                }
+              },
+              "12.5": {
+                "blend": {
+                  "input": "chainSlack",
+                  "circular": false,
+                  "smoothing": -1,
+                  "clips": {
+                    "0": "line_026_0",
+                    "0.1": "line_026_1",
+                    "0.25": "line_026_2"
+                  }
+                }
+              },
+              "13": {
+                "blend": {
+                  "input": "chainSlack",
+                  "circular": false,
+                  "smoothing": -1,
+                  "clips": {
+                    "0": "line_027_0",
+                    "0.1": "line_027_1",
+                    "0.25": "line_027_2"
+                  }
+                }
+              },
+              "13.5": {
+                "blend": {
+                  "input": "chainSlack",
+                  "circular": false,
+                  "smoothing": -1,
+                  "clips": {
+                    "0": "line_028_0",
+                    "0.1": "line_028_1",
+                    "0.25": "line_028_2"
+                  }
+                }
+              },
+              "14": {
+                "blend": {
+                  "input": "chainSlack",
+                  "circular": false,
+                  "smoothing": -1,
+                  "clips": {
+                    "0": "line_029_0",
+                    "0.1": "line_029_1",
+                    "0.25": "line_029_2"
+                  }
+                }
+              },
+              "14.5": {
+                "blend": {
+                  "input": "chainSlack",
+                  "circular": false,
+                  "smoothing": -1,
+                  "clips": {
+                    "0": "line_030_0",
+                    "0.1": "line_030_1",
+                    "0.25": "line_030_2"
+                  }
+                }
+              },
+              "15": {
+                "blend": {
+                  "input": "chainSlack",
+                  "circular": false,
+                  "smoothing": -1,
+                  "clips": {
+                    "0": "line_031_0",
+                    "0.1": "line_031_1",
+                    "0.25": "line_031_2"
+                  }
+                }
+              },
+              "15.5": {
+                "blend": {
+                  "input": "chainSlack",
+                  "circular": false,
+                  "smoothing": -1,
+                  "clips": {
+                    "0": "line_032_0",
+                    "0.1": "line_032_1",
+                    "0.25": "line_032_2"
+                  }
+                }
+              },
+              "16": {
+                "blend": {
+                  "input": "chainSlack",
+                  "circular": false,
+                  "smoothing": -1,
+                  "clips": {
+                    "0": "line_033_0",
+                    "0.1": "line_033_1",
+                    "0.25": "line_033_2"
+                  }
+                }
+              },
+              "16.5": {
+                "blend": {
+                  "input": "chainSlack",
+                  "circular": false,
+                  "smoothing": -1,
+                  "clips": {
+                    "0": "line_034_0",
+                    "0.1": "line_034_1",
+                    "0.25": "line_034_2"
+                  }
+                }
+              },
+              "17": {
+                "blend": {
+                  "input": "chainSlack",
+                  "circular": false,
+                  "smoothing": -1,
+                  "clips": {
+                    "0": "line_035_0",
+                    "0.1": "line_035_1",
+                    "0.25": "line_035_2"
+                  }
+                }
+              },
+              "17.5": {
+                "blend": {
+                  "input": "chainSlack",
+                  "circular": false,
+                  "smoothing": -1,
+                  "clips": {
+                    "0": "line_036_0",
+                    "0.1": "line_036_1",
+                    "0.25": "line_036_2"
+                  }
+                }
+              },
+              "18": {
+                "blend": {
+                  "input": "chainSlack",
+                  "circular": false,
+                  "smoothing": -1,
+                  "clips": {
+                    "0": "line_037_0",
+                    "0.1": "line_037_1",
+                    "0.25": "line_037_2"
+                  }
+                }
+              },
+              "18.5": {
+                "blend": {
+                  "input": "chainSlack",
+                  "circular": false,
+                  "smoothing": -1,
+                  "clips": {
+                    "0": "line_038_0",
+                    "0.1": "line_038_1",
+                    "0.25": "line_038_2"
+                  }
+                }
+              },
+              "19": {
+                "blend": {
+                  "input": "chainSlack",
+                  "circular": false,
+                  "smoothing": -1,
+                  "clips": {
+                    "0": "line_039_0",
+                    "0.1": "line_039_1",
+                    "0.25": "line_039_2"
+                  }
+                }
+              },
+              "19.5": {
+                "blend": {
+                  "input": "chainSlack",
+                  "circular": false,
+                  "smoothing": -1,
+                  "clips": {
+                    "0": "line_040_0",
+                    "0.1": "line_040_1",
+                    "0.25": "line_040_2"
+                  }
+                }
+              },
+              "20": {
+                "blend": {
+                  "input": "chainSlack",
+                  "circular": false,
+                  "smoothing": -1,
+                  "clips": {
+                    "0": "line_041_0",
+                    "0.1": "line_041_1",
+                    "0.25": "line_041_2"
+                  }
+                }
+              },
+              "20.5": {
+                "blend": {
+                  "input": "chainSlack",
+                  "circular": false,
+                  "smoothing": -1,
+                  "clips": {
+                    "0": "line_042_0",
+                    "0.1": "line_042_1",
+                    "0.25": "line_042_2"
+                  }
+                }
+              },
+              "21": {
+                "blend": {
+                  "input": "chainSlack",
+                  "circular": false,
+                  "smoothing": -1,
+                  "clips": {
+                    "0": "line_043_0",
+                    "0.1": "line_043_1",
+                    "0.25": "line_043_2"
+                  }
+                }
+              },
+              "21.5": {
+                "blend": {
+                  "input": "chainSlack",
+                  "circular": false,
+                  "smoothing": -1,
+                  "clips": {
+                    "0": "line_044_0",
+                    "0.1": "line_044_1",
+                    "0.25": "line_044_2"
+                  }
+                }
+              },
+              "22": {
+                "blend": {
+                  "input": "chainSlack",
+                  "circular": false,
+                  "smoothing": -1,
+                  "clips": {
+                    "0": "line_045_0",
+                    "0.1": "line_045_1",
+                    "0.25": "line_045_2"
+                  }
+                }
+              },
+              "22.5": {
+                "blend": {
+                  "input": "chainSlack",
+                  "circular": false,
+                  "smoothing": -1,
+                  "clips": {
+                    "0": "line_046_0",
+                    "0.1": "line_046_1",
+                    "0.25": "line_046_2"
+                  }
+                }
+              },
+              "23": {
+                "blend": {
+                  "input": "chainSlack",
+                  "circular": false,
+                  "smoothing": -1,
+                  "clips": {
+                    "0": "line_047_0",
+                    "0.1": "line_047_1",
+                    "0.25": "line_047_2"
+                  }
+                }
+              },
+              "23.5": {
+                "blend": {
+                  "input": "chainSlack",
+                  "circular": false,
+                  "smoothing": -1,
+                  "clips": {
+                    "0": "line_048_0",
+                    "0.1": "line_048_1",
+                    "0.25": "line_048_2"
+                  }
+                }
+              },
+              "24": {
+                "blend": {
+                  "input": "chainSlack",
+                  "circular": false,
+                  "smoothing": -1,
+                  "clips": {
+                    "0": "line_049_0",
+                    "0.1": "line_049_1",
+                    "0.25": "line_049_2"
+                  }
+                }
+              },
+              "24.5": {
+                "blend": {
+                  "input": "chainSlack",
+                  "circular": false,
+                  "smoothing": -1,
+                  "clips": {
+                    "0": "line_050_0",
+                    "0.1": "line_050_1",
+                    "0.25": "line_050_2"
+                  }
+                }
+              },
+              "25": {
+                "blend": {
+                  "input": "chainSlack",
+                  "circular": false,
+                  "smoothing": -1,
+                  "clips": {
+                    "0": "line_051_0",
+                    "0.1": "line_051_1",
+                    "0.25": "line_051_2"
+                  }
+                }
+              },
+              "25.5": {
+                "blend": {
+                  "input": "chainSlack",
+                  "circular": false,
+                  "smoothing": -1,
+                  "clips": {
+                    "0": "line_052_0",
+                    "0.1": "line_052_1",
+                    "0.25": "line_052_2"
+                  }
+                }
+              },
+              "26": {
+                "blend": {
+                  "input": "chainSlack",
+                  "circular": false,
+                  "smoothing": -1,
+                  "clips": {
+                    "0": "line_053_0",
+                    "0.1": "line_053_1",
+                    "0.25": "line_053_2"
+                  }
+                }
+              },
+              "26.5": {
+                "blend": {
+                  "input": "chainSlack",
+                  "circular": false,
+                  "smoothing": -1,
+                  "clips": {
+                    "0": "line_054_0",
+                    "0.1": "line_054_1",
+                    "0.25": "line_054_2"
+                  }
+                }
+              },
+              "27": {
+                "blend": {
+                  "input": "chainSlack",
+                  "circular": false,
+                  "smoothing": -1,
+                  "clips": {
+                    "0": "line_055_0",
+                    "0.1": "line_055_1",
+                    "0.25": "line_055_2"
+                  }
+                }
+              },
+              "27.5": {
+                "blend": {
+                  "input": "chainSlack",
+                  "circular": false,
+                  "smoothing": -1,
+                  "clips": {
+                    "0": "line_056_0",
+                    "0.1": "line_056_1",
+                    "0.25": "line_056_2"
+                  }
+                }
+              },
+              "28": {
+                "blend": {
+                  "input": "chainSlack",
+                  "circular": false,
+                  "smoothing": -1,
+                  "clips": {
+                    "0": "line_057_0",
+                    "0.1": "line_057_1",
+                    "0.25": "line_057_2"
+                  }
+                }
+              },
+              "28.5": {
+                "blend": {
+                  "input": "chainSlack",
+                  "circular": false,
+                  "smoothing": -1,
+                  "clips": {
+                    "0": "line_058_0",
+                    "0.1": "line_058_1",
+                    "0.25": "line_058_2"
+                  }
+                }
+              },
+              "29": {
+                "blend": {
+                  "input": "chainSlack",
+                  "circular": false,
+                  "smoothing": -1,
+                  "clips": {
+                    "0": "line_059_0",
+                    "0.1": "line_059_1",
+                    "0.25": "line_059_2"
+                  }
+                }
+              },
+              "29.5": {
+                "blend": {
+                  "input": "chainSlack",
+                  "circular": false,
+                  "smoothing": -1,
+                  "clips": {
+                    "0": "line_060_0",
+                    "0.1": "line_060_1",
+                    "0.25": "line_060_2"
+                  }
+                }
+              },
+              "30": {
+                "blend": {
+                  "input": "chainSlack",
+                  "circular": false,
+                  "smoothing": -1,
+                  "clips": {
+                    "0": "line_061_0",
+                    "0.1": "line_061_1",
+                    "0.25": "line_061_2"
+                  }
+                }
+              },
+              "30.5": {
+                "blend": {
+                  "input": "chainSlack",
+                  "circular": false,
+                  "smoothing": -1,
+                  "clips": {
+                    "0": "line_062_0",
+                    "0.1": "line_062_1",
+                    "0.25": "line_062_2"
+                  }
+                }
+              },
+              "31": {
+                "blend": {
+                  "input": "chainSlack",
+                  "circular": false,
+                  "smoothing": -1,
+                  "clips": {
+                    "0": "line_063_0",
+                    "0.1": "line_063_1",
+                    "0.25": "line_063_2"
+                  }
+                }
+              },
+              "31.5": {
+                "blend": {
+                  "input": "chainSlack",
+                  "circular": false,
+                  "smoothing": -1,
+                  "clips": {
+                    "0": "line_064_0",
+                    "0.1": "line_064_1",
+                    "0.25": "line_064_2"
+                  }
+                }
+              },
+              "32": {
+                "blend": {
+                  "input": "chainSlack",
+                  "circular": false,
+                  "smoothing": -1,
+                  "clips": {
+                    "0": "line_065_0",
+                    "0.1": "line_065_1",
+                    "0.25": "line_065_2"
+                  }
+                }
+              },
+              "32.5": {
+                "blend": {
+                  "input": "chainSlack",
+                  "circular": false,
+                  "smoothing": -1,
+                  "clips": {
+                    "0": "line_066_0",
+                    "0.1": "line_066_1",
+                    "0.25": "line_066_2"
+                  }
+                }
+              },
+              "33": {
+                "blend": {
+                  "input": "chainSlack",
+                  "circular": false,
+                  "smoothing": -1,
+                  "clips": {
+                    "0": "line_067_0",
+                    "0.1": "line_067_1",
+                    "0.25": "line_067_2"
+                  }
+                }
+              },
+              "33.5": {
+                "blend": {
+                  "input": "chainSlack",
+                  "circular": false,
+                  "smoothing": -1,
+                  "clips": {
+                    "0": "line_068_0",
+                    "0.1": "line_068_1",
+                    "0.25": "line_068_2"
+                  }
+                }
+              },
+              "34": {
+                "blend": {
+                  "input": "chainSlack",
+                  "circular": false,
+                  "smoothing": -1,
+                  "clips": {
+                    "0": "line_069_0",
+                    "0.1": "line_069_1",
+                    "0.25": "line_069_2"
+                  }
+                }
+              },
+              "34.5": {
+                "blend": {
+                  "input": "chainSlack",
+                  "circular": false,
+                  "smoothing": -1,
+                  "clips": {
+                    "0": "line_070_0",
+                    "0.1": "line_070_1",
+                    "0.25": "line_070_2"
+                  }
+                }
+              },
+              "35": {
+                "blend": {
+                  "input": "chainSlack",
+                  "circular": false,
+                  "smoothing": -1,
+                  "clips": {
+                    "0": "line_071_0",
+                    "0.1": "line_071_1",
+                    "0.25": "line_071_2"
+                  }
+                }
+              },
+              "35.5": {
+                "blend": {
+                  "input": "chainSlack",
+                  "circular": false,
+                  "smoothing": -1,
+                  "clips": {
+                    "0": "line_072_0",
+                    "0.1": "line_072_1",
+                    "0.25": "line_072_2"
+                  }
+                }
+              },
+              "36": {
+                "blend": {
+                  "input": "chainSlack",
+                  "circular": false,
+                  "smoothing": -1,
+                  "clips": {
+                    "0": "line_073_0",
+                    "0.1": "line_073_1",
+                    "0.25": "line_073_2"
+                  }
+                }
+              },
+              "36.5": {
+                "blend": {
+                  "input": "chainSlack",
+                  "circular": false,
+                  "smoothing": -1,
+                  "clips": {
+                    "0": "line_074_0",
+                    "0.1": "line_074_1",
+                    "0.25": "line_074_2"
+                  }
+                }
+              },
+              "37": {
+                "blend": {
+                  "input": "chainSlack",
+                  "circular": false,
+                  "smoothing": -1,
+                  "clips": {
+                    "0": "line_075_0",
+                    "0.1": "line_075_1",
+                    "0.25": "line_075_2"
+                  }
+                }
+              },
+              "37.5": {
+                "blend": {
+                  "input": "chainSlack",
+                  "circular": false,
+                  "smoothing": -1,
+                  "clips": {
+                    "0": "line_076_0",
+                    "0.1": "line_076_1",
+                    "0.25": "line_076_2"
+                  }
+                }
+              },
+              "38": {
+                "blend": {
+                  "input": "chainSlack",
+                  "circular": false,
+                  "smoothing": -1,
+                  "clips": {
+                    "0": "line_077_0",
+                    "0.1": "line_077_1",
+                    "0.25": "line_077_2"
+                  }
+                }
+              },
+              "38.5": {
+                "blend": {
+                  "input": "chainSlack",
+                  "circular": false,
+                  "smoothing": -1,
+                  "clips": {
+                    "0": "line_078_0",
+                    "0.1": "line_078_1",
+                    "0.25": "line_078_2"
+                  }
+                }
+              },
+              "39": {
+                "blend": {
+                  "input": "chainSlack",
+                  "circular": false,
+                  "smoothing": -1,
+                  "clips": {
+                    "0": "line_079_0",
+                    "0.1": "line_079_1",
+                    "0.25": "line_079_2"
+                  }
+                }
+              },
+              "39.5": {
+                "blend": {
+                  "input": "chainSlack",
+                  "circular": false,
+                  "smoothing": -1,
+                  "clips": {
+                    "0": "line_080_0",
+                    "0.1": "line_080_1",
+                    "0.25": "line_080_2"
+                  }
+                }
+              },
+              "40": {
+                "blend": {
+                  "input": "chainSlack",
+                  "circular": false,
+                  "smoothing": -1,
+                  "clips": {
+                    "0": "line_081_0",
+                    "0.1": "line_081_1",
+                    "0.25": "line_081_2"
+                  }
+                }
+              },
+              "40.5": {
+                "blend": {
+                  "input": "chainSlack",
+                  "circular": false,
+                  "smoothing": -1,
+                  "clips": {
+                    "0": "line_082_0",
+                    "0.1": "line_082_1",
+                    "0.25": "line_082_2"
+                  }
+                }
+              },
+              "41": {
+                "blend": {
+                  "input": "chainSlack",
+                  "circular": false,
+                  "smoothing": -1,
+                  "clips": {
+                    "0": "line_083_0",
+                    "0.1": "line_083_1",
+                    "0.25": "line_083_2"
+                  }
+                }
+              },
+              "41.5": {
+                "blend": {
+                  "input": "chainSlack",
+                  "circular": false,
+                  "smoothing": -1,
+                  "clips": {
+                    "0": "line_084_0",
+                    "0.1": "line_084_1",
+                    "0.25": "line_084_2"
+                  }
+                }
+              },
+              "42": {
+                "blend": {
+                  "input": "chainSlack",
+                  "circular": false,
+                  "smoothing": -1,
+                  "clips": {
+                    "0": "line_085_0",
+                    "0.1": "line_085_1",
+                    "0.25": "line_085_2"
+                  }
+                }
+              },
+              "42.5": {
+                "blend": {
+                  "input": "chainSlack",
+                  "circular": false,
+                  "smoothing": -1,
+                  "clips": {
+                    "0": "line_086_0",
+                    "0.1": "line_086_1",
+                    "0.25": "line_086_2"
+                  }
+                }
+              },
+              "43": {
+                "blend": {
+                  "input": "chainSlack",
+                  "circular": false,
+                  "smoothing": -1,
+                  "clips": {
+                    "0": "line_087_0",
+                    "0.1": "line_087_1",
+                    "0.25": "line_087_2"
+                  }
+                }
+              },
+              "43.5": {
+                "blend": {
+                  "input": "chainSlack",
+                  "circular": false,
+                  "smoothing": -1,
+                  "clips": {
+                    "0": "line_088_0",
+                    "0.1": "line_088_1",
+                    "0.25": "line_088_2"
+                  }
+                }
+              },
+              "44": {
+                "blend": {
+                  "input": "chainSlack",
+                  "circular": false,
+                  "smoothing": -1,
+                  "clips": {
+                    "0": "line_089_0",
+                    "0.1": "line_089_1",
+                    "0.25": "line_089_2"
+                  }
+                }
+              },
+              "44.5": {
+                "blend": {
+                  "input": "chainSlack",
+                  "circular": false,
+                  "smoothing": -1,
+                  "clips": {
+                    "0": "line_090_0",
+                    "0.1": "line_090_1",
+                    "0.25": "line_090_2"
+                  }
+                }
+              },
+              "45": {
+                "blend": {
+                  "input": "chainSlack",
+                  "circular": false,
+                  "smoothing": -1,
+                  "clips": {
+                    "0": "line_091_0",
+                    "0.1": "line_091_1",
+                    "0.25": "line_091_2"
+                  }
+                }
+              },
+              "45.5": {
+                "blend": {
+                  "input": "chainSlack",
+                  "circular": false,
+                  "smoothing": -1,
+                  "clips": {
+                    "0": "line_092_0",
+                    "0.1": "line_092_1",
+                    "0.25": "line_092_2"
+                  }
+                }
+              },
+              "46": {
+                "blend": {
+                  "input": "chainSlack",
+                  "circular": false,
+                  "smoothing": -1,
+                  "clips": {
+                    "0": "line_093_0",
+                    "0.1": "line_093_1",
+                    "0.25": "line_093_2"
+                  }
+                }
+              },
+              "46.5": {
+                "blend": {
+                  "input": "chainSlack",
+                  "circular": false,
+                  "smoothing": -1,
+                  "clips": {
+                    "0": "line_094_0",
+                    "0.1": "line_094_1",
+                    "0.25": "line_094_2"
+                  }
+                }
+              },
+              "47": {
+                "blend": {
+                  "input": "chainSlack",
+                  "circular": false,
+                  "smoothing": -1,
+                  "clips": {
+                    "0": "line_095_0",
+                    "0.1": "line_095_1",
+                    "0.25": "line_095_2"
+                  }
+                }
+              },
+              "47.5": {
+                "blend": {
+                  "input": "chainSlack",
+                  "circular": false,
+                  "smoothing": -1,
+                  "clips": {
+                    "0": "line_096_0",
+                    "0.1": "line_096_1",
+                    "0.25": "line_096_2"
+                  }
+                }
+              },
+              "48": {
+                "blend": {
+                  "input": "chainSlack",
+                  "circular": false,
+                  "smoothing": -1,
+                  "clips": {
+                    "0": "line_097_0",
+                    "0.1": "line_097_1",
+                    "0.25": "line_097_2"
+                  }
+                }
+              },
+              "48.5": {
+                "blend": {
+                  "input": "chainSlack",
+                  "circular": false,
+                  "smoothing": -1,
+                  "clips": {
+                    "0": "line_098_0",
+                    "0.1": "line_098_1",
+                    "0.25": "line_098_2"
+                  }
+                }
+              },
+              "49": {
+                "blend": {
+                  "input": "chainSlack",
+                  "circular": false,
+                  "smoothing": -1,
+                  "clips": {
+                    "0": "line_099_0",
+                    "0.1": "line_099_1",
+                    "0.25": "line_099_2"
+                  }
+                }
+              },
+              "49.5": {
+                "blend": {
+                  "input": "chainSlack",
+                  "circular": false,
+                  "smoothing": -1,
+                  "clips": {
+                    "0": "line_100_0",
+                    "0.1": "line_100_1",
+                    "0.25": "line_100_2"
+                  }
+                }
+              },
+              "50": {
+                "blend": {
+                  "input": "chainSlack",
+                  "circular": false,
+                  "smoothing": -1,
+                  "clips": {
+                    "0": "line_101_0",
+                    "0.1": "line_101_1",
+                    "0.25": "line_101_2"
+                  }
+                }
+              }
+            }
+          },
+          "loop": true
+        },
+        {
+          "name": "turn",
+          "mode": "override",
+          "bones": [
+            "turn"
+          ],
+          "blend": {
+            "input": "harpoonTurn",
+            "circular": true,
+            "smoothing": -1,
+            "clips": {
+              "-180": "turn_-180",
+              "-165": "turn_-165",
+              "-150": "turn_-150",
+              "-135": "turn_-135",
+              "-120": "turn_-120",
+              "-105": "turn_-105",
+              "-90": "turn_-90",
+              "-75": "turn_-75",
+              "-60": "turn_-60",
+              "-45": "turn_-45",
+              "-30": "turn_-30",
+              "-15": "turn_-15",
+              "0": "turn_0",
+              "15": "turn_15",
+              "30": "turn_30",
+              "45": "turn_45",
+              "60": "turn_60",
+              "75": "turn_75",
+              "90": "turn_90",
+              "105": "turn_105",
+              "120": "turn_120",
+              "135": "turn_135",
+              "150": "turn_150",
+              "165": "turn_165"
+            }
+          },
+          "loop": true
+        },
+        {
+          "name": "tilt",
+          "mode": "override",
+          "bones": [
+            "tilt"
+          ],
+          "blend": {
+            "input": "harpoonTilt",
+            "circular": false,
+            "smoothing": -1,
+            "clips": {
+              "-15": "tilt_-15",
+              "0": "tilt_0",
+              "15": "tilt_15",
+              "30": "tilt_30",
+              "45": "tilt_45",
+              "60": "tilt_60",
+              "75": "tilt_75",
+              "90": "tilt_90"
+            }
+          },
+          "loop": true
+        },
+        {
+          "name": "runs",
+          "reference": "still",
+          "bones": [
+            "pair_00",
+            "pair_01",
+            "pair_02",
+            "pair_03",
+            "pair_04",
+            "pair_05",
+            "pair_06",
+            "pair_07",
+            "pair_08",
+            "pair_09",
+            "pair_10",
+            "pair_11",
+            "pair_12",
+            "pair_13",
+            "pair_14",
+            "pair_15",
+            "pair_16",
+            "pair_17",
+            "pair_18",
+            "pair_19",
+            "pair_20",
+            "pair_21",
+            "pair_22",
+            "pair_23",
+            "pair_24",
+            "pair_25",
+            "pair_26",
+            "pair_27",
+            "pair_28",
+            "pair_29",
+            "pair_30",
+            "pair_31",
+            "pair_32",
+            "pair_33",
+            "pair_34",
+            "pair_35",
+            "pair_36",
+            "pair_37",
+            "pair_38",
+            "pair_39",
+            "pair_40",
+            "pair_41",
+            "pair_42",
+            "pair_43",
+            "pair_44",
+            "pair_45",
+            "pair_46",
+            "pair_47",
+            "pair_48",
+            "pair_49",
+            "pair_50",
+            "pair_51",
+            "pair_52",
+            "pair_53",
+            "pair_54",
+            "pair_55",
+            "pair_56",
+            "pair_57",
+            "pair_58",
+            "pair_59",
+            "pair_60",
+            "pair_61",
+            "pair_62",
+            "pair_63",
+            "pair_64",
+            "pair_65",
+            "pair_66",
+            "pair_67",
+            "pair_68",
+            "pair_69",
+            "pair_70",
+            "pair_71",
+            "pair_72",
+            "pair_73",
+            "pair_74",
+            "pair_75",
+            "pair_76",
+            "pair_77",
+            "pair_78",
+            "pair_79",
+            "pair_80",
+            "pair_81",
+            "pair_82"
+          ],
+          "states": {
+            "chain_snaps": {
+              "blend": {
+                "input": "chainLong",
+                "circular": false,
+                "smoothing": -1,
+                "clips": {
+                  "3": "snaps_03",
+                  "6": "snaps_06",
+                  "9": "snaps_09",
+                  "12": "snaps_12",
+                  "16": "snaps_16",
+                  "20": "snaps_20",
+                  "25": "snaps_25",
+                  "31": "snaps_31",
+                  "38": "snaps_38",
+                  "47": "snaps_47"
+                }
+              },
+              "loop": false
+            },
+            "chain_holds": {
+              "blend": {
+                "input": "chainLong",
+                "circular": false,
+                "smoothing": -1,
+                "clips": {
+                  "3": "holds_03",
+                  "6": "holds_06",
+                  "9": "holds_09",
+                  "12": "holds_12",
+                  "16": "holds_16",
+                  "20": "holds_20",
+                  "25": "holds_25",
+                  "31": "holds_31",
+                  "38": "holds_38",
+                  "47": "holds_47"
+                }
+              },
+              "loop": true
+            },
+            "chain_strains": {
+              "blend": {
+                "input": "chainLong",
+                "circular": false,
+                "smoothing": -1,
+                "clips": {
+                  "3": "strains_03",
+                  "6": "strains_06",
+                  "9": "strains_09",
+                  "12": "strains_12",
+                  "16": "strains_16",
+                  "20": "strains_20",
+                  "25": "strains_25",
+                  "31": "strains_31",
+                  "38": "strains_38",
+                  "47": "strains_47"
+                }
+              },
+              "loop": true
+            },
+            "chain_flies": {
+              "blend": {
+                "input": "chainLong",
+                "circular": false,
+                "smoothing": -1,
+                "clips": {
+                  "3": "flies_03",
+                  "6": "flies_06",
+                  "9": "flies_09",
+                  "12": "flies_12",
+                  "16": "flies_16",
+                  "20": "flies_20",
+                  "25": "flies_25",
+                  "31": "flies_31",
+                  "38": "flies_38",
+                  "47": "flies_47"
+                }
+              },
+              "loop": true
+            },
+            "chain_falls": {
+              "blend": {
+                "input": "chainLong",
+                "circular": false,
+                "smoothing": -1,
+                "clips": {
+                  "3": "falls_03",
+                  "6": "falls_06",
+                  "9": "falls_09",
+                  "12": "falls_12",
+                  "16": "falls_16",
+                  "20": "falls_20",
+                  "25": "falls_25",
+                  "31": "falls_31",
+                  "38": "falls_38",
+                  "47": "falls_47"
+                }
+              },
+              "loop": false
+            },
+            "chain_melts": {
+              "blend": {
+                "input": "chainLong",
+                "circular": false,
+                "smoothing": -1,
+                "clips": {
+                  "3": "strains_03",
+                  "6": "strains_06",
+                  "9": "strains_09",
+                  "12": "strains_12",
+                  "16": "strains_16",
+                  "20": "strains_20",
+                  "25": "strains_25",
+                  "31": "strains_31",
+                  "38": "strains_38",
+                  "47": "strains_47"
+                }
+              },
+              "loop": true
+            },
+            "chain_bursts": {
+              "blend": {
+                "input": "chainLong",
+                "circular": false,
+                "smoothing": -1,
+                "clips": {
+                  "3": "whips_03",
+                  "6": "whips_06",
+                  "9": "whips_09",
+                  "12": "whips_12",
+                  "16": "whips_16",
+                  "20": "whips_20",
+                  "25": "whips_25",
+                  "31": "whips_31",
+                  "38": "whips_38",
+                  "47": "whips_47"
+                }
+              },
+              "loop": false
+            }
+          }
+        },
+        {
+          "name": "bursts",
+          "mode": "override",
+          "bones": [
+            "own_000",
+            "own_001",
+            "own_002",
+            "own_003",
+            "own_004",
+            "own_005",
+            "own_006",
+            "own_007",
+            "own_008",
+            "own_009",
+            "own_010",
+            "own_011",
+            "own_012",
+            "own_013",
+            "own_014",
+            "own_015",
+            "own_016",
+            "own_017",
+            "own_018",
+            "own_019",
+            "own_020",
+            "own_021",
+            "own_022",
+            "own_023",
+            "own_024",
+            "own_025",
+            "own_026",
+            "own_027",
+            "own_028",
+            "own_029",
+            "own_030",
+            "own_031",
+            "own_032",
+            "own_033",
+            "own_034",
+            "own_035",
+            "own_036",
+            "own_037",
+            "own_038",
+            "own_039",
+            "own_040",
+            "own_041",
+            "own_042",
+            "own_043",
+            "own_044",
+            "own_045",
+            "own_046",
+            "own_047",
+            "own_048",
+            "own_049",
+            "own_050",
+            "own_051",
+            "own_052",
+            "own_053",
+            "own_054",
+            "own_055",
+            "own_056",
+            "own_057",
+            "own_058",
+            "own_059",
+            "own_060",
+            "own_061",
+            "own_062",
+            "own_063",
+            "own_064",
+            "own_065",
+            "own_066",
+            "own_067",
+            "own_068",
+            "own_069",
+            "own_070",
+            "own_071",
+            "own_072",
+            "own_073",
+            "own_074",
+            "own_075",
+            "own_076",
+            "own_077",
+            "own_078",
+            "own_079",
+            "own_080",
+            "own_081",
+            "own_082",
+            "own_083",
+            "own_084",
+            "own_085",
+            "own_086",
+            "own_087",
+            "own_088",
+            "own_089",
+            "own_090",
+            "own_091",
+            "own_092",
+            "own_093",
+            "own_094",
+            "own_095",
+            "own_096",
+            "own_097",
+            "own_098",
+            "own_099",
+            "own_100",
+            "own_101",
+            "own_102",
+            "own_103",
+            "own_104",
+            "own_105",
+            "own_106",
+            "own_107",
+            "own_108",
+            "own_109",
+            "own_110",
+            "own_111",
+            "own_112",
+            "own_113",
+            "own_114",
+            "own_115",
+            "own_116",
+            "own_117",
+            "own_118",
+            "own_119",
+            "own_120",
+            "own_121",
+            "own_122",
+            "own_123",
+            "own_124",
+            "own_125",
+            "own_126",
+            "own_127",
+            "own_128",
+            "own_129",
+            "own_130",
+            "own_131",
+            "own_132",
+            "own_133",
+            "own_134",
+            "own_135",
+            "own_136",
+            "own_137",
+            "own_138",
+            "own_139",
+            "own_140",
+            "own_141",
+            "own_142",
+            "own_143",
+            "own_144",
+            "own_145",
+            "own_146",
+            "own_147",
+            "own_148",
+            "own_149",
+            "own_150",
+            "own_151",
+            "own_152",
+            "own_153",
+            "own_154",
+            "own_155",
+            "own_156",
+            "own_157",
+            "own_158",
+            "own_159",
+            "own_160",
+            "own_161",
+            "own_162",
+            "own_163",
+            "own_164",
+            "own_165",
+            "own_bolt"
+          ],
+          "states": {
+            "chain_melts": {
+              "blend": {
+                "input": "harpoonTilt",
+                "circular": false,
+                "smoothing": -1,
+                "clips": {
+                  "-15": "melts_-15",
+                  "0": "melts_0",
+                  "15": "melts_15",
+                  "30": "melts_30",
+                  "45": "melts_45",
+                  "60": "melts_60",
+                  "75": "melts_75",
+                  "90": "melts_90"
+                }
+              },
+              "loop": false
+            },
+            "chain_tears": {
+              "blend": {
+                "input": "harpoonTilt",
+                "circular": false,
+                "smoothing": -1,
+                "clips": {
+                  "-15": "tears_-15",
+                  "0": "tears_0",
+                  "15": "tears_15",
+                  "30": "tears_30",
+                  "45": "tears_45",
+                  "60": "tears_60",
+                  "75": "tears_75",
+                  "90": "tears_90"
+                }
+              },
+              "loop": false
+            },
+            "chain_bursts": {
+              "blend": {
+                "input": "harpoonTilt",
+                "circular": false,
+                "smoothing": -1,
+                "clips": {
+                  "-15": "torn_-15",
+                  "0": "torn_0",
+                  "15": "torn_15",
+                  "30": "torn_30",
+                  "45": "torn_45",
+                  "60": "torn_60",
+                  "75": "torn_75",
+                  "90": "torn_90"
+                }
+              },
+              "loop": false
+            }
+          }
+        },
+        {
+          "name": "hides",
+          "mode": "override",
+          "bones": [
+            "tilt"
+          ],
+          "states": {
+            "chain_waits": {
+              "clip": "hidden",
+              "loop": true
+            }
+          }
+        }
+      ]
+    },
+    "harpoon-heat-moves": {
+      "clips": "models/harpoon/chain-clips.glb",
+      "skeleton": "harpoon_chain",
+      "retarget": {},
+      "idle": {
+        "clip": "still",
+        "blendIn": 0
+      },
+      "walk": {
+        "clip": "still",
+        "blendIn": 0
+      },
+      "run": {
+        "clip": "still",
+        "blendIn": 0
+      },
+      "states": {
+        "chain_rests": {
+          "clip": "still",
+          "loop": true,
+          "blendIn": 0.0
+        },
+        "chain_flies": {
+          "clip": "still",
+          "loop": true,
+          "blendIn": 0.06
+        },
+        "chain_snaps": {
+          "clip": "still",
+          "loop": true,
+          "blendIn": 0.0
+        },
+        "chain_holds": {
+          "clip": "still",
+          "loop": true,
+          "blendIn": 0.1
+        },
+        "chain_strains": {
+          "clip": "still",
+          "loop": true,
+          "blendIn": 0.5
+        },
+        "chain_melts": {
+          "clip": "still",
+          "loop": true,
+          "blendIn": 0.03
+        },
+        "chain_waits": {
+          "clip": "still",
+          "loop": true,
+          "blendIn": 0.0
+        },
+        "chain_falls": {
+          "clip": "still",
+          "loop": true,
+          "blendIn": 0.06
+        },
+        "chain_lies": {
+          "clip": "still",
+          "loop": true,
+          "blendIn": 0.15
+        },
+        "chain_bursts": {
+          "clip": "still",
+          "loop": true,
+          "blendIn": 0.0
+        },
+        "chain_tears": {
+          "clip": "still",
+          "loop": true,
+          "blendIn": 0.0
+        }
+      },
+      "layers": [
+        {
+          "name": "line",
+          "mode": "override",
+          "bones": [
+            "bolt",
+            "pair_00",
+            "pair_01",
+            "pair_02",
+            "pair_03",
+            "pair_04",
+            "pair_05",
+            "pair_06",
+            "pair_07",
+            "pair_08",
+            "pair_09",
+            "pair_10",
+            "pair_11",
+            "pair_12",
+            "pair_13",
+            "pair_14",
+            "pair_15",
+            "pair_16",
+            "pair_17",
+            "pair_18",
+            "pair_19",
+            "pair_20",
+            "pair_21",
+            "pair_22",
+            "pair_23",
+            "pair_24",
+            "pair_25",
+            "pair_26",
+            "pair_27",
+            "pair_28",
+            "pair_29",
+            "pair_30",
+            "pair_31",
+            "pair_32",
+            "pair_33",
+            "pair_34",
+            "pair_35",
+            "pair_36",
+            "pair_37",
+            "pair_38",
+            "pair_39",
+            "pair_40",
+            "pair_41",
+            "pair_42",
+            "pair_43",
+            "pair_44",
+            "pair_45",
+            "pair_46",
+            "pair_47",
+            "pair_48",
+            "pair_49",
+            "pair_50",
+            "pair_51",
+            "pair_52",
+            "pair_53",
+            "pair_54",
+            "pair_55",
+            "pair_56",
+            "pair_57",
+            "pair_58",
+            "pair_59",
+            "pair_60",
+            "pair_61",
+            "pair_62",
+            "pair_63",
+            "pair_64",
+            "pair_65",
+            "pair_66",
+            "pair_67",
+            "pair_68",
+            "pair_69",
+            "pair_70",
+            "pair_71",
+            "pair_72",
+            "pair_73",
+            "pair_74",
+            "pair_75",
+            "pair_76",
+            "pair_77",
+            "pair_78",
+            "pair_79",
+            "pair_80",
+            "pair_81",
+            "pair_82",
+            "own_000",
+            "own_001",
+            "own_002",
+            "own_003",
+            "own_004",
+            "own_005",
+            "own_006",
+            "own_007",
+            "own_008",
+            "own_009",
+            "own_010",
+            "own_011",
+            "own_012",
+            "own_013",
+            "own_014",
+            "own_015",
+            "own_016",
+            "own_017",
+            "own_018",
+            "own_019",
+            "own_020",
+            "own_021",
+            "own_022",
+            "own_023",
+            "own_024",
+            "own_025",
+            "own_026",
+            "own_027",
+            "own_028",
+            "own_029",
+            "own_030",
+            "own_031",
+            "own_032",
+            "own_033",
+            "own_034",
+            "own_035",
+            "own_036",
+            "own_037",
+            "own_038",
+            "own_039",
+            "own_040",
+            "own_041",
+            "own_042",
+            "own_043",
+            "own_044",
+            "own_045",
+            "own_046",
+            "own_047",
+            "own_048",
+            "own_049",
+            "own_050",
+            "own_051",
+            "own_052",
+            "own_053",
+            "own_054",
+            "own_055",
+            "own_056",
+            "own_057",
+            "own_058",
+            "own_059",
+            "own_060",
+            "own_061",
+            "own_062",
+            "own_063",
+            "own_064",
+            "own_065",
+            "own_066",
+            "own_067",
+            "own_068",
+            "own_069",
+            "own_070",
+            "own_071",
+            "own_072",
+            "own_073",
+            "own_074",
+            "own_075",
+            "own_076",
+            "own_077",
+            "own_078",
+            "own_079",
+            "own_080",
+            "own_081",
+            "own_082",
+            "own_083",
+            "own_084",
+            "own_085",
+            "own_086",
+            "own_087",
+            "own_088",
+            "own_089",
+            "own_090",
+            "own_091",
+            "own_092",
+            "own_093",
+            "own_094",
+            "own_095",
+            "own_096",
+            "own_097",
+            "own_098",
+            "own_099",
+            "own_100",
+            "own_101",
+            "own_102",
+            "own_103",
+            "own_104",
+            "own_105",
+            "own_106",
+            "own_107",
+            "own_108",
+            "own_109",
+            "own_110",
+            "own_111",
+            "own_112",
+            "own_113",
+            "own_114",
+            "own_115",
+            "own_116",
+            "own_117",
+            "own_118",
+            "own_119",
+            "own_120",
+            "own_121",
+            "own_122",
+            "own_123",
+            "own_124",
+            "own_125",
+            "own_126",
+            "own_127",
+            "own_128",
+            "own_129",
+            "own_130",
+            "own_131",
+            "own_132",
+            "own_133",
+            "own_134",
+            "own_135",
+            "own_136",
+            "own_137",
+            "own_138",
+            "own_139",
+            "own_140",
+            "own_141",
+            "own_142",
+            "own_143",
+            "own_144",
+            "own_145",
+            "own_146",
+            "own_147",
+            "own_148",
+            "own_149",
+            "own_150",
+            "own_151",
+            "own_152",
+            "own_153",
+            "own_154",
+            "own_155",
+            "own_156",
+            "own_157",
+            "own_158",
+            "own_159",
+            "own_160",
+            "own_161",
+            "own_162",
+            "own_163",
+            "own_164",
+            "own_165"
+          ],
+          "blend": {
+            "input": "chainLong",
+            "circular": false,
+            "smoothing": -1,
+            "clips": {
+              "-0.5": "line_000_0",
+              "0": "line_001_0",
+              "0.5": "line_002_0",
+              "1": "line_003_0",
+              "1.5": "line_004_0",
+              "2": "line_005_0",
+              "2.5": "line_006_0",
+              "3": "line_007_0",
+              "3.5": "line_008_0",
+              "4": "line_009_0",
+              "4.5": "line_010_0",
+              "5": "line_011_0",
+              "5.5": "line_012_0",
+              "6": "line_013_0",
+              "6.5": "line_014_0",
+              "7": "line_015_0",
+              "7.5": "line_016_0",
+              "8": "line_017_0",
+              "8.5": "line_018_0",
+              "9": "line_019_0",
+              "9.5": "line_020_0",
+              "10": "line_021_0",
+              "10.5": "line_022_0",
+              "11": "line_023_0",
+              "11.5": "line_024_0",
+              "12": "line_025_0",
+              "12.5": "line_026_0",
+              "13": "line_027_0",
+              "13.5": "line_028_0",
+              "14": "line_029_0",
+              "14.5": "line_030_0",
+              "15": "line_031_0",
+              "15.5": "line_032_0",
+              "16": "line_033_0",
+              "16.5": "line_034_0",
+              "17": "line_035_0",
+              "17.5": "line_036_0",
+              "18": "line_037_0",
+              "18.5": "line_038_0",
+              "19": "line_039_0",
+              "19.5": "line_040_0",
+              "20": "line_041_0",
+              "20.5": "line_042_0",
+              "21": "line_043_0",
+              "21.5": "line_044_0",
+              "22": "line_045_0",
+              "22.5": "line_046_0",
+              "23": "line_047_0",
+              "23.5": "line_048_0",
+              "24": "line_049_0",
+              "24.5": "line_050_0",
+              "25": "line_051_0",
+              "25.5": "line_052_0",
+              "26": "line_053_0",
+              "26.5": "line_054_0",
+              "27": "line_055_0",
+              "27.5": "line_056_0",
+              "28": "line_057_0",
+              "28.5": "line_058_0",
+              "29": "line_059_0",
+              "29.5": "line_060_0",
+              "30": "line_061_0",
+              "30.5": "line_062_0",
+              "31": "line_063_0",
+              "31.5": "line_064_0",
+              "32": "line_065_0",
+              "32.5": "line_066_0",
+              "33": "line_067_0",
+              "33.5": "line_068_0",
+              "34": "line_069_0",
+              "34.5": "line_070_0",
+              "35": "line_071_0",
+              "35.5": "line_072_0",
+              "36": "line_073_0",
+              "36.5": "line_074_0",
+              "37": "line_075_0",
+              "37.5": "line_076_0",
+              "38": "line_077_0",
+              "38.5": "line_078_0",
+              "39": "line_079_0",
+              "39.5": "line_080_0",
+              "40": "line_081_0",
+              "40.5": "line_082_0",
+              "41": "line_083_0",
+              "41.5": "line_084_0",
+              "42": "line_085_0",
+              "42.5": "line_086_0",
+              "43": "line_087_0",
+              "43.5": "line_088_0",
+              "44": "line_089_0",
+              "44.5": "line_090_0",
+              "45": "line_091_0",
+              "45.5": "line_092_0",
+              "46": "line_093_0",
+              "46.5": "line_094_0",
+              "47": "line_095_0",
+              "47.5": "line_096_0",
+              "48": "line_097_0",
+              "48.5": "line_098_0",
+              "49": "line_099_0",
+              "49.5": "line_100_0",
+              "50": "line_101_0"
+            }
+          },
+          "loop": true
+        },
+        {
+          "name": "turn",
+          "mode": "override",
+          "bones": [
+            "turn"
+          ],
+          "blend": {
+            "input": "harpoonTurn",
+            "circular": true,
+            "smoothing": -1,
+            "clips": {
+              "-180": "turn_-180",
+              "-165": "turn_-165",
+              "-150": "turn_-150",
+              "-135": "turn_-135",
+              "-120": "turn_-120",
+              "-105": "turn_-105",
+              "-90": "turn_-90",
+              "-75": "turn_-75",
+              "-60": "turn_-60",
+              "-45": "turn_-45",
+              "-30": "turn_-30",
+              "-15": "turn_-15",
+              "0": "turn_0",
+              "15": "turn_15",
+              "30": "turn_30",
+              "45": "turn_45",
+              "60": "turn_60",
+              "75": "turn_75",
+              "90": "turn_90",
+              "105": "turn_105",
+              "120": "turn_120",
+              "135": "turn_135",
+              "150": "turn_150",
+              "165": "turn_165"
+            }
+          },
+          "loop": true
+        },
+        {
+          "name": "tilt",
+          "mode": "override",
+          "bones": [
+            "tilt"
+          ],
+          "blend": {
+            "input": "harpoonTilt",
+            "circular": false,
+            "smoothing": -1,
+            "clips": {
+              "-15": "tilt_-15",
+              "0": "tilt_0",
+              "15": "tilt_15",
+              "30": "tilt_30",
+              "45": "tilt_45",
+              "60": "tilt_60",
+              "75": "tilt_75",
+              "90": "tilt_90"
+            }
+          },
+          "loop": true
+        },
+        {
+          "name": "runs",
+          "reference": "still",
+          "bones": [
+            "pair_00",
+            "pair_01",
+            "pair_02",
+            "pair_03",
+            "pair_04",
+            "pair_05",
+            "pair_06",
+            "pair_07",
+            "pair_08",
+            "pair_09",
+            "pair_10",
+            "pair_11",
+            "pair_12",
+            "pair_13",
+            "pair_14",
+            "pair_15",
+            "pair_16",
+            "pair_17",
+            "pair_18",
+            "pair_19",
+            "pair_20",
+            "pair_21",
+            "pair_22",
+            "pair_23",
+            "pair_24",
+            "pair_25",
+            "pair_26",
+            "pair_27",
+            "pair_28",
+            "pair_29",
+            "pair_30",
+            "pair_31",
+            "pair_32",
+            "pair_33",
+            "pair_34",
+            "pair_35",
+            "pair_36",
+            "pair_37",
+            "pair_38",
+            "pair_39",
+            "pair_40",
+            "pair_41",
+            "pair_42",
+            "pair_43",
+            "pair_44",
+            "pair_45",
+            "pair_46",
+            "pair_47",
+            "pair_48",
+            "pair_49",
+            "pair_50",
+            "pair_51",
+            "pair_52",
+            "pair_53",
+            "pair_54",
+            "pair_55",
+            "pair_56",
+            "pair_57",
+            "pair_58",
+            "pair_59",
+            "pair_60",
+            "pair_61",
+            "pair_62",
+            "pair_63",
+            "pair_64",
+            "pair_65",
+            "pair_66",
+            "pair_67",
+            "pair_68",
+            "pair_69",
+            "pair_70",
+            "pair_71",
+            "pair_72",
+            "pair_73",
+            "pair_74",
+            "pair_75",
+            "pair_76",
+            "pair_77",
+            "pair_78",
+            "pair_79",
+            "pair_80",
+            "pair_81",
+            "pair_82"
+          ],
+          "states": {
+            "chain_snaps": {
+              "blend": {
+                "input": "chainLong",
+                "circular": false,
+                "smoothing": -1,
+                "clips": {
+                  "3": "snaps_03",
+                  "6": "snaps_06",
+                  "9": "snaps_09",
+                  "12": "snaps_12",
+                  "16": "snaps_16",
+                  "20": "snaps_20",
+                  "25": "snaps_25",
+                  "31": "snaps_31",
+                  "38": "snaps_38",
+                  "47": "snaps_47"
+                }
+              },
+              "loop": false
+            },
+            "chain_holds": {
+              "blend": {
+                "input": "chainLong",
+                "circular": false,
+                "smoothing": -1,
+                "clips": {
+                  "3": "holds_03",
+                  "6": "holds_06",
+                  "9": "holds_09",
+                  "12": "holds_12",
+                  "16": "holds_16",
+                  "20": "holds_20",
+                  "25": "holds_25",
+                  "31": "holds_31",
+                  "38": "holds_38",
+                  "47": "holds_47"
+                }
+              },
+              "loop": true
+            },
+            "chain_strains": {
+              "blend": {
+                "input": "chainLong",
+                "circular": false,
+                "smoothing": -1,
+                "clips": {
+                  "3": "strains_03",
+                  "6": "strains_06",
+                  "9": "strains_09",
+                  "12": "strains_12",
+                  "16": "strains_16",
+                  "20": "strains_20",
+                  "25": "strains_25",
+                  "31": "strains_31",
+                  "38": "strains_38",
+                  "47": "strains_47"
+                }
+              },
+              "loop": true
+            },
+            "chain_flies": {
+              "blend": {
+                "input": "chainLong",
+                "circular": false,
+                "smoothing": -1,
+                "clips": {
+                  "3": "flies_03",
+                  "6": "flies_06",
+                  "9": "flies_09",
+                  "12": "flies_12",
+                  "16": "flies_16",
+                  "20": "flies_20",
+                  "25": "flies_25",
+                  "31": "flies_31",
+                  "38": "flies_38",
+                  "47": "flies_47"
+                }
+              },
+              "loop": true
+            },
+            "chain_falls": {
+              "blend": {
+                "input": "chainLong",
+                "circular": false,
+                "smoothing": -1,
+                "clips": {
+                  "3": "falls_03",
+                  "6": "falls_06",
+                  "9": "falls_09",
+                  "12": "falls_12",
+                  "16": "falls_16",
+                  "20": "falls_20",
+                  "25": "falls_25",
+                  "31": "falls_31",
+                  "38": "falls_38",
+                  "47": "falls_47"
+                }
+              },
+              "loop": false
+            },
+            "chain_melts": {
+              "blend": {
+                "input": "chainLong",
+                "circular": false,
+                "smoothing": -1,
+                "clips": {
+                  "3": "strains_03",
+                  "6": "strains_06",
+                  "9": "strains_09",
+                  "12": "strains_12",
+                  "16": "strains_16",
+                  "20": "strains_20",
+                  "25": "strains_25",
+                  "31": "strains_31",
+                  "38": "strains_38",
+                  "47": "strains_47"
+                }
+              },
+              "loop": true
+            },
+            "chain_bursts": {
+              "blend": {
+                "input": "chainLong",
+                "circular": false,
+                "smoothing": -1,
+                "clips": {
+                  "3": "whips_03",
+                  "6": "whips_06",
+                  "9": "whips_09",
+                  "12": "whips_12",
+                  "16": "whips_16",
+                  "20": "whips_20",
+                  "25": "whips_25",
+                  "31": "whips_31",
+                  "38": "whips_38",
+                  "47": "whips_47"
+                }
+              },
+              "loop": false
+            }
+          }
+        },
+        {
+          "name": "heat",
+          "mode": "override",
+          "bones": [
+            "own_000",
+            "own_001",
+            "own_002",
+            "own_003",
+            "own_004",
+            "own_005",
+            "own_006",
+            "own_007",
+            "own_008",
+            "own_009",
+            "own_010",
+            "own_011",
+            "own_012",
+            "own_013",
+            "own_014",
+            "own_015",
+            "own_016",
+            "own_017",
+            "own_018",
+            "own_019",
+            "own_020",
+            "own_021",
+            "own_022",
+            "own_023",
+            "own_024",
+            "own_025",
+            "own_026",
+            "own_027",
+            "own_028",
+            "own_029",
+            "own_030",
+            "own_031",
+            "own_032",
+            "own_033",
+            "own_034",
+            "own_035",
+            "own_036",
+            "own_037",
+            "own_038",
+            "own_039",
+            "own_040",
+            "own_041",
+            "own_042",
+            "own_043",
+            "own_044",
+            "own_045",
+            "own_046",
+            "own_047",
+            "own_048",
+            "own_049",
+            "own_050",
+            "own_051",
+            "own_052",
+            "own_053",
+            "own_054",
+            "own_055",
+            "own_056",
+            "own_057",
+            "own_058",
+            "own_059",
+            "own_060",
+            "own_061",
+            "own_062",
+            "own_063",
+            "own_064",
+            "own_065",
+            "own_066",
+            "own_067",
+            "own_068",
+            "own_069",
+            "own_070",
+            "own_071",
+            "own_072",
+            "own_073",
+            "own_074",
+            "own_075",
+            "own_076",
+            "own_077",
+            "own_078",
+            "own_079",
+            "own_080",
+            "own_081",
+            "own_082",
+            "own_083",
+            "own_084",
+            "own_085",
+            "own_086",
+            "own_087",
+            "own_088",
+            "own_089",
+            "own_090",
+            "own_091",
+            "own_092",
+            "own_093",
+            "own_094",
+            "own_095",
+            "own_096",
+            "own_097",
+            "own_098",
+            "own_099",
+            "own_100",
+            "own_101",
+            "own_102",
+            "own_103",
+            "own_104",
+            "own_105",
+            "own_106",
+            "own_107",
+            "own_108",
+            "own_109",
+            "own_110",
+            "own_111",
+            "own_112",
+            "own_113",
+            "own_114",
+            "own_115",
+            "own_116",
+            "own_117",
+            "own_118",
+            "own_119",
+            "own_120",
+            "own_121",
+            "own_122",
+            "own_123",
+            "own_124",
+            "own_125",
+            "own_126",
+            "own_127",
+            "own_128",
+            "own_129",
+            "own_130",
+            "own_131",
+            "own_132",
+            "own_133",
+            "own_134",
+            "own_135",
+            "own_136",
+            "own_137",
+            "own_138",
+            "own_139",
+            "own_140",
+            "own_141",
+            "own_142",
+            "own_143",
+            "own_144",
+            "own_145",
+            "own_146",
+            "own_147",
+            "own_148",
+            "own_149",
+            "own_150",
+            "own_151",
+            "own_152",
+            "own_153",
+            "own_154",
+            "own_155",
+            "own_156",
+            "own_157",
+            "own_158",
+            "own_159",
+            "own_160",
+            "own_161",
+            "own_162",
+            "own_163",
+            "own_164",
+            "own_165"
+          ],
+          "blend": {
+            "input": "chainHeat",
+            "circular": false,
+            "smoothing": -1,
+            "clips": {
+              "0": "heat_000",
+              "0.0060241": "heat_001",
+              "0.012048": "heat_002",
+              "0.018072": "heat_003",
+              "0.024096": "heat_004",
+              "0.03012": "heat_005",
+              "0.036145": "heat_006",
+              "0.042169": "heat_007",
+              "0.048193": "heat_008",
+              "0.054217": "heat_009",
+              "0.060241": "heat_010",
+              "0.066265": "heat_011",
+              "0.072289": "heat_012",
+              "0.078313": "heat_013",
+              "0.084337": "heat_014",
+              "0.090361": "heat_015",
+              "0.096386": "heat_016",
+              "0.10241": "heat_017",
+              "0.10843": "heat_018",
+              "0.11446": "heat_019",
+              "0.12048": "heat_020",
+              "0.12651": "heat_021",
+              "0.13253": "heat_022",
+              "0.13855": "heat_023",
+              "0.14458": "heat_024",
+              "0.1506": "heat_025",
+              "0.15663": "heat_026",
+              "0.16265": "heat_027",
+              "0.16867": "heat_028",
+              "0.1747": "heat_029",
+              "0.18072": "heat_030",
+              "0.18675": "heat_031",
+              "0.19277": "heat_032",
+              "0.1988": "heat_033",
+              "0.20482": "heat_034",
+              "0.21084": "heat_035",
+              "0.21687": "heat_036",
+              "0.22289": "heat_037",
+              "0.22892": "heat_038",
+              "0.23494": "heat_039",
+              "0.24096": "heat_040",
+              "0.24699": "heat_041",
+              "0.25301": "heat_042",
+              "0.25904": "heat_043",
+              "0.26506": "heat_044",
+              "0.27108": "heat_045",
+              "0.27711": "heat_046",
+              "0.28313": "heat_047",
+              "0.28916": "heat_048",
+              "0.29518": "heat_049",
+              "0.3012": "heat_050",
+              "0.30723": "heat_051",
+              "0.31325": "heat_052",
+              "0.31928": "heat_053",
+              "0.3253": "heat_054",
+              "0.33133": "heat_055",
+              "0.33735": "heat_056",
+              "0.34337": "heat_057",
+              "0.3494": "heat_058",
+              "0.35542": "heat_059",
+              "0.36145": "heat_060",
+              "0.36747": "heat_061",
+              "0.37349": "heat_062",
+              "0.37952": "heat_063",
+              "0.38554": "heat_064",
+              "0.39157": "heat_065",
+              "0.39759": "heat_066",
+              "0.40361": "heat_067",
+              "0.40964": "heat_068",
+              "0.41566": "heat_069",
+              "0.42169": "heat_070",
+              "0.42771": "heat_071",
+              "0.43373": "heat_072",
+              "0.43976": "heat_073",
+              "0.44578": "heat_074",
+              "0.45181": "heat_075",
+              "0.45783": "heat_076",
+              "0.46386": "heat_077",
+              "0.46988": "heat_078",
+              "0.4759": "heat_079",
+              "0.48193": "heat_080",
+              "0.48795": "heat_081",
+              "0.49398": "heat_082",
+              "0.5": "heat_083",
+              "0.50602": "heat_084",
+              "0.51205": "heat_085",
+              "0.51807": "heat_086",
+              "0.5241": "heat_087",
+              "0.53012": "heat_088",
+              "0.53614": "heat_089",
+              "0.54217": "heat_090",
+              "0.54819": "heat_091",
+              "0.55422": "heat_092",
+              "0.56024": "heat_093",
+              "0.56627": "heat_094",
+              "0.57229": "heat_095",
+              "0.57831": "heat_096",
+              "0.58434": "heat_097",
+              "0.59036": "heat_098",
+              "0.59639": "heat_099",
+              "0.60241": "heat_100",
+              "0.60843": "heat_101",
+              "0.61446": "heat_102",
+              "0.62048": "heat_103",
+              "0.62651": "heat_104",
+              "0.63253": "heat_105",
+              "0.63855": "heat_106",
+              "0.64458": "heat_107",
+              "0.6506": "heat_108",
+              "0.65663": "heat_109",
+              "0.66265": "heat_110",
+              "0.66867": "heat_111",
+              "0.6747": "heat_112",
+              "0.68072": "heat_113",
+              "0.68675": "heat_114",
+              "0.69277": "heat_115",
+              "0.6988": "heat_116",
+              "0.70482": "heat_117",
+              "0.71084": "heat_118",
+              "0.71687": "heat_119",
+              "0.72289": "heat_120",
+              "0.72892": "heat_121",
+              "0.73494": "heat_122",
+              "0.74096": "heat_123",
+              "0.74699": "heat_124",
+              "0.75301": "heat_125",
+              "0.75904": "heat_126",
+              "0.76506": "heat_127",
+              "0.77108": "heat_128",
+              "0.77711": "heat_129",
+              "0.78313": "heat_130",
+              "0.78916": "heat_131",
+              "0.79518": "heat_132",
+              "0.8012": "heat_133",
+              "0.80723": "heat_134",
+              "0.81325": "heat_135",
+              "0.81928": "heat_136",
+              "0.8253": "heat_137",
+              "0.83133": "heat_138",
+              "0.83735": "heat_139",
+              "0.84337": "heat_140",
+              "0.8494": "heat_141",
+              "0.85542": "heat_142",
+              "0.86145": "heat_143",
+              "0.86747": "heat_144",
+              "0.87349": "heat_145",
+              "0.87952": "heat_146",
+              "0.88554": "heat_147",
+              "0.89157": "heat_148",
+              "0.89759": "heat_149",
+              "0.90361": "heat_150",
+              "0.90964": "heat_151",
+              "0.91566": "heat_152",
+              "0.92169": "heat_153",
+              "0.92771": "heat_154",
+              "0.93373": "heat_155",
+              "0.93976": "heat_156",
+              "0.94578": "heat_157",
+              "0.95181": "heat_158",
+              "0.95783": "heat_159",
+              "0.96386": "heat_160",
+              "0.96988": "heat_161",
+              "0.9759": "heat_162",
+              "0.98193": "heat_163",
+              "0.98795": "heat_164",
+              "0.99398": "heat_165",
+              "1": "heat_166"
+            }
+          },
+          "loop": true
+        },
+        {
+          "name": "bursts",
+          "mode": "override",
+          "bones": [
+            "own_000",
+            "own_001",
+            "own_002",
+            "own_003",
+            "own_004",
+            "own_005",
+            "own_006",
+            "own_007",
+            "own_008",
+            "own_009",
+            "own_010",
+            "own_011",
+            "own_012",
+            "own_013",
+            "own_014",
+            "own_015",
+            "own_016",
+            "own_017",
+            "own_018",
+            "own_019",
+            "own_020",
+            "own_021",
+            "own_022",
+            "own_023",
+            "own_024",
+            "own_025",
+            "own_026",
+            "own_027",
+            "own_028",
+            "own_029",
+            "own_030",
+            "own_031",
+            "own_032",
+            "own_033",
+            "own_034",
+            "own_035",
+            "own_036",
+            "own_037",
+            "own_038",
+            "own_039",
+            "own_040",
+            "own_041",
+            "own_042",
+            "own_043",
+            "own_044",
+            "own_045",
+            "own_046",
+            "own_047",
+            "own_048",
+            "own_049",
+            "own_050",
+            "own_051",
+            "own_052",
+            "own_053",
+            "own_054",
+            "own_055",
+            "own_056",
+            "own_057",
+            "own_058",
+            "own_059",
+            "own_060",
+            "own_061",
+            "own_062",
+            "own_063",
+            "own_064",
+            "own_065",
+            "own_066",
+            "own_067",
+            "own_068",
+            "own_069",
+            "own_070",
+            "own_071",
+            "own_072",
+            "own_073",
+            "own_074",
+            "own_075",
+            "own_076",
+            "own_077",
+            "own_078",
+            "own_079",
+            "own_080",
+            "own_081",
+            "own_082",
+            "own_083",
+            "own_084",
+            "own_085",
+            "own_086",
+            "own_087",
+            "own_088",
+            "own_089",
+            "own_090",
+            "own_091",
+            "own_092",
+            "own_093",
+            "own_094",
+            "own_095",
+            "own_096",
+            "own_097",
+            "own_098",
+            "own_099",
+            "own_100",
+            "own_101",
+            "own_102",
+            "own_103",
+            "own_104",
+            "own_105",
+            "own_106",
+            "own_107",
+            "own_108",
+            "own_109",
+            "own_110",
+            "own_111",
+            "own_112",
+            "own_113",
+            "own_114",
+            "own_115",
+            "own_116",
+            "own_117",
+            "own_118",
+            "own_119",
+            "own_120",
+            "own_121",
+            "own_122",
+            "own_123",
+            "own_124",
+            "own_125",
+            "own_126",
+            "own_127",
+            "own_128",
+            "own_129",
+            "own_130",
+            "own_131",
+            "own_132",
+            "own_133",
+            "own_134",
+            "own_135",
+            "own_136",
+            "own_137",
+            "own_138",
+            "own_139",
+            "own_140",
+            "own_141",
+            "own_142",
+            "own_143",
+            "own_144",
+            "own_145",
+            "own_146",
+            "own_147",
+            "own_148",
+            "own_149",
+            "own_150",
+            "own_151",
+            "own_152",
+            "own_153",
+            "own_154",
+            "own_155",
+            "own_156",
+            "own_157",
+            "own_158",
+            "own_159",
+            "own_160",
+            "own_161",
+            "own_162",
+            "own_163",
+            "own_164",
+            "own_165",
+            "own_bolt"
+          ],
+          "states": {
+            "chain_melts": {
+              "blend": {
+                "input": "harpoonTilt",
+                "circular": false,
+                "smoothing": -1,
+                "clips": {
+                  "-15": "melts_-15",
+                  "0": "melts_0",
+                  "15": "melts_15",
+                  "30": "melts_30",
+                  "45": "melts_45",
+                  "60": "melts_60",
+                  "75": "melts_75",
+                  "90": "melts_90"
+                }
+              },
+              "loop": false
+            },
+            "chain_tears": {
+              "blend": {
+                "input": "harpoonTilt",
+                "circular": false,
+                "smoothing": -1,
+                "clips": {
+                  "-15": "tears_-15",
+                  "0": "tears_0",
+                  "15": "tears_15",
+                  "30": "tears_30",
+                  "45": "tears_45",
+                  "60": "tears_60",
+                  "75": "tears_75",
+                  "90": "tears_90"
+                }
+              },
+              "loop": false
+            },
+            "chain_bursts": {
+              "blend": {
+                "input": "harpoonTilt",
+                "circular": false,
+                "smoothing": -1,
+                "clips": {
+                  "-15": "torn_-15",
+                  "0": "torn_0",
+                  "15": "torn_15",
+                  "30": "torn_30",
+                  "45": "torn_45",
+                  "60": "torn_60",
+                  "75": "torn_75",
+                  "90": "torn_90"
+                }
+              },
+              "loop": false
+            }
+          }
+        },
+        {
+          "name": "hides",
+          "mode": "override",
+          "bones": [
+            "tilt"
+          ],
+          "states": {
+            "chain_waits": {
+              "clip": "hidden",
+              "loop": true
+            }
+          }
+        }
+      ]
+    }
+  }
+}

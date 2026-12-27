@@ -1,0 +1,104 @@
+// The one table of the music: every time, every loudness. Nothing in the code has to change with it (src/Music/Score.cs reads it, TuneMindTests check it).
+// Times are seconds, loudness is 0 to 1 (1: as loud as the file is), distances are meters.
+{
+  "times": {
+    "crosses": 0.3,        // a new piece begins on a bar: so long the old one goes out under it
+    "cuts": 0.15,          // and where it is cut in at once; "joins" below says it for two pieces of their own
+    "ends": 3,             // nothing is left to play: the fight is over, or they are far away
+    "stops": 0.4,          // switched off, or the world is left
+    "silence": 5,          // so long without a word of the server, and it is over
+    "late": 2,             // a piece that doesn't loop only begins if what it is for is no older
+    "seam": 0.5,           // what a loop has after its last bar, going out under its own beginning
+    "diveLeast": 6,        // with less than this left until her blow the piece before it isn't begun any more
+    "ringsOut": 8,         // a piece that doesn't loop may ring on for so long after its bars
+    "warms": 0.35,         // each file is begun once, unheard, for so long, so that it is in memory when its first beat is due
+    "warmsAgain": 600,     // and again after so long
+    "unheard": 0.001       // as loud as that is a layer that isn't to be heard: 0 might make the game drop it, and it would lose its place
+  },
+  "reach": { "near": 120, "far": 150, "call": 30 },   // from the bait: whoever comes nearer hears it, whoever goes farther doesn't any more; "call": from a pegasus that begins to trust them
+  // A piece is bars x bar seconds long. "layers": files <name>-beat, <name>-metal, <name>-grand, all begun together; without these files <name> alone plays. art/sound/music.py brings the files in and checks
+  // that each is as long as it says here.
+  // "gain": the whole piece. "hit": its great blow. "with": begun unheard together with the others of the same name.
+  "pieces": {
+    "lure":      { "with": "fight", "bar": 2, "bars": 16, "loops": true, "gain": 0.57, "layers": ["beat", "grand"] },
+    "ground1":   { "with": "fight", "bar": 2, "bars": 32, "loops": true, "gain": 0.8, "layers": ["beat", "metal", "grand"] },
+    "air":       { "with": "fight", "bar": 2, "bars": 24, "loops": true, "gain": 0.67, "layers": ["beat", "metal", "grand"] },
+    "ground2":   { "with": "fight", "bar": 2, "bars": 32, "loops": true, "gain": 0.8, "layers": ["beat", "metal", "grand"] },
+    "rage":      { "with": "fight", "bar": 2, "bars": 7, "gain": 0.8 },
+    "dive":      { "with": "fight", "bar": 2, "bars": 6, "gain": 0.9 },
+    "finale":    { "with": "fight", "bar": 2, "bars": 28, "loops": true, "gain": 0.9, "layers": ["beat", "metal", "grand"] },
+    "held":      { "with": "fight", "bar": 2, "bars": 6, "loops": true, "gain": 0.71, "layers": ["beat", "grand"] },
+    "win":       { "with": "fight", "bar": 2, "bars": 8, "gain": 0.64, "hit": 4.43 },
+    "winshort":  { "with": "fight", "bar": 2, "bars": 6, "gain": 0.64, "hit": 0 },
+    "lost":      { "with": "fight", "bar": 2, "bars": 4, "gain": 0.57 },
+    "ride":      { "with": "ride", "bar": 2, "bars": 32, "loops": true, "gain": 0.71, "layers": ["beat", "metal", "grand"] },
+    "tamed":     { "with": "ride", "bar": 2, "bars": 6, "gain": 0.64 },
+    "sky_call":  { "with": "sky", "bar": 2.5, "bars": 16, "loops": true, "gain": 0.4 },
+    "sky_ride":  { "with": "sky", "bar": 2.5, "bars": 32, "loops": true, "gain": 0.64, "layers": ["beat", "grand"] },
+    "sky_won":   { "with": "sky", "bar": 2.5, "bars": 7, "gain": 0.64 },
+    "sky_lost":  { "with": "sky", "bar": 2.5, "bars": 3, "gain": 0.57 }
+  },
+  // What plays when. "cuts": at once, a blow hides the seam; without it on the next bar. "before": this one ends on her blow. "after": where that piece has had its hit already, it plays on.
+  // Without "plays" what loops goes out, and what doesn't rings out.
+  "stages": {
+    "None":     {},
+    "Lure":     { "plays": "lure" },                                        // she circles, falls on the bait, eats and listens
+    "Ground":   { "plays": "ground1" },                                     // from the net on, until she has been up once or half of her health is gone
+    "Air":      { "plays": "air" },
+    "Again":    { "plays": "ground2" },                                     // on the ground after that
+    "Rage":     { "plays": "rage", "cuts": true, "before": "dive" },        // she charges herself up on the ground, 26 to 12 s before her blow: her first heartbeat is its first sample, and it ends as she springs
+    "Red":      { "plays": "air", "before": "dive" },                       // she has sprung for her dive
+    "Finale":   { "plays": "finale", "cuts": true },                        // from her blow on, or as she lands without one
+    "Held":     { "plays": "held" },                                        // beaten: finish her or climb on
+    "Finish":   { "plays": "win", "cuts": true },                           // the scene in which somebody finishes her begins
+    "Killed":   { "plays": "winshort", "cuts": true, "after": "win" },
+    "Leaves":   { "plays": "lost", "cuts": true },
+    "Ride":     { "plays": "ride", "cuts": true },                          // the rider alone, from the lift-off on
+    "Tamed":    { "plays": "tamed", "cuts": true },
+    "Thrown":   {},
+    "SkyCall":  { "plays": "sky_call" },                                    // a pegasus on the ground begins to trust them
+    "SkyRide":  { "plays": "sky_ride", "cuts": true },
+    "SkyWon":   { "plays": "sky_won", "cuts": true },
+    "SkyLost":  { "plays": "sky_lost", "cuts": true }
+  },
+  // So long the first one goes out where these two meet; 0: it is cut off. All others: "crosses" and "cuts" above.
+  "joins": [
+    { "from": "ground1", "to": "air", "fade": 0.15 },
+    { "from": "air", "to": "ground2", "fade": 0.15 },
+    { "from": "air", "to": "dive", "fade": 0.15 },
+    { "from": "air", "to": "rage", "fade": 0.6 },                           // its choir dies away under her fall
+    { "from": "ground2", "to": "rage", "fade": 0.6 },                       // they have shot her down, and she charges herself up where she lay
+    { "from": "rage", "to": "dive", "fade": 0 },                            // its last 0.22 s are silent: she holds her breath
+    { "from": "dive", "to": "finale", "fade": 0 },                          // the last beat of the dive is silent, and the first of the finale is her blow
+    { "from": "air", "to": "finale", "fade": 0.15 },
+    { "from": "finale", "to": "held", "fade": 0.4 },
+    { "from": "held", "to": "win", "fade": 0.25 },
+    { "from": "sky_call", "to": "sky_ride", "fade": 0.25 },
+    { "from": "sky_ride", "to": "sky_won", "fade": 0.15 }
+  ],
+  // How loud each layer is. Every row that fits counts, from the top down: a later one says it anew for the layers it names, and leaves the others.
+  // It fits when all it asks for is so: "health": of her health there is no more than that; "anger": she has got angrier so often (1 to 3); "right": so many right answers;
+  // "calm": she stalks somebody, or nobody is near her; "strips": she burns a strip or beats against a chain; "breath": two chains hold her before they tear her down; "breaks": a break of the ride; "down": this player is dead or down.
+  // "full": a piece without layers. "by": everything times that. "fade": how long it takes to get there.
+  "mix": [
+    { "plays": ["ground1"], "beat": 0.85, "metal": 0.7, "grand": 0, "fade": 2 },
+    { "plays": ["ground1"], "health": 0.92, "grand": 0.4, "fade": 4 },
+    { "plays": ["ground1"], "health": 0.84, "grand": 0.75, "fade": 4 },
+    { "plays": ["ground2"], "beat": 0.9, "metal": 0.85, "grand": 0.85, "fade": 2 },
+    { "plays": ["ground1", "ground2"], "anger": 1, "beat": 0.92, "metal": 0.88, "fade": 2 },
+    { "plays": ["ground1", "ground2"], "anger": 2, "beat": 0.96, "metal": 0.94, "grand": 0.92, "fade": 2 },
+    { "plays": ["ground1", "ground2"], "anger": 3, "beat": 1, "metal": 1, "grand": 1, "fade": 2 },
+    { "plays": ["ground1", "ground2"], "calm": true, "beat": 0.25, "fade": 1.2 },
+    { "plays": ["air"], "beat": 0, "fade": 1.2 },
+    { "plays": ["air"], "strips": true, "beat": 1, "fade": 0.3 },
+    { "plays": ["air"], "breath": true, "by": 0.2, "fade": 0.12 },          // it is back with the winches
+    { "plays": ["held"], "beat": 0.35, "grand": 1, "fade": 1 },
+    { "plays": ["ride"], "breaks": true, "by": 0.5, "fade": 0.6 },
+    { "plays": ["sky_ride"], "beat": 0, "fade": 1.5 },
+    { "plays": ["sky_ride"], "right": 1, "beat": 0.4, "fade": 1.5 },
+    { "plays": ["sky_ride"], "right": 2, "beat": 0.6, "fade": 1.5 },
+    { "plays": ["sky_ride"], "right": 3, "beat": 0.8, "fade": 1.5 },
+    { "plays": ["sky_ride"], "right": 4, "beat": 1, "fade": 1.5 },
+    { "down": true, "beat": 0, "metal": 0, "grand": 0.45, "full": 0.4, "fade": 1 }
+  ]
+}

@@ -1,0 +1,51 @@
+// What the thief's game of a wild fox needs that the game doesn't have, made by art/fox/wire.py: change it there. A thing from the game's building menu with a model of its own, that nobody bumps into and that
+// needs no ground right under it (src/Wild/Thief). They stand there as long as the fox is at its den. Never change a guid.
+{
+  "format": 1,
+  "templates": {
+    "add": [
+      {
+        "guid": "d357453c-6216-5272-a01a-c0392b4073b8",
+        "name": "kiln-warhorse.fox-thicket",
+        "base": "item:Prop_Decoration_T6_Fence_Bamboo_01",
+        "removeComponents": [
+          "AttachToSurface",
+          "AttachToSurfaceIsSleeping",
+          "StaticCollider",
+          "StaticClientCollider"
+        ],
+        "fields": {
+          "ModelResource.model": "5137bad8-012f-5a62-a922-a0b510994e8d"
+        }
+      },
+      {
+        "guid": "30a117d4-282e-56a6-b450-30c4bde1e1c9",
+        "name": "kiln-warhorse.fox-drift",
+        "base": "item:Prop_Decoration_T6_Fence_Bamboo_01",
+        "removeComponents": [
+          "AttachToSurface",
+          "AttachToSurfaceIsSleeping",
+          "StaticCollider",
+          "StaticClientCollider"
+        ],
+        "fields": {
+          "ModelResource.model": "e0883777-8a74-55bb-b575-cafd236060b5"
+        }
+      },
+      {
+        "guid": "23a628e3-a422-57e0-8ab8-d64bbb523652",
+        "name": "kiln-warhorse.fox-boot",
+        "base": "item:Prop_Decoration_T6_Fence_Bamboo_01",
+        "removeComponents": [
+          "AttachToSurface",
+          "AttachToSurfaceIsSleeping",
+          "StaticCollider",
+          "StaticClientCollider"
+        ],
+        "fields": {
+          "ModelResource.model": "303be83e-7b8c-5098-8613-0dd536bef745"
+        }
+      }
+    ]
+  }
+}

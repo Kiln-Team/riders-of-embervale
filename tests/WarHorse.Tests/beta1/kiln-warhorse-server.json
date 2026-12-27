@@ -1,0 +1,80 @@
+// kiln-warhorse-server: server config of mod "kiln-warhorse", written by Kiln from the mod's schema.
+// Edit and save while the server runs: Kiln reloads it. Entries marked "Requires a restart" apply after the
+// mod reloads. Values outside a range are clamped; keys the mod does not know are kept.
+{
+  "riding": {
+    // Other players can ride your horse too.
+    // Default: false | Synced to clients
+    "friendsMayRide": true,
+
+    // While you ride, hits land on the horse first.
+    // Default: true | Synced to clients
+    "horseTakesYourHits": false,
+
+    // Galloping takes a horse's breath. When it has none left it drops to a canter until enough of it is back. Off: it can gallop for as long as you like, and there is no stamina bar.
+    // Default: true | Synced to clients
+    "horsesGetTired": false,
+
+    // How long a rested horse can gallop.
+    // Default: 25 | Range: 5 .. 120 | Synced to clients
+    "gallopTime": 40,
+
+    // How long an exhausted horse needs until it is rested again, standing or at a walk. At a canter it takes twice as long.
+    // Default: 12 | Range: 3 .. 60 | Synced to clients
+    "timeToRecover": 20
+  },
+
+  "fighting": {
+    // A horse nobody rides attacks what hurts you or what you hit.
+    // Default: true | Synced to clients
+    "horseDefendsYou": false,
+
+    // How hard a horse hits when it tramples, rears or kicks: 1 is normal, 2 is twice as hard, 0 is no damage.
+    // Default: 1 | Range: 0 .. 5 | Synced to clients
+    "horseDamage": 2.5
+  },
+
+  "health": {
+    // How much a horse can take: 1 is normal, at 2 each hit costs it half as much. The health you see stays the same.
+    // Default: 1 | Range: 0.25 .. 5 | Synced to clients
+    "horseToughness": 1.75,
+
+    // How much of its health a horse gets back each minute out of a fight.
+    // Default: 10 | Range: 0 .. 100 | Synced to clients
+    "healingPerMinute": 25,
+
+    // How long you stand beside a fallen horse to help it up.
+    // Default: 4 | Range: 1 .. 30 | Synced to clients
+    "helpUpTime": 7,
+
+    // How much health the horse has after you helped it up.
+    // Default: 40 | Range: 10 .. 100 | Synced to clients
+    "healthAfterHelp": 55,
+
+    // How long a fallen horse rests before your horn can bring it back.
+    // Default: 5 | Range: 0 .. 60 | Synced to clients
+    "restTime": 12,
+
+    // How much health a horse has when it comes back after resting.
+    // Default: 30 | Range: 10 .. 100 | Synced to clients
+    "healthAfterRest": 45
+  },
+
+  "horn": {
+    // How long the horn needs between two calls.
+    // Default: 3 | Range: 0 .. 60 | Synced to clients
+    "waitBetweenCalls": 9
+  },
+
+  "sound": {
+    // How loud the War Horn, the horse's calls, the saddle and the horse's blows are for everyone. Hoofbeats stay as they are: each player's own volume sliders turn them down.
+    // Default: 100 | Range: 0 .. 100 | Synced to clients
+    "horseCallsAndHornVolume": 35
+  },
+
+  "effects": {
+    // How much fire, sparks and dirt everyone sees when the horse comes, goes, falls, gets up or hits something: all of it, half, or none. The dust under its hooves and its breath always stay.
+    // Default: "Full" | One of: Full, Reduced, Off | Synced to clients
+    "horseEffects": "Reduced"
+  }
+}
