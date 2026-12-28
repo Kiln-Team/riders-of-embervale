@@ -118,7 +118,7 @@ For its fire, hold the right mouse button, then left click.
 
 ## Install
 
-**[Get the mod on Nexus Mods](https://www.nexusmods.com/enshrouded/mods/580)**
+**[Get the mod on Nexus Mods](https://www.nexusmods.com/enshrouded/mods/580)** or **[here on GitHub](https://github.com/Kiln-Team/riders-of-embervale/releases)**. It is the same mod. The file on GitHub is the `.kiln` itself, so there is nothing to unzip.
 
 It needs **Kiln 0.2.0-dev.33.36** or newer, on the server and for every player who joins. [Kiln is here](https://frostdev.io/kiln). Take 33.39 or newer if you can: it takes the download without unzipping, prepares the mod faster and needs far less memory. The mod speaks English, French and German. Only the settings are in English.
 
@@ -135,7 +135,7 @@ Friends who join you do the same.
 <br>
 
 1. Stop the server and back up its world.
-2. Unzip the download. Put the `.kiln` file from inside it into the server's `kiln/mods/` folder, by hand or with the launcher's server pages.
+2. Unzip the download from Nexus. Put the `.kiln` file into the server's `kiln/mods/` folder, by hand or with the launcher's server pages.
 3. Prepare the mod's files once. The `kiln` program is in the `sdk` folder of a Kiln release and needs Python 3.10 or newer. While it runs, it takes about 2 GB of free memory with Kiln 33.37 or newer, about 6 GB with 33.36. On Windows, set `KILN_PYTHON` to your `python.exe`:
 
    ```
@@ -216,7 +216,7 @@ Every other recording is listed in [CREDITS.md](CREDITS.md).
 
 ## This repository
 
-You don't need anything from here to play: [the mod is on Nexus](https://www.nexusmods.com/enshrouded/mods/580). This is what it is made of, as it was when each
+You don't need anything from here to play: [the mod is on Nexus](https://www.nexusmods.com/enshrouded/mods/580) and under [Releases](https://github.com/Kiln-Team/riders-of-embervale/releases). This is what it is made of, as it was when each
 version came out. Found a fault? Write in the mod's posts on Nexus, or open an issue here.
 
 | Folder | What's in it |
