@@ -101,8 +101,18 @@ internal sealed class WildRide(ISaddleHost host, HorseBody horse, EntityId playe
         }
         if (_seat.Status is RideStatus.Ended or RideStatus.Refused)
         {
-            if (_once) Again();
-            else Close();
+            if (_once)
+            {
+                Again();
+                return;
+            }
+            // It took them, and gave up before they sat on it.
+            if (!_begun && SaddlePolicy.Ended(_seat.Reason) is not null)
+            {
+                host.Info(SaddlePolicy.NoSeat(Player, Horse.Horse, $"the seat gave up before they sat, {_seat.Reason}"));
+                Refused = SaddlePolicy.Refused(_seat.Reason);
+            }
+            Close();
             return;
         }
         if (_run is not { Rides: true }) host.HoldStill(Horse.Horse);
@@ -191,6 +201,7 @@ internal sealed class WildRide(ISaddleHost host, HorseBody horse, EntityId playe
             if (ready == Probe.Later) return;
             if (ready == Probe.No)
             {
+                host.Info(SaddlePolicy.NoSeat(Player, Horse.Horse, "it floats in water or tar"));
                 Refused = StableReply.No("ride/not-now");
                 Close();
                 return;
@@ -207,7 +218,7 @@ internal sealed class WildRide(ISaddleHost host, HorseBody horse, EntityId playe
         _request.Done();
         if (_seat.Status is not (RideStatus.Boarding or RideStatus.Active))
         {
-            Refused = SaddlePolicy.Refused(_seat.Reason);
+            Refused = _request.Refused(_seat.Reason);
             Close();
             return;
         }

@@ -79,7 +79,7 @@ internal sealed partial class HorseKeeper
     private static Mount? NotAHorseIn(StableRecord stable)
     {
         foreach (var one in stable.Horses)
-            if (Mounts.Of(one.Coat) is { Words.Plain: false } other) return other;
+            if (Mounts.Of(one.Coat) is { Words.AsTheHorse: false } other) return other;
         return null;
     }
 

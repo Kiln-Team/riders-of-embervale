@@ -474,11 +474,20 @@ internal sealed partial class FakeOwn : IOwnDragonsHost
     {
         Asked++;
         if (SeatTakes is not { } takes) return null;
+        if (!Refused)
+            foreach (var (existing, seat) in _seats)
+                if (seat.Dragon == dragon && seat.Rider == rider && seat.Status is RideStatus.Boarding or RideStatus.Active)
+                {
+                    Trace.Add("board");
+                    return Inspect(existing);
+                }
         RideSessionId id = new(1, dragon, 1, (ulong)++_ids);
         _seats[id] = (dragon, rider, Clock + takes, Refused ? RideStatus.Refused : RideStatus.Boarding, Refused ? RideReason.SeatBusy : RideReason.None);
         Trace.Add("board");
         return Inspect(id);
     }
+
+    internal bool HasActiveSeat => _seats.Values.Any(s => s.Status is RideStatus.Boarding or RideStatus.Active);
 
     internal EntityId? SittingInstead;
     internal bool CheckRadius;
@@ -509,7 +518,11 @@ internal sealed partial class FakeOwn : IOwnDragonsHost
             if (Stays-- > 0) return;
             Down = (AnnAt = Off(SaddleRoom.InWorld(Her(dragon), at)), ClimbWay.Yaw(Bodies[dragon].Attitude) + looks);
         }
-        else Trace.Add("let go");
+        else
+        {
+            Trace.Add("let go");
+            if (Stays-- > 0) return;
+        }
         _seats[ride] = _seats[ride] with { Status = RideStatus.Ended, Reason = RideReason.Voluntary };
     }
 

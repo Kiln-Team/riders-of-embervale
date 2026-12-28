@@ -21,7 +21,8 @@ public sealed class DragonRidesTests
         internal StableReply? Why, NoCall;
         internal WorldPosition? At = FakeDragonRide.Middle;
         internal double? ReadyAfter = 0.2, ThereAfter = 3;
-        internal bool Seats = true, Leaves, Breaks;
+        internal bool Seats = true, Leaves, Breaks, EndsOnLetGo;
+        internal int Stays, LetGos;
         internal double Clock, CalledAt = double.NaN;
         internal RideTaste Taste;
         private double _asked = double.NaN;
@@ -93,12 +94,15 @@ public sealed class DragonRidesTests
             Steed.Tell(rider, view);
         }
 
+        public bool Keeps(EntityId rider, in DragonHandover her) => Steed.Keeps(rider, her);
         public RideSnapshot? Board(EntityId dragon, EntityId rider) => Seats ? Steed.Board(dragon, rider) : null;
         public RideSnapshot Inspect(RideSessionId ride) => Steed.Inspect(ride);
         public void LetGo(RideSessionId ride)
         {
             if (Breaks) throw new NotSupportedException("a mistake of ours");
+            LetGos++;
             Steed.LetGo(ride);
+            if (EndsOnLetGo && Stays-- <= 0) Steed.Seat = RideStatus.Ended;
         }
 
         public PlayerInputSample Keys(EntityId rider) => Steed.Keys(rider);
@@ -347,6 +351,42 @@ public sealed class DragonRidesTests
         Assert.Equal((false, false), (game.Rides.Carries(Ann), game.Rides.Busy));
         Assert.Equal("call begins cleared ended None", string.Join(' ', game.Trace));
         Assert.Null(game.Rides.Stop());
+    }
+
+    /// <summary>When a ground climb breaks off and the game didn't move the player, a second LetGo ends the seat — and keeps trying until Kiln says it is over.</summary>
+    [Fact]
+    public void ADragonSeatThatStaysActiveIsLetGoUntilItEnds()
+    {
+        var game = new Game(ground: true) { EndsOnLetGo = true, Stays = 2 };
+        Assert.True(game.Rides.Climb(Ann, Dragon, () => new DragonMount(game.Steed, FakeDragonRide.Middle, game.Steed.Stands!)).Ok);
+        game.Run(3);
+        Assert.Equal(RideStatus.Active, game.Steed.Seat);
+        Assert.Equal("dragon-ride/stopped", game.Rides.Stop()?.Key);
+        Assert.Equal((1, RideStatus.Active), (game.LetGos, game.Steed.Seat));
+        game.Run(5);
+        Assert.Equal((3, RideStatus.Ended), (game.LetGos, game.Steed.Seat));
+    }
+
+    /// <summary>Remounting the same dragon can get the exact same seat back from Kiln, and a tamed handover keeps the seat: neither may be ended by a delayed retry.</summary>
+    [Fact]
+    public void RemountingOrKeepingADragonKeepsItsSeatOutOfRetries()
+    {
+        var remount = new Game(ground: true) { EndsOnLetGo = true, Stays = 1 };
+        Assert.True(remount.Rides.Climb(Ann, Dragon, () => new DragonMount(remount.Steed, FakeDragonRide.Middle, remount.Steed.Stands!)).Ok);
+        remount.Run(3);
+        Assert.Equal("dragon-ride/stopped", remount.Rides.Stop()?.Key);
+        Assert.Equal((1, RideStatus.Active), (remount.LetGos, remount.Steed.Seat));
+        Assert.True(remount.Rides.Climb(Ann, Dragon, () => new DragonMount(remount.Steed, FakeDragonRide.Middle, remount.Steed.Stands!)).Ok);
+        remount.Run(4);
+        Assert.Equal((1, true, RideStatus.Active), (remount.LetGos, remount.Rides.Carries(Ann), remount.Steed.Seat));
+
+        var kept = new Game { EndsOnLetGo = true };
+        kept.Steed.Keeper = _ => true;
+        Assert.True(kept.Rides.Begin(Ann, DragonRideRow.Air).Ok);
+        kept.Run(300);
+        Assert.Equal((0, RideStatus.Active, false), (kept.LetGos, kept.Steed.Seat, kept.Rides.Carries(Ann)));
+        kept.Run(4);
+        Assert.Equal((0, RideStatus.Active), (kept.LetGos, kept.Steed.Seat));
     }
 
     [Fact]

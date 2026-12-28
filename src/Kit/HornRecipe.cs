@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT
 // Who may make a War Horn. Its recipe (content/horn.json) asks for a knowledge of our own (quests/horn.json), and the game's crafting
-// menu lists it for those who have that. The first horse brings it, and the game then says "new recipe" as for any other. Whoever had a
-// horse before this rule gets it without a word, and so does everybody where the first call gives a horse. Nobody loses it again.
+// menu lists it for those who have that. The first mount brings it, a dragon as well as a horse, and the game then says "new recipe" as for
+// any other. Whoever had one before this rule gets it without a word, and so does everybody where the first call gives a horse. Nobody loses it again.
 using Kiln;
 
 namespace WarHorse;
@@ -11,8 +11,8 @@ internal interface IHornRecipeHost
 {
     IEnumerable<EntityId> Players { get; }
     bool HorsesMustBeTamed { get; }
-    /// <summary>Null while it can't be told.</summary>
-    bool? HasHorse(EntityId player);
+    /// <summary>A mount of any kind, a dragon too. Null while it can't be told.</summary>
+    bool? HasMount(EntityId player);
     /// <summary>Null while it can't be told.</summary>
     bool? Knows(EntityId player);
     /// <param name="announce">The game tells the player of a new recipe.</param>
@@ -25,7 +25,7 @@ internal sealed class HornRecipe(IHornRecipeHost host)
     internal const string Knowledge = "war-horn";
     private const double LookEvery = 1;
 
-    /// <summary>Seen here without a horse: one they have later is their first.</summary>
+    /// <summary>Seen here without a mount: one they have later is their first.</summary>
     private readonly HashSet<EntityId> _without = [];
     private double _since = LookEvery;
 
@@ -41,9 +41,9 @@ internal sealed class HornRecipe(IHornRecipeHost host)
     private void Look(EntityId player)
     {
         if (host.Knows(player) is not false) return;
-        if (host.HorsesMustBeTamed && host.HasHorse(player) is not true)
+        if (host.HorsesMustBeTamed && host.HasMount(player) is not true)
         {
-            if (host.HasHorse(player) is false) _without.Add(player);
+            if (host.HasMount(player) is false) _without.Add(player);
             return;
         }
         host.Teach(player, announce: _without.Contains(player));
@@ -52,13 +52,19 @@ internal sealed class HornRecipe(IHornRecipeHost host)
 
 internal sealed class LiveHornRecipe(Logger log) : IHornRecipeHost
 {
+    /// <summary>Whether they have a dragon, null while it can't be told. Not set: nobody can have one here.</summary>
+    internal Func<EntityId, bool?>? HasDragon { get; set; }
+
     private readonly OwnKnowledge _knowledge = new(HornRecipe.Knowledge, "a War Horn", "Horses come and go without one too: F10 or /horse.", log);
 
     public IEnumerable<EntityId> Players => OwnKnowledge.Players;
     public bool HorsesMustBeTamed => Settings.Rules.HorsesMustBeTamed;
-    public bool? HasHorse(EntityId player) => Stable.HasHorse(player);
+    public bool? HasMount(EntityId player) => Either(Stable.HasHorse(player), HasDragon is { } dragon ? dragon(player) : false);
     public bool? Knows(EntityId player) => _knowledge.Knows(player);
     public void Teach(EntityId player, bool announce) => _knowledge.Teach(player, announce);
+
+    /// <summary>One is enough. No only where both are known to be a no.</summary>
+    internal static bool? Either(bool? horse, bool? dragon) => horse | dragon;
 }
 
 /// <summary>A knowledge of the mod's own (quests/*.json) that a recipe asks for.</summary>

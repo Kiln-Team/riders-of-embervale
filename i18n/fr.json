@@ -215,6 +215,10 @@
     "en": "Riding does not work on this server right now.",
     "text": "Impossible de monter à cheval sur ce serveur pour le moment."
   },
+  "ride/start-again": {
+    "en": "Riding couldn't start here. The game, or the server you play on, has to be started again.",
+    "text": "L'équitation n'a pas pu démarrer ici. Il faut relancer le jeu, ou le serveur sur lequel vous jouez."
+  },
   "ride/slipped": {
     "en": "You slid out of the saddle.",
     "text": "Vous avez glissé de la selle."
@@ -222,6 +226,22 @@
   "ride/taken": {
     "en": "Someone is already in the saddle.",
     "text": "Quelqu'un est déjà en selle."
+  },
+  "ride/other-ride": {
+    "en": "Your previous ride hasn't ended yet.",
+    "text": "Votre chevauchée précédente n'est pas encore terminée."
+  },
+  "ride/no-input": {
+    "en": "The server can't read your movement controls.",
+    "text": "Le serveur ne peut pas lire vos commandes de déplacement."
+  },
+  "ride/unconfirmed": {
+    "en": "The server couldn't identify you or the mount. Try again. If it stays like this, leave the world and come back.",
+    "text": "Le serveur n'a pas pu identifier votre personnage ou la monture. Réessayez. Si cela continue, quittez le monde et revenez."
+  },
+  "ride/no-control": {
+    "en": "The server can't take control of this mount.",
+    "text": "Le serveur ne peut pas prendre le contrôle de cette monture."
   },
   "ride/down": {
     "en": "You are off your horse.",
@@ -460,8 +480,8 @@
     "text": "{0} a sombré dans le goudron. Vous pouvez rappeler votre monture."
   },
   "horse/first": {
-    "en": "Your war horse comes to you. Blow the War Horn to open your stable and call it again.",
-    "text": "Votre destrier vient à vous. Sonnez du cor de guerre pour ouvrir votre écurie et le rappeler."
+    "en": "Your war horse comes to you. To call it again, open your stable: press F10, type /horse, or blow a War Horn, which the Hunter can make.",
+    "text": "Votre destrier vient à vous. Pour le rappeler, ouvrez votre écurie : appuyez sur F10, tapez /horse ou sonnez d'un cor de guerre, que la Chasseresse peut vous fabriquer."
   },
   "horse/follows": {
     "en": "{0} follows you.",
@@ -504,8 +524,8 @@
     "text": "{0} n'a pas la place de se relever ici. Renvoyez-le à l'écurie, puis relevez-le dans un endroit dégagé."
   },
   "horse/none": {
-    "en": "You have no war horse yet. Blow the War Horn to open your stable, and call one there.",
-    "text": "Vous n'avez pas encore de destrier. Sonnez du cor de guerre pour ouvrir votre écurie, et appelez-en un."
+    "en": "You have no war horse yet. Press F10 or type /horse to open your stable, and call one there.",
+    "text": "Vous n'avez pas encore de destrier. Appuyez sur F10 ou tapez /horse pour ouvrir votre écurie, et appelez-en un."
   },
   "horse/in-the-wild": {
     "en": "You have no mount yet. Mounts live in the wild: find one and win its trust.",
@@ -632,8 +652,8 @@
     "text": "Ce cheval est maintenant à vous."
   },
   "stable/tamed-first": {
-    "en": "This horse is yours now. The Hunter can make you a War Horn. Blow it anywhere to open your stable and call your horse.",
-    "text": "Ce cheval est maintenant à vous. La Chasseresse peut vous fabriquer un cor de guerre. Sonnez-en n'importe où pour ouvrir votre écurie et appeler votre cheval."
+    "en": "This horse is yours now. To call it, open your stable: press F10, type /horse, or blow a War Horn, which the Hunter can make.",
+    "text": "Ce cheval est maintenant à vous. Pour l'appeler, ouvrez votre écurie : appuyez sur F10, tapez /horse ou sonnez d'un cor de guerre, que la Chasseresse peut vous fabriquer."
   },
   "stable/title": {
     "en": "Stable",
@@ -1976,8 +1996,8 @@
     "text": "Vous avez déjà un dragon. Vous pouvez combattre celui-ci, mais pas l'apprivoiser."
   },
   "own-dragon/yours": {
-    "en": "It is yours now! It flies where you look. Hold your Block button to aim and gather its fire, and hold Attack as well to breathe it. Blow the War Horn to open your stable and call it.",
-    "text": "Il est à vous maintenant ! Il vole là où vous regardez. Maintenez votre touche de parade pour viser et accumuler son feu, et maintenez aussi la touche d'attaque pour le cracher. Sonnez du cor de guerre pour ouvrir votre écurie et l'appeler."
+    "en": "It is yours now! It flies where you look. Hold your Block button to aim and gather its fire, and hold Attack as well to breathe it. To call it, open your stable: press F10, type /horse, or blow a War Horn, which the Hunter can make.",
+    "text": "Il est à vous maintenant ! Il vole là où vous regardez. Maintenez votre touche de parade pour viser et accumuler son feu, et maintenez aussi la touche d'attaque pour le cracher. Pour l'appeler, ouvrez votre écurie : appuyez sur F10, tapez /horse ou sonnez d'un cor de guerre, que la Chasseresse peut vous fabriquer."
   },
   "own-dragon/comes": {
     "en": "Your dragon is coming. In a moment you sit on its back, high up. Get ready!",
@@ -2427,6 +2447,10 @@
     "en": "It threw you off, and the fight goes on. Wait until its sting is stuck again.",
     "text": "Il vous a jeté à terre et le combat continue. Attendez que son dard soit de nouveau planté."
   },
+  "pegasus:wild/horse": {
+    "en": "Wild pegasus",
+    "text": "Pégase sauvage"
+  },
   "any:wild/horse": {
     "en": "Wild mount",
     "text": "Monture sauvage"
@@ -2436,8 +2460,8 @@
     "text": "Votre monture est encore occupée. Réessayez dans un instant."
   },
   "any:horse/first": {
-    "en": "Your mount comes to you. Blow the War Horn to open your stable and call it again.",
-    "text": "Votre monture vient à vous. Sonnez du cor de guerre pour ouvrir votre écurie et la rappeler."
+    "en": "Your mount comes to you. To call it again, open your stable: press F10, type /horse, or blow a War Horn, which the Hunter can make.",
+    "text": "Votre monture vient à vous. Pour la rappeler, ouvrez votre écurie : appuyez sur F10, tapez /horse ou sonnez d'un cor de guerre, que la Chasseresse peut vous fabriquer."
   },
   "any:horse/fallen-first": {
     "en": "{0} has fallen. Help it up first.",
@@ -2466,6 +2490,10 @@
   "any:horse/no-room-to-rise": {
     "en": "{0} has no room to stand up here. Send it home, then help it up on open ground.",
     "text": "{0} n'a pas la place de se relever ici. Il faut d'abord un retour à l'écurie, puis de l'aide dans un endroit dégagé."
+  },
+  "pegasus:horse/kind": {
+    "en": "Pegasus",
+    "text": "Pégase"
   },
   "any:horse/kind": {
     "en": "Mount",
@@ -2504,8 +2532,8 @@
     "text": "Cette monture est maintenant à vous."
   },
   "any:stable/tamed-first": {
-    "en": "This mount is yours now. The Hunter can make you a War Horn. Blow it anywhere to open your stable and call your mount.",
-    "text": "Cette monture est maintenant à vous. La Chasseresse peut vous fabriquer un cor de guerre. Sonnez-en n'importe où pour ouvrir votre écurie et appeler votre monture."
+    "en": "This mount is yours now. To call it, open your stable: press F10, type /horse, or blow a War Horn, which the Hunter can make.",
+    "text": "Cette monture est maintenant à vous. Pour l'appeler, ouvrez votre écurie : appuyez sur F10, tapez /horse ou sonnez d'un cor de guerre, que la Chasseresse peut vous fabriquer."
   },
   "any:stable/count": {
     "en": "{0} of {1} mounts",

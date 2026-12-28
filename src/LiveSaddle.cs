@@ -27,6 +27,8 @@ internal sealed class LiveSaddle(Mod mod, LiveWorld world, Logger log) : ISaddle
         return why.Length == 0;
     }
 
+    public string? MissingForSeats() => SeatParts.Missing(Capabilities.Get);
+
     public AttachmentEntity? CaptureEndpoint(EntityId id)
     {
         if (!Capabilities.Is("identity.entities")) return null;
@@ -116,6 +118,9 @@ internal sealed class LiveSaddle(Mod mod, LiveWorld world, Logger log) : ISaddle
 
     public IPlayerInputReader? CaptureInput(EntityId rider) =>
         PlayerStates.InputSessionOf(rider) is { } session ? new Reader(session) : null;
+
+    public bool CanReadMovement(EntityId rider) =>
+        (PlayerStates.InputFields & PlayerInputFields.Move) != 0 && PlayerStates.InputSessionOf(rider) is not null;
 
     public bool DodgeHeld(EntityId rider) => PlayerStates.Available && PlayerStates.Check(rider, PlayerStateId.InputEvade) == true;
 

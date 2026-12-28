@@ -215,6 +215,10 @@
     "en": "Riding does not work on this server right now.",
     "text": "Reiten funktioniert auf diesem Server gerade nicht."
   },
+  "ride/start-again": {
+    "en": "Riding couldn't start here. The game, or the server you play on, has to be started again.",
+    "text": "Das Reiten konnte hier nicht starten. Das Spiel oder der Server, auf dem du spielst, muss neu gestartet werden."
+  },
   "ride/slipped": {
     "en": "You slid out of the saddle.",
     "text": "Du bist aus dem Sattel gerutscht."
@@ -222,6 +226,22 @@
   "ride/taken": {
     "en": "Someone is already in the saddle.",
     "text": "Im Sattel sitzt schon jemand."
+  },
+  "ride/other-ride": {
+    "en": "Your previous ride hasn't ended yet.",
+    "text": "Dein letzter Ritt ist noch nicht zu Ende."
+  },
+  "ride/no-input": {
+    "en": "The server can't read your movement controls.",
+    "text": "Der Server kann deine Bewegungseingaben nicht lesen."
+  },
+  "ride/unconfirmed": {
+    "en": "The server couldn't identify you or the mount. Try again. If it stays like this, leave the world and come back.",
+    "text": "Der Server konnte dich oder das Reittier nicht erkennen. Versuch es noch einmal. Wenn es so bleibt, verlass die Welt und komm zurück."
+  },
+  "ride/no-control": {
+    "en": "The server can't take control of this mount.",
+    "text": "Der Server kann die Kontrolle über dieses Reittier nicht übernehmen."
   },
   "ride/down": {
     "en": "You are off your horse.",
@@ -460,8 +480,8 @@
     "text": "{0} ist im Teer versunken. Du kannst es wieder rufen."
   },
   "horse/first": {
-    "en": "Your war horse comes to you. Blow the War Horn to open your stable and call it again.",
-    "text": "Dein Streitross kommt zu dir. Blas das Kriegshorn, um deinen Stall zu öffnen und es wieder zu rufen."
+    "en": "Your war horse comes to you. To call it again, open your stable: press F10, type /horse, or blow a War Horn, which the Hunter can make.",
+    "text": "Dein Streitross kommt zu dir. Um es wieder zu rufen, öffne deinen Stall: Drück F10, tipp /horse ein oder blas ein Kriegshorn, das dir die Jägerin machen kann."
   },
   "horse/follows": {
     "en": "{0} follows you.",
@@ -504,8 +524,8 @@
     "text": "{0} hat hier keinen Platz zum Aufstehen. Schick es nach Hause und hilf ihm dann an einer freien Stelle auf."
   },
   "horse/none": {
-    "en": "You have no war horse yet. Blow the War Horn to open your stable, and call one there.",
-    "text": "Du hast noch kein Streitross. Blas das Kriegshorn, um deinen Stall zu öffnen, und ruf dort eins."
+    "en": "You have no war horse yet. Press F10 or type /horse to open your stable, and call one there.",
+    "text": "Du hast noch kein Streitross. Drück F10 oder tipp /horse ein, um deinen Stall zu öffnen, und ruf dort eins."
   },
   "horse/in-the-wild": {
     "en": "You have no mount yet. Mounts live in the wild: find one and win its trust.",
@@ -632,8 +652,8 @@
     "text": "Dieses Pferd gehört jetzt dir."
   },
   "stable/tamed-first": {
-    "en": "This horse is yours now. The Hunter can make you a War Horn. Blow it anywhere to open your stable and call your horse.",
-    "text": "Dieses Pferd gehört jetzt dir. Die Jägerin kann dir ein Kriegshorn machen. Blas es, wo immer du bist, um deinen Stall zu öffnen und dein Pferd zu rufen."
+    "en": "This horse is yours now. To call it, open your stable: press F10, type /horse, or blow a War Horn, which the Hunter can make.",
+    "text": "Dieses Pferd gehört jetzt dir. Um es zu rufen, öffne deinen Stall: Drück F10, tipp /horse ein oder blas ein Kriegshorn, das dir die Jägerin machen kann."
   },
   "stable/title": {
     "en": "Stable",
@@ -1976,8 +1996,8 @@
     "text": "Du hast schon einen Drachen. Diesen hier kannst du bekämpfen, aber nicht zähmen."
   },
   "own-dragon/yours": {
-    "en": "It is yours now! It flies where you look. Hold your Block button to aim and gather its fire, and hold Attack as well to breathe it. Blow the War Horn to open your stable and call it.",
-    "text": "Er gehört jetzt dir! Er fliegt, wohin du schaust. Halte deine Blocktaste, um zu zielen und sein Feuer zu sammeln, und halte dazu die Angriffstaste, um es zu speien. Blas das Kriegshorn, um deinen Stall zu öffnen und ihn zu rufen."
+    "en": "It is yours now! It flies where you look. Hold your Block button to aim and gather its fire, and hold Attack as well to breathe it. To call it, open your stable: press F10, type /horse, or blow a War Horn, which the Hunter can make.",
+    "text": "Er gehört jetzt dir! Er fliegt, wohin du schaust. Halte deine Blocktaste, um zu zielen und sein Feuer zu sammeln, und halte dazu die Angriffstaste, um es zu speien. Um ihn zu rufen, öffne deinen Stall: Drück F10, tipp /horse ein oder blas ein Kriegshorn, das dir die Jägerin machen kann."
   },
   "own-dragon/comes": {
     "en": "Your dragon is coming. In a moment you sit on its back, high up. Get ready!",
@@ -2427,6 +2447,10 @@
     "en": "It threw you off, and the fight goes on. Wait until its sting is stuck again.",
     "text": "Er hat dich abgeworfen, und der Kampf geht weiter. Warte, bis sein Stachel wieder feststeckt."
   },
+  "pegasus:wild/horse": {
+    "en": "Wild pegasus",
+    "text": "Wilder Pegasus"
+  },
   "any:wild/horse": {
     "en": "Wild mount",
     "text": "Wildes Reittier"
@@ -2436,8 +2460,8 @@
     "text": "Dein Reittier ist noch beschäftigt. Versuch es gleich noch einmal."
   },
   "any:horse/first": {
-    "en": "Your mount comes to you. Blow the War Horn to open your stable and call it again.",
-    "text": "Dein Reittier kommt zu dir. Blas das Kriegshorn, um deinen Stall zu öffnen und es wieder zu rufen."
+    "en": "Your mount comes to you. To call it again, open your stable: press F10, type /horse, or blow a War Horn, which the Hunter can make.",
+    "text": "Dein Reittier kommt zu dir. Um es wieder zu rufen, öffne deinen Stall: Drück F10, tipp /horse ein oder blas ein Kriegshorn, das dir die Jägerin machen kann."
   },
   "any:horse/fallen-first": {
     "en": "{0} has fallen. Help it up first.",
@@ -2466,6 +2490,10 @@
   "any:horse/no-room-to-rise": {
     "en": "{0} has no room to stand up here. Send it home, then help it up on open ground.",
     "text": "{0} hat hier keinen Platz zum Aufstehen. Schick es nach Hause und hilf ihm dann an einer freien Stelle auf."
+  },
+  "pegasus:horse/kind": {
+    "en": "Pegasus",
+    "text": "Pegasus"
   },
   "any:horse/kind": {
     "en": "Mount",
@@ -2504,8 +2532,8 @@
     "text": "Dieses Reittier gehört jetzt dir."
   },
   "any:stable/tamed-first": {
-    "en": "This mount is yours now. The Hunter can make you a War Horn. Blow it anywhere to open your stable and call your mount.",
-    "text": "Dieses Reittier gehört jetzt dir. Die Jägerin kann dir ein Kriegshorn machen. Blas es, wo immer du bist, um deinen Stall zu öffnen und dein Reittier zu rufen."
+    "en": "This mount is yours now. To call it, open your stable: press F10, type /horse, or blow a War Horn, which the Hunter can make.",
+    "text": "Dieses Reittier gehört jetzt dir. Um es zu rufen, öffne deinen Stall: Drück F10, tipp /horse ein oder blas ein Kriegshorn, das dir die Jägerin machen kann."
   },
   "any:stable/count": {
     "en": "{0} of {1} mounts",

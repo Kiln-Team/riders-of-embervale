@@ -96,9 +96,9 @@ internal sealed partial class WildHerds
     /// <summary>This player flies one that is theirs already, and has yet to come down with it: until then nothing else can be asked of it.</summary>
     internal bool HasUpThere(EntityId player) => RiddenBy(player) is { Kept: not null };
 
-    /// <summary>What they see of the one they fly: what it looks like, how much of its health it has, and its breath.</summary>
+    /// <summary>What they see of the one they fly or have just come down with: what it looks like, how much of its health it has, and its breath.</summary>
     internal (string Coat, double Share, HorseWind Wind)? FlownBy(EntityId player) =>
-        RiddenBy(player) is { Body.IsNone: false, Ride.Run: SkyRide { Theirs: true } sky } horse ? (horse.Deal.Coat, host.ShareOf(horse.Body), sky.Wind) : null;
+        RiddenBy(player) is { Body.IsNone: false, Ride.Run: SkyRide { WasTheirs: true } sky } horse ? (horse.Deal.Coat, host.ShareOf(horse.Body), sky.Wind) : null;
 
     /// <summary>The ride is over. True: nobody has brought it down, and it is still up there. It flies on by itself then, unless it is somebody's.</summary>
     private bool IsLeftUpThere(LiveHerd herd, HerdHorse horse, WildRide ride)

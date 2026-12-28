@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.0.0-beta.5
+
+- Whoever has only a dragon can make the War Horn too. Until now the Hunter offered it only after another animal was tamed.
+- The messages for a new mount say how you open your stable: `F10`, `/horse`, or a War Horn from the Hunter.
+- When you cannot get on a mount, the message says why and what helps, and the log has the reason. Until now nearly every case said "You cannot get on right now."
+- If riding did not start with the game or the server, you read that before you give an animal your food.
+- A seat from a dragon ride or from a ride that broke off could stay taken and block the next one. The mod now lets go of it until it is free.
+- After you landed a pegasus you had just won in the air, the sign of a wild mount and the taming music came back for a moment. They don't any more,
+  and the signs of a pegasus say "Pegasus" where they said "Wild horse" and "War Horse".
+
 ## 1.0.0-beta.4
 
 - The dragon has new back legs with longer claws, and it walks, turns, stands and lands differently.

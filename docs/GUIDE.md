@@ -55,7 +55,7 @@ Start with a horse. It is the easiest to win.
    and try again.
 4. **Make a War Horn** at the Hunter: 2 Corrupted Boar Tusks, 3 Copper Bars, 2 Reptile Leather and 2 Linen. It is never used up.
 
-**Blow the horn** to open your stable, wherever you are. From there you **call your mount** to you. To get on, go up to it and press the **Ride** prompt.
+**Blow the horn** to open your stable, wherever you are. `F10` and `/horse` open it too, also before you have a horn. From there you **call your mount** to you. To get on, go up to it and press the **Ride** prompt.
 
 On a server where mounts needn't be tamed, anyone can make the horn. The first call gives you a horse, and you choose its look in the stable.
 
@@ -208,7 +208,9 @@ The mod uses the keys you already have for moving and fighting. Your weapons kee
 
 | To do this | Press |
 |---|---|
-| Gallop | Sprint |
+| Steer | left and right. On the ground your mount keeps its way while you look around |
+| Slow down, step back | back |
+| Gallop | Sprint. The faster it goes, the wider it turns: let go of Sprint before a tight bend |
 | Jump | Jump |
 | Long leap (fox, snow leopard) | hold Jump, and let go |
 | Rear (horse, pegasus) | Dodge Roll, standing or at a walk |

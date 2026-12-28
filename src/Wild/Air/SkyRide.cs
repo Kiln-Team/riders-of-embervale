@@ -99,6 +99,8 @@ internal sealed class SkyRide : IUnderRider
     internal (double Heading, double Speed)? Left { get; private set; }
     /// <summary>It is theirs, and they have the reins.</summary>
     internal bool Theirs => _does == Does.Theirs;
+    /// <summary>They have had the reins of it. It stays so on the ground, until they are off its back.</summary>
+    internal bool WasTheirs { get; private set; }
     /// <summary>The figure it is in now, or that its body says.</summary>
     internal SkyFigure Figure => _figure >= -Says && _bucking.Now is { } now ? SkyLife.Of(now) : SkyFigure.None;
     /// <summary>Seconds since its throw began, below 0 while its body says it, and before; minus infinity in between.</summary>
@@ -251,6 +253,7 @@ internal sealed class SkyRide : IUnderRider
             flight.Goes(null, _keys, _dodge);
             flight.Calm = false;
             Now(Does.Theirs);
+            WasTheirs = true;
             _host.Info($"{_rider} has the reins of the wild {_horse.Mount.Key} {_horse.Horse}, {_at.Y - (_way.Ground ?? _at.Y):0} m up.");
         }
         // What comes on the heels of another is settled with that one.

@@ -255,7 +255,12 @@ public sealed class SkyHerdTests : IDisposable
         Assert.True(Until(() => _wild.TakenIn.Count > 0, 90, () =>
         {
             _wild.World.Input.Current = FakeWorld.Keys(_step + 1, _step % 60 < 3 ? PlayerInputButtons.Sneak : 0);
-            if (one.Ride is not null) Follows(Ann);
+            // It is theirs down there too: no sign of a wild one again, and no music of a taming.
+            Assert.NotEqual(body, _herds.SeenBy(Ann)?.Body);
+            if (one.Ride is null) return;
+            Assert.Null(_herds.Tune(Ann, 30));
+            Assert.NotNull(_herds.FlownBy(Ann));
+            Follows(Ann);
         }), $"they never land\n{Notes}");
         var taken = Assert.Single(_wild.TakenIn);
         Assert.Equal((id, false, body), (taken.Kept, taken.IsAloft, taken.Body));

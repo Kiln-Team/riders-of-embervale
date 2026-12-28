@@ -19,7 +19,7 @@ public sealed class HornRecipeTests
         public bool Works { get; set; } = true;
         public IEnumerable<EntityId> Players => Here;
         public bool HorsesMustBeTamed { get; set; } = true;
-        public bool? HasHorse(EntityId player) => Horses.GetValueOrDefault(player);
+        public bool? HasMount(EntityId player) => Horses.GetValueOrDefault(player);
         public bool? Knows(EntityId player) => Known.GetValueOrDefault(player);
 
         public void Teach(EntityId player, bool announce)
@@ -59,6 +59,16 @@ public sealed class HornRecipeTests
         Seconds(3);
         Assert.Equal([(Ada, false)], _host.Taught);
     }
+
+    [Theory]
+    [InlineData(false, true, true)]     // only a dragon: a player of the beta could not call theirs with a horn they could not make
+    [InlineData(true, false, true)]
+    [InlineData(null, true, true)]
+    [InlineData(true, null, true)]
+    [InlineData(false, false, false)]
+    [InlineData(false, null, null)]
+    [InlineData(null, false, null)]
+    public void ADragonIsAMountToo(bool? horse, bool? dragon, bool? mount) => Assert.Equal(mount, LiveHornRecipe.Either(horse, dragon));
 
     [Fact]
     public void WhereTheHornGivesAHorseEverybodyCanMakeOne()

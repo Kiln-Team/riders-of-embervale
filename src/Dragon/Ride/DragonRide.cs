@@ -142,6 +142,10 @@ internal sealed class DragonRide(IDragonRideHost host, IDragonSteed steed, Entit
     internal RideEnd End { get; private set; }
     /// <summary>She is her rider's now, and they are still on her.</summary>
     internal bool Kept { get; private set; }
+    /// <summary>The seat this ride still holds; null before boarding or after it ends.</summary>
+    internal RideSessionId? HeldSeat => _asked && !Over ? _seat.Id : null;
+    /// <summary>The seat that was let go as this ride ended, for the caller to see that Kiln really ends it (<see cref="DragonSeats.LetGo"/>).</summary>
+    internal RideSessionId? LeftSeat { get; private set; }
     /// <summary>Why nobody sat down, or why the seat was lost.</summary>
     internal RideReason Reason { get; private set; }
     internal DragonRideGame Game => _game;
@@ -507,7 +511,11 @@ internal sealed class DragonRide(IDragonRideHost host, IDragonSteed steed, Entit
 
     private void Ends(RideEnd how)
     {
-        if (!Kept && _asked && _seat.Status is RideStatus.Boarding or RideStatus.Active) host.LetGo(_seat.Id);
+        if (!Kept && _asked && _seat.Status is RideStatus.Boarding or RideStatus.Active)
+        {
+            LeftSeat = _seat.Id;
+            host.LetGo(_seat.Id);
+        }
         End = how;
         Go(DragonRidePhase.Over, Kept ? null : how == RideEnd.Thrown ? RideShot.Falls : _said.Shows ? RideShot.Follows : null);
         if (!Kept)

@@ -72,6 +72,9 @@ internal sealed class DragonRides(IDragonRidesHost host)
     }
 
     private Rider? _rider;
+    private double _clock;
+    /// <summary>Seats that were let go as a ride ended: watched until Kiln says they are over, and let go again where the game didn't move them (<see cref="DragonSeats.LetGo"/>).</summary>
+    private readonly List<(RideSessionId Seat, double Since)> _leaving = [];
 
     internal DragonRide? Ride => _rider?.Ride;
     /// <summary>Where the ride of this player is, for the music. Null: they are on no wild dragon.</summary>
@@ -125,10 +128,18 @@ internal sealed class DragonRides(IDragonRidesHost host)
     }
 
     /// <summary>The server stops, or the mod goes.</summary>
-    internal void Reset() => _ = Stop();
+    internal void Reset()
+    {
+        _ = Stop();
+        foreach (var (seat, _) in _leaving.ToArray())
+            if (host.Inspect(seat).Status is RideStatus.Boarding or RideStatus.Active) host.LetGo(seat);
+        _leaving.Clear();
+    }
 
     internal void Tick(double seconds)
     {
+        _clock += seconds;
+        IsOff();
         if (_rider is not { } one) return;
         if (one.Ride is { } ride)
         {
@@ -207,9 +218,35 @@ internal sealed class DragonRides(IDragonRidesHost host)
         var key => $"they were told {key}",
     };
 
+    private void IsOff()
+    {
+        for (var i = _leaving.Count - 1; i >= 0; i--)
+        {
+            var (seat, since) = _leaving[i];
+            // A remount on the same dragon can get the very same seat back from Kiln: never end what carries somebody now.
+            if (_rider?.Ride?.HeldSeat == seat)
+            {
+                _leaving.RemoveAt(i);
+                continue;
+            }
+            var status = host.Inspect(seat).Status;
+            if (status is RideStatus.Ended or RideStatus.Refused)
+            {
+                _leaving.RemoveAt(i);
+                continue;
+            }
+            if (status is RideStatus.Boarding or RideStatus.Active && _clock - since >= OwnRide.OffWithin)
+            {
+                host.LetGo(seat);
+                _leaving[i] = (seat, _clock);
+            }
+        }
+    }
+
     private void Finish(Rider one)
     {
         _rider = null;
+        if (one.Ride?.LeftSeat is { } left && !_leaving.Exists(l => l.Seat == left)) _leaving.Add((left, _clock));
         // A ride says itself that it is over, unless it broke off in the middle.
         if (one.Ride is not { Over: true }) host.Tell(one.Who, DragonRideView.Nothing);
         if (one.Ride is not { } ride) return;

@@ -51,7 +51,9 @@ public sealed partial class WordsTests
     public void OnlyTheHorseAndThePegasusSpeakAsAHorse()
     {
         Assert.Equal(["horse", "pegasus"], Mounts.All.Where(m => m.Words.AsTheHorse).Select(m => m.Key));
-        Assert.All(Mounts.All.Where(m => m.Words.AsTheHorse), m => Assert.True(m.Words.Plain, m.Key));
+        Assert.True(Mounts.Default.Words.Plain);
+        // The pegasus speaks as the horse does, but its signs name it.
+        Assert.Equal(["pegasus:horse/kind", "pegasus:wild/horse"], Texts.EnglishLines.Keys.Where(key => key.StartsWith("pegasus:", StringComparison.Ordinal)).Order(StringComparer.Ordinal));
         // So nothing is different about an answer on a horse, not even to what compares two.
         var answer = StableReply.No("horse/busy");
         Assert.Equal(answer, answer.On(Mounts.Default));

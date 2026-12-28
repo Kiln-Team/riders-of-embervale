@@ -244,6 +244,7 @@ public sealed class MountTests : IDisposable
         _world.Press(Rider, Horse);
         Tick(5);
         Assert.Equal(["ride/closer"], _world.KeysTold(Rider));
+        Assert.Contains(_world.Notes, n => n.Contains("the seat said OutOfRange"));
         Assert.True(_world.Prompts.ContainsKey(Horse));
         Assert.Equal(EntityId.None, _saddle.RiderOf(Horse));
         Assert.Equal(0, _world.Held);

@@ -373,6 +373,15 @@ internal sealed class SaddleRequest(ISaddleHost host, EntityId player, HorseBody
         return Probe.Yes;
     }
 
+    /// <summary>Kiln says Stale without an input session and Unavailable without the movement field. Both also have other causes.
+    /// Check only on a refusal. A rider standing still or waiting for a packet needs no fresh sample to get on.</summary>
+    internal StableReply Refused(RideReason reason)
+    {
+        var noInput = (reason is RideReason.Stale or RideReason.Unavailable) && !host.CanReadMovement(Player);
+        host.Info(SaddlePolicy.NoSeat(Player, Horse.Horse, $"the seat said {reason}" + (noInput ? ", Kiln can't read the rider's movement" : "")));
+        return noInput ? StableReply.No("ride/no-input") : SaddlePolicy.Refused(reason);
+    }
+
     /// <summary>The seat holds the player now, or nobody does.</summary>
     internal void Done()
     {

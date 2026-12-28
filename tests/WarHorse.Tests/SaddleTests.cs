@@ -115,7 +115,10 @@ public sealed class SaddleTests : IDisposable
     [InlineData(RideReason.OutOfRange, "ride/closer")]
     [InlineData(RideReason.Ineligible, "ride/needs-mod")]
     [InlineData(RideReason.ProtectionUnavailable, "ride/off")]
-    [InlineData(RideReason.RiderBusy, "ride/not-now")]
+    [InlineData(RideReason.RiderBusy, "ride/other-ride")]
+    [InlineData(RideReason.AuthorityLost, "ride/no-control")]
+    [InlineData(RideReason.Unavailable, "ride/off")]
+    [InlineData(RideReason.Stale, "ride/unconfirmed")]
     public void ARefusalIsASentenceNeverACode(RideReason reason, string key)
     {
         _world.RefuseBoarding = reason;
@@ -147,6 +150,18 @@ public sealed class SaddleTests : IDisposable
         Assert.Empty(world.Prompts);
         Assert.Contains("ride/off", world.KeysTold(Rider));
         Assert.Contains("players can't be carried", Assert.Single(world.Warnings));
+    }
+
+    /// <summary>Newer Kilns call riding off too when a part of it didn't start: there is no prompt then, so what helps has to be said here.</summary>
+    [Fact]
+    public void WhereRidingDidntStartTheOwnerReadsThatItHasToBeStartedAgain()
+    {
+        var world = new FakeWorld { NoRiding = "nobody can get on a seat until the next start", NoSeats = "attachments.root did not start" };
+        world.Characters[Rider] = Owner;
+        var saddle = new SaddleCoordinator(world, new SaddleCombatEngine(world), null!);
+        Assert.False(saddle.Offer(new HorseBody(Horse, Owner, default, Liveries.Default)));
+        Assert.Equal(["ride/start-again"], world.KeysTold(Rider));
+        Assert.Empty(world.Prompts);
     }
 
     /// <summary>A horse tamed out of a herd keeps the body it had there, and Kiln takes the gaits of no other creature for it: asked for the war horse's
@@ -319,6 +334,46 @@ public sealed class SaddleTests : IDisposable
         Assert.Empty(_world.Told);
     }
 
+    /// <summary>Their own horse has its prompt there too, and the press says what helps.</summary>
+    [Fact]
+    public void OnTheirOwnHorseTheyReadThatRidingHasToBeStartedAgain()
+    {
+        _world.NoSeats = "creature_control.ground did not start";
+        Assert.Equal("ride/start-again", _saddle.Mount(Rider, Horse).Key);
+        Assert.Contains(_world.Notes, n => n.Contains("creature_control.ground did not start"));
+        Assert.Empty(_world.Seats);
+        _world.NoSeats = null;
+        Assert.True(_saddle.Mount(Rider, Horse).Ok);
+    }
+
+    [Fact]
+    public void OnTheirOwnHorseSomebodyKilnCantNameReadsWhatHelps()
+    {
+        _world.Nameless.Add(Rider);
+        Assert.Equal("ride/unconfirmed", _saddle.Mount(Rider, Horse).Key);
+        Assert.Contains(_world.Notes, n => n.Contains("Kiln can't name the player's body"));
+        _world.Nameless.Clear();
+        Assert.True(_saddle.Mount(Rider, Horse).Ok);
+    }
+
+    /// <summary>Only what is off for good in this start counts: what still waits for the world comes by itself.</summary>
+    [Theory]
+    [InlineData("attachments.root", CapabilityState.Unavailable, CapabilityReason.Policy, true)]
+    [InlineData("attachments.root", CapabilityState.Unavailable, CapabilityReason.Faulted, true)]
+    [InlineData("attachments.root", CapabilityState.Pending, CapabilityReason.Session, false)]
+    [InlineData("creature_control", CapabilityState.Unavailable, CapabilityReason.ServiceMissing, true)]
+    [InlineData("creature_control.ground", CapabilityState.Unavailable, CapabilityReason.Policy, true)]
+    [InlineData("creature_control.ground", CapabilityState.Unavailable, CapabilityReason.Session, false)]
+    [InlineData("players.input.move", CapabilityState.Unavailable, CapabilityReason.Faulted, true)]
+    [InlineData("players.input.move", CapabilityState.Unavailable, CapabilityReason.Unknown, false)]
+    [InlineData("attachments.player", CapabilityState.Unavailable, CapabilityReason.Policy, false)]
+    public void WhatASeatNeedsAndDidNotStartIsNamed(string row, CapabilityState state, CapabilityReason reason, bool missing)
+    {
+        var why = SeatParts.Missing(name => name == row ? new(name, state, reason, "the hooks were refused", "kiln.world")
+            : new(name, CapabilityState.Available, CapabilityReason.None, "", "kiln.world"));
+        Assert.Equal(missing ? $"{row} did not start: the hooks were refused" : null, why);
+    }
+
     [Fact]
     public void AHorseWhoseBodyIsGoneEndsItsRide()
     {
@@ -380,6 +435,47 @@ public sealed class SaddleTests : IDisposable
         Ride();
         Tick();
         Assert.Equal(1, _saddle.RideCount);
+    }
+
+    /// <summary>An error while the rider is still being moved leaves Kiln busy on that step: the broken ride's seat is ended again once the move arrives.</summary>
+    [Fact]
+    public void ABrokenRideDuringAMoveStillEndsItsSeat()
+    {
+        _world.CanMoveRiders = true;
+        _world.MoveTakes = 2;
+        _world.Places[Rider] = new(1.2, 0, 0);
+        _world.Press(Rider, Horse);
+        _world.SeatAll();
+        Tick();
+        Assert.True(_world.MoveOnItsWay);
+        var seat = Assert.Single(_world.Seats).Key;
+        _world.Trips = _ => throw new IndexOutOfRangeException("made up");
+        Tick();
+        _world.Trips = null;
+        Assert.Equal((0, RideStatus.Active), (_saddle.RideCount, _world.Seats[seat].Status));
+        _world.StepMoves();
+        _world.StepMoves();
+        Assert.False(_world.MoveOnItsWay);
+        Tick();
+        Assert.Equal(RideStatus.Ended, _world.Seats[seat].Status);
+    }
+
+    /// <summary>Remounting the same horse before a broken ride's retry runs can get the exact same seat back from Kiln: the retry must not end the new ride.</summary>
+    [Fact]
+    public void RemountingTheSameHorseKeepsItsSeatOutOfBrokenRetries()
+    {
+        Ride();
+        var seat = Assert.Single(_world.Seats).Key;
+        _world.EndAnswer = (RideStatus.Active, RideReason.None);
+        _world.Trips = _ => throw new IndexOutOfRangeException("made up");
+        Tick();
+        _world.Trips = null;
+        Assert.Equal((0, RideStatus.Active), (_saddle.RideCount, _world.Seats[seat].Status));
+        _world.Press(Rider, Horse);
+        Assert.Equal(1, _saddle.RideCount);
+        _world.EndAnswer = (RideStatus.Ended, RideReason.Voluntary);
+        Tick(5);
+        Assert.Equal((1, RideStatus.Active), (_saddle.RideCount, _world.Seats[seat].Status));
     }
 
     /// <summary>The view goes on after the ride until the camera is back. What goes wrong there would go wrong in every step too, and nobody's ride is left to end for it.</summary>

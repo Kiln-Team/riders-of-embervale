@@ -246,7 +246,7 @@ internal sealed class KitCommands(KitServer server, Func<Herd?> herd, Func<WildH
         var horses = Stable.HorsesOf(player.Entity);
         if (number > horses.Count || number == 0 && horses.Count > 1)
         {
-            c.Reply(StableReply.No("admin/which-horse", horses.Count).On(horses.Select(h => Mounts.Of(h.Livery)).FirstOrDefault(m => !m.Words.Plain)).For(c.Source.Player));
+            c.Reply(StableReply.No("admin/which-horse", horses.Count).On(horses.Select(h => Mounts.Of(h.Livery)).FirstOrDefault(m => !m.Words.AsTheHorse)).For(c.Source.Player));
             List(c, player);
             return;
         }

@@ -23,6 +23,8 @@ internal interface ISaddleHost
     HorseRules Rules { get; }
     /// <summary>Whether players can ride on this server; <paramref name="why"/> is for the log.</summary>
     bool RidingAvailable(out string why);
+    /// <summary>What a seat needs and did not start with this game or server, for the log; null: nothing (<see cref="SeatParts"/>).</summary>
+    string? MissingForSeats();
     AttachmentEntity? CaptureEndpoint(EntityId id);
     /// <summary>The prompt on the horse: our own word, or with <paramref name="text"/> null the game's own "Sit".</summary>
     /// <param name="within">From how far it is offered (<see cref="Prompts.RangeFor"/>).</param>
@@ -51,6 +53,7 @@ internal interface ISaddleHost
     /// <summary>Spray on the water, for everybody near.</summary>
     void Spray(AirEffect effect, WorldPosition at, double yawDegrees, double size, double count) { }
     IPlayerInputReader? CaptureInput(EntityId rider);
+    bool CanReadMovement(EntityId rider);
     bool DodgeHeld(EntityId rider);
     /// <summary>Keeps the rider's own roll from starting; null when this server can't.</summary>
     IDisposable? HoldDodge(EntityId rider);
@@ -175,6 +178,8 @@ internal sealed partial class SaddleCoordinator
     private readonly List<ISaddleView> _draining = [];
     private readonly List<SaddleRequest> _asking = [];
     private readonly List<(EntityId Player, EntityId Horse, Func<bool> IsCurrent)> _onceMore = [];
+    /// <summary>Seats of rides that broke off while Kiln could not detach them yet (for instance during a move of the rider): ended again until Kiln says they are over.</summary>
+    private readonly List<(RideSessionId Id, bool InPlace)> _leaving = [];
     private readonly Dictionary<EntityId, HorseBody> _horses = [];
     private readonly HashSet<EntityId> _prompts = [];
     /// <summary>Steps between two looks at which horses float.</summary>
@@ -258,7 +263,8 @@ internal sealed partial class SaddleCoordinator
         {
             if (!_saidWhy) _host.Warn($"Nobody can ride a War Horse here: {why}. Horses still follow and fight.");
             _saidWhy = true;
-            if (_host.PlayerOf(horse.Owner) is { IsNone: false } owner) _host.Tell(owner, StableReply.No("ride/off").On(horse.Mount));
+            if (_host.PlayerOf(horse.Owner) is { IsNone: false } owner)
+                _host.Tell(owner, (SeatParts.Refuses(_host, owner, horse.Horse) ?? StableReply.No("ride/off")).On(horse.Mount));
             return false;
         }
         _horses[horse.Horse] = horse;
@@ -348,7 +354,12 @@ internal sealed partial class SaddleCoordinator
         var character = _host.PlayerCharacterOf(player);
         if (SaddlePolicy.Refuse(character, body.Owner, _host.Rules.FriendsMayRide, _host.IsHorseDead(horse)) is { } refused) return refused;
         if (SitsElsewhere(player)) return StableReply.No("horse/get-down-first");
-        if (_host.CaptureEndpoint(horse) is not { } parent || _host.CaptureEndpoint(player) is not { } rider) return StableReply.No("ride/not-now");
+        if (SeatParts.Refuses(_host, player, horse) is { } missing) return missing;
+        if (_host.CaptureEndpoint(horse) is not { } parent || _host.CaptureEndpoint(player) is not { } rider)
+        {
+            _host.Info(SaddlePolicy.NoSeat(player, horse, _host.CaptureEndpoint(horse) is null ? "Kiln can't name the animal's body" : "Kiln can't name the player's body"));
+            return StableReply.No("ride/unconfirmed");
+        }
 
         if (RiderOf(horse) is { IsNone: false } sits) return sits == player ? StableReply.Done("") : StableReply.No("ride/taken");
         if (_host.Swims(horse) && !AtHome(body) || _pulls.TryGetValue(horse, out var pull) && pull.Deep) return StableReply.No("ride/not-now");
@@ -376,6 +387,7 @@ internal sealed partial class SaddleCoordinator
             if (ready == Probe.No)
             {
                 request.Done();
+                _host.Info(SaddlePolicy.NoSeat(player, request.Horse.Horse, "it floats in water or tar"));
                 return StableReply.No("ride/not-now").On(request.Horse.Mount);
             }
             result = _host.Board(request.Seat, player);
@@ -388,8 +400,9 @@ internal sealed partial class SaddleCoordinator
             return StableReply.No("ride/not-now").On(request.Horse.Mount);
         }
         request.Done();
-        if (result.Status is not (RideStatus.Boarding or RideStatus.Active)) return SaddlePolicy.Refused(result.Reason).On(request.Horse.Mount);
+        if (result.Status is not (RideStatus.Boarding or RideStatus.Active)) return request.Refused(result.Reason).On(request.Horse.Mount);
         foreach (var earlier in _rides.Values.Where(r => r.Rider == player && r.Id != result.Id).ToArray()) Drop(earlier);
+        _leaving.RemoveAll(s => s.Id == result.Id);
         if (!_rides.ContainsKey(result.Id))
         {
             _rides[result.Id] = new Ride(_host, request.Horse, request.Character, result, request.Way, request.IsCurrent, _log)
@@ -530,6 +543,7 @@ internal sealed partial class SaddleCoordinator
         _combat.Tick();
         if (tick.Step % FloatsEvery == 0) Float();
         Quietly(_host.Passes);
+        Leave();
         Ask(tick);
         foreach (var ride in _rides.Values.ToArray())
         {
@@ -631,6 +645,33 @@ internal sealed partial class SaddleCoordinator
         if (ride.Tick(tick, CameraBusy(ride)) && !End(ride) && ride.Refused()) _host.Tell(ride.Rider, StableReply.No("horse/try-again").On(ride.Horse.Mount));
     }
 
+    private void Leave()
+    {
+        for (var i = _leaving.Count - 1; i >= 0; i--)
+        {
+            var (id, inPlace) = _leaving[i];
+            // A remount on the same horse can get the very same seat back from Kiln: never end a live ride.
+            if (_rides.ContainsKey(id))
+            {
+                _leaving.RemoveAt(i);
+                continue;
+            }
+            try
+            {
+                var status = _host.InspectRide(id).Status;
+                if (status is RideStatus.Ended or RideStatus.Refused)
+                {
+                    _leaving.RemoveAt(i);
+                    continue;
+                }
+                if (status is RideStatus.Boarding or RideStatus.Active &&
+                    (inPlace ? _host.LetGo(id) : _host.EndRide(id)).Status is RideStatus.Ended or RideStatus.Refused)
+                    _leaving.RemoveAt(i);
+            }
+            catch (Exception e) when (e is not OutOfMemoryException) { _host.Warn($"Ending a broken ride ({id.Body}): {e.Message}"); }
+        }
+    }
+
     /// <summary>Something went wrong in one ride. It would in every step from here on, everybody else's horse would stand still with it, and after five errors in a minute Kiln switches the whole mod off:
     /// this ride ends, and its rider hears that they should try again.</summary>
     private void Breaks(Ride ride, Exception why)
@@ -641,7 +682,9 @@ internal sealed partial class SaddleCoordinator
             try { end(); }
             catch (Exception e) when (e is not OutOfMemoryException) { _host.Warn($"And as it ended: {e.Message}"); }
         }
-        Surely(() => _ = ride.InPlace ? _host.LetGo(ride.Id) : _host.EndRide(ride.Id));
+        var ended = false;
+        Surely(() => ended = (ride.InPlace ? _host.LetGo(ride.Id) : _host.EndRide(ride.Id)).Status is RideStatus.Ended or RideStatus.Refused);
+        if (!ended && !_leaving.Exists(s => s.Id == ride.Id)) _leaving.Add((ride.Id, ride.InPlace));
         Surely(() => Drop(ride));
         // Whatever of that didn't come off: they get their pose and their view back.
         Surely(ride.LetGo);
@@ -762,11 +805,13 @@ internal sealed partial class SaddleCoordinator
                 Quietly(() => ride.View?.Stop());
                 Quietly(() => _ = ride.InPlace ? _host.LetGo(ride.Id) : _host.EndRide(ride.Id));
             }
+            foreach (var (id, inPlace) in _leaving) Quietly(() => _ = inPlace ? _host.LetGo(id) : _host.EndRide(id));
             foreach (var horse in _afloat.Keys) Quietly(() => _host.FreeReins(horse));
         }
         foreach (var request in _asking) request.Done();
         _asking.Clear();
         _onceMore.Clear();
+        _leaving.Clear();
         _rides.Clear();
         _draining.Clear();
         _horses.Clear();

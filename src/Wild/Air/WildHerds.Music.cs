@@ -11,7 +11,7 @@ internal sealed partial class WildHerds
     internal TuneNow? Tune(EntityId player, double within)
     {
         if (RiddenBy(player) is { Ride: { } ride } ridden)
-            return ridden.Life.Soars is null || ride.Run is not SkyRide sky || sky.Theirs ? null
+            return ridden.Life.Soars is null || ride.Run is not SkyRide sky || sky.WasTheirs ? null
                 : ride.End == WildRideEnd.Won ? new(TuneStage.SkyWon)
                 : ride.Bucking.Phase == BuckPhase.Fell ? new(TuneStage.SkyLost)
                 : ride.Bucks && sky.Up ? new(TuneStage.SkyRide, Mood: new(Right: ride.Bucking.Rights))

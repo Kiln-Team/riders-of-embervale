@@ -75,7 +75,7 @@ public sealed partial class HorseKeeperTests
             read.Add(line);
             return line;
         }
-        Assert.Equal("This mount is yours now. The Hunter can make you a War Horn. Blow it anywhere to open your stable and call your mount.", Read(Tame(Wild("reed")).Reply));
+        Assert.Equal("This mount is yours now. To call it, open your stable: press F10, type /horse, or blow a War Horn, which the Hunter can make.", Read(Tame(Wild("reed")).Reply));
         Read(Call());
         Read(Ask(_keeper.Call));
         Assert.Equal("Your mount follows you.", Read(Ask(_keeper.Follow)));

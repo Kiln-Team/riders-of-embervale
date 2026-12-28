@@ -9,7 +9,7 @@ Bring down a dragon, climb on its back, and keep it.
 <a href="https://www.nexusmods.com/enshrouded/mods/580"><b>Get the mod</b></a> &nbsp;·&nbsp; <a href="https://frostdev.io/kiln/riders-of-embervale">Watch the films</a> &nbsp;·&nbsp; <a href="#install">Install</a> &nbsp;·&nbsp; <a href="docs/GUIDE.md">The whole guide</a> &nbsp;·&nbsp; <a href="https://discord.gg/7pjr8SMTfU">Discord</a>
 </p>
 
-> **This is the first public beta. The newest version is 1.0.0-beta.4.** It works well for us, but there is a lot nobody has tried yet. Back up your world first, and read [what we know and what we don't](#what-we-know-and-what-we-dont).
+> **This is the first public beta. The newest version is 1.0.0-beta.5.** It works well for us, but there is a lot nobody has tried yet. Back up your world first, and read [what we know and what we don't](#what-we-know-and-what-we-dont).
 
 ## Your first mount
 
@@ -185,6 +185,7 @@ Animals: horse, pegasus, fox, leopard, croc, scorpion, turtle.
 
 **Known flaws**
 
+- Friends can't join a world with this mod at the moment: Kiln refuses them on the way in. The fault is in Kiln, and its next update repairs it. Playing alone works.
 - Most pictures on this page still show the dragon's old back legs. Since 1.0.0-beta.4 it has new ones, with longer claws.
 - If you make tamed dragons smaller than full size, their claws hang a little above the floor of their own crater.
 - The finishing scene sometimes doesn't come, mostly on steep hills or right beside a deep hole. Then the dragon dies at once and leaves the same things.

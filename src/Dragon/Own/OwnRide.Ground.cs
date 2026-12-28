@@ -10,7 +10,7 @@ internal sealed partial class OwnRide
     /// <summary>A way that nobody could fly at first is tried again so often, and good for so long.</summary>
     private const double TriesEvery = 0.25, WaysLast = 25;
     /// <summary>Whoever got down by themselves is off her seat after so long at the latest.</summary>
-    private const double OffWithin = 1.5;
+    internal const double OffWithin = 1.5;
 
     /// <summary>Null: she flies by <see cref="_way"/>.</summary>
     private OwnFeet? _feet;
@@ -507,16 +507,27 @@ internal sealed partial class OwnRide
         Go(OwnPhase.Waits);
     }
 
-    /// <summary>Being let go ends their ride. Where it doesn't, for the game didn't move them, they are let go once more.</summary>
+    /// <summary>Being let go ends their ride. Where it doesn't, for the game didn't move them, they are let go until Kiln says the seat has ended.</summary>
     private void IsOff(bool now = false)
     {
         if (_left is not { } seat) return;
-        if (host.Inspect(seat.Seat).Status is RideStatus.Boarding or RideStatus.Active)
+        // A remount on the same dragon can get the very same seat back from Kiln: never end what carries them now.
+        if (_asked && Carries && _seat.Id == seat.Seat)
         {
-            if (!now && _clock - seat.Since < OffWithin) return;
-            host.LetGo(seat.Seat);
+            _left = null;
+            return;
         }
-        _left = null;
+        var status = host.Inspect(seat.Seat).Status;
+        if (status is RideStatus.Ended or RideStatus.Refused)
+        {
+            _left = null;
+            return;
+        }
+        if (status is RideStatus.Boarding or RideStatus.Active && (now || _clock - seat.Since >= OffWithin))
+        {
+            host.LetGo(seat.Seat);
+            _left = now ? null : (seat.Seat, _clock);
+        }
     }
 
     // -------------------------------------------------------------------------------------------------- down with her rider, and up

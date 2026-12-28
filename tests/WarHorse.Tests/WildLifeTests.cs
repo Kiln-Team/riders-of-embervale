@@ -1527,11 +1527,128 @@ public sealed class WildLifeTests : IDisposable
         Run(1);
         Assert.Null(horse.Ride);
         Assert.Equal(["ride/closer"], _wild.Lines);
+        Assert.Contains(_wild.World.Notes, n => n.Contains("the seat said OutOfRange"));
         Assert.True(horse.Bond.Full);
         // On a horse of their own there is no prompt at all.
         _wild.Riding.Add(Ann);
         Run(0.5);
         Assert.Empty(_wild.Prompts);
+    }
+
+    [Theory]
+    [InlineData(RideReason.Stale, true, "ride/no-input")]
+    [InlineData(RideReason.Unavailable, true, "ride/no-input")]
+    [InlineData(RideReason.Stale, false, "ride/unconfirmed")]
+    [InlineData(RideReason.Unavailable, false, "ride/off")]
+    [InlineData(RideReason.AuthorityLost, false, "ride/no-control")]
+    [InlineData(RideReason.RiderBusy, false, "ride/other-ride")]
+    public void AFullBarSurvivesASeatRefusalAndTheRiderKnowsWhy(RideReason reason, bool missingMovement, string key)
+    {
+        var horse = Trusted();
+        Beside(Ann, horse, 1.6);
+        _wild.World.SeatBody = horse.Body;
+        _wild.World.MissingMovement = missingMovement;
+        _wild.World.RefuseBoarding = reason;
+        Accept(Ann, horse);
+        Run(1);
+        Assert.Equal([key], _wild.Lines);
+        var note = Assert.Single(_wild.World.Notes, n => n.Contains($"the seat said {reason}"));
+        Assert.Equal(missingMovement, note.Contains("can't read the rider's movement"));
+        Assert.True(horse.Bond.Full);
+        Assert.Null(horse.Ride);
+        Assert.Empty(_wild.World.Seats);
+        _wild.World.RefuseBoarding = RideReason.None;
+        _wild.World.MissingMovement = false;
+        Beside(Ann, horse, 1.6);
+        Accept(Ann, horse);
+        Assert.True(Until(() => horse.Ride is { Bucks: true }, 6));
+    }
+
+    /// <summary>Kiln started without what a seat needs: wild horses come and eat, but nobody can ever sit on one. They read it at the first apple, and keep it.</summary>
+    [Fact]
+    public void WhereNobodyCanBeSeatedTheyReadItBeforeTheyGiveTheirFood()
+    {
+        Comes();
+        var horse = Horses[0];
+        Beside(Ann, horse);
+        _wild.World.NoSeats = "attachments.root did not start";
+        var food = _wild.Food;
+        Feeds(Ann, horse);
+        Run(1);
+        Assert.Equal(["ride/start-again"], _wild.Lines);
+        Assert.Equal((food, 0), (_wild.Food, _wild.GivenBack));
+        Assert.False(horse.Eats);
+        Assert.Equal(0, horse.Bond.Trust);
+        Assert.Contains(_wild.World.Notes, n => n.Contains("attachments.root did not start"));
+        _wild.World.NoSeats = null;
+        Feeds(Ann, horse);
+        Eaten(horse);
+        Assert.True(horse.Bond.Trust > 0);
+    }
+
+    /// <summary>It stopped working while they tamed one: the full bar is theirs, and they read what helps.</summary>
+    [Theory]
+    [InlineData(null), InlineData("nobody can get on a seat until the next start")]
+    public void WithAFullBarTheyReadThatRidingHasToBeStartedAgain(string? riding)
+    {
+        var horse = Trusted();
+        Beside(Ann, horse, 1.6);
+        _wild.World.SeatBody = horse.Body;
+        _wild.World.NoSeats = "attachments.root did not start";
+        _wild.World.NoRiding = riding;
+        _wild.World.Nameless.UnionWith([Ann, horse.Body]);
+        Accept(Ann, horse);
+        Run(1);
+        Assert.Equal(["ride/start-again"], _wild.Lines);
+        Assert.Contains(_wild.World.Notes, n => n.Contains("attachments.root did not start"));
+        Assert.True(horse.Bond.Full);
+        Assert.Null(horse.Ride);
+        _wild.World.NoSeats = _wild.World.NoRiding = null;
+        _wild.World.Nameless.Clear();
+        Beside(Ann, horse, 1.6);
+        Accept(Ann, horse);
+        Assert.True(Until(() => horse.Ride is { Bucks: true }, 6));
+    }
+
+    /// <summary>Kiln has lost track of the player's body or the animal's: they read what helps, and the bar stays full.</summary>
+    [Theory]
+    [InlineData(true, "Kiln can't name the player's body")]
+    [InlineData(false, "Kiln can't name the animal's body")]
+    public void SomebodyKilnCantNameReadsWhatHelps(bool player, string why)
+    {
+        var horse = Trusted();
+        Beside(Ann, horse, 1.6);
+        _wild.World.SeatBody = horse.Body;
+        _wild.World.Nameless.Add(player ? Ann : horse.Body);
+        Accept(Ann, horse);
+        Run(1);
+        Assert.Equal(["ride/unconfirmed"], _wild.Lines);
+        Assert.Contains(_wild.Infos, n => n.Contains(why));
+        Assert.True(horse.Bond.Full);
+        _wild.World.Nameless.Clear();
+        Beside(Ann, horse, 1.6);
+        Accept(Ann, horse);
+        Assert.True(Until(() => horse.Ride is { Bucks: true }, 6));
+    }
+
+    /// <summary>The seat took them and gave up: they read it, the log says why, and they can try again at once.</summary>
+    [Fact]
+    public void SomebodyWhoseSeatGivesUpReadsItToo()
+    {
+        var horse = Trusted();
+        Beside(Ann, horse, 1.6);
+        _wild.World.SeatBody = horse.Body;
+        _wild.World.GivesUpBoarding = RideReason.TimedOut;
+        Accept(Ann, horse);
+        Run(1);
+        Assert.Null(horse.Ride);
+        Assert.Equal(["ride/not-now"], _wild.Lines);
+        Assert.Contains(_wild.World.Notes, n => n.Contains("the seat gave up before they sat, TimedOut"));
+        Assert.True(horse.Bond.Full);
+        _wild.World.GivesUpBoarding = RideReason.None;
+        Beside(Ann, horse, 1.6);
+        Accept(Ann, horse);
+        Assert.True(Until(() => horse.Ride is { Bucks: true }, 6));
     }
 
     /// <summary>A server that can't move riders: straight onto its back, and off it on the spot.</summary>

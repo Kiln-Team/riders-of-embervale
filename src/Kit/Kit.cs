@@ -17,6 +17,7 @@ internal static class Kit
     private static LiveHorseHud? _live;
     private static WildHudServer? _wild;
     private static HornRecipe? _recipe;
+    private static LiveHornRecipe? _horn;
     private static TrapRecipe? _trapRecipe;
     private static DragonArmorRecipe? _armorRecipe;
     private static Mod? _mod;
@@ -79,7 +80,7 @@ internal static class Kit
     {
         if (_mod is not { } mod || _channel is not { } channel) return;
         _hud = new HorseHudServer(_live = new LiveHorseHud(world, channel));
-        _recipe = new HornRecipe(new LiveHornRecipe(mod.Context.Log));
+        _recipe = new HornRecipe(_horn = new LiveHornRecipe(mod.Context.Log));
         mod.Context.Tick.Pre += OnTick;
         Events.On<ServerStoppingEvent>(_ =>
         {
@@ -102,8 +103,13 @@ internal static class Kit
     /// <summary>Who learns to make a trap; after <see cref="ShowHorses"/>.</summary>
     internal static void TeachTraps(LiveWorld world, WildDragons dragons, Func<TrapsRecord?> book, Logger log) => _trapRecipe = new TrapRecipe(new LiveTrapRecipe(world, dragons, book, log));
 
-    /// <summary>Who learns to make the dragon's armour; after <see cref="ShowHorses"/>.</summary>
-    internal static void TeachDragonArmor(Func<EntityId, DragonStall?> stallOf, Logger log) => _armorRecipe = new DragonArmorRecipe(new LiveDragonArmorRecipe(stallOf, log));
+    /// <summary>Who learns to make the dragon's armour, and that a dragon alone brings the horn too; after <see cref="ShowHorses"/>.</summary>
+    internal static void TeachDragonArmor(Func<EntityId, DragonStall?> stallOf, Logger log)
+    {
+        var armor = new LiveDragonArmorRecipe(stallOf, log);
+        _armorRecipe = new DragonArmorRecipe(armor);
+        if (_horn is { } horn) horn.HasDragon = armor.HasDragon;
+    }
 
     /// <summary>To the game of whoever holds a trap.</summary>
     internal static void TellTrapper(EntityId player, TrapSays says)

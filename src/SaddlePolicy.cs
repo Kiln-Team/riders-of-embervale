@@ -76,11 +76,17 @@ internal static class SaddlePolicy
     internal static StableReply Refused(RideReason reason) => StableReply.No(reason switch
     {
         RideReason.SeatBusy => "ride/taken",
+        RideReason.RiderBusy => "ride/other-ride",
+        RideReason.Stale => "ride/unconfirmed",
+        RideReason.AuthorityLost => "ride/no-control",
         RideReason.OutOfRange => "ride/closer",
         RideReason.Ineligible => "ride/needs-mod",
-        RideReason.ProtectionUnavailable => "ride/off",
+        RideReason.ProtectionUnavailable or RideReason.Unavailable => "ride/off",
         _ => "ride/not-now",
     });
+
+    /// <summary>For the log: the player reads one line for many reasons, and neither they nor Kiln's log say which it was.</summary>
+    internal static string NoSeat(EntityId player, EntityId body, string why) => FormattableString.Invariant($"Player {player} can't get on {body}: {why}.");
 
     /// <summary>What a rider reads when a ride ends without their asking; null when they know, or are gone.</summary>
     internal static StableReply? Ended(RideReason reason) => reason switch

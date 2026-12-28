@@ -528,7 +528,11 @@ internal sealed class FakeWorld : IStableHost, ISaddleHost, ISaddleCombatHost, I
     // -------------------------------------------------------------------------------------------------------- the seat
     public string? NoRiding { get; set; }
     public bool RidingAvailable(out string why) => (why = NoRiding ?? "").Length == 0;
-    public AttachmentEntity? CaptureEndpoint(EntityId id) => Gone.Contains(id) ? null : default(AttachmentEntity);
+    public string? NoSeats { get; set; }
+    public string? MissingForSeats() => NoSeats;
+    /// <summary>They stand there, and Kiln can't say which body they are.</summary>
+    public HashSet<EntityId> Nameless { get; } = [];
+    public AttachmentEntity? CaptureEndpoint(EntityId id) => Gone.Contains(id) || Nameless.Contains(id) ? null : default(AttachmentEntity);
     public Dictionary<EntityId, (string? Text, Action<OfferAccepted> Accept)> Prompts { get; } = [];
     public bool RefuseOwnWords { get; set; }
     public Dictionary<EntityId, double> OfferedWithin { get; } = [];
@@ -562,16 +566,21 @@ internal sealed class FakeWorld : IStableHost, ISaddleHost, ISaddleCombatHost, I
         if (BoardThrows) throw new InvalidOperationException("no lease");
         var body = BodyOf?.Invoke(player) ?? SeatBody;
         var id = new RideSessionId(1, body, 1, ++_seats);
-        if (RefuseBoarding == RideReason.None && Seats.Values.Any(s => s.Id.Body == body && s.Status is RideStatus.Boarding or RideStatus.Active))
-            return new RideSnapshot(id, player, SaddlePolicy.ModId, RideStatus.Refused, RideReason.SeatBusy);
+        if (RefuseBoarding == RideReason.None)
+            foreach (var current in Seats.Values)
+                if (current.Id.Body == body && current.Status is RideStatus.Boarding or RideStatus.Active)
+                    return current.Rider == player ? current : new RideSnapshot(id, player, SaddlePolicy.ModId, RideStatus.Refused, RideReason.SeatBusy);
         if (RefuseBoarding != RideReason.None) return new RideSnapshot(id, player, SaddlePolicy.ModId, RideStatus.Refused, RefuseBoarding);
         Boarded.Add(seat);
         return Seats[id] = new RideSnapshot(id, player, SaddlePolicy.ModId, RideStatus.Boarding, RideReason.None);
     }
+    /// <summary>A seat takes the player, and gives up before they sit.</summary>
+    public RideReason GivesUpBoarding { get; set; }
     public void SeatAll()
     {
         foreach (var (id, seat) in Seats.ToArray())
-            if (seat.Status == RideStatus.Boarding) Seats[id] = seat with { Status = RideStatus.Active };
+            if (seat.Status == RideStatus.Boarding)
+                Seats[id] = GivesUpBoarding == RideReason.None ? seat with { Status = RideStatus.Active } : seat with { Status = RideStatus.Ended, Reason = GivesUpBoarding };
     }
     public void SetSeat(RideStatus status, RideReason reason = RideReason.None)
     {
@@ -604,6 +613,8 @@ internal sealed class FakeWorld : IStableHost, ISaddleHost, ISaddleCombatHost, I
     }
 
     public FakeInput Input { get; } = new();
+    public bool MissingMovement { get; set; }
+    public bool CanReadMovement(EntityId rider) => !MissingMovement;
     /// <summary>Somebody's own keys, for a test with more than one.</summary>
     internal Func<EntityId, FakeInput>? KeysOf { get; set; }
     public IPlayerInputReader? CaptureInput(EntityId rider) => KeysOf?.Invoke(rider) ?? Input;

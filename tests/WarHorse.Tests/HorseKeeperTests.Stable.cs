@@ -299,6 +299,19 @@ public sealed partial class HorseKeeperTests
         Assert.Equal("admin/stable-full", Ask(p => _keeper.Give(p, "cream", null)).Key);
     }
 
+    /// <summary>A line that counts them all says horses only where all are some, whatever else has a name of its own.</summary>
+    [Theory]
+    [InlineData("bay", true), InlineData("croc-swamp", false)]
+    public void AFullStableWithAPegasusFirstSaysHorsesOnlyOfHorses(string second, bool horses)
+    {
+        _world.Rules.HorsesPerPlayer = 2;
+        Give("pegasus");
+        Give(second);
+        var full = Tame(Wild("cream")).Reply;
+        Assert.Equal("stable/full", full.Key);
+        Assert.Equal(horses, WordsTests.NamesAHorse(full.For(_ada.Entity)));
+    }
+
     [Fact]
     public void AHorseSetFreeLeavesTheStableAndTheNextOneIsCalled()
     {

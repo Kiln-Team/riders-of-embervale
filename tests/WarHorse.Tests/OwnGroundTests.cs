@@ -934,6 +934,32 @@ public sealed class OwnGroundTests(ITestOutputHelper output)
         Assert.False(game.All.Carries(Ann));
     }
 
+    /// <summary>If the seat stays active even after the first retry, she keeps letting go until Kiln ends it — unless they get right back on the same seat.</summary>
+    [Fact]
+    public void WhomTheGameKeepsHoldingIsLetGoUntilKilnEndsTheSeat()
+    {
+        var game = Riding();
+        game.Stays = 2;
+        GetsOff(game);
+        game.Run(12, () => game.Ride.Phase == OwnPhase.Waits);
+        game.Run(5);
+        Assert.Equal(["put down", "let go", "let go"], game.Trace.Where(t => t is "put down" or "let go"));
+        Assert.False(game.HasActiveSeat);
+
+        var remount = Riding();
+        remount.Stays = 2;
+        GetsOff(remount);
+        remount.Run(12, () => remount.Ride.Phase == OwnPhase.Waits);
+        Assert.True(remount.HasActiveSeat);
+        remount.AnnAt = Feet(remount) + new Vector3(-4, 0, 3);
+        remount.Run(0.5, () => remount.Prompt is not null);
+        remount.Prompt!(Ann);
+        remount.Run(5);
+        Assert.Equal(OwnPhase.Stands, remount.Ride.Phase);
+        Assert.True(remount.HasActiveSeat);
+        Assert.Equal(["put down"], remount.Trace.Where(t => t is "put down" or "let go"));
+    }
+
     [Fact]
     public void TheyGetOffBesideHerAndSheWaits()
     {

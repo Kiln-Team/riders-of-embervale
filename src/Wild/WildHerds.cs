@@ -1130,7 +1130,9 @@ internal sealed partial class WildHerds(IWildHost host, ISaddleHost saddle, Logg
         else if (horse.Bond.Friend == who.Id && horse.Bond.Sated && !horse.Bond.Full && horse.WonBy != who.Id) host.Tell(player, StableReply.Done("wild/sated").On(horse.Mount));
         else if (offer.Reader == player)
         {
-            if (offer.Key == "prompt/feed") await Feeds(horse, who);
+            // Their food would be gone for one that nobody can get on.
+            if (offer.Key == "prompt/feed" && horse.Life.Bucks && SeatParts.Refuses(saddle, player, horse.Body) is { } missing) host.Tell(player, missing.On(horse.Mount));
+            else if (offer.Key == "prompt/feed") await Feeds(horse, who);
             else if (offer.Key == "prompt/get-on") GetsOn(horse, who);
             else if (offer.Key == "prompt/take-along") await Takes(horse, player);
         }
@@ -1165,6 +1167,12 @@ internal sealed partial class WildHerds(IWildHost host, ISaddleHost saddle, Logg
     private bool GetsOn(HerdHorse horse, WildVisitor who)
     {
         var player = who.Entity;
+        // First what helps: Kiln may call riding off for the same reason.
+        if (SeatParts.Refuses(saddle, player, horse.Body) is { } missing)
+        {
+            host.Tell(player, missing.On(horse.Mount));
+            return false;
+        }
         if (!saddle.RidingAvailable(out _))
         {
             host.Tell(player, StableReply.No("ride/off").On(horse.Mount));
@@ -1172,7 +1180,9 @@ internal sealed partial class WildHerds(IWildHost host, ISaddleHost saddle, Logg
         }
         if (saddle.PlayerCharacterOf(player) is not { } character || saddle.CaptureEndpoint(horse.Body) is not { } parent || saddle.CaptureEndpoint(player) is not { } rider)
         {
-            host.Tell(player, StableReply.No("ride/not-now").On(horse.Mount));
+            host.Info(SaddlePolicy.NoSeat(player, horse.Body, saddle.PlayerCharacterOf(player) is null ? "Kiln doesn't know their character"
+                : saddle.CaptureEndpoint(horse.Body) is null ? "Kiln can't name the animal's body" : "Kiln can't name the player's body"));
+            host.Tell(player, StableReply.No("ride/unconfirmed").On(horse.Mount));
             return false;
         }
         if (!horse.Bond.Begin(who.Id)) return false;
@@ -1326,7 +1336,7 @@ internal sealed partial class WildHerds(IWildHost host, ISaddleHost saddle, Logg
             foreach (var herd in _all)
                 foreach (var horse in herd.Horses)
                 {
-                    if (horse.Body.IsNone || horse.Taken || horse.Aloft || horse.Plays && horse.Play!.Trust(there.Id) is null) continue;
+                    if (horse.Body.IsNone || horse.Taken || horse.Kept is not null || horse.Aloft || horse.Plays && horse.Play!.Trust(there.Id) is null) continue;
                     var far = Flat.Of(there.At).To(Flat.Of(horse.At));
                     if (far > (horse.Body == shown ? WildNumbers.BarsWithin + WildNumbers.BarsStay : WildNumbers.BarsWithin)) continue;
                     // The one they tame comes before all others.

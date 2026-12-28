@@ -176,7 +176,7 @@ public sealed partial class TamedSeamTests : IDisposable
         internal List<(EntityId Player, bool Announced)> Taught { get; } = [];
         public IEnumerable<EntityId> Players => [test._ada, test._ben];
         public bool HorsesMustBeTamed => test.World.Rules.HorsesMustBeTamed;
-        public bool? HasHorse(EntityId player) => test._kiln.As(test._mod, () => test._keeper.HasHorse(player));
+        public bool? HasMount(EntityId player) => test._kiln.As(test._mod, () => test._keeper.HasHorse(player));
         public bool? Knows(EntityId player) => Taught.Exists(t => t.Player == player);
         public void Teach(EntityId player, bool announce) => Taught.Add((player, announce));
     }
