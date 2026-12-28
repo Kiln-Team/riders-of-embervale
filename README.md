@@ -185,7 +185,7 @@ Animals: horse, pegasus, fox, leopard, croc, scorpion, turtle.
 
 **Known flaws**
 
-- Friends can't join a world with this mod at the moment: Kiln refuses them on the way in. The fault is in Kiln, and its next update repairs it. Playing alone works.
+- Friends should be able to join once the server, or whoever hosts, has Kiln 0.2.0-dev.33.42 or newer. Update that one first, then every player. It passed our tests, but no real group has confirmed it yet. Older versions of Kiln refuse friends on the way in.
 - Most pictures on this page still show the dragon's old back legs. Since 1.0.0-beta.4 it has new ones, with longer claws.
 - If you make tamed dragons smaller than full size, their claws hang a little above the floor of their own crater.
 - The finishing scene sometimes doesn't come, mostly on steep hills or right beside a deep hole. Then the dragon dies at once and leaves the same things.
