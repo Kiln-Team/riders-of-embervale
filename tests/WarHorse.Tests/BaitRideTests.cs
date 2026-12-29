@@ -653,4 +653,17 @@ public sealed class BaitRideTests : IDisposable
         // What follows the climb and the rolls begins when it is asked for.
         Assert.All(new[] { "bare_in", "bare_set", "bare_won", "bare_sit" }, name => Assert.False(RiderRoom.Of(rider.Full(name))!.Value.State.Timed, name));
     }
+
+    /// <summary>"Tame without quick keys": each sign is answered for them, whatever they press, and the ride goes its whole way.</summary>
+    [Theory]
+    [InlineData(0), InlineData(1), InlineData(2), InlineData(3), InlineData(4)]
+    public void AnsweredForThemItIsWonThoughTheyPressAllTheWrongKeys(int rarity)
+    {
+        SitsOn((HorseRarity)rarity, (ulong)rarity + 3);
+        _ride.Bucking.Answered = true;
+        Assert.True(Until(() => !_ride.Bucks, 60, AnswersWrong));
+        Assert.Equal(WildRideEnd.Won, _ride.End);
+        Assert.True(_ride.Bucking.Decided > 0);
+        Assert.Equal(_ride.Bucking.Decided, _ride.Bucking.Rights);
+    }
 }

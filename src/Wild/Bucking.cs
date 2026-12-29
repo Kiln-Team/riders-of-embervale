@@ -100,6 +100,8 @@ internal sealed class Bucking
     internal StabKeys? Presses { get; }
     /// <summary>Seconds by which their signs come sooner, so that a slow line takes nothing from the time they have to answer (<see cref="LineWatch"/>).</summary>
     internal double Line { get; set; }
+    /// <summary>Each throw is answered for them, and what they press counts for nothing (<see cref="PlayerSettings.TameWithoutQuickKeys"/>).</summary>
+    internal bool Answered { get; set; }
 
     /// <param name="hard">The server's factor on what a mistake costs.</param>
     internal Bucking(ulong seed, HorseRarity rarity, double hard, WildLife? life = null) : this(seed, (life ?? Mounts.Default.Wild!).Of(rarity), hard, (life ?? Mounts.Default.Wild!).Throws) { }
@@ -212,6 +214,9 @@ internal sealed class Bucking
         _ => null,
     };
 
+    /// <summary>The right lean, from the moment the sign of a throw is there until that throw is over. It goes by the throw and not by <see cref="Sign"/>: that may show the next one already while this one still counts.</summary>
+    private Vector2 Answers => Phase == BuckPhase.Throwing || Phase == BuckPhase.Gathered && Sign is not null ? Against(Row[_at].Kind) ?? default : default;
+
     /// <summary>One step on.</summary>
     /// <param name="seconds">The step.</param>
     /// <param name="keys">The player's walk keys or stick: X to the right, Y ahead.</param>
@@ -220,6 +225,7 @@ internal sealed class Bucking
         if (Phase is BuckPhase.Won or BuckPhase.Fell) return;
         if (!float.IsFinite(keys.X) || !float.IsFinite(keys.Y)) keys = default;
         if (keys.Length() > 1) keys = Vector2.Normalize(keys);
+        if (Answered) keys = Answers;
         if (Presses is not null) keys = Presses.Step(keys, _at, Sign is not null, Phase == BuckPhase.Throwing && Into > _from + 1e-9);
         // They hold on with both hands until it has gathered itself for the first time.
         Follows(seconds, Phase == BuckPhase.In ? default : keys);

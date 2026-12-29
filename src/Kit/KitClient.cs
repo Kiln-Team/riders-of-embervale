@@ -188,7 +188,7 @@ internal sealed class KitClient
         _moves.Attach();
         _charge = new ChargePanel();
         _charge.Attach();
-        _wild = new WildHudPanel(_horse, _keys, word => _channel.SendToServer(word));
+        _wild = new WildHudPanel(_horse, _keys, word => _channel.SendToServer(word), word => _channel.SendToServer(word));
         _wild.Attach();
         _dragon = new DragonRidePanel(word => _channel.SendToServer(word), _keys);
         _dragon.Attach();

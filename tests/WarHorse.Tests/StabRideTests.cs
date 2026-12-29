@@ -244,4 +244,17 @@ public sealed class StabRideTests : IDisposable
         Assert.NotEqual(WildRideEnd.Won, _ride.End);
         Assert.Empty(_world.Starts);
     }
+
+    /// <summary>"Tame without quick keys": each sign is answered for them, whatever they press, and the ride goes its whole way.</summary>
+    [Theory]
+    [InlineData(0), InlineData(1), InlineData(2), InlineData(3), InlineData(4)]
+    public void AnsweredForThemItIsWonThoughTheyPressAllTheWrongKeys(int rarity)
+    {
+        SitsOn(seed: (ulong)rarity + 3, rarity: (HorseRarity)rarity);
+        _ride.Bucking.Answered = true;
+        Assert.True(Until(() => !_ride.Bucks, 40, () => -(On.Sign ?? new(1, 0))));
+        Assert.Equal(WildRideEnd.Won, _ride.End);
+        Assert.True(_ride.Bucking.Decided > 0);
+        Assert.Equal(_ride.Bucking.Decided, _ride.Bucking.Rights);
+    }
 }

@@ -312,4 +312,17 @@ public sealed class RunRideTests : IDisposable
         Assert.Empty(_world.Driven);
         Assert.Equal(0, _gone, 0.001);
     }
+
+    /// <summary>"Tame without quick keys": each sign is answered for them, whatever they press, and the ride goes its whole way.</summary>
+    [Theory]
+    [InlineData(0), InlineData(1), InlineData(2), InlineData(3), InlineData(4)]
+    public void AnsweredForThemItIsWonThoughTheyPressAllTheWrongKeys(int rarity)
+    {
+        SitsOn(rarity: (HorseRarity)rarity, seed: (ulong)rarity + 3);
+        _ride.Bucking.Answered = true;
+        Assert.True(Until(() => !_ride.Bucks, 30, () => _world.Input.Current = FakeWorld.Keys(_step + 1) with { Move = -(_ride.Bucking.Sign ?? new(1, 0)) }));
+        Assert.Equal(WildRideEnd.Won, _ride.End);
+        Assert.True(_ride.Bucking.Decided > 0);
+        Assert.Equal(_ride.Bucking.Decided, _ride.Bucking.Rights);
+    }
 }

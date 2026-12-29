@@ -82,6 +82,9 @@ internal sealed class DragonRideGame(DragonRideRow row, DragonRideEase ease, int
     /// <summary>Nothing is asked for any more.</summary>
     internal void Drop() => (Prompt, _holdsOn) = (null, false);
 
+    /// <summary>For whoever has the keys answered for them: the right one, once it has been on the screen as long as a rider who is neither quick nor slow takes for it. None until then.</summary>
+    internal RideKey Answers => Prompt is { } prompt && _asked - _seen >= prompt.Window * DragonRideNumbers.AnsweredAt ? prompt.Key : RideKey.None;
+
     /// <summary>One step.</summary>
     /// <param name="pressed">What the rider's keys mean in this step.</param>
     /// <param name="holds">Interact is down.</param>

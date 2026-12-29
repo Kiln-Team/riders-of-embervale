@@ -377,6 +377,7 @@ Your own choice, which changes only your screen:
 | Bright flashes | on | A bright flash fills your screen when a dragon crashes into the ground out of the sky. Off: no flash, your screen only gets dark for a moment and then warm, there is no lightning in the red sky at the end of a fight, and what falls out of it strikes less brightly. |
 | Riders music | on | Plays the mod's own music while you fight a dragon at a trap, tame it in the air, or tame a pegasus. It follows what happens. The game's own music is silent meanwhile and comes back afterwards. How loud it is, the game's own music volume says. |
 | More time for dragon keys | off | Gives you much more time for each key while you tame a dragon, and one more slip (on Easy you already have it). The dragon doesn't ask for two keys in quick succession then. |
+| Tame without quick keys | off | The quick keys of every taming are done for you, on the back of a wild mount and on a wild dragon. For anyone who can't press keys quickly. You still see each sign and how the animal tries to throw you off, but nothing you press counts then, except the key to let go. Finding an animal, winning its trust and the fight with a dragon stay as they are. |
 
 ## What it changes in the game itself
 

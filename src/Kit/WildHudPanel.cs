@@ -7,7 +7,8 @@ using Kiln;
 namespace WarHorse;
 
 /// <param name="says">To the server.</param>
-internal sealed class WildHudPanel(HorseHudPanel own, KeyLearner keys, Action<WildHudSeen> says)
+/// <param name="wants">To the server: whether the throws are to be answered for this player.</param>
+internal sealed class WildHudPanel(HorseHudPanel own, KeyLearner keys, Action<WildHudSeen> says, Action<WildHudTaste> wants)
 {
     /// <summary>Where they come in, in units of a screen 1080 high: the bars from the left and over the lower edge, clear of the player's own horse;
     /// the arrows over the hotbar.</summary>
@@ -26,6 +27,8 @@ internal sealed class WildHudPanel(HorseHudPanel own, KeyLearner keys, Action<Wi
     /// <summary>The last number that was drawn, and the last one the server was told of.</summary>
     private volatile byte _drawn;
     private byte _told;
+    /// <summary>What the server knows of <see cref="PlayerSettings.TameWithoutQuickKeys"/> in this ride: without a word of it, that they answer themselves.</summary>
+    private bool _answered;
     private readonly PressedKeys _pressed = new();
     private float _lift, _lifted, _height;
 
@@ -82,6 +85,10 @@ internal sealed class WildHudPanel(HorseHudPanel own, KeyLearner keys, Action<Wi
     internal void Step(PressedKey pressed)
     {
         _pressed.Step(pressed);
+        var answered = Rides && Settings.Player.TameWithoutQuickKeys;
+        // A ride begins with nobody answering for them, and that needs no word.
+        if (answered != _answered && Rides) wants(new WildHudTaste(answered));
+        _answered = answered;
         if (_drawn is var drawn && drawn != 0 && drawn != _told && drawn == _heard.Said.Number) says(new WildHudSeen(_told = drawn));
     }
 
@@ -93,7 +100,10 @@ internal sealed class WildHudPanel(HorseHudPanel own, KeyLearner keys, Action<Wi
         if (_panel is not { } panel || _arrows is not { } arrows) return;
         var heard = _heard;
         var on = Environment.TickCount64 - heard.At < HorseHudPanel.SilenceMs && !HorseHudPanel.StepsAside(Ui.Screens.Current);
-        _model.Step(on ? heard.Said : WildHudMessage.Nothing, ui.DeltaSeconds, _pressed.Take());
+        var pressed = _pressed.Take();
+        // The right key goes down by itself then, and one of their own is no wrong one.
+        if (Settings.Player.TameWithoutQuickKeys) pressed = WildHudModel.Answer(heard.Said);
+        _model.Step(on ? heard.Said : WildHudMessage.Nothing, ui.DeltaSeconds, pressed);
         // The switch for the player's own horse isn't for this one: without its bars nobody can tell a good horse from a poor one.
         (panel.Visible, arrows.Visible) = (_model.Showing, _model.Bucking);
         if (_model.Showing && panel.IsVisible)

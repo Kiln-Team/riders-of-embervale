@@ -9,7 +9,7 @@ Bring down a dragon, climb on its back, and keep it.
 <a href="https://www.nexusmods.com/enshrouded/mods/580"><b>Get the mod</b></a> &nbsp;·&nbsp; <a href="https://frostdev.io/kiln/riders-of-embervale">Watch the films</a> &nbsp;·&nbsp; <a href="#install">Install</a> &nbsp;·&nbsp; <a href="docs/GUIDE.md">The whole guide</a> &nbsp;·&nbsp; <a href="https://discord.gg/7pjr8SMTfU">Discord</a>
 </p>
 
-> **This is the first public beta. The newest version is 1.0.0-beta.5.** It works well for us, but there is a lot nobody has tried yet. Back up your world first, and read [what we know and what we don't](#what-we-know-and-what-we-dont).
+> **This is the first public beta. The newest version is 1.0.0-beta.6.** It works well for us, but there is a lot nobody has tried yet. Back up your world first, and read [what we know and what we don't](#what-we-know-and-what-we-dont).
 
 ## Your first mount
 
@@ -19,6 +19,8 @@ Bring down a dragon, climb on its back, and keep it.
 2. **Feed one:** grain, vegetables, fruit or sugar. You hold it out in your hand. Then stay calmly beside it until it trusts you.
 3. **Get on and hold on.** An arrow shows each throw before it comes. Lean that way.
 4. **Make a War Horn** at the Hunter. Blow it to open your stable. From there you call your mount to you.
+
+Can't press keys quickly? Open Kiln's menu with `Insert`, go to Settings, Riders of Embervale, and switch on "Tame without quick keys". You still see everything the animal tries, but the keys are done for you. That goes for every animal and for the dragon.
 
 ## Six animals
 

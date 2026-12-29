@@ -4,11 +4,12 @@ using Kiln;
 namespace WarHorse;
 
 /// <summary>What a rider has chosen for themselves.</summary>
-internal readonly record struct RideTaste(bool Longer, CinemaShots Cinema)
+/// <param name="Answered">Each key is answered for them (<see cref="PlayerSettings.TameWithoutQuickKeys"/>).</param>
+internal readonly record struct RideTaste(bool Longer, CinemaShots Cinema, bool Answered = false)
 {
     /// <summary>As the rider's game sends it, with its first word.</summary>
-    internal int Pack() => (Longer ? 1 : 0) | (int)Cinema << 1;
-    internal static RideTaste Unpack(int packed) => new((packed & 1) != 0, (packed >> 1 & 3) switch { 1 => CinemaShots.Few, 2 => CinemaShots.None, _ => CinemaShots.All });
+    internal int Pack() => (Longer ? 1 : 0) | (int)Cinema << 1 | (Answered ? 8 : 0);
+    internal static RideTaste Unpack(int packed) => new((packed & 1) != 0, (packed >> 1 & 3) switch { 1 => CinemaShots.Few, 2 => CinemaShots.None, _ => CinemaShots.All }, (packed & 8) != 0);
 }
 
 /// <summary>A dragon that stands on the ground, for whoever climbs on: the ride's circle is around <paramref name="Middle"/>, and from there <paramref name="Stands"/> counts too.</summary>
@@ -185,7 +186,7 @@ internal sealed class DragonRides(IDragonRidesHost host)
     private void Sets(Rider one, RideTaste taste, IDragonSteed steed, WorldPosition middle, DragonMount? mount)
     {
         host.Begins(one.Who, steed, taste);
-        one.Ride = new DragonRide(host, steed, one.Who, one.Row, DragonRideEase.Of(host.Hard, taste.Longer), host.Seed(), middle, stands: mount?.Stands, breaks: mount?.Breaks ?? 0, takes: mount?.Thrown);
+        one.Ride = new DragonRide(host, steed, one.Who, one.Row, DragonRideEase.Of(host.Hard, taste.Longer), host.Seed(), middle, stands: mount?.Stands, breaks: mount?.Breaks ?? 0, takes: mount?.Thrown, answered: taste.Answered);
     }
 
     /// <param name="because">For the log, where it can say more than the player reads.</param>

@@ -56,6 +56,8 @@ internal static class DragonRideNumbers
     internal const double EarlyTakes = 0.15;
     /// <summary>The window opens when the rider's game says that the prompt is on their screen, and after so long anyway.</summary>
     internal const double OpensAnyway = 1;
+    /// <summary>Where the keys are answered for the rider: the share of its time a key is on the screen until it is.</summary>
+    internal const double AnsweredAt = 0.45;
     /// <summary>A step of a slow server and a jolt of the line cost nobody a grip.</summary>
     internal const double Grace = 0.15;
     /// <summary>Whoever has to hold on may let go for so long.</summary>

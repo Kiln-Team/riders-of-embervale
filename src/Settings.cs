@@ -204,6 +204,9 @@ public sealed class PlayerSettings
 
     [Comment("Gives you much more time for each key while you tame a dragon, and one more slip (on Easy you already have it). The dragon doesn't ask for two keys in quick succession then."), Personal("only changes how long your own keys wait")]
     public bool MoreTimeForDragonKeys { get; set; }
+
+    [Comment("The quick keys of every taming are done for you, on the back of a wild mount and on a wild dragon. For anyone who can't press keys quickly. You still see each sign and how the animal tries to throw you off, but nothing you press counts then, except the key to let go. Finding an animal, winning its trust and the fight with a dragon stay as they are."), Personal("only changes who answers the signs you see")]
+    public bool TameWithoutQuickKeys { get; set; }
 }
 
 /// <summary>The server's rules under the names the rest of the mod reads. Each read is the current value of the settings file, so a

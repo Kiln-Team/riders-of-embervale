@@ -661,4 +661,17 @@ public sealed class SkyRideTests : IDisposable
             Assert.True(first <= 6 && first + later >= 5 && later <= 6 * (most / 2), all);
         }
     }
+
+    /// <summary>"Tame without quick keys": each sign is answered for them, whatever they press, and the ride goes its whole way.</summary>
+    [Theory]
+    [InlineData(0), InlineData(1), InlineData(2), InlineData(3), InlineData(4)]
+    public void AnsweredForThemItIsWonThoughTheyPressAllTheWrongKeys(int rarity)
+    {
+        SitsOn((ulong)rarity + 3, (HorseRarity)rarity);
+        _ride.Bucking.Answered = true;
+        Assert.True(Until(() => !_ride.Bucks, 80, () => _world.Input.Current = FakeWorld.Keys(_step + 1) with { Move = -(_ride.Bucking.Sign ?? new(1, 0)) }));
+        Assert.Equal(WildRideEnd.Won, _ride.End);
+        Assert.True(_ride.Bucking.Decided > 0);
+        Assert.Equal(_ride.Bucking.Decided, _ride.Bucking.Rights);
+    }
 }

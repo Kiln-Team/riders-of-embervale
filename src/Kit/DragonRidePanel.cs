@@ -74,7 +74,7 @@ internal sealed class DragonRidePanel(Action<DragonRideWord> says, KeyLearner ke
         {
             // Another ride: its keys are counted from 1 again.
             (_told, _drawn, _down) = (0, 0, false);
-            says(new DragonRideWord(RideWord.Ready, new RideTaste(Settings.Player.MoreTimeForDragonKeys, Settings.Player.DragonCinemaShots).Pack()));
+            says(new DragonRideWord(RideWord.Ready, new RideTaste(Settings.Player.MoreTimeForDragonKeys, Settings.Player.DragonCinemaShots, Settings.Player.TameWithoutQuickKeys).Pack()));
         }
         _heard = new(view, Environment.TickCount64);
         Hides();
@@ -135,7 +135,9 @@ internal sealed class DragonRidePanel(Action<DragonRideWord> says, KeyLearner ke
     {
         if (_strength is not { } strength || _key is not { } key) return;
         var said = HorseHudPanel.StepsAside(Ui.Screens.Current) ? DragonRideView.Nothing : Said;
-        _model.Step(said, ui.DeltaSeconds, _pressed.Take());
+        var pressed = _pressed.Take();
+        // The server answers for them, and says so: what they press themselves is no wrong key.
+        _model.Step(said, ui.DeltaSeconds, Settings.Player.TameWithoutQuickKeys ? PressedKey.None : pressed);
         (strength.Visible, key.Visible) = (_model.Alpha > 0, _model.KeyAlpha > 0);
         if (!_model.Showing) return;
         var unit = ui.Height / 1080f;

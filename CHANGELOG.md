@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.0.0-beta.6
+
+- New personal option "Tame without quick keys" in Kiln's menu (`Insert`), on the Settings page under Riders of Embervale; off by default. The
+  quick keys of every taming are then done for you, on the back of a wild mount and on a wild dragon. You still see every sign and everything the
+  animal tries. It is for anyone who can't press keys quickly.
+- The server and every player need this version together.
+
 ## 1.0.0-beta.5
 
 - Whoever has only a dragon can make the War Horn too. Until now the Hunter offered it only after another animal was tamed.

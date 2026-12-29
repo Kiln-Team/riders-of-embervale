@@ -22,7 +22,7 @@ internal sealed class FakeDragonRide : IDragonRideHost, IDragonSteed
     private bool _holding;
     private int _shown;
 
-    internal FakeDragonRide(DragonRideRow row, ulong seed, double step = 1 / 30.0, DragonRideEase? ease = null, float hill = 0, DragonRideClips? clips = null, bool ground = false, int breaks = 0)
+    internal FakeDragonRide(DragonRideRow row, ulong seed, double step = 1 / 30.0, DragonRideEase? ease = null, float hill = 0, DragonRideClips? clips = null, bool ground = false, int breaks = 0, bool answered = false)
     {
         (_step, _moves, Hill) = (step, (float)Math.Min(step, DragonNumbers.MovesMost), hill);
         // As the wild one flies when the ride takes her over: on her circle, leaning.
@@ -41,7 +41,7 @@ internal sealed class FakeDragonRide : IDragonRideHost, IDragonSteed
                 _at += _velocity * _moves;
             }
         }
-        Ride = new DragonRide(this, this, new EntityId(7), row, ease ?? DragonRideEase.Of(WildDifficulty.Normal, false), seed, Middle, clips, Stands, breaks);
+        Ride = new DragonRide(this, this, new EntityId(7), row, ease ?? DragonRideEase.Of(WildDifficulty.Normal, false), seed, Middle, clips, Stands, breaks, answered: answered);
     }
 
     internal HuntWay? Stands { get; }
@@ -296,6 +296,25 @@ public sealed class DragonRideTests
         Assert.Equal(RideKey.None, keys.Read(default, true));
         Assert.Equal(RideKey.None, keys.Read(default, false));
         Assert.Equal(RideKey.Hold, keys.Read(default, true));
+    }
+
+    /// <summary>"Tame without quick keys": every key is answered for the rider, whatever they press or don't, the whole way with its breaks and its end.</summary>
+    [Theory]
+    [InlineData(true, false), InlineData(true, true), InlineData(false, false), InlineData(false, true)]
+    public void AnsweredForThemSheIsTamedWithoutASlip(bool air, bool wrong)
+    {
+        for (ulong seed = 1; seed <= 6; seed++)
+        {
+            var one = new FakeDragonRide(air ? DragonRideRow.Air : DragonRideRow.Ground, seed, ground: !air, answered: true)
+            {
+                Reacts = wrong ? 0.1 : null,
+                Line = 0.05,
+                Means = static (_, key) => key == RideKey.RollLeft ? RideKey.RollRight : RideKey.RollLeft,
+            }.Fly();
+            Assert.Equal((RideEnd.Tamed, 0), (one.Ride.End, one.Ride.Game.Slips));
+            // Each key was there to be seen first.
+            Assert.All(one.Prompts.Values, prompt => Assert.InRange(prompt.To - prompt.From, 0.2, 3));
+        }
     }
 
     // ------------------------------------------------------------------------------------------------------- the contest

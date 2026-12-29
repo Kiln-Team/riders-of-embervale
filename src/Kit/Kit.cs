@@ -29,7 +29,7 @@ internal static class Kit
         var log = mod.Context.Log;
         Settings.Register();
 
-        var channel = Network.Channel(ChannelName, version: "22");
+        var channel = Network.Channel(ChannelName, version: "23");
         _server = new KitServer(channel, log, own);
         _client = new KitClient(channel, mod.Context);
         channel.Register<HorseRequest>((m, c) => _server?.OnRequest(m, c), NetDirection.ToServer)
@@ -58,7 +58,8 @@ internal static class Kit
             .Register<WildHudSeen>((m, c) => { if (!c.Player.IsNone) _wild?.Hear(c.Player, m); }, NetDirection.ToServer)
             .Register<DragonBossView>((m, _) => _client?.OnBoss(m), NetDirection.ToClient)
             .Register<FinishView>((m, _) => DragonShows.Hear(m), NetDirection.ToClient)
-            .Register<FinishWord>((_, c) => { if (!c.Player.IsNone) hunts()?.Skips(c.Player); }, NetDirection.ToServer);
+            .Register<FinishWord>((_, c) => { if (!c.Player.IsNone) hunts()?.Skips(c.Player); }, NetDirection.ToServer)
+            .Register<WildHudTaste>((m, c) => { if (!c.Player.IsNone) _wild?.Wants(c.Player, m); }, NetDirection.ToServer);
         Events.On<AbilityCastedEvent>(e => { if (e.Cast.Ability.Id == TrapItem.Ability) traps()?.Cast(e.Cast.Caster); });
 
         _server.Attach();

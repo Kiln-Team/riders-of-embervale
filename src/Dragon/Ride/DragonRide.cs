@@ -97,8 +97,9 @@ internal interface IDragonRideHost
 /// <param name="clips">Her figures; those that are made today when nothing is said.</param>
 /// <param name="stands">How she stands on the ground, where the ride begins there; null: she flies.</param>
 /// <param name="breaks">So many of her breaks were reached in a ride before this one: it goes on from the last of them.</param>
+/// <param name="answered">Each key is answered for this rider, and what they press counts for nothing.</param>
 /// <param name="takes">Somebody takes her over when she has thrown her rider off, and is told how many breaks they had reached. Null, or its answer is no: she is wild again.</param>
-internal sealed class DragonRide(IDragonRideHost host, IDragonSteed steed, EntityId rider, DragonRideRow row, DragonRideEase ease, ulong seed, WorldPosition middle, DragonRideClips? clips = null, HuntWay? stands = null, int breaks = 0, Func<int, bool>? takes = null)
+internal sealed class DragonRide(IDragonRideHost host, IDragonSteed steed, EntityId rider, DragonRideRow row, DragonRideEase ease, ulong seed, WorldPosition middle, DragonRideClips? clips = null, HuntWay? stands = null, int breaks = 0, Func<int, bool>? takes = null, bool answered = false)
 {
     /// <summary>Said again this often though nothing changed: the rider's game takes away what it hears nothing more about.</summary>
     internal const double AgainEvery = 1;
@@ -324,7 +325,7 @@ internal sealed class DragonRide(IDragonRideHost host, IDragonSteed steed, Entit
     {
         var prompt = _game.Prompt;
         _quiet = prompt is null ? _quiet + seconds : 0;
-        var answer = _game.Step(passes, _keys.Read(host.Keys(Rider), _holds), _holds);
+        var answer = answered ? _game.Step(passes, _game.Answers, true) : _game.Step(passes, _keys.Read(host.Keys(Rider), _holds), _holds);
         if (answer != RideAnswer.None)
         {
             _answer = (answer, prompt?.Id ?? _answer.Prompt);

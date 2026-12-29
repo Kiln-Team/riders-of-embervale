@@ -1359,6 +1359,12 @@ internal sealed partial class WildHerds(IWildHost host, ISaddleHost saddle, Logg
         if (RiddenBy(player)?.Ride is { } ride && ride.Player == player) ride.Saw(number);
     }
 
+    /// <summary>Whoever sits on one of them wants its throws answered for them, or answers them.</summary>
+    internal void Answers(EntityId player, bool forThem)
+    {
+        if (RiddenBy(player)?.Ride is { } ride && ride.Player == player) ride.Bucking.Answered = forThem;
+    }
+
     /// <summary>The world ends or the mod unloads. Players first: each gets their body, camera and keys back. No horse stays without the mod.</summary>
     internal void Reset()
     {

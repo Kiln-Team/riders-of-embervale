@@ -9,7 +9,7 @@
   <PropertyGroup>
     <KilnModId>kiln-warhorse</KilnModId>
     <KilnModName>Riders of Embervale</KilnModName>
-    <Version>1.0.0-beta.5</Version>
+    <Version>1.0.0-beta.6</Version>
     <Description>Tame a wild animal of Embervale and ride it: horse, fox, snow leopard, crocodile, scorpion or turtle, and with luck a very rare pegasus that flies. Each is won in its own way, and each can do something the others can't. Blow your War Horn to open your stable, call your mount, and it comes to carry you, with the name you gave it and the armor you put on it. And when you want more, trap a dragon, wear her down, climb on her back and win her over high up in the sky. This is a public beta: back up your world first.</Description>
     <Authors>Frostdev</Authors>
     <AssemblyName>WarHorse</AssemblyName>

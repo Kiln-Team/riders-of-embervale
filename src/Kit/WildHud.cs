@@ -89,6 +89,13 @@ internal sealed record WildHudSeen(byte Number) : INetMessage<WildHudSeen>
     public static WildHudSeen Decode(ref NetReader r) => new(r.Byte());
 }
 
+/// <summary>The rider's game to the server, at the beginning of a ride and when they change it: whether its throws are to be answered for them (<see cref="PlayerSettings.TameWithoutQuickKeys"/>).</summary>
+internal sealed record WildHudTaste(bool Answered) : INetMessage<WildHudTaste>
+{
+    public void Encode(NetWriter w) => w.Bool(Answered);
+    public static WildHudTaste Decode(ref NetReader r) => new(r.Bool());
+}
+
 internal interface IWildHudHost
 {
     IEnumerable<EntityId> Players { get; }
@@ -98,6 +105,8 @@ internal interface IWildHudHost
     bool Send(EntityId player, WildHudMessage message);
     /// <summary>What had this number is on the player's screen.</summary>
     void Saw(EntityId player, byte number);
+    /// <summary>The throws are to be answered for this player, or not.</summary>
+    void Answers(EntityId player, bool forThem);
 }
 
 internal sealed class WildHudServer(IWildHudHost host)
@@ -159,6 +168,12 @@ internal sealed class WildHudServer(IWildHudHost host)
         if (_seen.TryGetValue(player, out var seen) && seen.Last.Number != 0) host.Saw(player, word.Number);
     }
 
+    /// <summary>A player's game: how they want this ride.</summary>
+    internal void Wants(EntityId player, WildHudTaste word)
+    {
+        if (_seen.TryGetValue(player, out var seen) && seen.Last.Bucks) host.Answers(player, word.Answered);
+    }
+
     private void Tell(EntityId player)
     {
         var known = _seen.GetValueOrDefault(player);
@@ -182,6 +197,7 @@ internal sealed class LiveWildHud(WildHerds herds, NetChannel channel) : IWildHu
     public IEnumerable<EntityId> Players => Capabilities.Is("kiln.players") ? Kiln.Players.All.Where(p => p.InGame).Select(p => p.Entity) : [];
     public WildSight? SeenBy(EntityId player, EntityId shown) => herds.SeenBy(player, shown);
     public void Saw(EntityId player, byte number) => herds.Saw(player, number);
+    public void Answers(EntityId player, bool forThem) => herds.Answers(player, forThem);
 
     public bool Send(EntityId player, WildHudMessage message)
     {
@@ -319,6 +335,9 @@ internal sealed class WildHudModel
 
         bool Presses(LeanSign sign) => (pressed & PressedKeys.Of(WildHudPainter.ActionOf(sign))) != 0;
     }
+
+    /// <summary>The key that answers what is asked for now.</summary>
+    internal static PressedKey Answer(WildHudMessage said) => said is { Bucks: true, Sign: not LeanSign.None } ? PressedKeys.Of(WildHudPainter.ActionOf(said.Sign)) : PressedKey.None;
 
     internal static readonly LeanSign[] Signs = [LeanSign.Forward, LeanSign.Left, LeanSign.Right, LeanSign.Back];
 

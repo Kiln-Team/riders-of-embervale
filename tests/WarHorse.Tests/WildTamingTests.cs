@@ -164,6 +164,40 @@ public sealed class WildTamingTests
         }
     }
 
+    /// <summary>"Tame without quick keys": each throw is answered for them, whatever their hands do, on every horse, on a hard server and on one that is slow.</summary>
+    [Theory]
+    [InlineData(0), InlineData(1), InlineData(2), InlineData(3), InlineData(4)]
+    public void AnsweredForThemEveryHorseIsWonAndTheyLeanAsAnybodyDoes(int rarity)
+    {
+        for (ulong seed = 0; seed < 40; seed++)
+            foreach (var dt in new[] { 1 / 60.0, Dt, 0.1 })
+            {
+                var ride = new Bucking(seed, (HorseRarity)rarity, 2) { Answered = true };
+                var (hands, leans) = (new Random((int)seed), 0f);
+                for (var t = 0.0; ride.Phase is not (BuckPhase.Won or BuckPhase.Fell); t += dt)
+                {
+                    ride.Tick(dt, new Vector2(hands.Next(-1, 2), hands.Next(-1, 2)));
+                    leans = Math.Max(leans, ride.Lean.Length());
+                    Assert.True(t < 60, "It bucks for ever.");
+                }
+                Assert.Equal((BuckPhase.Won, 1.0), (ride.Phase, ride.Grip));
+                Assert.Equal(ride.Decided, ride.Rights);
+                Assert.True(leans > 0.8, $"they hardly lean: {leans:0.00}");
+            }
+    }
+
+    /// <summary>Before a sign is there nobody can know what comes: they sit as still as anybody.</summary>
+    [Fact]
+    public void AnsweredForThemTheyLeanNoSoonerThanTheSign()
+    {
+        var ride = new Bucking(5, HorseRarity.Common, 1) { Answered = true };
+        while (ride.Sign is null)
+        {
+            ride.Tick(Dt, Vector2.UnitX);
+            if (ride.Sign is null) Assert.Equal(Vector2.Zero, ride.Lean);
+        }
+    }
+
     /// <summary>The numbers the design gives the owner.</summary>
     [Theory]
     [InlineData(0, 2)]

@@ -127,7 +127,8 @@ public sealed class DragonRidesTests
     {
         foreach (var longer in new[] { false, true })
             foreach (var cinema in Enum.GetValues<CinemaShots>())
-                Assert.Equal(new RideTaste(longer, cinema), RideTaste.Unpack(new RideTaste(longer, cinema).Pack()));
+                foreach (var answered in new[] { false, true })
+                    Assert.Equal(new RideTaste(longer, cinema, answered), RideTaste.Unpack(new RideTaste(longer, cinema, answered).Pack()));
         Assert.Equal(new RideTaste(false, CinemaShots.All), RideTaste.Unpack(0));
         Assert.Equal(CinemaShots.All, RideTaste.Unpack(-1).Cinema);
         Assert.Equal((CinemaShots.All, false), (new PlayerSettings().DragonCinemaShots, new PlayerSettings().MoreTimeForDragonKeys));

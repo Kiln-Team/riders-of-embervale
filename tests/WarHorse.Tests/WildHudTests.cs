@@ -37,6 +37,8 @@ public sealed class WildHudTests
 
         public List<(EntityId Who, byte Number)> Numbers = [];
         public void Saw(EntityId player, byte number) => Numbers.Add((player, number));
+        public List<(EntityId Who, bool ForThem)> Tastes = [];
+        public void Answers(EntityId player, bool forThem) => Tastes.Add((player, forThem));
     }
 
     private static WildSight Sight(double trust = 0, bool rides = false, Vector2? sign = null, double grip = 1, double done = 0, HorseGifts? gifts = null, string coat = "grey") =>
@@ -152,7 +154,45 @@ public sealed class WildHudTests
         Assert.Equal((byte)0, host.Sent.Last(sent => sent.To == Ann).Said.Number);
     }
 
+    /// <summary>"Tame without quick keys" counts for whoever sits on one, from the first word of their game, and goes off again when they turn it off.</summary>
+    [Fact]
+    public void WhoWantsTheThrowsAnsweredIsHeardWhileTheyRide()
+    {
+        var writer = new NetWriter();
+        new WildHudTaste(true).Encode(writer);
+        var reader = new NetReader(writer.ToArray());
+        Assert.Equal(new WildHudTaste(true), WildHudTaste.Decode(ref reader));
+        Assert.False(new PlayerSettings().TameWithoutQuickKeys);
+
+        var host = new Host();
+        var server = new WildHudServer(host);
+        host.Sights[Ann] = Sight(rides: true);
+        host.Sights[Ben] = Sight();
+        server.Wants(Ann, new WildHudTaste(true));
+        Run(server, 0.6);
+        server.Wants(Ann, new WildHudTaste(true));
+        server.Wants(Ben, new WildHudTaste(true));
+        server.Wants(Ann, new WildHudTaste(false));
+        Assert.Equal([(Ann, true), (Ann, false)], host.Tastes);
+    }
+
     // ---------------------------------------------------------------------------------------------------------- the model
+
+    /// <summary>And on their screen the right key goes down by itself.</summary>
+    [Fact]
+    public void AnsweredForThemTheRightKeyLightsUp()
+    {
+        foreach (var sign in WildHudModel.Signs)
+        {
+            var model = new WildHudModel();
+            var said = new WildHudMessage { Shows = true, Bucks = true, Sign = sign };
+            Assert.Equal(PressedKey.None, WildHudModel.Answer(said with { Bucks = false }));
+            Assert.Equal(PressedKey.None, WildHudModel.Answer(said with { Sign = LeanSign.None }));
+            for (var i = 0; i < 20; i++) model.Step(said, 1 / 60.0, WildHudModel.Answer(said));
+            Assert.Equal(KeySays.Right, model.Key(sign).Says);
+            Assert.All(WildHudModel.Signs.Where(other => other != sign), other => Assert.Equal(KeySays.Nothing, model.Key(other).Says));
+        }
+    }
 
     private static WildHudModel Shows(params WildSight[] sights)
     {
