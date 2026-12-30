@@ -1,0 +1,60 @@
+{
+ "comment": "Made by art/dragon/dragon_yard.py, in the shape of dragon-care.json.",
+ "files": {
+  "models/dragon-yard-clips.glb": ["scratch", "sniff_low", "stretch"]
+ },
+ "states": {},
+ "links": {
+  "scratch": {
+   "seconds": 7.9,
+   "blendIn": 0.4,
+   "blendCurve": "SmoothStep",
+   "clips": {
+    "scratch": {"turn": 0}
+   },
+   "from": "stand",
+   "to": "stand",
+   "goOverAt": 7.4
+  },
+  "sniff_low": {
+   "seconds": 8.1,
+   "blendIn": 0.4,
+   "blendCurve": "SmoothStep",
+   "clips": {
+    "sniff_low": {"turn": 0}
+   },
+   "from": "stand",
+   "to": "stand",
+   "goOverAt": 7.6
+  },
+  "stretch": {
+   "seconds": 13.6,
+   "blendIn": 0.4,
+   "blendCurve": "SmoothStep",
+   "clips": {
+    "stretch": {"turn": 0}
+   },
+   "from": "stand",
+   "to": "stand",
+   "goOverAt": 13.108
+  }
+ },
+ "moments": {
+  "scratch": {
+   "rubs": [
+    [2.0, 4.9]
+   ]
+  },
+  "sniff_low": {
+   "sniffs": [2.4, 3.6],
+   "breathesOut": [4.85]
+  },
+  "stretch": {
+   "yawns": [
+    [1.9, 2.8]
+   ],
+   "leftHandStrikes": [8.65],
+   "rightHandStrikes": [12.11]
+  }
+ }
+}

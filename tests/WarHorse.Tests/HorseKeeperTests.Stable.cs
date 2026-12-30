@@ -493,6 +493,52 @@ public sealed partial class HorseKeeperTests
         Assert.Equal("grey", State.Livery);
     }
 
+    /// <summary>If the winning player leaves during Take's busy wait and another character takes their slot, that character must not receive the mount.</summary>
+    [Fact]
+    public void ATamingThatWaitsOnBusyIsNeverGivenToTheNextCharacterInThatSlot()
+    {
+        var cam = HarnessPets.Character(3);
+        Give("bay");
+        var search = new TaskCompletionSource<bool>();
+        _world.Searches.Enqueue(search.Task);
+        var call = _kiln.As(_mod, () => _keeper.Call(_ada.Entity.Id));
+        _kiln.Step(5);
+        Assert.False(call.IsCompleted);
+
+        Queue<TaskCompletionSource> steps = [];
+        _world.Step = () =>
+        {
+            steps.Enqueue(new());
+            return steps.Last().Task;
+        };
+        var take = _kiln.As(_mod, () => _keeper.Take(_ada, Wild("grey")));
+        for (var i = 0; i < 3; i++)
+        {
+            _kiln.As(_mod, () => steps.Dequeue().SetResult());
+            _kiln.Step();
+        }
+        Assert.False(take.IsCompleted);
+
+        search.SetResult(true);
+        _kiln.StepUntil(() => call.IsCompleted, maxSteps: 600);
+        Assert.True(call.Result.Ok);
+        Leave(Ada);
+        // Another character occupies Ada's old entity slot before Take resumes.
+        _world.Characters[_ada.Entity.Id] = cam;
+        _world.Places[_ada.Entity.Id] = new(0, 0, 0);
+        _kiln.As(_mod, () => steps.Dequeue().SetResult());
+        _kiln.StepUntil(() => take.IsCompleted, maxSteps: 600);
+
+        Assert.Equal(("horse/not-ready", 0), (take.Result.Reply.Key, _wentWild));
+        Assert.Empty(_world.StableOf(cam).Horses);
+
+        // Even without a busy wait, a stale PlayerRef for Ada must not grant to Cam in that slot.
+        _world.Step = null;
+        var stale = Tame(Wild("cream"));
+        Assert.Equal(("horse/not-ready", 0), (stale.Reply.Key, _wentWild));
+        Assert.Empty(_world.StableOf(cam).Horses);
+    }
+
     /// <summary>A server without wild horses doesn't send anybody to look for one.</summary>
     [Fact]
     public void WhereNoHorsesLiveNobodyIsSentToFindOne()

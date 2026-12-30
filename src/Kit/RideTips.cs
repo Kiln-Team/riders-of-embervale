@@ -11,7 +11,7 @@ public sealed class RideRecord
     public int RidesWithTips { get; set; }
 }
 
-internal sealed class RideTips(NetChannel channel, Logger log)
+internal sealed class RideTips(NetChannel channel, Logger log, Func<EntityId, Mount?>? mountOf = null)
 {
     internal const int Rides = 3;
     private const string Key = "riding-tips";
@@ -38,12 +38,20 @@ internal sealed class RideTips(NetChannel channel, Logger log)
         return true;
     }
 
+    /// <summary>The message sent to a rider who just mounted <paramref name="mount"/>.</summary>
+    internal static RideTipsMessage ShowFor(Mount? mount) => new(true, mount?.Key ?? "");
+
+    /// <summary>Counts this ride and returns the tips message for <paramref name="horse"/>, or null once enough rides were shown.</summary>
+    internal RideTipsMessage? OnMountedMessage(RideRecord record, EntityId horse) =>
+        Count(record) ? ShowFor(mountOf?.Invoke(horse)) : null;
+
     private void OnMounted(HorseMoment moment)
     {
         if (moment.Rider.IsNone) return;
         try
         {
-            if (Count(CharacterData.Get<RideRecord>(moment.Rider, Key))) channel.SendTo(moment.Rider, new RideTipsMessage(true));
+            if (OnMountedMessage(CharacterData.Get<RideRecord>(moment.Rider, Key), moment.Horse) is { } message)
+                channel.SendTo(moment.Rider, message);
         }
         catch (Exception e) when (e is KilnUnavailableException or ArgumentException or InvalidDataException)
         {

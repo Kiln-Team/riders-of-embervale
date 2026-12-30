@@ -97,7 +97,7 @@ public sealed class DiveTests : IDisposable
             Saddle = new SaddleCoordinator(World, new SaddleCombatEngine(World), null!) { WindOf = _ => Wind };
             Saddle.LeftInTheAir += _ => Left.Add("under");
             Saddle.Dismounted += _ => Left.Add("afloat");
-            Saddle.Offer(new HorseBody(Body, Owner, default, Paddlers.Coat(key)));
+            Saddle.Offer(new HorseBody(Body, Owner, default, Mount.Coats[0].Key));
             World.Press(Rider, Body);
             World.SeatAll();
             Go(0.5);
@@ -123,11 +123,12 @@ public sealed class DiveTests : IDisposable
             return this;
         }
 
-        internal void Go(double seconds, float forward = 0, PlayerInputButtons hold = 0, PlayerInputButtons press = 0, double pitch = 0, Func<bool>? until = null)
+        internal void Go(double seconds, float forward = 0, PlayerInputButtons hold = 0, PlayerInputButtons press = 0, double pitch = 0, Func<bool>? until = null, int holds = 0)
         {
             var look = new Vector3(0, (float)Math.Sin(pitch * Math.PI / 180), (float)Math.Cos(pitch * Math.PI / 180));
             for (var i = 0; i < (int)Math.Round(seconds / Dt) && until?.Invoke() != true; i++)
             {
+                if (holds > 0 && i % 4 == 0) Saddle.HoldsMove(Rider, holds);
                 var pressed = i == 0 ? press : 0;
                 _step++;
                 World.Input.Current = new PlayerInputSample(PlayerInputStatus.Fresh, PlayerInputSource.Replicated,
@@ -335,6 +336,138 @@ public sealed class DiveTests : IDisposable
         tub.Go(5);
         Assert.False(tub.Ridden);
         Assert.Equal(0, tub.Sea.TakeOffs);
+    }
+
+    [Fact]
+    public void DivingEndsLieLowAndHonorsItsWait()
+    {
+        var croc = new Outing(key: "croc").Out();
+        var ride = croc.Saddle.Rides.Single();
+        var lurk = croc.Mount.KeyMoves.Single(move => move.Held is not null);
+        croc.Go(3, holds: lurk.Slot);
+        Assert.Equal(lurk.Held!.Hides, ride.LiesLow);
+        Assert.Equal(lurk.Held.Hides, ArmorPowers.Sitting(croc.Saddle.Rides).Single().Lies);
+
+        // Diving takes control: concealment ends at once and its wait starts, even before the key is released.
+        croc.Go(0.5, hold: PlayerInputButtons.Sneak, press: PlayerInputButtons.Sneak, holds: lurk.Slot);
+        Assert.True(croc.Sea.Flying);
+        Assert.Null(ride.LiesLow);
+        Assert.Null(ArmorPowers.Sitting(croc.Saddle.Rides).Single().Lies);
+        Assert.InRange(croc.Saddle.WaitsOf(Body).Left(lurk), 0.1, lurk.Blow.Cooldown);
+
+        // Releasing Lie low under water keeps it off for the rest of the dive and after surfacing.
+        croc.Saddle.HoldsMove(Rider, 0);
+        croc.Go(2);
+        Assert.Null(ride.LiesLow);
+        Assert.Null(ArmorPowers.Sitting(croc.Saddle.Rides).Single().Lies);
+        croc.Go(8, hold: PlayerInputButtons.Jump, until: () => !croc.Sea.Flying);
+        croc.Go(0.5);
+        Assert.False(croc.Sea.Flying);
+        Assert.Null(ride.LiesLow);
+        croc.Go(1, holds: lurk.Slot);
+        Assert.Equal(lurk.Held.Hides, ride.LiesLow);
+
+        // A longer wait started by diving still blocks re-entering after a quick surface.
+        const string slow = """
+            {"format": 1, "key": "slowlurk", "like": "croc", "order": 62, "words": "any",
+             "coats": [{"key": "slowlurk-swamp", "model": "models/mounts/croc/croc"}],
+             "parts": {"herds": false, "moves": [{"name": "lurk", "slot": 2, "again": 3, "held": {
+              "speed": 0.75, "swims": 1.3, "hides": 6, "covers": {"from": 0.45, "angle": 180, "lets": 1},
+              "looks": {"idle": {"in": "lie_in", "stays": "lie", "out": "lie_out"}, "walk": {"stays": "lie_walk"}, "tread": {"stays": "low"}, "swim": {"stays": "low_swim"}}}}]}}
+            """;
+        using var custom = Mounts.With("slowlurk", slow);
+        var quick = new Outing(key: "slowlurk").Out();
+        var quickRide = quick.Saddle.Rides.Single();
+        var slowLurk = quick.Mount.KeyMoves.Single(move => move.Held is not null);
+        quick.Go(3, holds: slowLurk.Slot);
+        Assert.Equal(6, quickRide.LiesLow);
+        quick.Go(0.45, hold: PlayerInputButtons.Sneak, press: PlayerInputButtons.Sneak, holds: slowLurk.Slot);
+        Assert.True(quick.Sea.Flying);
+        Assert.Null(quickRide.LiesLow);
+        quick.Go(3, hold: PlayerInputButtons.Jump, until: () => !quick.Sea.Flying, holds: slowLurk.Slot);
+        Assert.False(quick.Sea.Flying);
+        quick.Go(1.5, holds: slowLurk.Slot);
+        Assert.Null(quickRide.LiesLow);
+        quick.Go(2, holds: slowLurk.Slot);
+        Assert.Equal(6, quickRide.LiesLow);
+    }
+
+    [Fact]
+    public void ASpentDiverCannotSprintUnderWaterUntilItsBreathRecovers()
+    {
+        var croc = new Outing(key: "croc").Out();
+        croc.World.Rules.HorsesTire = true;
+        croc.Go(3 * croc.World.Rules.GallopSeconds, 1, hold: PlayerInputButtons.Sprint, until: () => croc.Wind.Spent);
+        Assert.True(croc.Wind.Spent);
+
+        croc.Go(0.6, 1, hold: PlayerInputButtons.Sneak | PlayerInputButtons.Sprint, press: PlayerInputButtons.Sneak);
+        Assert.True(croc.Sea.Flying);
+        croc.Go(1.0, 1, hold: PlayerInputButtons.Sprint);
+        var z0 = croc.World.Places[Body].Z;
+        croc.Go(1.0, 1, hold: PlayerInputButtons.Sprint);
+        Assert.True(croc.Wind.Spent);
+        Assert.True(croc.Wind.Share > 0, "spent under water, stamina recovers at normal dive speed");
+        Assert.InRange(croc.World.Places[Body].Z - z0, 5.3, 6.7);
+
+        // Once stamina recovers, the paid underwater sprint returns while air stays separate.
+        croc.Go(10, 1, hold: PlayerInputButtons.Sprint, until: () => !croc.Wind.Spent);
+        Assert.False(croc.Wind.Spent);
+        Assert.True(croc.Sea.Flying);
+        croc.Go(2.0, 1, hold: PlayerInputButtons.Sprint);
+        var (z1, share) = (croc.World.Places[Body].Z, croc.Wind.Share);
+        croc.Go(1.0, 1, hold: PlayerInputButtons.Sprint);
+        Assert.InRange(croc.World.Places[Body].Z - z1, 9.1, 10.9);
+        Assert.True(croc.Wind.Share < share);
+
+        // A diver whose underwater sprint is slower than surface halfway still tires under water and recovers.
+        var eel = new Outing().Out().Down();
+        eel.World.Rules.GallopSeconds = 5;
+        eel.World.Rules.RecoverSeconds = 6;
+        eel.Go(15, 1, hold: PlayerInputButtons.Sprint, until: () => eel.Wind.Spent);
+        Assert.True(eel.Wind.Spent);
+        eel.Go(1.0, 1, hold: PlayerInputButtons.Sprint);
+        var ez0 = eel.World.Places[Body].Z;
+        eel.Go(1.0, 1, hold: PlayerInputButtons.Sprint);
+        Assert.True(eel.Wind.Spent);
+        Assert.InRange(eel.World.Places[Body].Z - ez0, 5.3, 6.7);
+        eel.Go(10, 1, hold: PlayerInputButtons.Sprint, until: () => !eel.Wind.Spent);
+        Assert.False(eel.Wind.Spent);
+        eel.Go(1.0, 1, hold: PlayerInputButtons.Sprint);
+        var ez1 = eel.World.Places[Body].Z;
+        eel.Go(1.0, 1, hold: PlayerInputButtons.Sprint);
+        Assert.InRange(eel.World.Places[Body].Z - ez1, 8.2, 9.8);
+
+        // With stamina off, underwater sprint is unlimited.
+        var free = new Outing(key: "croc").Out();
+        free.World.Rules.HorsesTire = false;
+        free.Down();
+        free.Go(4.5, 1, hold: PlayerInputButtons.Sprint);
+        var fz = free.World.Places[Body].Z;
+        free.Go(1.0, 1, hold: PlayerInputButtons.Sprint);
+        Assert.InRange(free.World.Places[Body].Z - fz, 9.1, 10.9);
+        Assert.Equal(1, free.Wind.Share);
+    }
+
+    [Fact]
+    public void ExhaustionOnlyLimitsAPaidDiveSprintAndLeavesAirSeparate()
+    {
+        var croc = Mounts.Find("croc")!.Reins;
+        var dive = croc.Swimmer!.Dive!;
+        var keys = new DiveKeys(new(0, 1), 0, 0, false, false, Sprint: true);
+
+        // Paid underwater sprint: slows down to normal dive speed when winded, while air ticks down independently.
+        var paid = new Diving(dive, croc.Swimmer, croc.SwimPush, croc.Brakes);
+        paid.Begin(dive.Sprint, 0);
+        for (var i = 0; i < 40; i++) paid.Step(new DiveStep(Dt, keys, 3, 10, Winded: true));
+        Assert.Equal(dive.Speed, paid.Speed, 0.05);
+        Assert.Equal(dive.Air - 2, paid.Air, 0.01);
+
+        // Free underwater sprint (SprintCosts == 0): stays at full dive sprint even when winded.
+        var unpaid = new Diving(dive, Paddlers.Of(Paddlers.Boat).Reins.Swimmer!, croc.SwimPush, croc.Brakes);
+        unpaid.Begin(dive.Speed, 0);
+        for (var i = 0; i < 40; i++) unpaid.Step(new DiveStep(Dt, keys, 3, 10, Winded: true));
+        Assert.Equal(dive.Sprint, unpaid.Speed, 0.05);
+        Assert.Equal(dive.Air - 2, unpaid.Air, 0.01);
     }
 
     [Theory]

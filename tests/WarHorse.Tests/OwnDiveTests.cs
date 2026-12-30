@@ -610,6 +610,70 @@ public sealed class OwnDiveTests
         Assert.Contains(game.DiveDigs, d => !d.Edge);
     }
 
+    private static FakeOwn DiveToStand(string kind, Action<FakeOwn>? world = null)
+    {
+        var game = Up(50, 1);
+        if (kind == "whole") game.DiveHoleCheck = (_, _) => new DiveHole(0, false, "rock");
+        else if (kind == "drop") game.Ride.DiveLimits.RecordStrike(game.Clock, false);
+        world?.Invoke(game);
+        game.Pitch = -80;
+        game.Run(12, () => game.Ride.Phase == OwnPhase.Stands);
+        Assert.Equal(OwnPhase.Stands, game.Ride.Phase);
+        return game;
+    }
+
+    [Theory]
+    [InlineData("crater", 8)]
+    [InlineData("whole", 8)]
+    [InlineData("drop", 8)]
+    [InlineData("whole", 100)]
+    public void FinishingADiveSeesNearbyRocksForWalkAndDismount(string kind, int lookTakes)
+    {
+        var probe = DiveToStand(kind);
+        var (stood, yaw) = (probe.Ride.Feet!.Feet, probe.Ride.Feet.Yaw);
+        var level = HuntWay.Level(yaw);
+
+        // Walk: freestanding rock 6 m straight ahead of where the dive ends (only in Things).
+        var rockAt = stood + Vector3.Transform(new Vector3(0, 0, 6), level);
+        var walk = DiveToStand(kind, g =>
+        {
+            g.LookTakes = lookTakes;
+            g.Things.Add(new("rock", FakeOwn.World(rockAt + new Vector3(-2, 0, -2)), FakeOwn.World(rockAt + new Vector3(2, 5, 2))));
+        });
+        Assert.True(Vector3.Distance(walk.Ride.Feet!.Feet, stood) < 0.05f, $"{walk.Ride.Feet.Feet} vs {stood}");
+        if (lookTakes <= 8) Assert.NotEmpty(walk.Ride.Feet.Solids);
+        walk.Yaw = yaw;
+        walk.Pitch = Wings.LevelLook;
+        walk.Hold(1);
+        var nearest = float.MaxValue;
+        for (var end = walk.Clock + 35; walk.Clock < end;)
+        {
+            walk.Run(0.1);
+            foreach (var thing in walk.Things)
+                if (OwnBox.Of(FakeOwn.Off(thing.Min), FakeOwn.Off(thing.Max), walk.Ride.Feet.Feet, 0) is { Top: > 2.7f, Foot: < 6 } box)
+                    nearest = MathF.Min(nearest, box.Away);
+        }
+        var ahead = Vector3.Transform(walk.Ride.Feet.Feet - stood, Quaternion.Inverse(level)).Z;
+        Assert.True(ahead > 14, $"{kind} (takes {lookTakes}): ahead {ahead:0.0}");
+        Assert.True(nearest > OwnNumbers.SolidWide - 0.3f, $"{kind} (takes {lookTakes}): nearest {nearest:0.00}");
+
+        // Dismount: freestanding rock occupies her left dismount spot where the dive ends.
+        var left = stood + Vector3.Transform(ClimbsOffWay.Level(MountSide.Left), level);
+        var dismount = DiveToStand(kind, g =>
+        {
+            g.LookTakes = lookTakes;
+            g.Things.Add(new("rock", FakeOwn.World(left - new Vector3(0.6f, 0.2f, 0.6f)), FakeOwn.World(left + new Vector3(0.6f, 1.1f, 0.6f))));
+        });
+        Assert.True(Vector3.Distance(dismount.Ride.Feet!.Feet, stood) < 0.05f, $"{dismount.Ride.Feet.Feet} vs {stood}");
+        if (lookTakes <= 8) Assert.NotEmpty(dismount.Ride.Feet.Solids);
+        dismount.Pitch = Wings.LevelLook;
+        dismount.Hold(0, 0, PlayerInputButtons.Sneak).Run(0.1);
+        dismount.Hold().Run(16, () => dismount.Ride.Phase == OwnPhase.GetsOff);
+        Assert.Equal(OwnPhase.GetsOff, dismount.Ride.Phase);
+        Assert.Equal(MountSide.Right, dismount.WayOff!.Side);
+        Assert.True(dismount.Ride.Feet.IsTaken(left));
+    }
+
     // ----------------------------------------------------------------------------------------------- tiny test doubles
 
     private sealed class TestGroundWorld(OwnLand land, FireDestroys destroys) : IHuntGroundWorld

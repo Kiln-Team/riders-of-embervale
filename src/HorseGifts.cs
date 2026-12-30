@@ -109,6 +109,34 @@ internal readonly record struct HorseNumbers(double Speed, double Stamina, doubl
         return new(At(gifts.Speed, its.Speed), At(gifts.Speed, its.Dive), At(gifts.Turning, its.Turning), At(gifts.Jump, its.Jump), At(gifts.Strength, its.Push), At(flies, its.Climbs), At(flies, its.Glides));
     }
 
+    /// <summary>Applies care multipliers where stats are read without changing any saved gift. Neutral care returns this unchanged.</summary>
+    internal HorseNumbers WithCare(in CareFactors care, bool flies = false)
+    {
+        if (care.IsNeutral) return this;
+        AirShares? air = null;
+        if (flies || Air is not null)
+        {
+            var a = Air ?? AirShares.Average;
+            air = new AirShares(
+                a.Speed * care.Flight,
+                a.Dive * care.Flight,
+                a.Turning * care.Turning,
+                a.Jump * care.Jump,
+                a.Push * care.Strength,
+                a.Climbs * care.Turning,
+                a.Glides * care.Turning);
+        }
+        return new(
+            Speed * care.Speed,
+            Stamina * care.Stamina,
+            Recovery * care.Recovery,
+            Jump * care.Jump,
+            Turning * care.Turning,
+            Health * care.Health,
+            Strength * care.Strength,
+            air);
+    }
+
     // In the middle exactly 1, whatever the ends are.
     private static double At(double gift, (double Least, double Most) range)
     {

@@ -190,6 +190,98 @@ public sealed class OwnDragonHudTests
         void Inside(Pen pen, float wide, float high) => Assert.All(pen.All, d => Assert.True(d.At.X >= -0.01 && d.At.Y >= -0.01 && d.At.X + d.At.Width <= wide + 0.01 && d.At.Y + d.At.Height <= high + 0.01, $"{language}: {d}"));
     }
 
+    [Theory]
+    [InlineData("en")]
+    [InlineData("de")]
+    [InlineData("fr")]
+    public void TheDragonLessonFollowsTheServersBarrelRollRule(string language)
+    {
+        var painter = new OwnDragonPainter(key => Texts.Get(language, key));
+        var twiceText = Texts.Get(language, "own-dragon/roll");
+        var dodgeText = Texts.Get(language, "own-dragon/roll-dodge");
+        var dodgeButton = Texts.Get(language, "key/dodge");
+        Assert.DoesNotContain("own-dragon/", dodgeText, StringComparison.Ordinal);
+
+        (string Name, Func<RideAction, string?> Named, string? DodgeCap)[] boards =
+        [
+            ("learned dodge", a => a == RideAction.Dodge ? "Alt" : Keyboard.GetValueOrDefault(a), "Alt"),
+            ("unlearned dodge", a => Keyboard.GetValueOrDefault(a), null),
+            ("gamepad", _ => null, null),
+            ("long keys", a => a switch { RideAction.Sprint => "NumpadMultiply", RideAction.Jump => "BrowserForward", RideAction.Forward => "NumpadSubtract", RideAction.Left => "ContextMenu", _ => "PageDown" }, "PageDown"),
+        ];
+
+        foreach (var roll in Enum.GetValues<BarrelRoll>())
+        {
+            foreach (var (board, named, dodgeCap) in boards)
+            {
+                var rows = painter.Rows(named, OwnDragonShows.Flies, roll: roll);
+                Assert.Equal(roll == BarrelRoll.Off ? 7 : 8, rows.Count);
+                Assert.All(rows, r => Assert.DoesNotContain("/", r.Does + string.Concat(r.Keys.Select(k => k.Says)), StringComparison.Ordinal));
+
+                if (roll is BarrelRoll.Both or BarrelRoll.DoubleTap)
+                {
+                    var row = Assert.Single(rows, r => r.Does == twiceText);
+                    Assert.DoesNotContain(rows, r => r.Does == dodgeText);
+                    if (named(RideAction.Left) is { } left && named(RideAction.Right) is { } right)
+                        Assert.Equal([new OwnKey(left, true), new OwnKey(right, true)], row.Keys);
+                    else
+                        Assert.Equal([new OwnKey(Texts.Get(language, "key/side"), false)], row.Keys);
+                }
+                else if (roll == BarrelRoll.DodgeRoll)
+                {
+                    var row = Assert.Single(rows, r => r.Does == dodgeText);
+                    Assert.DoesNotContain(rows, r => r.Does == twiceText);
+                    Assert.Equal([dodgeCap is not null ? new OwnKey(dodgeCap, true) : new OwnKey(dodgeButton, false)], row.Keys);
+                }
+                else
+                {
+                    Assert.DoesNotContain(rows, r => r.Does == twiceText || r.Does == dodgeText);
+                }
+
+                // On the ground there is no roll in any mode.
+                var ground = painter.Rows(named, OwnDragonShows.Stands, roll: roll);
+                Assert.Equal(6, ground.Count);
+                Assert.DoesNotContain(ground, r => r.Does == twiceText || r.Does == dodgeText);
+
+                var pen = new Pen();
+                painter.Keys(pen, OwnDragonPanel.SampleModel(shows: OwnDragonShows.Flies), named, roll);
+                var words = pen.All.Where(d => d.Kind == "words").ToList();
+                Assert.Equal(rows.Sum(r => 1 + r.Keys.Count + (r.Together ? 1 : 0)), words.Count);
+                Assert.All(pen.All, d => Assert.True(d.At.X >= -0.01 && d.At.Y >= -0.01 && d.At.X + d.At.Width <= OwnDragonPainter.KeysWidth + 0.01 && d.At.Y + d.At.Height <= OwnDragonPainter.KeysHeight + 0.01, $"{language} {roll} {board}: {d}"));
+                foreach (var one in words)
+                {
+                    Assert.True(one.Size >= 11, $"{language} {roll} {board}: \"{one.Words}\" is {one.Size:0.0} high");
+                    Assert.DoesNotContain(words, other => other != one && one.At.X < other.At.X + other.At.Width && other.At.X < one.At.X + one.At.Width && one.At.Y < other.At.Y + other.At.Height - 3 && other.At.Y < one.At.Y + one.At.Height - 3);
+                }
+            }
+        }
+
+        // OwnDragonPanel follows live changes to the server's BarrelRoll setting.
+        var rule = BarrelRoll.Both;
+        var panel = new OwnDragonPanel(_ => { }, new KeyLearner(), barrelRoll: () => rule);
+        panel.Receive(new OwnDragonView { Phase = OwnDragonShows.Flies, Stamina = 255, Learns = true });
+        for (var t = 0.0; t < 3; t += 0.05) panel.StepHud(0.05);
+
+        List<string> Painted(BarrelRoll next)
+        {
+            rule = next;
+            var pen = new Pen();
+            panel.PaintKeys(pen);
+            return [.. pen.All.Where(d => d.Kind == "words").Select(d => d.Words)];
+        }
+
+        var enTwice = Texts.Get("en", "own-dragon/roll");
+        var enDodge = Texts.Get("en", "own-dragon/roll-dodge");
+        Assert.Contains(enTwice, Painted(BarrelRoll.Both));
+        Assert.Contains(enTwice, Painted(BarrelRoll.DoubleTap));
+        var dodgeWords = Painted(BarrelRoll.DodgeRoll);
+        Assert.Contains(enDodge, dodgeWords);
+        Assert.DoesNotContain(enTwice, dodgeWords);
+        var offWords = Painted(BarrelRoll.Off);
+        Assert.DoesNotContain(enTwice, offWords);
+        Assert.DoesNotContain(enDodge, offWords);
+    }
+
     [Fact]
     public void HerBreathTurnsToFireWhileSheBurns()
     {
@@ -474,5 +566,76 @@ public sealed class OwnDragonHudTests
             one.Holds(false, true);
             Assert.Equal([OwnWord.Bites], one.Words());
         }
+    }
+
+    [Fact]
+    public void TurningOffRidingTipsHidesTheDragonLessonWhileKeepingSignals()
+    {
+        var tips = false;
+        var panel = new OwnDragonPanel(_ => { }, new KeyLearner(), showTips: () => tips);
+        var painter = new OwnDragonPainter(k => Texts.Get("en", k));
+        OwnDragonModel Steps(OwnDragonView view, double seconds, bool aside = false)
+        {
+            panel.Receive(view);
+            OwnDragonModel model = null!;
+            for (var t = 0.0; t < seconds - 1e-9; t += 0.05) model = panel.StepHud(0.05, aside);
+            return model;
+        }
+        List<Drawn> ChargeDrawn(OwnDragonModel model)
+        {
+            var pen = new Pen();
+            painter.Charge(pen, model, 960, 540);
+            return pen.All;
+        }
+
+        // First ride on the ground: breath and moves stay, the riding guide does not appear.
+        var ground = new OwnDragonView { Phase = OwnDragonShows.Stands, Stamina = 255, Learns = true, Moves = OwnMoves.Ground };
+        var m = Steps(ground, 4);
+        Assert.Equal((1.0, 0.0, 0.0, OwnMoves.Ground), (m.Alpha, m.Keys, m.Landing, m.Now.Moves));
+
+        // First ride in the air: neither the large key guide nor the learner high-altitude landing cue appears.
+        var flies = new OwnDragonView { Phase = OwnDragonShows.Flies, Stamina = 255, Learns = true, Moves = OwnMoves.Gust };
+        m = Steps(flies, 4);
+        Assert.Equal((1.0, 0.0, 0.0), (m.Alpha, m.Keys, m.Landing));
+
+        // Real landing and dive signals stay available.
+        foreach (var landing in new[] { OwnLanding.Can, OwnLanding.Looks, OwnLanding.Lands, OwnLanding.Dives })
+        {
+            m = Steps(flies with { Landing = landing }, 0.6);
+            Assert.Equal((1.0, landing, 0.0), (m.Landing, m.Lands, m.Keys));
+            var pen = new Pen();
+            painter.Landing(pen, m, action => Keyboard.GetValueOrDefault(action));
+            Assert.Contains(pen.All, d => d.Kind == "words");
+        }
+
+        // Combat signals (aim reticle, charge bar, fire glow) stay available; the charge lesson text does not appear.
+        m = Steps(flies with { Charges = true, Mark = OwnMark.Creature }, 1.0);
+        Assert.Equal((1.0, 1.0, 1.0, 1.0, 0.0), (m.Mark, m.Creature, m.Charge, m.Ready, m.Keys));
+        var chargeOff = ChargeDrawn(m);
+        Assert.Contains(chargeOff, d => d.Kind == "fill");
+        Assert.DoesNotContain(chargeOff, d => d.Kind == "words");
+        m = Steps(flies with { Burns = true, Mark = OwnMark.Ground }, 0.5);
+        Assert.Equal((1.0, 1.0, 0.0), (m.Glow, m.Mark, m.Keys));
+
+        // Turning tips back on restores the first-ride lessons; turning them off again hides them right away.
+        tips = true;
+        Steps(ground, 0.2);
+        m = Steps(flies with { Charges = true }, 3);
+        Assert.Equal((1.0, 1.0, OwnLanding.Can, 1.0), (m.Keys, m.Landing, m.Lands, m.Ready));
+        Assert.Contains(ChargeDrawn(m), d => d.Kind == "words");
+
+        tips = false;
+        m = Steps(flies with { Charges = true }, 0.05);
+        Assert.DoesNotContain(ChargeDrawn(m), d => d.Kind == "words");
+        m = Steps(flies with { Charges = true }, 1.0);
+        Assert.Equal((0.0, 0.0, 1.0), (m.Keys, m.Landing, m.Charge));
+
+        // Turning tips off while fading out also drops the charge lesson immediately.
+        tips = true;
+        m = Steps(flies with { Charges = true }, 1.0);
+        Assert.Contains(ChargeDrawn(m), d => d.Kind == "words");
+        tips = false;
+        m = Steps(flies with { Charges = true }, 0.05, aside: true);
+        Assert.DoesNotContain(ChargeDrawn(m), d => d.Kind == "words");
     }
 }

@@ -35,6 +35,8 @@ internal readonly record struct LeapOrder(PlayerInputSample Keys, double? Spring
 /// <param name="gift">How much higher or lower than others this one leaps.</param>
 internal sealed class Leaping(Leaps how, double gift)
 {
+    internal double JumpFactor { get; set; } = gift;
+
     /// <summary>What the game takes off a body's speed up, each second.</summary>
     internal const double Gravity = 25;
     /// <summary>A jump that hasn't left the ground after so many seconds doesn't come.</summary>
@@ -205,7 +207,7 @@ internal sealed class Leaping(Leaps how, double gift)
     /// <summary>It jumps now. Returns how fast it goes ahead at least.</summary>
     private double Off(double metres)
     {
-        (_coming, _takes, _comes) = (metres * gift, how.Stamina * metres / how.High, Waits);
+        (_coming, _takes, _comes) = (metres * JumpFactor, how.Stamina * metres / how.High, Waits);
         return how.Ahead * metres / how.High;
     }
 

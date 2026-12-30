@@ -41,9 +41,9 @@ public sealed class ModelFilesTests
     {
         Glb horse = new("warhorse.glb"), pegasus = new("pegasus.glb");
         var shared = horse.Joints.Length - 4 - OfArmours.Length;
-        Assert.Equal(["f_sole_L", "f_sole_R", "r_sole_L", "r_sole_R", .. OfArmours], horse.Joints[shared..]);
+        Assert.Equal([.. Soles, .. OfArmours], horse.Joints[shared..]);
         Assert.Equal(horse.Joints[..shared], pegasus.Joints[..shared]);
-        string[] turned = ["root", .. new[] { "upper_arm", "forearm", "forefoot", "thigh", "lower_leg", "hind_foot" }.SelectMany(j => new[] { $"{j}_L", $"{j}_R" })];
+        string[] turned = ["root"]; // its legs' bones point like the horse's since the game's foot solver works on them (art/kit/leg_order.py)
         for (var i = 0; i < shared; i++)
         {
             Matrix4x4 a = horse.Bind(i), b = pegasus.Bind(i);
@@ -51,24 +51,27 @@ public sealed class ModelFilesTests
             var alike = Math.Abs(Quaternion.Dot(Quaternion.CreateFromRotationMatrix(a), Quaternion.CreateFromRotationMatrix(b))) > 1 - 1e-6f;
             Assert.True(alike != turned.Contains(horse.Joints[i]), $"{horse.Joints[i]} is turned {(alike ? "alike" : "differently")} on the two");
         }
-        Assert.Equal(76, pegasus.Joints[shared..^OfArmours.Length].Count(j => j.StartsWith("wing_", StringComparison.Ordinal)));
-        Assert.Equal(shared + 76 + OfArmours.Length, pegasus.Joints.Length);
+        Assert.Equal([.. OfArmours, .. Soles], pegasus.Joints[(shared + 76)..]); // its soles came last of all: no joint got another number
+        Assert.All(pegasus.Joints[shared..(shared + 76)], j => Assert.StartsWith("wing_", j, StringComparison.Ordinal));
+        Assert.All(Soles, j => Assert.True(Vector3.Distance(horse.Bind(Array.IndexOf(horse.Joints, j)).Translation, pegasus.Bind(Array.IndexOf(pegasus.Joints, j)).Translation) < 1e-5f, $"{j} has another place on the pegasus"));
     }
+
+    private static readonly string[] Soles = ["f_sole_L", "f_sole_R", "r_sole_L", "r_sole_R"];
 
     // What turns, floats or hangs on an armour by itself: art/model/armour_float.py says how, art/anim/armour_joints.py puts it into skeletons and clips.
     private static readonly string[] OfArmours = ["turn_head", "turn_neck", "turn_croup", "float_fl", "float_fr", "float_rl", "float_rr", "float_top", "page", "hang_tusk", "hang_throat", "stream", "rear_poll",
         "hang_neck", "hang_hip", "breath_L", "breath_R", "hang_breast"];
 
     /// <summary>An armour is changed on the living body, so every model a horse can wear has the horse's skeleton, joint by joint and in its place, and every one for the pegasus the pegasus's.
-    /// The armours' own joints stand behind the end of both: so no joint that was there before got another number.</summary>
+    /// The armours' own joints stand behind the end of both (the pegasus's soles behind those): so no joint that was there before got another number.</summary>
     [Fact]
     public void EveryModelOfAHorseHasItsJointsAndThoseOfTheArmoursLast()
     {
         Glb horse = new("warhorse.glb"), pegasus = new("pegasus.glb");
         Assert.Equal(OfArmours, horse.Joints[^OfArmours.Length..]);
-        Assert.Equal(OfArmours, pegasus.Joints[^OfArmours.Length..]);
+        Assert.Equal([.. OfArmours, .. Soles], pegasus.Joints[^(OfArmours.Length + Soles.Length)..]);
         for (var i = 1; i <= OfArmours.Length; i++)
-            Assert.True(Vector3.Distance(horse.Bind(horse.Joints.Length - i).Translation, pegasus.Bind(pegasus.Joints.Length - i).Translation) < 1e-5f, $"{OfArmours[^i]} has another place on the pegasus");
+            Assert.True(Vector3.Distance(horse.Bind(horse.Joints.Length - i).Translation, pegasus.Bind(pegasus.Joints.Length - Soles.Length - i).Translation) < 1e-5f, $"{OfArmours[^i]} has another place on the pegasus");
         var models = Path.Combine(Root, "models");
         var others = Directory.EnumerateFiles(Path.Combine(models, "armour"), "*.glb").Concat(Directory.EnumerateFiles(models, "tack*.glb")).Concat(Directory.EnumerateFiles(models, "wild*.glb")).ToArray();
         Assert.True(others.Length >= 8);

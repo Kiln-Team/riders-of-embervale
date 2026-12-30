@@ -193,6 +193,19 @@ ROWS = {
     "dragon-hand": Row(GAME, r"midboss_01_footstep_", 0.23, 0.85, 0.05, 10, 70, 6, 0.012, CLIP, "the wing hand", "on the ground: each wing hand"),
     "dragon-touch": Row(GAME, r"enemy_fog_dragon_land_hard_", 0.91, 0.92, 0.04, 15, 110, 2, 0.076, CLIP, "the middle of the body", "her feet take her weight as she comes down softly"),
     "dragon-sinks": Row(GAME, r"enemy_lizard_huge_bodyfall_sand_", 0.17, 0.75, 0.04, 10, 60, 2, 0.36, CLIP, "the chest", "her breast comes down to the ground"),
+    # At home. The air, weight and water all stop by the edge of the stable. No loops, even in her sleep.
+    "dragon-roost-hand": Row(DRAGON, r"dragon\.roost-hand-", .23, 1, 0, 5, 27, 4, .08, CLIP, "the wing hand", "she puts a hand into the straw"),
+    "dragon-roost-settle": Row(DRAGON, r"dragon\.roost-settle\Z", .30, 1, 0, 5, 27, 3, .14, CLIP, "the chest", "she sinks onto her breast"),
+    "dragon-roost-lift": Row(DRAGON, r"dragon\.roost-lift\Z", .19, 1, 0, 5, 27, 3, .13, CLIP, "the chest", "she pushes herself up"),
+    "dragon-roost-chin": Row(DRAGON, r"dragon\.roost-hand-", .085, 1, 0, 5, 27, 3, .08, CLIP, "the head", "her chin settles beside her hand"),
+    "dragon-roost-in": Row(DRAGON, r"dragon\.roost-in-", .088, 1, 0, 5, 27, 3, 0, CLIP, "her mouth", "in her sleep, while her ribs rise"),
+    "dragon-roost-out": Row(DRAGON, r"dragon\.roost-out-", .135, 1, 0, 5, 27, 3, 0, CLIP, "her mouth", "asleep she breathes out, sometimes with a low rumble"),
+    "dragon-roost-nose": Row(DRAGON, r"dragon\.roost-nose-[123]\Z", .085, 1, 0, 5, 27, 3, 0, "clip event and C#", "her mouth", "awake she breathes through her nose"),
+    "dragon-roost-murmur": Row(DRAGON, r"dragon\.roost-nose-", .11, 1, 0, 5, 27, 3, 0, "clip event and C#", "her mouth", "one breath in four can carry a growl"),
+    "dragon-roost-yawn": Row(DRAGON, r"dragon\.roost-yawn\Z", .30, 1, 0, 5, 27, 3, .22, CLIP, "her mouth", "she sighs as she falls asleep and yawns on waking"),
+    "dragon-roost-lap": Row(DRAGON, r"dragon\.roost-lap-", .065, 1, 0, 5, 27, 4, .08, CLIP, "her mouth", "she laps at the water"),
+    "dragon-roost-bite": Row(DRAGON, r"dragon\.roost-bite-", .038, 1, 0, 5, 27, 3, .35, CLIP, "her mouth", "she takes a mouthful from the trough"),
+    "dragon-roost-swallow": Row(DRAGON, r"dragon\.roost-swallow\Z", .08, 1, 0, 5, 27, 3, .16, CLIP, "her throat", "she lifts her head and swallows"),
     # What each blow of hers on the ground says (HERS below). Deep, all of it, and each another one: one hears which of them comes.
     "dragon-swing": Row(DRAGON, r"dragon\.swings-", 0.80, 1.00, 0.03, 15, 95, 2, 0.72, CLIP, "the wing's hand", "her wing sweeps over the ground: a rush that grows until it is there"),
     "dragon-lays": Row(GAME, r"enemy_fog_dragon_flap_0[247]\Z", 0.50, 0.66, 0.04, 12, 80, 3, 0.02, CLIP, "the wing's hand", "the wing slaps down on the ground at the end of it, and both of them after her gust"),
@@ -517,6 +530,38 @@ def trap(clip):
     return sorted((e | {"at": round(max(e["at"], .005), 4)} for e in (cue(name, t, slot) for t, name, slot in TRAP.get(clip, []))), key=lambda e: e["at"])
 
 
+def roost():
+    """Use the care animation's own clock and slots, including on a client joining mid-clip."""
+    table = json.loads((ROOT / "models" / "dragon-care.json").read_text(encoding="utf-8"))
+    out = {}
+    for clip, m in table["moments"].items():
+        ev = []
+        for kind, name, slot in (("breastSinks", "settle", "Chest"), ("heavesUp", "lift", "Chest"),
+                                 ("leftHandStrikes", "hand", "FootRL"), ("rightHandStrikes", "hand", "FootRR"),
+                                 ("headTouches", "chin", "Generic01"), ("bites", "bite", "Generic01"),
+                                 ("swallows", "swallow", "Generic02")):
+            ev += [cue("dragon-roost-" + name, t, slot) for t in m.get(kind, [])]
+        for i, t in enumerate(m.get("breathesOut", [])):
+            if clip == "bed_sleep":
+                # Her throat brightens from 0.4 to 3 s and from 6.4 to 9 s (glow). She breathes out just after each crest.
+                ev.append(cue("dragon-roost-in", t - 2.8, "Generic01"))
+                name = "out"
+            elif clip == "bed_drop":
+                name = "yawn"
+            else:
+                name = "murmur" if i == 2 else "nose"
+            ev.append(cue("dragon-roost-" + name, t, "Generic01"))
+        for start, _ in m.get("yawns", []):
+            ev.append(cue("dragon-roost-yawn", start, "Generic01"))
+        for start, end in m.get("drinks", []):
+            # One sound for each full jaw stroke (dips in art/dragon/at_home.py).
+            for i in range(int((end - start) / .62)):
+                ev.append(cue("dragon-roost-lap", start + .62 * i, "Generic01"))
+        loops = clip in table["states"]
+        out[clip] = within(ev, table["states" if loops else "links"][clip]["seconds"], loops)
+    return out
+
+
 def dragons():
     """clip -> its sounds, for each clip of the dragon on the ground that has a foot, a hand or her breast come down, or her feet push her off, or ropes that hold her."""
     table, out = json.loads((ROOT / "models" / "dragon-flight.json").read_text(encoding="utf-8")), {}
@@ -532,4 +577,4 @@ def dragons():
             ev.append(cue("dragon-touch", min(moments["leftFootStrikes"] + moments["rightFootStrikes"]), "Pelvis"))
         if ev:
             out[clip] = within(ev, *length[clip])
-    return out
+    return out | roost()

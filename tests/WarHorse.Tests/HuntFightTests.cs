@@ -574,6 +574,135 @@ public sealed class HuntFightTests
         Assert.True(far > 20, $"{far}");
     }
 
+    private sealed class Ledge(Func<double, double, double> high, Func<WorldPosition, bool>? deadly = null) : IHuntPlace
+    {
+        public double? Ground(WorldPosition place) => FakeHunt.Bait.Y + high(place.X - FakeHunt.Bait.X, place.Z - FakeHunt.Bait.Z);
+        public bool? Clear(WorldPosition from, WorldPosition to) => true;
+        public bool? Deadly(WorldPosition feet) => deadly?.Invoke(feet) ?? false;
+        public bool NearBase(WorldPosition place) => false;
+        public IHuntLook Around(WorldPosition min, WorldPosition max) => new Empty();
+        public void Blocks(in HuntSolid by) { }
+        private sealed class Empty : IHuntLook { public IReadOnlyList<HuntSolid>? Next() => []; }
+    }
+
+    /// <summary>A Far throw along a ledge with a drop or deadly Shroud four metres to the right and a player facing 20 degrees right must only play a sequence whose actual path, landing and slide are checked.</summary>
+    [Fact]
+    public void TheSequenceThatPlaysStaysOnTheLedge()
+    {
+        var hunt = new FakeHunt(clearing: true, land: new Ledge((x, _) => x > 4 ? -20 : 0));
+        while (!hunt.Floor!.Known) hunt.Floor.Look();
+        var at = new Vector3(0, 0, hunt.Floor.Middle.Z - 5);
+        const float looks = 20;
+
+        // Direct check: +20 deg goes 5.13 m right (off the 4 m drop), so Far deflects to the next playable slot (-25 deg) with zero rounding drift.
+        var (goes, way) = hunt.Mind.Flies(at, HuntThrow.Far, Vector3.UnitZ, looks);
+        Assert.Equal(HuntThrow.Far, goes);
+        var actualYaw = HuntThrows.Goes(looks, HuntWay.YawOf(way));
+        Assert.Equal(0, MathF.Abs(HuntWay.Off(actualYaw, HuntWay.YawOf(way))), 2);
+        Assert.NotEqual(HuntThrows.Of(HuntThrow.Far, looks, looks), HuntThrows.Of(goes, looks, HuntWay.YawOf(way)));
+        var actual = Vector3.Transform(Vector3.UnitZ, HuntWay.Level(actualYaw));
+        foreach (var more in new[] { 0f, 2.5f })
+            Assert.True(hunt.Floor.Lives(at + actual * (HuntThrows.Far + more)) is { } ground && at.Y + HuntThrows.FarUp - ground <= HuntThrows.FallsFree, $"actual {actualYaw} deg at {at + actual * (HuntThrows.Far + more)}");
+
+        // Through Lands: uses the player's body yaw for both unblocked and guarded throws, and re-checks at launch if they turn before the sequence starts.
+        hunt.Put(FakeHunt.Ada, hunt.At(-34, 5));
+        hunt.Until(HuntStage.Eats).Mind.KnotHit(FakeHunt.Ada);
+        hunt.Until(HuntStage.Fights);
+        hunt.Harmed.Clear();
+        hunt.Hunters[FakeHunt.Ada] = new(FakeHunt.Ada, "", at) { Yaw = looks };
+        hunt.Step();
+        hunt.Harmed.Clear();
+        hunt.Mind.Lands(new(FakeHunt.Ada, HuntBlow.SwipeRight, 0.3) { Throws = HuntThrow.Far, Way = Vector3.UnitZ, Blocks = true });
+        var hit = Assert.Single(hunt.Harmed).Harm;
+        Assert.Equal(HuntThrow.Far, hit.Throws);
+        Assert.Equal(0, MathF.Abs(HuntWay.Off(HuntThrows.Goes(looks, HuntWay.YawOf(hit.Way)), HuntWay.YawOf(hit.Way))), 2);
+        Assert.Equal(HuntThrow.Near, hit.Guarded.Throws);
+        Assert.Equal(0, MathF.Abs(HuntWay.Off(HuntThrows.Goes(looks, HuntWay.YawOf(hit.Guarded.Way)), HuntWay.YawOf(hit.Guarded.Way))), 2);
+        foreach (var more in new[] { 0f, 2.5f })
+            Assert.True(hunt.Floor.Lives(at + hit.Way * (HuntThrows.Far + more)) is { } g && at.Y + HuntThrows.FarUp - g <= HuntThrows.FallsFree);
+
+        // Player faced 0 deg when hit, then turned 20 deg right before the sequence could launch: Pick re-checks with live stance and avoids the drop.
+        hunt.Hunters.Clear();
+        hunt.For(HuntThrows.Up(HuntThrow.Far) + HuntThrows.Free + 0.1);
+        hunt.Hunters[FakeHunt.Ada] = new(FakeHunt.Ada, "", at) { Yaw = 0 };
+        hunt.Step();
+        hunt.Harmed.Clear();
+        hunt.Mind.Lands(new(FakeHunt.Ada, HuntBlow.SwipeRight, 0.3) { Throws = HuntThrow.Far, Way = Vector3.UnitZ, Blocks = true });
+        var calm = Assert.Single(hunt.Harmed).Harm;
+        Assert.Equal((HuntThrow.Far, 0), (calm.Throws, HuntThrows.Way(0, HuntWay.YawOf(calm.Way))));
+        Assert.NotNull(hunt.LastFlies);
+        var turned = HuntThrows.Pick(calm.Throws, calm.Way, looks, blocked: false, swims: false, grounded: true, how => hunt.LastFlies!(at, how, looks));
+        Assert.NotNull(turned);
+        Assert.Equal(HuntThrow.Far, turned.Value.How);
+        Assert.NotEqual(HuntThrows.Of(HuntThrow.Far, looks, looks), turned.Value.Sequence);
+        Assert.Equal(HuntThrows.Of(HuntThrow.Far, looks, -25), turned.Value.Sequence);
+
+        // Blocked path on the quantized +20 deg ray while the intended 0 deg ray is clear: rejects +20 deg and picks a clear playable ray.
+        var walled = new FakeHunt(clearing: true, land: new Ledge((_, _) => 0)) { Clears = (_, to) => to.X <= 4 };
+        while (!walled.Floor!.Known) walled.Floor.Look();
+        var (wHow, wWay) = walled.Mind.Flies(at, HuntThrow.Far, Vector3.UnitZ, looks);
+        Assert.Equal(HuntThrow.Far, wHow);
+        Assert.True((at + wWay * HuntThrows.Far).X <= 4, $"{at + wWay * HuntThrows.Far}");
+        Assert.Equal(0, MathF.Abs(HuntWay.Off(HuntThrows.Goes(looks, HuntWay.YawOf(wWay)), HuntWay.YawOf(wWay))), 2);
+
+        // Safe landing at 15 m, drop only on the 17.5 m slide along the played ray: rejects straight ahead and deflects onto safe ground.
+        var slideEdge = new FakeHunt(clearing: true, land: new Ledge((_, z) => z > hunt.Floor.Middle.Z + 12.5 ? -20 : 0));
+        while (!slideEdge.Floor!.Known) slideEdge.Floor.Look();
+        var slideAt = new Vector3(0, 0, slideEdge.Floor.Middle.Z - 3);
+        Assert.Equal(0f, slideEdge.Floor.Lives(slideAt + Vector3.UnitZ * HuntThrows.Far)!.Value, 2);
+        var (slHow, slWay) = slideEdge.Mind.Flies(slideAt, HuntThrow.Far, Vector3.UnitZ, 0);
+        Assert.Equal(HuntThrow.Far, slHow);
+        Assert.NotEqual(0, HuntThrows.Way(0, HuntWay.YawOf(slWay)));
+        foreach (var more in new[] { 0f, 2.5f })
+            Assert.True(slideEdge.Floor.Lives(slideAt + slWay * (HuntThrows.Far + more)) is { } sg && slideAt.Y + HuntThrows.FarUp - sg <= HuntThrows.FallsFree);
+
+        // Deadly Shroud to the right: neither landing, slide nor path enters deadly Shroud.
+        var shrouded = new FakeHunt(clearing: true, land: new Ledge((_, _) => 0, feet => feet.X - FakeHunt.Bait.X > 1));
+        while (!shrouded.Floor!.Known) shrouded.Floor.Look();
+        var byShroud = new Vector3(-3, 0, shrouded.Floor.Middle.Z - 5);
+        Assert.False(shrouded.Floor.IsDeadly(byShroud));
+        Assert.NotNull(shrouded.Floor.Lives(byShroud + Vector3.UnitZ * HuntThrows.Far));
+        var (sHow, sWay) = shrouded.Mind.Flies(byShroud, HuntThrow.Far, Vector3.UnitZ, looks);
+        Assert.True(sHow >= HuntThrow.Near);
+        var sFar = sHow == HuntThrow.Far ? HuntThrows.Far : HuntThrows.Near;
+        Assert.Equal(0, MathF.Abs(HuntWay.Off(HuntThrows.Goes(looks, HuntWay.YawOf(sWay)), HuntWay.YawOf(sWay))), 2);
+        foreach (var more in new[] { 0f, 2.5f }) Assert.NotNull(shrouded.Floor.Lives(byShroud + sWay * (sFar + more)));
+
+        // Narrow ledge (drop 4 m on both sides): Far cannot fit in any playable slot, downgrades to Near along +20 deg (2.39 m landing, 3.25 m slide).
+        var narrow = new FakeHunt(clearing: true, land: new Ledge((x, _) => Math.Abs(x) > 4 ? -20 : 0));
+        while (!narrow.Floor!.Known) narrow.Floor.Look();
+        var (nHow, nWay) = narrow.Mind.Flies(at, HuntThrow.Far, Vector3.UnitZ, looks);
+        Assert.Equal(HuntThrow.Near, nHow);
+        Assert.Equal(0, MathF.Abs(HuntWay.Off(HuntThrows.Goes(looks, HuntWay.YawOf(nWay)), HuntWay.YawOf(nWay))), 2);
+        foreach (var more in new[] { 0f, 2.5f }) Assert.True(Math.Abs((at + nWay * (HuntThrows.Near + more)).X) <= 4);
+
+        // Very narrow ledge (drop 2 m on both sides): neither Far nor Near fits; Pick plays Down when grounded unblocked, nothing when airborne or blocked, and InWater when swimming.
+        var thin = new FakeHunt(clearing: true, land: new Ledge((x, _) => Math.Abs(x) > 2 ? -20 : 0));
+        while (!thin.Floor!.Known) thin.Floor.Look();
+        Assert.Equal(HuntThrow.Down, thin.Mind.Flies(at, HuntThrow.Far, Vector3.UnitZ, looks).How);
+        var onGround = HuntThrows.Pick(HuntThrow.Far, Vector3.UnitZ, looks, blocked: false, swims: false, grounded: true, how => thin.Mind.Flies(at, how, Vector3.UnitZ, looks));
+        Assert.Equal((HuntThrow.Down, HuntThrows.Of(HuntThrow.Down, looks, 0)), onGround);
+        Assert.Null(HuntThrows.Pick(HuntThrow.Far, Vector3.UnitZ, looks, blocked: false, swims: false, grounded: false, how => thin.Mind.Flies(at, how, Vector3.UnitZ, looks)));
+        Assert.Null(HuntThrows.Pick(HuntThrow.Near, Vector3.UnitZ, looks, blocked: true, swims: false, grounded: true, how => thin.Mind.Flies(at, how, Vector3.UnitZ, looks)));
+        Assert.Equal((HuntThrow.Far, HuntThrows.InWater), HuntThrows.Pick(HuntThrow.Far, Vector3.UnitZ, looks, blocked: false, swims: true, grounded: false, how => thin.Mind.Flies(at, how, Vector3.UnitZ, looks)));
+
+        // Every combination of facing and throw direction on a ledge lands and slides safely with zero rounding drift and never throws backward.
+        foreach (var how in new[] { HuntThrow.Near, HuntThrow.Far })
+            for (var yaw = -180; yaw < 180; yaw += 20)
+                for (var turn = -180; turn < 180; turn += 15)
+                {
+                    var (did, to) = hunt.Mind.Flies(at, how, Vector3.Transform(Vector3.UnitZ, HuntWay.Level(turn)), yaw);
+                    if (did <= HuntThrow.Down) continue;
+                    var playsYaw = HuntThrows.Goes(yaw, HuntWay.YawOf(to));
+                    Assert.Equal(0, MathF.Abs(HuntWay.Off(playsYaw, HuntWay.YawOf(to))), 2);
+                    Assert.True(MathF.Abs(HuntWay.Off(turn, playsYaw)) <= 70.05f, $"yaw {yaw} turn {turn} -> {playsYaw}");
+                    var (metres, high) = did == HuntThrow.Far ? (HuntThrows.Far, HuntThrows.FarUp) : (HuntThrows.Near, HuntThrows.NearUp);
+                    var dir = Vector3.Transform(Vector3.UnitZ, HuntWay.Level(playsYaw));
+                    foreach (var more in new[] { 0f, 2.5f })
+                        Assert.True(hunt.Floor.Lives(at + dir * (metres + more)) is { } g && at.Y + high - g <= HuntThrows.FallsFree, $"how {how} yaw {yaw} turn {turn} -> {playsYaw}");
+                }
+    }
+
     /// <summary>In the best armor there is, on "Normal": a quick one a fifth, a heavy one a third to a half, and it takes them off their feet.</summary>
     [Fact]
     public void HerBlowsAreMadeForTheBestArmor()

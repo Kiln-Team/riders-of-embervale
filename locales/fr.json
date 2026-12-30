@@ -1,0 +1,175 @@
+{
+  "config": {
+    "riding": {
+      "name": "Équitation",
+      "autoPathing": {
+        "name": "Guidage automatique",
+        "description": "Aide votre monture à franchir les petits rebords, à contourner les obstacles et à ralentir avant les murs et les falaises quand vous la montez ou qu’elle vous suit."
+      },
+      "slowedBySnowAndMud": {
+        "name": "Ralenti par la neige et la boue",
+        "description": "Effet de la neige profonde et de la boue sur une monture montée. 0 % ne ralentit pas, 100 % est normal selon l’animal, 200 % ralentit deux fois plus."
+      }
+    },
+    "care": {
+      "name": "Soins",
+      "mountsNeedCare": {
+        "name": "Les montures ont besoin de soins",
+        "description": "En voyage, les montures ont faim, ont soif et se fatiguent. Désactivez cette option pour garder leurs caractéristiques intactes. Elles peuvent toujours vivre à l’écurie."
+      },
+      "mountsNeedFood": {
+        "name": "Les montures ont besoin de nourriture",
+        "description": "La faim réduit la santé et la force."
+      },
+      "mountsNeedWater": {
+        "name": "Les montures ont besoin d’eau",
+        "description": "La soif réduit l’endurance et ralentit sa récupération."
+      },
+      "mountsNeedRest": {
+        "name": "Les montures ont besoin de repos",
+        "description": "Une monture fatiguée court et vole moins vite et saute moins haut."
+      },
+      "howFastTheyNeedIt": {
+        "name": "Vitesse des besoins",
+        "description": "À 100 %, la faim, la soif et la fatigue progressent au rythme habituel."
+      },
+      "howFarStatsCanFall": {
+        "name": "Baisse maximale",
+        "description": "De combien une caractéristique baisse quand la jauge correspondante est vide."
+      },
+      "wellCaredForBonus": {
+        "name": "Bonus de soins",
+        "description": "Gain sur toutes les caractéristiques d’une monture bien soignée."
+      },
+      "foodLastsHours": {
+        "name": "Délai avant la faim",
+        "description": "Heures de voyage nécessaires pour vider la jauge de nourriture."
+      },
+      "waterLastsHours": {
+        "name": "Délai avant la soif",
+        "description": "Heures de voyage nécessaires pour vider la jauge d’eau."
+      },
+      "restLastsHours": {
+        "name": "Délai avant la fatigue",
+        "description": "Heures de voyage à allure normale nécessaires pour vider la jauge de repos."
+      },
+      "restAtHomeMinutes": {
+        "name": "Durée du repos à l’écurie",
+        "description": "Minutes nécessaires pour remplir la jauge de repos à l’abri."
+      },
+      "homeWithoutPlaceFloor": {
+        "name": "Minimum sans écurie",
+        "description": "Sans place attribuée, une monture renvoyée garde au moins ce niveau dans chaque jauge. Après une fugue, elle repart à ce niveau."
+      },
+      "troughReachMeters": {
+        "name": "Portée des auges",
+        "description": "Distance maximale entre la place de la monture et une auge ou un abreuvoir."
+      },
+      "mountsCanRunAway": {
+        "name": "Les montures peuvent fuguer",
+        "description": "Une monture peut fuguer si une jauge reste vide trop longtemps. Désactivez cette option pour faire revenir les montures en fuite."
+      },
+      "howLongUntilItRunsAway": {
+        "name": "Délai avant la fugue",
+        "description": "Durée en minutes pendant laquelle une jauge doit rester vide en voyage."
+      },
+      "mountsGoHomeByThemselves": {
+        "name": "Retour automatique",
+        "description": "Une monture laissée loin derrière vous rentre à l’écurie."
+      },
+      "howFarYouCanLeaveIt": {
+        "name": "Distance de retour",
+        "description": "Au-delà de cette distance, le délai de retour commence."
+      },
+      "mountsLiveAtTheirPlace": {
+        "name": "Les montures vivent à l’écurie",
+        "description": "Affiche les montures à leur place quand des joueurs sont proches. Sinon, seul le mobilier reste visible."
+      },
+      "mountsAtHomeAroundOnePlace": {
+        "name": "Montures visibles à l’écurie",
+        "description": "Nombre maximal de montures visibles à proximité, en commençant par les plus proches."
+      },
+      "mountsWearTheirArmorAtHome": {
+        "name": "Garder l’armure à l’écurie",
+        "description": "En armure lourde, les montures dorment debout. Elles remettent leur armure quand vous les appelez."
+      },
+      "secondsBeforeGoingHome": {
+        "name": "Délai de retour",
+        "description": "Temps en secondes que la monture peut passer hors de portée avant de rentrer."
+      },
+      "homeLoadMeters": {
+        "name": "Distance d’apparition",
+        "description": "Distance à laquelle les montures apparaissent à l’écurie."
+      },
+      "homeUnloadMeters": {
+        "name": "Distance de disparition",
+        "description": "Les montures disparaissent au-delà de cette distance, au moins 5 mètres après leur distance d’apparition."
+      },
+      "runawayMinMeters": {
+        "name": "Distance minimale de fuite",
+        "description": "Distance minimale parcourue par une monture en fuite si elle trouve un terrain sûr."
+      },
+      "runawayMaxMeters": {
+        "name": "Distance maximale de fuite",
+        "description": "Distance maximale parcourue par une monture en fuite. Elle ne peut pas être inférieure à la distance minimale."
+      },
+      "searchAreaMeters": {
+        "name": "Rayon de recherche",
+        "description": "Distance à parcourir autour du repère pour retrouver votre monture."
+      },
+      "statsFallBelow": {
+        "name": "Seuil d’alerte",
+        "description": "Sous ce niveau, les caractéristiques baissent et une icône apparaît en selle."
+      },
+      "wellCaredAbove": {
+        "name": "Seuil de bons soins",
+        "description": "Toutes les jauges actives doivent dépasser ce niveau pour obtenir le bonus."
+      },
+      "urgentBelow": {
+        "name": "Seuil d’urgence",
+        "description": "Sous ce niveau, l’icône clignote. Si les fugues sont possibles, vous recevez aussi un avertissement."
+      },
+      "gallopRestMultiplier": {
+        "name": "Fatigue au galop",
+        "description": "À 2, la monture se fatigue deux fois plus vite au galop ou en vol intensif."
+      },
+      "unshelteredRestLimit": {
+        "name": "Repos sans toit",
+        "description": "Niveau de repos qu’une monture peut récupérer sur un lit sans toit."
+      },
+      "stayRestLimit": {
+        "name": "Repos en attendant",
+        "description": "Niveau de repos qu’une monture peut récupérer en attendant loin de l’écurie."
+      },
+      "finalWarningMinutes": {
+        "name": "Dernier avertissement avant une fugue",
+        "description": "Temps en minutes entre le dernier avertissement et la fuite de la monture."
+      },
+      "stayRestSeconds": {
+        "name": "Délai avant le repos",
+        "description": "Temps d’attente avant que la monture à qui vous avez demandé de rester se repose."
+      },
+      "stayLieMinutes": {
+        "name": "Délai avant de se coucher",
+        "description": "Nombre de minutes après l’ordre de rester avant qu’une monture au repos ne se couche en journée."
+      },
+      "mountsMayWanderAtHome": {
+        "name": "Les montures peuvent déambuler à la maison",
+        "description": "Les montures ayant une place peuvent se promener dans la cour le jour et se rencontrer. Désactivé : l’interrupteur disparaît et toutes restent à leur place."
+      },
+      "homeWanderMeters": {
+        "name": "Rayon de promenade à la maison",
+        "description": "Distance maximale à laquelle une monture en liberté peut s’éloigner de sa place le jour."
+      }
+    },
+    "rideFeel": {
+      "name": "Sensations en selle",
+      "description": "Au sol, en mode « Intenses », la caméra recule quand vous accélérez et vous ressentez les foulées et les réceptions de votre monture. En mode « Douces », la caméra recule légèrement et le champ de vision s’élargit un peu. En mode « Désactivées », la vue reste stable.",
+      "options": { "Full": "Intenses", "Soft": "Douces", "Off": "Désactivées" }
+    },
+    "showWhatMyMountNeeds": {
+      "name": "Afficher les besoins de ma monture",
+      "description": "En selle, de petites icônes près des jauges indiquent la faim, la soif ou la fatigue."
+    }
+  }
+}

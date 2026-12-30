@@ -313,7 +313,7 @@ public sealed class OwnDragonPageTests(ITestOutputHelper output)
         Assert.Equal(("own-dragon/unread", card.Id, WindowFocus.Card), (page.Note, page.Picked, page.Focus));
         Assert.False(page.ShowOrders);
 
-        Assert.All(Enum.GetValues<KitAsk>().Where(ask => ask >= KitAsk.DragonArmor), ask => Assert.Equal((false, "own-dragon/unread"), KitServer.Ask(Ann, new(ask, "Other", card.Id), game.All).Result is var no ? (no.Ok, no.Key) : default));
+        Assert.All(Enum.GetValues<KitAsk>().Where(ask => ask is >= KitAsk.DragonArmor and <= KitAsk.DragonFree), ask => Assert.Equal((false, "own-dragon/unread"), KitServer.Ask(Ann, new(ask, "Other", card.Id), game.All).Result is var no ? (no.Ok, no.Key) : default));
         Assert.All([game.All.Call(Ann), game.All.Free(Ann), game.All.Give(Ann, "a"), game.All.MayTame(Ann)!.Value], no => Assert.Equal((false, "own-dragon/unread"), (no.Ok, no.Key)));
         game.All.HorseCalled(Ann);
         Assert.Same(stands, game.Stalls[Ann]);
@@ -543,5 +543,78 @@ public sealed class OwnDragonPageTests(ITestOutputHelper output)
         Assert.Equal(card, got with { Armors = card.Armors });
         // They go by number to a server that may be of another day: new ones stand at the end.
         Assert.Equal((11, 12, 16), ((int)KitAsk.DragonArmor, (int)KitAsk.DragonCall, (int)KitAsk.DragonFree));
+    }
+
+    [Fact]
+    public void RunawayWaitsForAnAcceptedMountRequestEvenWhileSheLiesDown()
+    {
+        var game = Waiting(Owned());
+        Goes(game, 5);
+        Assert.True(Ask(game, KitAsk.DragonMount).Ok);
+        Assert.False(game.All.DropForRunaway(Ann, Hers(game).Id));
+        game.Run(20, () => game.Ride.Phase == OwnPhase.Stands);
+        Assert.Equal(OwnPhase.Stands, game.Ride.Phase);
+    }
+
+    [Fact]
+    public async Task ADelayedArmorClickCannotPutReturnedArmorBackOnARunaway()
+    {
+        var game = Owned();
+        var hers = Hers(game);
+        hers.Care = new CareRecord { RanAway = new() };
+        var reply = await game.All.Dress(Ann, hers.Id, DragonArmor.Key);
+        Assert.Equal("care/is-ran-away", reply.Key);
+        Assert.Null(hers.Armor);
+        Assert.Empty(game.Dressed);
+    }
+
+    [Theory]
+    [InlineData(30f)]
+    [InlineData(-30f)]
+    public void WaitingFarBelowOrAboveACliffOffersCallInsteadOfMount(float vertical)
+    {
+        var game = Waiting(Owned());
+        var feet = game.Ride.Feet!.Feet;
+
+        // Existing level-ground distances stay unchanged.
+        game.AnnAt = feet + new Vector3(0, 0, 7.5f);
+        var page = Page(game);
+        Assert.True(game.All.IsBeside(Ann));
+        Assert.Equal((true, true, ""), (page.OffersMount, page.CanCall, page.Note));
+
+        game.AnnAt = feet + new Vector3(0, 0, 8.5f);
+        page = Page(game);
+        Assert.True(game.All.IsBeside(Ann));
+        Assert.Equal((true, false, "own-dragon/closer"), (page.OffersMount, page.CanCall, page.Note));
+
+        game.AnnAt = feet + new Vector3(0, 0, 23.5f);
+        page = Page(game);
+        Assert.True(game.All.IsBeside(Ann));
+        Assert.Equal((true, false, "own-dragon/closer"), (page.OffersMount, page.CanCall, page.Note));
+        Assert.Equal("own-dragon/here", game.All.Call(Ann).Key);
+
+        game.AnnAt = feet + new Vector3(0, 0, 24.5f);
+        page = Page(game);
+        Assert.False(game.All.IsBeside(Ann));
+        Assert.Equal((false, true, ""), (page.OffersMount, page.CanCall, page.Note));
+
+        // On a bluff 30 m above or below the waiting dragon, only a few metres across on the map:
+        // F10 offers Call instead of Get on, and calling brings her to the new level.
+        game.AnnAt = feet + new Vector3(5, vertical, 0);
+        game.AnnLooks = 90;
+        game.High = (x, _) => x > FakeOwn.Home.X + feet.X + 2 ? FakeOwn.Home.Y + vertical : FakeOwn.Home.Y;
+
+        Assert.True(game.Ride.WaitsFrom(FakeOwn.World(game.AnnAt)) > OwnNumbers.ComesFrom);
+        Assert.False(game.All.IsBeside(Ann));
+        page = Page(game);
+        Assert.InRange(page.Metres!.Value, 29, 31);
+        Assert.Equal((false, true, "", KitAsk.DragonCall), (page.OffersMount, page.CanCall, page.Note, page.AsksFor(new(StableClick.Call, page.Picked))!.Ask));
+        Assert.Equal("own-dragon/closer", Ask(game, KitAsk.DragonMount).Key);
+
+        Assert.Equal("own-dragon/coming", Click(game, StableClick.Call).Key);
+        Assert.Equal(OwnPhase.Arrives, game.Ride.Phase);
+        game.Run(120, () => game.Ride.Phase == OwnPhase.Waits);
+        Assert.Equal(OwnPhase.Waits, game.Ride.Phase);
+        Assert.InRange(game.Ride.Feet!.Feet.Y, vertical - 2, vertical + 2);
     }
 }

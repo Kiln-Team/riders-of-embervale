@@ -410,6 +410,28 @@ public sealed class BaitRideTests : IDisposable
         Assert.Single(_world.Notes, line => line.Contains("no firm ground beside it", StringComparison.Ordinal) && line.Contains("on the bank at ", StringComparison.Ordinal));
     }
 
+    /// <summary>On a narrow firm strip with tar beyond it and no room beside it, it stays on the firm ground and lets them go there instead of carrying them back into the tar.</summary>
+    [Theory]
+    [InlineData(false), InlineData(true)]
+    public void OnANarrowStripWithTarBeyondItTheyAreLetGoWhereItStands(bool wins)
+    {
+        ATarPool(at => at.Z < -2);
+        SitsOn();
+        _world.Tar = at => at.Z < -2 || at.Z > -0.4 || Math.Abs(at.X - _world.Places[Croc].X) > 0.5;
+        Assert.True(Until(() => !_ride.Bucks, 60, wins ? Answers : () => Leans(default)));
+        var begun = _step;
+        Assert.True(Until(() => _ride.Over, 25));
+        Assert.False(_world.Tar(_world.Places[Croc]), $"they are let go in the tar, at {_world.Places[Croc]}");
+        Assert.InRange((_step - begun) * Dt, 2, (wins ? Numbers.Won.Seconds : 0) + 13);
+        Assert.InRange(_world.Places[Croc].Z, -1.2, -0.7);
+        Assert.DoesNotContain(View.Moves, Off);
+        Assert.DoesNotContain(View.Moves, Down);
+        Assert.Equal((1, wins ? 0 : 1), (_world.LetGoCalls, _drowned));
+        Assert.Equal(wins ? WildRideEnd.Won : WildRideEnd.Threw, _ride.End);
+        Assert.Single(_world.Notes, line => line.Contains("no firm ground beside it", StringComparison.Ordinal)
+            && line.Contains("on the bank at ", StringComparison.Ordinal) && !line.Contains("in 14 s", StringComparison.Ordinal));
+    }
+
     /// <summary>The key works all the way, at their own risk: before it is decided, and while it takes them back.</summary>
     [Theory]
     [InlineData(false), InlineData(true)]

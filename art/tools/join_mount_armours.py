@@ -11,6 +11,7 @@ art/armour/mounts/<animal>-<key>.json says a model with its levels, the blocks o
 An armour goes on every coat of its animal: the armour's own materials are the same on each, everything else is that coat's. One that contradicts itself or the mod stops everything, and then nothing is
 written. Run it after art/kit/game.py. Then cook."""
 import argparse
+import json
 import re
 import sys
 from pathlib import Path
@@ -102,8 +103,15 @@ def says(mod, name, made):
     text = (mod / name).read_text(encoding='utf-8')
     if len(SAID.findall(text)) != 1:
         raise Stop(f'{name}: it has to say "armour" once, in its parts')
-    now = '{"made": [' + ', '.join(f'"{key}"' for key in made) + ']}' if made else 'false'
-    return SAID.sub(lambda _: f'"armour": {now}', text)
+
+    def now(found):
+        if not made:
+            return '"armour": false'
+        # What else is said about them, in which it can lie down or drink, was written by hand (src/Mounts/Keeping.cs).
+        said = json.loads('{' + found.group(0) + '}')['armour'] or {}
+        rest = ''.join(f', "{key}": {json.dumps(value)}' for key, value in said.items() if key != 'made')
+        return '"armour": {"made": [' + ', '.join(f'"{key}"' for key in made) + ']' + rest + '}'
+    return SAID.sub(now, text)
 
 
 def main(argv=None):

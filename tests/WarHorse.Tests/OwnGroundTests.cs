@@ -1,7 +1,9 @@
 // SPDX-License-Identifier: MIT
 // A tamed dragon that comes to the horn, down onto the ground, and all that is done with her there, on the same game as the flights (OwnRideTests.cs).
 using System.Numerics;
+using System.Reflection;
 using Kiln;
+using Kiln.TestKit;
 using Xunit;
 
 namespace WarHorse.Tests;
@@ -845,6 +847,112 @@ public sealed class OwnGroundTests(ITestOutputHelper output)
         Assert.Equal((OwnPhase.Waits, false), (game.Ride.Phase, game.All.Carries(Ann)));
     }
 
+    // Exercise the registered command with the same rider and dragon used by the movement tests.
+    private static Func<EntityId, string> DismountCommand(KilnHarness kiln, FakeOwn game)
+    {
+        var mod = Stand.Start(kiln);
+        var commands = new WarHorseMod();
+        var world = new FakeWorld();
+        const BindingFlags hidden = BindingFlags.Instance | BindingFlags.NonPublic;
+        typeof(WarHorseMod).GetField("_herd", hidden)!.SetValue(commands, new Herd(world, world, world, world, world, world, world, null!));
+        typeof(WarHorseMod).GetField("_own", hidden)!.SetValue(commands, game.All);
+        kiln.As(mod, () => Commands.RegisterAll(commands));
+        return player =>
+        {
+            var result = kiln.RunCommand(CommandSource.ForPlayer(player), "dismount");
+            Assert.True(result.Ok, result.Error);
+            return string.Join("\n", result.Output);
+        };
+    }
+
+    [Fact]
+    public void DismountCommandStopsTheWalkAndClimbsDownOnlyForTheRider()
+    {
+        using var kiln = new KilnHarness();
+        var game = Riding();
+        var dismount = DismountCommand(kiln, game);
+        game.Hold(1).Run(2);
+        Assert.True(game.Ride.Feet!.IsWalking);
+        var onFoot = Texts.Get("en", "ride/on-foot");
+        Assert.Contains(onFoot, dismount(Ben));
+        Assert.DoesNotContain(onFoot, dismount(Ann));
+        game.Run(0.3);
+        Assert.True(game.HasActiveSeat);
+        dismount(Ann); // Repeating the command must not toggle the request off.
+        game.Run(15, () => game.Ride.Phase == OwnPhase.GetsOff);
+        Assert.Equal(OwnPhase.GetsOff, game.Ride.Phase);
+        Assert.True(game.HasActiveSeat);
+        game.Run(8, () => game.Ride.Phase == OwnPhase.Waits);
+        Assert.Equal((OwnPhase.Waits, false), (game.Ride.Phase, game.HasActiveSeat));
+        Assert.NotNull(game.Down);
+        Assert.Contains(onFoot, dismount(Ann));
+    }
+
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public void DismountCommandLandsBeforeClimbingOffAndRespectsCancellation(bool cancel)
+    {
+        using var kiln = new KilnHarness();
+        var game = FakeOwn.Flying();
+        var dismount = DismountCommand(kiln, game);
+        game.Hold(1).Run(3);
+        dismount(Ann);
+        game.Run(15, () => game.Ride.Phase == OwnPhase.Lands);
+        Assert.Equal(OwnPhase.Lands, game.Ride.Phase);
+        Assert.True(game.HasActiveSeat);
+        Assert.Null(game.Down);
+        if (cancel)
+        {
+            game.Hold(1, 0, PlayerInputButtons.Jump).Run(0.1);
+            game.Hold(1).Run(5);
+            Assert.Equal(OwnPhase.Flies, game.Ride.Phase);
+            game.Hold(1, 0, PlayerInputButtons.Sneak).Run(0.1);
+        }
+        game.Hold().Run(35, () => game.Ride.Phase == OwnPhase.Stands);
+        Assert.Equal(OwnPhase.Stands, game.Ride.Phase);
+        Assert.True(game.HasActiveSeat);
+        game.Run(15);
+        Assert.Equal(cancel ? OwnPhase.Stands : OwnPhase.Waits, game.Ride.Phase);
+        Assert.Equal(cancel, game.HasActiveSeat);
+    }
+
+    [Fact]
+    public void DismountCommandDuringTakeoffReportsBusyAndKeepsTheSeat()
+    {
+        using var kiln = new KilnHarness();
+        var game = Riding();
+        var dismount = DismountCommand(kiln, game);
+        game.Hold(keys: PlayerInputButtons.Jump).Run(0.1);
+        game.Hold().Run(4, () => game.Ride.Feet?.Part == OwnPart.Rises);
+        Assert.Equal(OwnPart.Rises, game.Ride.Feet!.Part);
+        Assert.Contains(Texts.Get("en", "own-dragon/busy"), dismount(Ann));
+        game.Hold(1).Run(15);
+        Assert.Equal(OwnPhase.Flies, game.Ride.Phase);
+        Assert.True(game.HasActiveSeat);
+    }
+
+    [Fact]
+    public void DismountCommandCannotForceAnUnsafeLandingOrAffectTheNextOne()
+    {
+        using var kiln = new KilnHarness();
+        var game = FakeOwn.Flying();
+        var dismount = DismountCommand(kiln, game);
+        game.Water = _ => true;
+        game.Hold(1).Run(3);
+        dismount(Ann);
+        game.Run(40, () => game.Lines.Count > 0);
+        Assert.Equal("own-dragon/cant-land", Assert.Single(game.Lines));
+        Assert.Equal(OwnPhase.Flies, game.Ride.Phase);
+        Assert.True(game.HasActiveSeat);
+        game.Water = _ => false;
+        game.Hold(1, 0, PlayerInputButtons.Sneak).Run(0.1);
+        game.Hold().Run(35, () => game.Ride.Phase == OwnPhase.Stands);
+        game.Run(15);
+        Assert.Equal(OwnPhase.Stands, game.Ride.Phase);
+        Assert.True(game.HasActiveSeat);
+    }
+
     /// <summary>Sneak, and she lies down for them.</summary>
     private static void GetsOff(FakeOwn game)
     {
@@ -995,23 +1103,102 @@ public sealed class OwnGroundTests(ITestOutputHelper output)
     [Theory]
     [InlineData(false)]
     [InlineData(true)]
-    public void LeftAloneSheFliesHome(bool leaves)
+    public void LeftAloneSheFliesHome(bool borrowed)
     {
-        var game = Waiting();
-        if (leaves) game.TooFar = true;
-        else game.AnnAt = Feet(game) + new Vector3(200, 0, 0);
+        FakeOwn game;
+        if (borrowed)
+        {
+            game = new FakeOwn();
+            Assert.True(game.All.Begin(Ann, "a").Ok);
+            game.Run(5, () => game.All.RideOf(Ann)?.Phase == OwnPhase.Flies);
+            var ground = game.Dragon.Feet.Y - 40;
+            game.High = (_, _) => FakeOwn.Home.Y + ground;
+            game.Hold().Run(3);
+            game.Hold(0, 0, PlayerInputButtons.Sneak).Run(0.1);
+            game.Hold().Run(60, () => game.Ride.Phase == OwnPhase.Stands);
+            game.Run(4);
+            game.Hold(0, 0, PlayerInputButtons.Sneak).Run(0.1);
+            game.Hold().Run(15, () => game.Ride.Phase == OwnPhase.Waits);
+            game.AnnAt = Feet(game) + new Vector3(25, 0, 0);
+            game.Run(10, () => game.Ride.Feet!.IsStanding);
+            game.AnnAt = Feet(game) + new Vector3(200, 0, 0);
+        }
+        else
+        {
+            game = Waiting(g => g.Rule.MountsGoHomeByThemselves = false);
+            // While her owner is in the game, OwnRide alone does not cut off a waiting owned dragon at 80 m / 5 s.
+            game.AnnAt = Feet(game) + new Vector3(200, 0, 0);
+            game.Run(OwnNumbers.AloneFor + 2);
+            Assert.Equal((OwnPhase.Waits, OwnEnd.None), (game.Ride.Phase, game.Ride.End));
+            Assert.Empty(game.Lines);
+            // Missing player still cleans up even with automatic return off.
+            game.TooFar = true;
+        }
         var dragon = game.Dragon;
+        var startY = dragon.At.Y;
         game.Run(OwnNumbers.AloneFor + 1);
         Assert.Equal((OwnEnd.Alone, "own-dragon/flies-home"), (game.Ride.End, Assert.Single(game.Lines)));
         game.Run(8);
-        Assert.True(dragon.At.Y > 20 && !dragon.Gone, $"{dragon.At.Y}");
+        Assert.True(dragon.At.Y > startY + 20 && !dragon.Gone, $"{dragon.At.Y} vs {startY}");
         game.Run(OwnNumbers.LeavesFor + 5);
         Assert.Equal((0, true), (game.All.Out, dragon.Gone));
         Assert.Null(game.Prompt);
+        if (borrowed) return;
         // And they can call her again.
         (game.TooFar, game.AnnAt) = (false, default);
         Assert.True(game.All.CardOf(Ann)!.Calls);
         Assert.True(game.All.Call(Ann).Ok);
+    }
+
+    [Theory]
+    [InlineData(0)]
+    [InlineData(1)]
+    [InlineData(2)]
+    public void WaitingOwnedDragonStillCleansUpWhenBodyOrWorldIsLost(int how)
+    {
+        var game = Waiting(g => g.Rule.MountsGoHomeByThemselves = false);
+        var dragon = game.Dragon;
+        if (how == 0) dragon.Gone = true;
+        else if (how == 1) dragon.Awake = false;
+        else game.All.Reset();
+        game.Run(OwnRide.AsleepMost + 1);
+        Assert.Equal((0, true), (game.All.Out, dragon.Gone));
+        Assert.Null(game.Prompt);
+    }
+
+    [Theory]
+    [InlineData(30f, 160f)]
+    [InlineData(-30f, -160f)]
+    public void FarAboveOrBelowSheStandsUpAndEventuallyFliesHome(float bluff, float high)
+    {
+        var game = Waiting();
+        var host = new HomeReturnTests.DragonReturnHost(game, Ann);
+        var hr = new HomeReturn(host);
+        var feet = Feet(game);
+        game.AnnAt = feet + new Vector3(-5, 0, 2);
+        game.Run(12, () => game.Ride.Feet!.IsLying);
+        Assert.True(game.Ride.Feet!.IsLying);
+
+        // Climbing 30 m above or below (only 5 m across on the map) makes her rise instead of waiting lain down.
+        game.AnnAt = feet + new Vector3(5, bluff, 0);
+        HomeReturnTests.StepBoth(game, hr, 6);
+        Assert.Equal((OwnPhase.Waits, false), (game.Ride.Phase, game.Ride.Feet!.IsLying));
+
+        // 90 m vertically is still within the default 150 m return distance: she stays waiting past the old 5 s timer.
+        game.AnnAt = feet + new Vector3(5, MathF.Sign(high) * 90f, 0);
+        HomeReturnTests.StepBoth(game, hr, OwnNumbers.AloneFor + 5);
+        Assert.Equal((OwnPhase.Waits, OwnEnd.None), (game.Ride.Phase, game.Ride.End));
+        Assert.Empty(game.Lines);
+        Assert.Empty(host.Told);
+
+        // Beyond the configured 150 m vertically, HomeReturn sends her home after the configured delay.
+        game.AnnAt = feet + new Vector3(5, high, 0);
+        HomeReturnTests.StepBoth(game, hr, OwnNumbers.AloneFor + 5);
+        Assert.Equal((OwnPhase.Waits, OwnEnd.None), (game.Ride.Phase, game.Ride.End));
+        HomeReturnTests.StepBoth(game, hr, game.Rule.ReturnDelaySeconds - OwnNumbers.AloneFor - 3);
+        Assert.Equal((OwnPhase.Goes, OwnEnd.Sent), (game.Ride.Phase, game.Ride.End));
+        Assert.Equal("care/went-home", Assert.Single(host.Told).Reply.Key);
+        Assert.Empty(game.Lines);
     }
 
     [Fact]
@@ -1038,6 +1225,19 @@ public sealed class OwnGroundTests(ITestOutputHelper output)
         game.Run(120, () => game.Ride.Phase == OwnPhase.Waits);
         Assert.Same(dragon, game.Dragon);
         Assert.Equal(OwnPhase.Waits, game.Ride.Phase);
+    }
+
+    [Fact]
+    public void CareOnSwitchingMountsRecoversEvenWhenTheSameDragonTurnsBack()
+    {
+        var game = Waiting(g => g.Rule.MountsNeedCare = true);
+        var dragon = game.Stalls[Ann].Chosen!;
+        dragon.Care = new() { Food = 0.1, Water = 0.2, Rested = 0.7 };
+        game.All.HorseCalled(Ann);
+        game.Run(4);
+        Assert.True(game.All.Call(Ann).Ok);
+        Assert.Equal(new CareSnapshot(0.4, 0.4, 0.7), dragon.Care.ToNeeds().Snapshot);
+        Assert.Equal(0.94, game.Ride.CareNow.Strength, 1e-9);
     }
 
     [Fact]
@@ -1370,5 +1570,211 @@ public sealed class OwnGroundTests(ITestOutputHelper output)
         Assert.Contains("\"Hunger\":3", System.Text.Json.JsonSerializer.Serialize(later));
         Assert.Equal(DragonGifts.Deal(7), one.Gifts);
         Assert.NotEqual(DragonGifts.Deal(8), one.Gifts);
+    }
+
+    [Fact]
+    public void TheRoostStaysEmptyUntilTheDepartingDragonHasActuallyGone()
+    {
+        var game = Waiting(g => g.Rule.MountsNeedCare = true);
+        var dragon = game.Stalls[Ann].Chosen!;
+        dragon.HomePlace = Guid.NewGuid();
+        Assert.True(game.All.Home(Ann).Ok);
+        game.Run(4);
+        Assert.False(game.Ride.Serves);
+        Assert.False(game.Ride.Over);
+        Assert.True(game.All.AwayFromRoost(dragon.Id));
+        game.Run(30);
+        Assert.False(game.All.AwayFromRoost(dragon.Id));
+    }
+
+    [Fact]
+    public void SheNeverRestsAtHomeWhileClimbingFightingOrFlying()
+    {
+        var game = Waiting(g => g.Rule.MountsNeedCare = true);
+        Assert.True(DragonHome.MayRest(game.Ride));
+
+        // Fighting beside owner -> MayRest is false.
+        game.Ride.Beside.Heard(new EntityId(999), hurtOwner: true, ownerSneaks: false, defendsOwner: true, GuardTarget.Hostile, 10, 5);
+        Assert.True(game.Ride.Beside.IsFighting);
+        Assert.False(DragonHome.MayRest(game.Ride));
+        game.Ride.Beside.Stop();
+        Assert.True(DragonHome.MayRest(game.Ride));
+
+        // Climbing on / carrying / flying -> MayRest is false.
+        var riding = Riding();
+        Assert.False(DragonHome.MayRest(riding.Ride));
+    }
+
+    [Fact]
+    public void AnAmbientDragonFacesTheTroughAndLeavesAGoneBodyAlone()
+    {
+        var game = new FakeOwn();
+        EntityId id = new(101);
+        var body = game.Bodies[id] = new() { Looks = "b" };
+        var turn = Quaternion.CreateFromAxisAngle(Vector3.UnitY, 1);
+        var order = new DragonOrder(Vector3.Zero, turn, 0, 0);
+        var step = new DragonStep(order, OwnGround.Stand, true, 0, 0, 0, [], []);
+        LiveOwnDragons.ShowAmbientStep(game, id, step);
+        Assert.Equal(turn, body.Told?.Attitude);
+        Assert.Equal(OwnGround.Stand, body.Step.Clip);
+        body.Gone = true;
+        LiveOwnDragons.ShowAmbientStep(game, id, step with { Order = order with { Velocity = Vector3.UnitY } });
+        Assert.Equal(1, body.Orders);
+    }
+
+    [Fact]
+    public void ADragonToldToStayLiesDownEvenWhenHerOwnerIsFartherAway()
+    {
+        var game = Waiting(g => g.Rule.MountsNeedCare = true);
+        game.AnnAt = Feet(game) + new Vector3(-20, 0, 2);
+        game.Ride.OrderBeside(true);
+        game.Run(3);
+        Assert.False(game.Ride.Feet!.IsLying);
+        game.RestingBody = game.Ride.Body;
+        game.Run(12, () => game.Ride.Feet!.IsLying);
+        Assert.True(game.Ride.Feet!.IsLying);
+        game.Ride.OrderBeside(false);
+        game.Run(8);
+        Assert.False(game.Ride.Feet!.IsLying);
+    }
+
+    [Fact]
+    public void WaitingDragonPlaysLowDrinkSequenceFacingOpenWaterAndAbortsCleanlyWhenCalled()
+    {
+        var game = Waiting(g => g.Rule.MountsNeedCare = true);
+        game.AnnAt = Feet(game) + new Vector3(-20, 0, 2);
+        // Start lying down on Stay, with open water 90 degrees off her current heading -> must stand up, turn to face water, then play drink_low_in -> drink_low -> drink_low_out -> stand.
+        game.Ride.OrderBeside(true);
+        game.RestingBody = game.Ride.Body;
+        game.Run(12, () => game.Ride.Feet!.IsLying);
+        Assert.True(game.Ride.Feet!.IsLying);
+        var waterYaw = (double)game.Ride.Feet!.Yaw + 90.0;
+
+        game.Dragon.Clips.Clear();
+        game.RestingBody = EntityId.None;
+        game.LowDrinkTarget = (game.Ride.Body, waterYaw);
+        game.Run(20, () => game.Dragon.Step.Clip.Name == "drink_low_in");
+        Assert.Equal("drink_low_in", game.Dragon.Step.Clip.Name);
+        Assert.False(game.Ride.Feet!.IsLying);
+        Assert.True(MathF.Abs(HuntWay.Off(game.Ride.Feet!.Yaw, (float)waterYaw)) <= OwnNumbers.StepsFrom + 1f);
+
+        game.Run(DragonHome.DurationOf("drink_low_in") + 0.5);
+        Assert.Equal("drink_low", game.Dragon.Step.Clip.Name);
+
+        // Finished drinking -> exits smoothly through drink_low_out then leaves low-drinking and resumes normal waiting (turning back to Ann / standing).
+        game.LowDrinkTarget = null;
+        game.Run(0.5);
+        Assert.Equal("drink_low_out", game.Dragon.Step.Clip.Name);
+        game.Run(DragonHome.DurationOf("drink_low_out") + 0.5);
+        Assert.DoesNotContain(game.Dragon.Step.Clip.Name, new[] { "drink_low_in", "drink_low", "drink_low_out" });
+        Assert.Contains("drink_low_in", game.Dragon.Clips);
+        Assert.Contains("drink_low", game.Dragon.Clips);
+        Assert.Contains("drink_low_out", game.Dragon.Clips);
+
+        // Called away mid-drink -> immediately aborts low-drinking and takes off!
+        game.LowDrinkTarget = (game.Ride.Body, waterYaw);
+        game.Run(25.0, () => game.Dragon.Step.Clip.Name == "drink_low");
+        Assert.Equal("drink_low", game.Dragon.Step.Clip.Name);
+        Assert.True(game.Ride.ComesAgain());
+        game.Run(0.5);
+        Assert.NotEqual("drink_low", game.Dragon.Step.Clip.Name);
+        Assert.Equal(OwnPhase.Arrives, game.Ride.Phase);
+
+        // With an empty Wired list, she falls back cleanly to Stand without requesting uncooked clips; walk resolves to OwnGround.Walk.
+        Assert.Equal(OwnGround.Walk, DragonHome.ResolveClip("walk", HomePosture.Standing));
+        var unwired = Waiting(g => g.Rule.MountsNeedCare = true);
+        unwired.Ride.HomeClipsWired = new HashSet<string>(StringComparer.Ordinal);
+        unwired.AnnAt = Feet(unwired) + new Vector3(-20, 0, 2);
+        unwired.Run(10, () => unwired.Ride.Feet!.IsStanding);
+        unwired.Dragon.Clips.Clear();
+        unwired.LowDrinkTarget = (unwired.Ride.Body, unwired.Ride.Feet!.Yaw);
+        unwired.Run(2.0);
+        Assert.Equal("stand", unwired.Dragon.Step.Clip.Name);
+        Assert.DoesNotContain("drink_low_in", unwired.Dragon.Clips);
+        Assert.DoesNotContain("drink_low", unwired.Dragon.Clips);
+    }
+
+    [Fact]
+    public void ANewShoreEndsTheOldDrinkAndClimbingOnTakesPriorityOverBoth()
+    {
+        var game = Waiting(g => g.Rule.MountsNeedCare = true);
+        game.AnnAt = Feet(game) + new Vector3(-20, 0, 2);
+        var yaw = game.Ride.Feet!.Yaw;
+        game.LowDrinkTarget = (game.Ride.Body, yaw);
+        game.Run(20, () => game.Dragon.Step.Clip.Name == "drink_low");
+        Assert.Equal("drink_low", game.Dragon.Step.Clip.Name);
+        game.LowDrinkTarget = (game.Ride.Body, yaw + 90);
+        game.Run(0.25);
+        Assert.Equal("drink_low_out", game.Dragon.Step.Clip.Name);
+        game.Run(22, () => game.Dragon.Step.Clip.Name == "drink_low");
+        Assert.Equal("drink_low", game.Dragon.Step.Clip.Name);
+        Assert.InRange(MathF.Abs(HuntWay.Off(game.Ride.Feet!.Yaw, yaw + 90)), 0, OwnNumbers.StepsFrom + 1);
+        game.AnnAt = Feet(game) + new Vector3(-4, 0, 3);
+        game.Run(0.25);
+        game.Prompt!(Ann);
+        game.Dragon.Clips.Clear();
+        game.Run(20, () => game.Ride.Phase == OwnPhase.Stands && game.Ride.Feet!.IsStanding);
+        Assert.Equal(OwnPhase.Stands, game.Ride.Phase);
+        game.Hold(0, 0, PlayerInputButtons.Jump).Run(0.1);
+        game.Hold(1).Run(8, () => game.Ride.Phase == OwnPhase.Flies);
+        Assert.Equal(OwnPhase.Flies, game.Ride.Phase);
+        Assert.DoesNotContain(game.Dragon.Clips, clip => clip.StartsWith("drink_low", StringComparison.Ordinal));
+    }
+
+    private static FakeOwn FromRoost(Action<FakeOwn>? world = null)
+    {
+        var game = new FakeOwn { SeatTakes = 0.05 };
+        Assert.True(game.All.Give(Ann, "b").Ok);
+        var dragon = game.StallOf(Ann)!.Chosen!;
+        var roostBody = new EntityId(777);
+        game.Bodies[roostBody] = new()
+        {
+            Looks = dragon.Color,
+            At = Vector3.Transform(DragonNumbers.Turns, Quaternion.Identity),
+            Attitude = Quaternion.Identity,
+            Tame = true,
+        };
+        world?.Invoke(game);
+        Assert.True(game.All.MountFromRoost(Ann, dragon.Id, roostBody, FakeOwn.Home, 0, shownArmor: null, () => true).Ok);
+        game.Run(1, () => game.Ride.Phase == OwnPhase.Stands);
+        Assert.Equal(OwnPhase.Stands, game.Ride.Phase);
+        return game;
+    }
+
+    [Fact]
+    public void BoardingAtHomeSeesNearbyRocksForWalkDismountAndCombat()
+    {
+        // Walk: freestanding rock 6 m ahead at the roost (only in Things, never written to Feet.Solids).
+        var walk = FromRoost(g => g.Things.Add(new("rock", FakeOwn.World(new(-2, 0, 4)), FakeOwn.World(new(2, 5, 8)))));
+        var (ahead, _, nearest) = Walks(walk, 35);
+        output.WriteLine($"roost walk: {ahead:0.0} m on, {nearest:0.00} m from rock; {string.Join(" ", walk.Dragon.Clips)}");
+        Assert.True(ahead > 14, $"{ahead}");
+        Assert.True(nearest > OwnNumbers.SolidWide - 0.3f, $"{nearest}");
+
+        // Dismount: rock occupies her left dismount spot at the roost -> chooses the right side.
+        var left = ClimbsOffWay.Level(MountSide.Left);
+        var dismount = FromRoost(g => g.Things.Add(new("rock", FakeOwn.World(left - new Vector3(0.6f, 0.2f, 0.6f)), FakeOwn.World(left + new Vector3(0.6f, 1.1f, 0.6f)))));
+        GetsOff(dismount);
+        Assert.Equal(MountSide.Right, dismount.WayOff!.Side);
+        Assert.True(dismount.Ride.Feet!.IsTaken(left));
+
+        // Immediate dismount into Waits still completes the local scan so Blocked sees nearby props.
+        var waits = FromRoost(g => g.Things.Add(new("rock", FakeOwn.World(new(-1, 0, 3)), FakeOwn.World(new(1, 4, 5)))));
+        waits.Hold(0, 0, PlayerInputButtons.Sneak | PlayerInputButtons.Jump).Run(0.1);
+        Assert.Equal(OwnPhase.Waits, waits.Ride.Phase);
+        waits.Hold().Run(1);
+        Assert.True(waits.Ride.Feet!.Blocked(Vector3.UnitY, new(0, 1, 8)));
+
+        // Empty ground scans once rather than re-scanning every tick.
+        var open = FromRoost();
+        open.Run(2);
+        Assert.Equal(1, open.LooksAround);
+
+        // An unresponsive scan never leaves the rider permanently stuck.
+        var stuck = FromRoost(g => g.LookTakes = int.MaxValue);
+        var (moved, _, _) = Walks(stuck, OwnNumbers.KnowsWithin + 6);
+        Assert.True(moved > 4, $"{moved}");
+        GetsOff(stuck);
+        Assert.Equal(OwnPhase.GetsOff, stuck.Ride.Phase);
     }
 }

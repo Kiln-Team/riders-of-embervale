@@ -660,6 +660,9 @@ def about_(v):
     w = w / n; K = np.array([[0, -w[2], w[1]], [w[2], 0, -w[0]], [-w[1], w[0], 0]]); return np.eye(3) + np.sin(n) * K + (1 - np.cos(n)) * K @ K
 
 
+OWN = {}
+
+
 def perform(name):
     """-> joints counted from `root` (pictures, 189, 4, 4, the rig's units), the seconds of the pictures"""
     A_, B_ = (name, name) if name in STATES else LINKS[name][:2]; pre = of(A_)[1] * PRE.get(A_, 1); post = .8; land = GROUNDS.get(name); level = land or (lambda x, z: 0 * x); under_wings = getattr(land, 'wings', level); under_fingers = getattr(land, 'fingers', under_wings); link = {} if name in STATES else LINKS[name][3]; word = lambda k: {**WORDS, **{x: y for x, y in of(A_)[0](np.zeros(1)).items() if x in WORDS}}[k]; T, V, stamps, PA, PB, end = plan(name, pre, post); n = len(T); one = lambda k: V[k][:, 0]
@@ -687,6 +690,7 @@ def perform(name):
     for a_, b_ in link.get('unroll', ()):                                                       # from one shape of the neck straight into another, where the way there would flip over
         i0, i1 = (int(round((x + pre) * HZ)) for x in (a_, b_)); w = soft5(np.arange(i1 - i0) / (i1 - i0))[:, None]; NA[i0:i1], NY[i0:i1] = NA[i0] * (1 - w) + NA[i1] * w, NY[i0] * (1 - w) + NY[i1] * w; held *= 1 - soft5((T - a_) / (.3 * (b_ - a_))) * (1 - soft5((T - b_ + .4 * (b_ - a_)) / (.4 * (b_ - a_))))      # meanwhile the head goes where the neck takes it
     w = np.exp(-.5 * (np.arange(-48, 49) / 14.) ** 2); w /= w.sum(); NA, NY = (np.stack([np.convolve(np.pad(v, 48, 'edge'), w, 'valid') for v in a.T], 1) for a in (NA, NY)); NA, NY, miss = stretch(root_n, NA, NY, Ln, skull, held, 4, loose)      # no part of so heavy a neck starts all at once: somebody may be sitting on it
+    if name in OWN: NA, NY, HU, HL, HR = OWN[name](T, end, root_n, V, NA, NY, look)             # a neck that has a way of its own (neckway.py); none of the clips here has
     # tail: on the ground behind her
     run, SY = 0, np.empty((n, 16)); sway, fling = one('sway'), one('fling')      # fling: the same out of the root of the tail, where a lizard's bends most: degrees for the first joint, a fifth less for each after it
     for i in range(16): run = run + late(sway, V['lag'][n // 2, 0] * i) * (.35 + .09 * i) + late(fling, V['lag'][n // 2, 0] * i) * max(1 - .2 * i, 0); SY[:, i] = spring(yaw * (1 - i / 22.) + run, 9., .7)

@@ -176,12 +176,16 @@ public sealed class MountFileTests
     [InlineData("""{"key": "mule", "like": "horse", "order": 9, "coats": [{"key": "dun"}], "mounting": {"down": {"clear": false}}}""", "clear has to be a number")]
     [InlineData("""{"key": "mule", "like": "horse", "order": 9, "coats": [{"key": "dun"}], "skeleton": {"legs": []}}""", "legs has to have one to")]
     [InlineData("""{"key": "mule", "like": "horse", "order": 9, "coats": [{"key": "dun"}], "handling": {"footing": {"shares": [0, 1]}}}""", "shares has to be")]
+    [InlineData("""{"key": "mule", "like": "horse", "order": 9, "coats": [{"key": "dun"}], "handling": {"footing": {"hollow_reach": 1.0}}}""", "hollow_reach has to be")]
     [InlineData("""{"key": "mule", "like": "horse", "order": 9, "coats": [{"key": "dun"}], "fights": {"front": {"hits_at": 3}}}""", "after the clip's end")]
     [InlineData("""{"key": "mule", "like": "horse", "order": 9, "coats": [{"key": "dun"}], "idles": [{"clip": "idle_dance"}]}""", "made.seconds has no such clip")]
     [InlineData("""{"key": "mule", "like": "horse", "order": 9, "coats": [{"key": "dun"}], "rider": {"clips": "mule", "short": "m"}}""", "short has to be one digit")]
     [InlineData("""{"key": "mule", "like": "horse", "order": 9, "coats": [{"key": "dun"}], "rider": {"clips": "mule"}}""", "both there or both empty")]
     [InlineData("""{"key": "mule", "like": "horse", "order": 9, "coats": [{"key": "dun"}], "rider": {"without": ["saddle_dance"]}}""", "has saddle_dance")]
     [InlineData("""{"key": "mule", "like": "horse", "order": 9, "coats": [{"key": "dun"}], "sounds": {"on_clips": {"steps": {"hoof-walk": "hop"}}}}""", "has to be one of")]
+    [InlineData("""{"key": "mule", "like": "horse", "order": 9, "coats": [{"key": "dun"}], "handling": {"ground": {"snow": 0.2}}}""", "has to be from 0.3 to 1")]
+    [InlineData("""{"key": "mule", "like": "horse", "order": 9, "coats": [{"key": "dun"}], "handling": {"ground": {"mud": 1.2}}}""", "has to be from 0.3 to 1")]
+    [InlineData("""{"key": "mule", "like": "horse", "order": 9, "coats": [{"key": "dun"}], "handling": {"ground": {"in": 0}}}""", "has to be above zero")]
     public void AFileThatCannotBeRightIsRefused(string text, string why) => Assert.Contains(why, WhyNot("mule", text));
 
     // ------------------------------------------------------------------------------------------------------------------ in a game
@@ -225,4 +229,137 @@ public sealed class MountFileTests
     [InlineData("turtle", "Wetland")]
     public void EachAnimalLivesInItsOwnLandsOnly(string key, string lands) =>
         Assert.Equal(lands.Split(' ').Order(StringComparer.Ordinal), Enum.GetValues<Biome>().Where(biome => Mounts.Find(key)!.Wild!.Likes(biome) > 0).Select(biome => biome.ToString()).Order(StringComparer.Ordinal));
+
+    [Theory]
+    [InlineData("""{"clips":{"turn":4.8},"before_lie":[{"clip":"turn","loops":[1,2147483647]}]}""", "loops")]
+    [InlineData("""{"clips":{"turn":4800},"before_lie":[{"clip":"turn","no_cut":true}]}""", "no_cut")]
+    [InlineData("""{"clips":{"turn":1},"before_lie_down":"turn"}""", "before_lie_down")]
+    [InlineData("""{"clips":{"turn":1},"wired":["turn","turn"]}""", "wired")]
+    [InlineData("""{"clips":{"turn":1},"aliases":{"turn":""},"wired":["turn"]}""", "turn")]
+    [InlineData("""{"clips":{"":1},"before_lie":[{"clip":""}]}""", "clips")]
+    public void UnusableHomeDataFailsAtTheNamedSettingBeforeAPlayerCalls(string home, string field)
+    {
+        var file = MountPart.File("sample", _ => "{\"key\":\"sample\",\"parts\":{\"home\":" + home + "}}");
+        var error = Assert.Throws<MountFileException>(() => new HomeSpecs(file["parts"]["home"]));
+        Assert.Contains("sample.parts.home", error.Message);
+        Assert.Contains(field, error.Message);
+    }
+
+    [Fact]
+    public void YardStatesUseTheMeasuredTimingsDistancesAndArmorRules()
+    {
+        foreach (var mount in Mounts.All)
+        {
+            Assert.NotNull(mount.Yard);
+            Assert.NotEmpty(mount.Yard!.Tags);
+            Assert.NotEmpty(mount.Yard.Clips);
+            Assert.Null(mount.Yard.WiredClipId("missing_clip"));
+            foreach (var clip in mount.Yard.Clips.Keys)
+            {
+                Assert.Equal(Kiln.PlayerAnimStates.IdOf(Kiln.BlockIds.Derive(SaddlePolicy.ModId, "state", clip)), mount.Yard.WiredClipId(clip));
+            }
+        }
+
+        var horse = Mounts.Find("horse")!;
+        var pegasus = Mounts.Find("pegasus")!;
+        var fox = Mounts.Find("fox")!;
+        var leopard = Mounts.Find("leopard")!;
+
+        // Horse has roll (9.67 s) + yard_shake (2.8 s); pegasus inherits yard data WITHOUT roll.
+        Assert.Equal(9.67, horse.Yard!.DurationOf("roll"), 2);
+        Assert.Equal(2.8, horse.Yard.DurationOf("yard_shake"), 2);
+        Assert.False(pegasus.Yard!.HasClip("roll"));
+        Assert.Equal(2.8, pegasus.Yard.DurationOf("yard_shake"), 2);
+        Assert.Equal(4.92, horse.Yard.Meetings.Single(m => m.Kind == "greet").Ahead, 2);
+        Assert.Equal(-0.94, horse.Yard.Meetings.Single(m => m.Kind == "groom").Side, 2);
+        Assert.Equal(2.35, horse.Yard.Meetings.Single(m => m.Kind == "groom").Ahead, 2);
+        Assert.Equal(["l3", "t1", "t6"], horse.Yard.Meetings.Single(m => m.Kind == "greet").ExcludeArmor);
+
+        // Fox & leopard exact handover distances and armor rules.
+        Assert.Equal(4.38, fox.Yard!.Meetings.Single(m => m.Kind == "greet" && m.WithTags.Contains("spotted")).Ahead, 2);
+        Assert.Equal(4.48, fox.Yard.Meetings.Single(m => m.Kind == "greet" && m.WithTags.Contains("brush")).Ahead, 2);
+        Assert.Equal(4.28, leopard.Yard!.Meetings.Single(m => m.Kind == "greet" && m.WithTags.Contains("spotted")).Ahead, 2);
+        var foxPlay = fox.Yard.Meetings.Single(m => m.Kind == "play" && m.WithTags.Contains("spotted"));
+        Assert.Equal((5.0, 0.4, "play_bow", "play_swat"), (foxPlay.Ahead, foxPlay.SecondDelay, foxPlay.Clip, foxPlay.PartnerClip));
+        Assert.True(fox.Yard.Meetings.Single(m => m.Kind == "greet" && m.WithTags.Contains("spotted")).BareOnly);
+        Assert.True(leopard.Yard.Solo.Single(s => s.Clip == "roll").BareOnly);
+
+        // Dragon roost visit distances (ART-HANDOVER.md "Yard" > "Dragon"), interpolation, min dragon size, armor, and clip timings.
+        Assert.Equal("greet", horse.Yard.NestGreetClip);
+        Assert.Equal("greet", pegasus.Yard.NestGreetClip);
+        Assert.Equal("greet", fox.Yard.NestGreetClip);
+        Assert.Equal("greet", leopard.Yard.NestGreetClip);
+        Assert.Equal(1.2, horse.Yard.NestGreetDelay, 2);
+        Assert.Equal(1.2, fox.Yard.NestGreetDelay, 2);
+        Assert.Equal(1.2, leopard.Yard.NestGreetDelay, 2);
+
+        Assert.Equal(5.90, horse.Yard.NestGreetDistanceAt(0.6), 2);
+        Assert.Equal(7.66, horse.Yard.NestGreetDistanceAt(0.8), 2);
+        Assert.Equal(8.455, horse.Yard.NestGreetDistanceAt(0.9), 3);
+        Assert.Equal(9.25, horse.Yard.NestGreetDistanceAt(1.0), 2);
+        Assert.Equal(10.68, horse.Yard.NestGreetDistanceAt(1.2), 2);
+        Assert.Equal(9.25, pegasus.Yard.NestGreetDistanceAt(1.0), 2);
+
+        Assert.Equal(6.39, fox.Yard.NestGreetDistanceAt(0.6), 2);
+        Assert.Equal(7.96, fox.Yard.NestGreetDistanceAt(0.8), 2);
+        Assert.Equal(9.39, fox.Yard.NestGreetDistanceAt(1.0), 2);
+        Assert.Equal(10.66, fox.Yard.NestGreetDistanceAt(1.2), 2);
+
+        Assert.Equal(6.41, leopard.Yard.NestGreetDistanceAt(0.6), 2);
+        Assert.Equal(7.87, leopard.Yard.NestGreetDistanceAt(0.8), 2);
+        Assert.Equal(9.23, leopard.Yard.NestGreetDistanceAt(1.0), 2);
+        Assert.Equal(10.42, leopard.Yard.NestGreetDistanceAt(1.2), 2);
+
+        // No horse and no pegasus for a dragon under 70%; fox greets bare only; horse/pegasus exclude l3/t1/t6; leopard keeps armor.
+        Assert.False(horse.Yard.CanGreetRoostAt(0.69, null));
+        Assert.True(horse.Yard.CanGreetRoostAt(0.70, null));
+        Assert.False(horse.Yard.CanGreetRoostAt(1.0, "l3"));
+        Assert.True(horse.Yard.CanGreetRoostAt(1.0, "l1"));
+        Assert.False(pegasus.Yard.CanGreetRoostAt(0.69, null));
+        Assert.True(pegasus.Yard.CanGreetRoostAt(0.70, null));
+        Assert.True(fox.Yard.CanGreetRoostAt(0.60, null));
+        Assert.False(fox.Yard.CanGreetRoostAt(1.0, "l1"));
+        Assert.True(leopard.Yard.CanGreetRoostAt(0.60, "l1"));
+        Assert.True(leopard.Yard.CanGreetRoostAt(0.60, "t1"));
+        var croc = Mounts.Find("croc")!.Yard!;
+        var turtle = Mounts.Find("turtle")!.Yard!;
+        var scorpion = Mounts.Find("scorpion")!.Yard!;
+        Assert.True(croc.CanGreetRoostAt(0.6, "t1"));
+        Assert.True(turtle.CanGreetRoostAt(0.6, "t1"));
+        Assert.Equal(10.49, croc.NestGreetDistanceAt(1));
+        Assert.Equal(9.41, turtle.NestGreetDistanceAt(1));
+        Assert.Equal(6.90, croc.Meetings.Single(m => m.WithTags.Contains("longjaw")).Ahead);
+        Assert.Equal(5.66, turtle.Meetings.Single(m => m.WithTags.Contains("shelled")).Ahead);
+        var mixed = turtle.Meetings.Single(m => m.WithTags.Contains("longjaw"));
+        Assert.Equal((6.32, 0.60), (mixed.Ahead, mixed.SecondDelay));
+        Assert.False(scorpion.CanGreetRoost);
+        Assert.Equal(8, scorpion.Meetings.Single(m => m.WithTags.Contains("stinger")).Ahead);
+        Assert.Equal(7.2, scorpion.DurationOf("clean"));
+
+        // Dragon yard clips & snout table match ART-HANDOVER.md / yard-legs exact lengths.
+        Assert.Equal(7.6, DragonHome.YardDurationOf("sniff_low"), 3);
+        Assert.Equal(13.108, DragonHome.YardDurationOf("stretch"), 3);
+        Assert.Equal(7.4, DragonHome.YardDurationOf("scratch"), 3);
+        Assert.Equal(["scratch", "sniff_low", "stretch"], DragonHome.YardWired.Order(StringComparer.Ordinal));
+        foreach (var clip in DragonHome.YardWired)
+            Assert.Equal(clip, DragonHome.ResolveClip(clip, HomePosture.Standing).Name);
+        Assert.Equal(4.03, DragonHome.SnoutAhead(0.6), 2);
+        Assert.Equal(5.38, DragonHome.SnoutAhead(0.8), 2);
+        Assert.Equal(6.72, DragonHome.SnoutAhead(1.0), 2);
+        Assert.Equal(8.07, DragonHome.SnoutAhead(1.2), 2);
+    }
+
+    [Theory]
+    [InlineData("""{"clips":{"greet":0}}""", "greet")]
+    [InlineData("""{"clips":{"greet":4},"wired":["missing"]}""", "wired")]
+    [InlineData("""{"clips":{"greet":4},"solo":[{"clip":"nope"}]}""", "clip")]
+    [InlineData("""{"clips":{"greet":4},"meetings":[{"kind":"greet","with":["hoof"],"clip":"greet","exclude_armor":["badarmor"]}]}""", "exclude_armor")]
+    [InlineData("""{"clips":{"greet":4},"nest_greet_distances":[[1.0,9.0],[0.8,7.0]]}""", "nest_greet_distances")]
+    public void UnusableYardDataFailsAtTheNamedSetting(string yard, string field)
+    {
+        var file = MountPart.File("sample", _ => "{\"key\":\"sample\",\"parts\":{\"yard\":" + yard + "}}");
+        var error = Assert.Throws<MountFileException>(() => new YardSpecs(file["parts"]["yard"]));
+        Assert.Contains("sample.parts.yard", error.Message);
+        Assert.Contains(field, error.Message);
+    }
 }

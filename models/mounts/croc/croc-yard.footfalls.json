@@ -1,0 +1,172 @@
+{
+ "comment": "Made by art/croc/croc_yard.py. Seconds from the start of each clip at playback speed 1; divide by the state's speed in the graph. pos: where, in the game's axes from the entity's origin (x to the animal's right, y up, z forward), metres. strength 0 to 1.",
+ "clips": {
+  "bask": {
+   "seconds": 12.0,
+   "loop": true,
+   "lf": [],
+   "rf": [],
+   "lh": [],
+   "rh": [],
+   "moments": [
+    {
+     "kind": "exhale",
+     "at": 3.6,
+     "strength": 0.3,
+     "pos": [
+      -0.0,
+      0.953,
+      0.52
+     ]
+    },
+    {
+     "kind": "exhale",
+     "at": 9.4,
+     "strength": 0.3,
+     "pos": [
+      -0.0,
+      0.953,
+      0.52
+     ]
+    }
+   ]
+  },
+  "bask_in": {
+   "seconds": 3.0,
+   "loop": false,
+   "lf": [],
+   "rf": [],
+   "lh": [],
+   "rh": [],
+   "moments": [
+    {
+     "kind": "exhale",
+     "at": 2.0,
+     "strength": 0.45,
+     "pos": [
+      -0.0,
+      0.953,
+      0.52
+     ]
+    }
+   ]
+  },
+  "bask_out": {
+   "seconds": 2.4,
+   "loop": false,
+   "lf": [],
+   "rf": [],
+   "lh": [],
+   "rh": [],
+   "moments": [
+    {
+     "kind": "exhale",
+     "at": 0.6,
+     "strength": 0.45,
+     "pos": [
+      -0.0,
+      0.957,
+      0.52
+     ]
+    }
+   ]
+  },
+  "greet": {
+   "seconds": 7.0,
+   "loop": false,
+   "lf": [
+    {
+     "at": 1.7,
+     "strength": 0.2,
+     "pos": [
+      -0.94,
+      0.0,
+      1.5
+     ]
+    },
+    {
+     "at": 5.5,
+     "strength": 0.2,
+     "pos": [
+      -0.94,
+      0.0,
+      1.36
+     ]
+    }
+   ],
+   "rf": [
+    {
+     "at": 0.95,
+     "strength": 0.2,
+     "pos": [
+      0.94,
+      0.0,
+      1.4
+     ]
+    },
+    {
+     "at": 6.25,
+     "strength": 0.2,
+     "pos": [
+      0.94,
+      0.0,
+      1.2
+     ]
+    }
+   ],
+   "lh": [
+    {
+     "at": 1.35,
+     "strength": 0.2,
+     "pos": [
+      -0.98,
+      0.0,
+      -0.8
+     ]
+    },
+    {
+     "at": 5.85,
+     "strength": 0.2,
+     "pos": [
+      -0.98,
+      0.0,
+      -0.94
+     ]
+    }
+   ],
+   "rh": [],
+   "moments": [
+    {
+     "kind": "exhale",
+     "at": 2.1,
+     "strength": 0.35,
+     "pos": [
+      -0.0,
+      1.348,
+      0.727
+     ]
+    },
+    {
+     "kind": "grunt",
+     "at": 3.5,
+     "strength": 0.2,
+     "pos": [
+      -0.0,
+      1.348,
+      0.807
+     ]
+    },
+    {
+     "kind": "exhale",
+     "at": 4.9,
+     "strength": 0.35,
+     "pos": [
+      -0.0,
+      1.348,
+      0.818
+     ]
+    }
+   ]
+  }
+ }
+}

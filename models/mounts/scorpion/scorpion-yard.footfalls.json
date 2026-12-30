@@ -1,0 +1,198 @@
+{
+ "comment": "Made by art/scorpion/scorpion_yard.py. Seconds from the start of each clip at playback speed 1; divide by the state's speed in the graph. pos: where, in the game's axes from the entity's origin (x to the animal's right, y up, z forward), metres. strength 0 to 1.",
+ "clips": {
+  "clean": {
+   "seconds": 7.2,
+   "loop": false,
+   "l1": [],
+   "r1": [],
+   "l2": [],
+   "r2": [],
+   "l3": [
+    {
+     "at": 2.2,
+     "strength": 0.15,
+     "pos": [
+      -1.721,
+      0.0,
+      -1.33
+     ]
+    },
+    {
+     "at": 5.6,
+     "strength": 0.15,
+     "pos": [
+      -1.721,
+      0.0,
+      -1.24
+     ]
+    }
+   ],
+   "r3": [],
+   "l4": [],
+   "r4": [
+    {
+     "at": 4.0,
+     "strength": 0.15,
+     "pos": [
+      1.601,
+      0.0,
+      -2.08
+     ]
+    },
+    {
+     "at": 6.3,
+     "strength": 0.15,
+     "pos": [
+      1.601,
+      0.0,
+      -2.16
+     ]
+    }
+   ],
+   "moments": [
+    {
+     "kind": "exhale",
+     "at": 1.6,
+     "strength": 0.25,
+     "pos": [
+      0.013,
+      1.1,
+      1.345
+     ]
+    },
+    {
+     "kind": "hit",
+     "at": 5.9,
+     "strength": 0.2,
+     "pos": [
+      -0.0,
+      1.379,
+      0.086
+     ]
+    }
+   ]
+  },
+  "greet": {
+   "seconds": 5.6,
+   "loop": false,
+   "l1": [
+    {
+     "at": 0.6,
+     "strength": 0.15,
+     "pos": [
+      -1.601,
+      0.0,
+      1.99
+     ]
+    },
+    {
+     "at": 4.25,
+     "strength": 0.15,
+     "pos": [
+      -1.601,
+      0.0,
+      1.85
+     ]
+    }
+   ],
+   "r1": [
+    {
+     "at": 2.02,
+     "strength": 0.15,
+     "pos": [
+      1.601,
+      0.0,
+      1.89
+     ]
+    },
+    {
+     "at": 4.75,
+     "strength": 0.15,
+     "pos": [
+      1.601,
+      0.0,
+      1.76
+     ]
+    }
+   ],
+   "l2": [],
+   "r2": [
+    {
+     "at": 0.85,
+     "strength": 0.15,
+     "pos": [
+      1.721,
+      0.0,
+      1.21
+     ]
+    },
+    {
+     "at": 4.5,
+     "strength": 0.15,
+     "pos": [
+      1.721,
+      0.0,
+      1.11
+     ]
+    }
+   ],
+   "l3": [],
+   "r3": [],
+   "l4": [],
+   "r4": [],
+   "moments": [
+    {
+     "kind": "hit",
+     "at": 1.45,
+     "strength": 0.2,
+     "pos": [
+      -0.002,
+      1.339,
+      0.143
+     ]
+    },
+    {
+     "kind": "hit",
+     "at": 2.15,
+     "strength": 0.2,
+     "pos": [
+      0.003,
+      1.346,
+      0.148
+     ]
+    },
+    {
+     "kind": "hit",
+     "at": 2.95,
+     "strength": 0.2,
+     "pos": [
+      -0.001,
+      1.338,
+      0.143
+     ]
+    },
+    {
+     "kind": "hit",
+     "at": 3.25,
+     "strength": 0.2,
+     "pos": [
+      -0.003,
+      1.339,
+      0.143
+     ]
+    },
+    {
+     "kind": "hit",
+     "at": 3.7,
+     "strength": 0.2,
+     "pos": [
+      -0.002,
+      1.344,
+      0.146
+     ]
+    }
+   ]
+  }
+ }
+}

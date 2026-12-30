@@ -6,7 +6,7 @@
   "names": {"body": "croc-body", "graph": "croc-moves"},
   "model": {"file": "models/mounts/croc/croc.glb", "clips": "models/mounts/croc/croc-clips.glb", "footfalls": "models/mounts/croc/croc.footfalls.json", "made_by": "art/kit/make.py"},
   "skeleton": {
-    "solver": false,
+    "solver": true,
     "root": "root",
     "pivot": [0, 0.95, 0.3],
     "still": ["spine_004", "spine_005", "seat"],
@@ -522,12 +522,45 @@
       },
       "wake": {"half": 0.7, "chest": 1.3, "rump": 4.1, "push": -4.1}
     },
-    "breathes_at": 1.7
+    "momentum": {"first": 0.75, "drive": 0.58, "build": 28, "ease_in": 3.5, "outward": 3.8},
+    "run_out": 3.45,
+    "run_out_per_speed": 0.48,
+    "breathes_at": 1.7,
+    "footing": {"shares": [0.8, 0.5], "rise_rate": 8, "tilt_rate": 5, "roll_rate": 4, "max_pitch_rate": 38, "max_pitch_accel": 190, "max_roll_rate": 14, "max_roll_accel": 75, "crest_float": 0.08, "look_ahead": 0.7, "stance": [0.94, 0.98, 0.23, 0.32, 0.23]},
+    "hills": {"up_30_loss": 0.3, "up_max_loss": 0.48, "up_push_loss": 0.35, "uphill_breath": 0.4, "down_gain": 0.14, "boost_build": 1.35, "boost_fade": 2.8, "brace_from": 30, "brace_loss": 0.35},
+    "ground": {"snow": 0.7, "mud": 1.0, "shroud_mud": 0.9, "in": 0.45, "out": 0.6},
+    "path": {"hop_max": 0.9}
   },
   "coats": [{"key": "croc-swamp", "model": "models/mounts/croc/croc", "bare": "models/mounts/croc/croc_bare"}],
   "creature": {"tame": "mount-croc", "wild": "wild-croc", "pet": "croc-", "title": "Crocodile", "follows": 7, "runs": 10},
   "parts": {
-    "armour": {"made": ["t1", "t4", "l2"]},
+    "armour": {"made": ["t1", "t4", "l2"], "shallow": ["t1", "t4", "l2"], "deep_low_drink": []},
+    "home": {
+      "bed_back": 0.2, "drink_stand": 3.82, "eat_stand": 3.82, "drink_low_stand": 3.14,
+      "clips": {"bed_down": 3.4, "bed_rest": 10.0, "bed_drop": 3.2, "bed_sleep": 12.0, "bed_wake": 2.0, "bed_flat_in": false, "bed_flat": false, "bed_flat_out": false, "bed_up": 2.6, "bed_up_quick": 1.2, "nap_in": false, "nap": false, "nap_out": false, "drink_in": 3.5, "drink": 9.0, "drink_out": 3.5, "drink_low_in": 2.2, "drink_low": 9.0, "drink_low_out": 2.2, "eat_trough_in": 3.5, "eat_trough": 10.0, "eat_trough_out": 3.5},
+      "wired": ["bed_down", "bed_rest", "bed_drop", "bed_sleep", "bed_wake", "bed_up", "bed_up_quick", "drink_in", "drink", "drink_out", "drink_low_in", "drink_low", "drink_low_out", "eat_trough_in", "eat_trough", "eat_trough_out"]
+    },
+    "yard": {
+      "tags": ["basker", "longjaw"],
+      "clips": {
+        "greet": 7.0, "bask_in": 3.0, "bask": 12.0, "bask_out": 2.4,
+        "groom_in": false, "groom": false, "groom_out": false, "play": false, "yard_shake": false, "roll": false
+      },
+      "wired": ["greet", "bask_in", "bask", "bask_out"],
+      "solo": [
+        {"clip": "bask", "loop_seconds": 12.0, "weight": 1.2}
+      ],
+      "meetings": [
+        {"kind": "bask", "with": ["basker"], "ahead": 0.0, "side": 4.1, "angle": 0, "second_delay": 0.5, "in_clip": "bask_in", "loop_clip": "bask", "out_clip": "bask_out", "loop_seconds": 12.0, "weight": 1.4},
+        {"kind": "greet", "with": ["longjaw"], "ahead": 6.90, "angle": 180, "second_delay": 0.15, "clip": "greet", "weight": 0.8}
+      ],
+      "can_greet_roost": true,
+      "nest_greet_clip": "greet",
+      "nest_greet_delay": 1.2,
+      "nest_greet_min_size": 0,
+      "nest_greet_exclude_armor": [],
+      "nest_greet_distances": [[0.6, 8.05], [0.8, 9.37], [1.0, 10.49], [1.2, 11.48]]
+    },
     "herds": {
       "map": "croc",
       "size": [1, 1],

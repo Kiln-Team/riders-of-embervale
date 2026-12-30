@@ -20,10 +20,26 @@ internal sealed partial class HorseKeeper
     /// <summary>Whether one that falls now is where its owner can't get to it, deep in the tar. Then it rests at home, and nobody is sent there.</summary>
     internal Func<EntityId, bool>? Swallowed { get; set; }
     private readonly HashSet<PetId> _sank = [];
+    private readonly HashSet<PetId> _silentLeaves = [];
     /// <summary>A fallen horse lies here for its owner to help up.</summary>
     internal event Action<EntityId, CharacterKey>? LiesDown;
     /// <summary>Something <see cref="StateOf"/> shows changed for this player.</summary>
     internal event Action<EntityId>? Changed;
+
+    // A request can span many steps between vacating a bed and receiving PetSummoned.
+    // The current pet's note records a fall before the stable's copy catches up.
+    internal bool AwayFromHome(CharacterKey owner, Guid id)
+    {
+        var stable = host.StableOf(owner);
+        if (stable.Find(id) is not { IsAway: false, IsUnread: false } horse || horse.Care?.HasRunAway == true) return true;
+        if (stable.Chosen == id)
+        {
+            if (_busy.Contains(owner) && !_waitingHomeVacate.Contains((owner, id))) return true;
+            var current = host.RecordOf(owner);
+            if (current.HasHorse && (current.FellAt is not null || current.Comes)) return true;
+        }
+        return horse.FellAt is not null || Bodies.Any(b => b.Owner == owner && b.Id == id);
+    }
 
     internal IReadOnlyCollection<HorseBody> Bodies => _bodies.Values;
 
@@ -64,15 +80,18 @@ internal sealed partial class HorseKeeper
         foreach (var body in _bodies.Values.ToArray()) BodyWent?.Invoke(body);
         _bodies.Clear();
         _called.Clear();
+        _callMarks.Clear();
+        _pendingHome.Clear();
         _notBefore.Clear();
         _onTheSpot.Clear();
         _wild.Clear();
         _sank.Clear();
+        _silentLeaves.Clear();
         _wentIn.Clear();
         _dressed.Clear();
         _handed.Clear();
         _lookedAt.Clear();
-        (_busy, _fetched) = ([], []);
+        (_busy, _fetched, _waitingHomeVacate) = ([], [], []);
     }
 
     // ------------------------------------------------------------------------------------------------- Kiln.Pets' events
@@ -88,7 +107,23 @@ internal sealed partial class HorseKeeper
             if (share > OwnShareOf(pet) + 0.005 || record.Share is not null) host.SetHealthShare(pet.Body.Id, share);
             (record.Share, record.HomeSince, record.FellAt, record.Comes) = (null, null, null, false);
         }
-        Track(pet, livery);
+        // Kiln keeps WantsSummoned through logout and restores this body on login.
+        // Cancel that automatic call silently (no puff or sound), leaving actual summons and adoptions alone.
+        var loginGoHome = change.Cause == PetChangeCause.Login && host.Rules.MountsGoHomeByThemselves &&
+            pet.Id.Value == record.Pet && !_busy.Contains(pet.Owner) && RiderOf(pet).IsNone &&
+            host.PlayerOf(pet.Owner) is { IsNone: false };
+        if (change.Cause != PetChangeCause.Login && host.PlayerOf(pet.Owner) is { IsNone: false } owner)
+            host.BodyArrived(owner, pet.Body.Id, livery);
+        Track(pet, livery, silent: loginGoHome);
+        if (loginGoHome && host.PlayerOf(pet.Owner) is { IsNone: false } player)
+            _ = SendHomeSilently(player, pet.Id);
+    }
+
+    private async Task SendHomeSilently(EntityId player, PetId petId)
+    {
+        _silentLeaves.Add(petId);
+        var reply = await SendHome(player);
+        if (!reply.Ok) _silentLeaves.Remove(petId);
     }
 
     private void StoodUp(PetChange change)
@@ -102,18 +137,23 @@ internal sealed partial class HorseKeeper
         HorseEvents.RaiseRevived(Moment(body), log);
     }
 
-    private HorseBody Track(PetSnapshot pet, string livery)
+    private HorseBody Track(PetSnapshot pet, string livery, bool silent = false)
     {
+        _silentLeaves.Remove(pet.Id);
         var record = RecordOf(pet.Owner);
         var mine = pet.Id.Value == record.Pet ? host.StableOf(pet.Owner).TheChosen : null;
-        var body = new HorseBody(pet.Body.Id, pet.Owner, pet.Id, livery, mine?.Gifts, mine?.Id ?? Guid.Empty, mine is null ? null : new Worn(mine.Armor), _wild.Contains(pet.Body.Id));
+        // Kiln may also restore a body at login, without a call through Summon.
+        if (mine is not null) VacateHomeBody?.Invoke(pet.Owner, mine.Id, null);
+        var body = new HorseBody(pet.Body.Id, pet.Owner, pet.Id, livery, mine?.Gifts, mine?.Id ?? Guid.Empty, mine is null ? null : new Worn(mine.Armor), _wild.Contains(pet.Body.Id),
+            mine is null ? null : () => CareFactorsOf(mine));
         _bodies[pet.Id] = body;
         var (coat, armor) = ShownAs(livery, mine);
         DressBody(body.Horse, LookFor(body, coat, armor));
         if (body.Worn is { } worn) worn.Bare = host.Looks.IsBare(coat, armor);
         if (pet.HealthMax > 0) record.HealthMax = pet.HealthMax;
         BodyCame?.Invoke(body);
-        HorseEvents.RaiseArrived(Moment(body) with { OnTheSpot = _onTheSpot.Remove(pet.Id) }, log);
+        if (silent) _onTheSpot.Remove(pet.Id);
+        else HorseEvents.RaiseArrived(Moment(body) with { OnTheSpot = _onTheSpot.Remove(pet.Id) }, log);
         NoteChange(pet.Owner);
         return body;
     }
@@ -121,15 +161,21 @@ internal sealed partial class HorseKeeper
     private void Leaves(PetChange change)
     {
         if (change.After.Transition == PetTransition.Dismissing && _bodies.TryGetValue(change.After.Id, out var body))
+        {
+            if (_silentLeaves.Remove(change.After.Id)) { _onTheSpot.Remove(change.After.Id); return; }
             HorseEvents.RaiseLeaving(Moment(body) with { OnTheSpot = _onTheSpot.Remove(change.After.Id) }, log);
+        }
     }
 
     private void Went(PetChange change)
     {
         if (HorseKinds.LiveryOf(change.After.Definition) is null) return;
+        _silentLeaves.Remove(change.After.Id);
         var record = RecordOf(change.After.Owner);
         if (change.After.Id.Value == record.Pet)
         {
+            // Kiln also retires bodies on logout, a long-distance fetch and a change of coat.
+            // Only a real trip home (SendHome or PutInItsStall) restores needs.
             if (change.After.Life == PetLife.Ready) record.HomeSince = host.UtcNow;
             // As healthy as it was: from now on it is at home, and on its way.
             else if (IsLost(change.Cause))
@@ -149,6 +195,10 @@ internal sealed partial class HorseKeeper
     /// Kiln can't protect it any more. For a horse that is no fall. <see cref="Settle"/> makes a healthy record of it again.
     /// </summary>
     private static bool IsLost(PetChangeCause cause) => cause is PetChangeCause.Control or PetChangeCause.BodyLost or PetChangeCause.ProtectionLost;
+
+    private static bool WasLost(PetSnapshot pet, HorseRecord record) =>
+        // A fall always leaves its time (Fell). One that was lost has none, also after it has stopped waiting for its owner (EndWait, LeftWaiting).
+        pet.Life == PetLife.Downed && (record.Comes || record.FellAt is null);
 
     private void Fell(PetChange change)
     {
@@ -233,7 +283,7 @@ internal sealed partial class HorseKeeper
         }
         var rests = RestsInItsStall(pet, record);
         // One that was only lost is at home.
-        var down = pet.Life == PetLife.Downed && !record.Comes || rests;
+        var down = pet.Life == PetLife.Downed && !WasLost(pet, record) || rests;
         var gifts = mine?.ShownGifts ?? HorseGifts.Average;
         var horse = pet.Body.Id;
         var rider = horse.IsNone ? EntityId.None : host.RiderOf(horse);
@@ -241,6 +291,7 @@ internal sealed partial class HorseKeeper
         var most = pet.HealthMax > 0 ? pet.HealthMax : record.HealthMax ?? 0;
         var coat = HorseKinds.LiveryOf(pet.Definition) ?? record.Livery;
         var position = !horse.IsNone ? host.PositionOf(horse) : down && pet.Presence == PetPresence.RecoveryAnchor ? pet.RecoveryAnchor : null;
+        var careHealth = CareFactorsOf(mine).Health;
         return new HorseState
         {
             Id = mine?.Id ?? Guid.Empty,
@@ -255,8 +306,8 @@ internal sealed partial class HorseKeeper
             Order = Defending?.Invoke(pet.Id) == true ? HorseOrder.Defend : pet.RequestedOrder switch { PetOrder.Stay when !host.WaitsOutside(pet.Id) => HorseOrder.Stay, PetOrder.Attack => HorseOrder.Defend, _ => HorseOrder.Follow },
             Name = record.Name,
             Livery = mine is { IsAway: true } ? mine.ShownCoat : coat,
-            Health = InItsMeasure(rests ? 0 : horse.IsNone && !down ? most * ShareOf(pet, record) : pet.Health, gifts, coat),
-            HealthMax = InItsMeasure(most, gifts, coat),
+            Health = InItsMeasure(rests ? 0 : horse.IsNone && !down ? most * ShareOf(pet, record) : pet.Health, gifts, coat, careHealth),
+            HealthMax = InItsMeasure(most, gifts, coat, careHealth),
             Level = pet.Level,
             Position = position,
             Distance = position is { } at && host.PositionOf(player) is { } here ? here.DistanceTo(at) : null,
@@ -266,21 +317,32 @@ internal sealed partial class HorseKeeper
             RestsFor = down ? RestsFor(record.FellAt) : TimeSpan.Zero,
             GoesHome = pet.Transition == PetTransition.Dismissing,
             FightsLater = FightsLater(horse),
+            Care = CareRecord.SnapshotOf(mine?.Care),
+            HomePlace = mine?.HomePlace,
+            RanAway = mine?.Care?.HasRunAway == true,
         };
     }
 
-    private TimeSpan CallReadyIn(CharacterKey key)
-    {
-        if (!_called.TryGetValue(key, out var at)) return TimeSpan.Zero;
-        var left = at + TimeSpan.FromSeconds(host.Rules.CallCooldownSeconds) - host.UtcNow;
-        return left > TimeSpan.Zero ? left : TimeSpan.Zero;
-    }
+    // Well below int.MaxValue seconds (even after float rounding) so UI and chat ceilings never overflow.
+    private const double MaxWaitSeconds = 1_000_000_000;
 
-    private TimeSpan RestsFor(DateTime? fellAt)
+    private TimeSpan CallReadyIn(CharacterKey key) =>
+        _called.TryGetValue(key, out var at) ? TimeLeft(at, Seconds(host.Rules.CallCooldownSeconds)) : TimeSpan.Zero;
+
+    private TimeSpan RestsFor(DateTime? fellAt) =>
+        fellAt is { } fell ? TimeLeft(fell, Minutes(host.Rules.RestMinutes)) : TimeSpan.Zero;
+
+    private static TimeSpan Seconds(double seconds) =>
+        double.IsFinite(seconds) && seconds > 0 ? TimeSpan.FromSeconds(Math.Min(seconds, MaxWaitSeconds)) : TimeSpan.Zero;
+
+    private static TimeSpan Minutes(double minutes) =>
+        double.IsFinite(minutes) && minutes > 0 ? TimeSpan.FromMinutes(Math.Min(minutes, MaxWaitSeconds / 60)) : TimeSpan.Zero;
+
+    private TimeSpan TimeLeft(DateTime since, TimeSpan wait)
     {
-        if (fellAt is not { } fell) return TimeSpan.Zero;
-        var left = fell + TimeSpan.FromMinutes(host.Rules.RestMinutes) - host.UtcNow;
-        return left > TimeSpan.Zero ? left : TimeSpan.Zero;
+        if (wait <= TimeSpan.Zero) return TimeSpan.Zero;
+        var elapsed = host.UtcNow - since;
+        return elapsed >= TimeSpan.Zero && elapsed < wait ? wait - elapsed : TimeSpan.Zero;
     }
 
     private static double OwnShareOf(PetSnapshot pet) => pet.HealthMax > 0 ? Math.Clamp((double)pet.Health / pet.HealthMax, 0, 1) : 1;

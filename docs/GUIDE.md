@@ -7,7 +7,7 @@ looks like an island, and a very rare pegasus. Above them all is the dragon. It 
 
 This is a beta. **Back up your world first.**
 
-Riders of Embervale needs **Kiln 0.2.0-dev.33.36** or newer, on the server **and** in the game of every player who joins.
+Riders of Embervale needs **Kiln 0.2.0-dev.33.44** or newer, on the server **and** in the game of every player who joins.
 
 Your mounts, with their names, armor and health, are saved with your character in this world. The mod speaks English, French and German, and every player
 reads their own game's language.
@@ -132,6 +132,46 @@ it home, let it follow or wait, give it a name, dress it or set it free. A mount
 
 A mount takes hits for its rider, and it can fall. It is never lost: stand beside it and press **Help up**, or let it rest for a few minutes and call it again.
 Wounds close by themselves after a fight.
+
+## Stables and care
+
+You can build a home for your mounts in any Flame Altar base, and look after them between rides. The numbers below are the defaults. You can adjust them in the **Care** settings.
+
+### What you build (at the Workbench)
+
+The recipes appear once you have your first mount or dragon, like the War Horn's.
+
+| Piece | What it does | Recipe |
+|---|---|---|
+| **Straw Bed** | A place for one mount up to the size of a horse, pegasus, fox or snow leopard. Place under any roof for full shelter. | 15 Plant Fiber, 8 Twigs, 4 Wood Logs |
+| **Wide Straw Bed** | A wider bed for a crocodile, scorpion or turtle (or any smaller mount). Place under any roof for full shelter. | 25 Plant Fiber, 12 Twigs, 8 Wood Logs |
+| **Stall** | A covered stall with straw, rails and its own roof. Fits a horse, pegasus, fox or snow leopard and counts as sheltered on its own. | 20 Wood Logs, 20 Plant Fiber, 15 Twigs, 10 Nails |
+| **Dragon Roost** | A wide ring of stone, bones and charcoal for your tamed dragon. Needs no roof. | 60 Stone, 16 Giant Bones, 20 Charcoal |
+| **Feed Trough** | A 16-slot chest for mount feed. Every mount with a place within reach (16 meters by default) eats from it what it likes. | 8 Wood Logs, 4 Nails, 6 Plant Fiber |
+| **Water Trough** | Always full of fresh water. Every mount with a place within reach drinks from it. | 8 Wood Logs, 4 Nails, 6 Stone |
+
+Press the interact prompt on a bed, stall or roost to open `F10` on the **Places** page with that piece chosen, then click a mount portrait to give it that place. Each place holds one mount.
+
+While players are nearby, your stabled mounts really stand at their place: they graze, look around, walk over open ground to nearby troughs to eat and drink, nap during the day, and sleep at night (waking when someone walks close or at dawn). By default they stand bare at home so they can lie down cleanly — their armor stays safely saved and comes back the moment you call them. If a bed or base is torn down, your mount simply stays safely in your stable.
+
+### Food, Water and Rest
+
+| Need | What it feeds | Lasts while out | How it comes back |
+|---|---|---|---|
+| **Food** | Health and strength | 3 hours | A Feed Trough at home, or hand feeding anywhere (`Sneak + Interact` beside your mount, out or at home, or `/horse feed`). Sweet food fills more; dragons eat raw meat. |
+| **Water** | Stamina and recovery | 2 hours | A Water Trough at home, wading or swimming in water, or waiting beside water. |
+| **Rest** | Speed, jump and flight speed | 2.5 hours (galloping counts double) | At home: full in 10 minutes under a roof (up to 70% under open sky). Ordered to **Stay** anywhere: rests after 1 minute up to 50%, lies down after 5 minutes, and sleeps at night. |
+
+- **100% down to 50%:** nothing changes. Below 50%, the stats tied to that need drop smoothly to 30% less at 0%.
+- **Well cared for** (all active needs above 80%): +5% to all stats.
+- Needs only drop while you are in the game and the mount is out with you. Nothing changes while you are offline, and a mount is never hurt or killed by a need.
+- **No place yet:** a mount sent home without a place looks after itself and comes back with every need at 40% or what it had, whichever is higher.
+- **On screen:** `F10` shows three small need bars and each mount's place. While riding, small icons appear beside your mount's bars only when a need drops below 50%, and pulse below 20%.
+
+### Going home and running away
+
+- **Mounts go home by themselves** (on by default): a mount left more than 150 meters behind for a minute heads home on its own, without draining needs on the way.
+- **Mounts can run away** (**off by default**): when a server turns this on, a mount left out at 0% for too long (15 minutes by default, after warnings at 20%, 0%, and 5 minutes left) turns away and runs off once unmounted and calm. It is never lost and returns its armor to you: open `F10` (or type `/horse mark`) to mark its search area on your map, find it and feed it to win it back, or set it free in `F10`.
 
 ## Dragons
 
@@ -265,7 +305,7 @@ No two of them fly alike. Point at a bar in the stable to read what it does in t
 | Fly faster | Sprint and forward |
 | Take off, beat the wings | Jump |
 | Slow down, stand in the air | back; Sprint and back |
-| Roll | left or right twice |
+| Roll | left or right twice, or Dodge Roll with left or right |
 | Breathe fire | hold Block to aim and gather it, then hold Attack as well |
 | Bite | Attack without Block, on the ground |
 | Wing swipe | `G`, on the ground |
@@ -286,8 +326,10 @@ No two of them fly alike. Point at a bar in the stable to read what it does in t
 | `/horse` (or `/warhorse`) | Opens your stable | everyone |
 | `/horse call` | Calls your mount | everyone |
 | `/horse home` | Sends it home | everyone |
-| `/horse follow` | It follows you | everyone |
-| `/horse stay` | It waits where it is | everyone |
+| `/horse follow` | It follows you. A dragon waits where it is and can defend you nearby if the server allows it. | everyone |
+| `/horse stay` | It waits where it is and stays out of fights. | everyone |
+| `/horse feed` | Feeds your nearest mount by hand from your bag | everyone |
+| `/horse mark` | Marks the search area of a mount that ran away on your map | everyone |
 | `/dismount` | Gets you off your mount, or off a wild one | everyone |
 | `/horse give <player> [what kind]` | Gives a player a mount | admins |
 | `/horse mount <animal>` | One of each animal that can be ridden, to try them out: it stands before you at once. A wrong name lists them. `/horse mount all` puts one of each you don't have yet into your stable, also into a full one. | admins |
@@ -343,8 +385,10 @@ Change them in Kiln's Settings page. The server's rules are the same for everyon
 | Riding | Time to recover | 12 s (3 to 60) | How long an exhausted mount needs until it is rested again, standing or at a walk. At a canter it takes twice as long. |
 | Riding | Flight stamina | Normal (Relaxed, Normal, Demanding) | How hard it is to stay up on a pegasus. Normal: flying on its own strength tires it, a dive at speed gives it a good part of its breath back, and gliding a little. Relaxed: being fast is enough to recover. Demanding: everything costs more, and only a real dive gives breath back, half as much. |
 | Riding | Flight animation | Blended (Blended, Simple) | How a flying pegasus moves. Simple: only the plain moves, if the blended ones look wrong or stand still on your screen. |
-| Riding | Barrel roll | Both (Both, Double Tap, Dodge Roll, Off) | What a rider presses for a barrel roll. |
+| Riding | Barrel roll | Both (Both, Double Tap, Dodge Roll, Off) | What a rider presses for a barrel roll on a pegasus or dragon. |
 | Riding | Crash harm | off | On: a pegasus that flies hard into the ground gets hurt, its rider doesn't. Off: it only needs a moment to get up. |
+| Riding | Auto pathing | on | On: your mount hops low ledges, nudges past small obstacles at its shoulder, and slows down before walls and cliffs, while you ride and while it follows you. Off: it goes straight where steered. |
+| Riding | Slowed by snow and mud | 100 (0 to 200) | How much deep snow and mud slow a ridden mount, in percent. 100: normal, and each animal takes it differently: a snow leopard runs through snow at full speed, a crocodile and a turtle through mud. 0: no slowdown. 200: twice the loss. |
 | Fighting | Horse defends you | on | A mount or dragon nobody rides attacks what hurts you or what you hit. |
 | Fighting | Horse damage | 1 (0 to 5) | How hard it hits: 1 is normal, 2 is twice as hard, 0 is no damage. |
 | Dragons | Wild dragons | Rare (Off, Rare, Often) | How often a dragon comes to somebody near the Shroud. Rare: after 2 to 3 hours spent there. Often: after about one hour. |
@@ -354,6 +398,41 @@ Change them in Kiln's Settings page. The server's rules are the same for everyon
 | Dragons | What fire destroys | Wild And Ruins (Nothing, Wild And Ruins, Also Bases) | What dragons destroy. Nothing: ground, walls, trees and rocks all stay, in the fight at a trap too. Wild And Ruins: outside bases, the fire of a player's dragon digs up the ground, breaks walls and fells trees, and a dragon at a trap tears up the clearing with all its blows. The ground is whole again after the server's next restart. Also Bases: the same in bases, and there the holes stay. A player's dragon does it where its rider may build: somebody else's base is then safe only if the server's groups or its list of members keep that rider out. A dragon at a trap does it in every base the fight reaches. Dragons that come by themselves only fell trees, with Also Bases in every base too. Protected places are always safe. |
 | Dragons | Dragon health | Normal (Easy, Normal, Hard) | How much health wild dragons have, also those you lure into a trap. Easy: two thirds of the usual. Hard: half as much again. |
 | Dragons | Dragon damage | Normal (Easy, Normal, Hard) | How hard wild dragons hit, also those you lure into a trap. Easy: about two thirds of the usual. Hard: nearly half as much again. |
+| Care | Mounts need care | on | Mounts get hungry, thirsty and tired while out with you, and recover at home or with care. Off: no needs at all, stats stay as they are, while places and life at home stay. |
+| Care | Mounts need food | on | Mounts get hungry while out with you. Low food lowers health and strength. |
+| Care | Mounts need water | on | Mounts get thirsty while out with you. Low water lowers stamina and recovery. |
+| Care | Mounts need rest | on | Mounts get tired while out with you (twice as fast at a gallop). Low rest lowers speed, jump and flight speed. |
+| Care | How fast they need it | 100% (25 to 400) | How fast mounts get hungry, thirsty and tired, in percent of normal. |
+| Care | How far stats can fall | 30% (0 to 60) | Maximum stat reduction when a need reaches 0%. |
+| Care | Well cared for bonus | 5% (0 to 20) | Extra stats when all active needs are above 80%. |
+| Care | Food lasts hours | 3 h (0.5 to 24) | Hours of travel until food goes from full to empty. |
+| Care | Water lasts hours | 2 h (0.5 to 24) | Hours of travel until water goes from full to empty. |
+| Care | Rest lasts hours | 2.5 h (0.5 to 24) | Hours of travel until rest goes from full to empty (galloping counts double). |
+| Care | Rest at home minutes | 10 min (1 to 60) | Minutes at a sheltered place to recover rest from empty to full (unsheltered recovers up to 70%). |
+| Care | Home without place floor | 40% (0 to 100) | Minimum percent every need comes back with when a mount is sent home without a place. |
+| Care | Trough reach meters | 16 m (4 to 48) | How far from a mount's place a Feed Trough or Water Trough still serves it. |
+| Care | Mounts can run away | off | On: a mount kept out at 0% too long runs away and has to be found and fed back. Off: it only gets weaker. |
+| Care | How long until it runs away | 15 min (5 to 120) | Minutes of play at 0% before a neglected mount runs away. |
+| Care | Mounts go home by themselves | on | On: a mount left far behind goes home to its stable on its own. Off: it stays where you left it. |
+| Care | How far you can leave it | 150 m (50 to 500) | Distance past which the wait before going home begins. |
+| Care | Mounts live at their place | on | Mounts with a place stand and live there while players are nearby. Off: home works as before with no bodies, and pieces stay as furniture. |
+| Care | Mounts at home around one place | 12 (0 to 24) | Maximum stabled mounts spawned around one area at once. |
+| Care | Time before going home | 60 s (10 to 600) | Seconds a mount can stay out of reach before it goes home. |
+| Care | Show mounts within | 90 m (30 to 120) | How close you need to be to see mounts at home. |
+| Care | Hide mounts beyond | 130 m (40 to 200) | Mounts disappear past this distance, at least 5 meters beyond where they appear. |
+| Care | Nearest hiding spot | 300 m (100 to 600) | How far a runaway travels at least, if it can find safe ground. |
+| Care | Farthest hiding spot | 600 m (150 to 1200) | How far a runaway travels at most. A lower value uses the minimum distance. |
+| Care | Search radius | 150 m (50 to 250) | How far from the map marker to look for a runaway. |
+| Care | Low need threshold | 50% (25 to 75) | Below this level, a need lowers stats and its icon appears while riding. |
+| Care | Good care above | 80% (75 to 95) | Every active bar must be above this level to earn the bonus. |
+| Care | Urgent needs below | 20% (5 to 25) | Below this level, the icon pulses and you get a warning if mounts can run away. |
+| Care | Fatigue at a gallop | 2 (1 to 5) | At 2, galloping or flying hard uses up rest twice as fast. |
+| Care | Rest without a roof | 70% (0 to 100) | How far rest can recover at an uncovered bed. |
+| Care | Rest while waiting | 50% (0 to 100) | How far rest can recover while a mount waits away from home. |
+| Care | Last warning before a runaway | 5 min (1 to 5) | Minutes before a neglected mount leaves when you get the last warning. |
+| Care | Wait before resting | 60 s (5 to 300) | How long a mount told to stay waits before resting. |
+| Care | Wait before lying down | 5 min (1 to 30) | Minutes after the order to stay before a resting mount lies down during the day. |
+| Care | Mounts wear their armor at home | off | Off: mounts stand bare at home so they can lie down cleanly (their armor stays saved until called). On: they keep their armor at home and nap standing up unless wearing a shallow set. |
 | Health | Horse toughness | 1 (0.25 to 5) | How much it can take: 1 is normal, at 2 each hit costs it half as much. The health you see stays the same. |
 | Health | Hits through horse armor | 1.25, 1.18, 1.12, 1.06, 1, 0.92, 0.85, 0.78, 0.72 (0.1 to 3 each) | How much of a hit reaches a mount, by what it wears: first a horse without armor, then the seven armors from hide to ember, last the four legendary ones. |
 | Health | Healing per minute | 10% (0 to 100) | How much health it gets back each minute out of a fight. |
@@ -372,12 +451,14 @@ Your own choice, which changes only your screen:
 | Show riding tips | on | Shows the riding keys on your first few rides. |
 | Show horse on screen | on | Shows your mount's health and stamina while you ride, and what it is doing while it is near you. |
 | Flight feel | Full (Full, Calm, Off) | How much of a pegasus's speed you feel, and how much your view shakes when a dragon strikes near you, walks by or hits you. Calm: only a little, for anyone who gets motion sick. Off: none of it. |
-| Dragon cinema shots | All (All, Few, None) | While you tame a dragon in the air, the view changes for a moment now and then, as in a film. Few: only at the beginning and at the end. None: you always look over the dragon from behind. With All and Few you also see the top of the last dive in a fight with her that way, for not quite three seconds. Nothing of hers hurts you meanwhile, and Jump or Dodge gives you your own view back at once. |
+| Ride feel | Full (Full, Soft, Off) | On the ground, the view widens and pulls back with speed. You feel your mount's stride and landings. Soft keeps just a gentle change of view. Off keeps the view steady. |
+| Dragon cinema shots | All (All, Few, None) | While you tame a dragon in the air, the view changes for a moment now and then, as in a film. Few: only at the beginning and at the end. None: you always look over the dragon from behind. With All and Few, the last dive in a fight with her also plays as a film shot for a little over seven seconds: it starts while she is still on the ground, follows her up to the top of the dive, and ends six seconds before she strikes. Nothing hurts you meanwhile, and Jump or Dodge gives you your own view back at once. |
 | Dragon fight camera | on | While a dragon fights within 40 meters of you, your camera stands a little farther back and higher, so that you see her wings. Not while you aim a bow or a staff, ride or are in a menu. |
 | Bright flashes | on | A bright flash fills your screen when a dragon crashes into the ground out of the sky. Off: no flash, your screen only gets dark for a moment and then warm, there is no lightning in the red sky at the end of a fight, and what falls out of it strikes less brightly. |
 | Riders music | on | Plays the mod's own music while you fight a dragon at a trap, tame it in the air, or tame a pegasus. It follows what happens. The game's own music is silent meanwhile and comes back afterwards. How loud it is, the game's own music volume says. |
 | More time for dragon keys | off | Gives you much more time for each key while you tame a dragon, and one more slip (on Easy you already have it). The dragon doesn't ask for two keys in quick succession then. |
 | Tame without quick keys | off | The quick keys of every taming are done for you, on the back of a wild mount and on a wild dragon. For anyone who can't press keys quickly. You still see each sign and how the animal tries to throw you off, but nothing you press counts then, except the key to let go. Finding an animal, winning its trust and the fight with a dragon stay as they are. |
+| Show what my mount needs | on | Shows a small icon beside your mount's bars while riding when it needs food, water or rest. |
 
 ## What it changes in the game itself
 

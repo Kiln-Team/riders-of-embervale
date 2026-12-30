@@ -33,11 +33,15 @@ internal sealed class SaddleCamera
     private bool _giving, _given, _kept;
 
     private readonly CameraProfile _ground, _air;
+    private readonly GroundCamera _steps;
+    private (RideFeel For, CameraProfile Profile)? _rides;
+    private RideFeel? _riding;
+    private bool _plainRide;
     private (FlightFeel For, CameraProfile Profile)? _follows;
     /// <summary>The view that goes along with the speed was refused: for the rest of this ride it is the one that doesn't.</summary>
     private bool _plain;
-    /// <summary>Which view in the air the lease is asked for, and which it shows; null for the one on the ground.</summary>
-    private FlightFeel? _asks, _shows;
+    /// <summary>Which view the lease is asked for and which it shows. Two nulls mean the steady view.</summary>
+    private (FlightFeel? Air, RideFeel? Ride) _asks, _shows;
     /// <summary>When the lease's own way in is over: a change before that would cut it short.</summary>
     private double _settled, _comesIn;
 
@@ -45,8 +49,13 @@ internal sealed class SaddleCamera
     internal bool Flies { get; set; }
     /// <summary>What its player wants of it up there; they can change that while they fly.</summary>
     internal FlightFeel Wanted { get; set; }
-    private FlightFeel? Now => Flies ? Wanted : null;
-    internal CameraOverride View => _view with { Profile = Now is { } wanted ? InTheAir(wanted) : _ground };
+    private (FlightFeel? Air, RideFeel? Ride) Now => Flies ? (Wanted, null) : (null, _plainRide ? null : _riding);
+    internal CameraOverride View => _view with { Profile = Flies ? InTheAir(Wanted) : Now.Ride is { } feel ? OnLand(feel) : _ground };
+    private CameraProfile OnLand(RideFeel feel)
+    {
+        if (_rides is not { } rides || rides.For != feel) _rides = rides = (feel, _host.Follows(_ground, _steps.Camera(feel)));
+        return rides.Profile;
+    }
     private CameraProfile InTheAir(FlightFeel wanted)
     {
         if (_plain) return _air;
@@ -80,6 +89,7 @@ internal sealed class SaddleCamera
     internal SaddleCamera(RideSnapshot ride, Mount mount, ISaddlePresentationHost host, double climbSeconds, bool blocked)
     {
         (_host, _rider, _marks) = (host, ride.Rider, mount.Air?.Marks);
+        _steps = new(mount);
         var scale = SaddlePolicy.ResolveBodyScale(host.BodyTransform(ride.Id.Body));
         _ground = host.OutOfRock(SaddlePolicy.Steady(BodyFraming.Orbit(ride.Id.Body, mount.CameraBounds, scale, viewAngleDegrees: 55)));
         _air = SaddlePolicy.InFlight(_ground, scale, mount.Air?.Looks.Pivot.Y ?? 0);
@@ -103,12 +113,21 @@ internal sealed class SaddleCamera
     private static TimeSpan Turn(double seconds) => TimeSpan.FromMilliseconds(Math.Round(1000 * Math.Clamp(seconds, ShortestTurn, LongestTurn)));
 
     /// <summary><paramref name="blocked"/>: another ride of this player still gives its camera back. <paramref name="aims"/>: they aim with a ranged weapon.</summary>
-    internal void Tick(bool blocked, bool aims = false)
+    internal void Tick(bool blocked, bool aims = false, RideMotion? ground = null, HorseGait gait = HorseGait.Standing, double seconds = 0)
     {
         var now = _host.NowSeconds();
         if (aims) _aimedAt = now;
         var rests = !_stopped && now - _aimedAt < AimRests;
         if (!rests) _kept = false;
+        var feel = !Flies && !_kept && ground.HasValue ? _host.RideFeelOf(_rider) : RideFeel.Off;
+        _riding = feel == RideFeel.Off ? null : feel;
+        if (!rests && !_stopped && !_failed && !_giving && Lease.Value != 0 && now >= _settled &&
+            Now.Ride == RideFeel.Full && _shows.Ride == RideFeel.Full && ground is { } step)
+        {
+            var kick = _steps.Step(seconds, gait, step);
+            if (kick != default) _host.PushCamera(Lease, kick);
+        }
+        else _steps.Rest();
         Pushes(now);
         if (_pending is { } pending)
         {
@@ -152,7 +171,7 @@ internal sealed class SaddleCamera
         }
         else if ((now - _startedAt >= RenewAfter.TotalSeconds || Now != _shows && now >= _settled) && _host.CanManageCamera())
         {
-            var view = _shows is not null && !Flies ? Lands : Goes;
+            var view = !Flies && (_shows.Air is not null || _shows.Ride is not null && Now.Ride is null) ? Lands : Goes;
             Submit(() => _host.UpdateCamera(Lease, view), view);
         }
     }
@@ -254,7 +273,13 @@ internal sealed class SaddleCamera
             return false;
         }
         if (!_stopped && !result.MayHaveApplied && Retryable(result.ReasonCode) && Retry(now, result.ReasonCode.ToString())) return false;
-        if (!_stopped && !_plain && !result.MayHaveApplied && Lease.Value != 0 && _asks is not (null or FlightFeel.Off))
+        if (!_stopped && !_plainRide && !result.MayHaveApplied && Lease.Value != 0 && _asks.Ride is not null)
+        {
+            _plainRide = true;
+            _host.Info($"The view of {_rider} stays steady on land: {result.ReasonCode} {result.Reason}");
+            return true;
+        }
+        if (!_stopped && !_plain && !result.MayHaveApplied && Lease.Value != 0 && _asks.Air is not (null or FlightFeel.Off))
         {
             // The lease still shows the view from before; the one of the first flights is asked for next.
             (_plain, _follows) = (true, null);

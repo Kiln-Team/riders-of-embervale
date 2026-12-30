@@ -58,6 +58,9 @@ internal sealed class OwnWay
 
     /// <summary>Metres a second along her way.</summary>
     internal double Speed { get; private set; }
+    /// <summary>Care scales travel, including the simulated steps used to check a dive before committing.</summary>
+    internal double FlightFactor { get; set; } = 1;
+    internal double TravelSpeed => Speed * FlightFactor;
     /// <summary>Degrees her way goes up, and where it goes: 0 is along Z, 90 along X. And how fast it goes up or down, in degrees a second.</summary>
     internal double Path => _path;
     internal double Heading => _heading;
@@ -124,7 +127,7 @@ internal sealed class OwnWay
         var flight = (OwnWay)MemberwiseClone();
         for (; seconds > 0.0001; seconds -= DragonNumbers.MovesMost)
             flight.Step(Math.Min(seconds, DragonNumbers.MovesMost), wish, breath, null, out _);
-        return flight.Speed;
+        return flight.TravelSpeed;
     }
 
     /// <summary>Where the turn into this dive will take her, for loading terrain only. The actual strike uses a fresh ray.</summary>
@@ -599,6 +602,7 @@ internal sealed class OwnWay
             if (_taken >= OwnNumbers.TakesOver) _before = null;
             else attitude *= Quaternion.Slerp(differs, Quaternion.Identity, DragonFlight.Soft(_taken / OwnNumbers.TakesOver));
         }
+        if (FlightFactor != 1) velocity *= (float)FlightFactor;
         return new(velocity, Quaternion.Normalize(attitude), _bank, pitch);
     }
 

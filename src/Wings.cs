@@ -406,23 +406,40 @@ internal sealed class Wings
         (FastFrom, FastAt) = Range(toll, "fast");
     }
 
-    /// <summary>The same for one that isn't average: whatever its gifts change in the air is changed here, once, and everybody reads it from these numbers. For an average one it is this very object.</summary>
-    internal Wings Of(HorseNumbers? own)
+    /// <summary>Apply gifts and care to a flight's private copy. For an average one this very object is shared.</summary>
+    internal Wings Of(HorseNumbers? own, Wings? previous = null)
     {
         if (own?.Air is not { } its) return this;
-        var mine = (Wings)MemberwiseClone();
+        // Rest can change on every step. Reuse only this flight's copy and its three private tables.
+        var mine = previous;
+        if (mine is null || ReferenceEquals(mine, this))
+        {
+            mine = (Wings)MemberwiseClone();
+            mine.Turns = new (double, double)[Turns.Length];
+            mine.TightTurns = new (double, double)[TightTurns.Length];
+            mine.Carries = new (double, double)[Carries.Length];
+        }
         (mine.Powered, mine.Boosted) = (Powered * its.Speed, Boosted * its.Speed);
         mine.AirPays = Boosted * (Boosted - Settles) / (mine.Boosted * Math.Max(1, mine.Boosted - Settles));
         (mine.Fastest, mine.HoldsFrom, mine.HoldsAt) = (Fastest * its.Dive, HoldsFrom * its.Dive, HoldsAt * its.Dive);
-        (mine.Turns, mine.TightTurns, mine.RollWait) = (Times(Turns, its.Turning), Times(TightTurns, its.Turning), RollWait / its.Turning);
+        Times(Turns, mine.Turns, its.Turning);
+        Times(TightTurns, mine.TightTurns, its.Turning);
+        mine.RollWait = RollWait / its.Turning;
         (mine.LeapMetres, mine.ClimbOutAt, mine.BeatMetres, mine.BeatTakes) = (LeapMetres * its.Jump, ClimbOutAt * its.Jump, BeatMetres * its.Jump, its.Jump);
         (mine.BoostThrust, mine.Stroke) = (BoostThrust * its.Push, Stroke * its.Push);
         (mine.ClimbCosts, mine.BoostClimbCosts) = (ClimbCosts / its.Climbs, BoostClimbCosts / its.Climbs);
         // What a slow one sinks. The way up that its speed carries is the same for all.
-        mine.Carries = [.. Carries.Select(row => (row.Speed, row.Degrees < 0 ? row.Degrees / its.Glides : row.Degrees))];
+        for (var i = 0; i < Carries.Length; i++)
+        {
+            var row = Carries[i];
+            mine.Carries[i] = (row.Speed, row.Degrees < 0 ? row.Degrees / its.Glides : row.Degrees);
+        }
         return mine;
 
-        static (double, double)[] Times((double At, double Rate)[] rows, double share) => [.. rows.Select(row => (row.At, row.Rate * share))];
+        static void Times((double At, double Rate)[] rows, (double, double)[] result, double share)
+        {
+            for (var i = 0; i < rows.Length; i++) result[i] = (rows[i].At, rows[i].Rate * share);
+        }
     }
 
     /// <summary>A number that something is divided by, or that is a size.</summary>

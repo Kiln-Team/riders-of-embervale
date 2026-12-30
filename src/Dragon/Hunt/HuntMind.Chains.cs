@@ -737,8 +737,7 @@ internal sealed partial class HuntMind
             var (along, aside) = (Vector3.Dot(off, way), Vector3.Dot(off, new Vector3(way.Z, 0, -way.X)));
             if (!May(hunter.Now) || Through(hunter) || along < -1 || along > front || Math.Abs(aside) > ChainNumbers.WhipWide / 2 || Math.Abs(off.Y) > 2.5 || !_whipped.Add(hunter.Now.Entity)) continue;
             // It takes them along, and to the side they are on.
-            var (how, goesTo) = Flies(hunter.Now.At, HuntThrow.Near, Vector3.Normalize(way + new Vector3(way.Z, 0, -way.X) * (aside < 0 ? -0.6f : 0.6f)));
-            Lands(new(hunter.Now.Entity, HuntBlow.Chains, ChainNumbers.WhipTakes) { Throws = how, Way = goesTo, Blocks = true, From = from });
+            Lands(new(hunter.Now.Entity, HuntBlow.Chains, ChainNumbers.WhipTakes) { Throws = HuntThrow.Near, Way = Vector3.Normalize(way + new Vector3(way.Z, 0, -way.X) * (aside < 0 ? -0.6f : 0.6f)), Blocks = true, From = from });
         }
     }
 
@@ -790,8 +789,7 @@ internal sealed partial class HuntMind
                 var off = hunter.Now.At - way.Feet;
                 var (along, aside) = (Vector3.Dot(off, goes), Vector3.Dot(off, new Vector3(goes.Z, 0, -goes.X)));
                 if (!May(hunter.Now) || along is < -3 or > 6 || Math.Abs(aside) > ChainNumbers.PloughWide || Math.Abs(off.Y) > 3 || !_ploughed.Add(hunter.Now.Entity)) continue;
-                var (how, to) = Flies(hunter.Now.At, HuntThrow.Near, Vector3.Normalize(new Vector3(goes.Z, 0, -goes.X) * (aside < 0 ? -1 : 1) + goes * 0.5f));
-                Lands(new(hunter.Now.Entity, HuntBlow.Chains, ChainNumbers.PloughTakes) { Throws = how, Way = to, From = way.Feet });
+                Lands(new(hunter.Now.Entity, HuntBlow.Chains, ChainNumbers.PloughTakes) { Throws = HuntThrow.Near, Way = Vector3.Normalize(new Vector3(goes.Z, 0, -goes.X) * (aside < 0 ? -1 : 1) + goes * 0.5f), From = way.Feet });
             }
         if (way.Part != HuntPart.Bound) return;
         (_tied, _tiedIn) = (HasThrowers ? HuntTied.Lies : HuntTied.Frees, 0);

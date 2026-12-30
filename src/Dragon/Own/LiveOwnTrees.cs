@@ -52,6 +52,15 @@ internal sealed class LiveOwnTrees : IOwnTreesWorld
 
     public IHuntLook Around(WorldPosition min, WorldPosition max) => _around(min, max);
     public double? Ground(WorldPosition below) => _ground(below);
+    public WorldPosition? Stands(EntityId tree)
+    {
+        try { return World.Available && World.TryGetPosition(tree, out var at) ? at : null; }
+        catch (Exception e) when (e is KilnUnavailableException or InvalidOperationException or ArgumentException)
+        {
+            Says(e.Message);
+            return null;
+        }
+    }
     public OwnLand Whose(EntityId rider, WorldPosition foot) => MayBreak?.Invoke(foot) == false ? OwnLand.Spared : _trench.WhoseTree(rider, foot);
 
     public bool Fells(EntityId dragon, EntityId rider, EntityId tree, bool planted, bool burnt)

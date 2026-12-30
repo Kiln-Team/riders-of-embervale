@@ -543,6 +543,56 @@ public sealed class DragonStormTests
         Assert.Empty(Over().Ground);
     }
 
+    /// <summary>The same bearing on any turn in either direction reads the same ground height.</summary>
+    [Fact]
+    public void HeightRepeatsAtEveryFullTurn()
+    {
+        var slope = new Host { Floor = (x, z) => 100 + 0.125 * x + 0.08 * z };
+        var near = Now(slope).Ground;
+        var words = Storm.Words(near, [.. near.Select(h => h * Storm.Wide / StormCourse.Ring)]);
+        foreach (var far in (float[])[8, StormCourse.Ring, 32])
+        {
+            for (var i = 0; i < 28; i++)
+            {
+                var bearing = Math.Tau * i / 28;
+                var expected = Storm.Height(words, bearing, far);
+                foreach (var turns in (int[])[-3, -2, -1, 1, 2, 3])
+                    Assert.Equal(expected, Storm.Height(words, bearing + turns * Math.Tau, far), 1e-4f);
+            }
+            foreach (var bearing in (double[])[-7.59, -7.0, -6.5, -Math.Tau, -1e-16])
+                Assert.Equal(Storm.Height(words, bearing + 2 * Math.Tau, far), Storm.Height(words, bearing, far), 1e-4f);
+        }
+    }
+
+    /// <summary>Circling the middle in either direction keeps the storm visible and its lights over the ground.</summary>
+    [Theory]
+    [InlineData(-1, 3), InlineData(1, 3), InlineData(-1, 10)]
+    public void CirclingTheMiddleKeepsTheStormAndItsLightsOverTheGround(int way, float radius)
+    {
+        var slope = new Host { Floor = (x, z) => 100 + 0.125 * x + 0.08 * z };
+        var angle = way * 3.0;
+        var screen = new Screen { Clock = Zero - StormCourse.Sign, Stands = At(angle) };
+        var feels = new DragonFeels(screen);
+        feels.Hear(Sign(slope));
+        feels.Step(screen.Clock);
+        void Step()
+        {
+            angle += way * 1.2 / 60.0;
+            screen.Stands = At(angle);
+            Assert.NotNull(screen.One(DragonKinds.StormRing));
+            var lights = screen.Now.Where(s => s.Look == DragonKinds.StormLight).ToArray();
+            Assert.Equal(3, lights.Length);
+            Assert.All(lights, l => Assert.InRange(l.At.Y - (100 + 0.125 * (l.At.X - Under.X) + 0.08 * (l.At.Z - Under.Z)), 1.5, 3));
+        }
+        Runs(feels, screen, Zero, Step);
+        feels.Hear(Now(slope));
+        Runs(feels, screen, Zero + 6, Step);
+        feels.End();
+        Assert.Empty(screen.Now);
+
+        WorldPosition At(double bearing) => new(Under.X + radius * Math.Sin(bearing), Under.Y, Under.Z + radius * Math.Cos(bearing));
+    }
+
     /// <summary>In the air no wing of hers lies on the ground or is dragged over it: the front of the storm is the wind, and on the ground all is as it was.</summary>
     [Theory]
     [InlineData(StormCourse.FrontTo, true), InlineData(12, false)]

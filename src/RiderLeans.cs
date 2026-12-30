@@ -48,6 +48,7 @@ internal sealed class RiderLeans(Logger log, HorsesInSight? sight = null, Dragon
         internal void Is(Mount mount) => (Mount, Known) = (mount, true);
 
         internal double Bend, Like, At = double.NaN;
+        internal double RiddenAt = double.NegativeInfinity;
         /// <summary>What its graph shows.</summary>
         internal uint State;
 
@@ -70,11 +71,14 @@ internal sealed class RiderLeans(Logger log, HorsesInSight? sight = null, Dragon
     private ProgramWrap? _graphs, _riders;
     private double _triesAt;
     private volatile bool _off;
-    // What the player at this screen sits on, and when that was seen last.
+    // What the player at this screen sits on, how many frames in this ride, and when that was seen last.
     private uint _own, _under;
+    private int _underFrames;
     private double _underAt = double.NegativeInfinity;
 
-    private static double Now => Stopwatch.GetTimestamp() / (double)Stopwatch.Frequency;
+    /// <summary>Optional clock override (seconds) for deterministic tests; null uses the wall stopwatch.</summary>
+    internal Func<double>? Clock { get; set; }
+    private double Now => Clock?.Invoke() ?? Stopwatch.GetTimestamp() / (double)Stopwatch.Frequency;
 
     /// <summary>The tick thread, every step.</summary>
     internal void Tick()
@@ -150,6 +154,18 @@ internal sealed class RiderLeans(Logger log, HorsesInSight? sight = null, Dragon
     /// <summary>Whether the player at this screen sits on it; null if nobody can say who that player is or what they sit on.</summary>
     internal bool? IsOwn(EntityId horse) => Volatile.Read(ref _own) != 0 && Now - Volatile.Read(ref _underAt) < Forgets ? Volatile.Read(ref _under) == horse.Value : null;
 
+    /// <summary>Keep full suspension for the local player and anyone else seen in a saddle, including across late frames.</summary>
+    internal bool HasRider(EntityId horse) => _off || IsOwn(horse) == true ||
+        _horses.TryGetValue(horse, out var it) && Now - Volatile.Read(ref it.RiddenAt) < Forgets;
+
+    /// <summary>The mount the local player currently sits on and how many rendered frames they have been drawn on it in this ride; null when not riding.</summary>
+    internal (EntityId Mount, int Frames)? CurrentRide()
+    {
+        if (Volatile.Read(ref _own) == 0 || Now - Volatile.Read(ref _underAt) >= Forgets) return null;
+        var mount = Volatile.Read(ref _under);
+        return mount == 0 ? null : (new EntityId(mount), Volatile.Read(ref _underFrames));
+    }
+
     // These run on the game's own threads, one creature at a time.
     private void See(ref EntityView e)
     {
@@ -182,10 +198,19 @@ internal sealed class RiderLeans(Logger log, HorsesInSight? sight = null, Dragon
         }
         if (e.Entity.Value == Volatile.Read(ref _own))
         {
-            Volatile.Write(ref _under, place.Horse);
-            Volatile.Write(ref _underAt, Now);
+            var now = Now;
+            var prev = Volatile.Read(ref _under);
+            var stale = now - Volatile.Read(ref _underAt) >= Forgets;
+            if (prev != place.Horse || stale)
+            {
+                Volatile.Write(ref _under, place.Horse);
+                Volatile.Write(ref _underFrames, place.Horse != 0 ? 1 : 0);
+            }
+            else if (place.Horse != 0) Interlocked.Increment(ref _underFrames);
+            Volatile.Write(ref _underAt, now);
         }
         if (!place.Sound || !_horses.TryGetValue(new EntityId(place.Horse), out var horse) || Now - horse.At > Forgets || !InTheSaddle(place.Offset, horse.Mount)) return;
+        Volatile.Write(ref horse.RiddenAt, Now);
         var sent = place;
         var leans = horse.Mount.Lean.Of(horse.Mount.Times.SeatAt(place.At.Z), horse.Bend, horse.Like);
         (place.At, place.Turn) = (leans.Position, leans.Orientation);

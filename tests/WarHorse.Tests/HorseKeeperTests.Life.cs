@@ -26,6 +26,7 @@ public sealed partial class HorseKeeperTests
     [Fact]
     public void ALogoutKeepsTheHorseAndALoginBringsItBack()
     {
+        _world.Rules.MountsGoHomeByThemselves = false;
         Call();
         var id = TheHorse().Id;
         Leave(Ada);
@@ -111,6 +112,26 @@ public sealed partial class HorseKeeperTests
         Assert.Equal("horse/goes-home", Ask(_keeper.SendHome).Key);
         Assert.Equal((HorseWhereabouts.Downed, null), (State.Where, State.Distance));
         Assert.Equal("horse/at-home", Ask(_keeper.SendHome).Key);
+        Assert.Equal("horse/helped-up", Ask(_keeper.Revive).Key);
+        Assert.Equal(HorseWhereabouts.Out, State.Where);
+    }
+
+    [Theory]
+    [InlineData("water")]
+    [InlineData("roof")]
+    public void AStabledFallenHorseIsNotRevivedInWaterOrUnderALowRoof(string why)
+    {
+        Call();
+        _kiln.Pets.Down(TheHorse().Id);
+        _kiln.Step(5);
+        Assert.Equal("horse/goes-home", Ask(_keeper.SendHome).Key);
+        if (why == "water") _world.OnFeet = false;
+        else _world.Roof = true;
+        Assert.Equal("horse/no-room", Ask(_keeper.Revive).Key);
+        Assert.Empty(_kiln.Pets.Bodies);
+        Assert.Equal((HorseWhereabouts.Downed, null), (State.Where, State.Distance));
+
+        (_world.OnFeet, _world.Roof) = (true, false);
         Assert.Equal("horse/helped-up", Ask(_keeper.Revive).Key);
         Assert.Equal(HorseWhereabouts.Out, State.Where);
     }
@@ -263,5 +284,52 @@ public sealed partial class HorseKeeperTests
             var revive = _kiln.As(_mod, () => Pets.Definition(HorseKinds.DefinitionOf(livery.Key))!.Revive);
             Assert.Equal((9, 0.8), (revive.ChannelDuration.TotalSeconds, revive.HealthFraction));
         }
+    }
+
+    [Fact]
+    public void WithAutomaticReturnTheSameHorseStaysHomeAtTheNextLogin()
+    {
+        _world.Rules.MountsGoHomeByThemselves = _world.Rules.MountsNeedCare = true;
+        Assert.True(Call().Ok);
+        var id = TheHorse().Id;
+        MyStable.TheChosen!.Care = new() { Food = 0.1 };
+        Leave(Ada);
+        var beforeLogin = _moments.Names.Count;
+        var back = Join(Ada);
+        _kiln.Step(30);
+        Assert.Empty(_keeper.Bodies);
+        Assert.Empty(_kiln.Pets.Bodies);
+        Assert.False(TheHorse().WantsSummoned);
+        Assert.Equal(0.4, MyStable.TheChosen.Care.Food);
+        // Login auto-go-home must stay silent (no Arrived/Leaving puff or sound).
+        Assert.Equal(beforeLogin, _moments.Names.Count);
+        _world.UtcNow += TimeSpan.FromSeconds(_world.Rules.CallCooldownSeconds + 1);
+        Assert.True(Ask(_keeper.Call, back).Ok);
+        Assert.Equal(id, TheHorse().Id);
+        Assert.Single(_keeper.Bodies);
+        Assert.Equal(["Called", "Arrived"], _moments.Names.Skip(beforeLogin));
+    }
+
+    [Fact]
+    public void LeavingWhileAFollowerWaitsForRoomClearsTheOldCall()
+    {
+        _world.Rules.MountsGoHomeByThemselves = _world.Rules.MountsNeedCare = true;
+        Assert.True(Call().Ok);
+        PlaceBody(250);
+        _world.Roof = true;
+        var mine = MyStable.TheChosen!;
+        mine.Care = new() { Food = 0.1 };
+        var fetch = new HorseFetch(_world, _keeper);
+        for (var i = 0; i < 2; i++)
+        {
+            _kiln.As(_mod, () => fetch.Tick(1));
+            _kiln.Step(5);
+        }
+        Assert.True(_world.RecordOf(Ada).Comes);
+        Leave(Ada);
+        _kiln.As(_mod, () => fetch.Tick(1));
+        Assert.False(_world.RecordOf(Ada).Comes);
+        Assert.Equal(0.4, mine.Care.Food);
+        Assert.False(_keeper.AwayFromHome(Ada, mine.Id));
     }
 }

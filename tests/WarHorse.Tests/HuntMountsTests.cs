@@ -94,6 +94,59 @@ public sealed class HuntMountsTests
         static bool Up(HuntBlow blow) => blow is HuntBlow.Storm or HuntBlow.Climbs or HuntBlow.Bombs;
     }
 
+    /// <summary>Under the net her heaves as she struggles and as each rope gives reach a ridden mount and one standing alone there, once each, as they reach a rider.</summary>
+    [Fact]
+    public void UnderTheNetHerHeavesGetTheRiderAndTheMountOnce()
+    {
+        const float by = DragonNumbers.MadeAt;
+        var flying = new EntityId(2050);
+        var hunt = new FakeHunt();
+        hunt.Put(FakeHunt.Ada, hunt.At(34, 5));
+        hunt.Until(HuntStage.Eats).Mind.KnotHit(FakeHunt.Ada);
+        var began = hunt.Clock;
+        hunt.Hunters.Clear();
+        // Right flank: mounted pair and a flying mount. Left flank: mount standing alone, its owner out of reach.
+        Sit(hunt, FakeHunt.Ada, s_horse, hunt.Beside(4.5f * by, 2 * by));
+        hunt.Put(FakeHunt.Bo, hunt.Beside(0, -35));
+        hunt.Stable[s_other] = new(s_other, hunt.Beside(-4.5f * by, 2 * by)) { Owner = FakeHunt.Bo };
+        hunt.Stable[flying] = new(flying, hunt.Beside(4.5f * by, 2 * by)) { Owner = FakeHunt.Bo, Flies = true };
+        hunt.Until(HuntStage.Fights, 9);
+
+        var first = began + HuntClips.NetFalls.Seconds;
+        var rider = Assert.Single(hunt.Harmed);
+        Assert.Equal((FakeHunt.Ada, HuntBlow.Treads, HuntNumbers.HeaveTakes), (rider.Harm.Who, rider.Harm.Blow, rider.Harm.Share));
+        Assert.InRange(rider.At - first, 0.7 - 0.08, 0.7 + 0.08);
+        var ridden = Assert.Single(hunt.Knocked, k => k.Knock.Mount == s_horse);
+        Assert.Equal((rider.At, HuntBlow.Treads, HuntNumbers.HeaveTakes, default(Vector3), false), (ridden.At, ridden.Knock.Blow, ridden.Knock.Share, ridden.Knock.Way, ridden.Knock.Lingers));
+        // The third heave comes a second after the second one: the mount alone is hit once too.
+        var alone = Assert.Single(hunt.Knocked, k => k.Knock.Mount == s_other);
+        Assert.Equal((HuntBlow.Treads, HuntNumbers.HeaveTakes, default(Vector3), false), (alone.Knock.Blow, alone.Knock.Share, alone.Knock.Way, alone.Knock.Lingers));
+        Assert.InRange(alone.At - first, 3.28 - 0.08, 3.28 + 0.08);
+        Assert.DoesNotContain(hunt.Knocked, k => k.Knock.Mount == flying);
+
+        // As each rope gives in turn: left flank first, then right flank.
+        foreach (var (count, side) in ((int, float)[])[(1, -4.5f), (2, 4.5f)])
+        {
+            hunt.Harmed.Clear();
+            hunt.Knocked.Clear();
+            // Wait out of reach of her blows until the rope starts giving.
+            Sit(hunt, FakeHunt.Ada, s_horse, hunt.Beside(0, -35));
+            hunt.Stable[s_other] = new(s_other, hunt.Beside(side * by, 2 * by)) { Owner = FakeHunt.Bo };
+            hunt.Stable[flying] = new(flying, hunt.Beside(side * by, 2 * by)) { Owner = FakeHunt.Bo, Flies = true };
+            hunt.Until(h => h.Signs.Count(s => s.Sign.What == DragonDoes.NetTears) == count, 12);
+            Sit(hunt, FakeHunt.Ada, s_horse, hunt.Beside(side * by, 2 * by));
+            hunt.For(0.5);
+
+            var gave = Assert.Single(hunt.Harmed);
+            Assert.Equal((FakeHunt.Ada, HuntBlow.Treads, HuntNumbers.HeaveTakes), (gave.Harm.Who, gave.Harm.Blow, gave.Harm.Share));
+            var mount = Assert.Single(hunt.Knocked, k => k.Knock.Mount == s_horse);
+            Assert.Equal((gave.At, HuntBlow.Treads, HuntNumbers.HeaveTakes, default(Vector3), false), (mount.At, mount.Knock.Blow, mount.Knock.Share, mount.Knock.Way, mount.Knock.Lingers));
+            var standing = Assert.Single(hunt.Knocked, k => k.Knock.Mount == s_other);
+            Assert.Equal((gave.At, HuntBlow.Treads, HuntNumbers.HeaveTakes, default(Vector3), false), (standing.At, standing.Knock.Blow, standing.Knock.Share, standing.Knock.Way, standing.Knock.Lingers));
+            Assert.DoesNotContain(hunt.Knocked, k => k.Knock.Mount == flying);
+        }
+    }
+
     /// <summary>
     /// Whoever is thrown is spared until they stand again, and the horse stands where the next blow comes down: it is spared as long. It was hit again in every fourth throw, and one blow and the next within
     /// three seconds took all of a whole horse's health.

@@ -1,0 +1,63 @@
+{
+  "format": 1,
+  "comment": "What players build for their mounts (art/stable, written by art/stable/wire.py).",
+  "materials": {
+    "stable.dragon_roost": {
+      "albedo": "models/textures/stable/dragon_roost_albedo.png",
+      "normal": "models/textures/stable/dragon_roost_normal.png",
+      "metallicRoughness": "models/textures/stable/dragon_roost_orm.png",
+      "occlusion": "models/textures/stable/dragon_roost_orm.png",
+      "emissive": {
+        "map": "models/textures/stable/dragon_roost_glow.png",
+        "color": "#ffffff",
+        "strength": 4.0
+      }
+    },
+    "stable.feed_trough": {
+      "albedo": "models/textures/stable/feed_trough_albedo.png",
+      "normal": "models/textures/stable/feed_trough_normal.png",
+      "metallicRoughness": "models/textures/stable/feed_trough_orm.png",
+      "occlusion": "models/textures/stable/feed_trough_orm.png"
+    },
+    "stable.scorch_marks": {
+      "albedo": "models/textures/stable/scorch_marks_albedo.png",
+      "normal": "models/textures/stable/scorch_marks_normal.png",
+      "metallicRoughness": "models/textures/stable/scorch_marks_orm.png",
+      "occlusion": "models/textures/stable/scorch_marks_orm.png",
+      "kind": "cutout",
+      "doubleSided": true
+    },
+    "stable.scorched": {
+      "albedo": "models/textures/stable/scorched_albedo.png",
+      "normal": "models/textures/stable/scorched_normal.png",
+      "metallicRoughness": "models/textures/stable/scorched_orm.png",
+      "occlusion": "models/textures/stable/scorched_orm.png"
+    },
+    "stable.stall": {
+      "albedo": "models/textures/stable/stall_albedo.png",
+      "normal": "models/textures/stable/stall_normal.png",
+      "metallicRoughness": "models/textures/stable/stall_orm.png",
+      "occlusion": "models/textures/stable/stall_orm.png"
+    },
+    "stable.straw": {
+      "albedo": "models/textures/stable/straw_albedo.png",
+      "normal": "models/textures/stable/straw_normal.png",
+      "metallicRoughness": "models/textures/stable/straw_orm.png",
+      "occlusion": "models/textures/stable/straw_orm.png"
+    },
+    "stable.straw_tufts": {
+      "albedo": "models/textures/stable/straw_tufts_albedo.png",
+      "normal": "models/textures/stable/straw_tufts_normal.png",
+      "metallicRoughness": "models/textures/stable/straw_tufts_orm.png",
+      "occlusion": "models/textures/stable/straw_tufts_orm.png",
+      "kind": "cutout",
+      "doubleSided": true
+    },
+    "stable.water_trough": {
+      "albedo": "models/textures/stable/water_trough_albedo.png",
+      "normal": "models/textures/stable/water_trough_normal.png",
+      "metallicRoughness": "models/textures/stable/water_trough_orm.png",
+      "occlusion": "models/textures/stable/water_trough_orm.png"
+    }
+  }
+}

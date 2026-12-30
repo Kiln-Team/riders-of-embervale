@@ -21,7 +21,7 @@ public sealed class LeapTests : IDisposable
         _lives.Dispose();
     }
 
-    private sealed class Outing
+    internal sealed class Outing
     {
         internal readonly FakeWorld World = new() { SeatBody = Body, CanDrive = true, KnowsFeet = true };
         internal readonly SaddleCoordinator Saddle;

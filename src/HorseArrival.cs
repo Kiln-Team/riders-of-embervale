@@ -15,6 +15,8 @@ internal interface IArrivalHost
     bool DeepWater(WorldPosition at);
     /// <summary>Whether this ground is tar, which swallows whoever stands on it.</summary>
     bool InTar(WorldPosition ground) => false;
+    /// <summary>Whether <paramref name="owner"/> is the only nearby player whose mount of <paramref name="livery"/> could be being made at <paramref name="made"/>.</summary>
+    bool OnlyBodyOf(EntityId owner, string livery, WorldPosition made) => true;
     void Move(EntityId horse, WorldPosition at, double yawDegrees);
     /// <summary>Lets the horse run faster than it follows, with the gallop to go with it. Disposing gives both back.</summary>
     IDisposable? Hurry(EntityId horse);
@@ -127,20 +129,28 @@ internal sealed class HorseArrival(IArrivalHost host, Logger log)
 
     internal void Forget(EntityId player) => _expected.Remove(player);
 
-    /// <summary>A pet's body of ours was made at <paramref name="made"/>. It belongs to the expecting owner who stands there.</summary>
-    /// <returns>Whose horse it is; none when nobody waits for one here.</returns>
+    /// <summary>A pet's body of ours was made at <paramref name="made"/>. It belongs to the expecting owner who stands there, when only one could own it.</summary>
+    /// <returns>Whose horse it is; none when nobody waits for one here or another nearby player could own it.</returns>
     internal EntityId Made(EntityId horse, string livery, WorldPosition made)
     {
         EntityId owner = default;
-        var nearest = 8.0;
         foreach (var (player, expected) in _expected)
         {
-            if (expected.Livery != livery || host.TransformOf(player) is not { } t || t.Position.DistanceTo(made) is var d && d > nearest) continue;
-            (owner, nearest) = (player, d);
+            if (expected.Livery != livery || host.TransformOf(player) is not { } t || t.Position.DistanceTo(made) > 8.0) continue;
+            if (!owner.IsNone) return EntityId.None;
+            owner = player;
         }
-        if (owner.IsNone || !_expected.Remove(owner, out var mine)) return EntityId.None;
+        if (owner.IsNone || !host.OnlyBodyOf(owner, livery, made) || !_expected.Remove(owner, out var mine)) return EntityId.None;
         Place(owner, horse, mine);
         return owner;
+    }
+
+    /// <summary>Kiln.Pets has named whose body this is. Places it now if its arrival waited on that.</summary>
+    internal void Arrived(EntityId owner, EntityId horse, string livery)
+    {
+        if (owner.IsNone || horse.IsNone || !_expected.TryGetValue(owner, out var mine) || mine.Livery != livery) return;
+        _expected.Remove(owner);
+        Place(owner, horse, mine);
     }
 
     private void Place(EntityId owner, EntityId horse, Expected mine)

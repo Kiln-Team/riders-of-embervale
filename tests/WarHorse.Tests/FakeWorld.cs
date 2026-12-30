@@ -88,9 +88,11 @@ internal sealed class FakeView(EntityId rider, bool cameraBlocked) : ISaddleView
     public void GiveCameraBack() => CameraGoesBack = true;
     /// <summary>Something that goes wrong as it is asked: "tick" or "stop".</summary>
     internal Action<string>? Trips { get; set; }
-    public void Tick(SaddleTick tick, HorseGait gait, RiderAct act, bool cameraBlocked)
+    public RideMotion? Ground { get; private set; }
+    public void Tick(SaddleTick tick, HorseGait gait, RiderAct act, bool cameraBlocked, RideMotion? ground = null)
     {
         Trips?.Invoke("tick");
+        Ground = ground;
         Shown.Add((gait, act));
         CameraBlocked = cameraBlocked;
     }
@@ -102,8 +104,9 @@ internal sealed class FakeView(EntityId rider, bool cameraBlocked) : ISaddleView
 }
 
 /// <summary>The bags of the players, and the disk: what a save writes is the test's to look at (<see cref="Saving"/>).</summary>
-internal sealed class FakeArmors : IArmorHost
+internal sealed class FakeArmors(Func<EntityRef, bool>? isAlive = null) : IArmorHost
 {
+    private bool Alive(EntityRef player) => isAlive?.Invoke(player) ?? !player.IsNone;
     /// <summary>The armours that this version of the mod has as items.</summary>
     public HashSet<string> Items { get; } = [.. HorseArmors.All.Select(a => a.Key), DragonArmor.Key];
     public Dictionary<EntityId, List<string>> Bags { get; } = [];
@@ -122,26 +125,28 @@ internal sealed class FakeArmors : IArmorHost
     public bool IsItem(string armor) => Items.Contains(armor);
     /// <summary>Off: the bags aren't there yet, as in the moment somebody joins.</summary>
     public bool BagsKnown { get; set; } = true;
-    public IReadOnlyList<string>? Carried(EntityId player) => BagsKnown ? [.. BagOf(player)] : null;
+    public IReadOnlyList<string>? Carried(EntityRef player) => BagsKnown && Alive(player) ? [.. BagOf(player.Id)] : null;
 
-    public async Task<bool?> Take(EntityId player, string armor, Guid request)
+    public async Task<bool?> Take(EntityRef player, string armor, Guid request)
     {
         await At("before the item is taken");
+        if (!Alive(player)) return false;
         if (!Paid.Contains(request))
         {
-            if (!BagOf(player).Remove(armor)) return false;
+            if (!BagOf(player.Id).Remove(armor)) return false;
             Paid.Add(request);
         }
         await At("after the item is taken");
         return LosesReceipts ? null : true;
     }
 
-    public async Task<bool> Give(EntityId player, string armor)
+    public async Task<bool> Give(EntityRef player, string armor)
     {
         await At("before the item is given");
+        if (!Alive(player)) return false;
         if (Room <= 0) return false;
         Room--;
-        BagOf(player).Add(armor);
+        BagOf(player.Id).Add(armor);
         await At("after the item is given");
         return true;
     }
@@ -163,8 +168,8 @@ internal sealed class FakeWorld : IStableHost, ISaddleHost, ISaddleCombatHost, I
     /// <summary>With a herd, riders and orders are the herd's own. Without one the test says who rides.</summary>
     public Herd? Herd { get; set; }
 
-    /// <summary>A horse for the horn, as before horses had to be tamed: what most tests are about needs one, and not where it came from.</summary>
-    public HorseRules Rules => _rules ??= new(Settings) { HorsesMustBeTamed = false };
+    /// <summary>A horse for the horn, as before horses had to be tamed or cared for: what most tests are about needs one, and not where it came from.</summary>
+    public HorseRules Rules => _rules ??= new(Settings) { HorsesMustBeTamed = false, MountsNeedCare = false };
     public HorseSettings Settings { get; } = new();
     private HorseRules? _rules;
     public bool Ready { get; set; } = true;
@@ -196,8 +201,9 @@ internal sealed class FakeWorld : IStableHost, ISaddleHost, ISaddleCombatHost, I
     public Dictionary<CharacterKey, StableRecord> Stables { get; } = [];
     public StableRecord StableOf(CharacterKey character) => Stables.TryGetValue(character, out var s) ? s : (Stables[character] = new StableRecord());
     public void Tell(EntityId player, StableReply line) => Told.Add((player, line));
-    public FakeArmors Armors { get; } = new();
+    public FakeArmors Armors { get; }
     IArmorHost IStableHost.Armors => Armors;
+    public FakeWorld() => Armors = new(player => !player.IsNone && Characters.ContainsKey(player.Id) && RefOf(player.Id).Entity == player);
 
     // ----------------------------------------------------------------------------------------------------------- places
     public Dictionary<EntityId, WorldPosition> Places { get; } = [];
@@ -220,6 +226,7 @@ internal sealed class FakeWorld : IStableHost, ISaddleHost, ISaddleCombatHost, I
     /// <summary>What Kiln still loads: whoever asks once hears that there is no ground, whoever waits hears Later.</summary>
     internal bool Loads { get; set; }
     public (Probe Found, WorldPosition At) Awaits(WorldPosition from, double down) => Loads ? (Probe.Later, default) : Ground(from, down);
+    public Probe AwaitsClear(WorldPosition from, WorldPosition to) => Loads ? Probe.Later : Clear(from, to);
     public Probe Clear(WorldPosition from, WorldPosition to) => RaysEnd && from.DistanceTo(to) > 8 ? Probe.No : Sight(from, to);
     /// <summary>As on a real server: a ray loads 8 m of the air on its way with each question, and until it is through there is no ground, and something in the way.</summary>
     internal bool RaysEnd { get; set; }
@@ -331,14 +338,16 @@ internal sealed class FakeWorld : IStableHost, ISaddleHost, ISaddleCombatHost, I
     /// <summary>On: a Kiln that makes a creature's body a pet's.</summary>
     public bool TakesBodies { get; set; }
     public List<(PetId Pet, EntityId Body)> BodiesTaken { get; } = [];
+    public List<bool> KeepHealths { get; } = [];
     /// <summary>What Kiln does before it answers: it throws, waits, or says why it doesn't take it; null: it takes it.</summary>
     public Func<EntityId, Task<string?>> Taking { get; set; } = _ => Task.FromResult<string?>(null);
     /// <summary>The kit has no creatures that it could take. It makes a body, and a test gives the wild one the number of that beforehand.</summary>
     public static readonly EntityId FirstOfTheKit = new(0x7000_0000);
-    public async Task<PetResult> TakeBody(PlayerRef owner, PetId pet, EntityId body)
+    public async Task<PetResult> TakeBody(PlayerRef owner, PetId pet, EntityId body, bool keepHealth = true)
     {
         Assert.True(TakesBodies);
         BodiesTaken.Add((pet, body));
+        KeepHealths.Add(keepHealth);
         if (await Taking(body) is { } why) return new PetResult(false, why, PetDesk.Get(pet), Guid.Empty, []);
         return await PetDesk.Summon(owner, pet);
     }
@@ -358,6 +367,8 @@ internal sealed class FakeWorld : IStableHost, ISaddleHost, ISaddleCombatHost, I
         return Herd?.Arrival.Expect(player, livery, at, yaw) ?? Task.FromResult(at is not null || OpenGround);
     }
     public void ForgetExpected(EntityId player) => Herd?.Arrival.Forget(player);
+    public void BodyArrived(EntityId player, EntityId horse, string livery) => Herd?.Arrival.Arrived(player, horse, livery);
+    public bool OnlyBodyOf(EntityId owner, string livery, WorldPosition made) => Herd?.Keeper.OnlyBodyOf(owner, livery, made) ?? true;
     public PetOrder? CurrentOrder { get; set; } = PetOrder.Follow;
     /// <summary>As when a request of the owner is still running: the mod's own order is skipped.</summary>
     public bool OrdersGetLost { get; set; }
@@ -790,6 +801,14 @@ internal sealed class FakeWorld : IStableHost, ISaddleHost, ISaddleCombatHost, I
     internal const double TarLeaves = 0.2, TarLasts = 0.8;
     private double _tarred;
     public double PaceLeft(EntityId horse) => _tarred > 0 && !Clean.Contains(horse) ? TarLeaves : 1;
+    /// <summary>Active buffs on the ridden body for tests of snow, mud and enemy slows.</summary>
+    internal List<EntityBuff> Buffs { get; } = [];
+    /// <summary>Game Movement_Mod share returned to <see cref="SoftGroundOf"/> (null simulates an unreadable share); when unset, uses <see cref="GroundPhysicsShare"/> or <see cref="PaceLeft"/>.</summary>
+    internal Func<EntityId, double?>? ReadShare { get; set; }
+    /// <summary>Game Movement_Mod share applied to ground movement in <see cref="Obey"/> when unset falls back to <see cref="PaceLeft"/>.</summary>
+    internal Func<EntityId, double>? GroundPhysicsShare { get; set; }
+    public (SoftGround Ground, double? Share) SoftGroundOf(EntityId horse) =>
+        (GroundGoing.FromBuffs(Buffs), ReadShare is { } read ? read(horse) : GroundPhysicsShare?.Invoke(horse) ?? PaceLeft(horse));
     private sealed class Undone(Action does) : IDisposable
     {
         public void Dispose() => does();
@@ -822,7 +841,7 @@ internal sealed class FakeWorld : IStableHost, ISaddleHost, ISaddleCombatHost, I
             if (order.Rise is { } rise && !jumps) _flight.Y = (float)rise;
             _flight.Y = Math.Max(_flight.Y - (float)(25 * seconds), -FastestFall);
         }
-        else _flight = new Vector3(order.Move.X, 0, order.Move.Y) * (float)(order.Speed * PaceLeft(horse));
+        else _flight = new Vector3(order.Move.X, 0, order.Move.Y) * (float)(order.Speed * (GroundPhysicsShare is { } share ? share(horse) : PaceLeft(horse)));
         _tarred = Tar(at) && !up ? TarLasts : _tarred - seconds;
         var goes = _flight + (Gale?.Invoke(at, _flight) ?? default);
         var to = new WorldPosition(at.X + goes.X * seconds, at.Y + goes.Y * seconds, at.Z + goes.Z * seconds);

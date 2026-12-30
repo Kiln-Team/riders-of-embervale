@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: MIT
 using System.Numerics;
 using Kiln;
+using Kiln.TestKit;
 using Xunit;
 
 namespace WarHorse.Tests;
@@ -684,5 +685,165 @@ public sealed class TarTests
         Step(-0.2, 1);
         Step(-0.8, 1);
         Assert.Equal(0.2, lift.Ends(has)!.Value, 6);
+    }
+
+    // ------------------------------------------------------------------------------------------------ wild tar swimmers
+
+    private sealed class WildTarScene : IDisposable
+    {
+        internal readonly KilnHarness Kiln = new();
+        internal readonly ModHandle Mod;
+        internal readonly LiveWorld World;
+        internal readonly LiveSaddle Saddle;
+        internal readonly LiveWild Wild;
+        internal readonly TarBath Bath = Croc.Reins.Swimmer!.Tar!;
+        internal readonly List<(EntityId Body, uint Effect)> Active = [];
+        internal int Granted;
+
+        internal WildTarScene()
+        {
+            Mod = Stand.Start(Kiln);
+            var log = Mod.Context.Log;
+            World = new LiveWorld(null!, log);
+            World.Tar.Grants = (who, effect) =>
+            {
+                Granted++;
+                var entry = (who, effect);
+                Active.Add(entry);
+                return new Release(() => Active.Remove(entry));
+            };
+            Saddle = new LiveSaddle(null!, World, log);
+            World.Herd = new Herd(World, Saddle, Saddle, World, World, World, World, log);
+            Wild = new LiveWild(World, Saddle, log);
+            Kiln.Capabilities.Override("identity.entities", true);
+            Kiln.Capabilities.Override("attachments.player", true);
+        }
+
+        internal EntityId SpawnAndSteer()
+        {
+            var body = Kiln.Entities.Create(new WorldPosition(0, 0, 30));
+            Kiln.Step();
+            Kiln.As(Mod, () =>
+            {
+                Wild.Track(body, Croc);
+                Wild.Steer(body, default);
+            });
+            return body;
+        }
+
+        public void Dispose() => Kiln.Dispose();
+
+        private sealed class Release(Action does) : IDisposable
+        {
+            private Action? _does = does;
+            public void Dispose() => Interlocked.Exchange(ref _does, null)?.Invoke();
+        }
+    }
+
+    [Theory]
+    [InlineData("remove")]
+    [InlineData("forget")]
+    [InlineData("world")]
+    public void AWildTarSwimmerLeavesLiveTarWhenItsBodyGoes(string how)
+    {
+        using var scene = new WildTarScene();
+        var body = scene.SpawnAndSteer();
+        Assert.Equal(1, scene.World.Tar.Swimmers);
+        Assert.Equal(scene.Bath.Effects.Count, scene.Active.Count);
+        Assert.Null(scene.Kiln.As(scene.Mod, () => scene.World.Tar.SwimsIn(body, scene.Bath)));
+
+        scene.Kiln.As(scene.Mod, () =>
+        {
+            if (how == "remove") scene.Wild.Remove(body);
+            else if (how == "forget") scene.Wild.Forget(body);
+            else scene.Wild.Forget();
+            scene.World.Tar.Passes();
+        });
+
+        Assert.Equal(0, scene.World.Tar.Swimmers);
+        Assert.Empty(scene.Active);
+        scene.Kiln.As(scene.Mod, () =>
+        {
+            using var next = scene.World.Tar.SwimsIn(body, scene.Bath);
+            Assert.NotNull(next);
+        });
+    }
+
+    [Fact]
+    public void ATamedTarSwimmerTakesOverItsTarRegistrationFromTheWild()
+    {
+        using var scene = new WildTarScene();
+        var body = scene.SpawnAndSteer();
+        var wildGrants = scene.Granted;
+
+        var takeBack = scene.Kiln.As(scene.Mod, () => scene.Wild.HandOver(body));
+        Assert.NotNull(takeBack);
+        scene.Kiln.As(scene.Mod, scene.World.Tar.Passes);
+        Assert.Equal(0, scene.World.Tar.Swimmers);
+        Assert.Empty(scene.Active);
+
+        Assert.True(scene.Kiln.As(scene.Mod, () => scene.World.Herd.Saddle.Offer(new HorseBody(body, Owner, default, Croc.Coats[0].Key))));
+        scene.Kiln.As(scene.Mod, () => scene.World.Herd.Saddle.Tick(new SaddleTick(1, Dt)));
+        Assert.Equal(1, scene.World.Tar.Swimmers);
+        Assert.Equal(scene.Bath.Effects.Count, scene.Active.Count);
+        Assert.True(scene.Granted > wildGrants);
+
+        scene.Kiln.As(scene.Mod, () =>
+        {
+            scene.World.Herd.Saddle.Withdraw(body);
+            scene.World.Tar.Passes();
+        });
+        Assert.Equal(0, scene.World.Tar.Swimmers);
+        Assert.Empty(scene.Active);
+    }
+
+    [Fact]
+    public void ARolledBackHandoverRestoresWildTarProtection()
+    {
+        using var scene = new WildTarScene();
+        var body = scene.SpawnAndSteer();
+        var firstGrants = scene.Granted;
+
+        var takeBack = scene.Kiln.As(scene.Mod, () => scene.Wild.HandOver(body));
+        Assert.NotNull(takeBack);
+        Assert.Equal(0, scene.World.Tar.Swimmers);
+
+        scene.Kiln.As(scene.Mod, () =>
+        {
+            takeBack();
+            scene.World.Tar.Passes();
+        });
+        Assert.Equal(1, scene.World.Tar.Swimmers);
+        Assert.Equal(scene.Bath.Effects.Count, scene.Active.Count);
+        Assert.True(scene.Granted > firstGrants);
+        Assert.Null(scene.Kiln.As(scene.Mod, () => scene.World.Tar.SwimsIn(body, scene.Bath)));
+
+        scene.Kiln.As(scene.Mod, () =>
+        {
+            scene.Wild.Remove(body);
+            scene.World.Tar.Passes();
+        });
+        Assert.Equal(0, scene.World.Tar.Swimmers);
+        Assert.Empty(scene.Active);
+    }
+
+    [Fact]
+    public void ARolledBackHandoverDoesNotRegisterAGoneTarSwimmer()
+    {
+        using var scene = new WildTarScene();
+        var body = scene.SpawnAndSteer();
+
+        var takeBack = scene.Kiln.As(scene.Mod, () => scene.Wild.HandOver(body));
+        Assert.NotNull(takeBack);
+        Assert.True(scene.Kiln.Entities.Destroy(body));
+        scene.Kiln.Step();
+
+        scene.Kiln.As(scene.Mod, () =>
+        {
+            takeBack();
+            scene.World.Tar.Passes();
+        });
+        Assert.Equal(0, scene.World.Tar.Swimmers);
+        Assert.Empty(scene.Active);
     }
 }

@@ -27,15 +27,18 @@ def parents_of(doc, rig):
 
 def tracks(rig, parents, clip):
     """name -> (translations, rotations) in the space of the joint it hangs on, quaternions kept on one side. `root` stands still in every clip, so that the track of a joint on it is its place
-    in the body: clips mix as places, and only then art/anim/hooves.py makes joints of them that hang on each other."""
+    in the body: clips mix as places, and only then the graph converts them to parent-local joints."""
     out = {}
     root = rig.animal["skeleton"]["root"]
+    turned = None if np.allclose(rig.rest[root], np.eye(4)) else np.linalg.inv(rig.rest[root])            # the pegasus's root is
     for n in rig.names:
         t, q, last, up = [], [], None, parents[n]
         for f in clip.frames:
             L = f[n] @ rig.rest[n] if n != root else rig.rest[n]
             if n != root and up != root:
                 L = np.linalg.inv(f[up] @ rig.rest[up]) @ L
+            elif n != root and turned is not None:
+                L = turned @ L
             t.append(L[:3, 3])
             x = quat(L[:3, :3])
             if last is not None and np.dot(x, last) < 0:

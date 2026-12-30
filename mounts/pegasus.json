@@ -3,6 +3,11 @@
  "key": "pegasus",
  "like": "horse",
  "order": 2,
+ "handling": {
+  "hills": {"boost_build": 1.0},
+  "ground": {"snow": 0.8, "mud": 0.75, "shroud_mud": 0.65, "in": 0.45, "out": 0.6},
+  "momentum": {"first": 1.12, "drive": 0.96, "build": 55, "ease_in": 4.0, "outward": 2.8}
+ },
  "coats": [
   {"key": "pegasus"}
  ],
@@ -24,7 +29,15 @@
   }
  },
  "parts": {
-  "armour": {"needed": false},
+  "armour": {"needed": false, "shallow": ["t1", "l1", "l2"], "deep_low_drink": ["l3"]},
+  "yard": {
+   "clips": {"roll": false},
+   "wired": ["greet", "groom_in", "groom", "groom_out", "play", "yard_shake"],
+   "solo": [
+    {"clip": "yard_shake", "weight": 1.0},
+    {"clip": "play", "clear_behind": 2.0, "weight": 0.8}
+   ]
+  },
   "flies": {
    "looks": {
     "comment": "What it can show in the air, role by role, and the moments of those clips (src/AirLooks.cs). The clips' numbers are made with them: models/flight.json, art/pegasus/anim/write_looks.py.",
@@ -206,7 +219,7 @@
  "seat": {"bare": [0, 1.489, 0.28]},
  "names": {"body": "pegasus-body", "graph": "pegasus-moves"},
  "model": {"file": "models/pegasus.glb", "clips": "models/pegasus-ground-clips.glb"},
- "skeleton": {"solver": false},
+ "skeleton": {"solver": true, "sole_slots": ["Generic06", "Generic07", "Generic08", "Generic09"]},
  "sounds": {
   "on_clips": {"beats": ["wing-beat", "wing-strong", "wing-hard", "wing-hover"]}
  },

@@ -5456,5 +5456,419 @@
         "loop": false
       }
     }
+  },
+  {
+    "tool": "animcook",
+    "op": "clips",
+    "skeleton": "dragon",
+    "gltf": "../models/sized/dragon-care-clips.glb",
+    "comment": "Written by art/dragon/game.py from models/dragon-flight.json; don't edit by hand.",
+    "tolerance": {
+      "rotation": 0.0003
+    },
+    "clips": {
+      "dragon.bed_down.once": {
+        "animation": "bed_down",
+        "loop": false,
+        "events": [
+          {
+            "at": 1.98,
+            "sound": "b8164f25-ce91-593c-b38b-9dd6f716938c",
+            "slot": "Chest",
+            "volumeHint": "Pet",
+            "comment": "dragon-roost-settle"
+          },
+          {
+            "at": 3.52,
+            "sound": "9a79a585-30e4-5710-814f-2789abb630d6",
+            "slot": "FootRR",
+            "volumeHint": "Pet",
+            "comment": "dragon-roost-hand"
+          },
+          {
+            "at": 5.17,
+            "sound": "9a79a585-30e4-5710-814f-2789abb630d6",
+            "slot": "FootRL",
+            "volumeHint": "Pet",
+            "comment": "dragon-roost-hand"
+          }
+        ]
+      },
+      "dragon.bed_drop.once": {
+        "animation": "bed_drop",
+        "loop": false,
+        "events": [
+          {
+            "at": 0.68,
+            "sound": "2de78726-d791-5f7e-a6fa-f0eb297cc5f9",
+            "slot": "Generic01",
+            "volumeHint": "Pet",
+            "comment": "dragon-roost-yawn"
+          },
+          {
+            "at": 3.77,
+            "sound": "8a5ae7cf-ad2f-5653-b8e6-f9738dcbf994",
+            "slot": "Generic01",
+            "volumeHint": "Pet",
+            "comment": "dragon-roost-chin"
+          }
+        ]
+      },
+      "dragon.bed_rest": {
+        "animation": "bed_rest",
+        "loop": true,
+        "events": [
+          {
+            "at": 1.8,
+            "sound": "30b87fd8-842d-58ba-9a32-e144ba3cd986",
+            "slot": "Generic01",
+            "volumeHint": "Pet",
+            "comment": "dragon-roost-nose"
+          },
+          {
+            "at": 5.0,
+            "sound": "30b87fd8-842d-58ba-9a32-e144ba3cd986",
+            "slot": "Generic01",
+            "volumeHint": "Pet",
+            "comment": "dragon-roost-nose"
+          },
+          {
+            "at": 8.3,
+            "sound": "f323c1e9-ae7a-5a4a-a39e-83c9dad9e4a2",
+            "slot": "Generic01",
+            "volumeHint": "Pet",
+            "comment": "dragon-roost-murmur"
+          },
+          {
+            "at": 11.5,
+            "sound": "30b87fd8-842d-58ba-9a32-e144ba3cd986",
+            "slot": "Generic01",
+            "volumeHint": "Pet",
+            "comment": "dragon-roost-nose"
+          }
+        ]
+      },
+      "dragon.bed_sleep": {
+        "animation": "bed_sleep",
+        "loop": true,
+        "events": [
+          {
+            "at": 0.4,
+            "sound": "d39f39f5-1385-541d-b7f1-e91ab8d9273b",
+            "slot": "Generic01",
+            "volumeHint": "Pet",
+            "comment": "dragon-roost-in"
+          },
+          {
+            "at": 3.2,
+            "sound": "a5894740-8905-5449-8767-27796ae07063",
+            "slot": "Generic01",
+            "volumeHint": "Pet",
+            "comment": "dragon-roost-out"
+          },
+          {
+            "at": 6.4,
+            "sound": "d39f39f5-1385-541d-b7f1-e91ab8d9273b",
+            "slot": "Generic01",
+            "volumeHint": "Pet",
+            "comment": "dragon-roost-in"
+          },
+          {
+            "at": 9.2,
+            "sound": "a5894740-8905-5449-8767-27796ae07063",
+            "slot": "Generic01",
+            "volumeHint": "Pet",
+            "comment": "dragon-roost-out"
+          }
+        ]
+      },
+      "dragon.bed_up.once": {
+        "animation": "bed_up",
+        "loop": false,
+        "events": [
+          {
+            "at": 1.12,
+            "sound": "9a79a585-30e4-5710-814f-2789abb630d6",
+            "slot": "FootRR",
+            "volumeHint": "Pet",
+            "comment": "dragon-roost-hand"
+          },
+          {
+            "at": 2.27,
+            "sound": "9a79a585-30e4-5710-814f-2789abb630d6",
+            "slot": "FootRL",
+            "volumeHint": "Pet",
+            "comment": "dragon-roost-hand"
+          },
+          {
+            "at": 2.47,
+            "sound": "e87dea01-c770-5382-aa17-a25c32e30c2b",
+            "slot": "Chest",
+            "volumeHint": "Pet",
+            "comment": "dragon-roost-lift"
+          }
+        ]
+      },
+      "dragon.bed_up_quick.once": {
+        "animation": "bed_up_quick",
+        "loop": false,
+        "events": [
+          {
+            "at": 0.68,
+            "sound": "9a79a585-30e4-5710-814f-2789abb630d6",
+            "slot": "FootRR",
+            "volumeHint": "Pet",
+            "comment": "dragon-roost-hand"
+          },
+          {
+            "at": 1.4,
+            "sound": "9a79a585-30e4-5710-814f-2789abb630d6",
+            "slot": "FootRL",
+            "volumeHint": "Pet",
+            "comment": "dragon-roost-hand"
+          },
+          {
+            "at": 1.51,
+            "sound": "e87dea01-c770-5382-aa17-a25c32e30c2b",
+            "slot": "Chest",
+            "volumeHint": "Pet",
+            "comment": "dragon-roost-lift"
+          }
+        ]
+      },
+      "dragon.bed_wake.once": {
+        "animation": "bed_wake",
+        "loop": false,
+        "events": [
+          {
+            "at": 1.38,
+            "sound": "2de78726-d791-5f7e-a6fa-f0eb297cc5f9",
+            "slot": "Generic01",
+            "volumeHint": "Pet",
+            "comment": "dragon-roost-yawn"
+          }
+        ]
+      },
+      "dragon.drink": {
+        "animation": "drink",
+        "loop": true,
+        "events": [
+          {
+            "at": 0.12,
+            "sound": "494a3107-0d87-5e03-9d90-0879d6169374",
+            "slot": "Generic01",
+            "volumeHint": "Pet",
+            "comment": "dragon-roost-lap"
+          },
+          {
+            "at": 0.74,
+            "sound": "494a3107-0d87-5e03-9d90-0879d6169374",
+            "slot": "Generic01",
+            "volumeHint": "Pet",
+            "comment": "dragon-roost-lap"
+          },
+          {
+            "at": 1.36,
+            "sound": "494a3107-0d87-5e03-9d90-0879d6169374",
+            "slot": "Generic01",
+            "volumeHint": "Pet",
+            "comment": "dragon-roost-lap"
+          },
+          {
+            "at": 1.98,
+            "sound": "494a3107-0d87-5e03-9d90-0879d6169374",
+            "slot": "Generic01",
+            "volumeHint": "Pet",
+            "comment": "dragon-roost-lap"
+          },
+          {
+            "at": 3.99,
+            "sound": "899a9f49-c70f-531a-8c04-035a8bd2fb03",
+            "slot": "Generic02",
+            "volumeHint": "Pet",
+            "comment": "dragon-roost-swallow"
+          },
+          {
+            "at": 6.32,
+            "sound": "494a3107-0d87-5e03-9d90-0879d6169374",
+            "slot": "Generic01",
+            "volumeHint": "Pet",
+            "comment": "dragon-roost-lap"
+          },
+          {
+            "at": 6.94,
+            "sound": "494a3107-0d87-5e03-9d90-0879d6169374",
+            "slot": "Generic01",
+            "volumeHint": "Pet",
+            "comment": "dragon-roost-lap"
+          },
+          {
+            "at": 7.56,
+            "sound": "494a3107-0d87-5e03-9d90-0879d6169374",
+            "slot": "Generic01",
+            "volumeHint": "Pet",
+            "comment": "dragon-roost-lap"
+          },
+          {
+            "at": 8.54,
+            "sound": "899a9f49-c70f-531a-8c04-035a8bd2fb03",
+            "slot": "Generic02",
+            "volumeHint": "Pet",
+            "comment": "dragon-roost-swallow"
+          }
+        ]
+      },
+      "dragon.drink_in.once": {
+        "animation": "drink_in",
+        "loop": false
+      },
+      "dragon.drink_low": {
+        "animation": "drink_low",
+        "loop": true,
+        "events": [
+          {
+            "at": 0.12,
+            "sound": "494a3107-0d87-5e03-9d90-0879d6169374",
+            "slot": "Generic01",
+            "volumeHint": "Pet",
+            "comment": "dragon-roost-lap"
+          },
+          {
+            "at": 0.74,
+            "sound": "494a3107-0d87-5e03-9d90-0879d6169374",
+            "slot": "Generic01",
+            "volumeHint": "Pet",
+            "comment": "dragon-roost-lap"
+          },
+          {
+            "at": 1.36,
+            "sound": "494a3107-0d87-5e03-9d90-0879d6169374",
+            "slot": "Generic01",
+            "volumeHint": "Pet",
+            "comment": "dragon-roost-lap"
+          },
+          {
+            "at": 1.98,
+            "sound": "494a3107-0d87-5e03-9d90-0879d6169374",
+            "slot": "Generic01",
+            "volumeHint": "Pet",
+            "comment": "dragon-roost-lap"
+          },
+          {
+            "at": 3.99,
+            "sound": "899a9f49-c70f-531a-8c04-035a8bd2fb03",
+            "slot": "Generic02",
+            "volumeHint": "Pet",
+            "comment": "dragon-roost-swallow"
+          },
+          {
+            "at": 6.32,
+            "sound": "494a3107-0d87-5e03-9d90-0879d6169374",
+            "slot": "Generic01",
+            "volumeHint": "Pet",
+            "comment": "dragon-roost-lap"
+          },
+          {
+            "at": 6.94,
+            "sound": "494a3107-0d87-5e03-9d90-0879d6169374",
+            "slot": "Generic01",
+            "volumeHint": "Pet",
+            "comment": "dragon-roost-lap"
+          },
+          {
+            "at": 7.56,
+            "sound": "494a3107-0d87-5e03-9d90-0879d6169374",
+            "slot": "Generic01",
+            "volumeHint": "Pet",
+            "comment": "dragon-roost-lap"
+          },
+          {
+            "at": 8.54,
+            "sound": "899a9f49-c70f-531a-8c04-035a8bd2fb03",
+            "slot": "Generic02",
+            "volumeHint": "Pet",
+            "comment": "dragon-roost-swallow"
+          }
+        ]
+      },
+      "dragon.drink_low_in.once": {
+        "animation": "drink_low_in",
+        "loop": false
+      },
+      "dragon.drink_low_out.once": {
+        "animation": "drink_low_out",
+        "loop": false
+      },
+      "dragon.drink_out.once": {
+        "animation": "drink_out",
+        "loop": false
+      },
+      "dragon.eat_trough": {
+        "animation": "eat_trough",
+        "loop": true,
+        "events": [
+          {
+            "at": 0.4,
+            "sound": "d9b7bc66-5932-57b8-a039-815dc5279a24",
+            "slot": "Generic01",
+            "volumeHint": "Pet",
+            "comment": "dragon-roost-bite"
+          },
+          {
+            "at": 3.04,
+            "sound": "899a9f49-c70f-531a-8c04-035a8bd2fb03",
+            "slot": "Generic02",
+            "volumeHint": "Pet",
+            "comment": "dragon-roost-swallow"
+          },
+          {
+            "at": 5.25,
+            "sound": "d9b7bc66-5932-57b8-a039-815dc5279a24",
+            "slot": "Generic01",
+            "volumeHint": "Pet",
+            "comment": "dragon-roost-bite"
+          },
+          {
+            "at": 7.44,
+            "sound": "899a9f49-c70f-531a-8c04-035a8bd2fb03",
+            "slot": "Generic02",
+            "volumeHint": "Pet",
+            "comment": "dragon-roost-swallow"
+          }
+        ]
+      },
+      "dragon.eat_trough_in.once": {
+        "animation": "eat_trough_in",
+        "loop": false
+      },
+      "dragon.eat_trough_out.once": {
+        "animation": "eat_trough_out",
+        "loop": false
+      }
+    }
+  },
+  {
+    "tool": "animcook",
+    "op": "clips",
+    "skeleton": "dragon",
+    "gltf": "../models/sized/dragon-yard-clips.glb",
+    "comment": "Written by art/dragon/game.py from models/dragon-flight.json; don't edit by hand.",
+    "tolerance": {
+      "rotation": 0.0003
+    },
+    "clips": {
+      "dragon.scratch.once": {
+        "animation": "scratch",
+        "loop": false
+      },
+      "dragon.sniff_low.once": {
+        "animation": "sniff_low",
+        "loop": false
+      },
+      "dragon.stretch.once": {
+        "animation": "stretch",
+        "loop": false
+      }
+    }
   }
 ]

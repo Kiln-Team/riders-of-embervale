@@ -50,11 +50,11 @@ internal sealed class LiveFinish : IFinishStage
     private double? _at;
     private double _began, _longest;
 
-    internal LiveFinish(LiveWorld world, LiveDragons sky, EntityId dragon, EntityId player, LiveSpear? spear, Logger log, Action<string> once)
+    internal LiveFinish(LiveWorld world, LiveDragons sky, EntityId dragon, EntityId player, LiveSpear? spear, Logger log, Action<string> once, Func<double>? clock = null)
     {
         (_world, _sky, _dragon, _player, _spear, _log, _size) = (world, sky, dragon, player, spear, log, sky.SizeOf(dragon));
         _pose = new(new LiveSaddlePresentationHost(log), player);
-        _shelter = new(static () => Environment.TickCount64 / 1000.0, Kept, once);
+        _shelter = new(clock ?? (static () => Environment.TickCount64 / 1000.0), LiveHunts.Kept, once, LiveHunts.SafeFor);
         _stood = world.PositionOf(player) ?? default;
         _hold = HoldForScene(_shelter, player, LiveSaddle.HoldsWalk);
     }
@@ -62,15 +62,15 @@ internal sealed class LiveFinish : IFinishStage
     internal static IDisposable? HoldForScene(HuntShelter shelter, EntityId player, Func<EntityId, IDisposable?> holdWalk)
     {
         shelter.For([player], FinishTimes.ThereWithin + FinishTimes.Ends + 2 * FinishTimes.SafeAfter);
-        if (!shelter.Any) throw new InvalidOperationException("the game cannot protect the player");
+        shelter.Step();
+        if (!shelter.Complete)
+        {
+            shelter.Ends();
+            throw new InvalidOperationException("the game cannot protect the player");
+        }
         try { return holdWalk(player); }
         catch { shelter.Ends(); throw; }
     }
-
-    private static IDisposable Kept(IReadOnlyList<EntityId> who, Func<bool> still) => Events.On<EntityHurtEvent>(e =>
-    {
-        if (still()) e.Cancel();
-    }, EventFilter.ForEntities([.. who]));
 
     internal bool Holds(EntityId who) => who == _player && _ride is not null;
     /// <summary>Nothing is left of it, neither their seat nor the second in which nothing hurts them.</summary>
@@ -207,7 +207,9 @@ internal sealed class LiveFinish : IFinishStage
         _spear?.Strikes();
     }
 
-    public void Ends(FinishEnd how)
+    public void Ends(FinishEnd how) => Close(how, safeAfter: true);
+
+    private void Close(FinishEnd how, bool safeAfter)
     {
         if (_over) return;
         _over = true;
@@ -215,7 +217,11 @@ internal sealed class LiveFinish : IFinishStage
         if (_lease is { } lease) Release(() => _sky.SteersWhile(_dragon, lease, still: true));
         Release(() => LetsGo(now: how == FinishEnd.Gone || _lease is null));
         Release(LetsWalk);
-        Release(() => _shelter.For([_player], FinishTimes.SafeAfter));
+        if (safeAfter) Release(() =>
+        {
+            _shelter.For([_player], FinishTimes.SafeAfter);
+            _shelter.Step();
+        });
         Release(() => Tells(_struck ? FinishTimes.Blow : 0, over: true));
         Release(_pose.Release);
         Release(() => Bares(false));
@@ -232,7 +238,7 @@ internal sealed class LiveFinish : IFinishStage
     /// <summary>On shutdown there is no next step, even if the hunt itself could not stop cleanly.</summary>
     internal void Forget()
     {
-        Ends(FinishEnd.CalledOff);
+        Close(FinishEnd.CalledOff, safeAfter: false);
         Release(() => LetsGo(now: true));
         Release(() => Bares(false));
         Release(_shelter.Ends);

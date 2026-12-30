@@ -58,6 +58,8 @@ internal sealed class HorseManners(IMannersHost host, Random random)
 
     /// <summary>The breath of a horse: it blows hard when that is used up in part, however long the gallop was.</summary>
     internal Func<EntityId, HorseWind?> WindOf { get; set; } = static _ => null;
+    /// <summary>True when a staying mount is lying down or sleeping so standing idles do not interrupt it.</summary>
+    internal Func<EntityId, bool>? Resting { get; set; }
 
     internal void Add(HorseBody body)
     {
@@ -134,7 +136,7 @@ internal sealed class HorseManners(IMannersHost host, Random random)
             return;
         }
         one.Still += seconds;
-        if (one.Doing is not null || one.Listens > 0) return;
+        if (one.Doing is not null || one.Listens > 0 || Resting?.Invoke(one.Body.Horse) == true) return;
         var habits = one.Body.Mount.Habits;
         var winded = habits.Winded is not null && (WindOf(one.Body.Horse) is { } wind ? one.Galloped > 0 && wind.Winded : one.Galloped >= WindedAfter && one.SinceGallop <= RestedAfter);
         if (!winded && one.Still < one.Idle) return;

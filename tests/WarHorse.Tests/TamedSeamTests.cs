@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: MIT
+using System.Text.Json.Nodes;
 using Kiln;
 using Kiln.TestKit;
 using WarHorseLab;
@@ -373,5 +374,85 @@ public sealed partial class TamedSeamTests : IDisposable
         Assert.Empty(_herds.Freed);
         Assert.Empty(HorsesOf(_ada));
         Assert.Equal(["t4-gilded"], World.Armors.BagOf(_ada));
+    }
+
+    /// <summary>Full seam (WildHerds + HorseKeeper): leaving during Thanks when another character takes the slot never puts the mount into the next character's stable.</summary>
+    [Fact]
+    public void WinningDuringThanksNeverPutsTheMountInTheNextCharactersStable()
+    {
+        var file = (JsonObject)JsonNode.Parse(Mounts.Files()["horse"]!)!;
+        file["parts"]!["herds"]!["tamed"]!["thanks"] = "shake";
+        using var lives = Mounts.With("horse", file.ToJsonString());
+        var plan = HerdPlan.Of(5, new(3, 3));
+        var home = plan.Spots().First();
+        var wild = new FakeWild();
+        var world = wild.World;
+        world.Rules.HorsesMustBeTamed = true;
+        wild.Settings.Taming.WildHerds = WildHerdsAmount.Many;
+        for (var x = 0; x < 7; x++)
+            for (var z = 0; z < 7; z++) wild.Notes.Nothing(new(x, z), 1);
+        wild.Notes.Found(plan.Square, new(home.X, 0, home.Z), 1, 1);
+        var keeper = new HorseKeeper(world, null!);
+        var herds = new WildHerds(wild, world, null!);
+        wild.Gate = player => _kiln.As(_mod, () => keeper.MayTame(player));
+        wild.Stall = (player, horse) => _kiln.As(_mod, () => keeper.Take(world.RefOf(player), horse));
+        var ada = _ada;
+        var ben = _ben;
+        var cam = HarnessPets.Character(3);
+        world.Characters[ada] = Ada;
+        world.Characters[ben] = Ben;
+        ulong step = 0;
+        void PutOne(EntityId player, uint id, Flat at)
+        {
+            world.Places[player] = new(at.X, 0, at.Z);
+            wild.Players[player] = new WildVisitor(player, id, world.Places[player]);
+        }
+        bool StepUntil(Func<bool> done, double most, Action? each = null)
+        {
+            for (var t = 0.0; t < most && !done(); t += Dt)
+            {
+                each?.Invoke();
+                world.Asked = false;
+                herds.Tick(new SaddleTick(++step, Dt));
+                wild.Obey(Dt);
+                world.StepMoves();
+                world.SeatAll();
+                _kiln.Step();
+            }
+            return done();
+        }
+        PutOne(ada, ada.Value, home.Along(0, 100));
+        PutOne(ben, ben.Value, home.Along(0, 60));
+        StepUntil(() => false, 4);
+        var horse = Assert.Single(herds.Herds).Horses[0];
+        void BesideOne(EntityId player, uint id, double metres = 2.4) => PutOne(player, id, Flat.Of(horse.At).Along(horse.Yaw + 90, metres));
+        BesideOne(ada, ada.Value);
+        for (var meals = 0; meals < 12 && !(wild.Prompts.TryGetValue(horse.Body, out var p) && p.Key == "prompt/get-on"); meals++)
+        {
+            for (var tries = 0; tries < 3 && !StepUntil(() => wild.Prompts.TryGetValue(horse.Body, out var q) && q.Key == "prompt/feed", 5); tries++) BesideOne(ada, ada.Value);
+            Assert.True(StepUntil(() => wild.Prompts.TryGetValue(horse.Body, out var q) && q.Key == "prompt/feed", 5));
+            wild.Prompts[horse.Body].Accept(ada);
+            Assert.True(StepUntil(() => !horse.Eats, WildNumbers.EatsAnyway + horse.Life.Acts.EatHand.Seconds + 1));
+            StepUntil(() => false, 0.5);
+            StepUntil(() => wild.Prompts.TryGetValue(horse.Body, out var q) && q.Key == "prompt/get-on", horse.Bond.Trust > WildNumbers.FromMeals - 0.01 ? 20 : 0);
+        }
+        BesideOne(ada, ada.Value, 1.6);
+        world.SeatBody = horse.Body;
+        wild.Prompts[horse.Body].Accept(ada);
+        Assert.True(StepUntil(() => horse.Ride is { Bucks: true }, 6));
+        Assert.True(StepUntil(() => horse.Ride is null, 60, () =>
+            world.Input.Current = FakeWorld.Keys(step + 1) with { Move = herds.SeenBy(ada)?.Sign ?? default }));
+        Assert.NotNull(horse.Thanks);
+
+        // Ada leaves during the thanks, and Cam occupies Ada's old slot.
+        wild.Players.Remove(ada);
+        world.Characters[ada] = cam;
+        PutOne(ada, 900, Flat.Of(horse.At).Along(horse.Yaw + 90, 2.0));
+        StepUntil(() => false, WildNumbers.ThanksMost + 1);
+
+        Assert.Empty(world.StableOf(cam).Horses);
+        Assert.Empty(world.StableOf(Ada).Horses);
+        Assert.Contains(horse, Assert.Single(herds.Herds).Horses);
+        Assert.NotEqual(WildMood.Held, horse.Mind.Mood);
     }
 }

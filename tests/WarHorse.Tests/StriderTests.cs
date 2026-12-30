@@ -170,10 +170,9 @@ public sealed class StriderTests : IDisposable
     [Fact]
     public void ItsLegsAreKnownByASolverOfItsOwn()
     {
-        var (horse, strider) = (Mounts.Default.Footing.Solver, Strider.Mount.Footing.Solver);
-        Assert.NotEqual(horse, strider);
-        Assert.Equal(0u, Mounts.Find("pegasus")!.Footing.Solver);
-        Assert.True(Mounts.HasSolver(horse) && Mounts.HasSolver(strider));
+        var solvers = Mounts.All.Select(m => m.Footing.Solver).ToArray();
+        Assert.All(solvers, s => Assert.True(s != 0 && Mounts.HasSolver(s)));
+        Assert.Equal(solvers.Length, solvers.Distinct().Count());
         Assert.False(Mounts.HasSolver(0) || Mounts.HasSolver(12345));
     }
 

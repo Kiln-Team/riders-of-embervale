@@ -28,6 +28,12 @@ internal sealed class LiveTar(Logger log)
     private readonly List<(IReadOnlyList<IDisposable> All, long Until)> _spares = [];
     private string? _said;
 
+    /// <summary>How an effect is kept off a body; null: through Kiln (<see cref="Abilities.GrantImmunity"/>).</summary>
+    internal Func<EntityId, uint, IDisposable>? Grants { get; set; }
+
+    /// <summary>How many bodies are watched in tar now.</summary>
+    internal int Swimmers => _swimmers.Count;
+
     /// <summary>The front of what the game keeps of how a body meets the world.</summary>
     [InlineArray(Near)]
     private struct Front { private byte _first; }
@@ -152,11 +158,11 @@ internal sealed class LiveTar(Logger log)
     /// Kiln takes them away again a step later: what one of them does at once can still land. What keeps a body alive in tar is its depth.</summary>
     internal IDisposable? KeepsOff(EntityId body, TarBath bath, double after = 0)
     {
-        if (bath.Effects.Count == 0 || !Capabilities.Is("abilities.buffs") || !Capabilities.Is("abilities.buff_list")) return null;
+        if (bath.Effects.Count == 0 || Grants is null && (!Capabilities.Is("abilities.buffs") || !Capabilities.Is("abilities.buff_list"))) return null;
         List<IDisposable> all = [];
         try
         {
-            foreach (var effect in bath.Effects) all.Add(Abilities.GrantImmunity(body, effect));
+            foreach (var effect in bath.Effects) all.Add(Grants is { } grant ? grant(body, effect) : Abilities.GrantImmunity(body, effect));
         }
         catch (Exception e) when (e is KilnUnavailableException or InvalidOperationException or ArgumentException)
         {

@@ -259,4 +259,43 @@ public sealed class BaitHerdTests : IDisposable
         Put(new(95, 0));
         EatsTheirMeat();
     }
+
+    /// <summary>Somebody starts laying meat down, then leaves before it lands while another character takes their slot: the meal stops and the meat goes back.</summary>
+    [Fact]
+    public void AnotherCharacterInTheirPlaceDoesNotFinishLayingMeat()
+    {
+        LiesThere();
+        Put(It.Along(_wild.World.Yaws[Croc.Body], 7), 0);
+        Assert.True(Until(() => Prompt == "prompt/lay-meat", 20), $"nothing to lay: {Mind.Does}, {Prompt}");
+        _wild.Prompts[Croc.Body].Accept(Ann);
+        Assert.True(Until(() => _wild.Hands.Count == 1, 12), $"nothing is held out: {Mind.Does}, {string.Join(", ", _wild.Lines)}");
+        Assert.Equal(Bait.Comes, Mind.Does);
+        var who = _wild.Players[Ann];
+        _wild.Players[Ann] = who with { Id = who.Id + 1 };
+        Run(Dt);
+        Assert.Equal((Bait.Watches, 1, 0), (Mind.Does, _wild.GivenBack, _wild.Held));
+        Run(Life.Meal.Lasts);
+        Assert.Equal((Bait.Watches, 1, 0), (Mind.Does, _wild.GivenBack, _wild.Held));
+        Assert.Empty(_wild.Things);
+    }
+
+    /// <summary>Stepping into lay-meat range before the next herd look gets the prompt and accepts the press immediately.</summary>
+    [Fact]
+    public void AFreshLayMeatPromptBeforeTheNextHerdLookWorks()
+    {
+        LiesThere();
+        Put(It.Along(_wild.World.Yaws[Croc.Body], 12), 0);
+        Assert.True(Until(() => Mind.Does == Bait.Watches, 20), $"never watches: {Mind.Does}");
+        Run(WildNumbers.ThinksEvery + Dt);
+        Assert.Null(Prompt);
+        Put(It.Along(_wild.World.Yaws[Croc.Body], 7), 0);
+        Run(Dt);
+        Assert.Equal("prompt/lay-meat", Prompt);
+        var looks = 0;
+        _wild.OnVisitors = () => looks++;
+        _wild.Prompts[Croc.Body].Accept(Ann);
+        _wild.OnVisitors = null;
+        Assert.Equal(1, looks);
+        Assert.Equal(Bait.Awaits, Mind.Does);
+    }
 }

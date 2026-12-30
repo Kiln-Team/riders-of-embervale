@@ -141,7 +141,7 @@ public sealed class StableWindowTests
         var full = StableLayout.WindowFor(cards, stalls, wings, model.ShowLooks, grow);
         var at = new StableLayout((width ?? full.Width) - 2 * StableLayout.Frame, (height ?? full.Height) - 2 * StableLayout.Frame, cards, stalls, wings, model.ShowLooks, grow);
         var pen = new Pen { Presses = presses, PointsAt = pointsAt, StandsOn = standsOn, Pictures = pictures ?? [] };
-        if (says == default) says = new(Keys: Texts.Get(language, "window/ride-help", "Shift", "Space", "Ctrl", "S + Ctrl", "C"));
+        if (says == default) says = new(Keys: StableWindow.RideHelp(model, ["Shift", "Space", "Ctrl", "S + Ctrl", "C"], ["Shift", "Space", "Ctrl"], (k, a) => Texts.Get(language, k, a)));
         var clicked = new StablePainter((key, args) => Texts.Get(language, key, args)).Draw(pen, at, view, model, says, age);
         return (pen, at, clicked);
     }
@@ -651,6 +651,8 @@ public sealed class StableWindowTests
             ["all kinds"] = (View([Horse(1, coat: "pegasus") with { Chosen = true }, Horse(2), Horse(3, coat: "leopard-snow"), Horse(4, coat: "scorpion-desert"), Horse(5, coat: "croc-swamp"),
                     Horse(6, coat: "turtle-moss"), Horse(7, coat: "fox-arctic"), Horse(8, coat: "fox-red")]) with { Dragon = Ember with { Name = "", Armor = DragonArmor.Key, Armors = [] } },
                 default, keys),
+            ["fox"] = (View(Horse(1, "Vixen", "fox-red") with { Chosen = true }), default, default),
+            ["turtle"] = (View(Horse(1, "Moss", "turtle-moss") with { Chosen = true }), default, default),
         };
     }
 
@@ -911,6 +913,50 @@ public sealed class StableWindowTests
             var (pen, _, _) = Draw(View(Five) with { Dragon = Ember with { Calls = calls } });
             Assert.False(Assert.Single(pen.All, d => d.Words == "icons/war-horn.png").Scrolls);
         }
+    }
+
+    [Theory]
+    [InlineData("en")]
+    [InlineData("de")]
+    [InlineData("fr")]
+    public void TheStableCardShowsOnlyWhatThePickedMountCanDo(string language)
+    {
+        object[] riding = ["Shift", "Space", "Ctrl", "S + Ctrl", "C"];
+        object[] flying = ["Shift", "Space", "Ctrl"];
+        var move = Texts.Get(language, "window/ride-move");
+        var gallop = Texts.Get(language, "ride/tip-gallop", "Shift");
+        var swimFast = Texts.Get(language, "ride/tip-swim-fast", "Shift");
+        var jump = Texts.Get(language, "ride/tip-jump", "Space");
+        var rear = Texts.Get(language, "ride/tip-rear", "Ctrl");
+        var kick = Texts.Get(language, "ride/tip-kick", "S + Ctrl");
+        var off = Texts.Get(language, "ride/tip-off", "C");
+
+        string DrawnLine(HorseView view, Guid picked = default) =>
+            Assert.Single(Draw(view, language, picked, pictures: HerPortraits).Pen.All, d => d.Kind == "lines").Words;
+
+        foreach (var coat in new[] { "bay", "pegasus" })
+            Assert.Equal(Texts.Get(language, "window/ride-help", riding), DrawnLine(View(Horse(1, coat: coat) with { Chosen = true })));
+
+        foreach (var coat in new[] { "fox-red", "leopard-snow", "croc-swamp", "scorpion-desert" })
+        {
+            var line = DrawnLine(View(Horse(1, coat: coat) with { Chosen = true }));
+            Assert.Equal($"{move} {gallop} · {jump} · {off}", line);
+            Assert.DoesNotContain(rear, line);
+            Assert.DoesNotContain(kick, line);
+            Assert.DoesNotContain("Ctrl", line);
+        }
+
+        var turtleLine = DrawnLine(View(Horse(1, coat: "turtle-moss") with { Chosen = true }));
+        Assert.Equal($"{move} {swimFast} · {jump} · {off}", turtleLine);
+        Assert.DoesNotContain(gallop, turtleLine);
+        Assert.DoesNotContain(rear, turtleLine);
+        Assert.DoesNotContain(kick, turtleLine);
+
+        var dragonModel = WindowModel.Of(true, View(Comet) with { Dragon = Ember }, 0, Ember.Id);
+        Assert.Equal(Texts.Get(language, "own-dragon/ride-help", flying), StableWindow.RideHelp(dragonModel, riding, flying, (k, a) => Texts.Get(language, k, a)));
+
+        var awayModel = WindowModel.Of(true, View(Horse(1, coat: "dusk") with { Chosen = true }), 0);
+        Assert.Equal("", StableWindow.RideHelp(awayModel, riding, flying, (k, a) => Texts.Get(language, k, a)));
     }
 
     [Fact]

@@ -1,10 +1,11 @@
 // SPDX-License-Identifier: MIT
+using System.Numerics;
 using Kiln;
 
 namespace WarHorse;
 
 /// <summary>The running game, for the parts of the <see cref="Herd"/> that look after a horse nobody rides.</summary>
-internal sealed partial class LiveWorld(Mod mod, Logger log) : IStableHost, IArrivalHost, IShelterHost, IHorseGuardHost, IMannersHost
+internal sealed partial class LiveWorld(Mod mod, Logger log) : IStableHost, IArrivalHost, IShelterHost, IHorseGuardHost, IMannersHost, IFollowHost
 {
     /// <summary>Steps a move is tried again: a body needs a few before the game lets it be moved.</summary>
     private const int MoveTries = 12;
@@ -171,9 +172,13 @@ internal sealed partial class LiveWorld(Mod mod, Logger log) : IStableHost, IArr
     /// question to the game's physics. (Kiln's queries for things by their place look at every one in the world, and in a base that takes
     /// longer than a frame.) Kiln answers one such question in a step, for all mods together: Later is a common answer. What can't be looked
     /// at is free.</summary>
-    public Probe NothingStands(WorldPosition from, WorldPosition to, EntityId horse, EntityId rider)
+    public Probe NothingStands(WorldPosition from, WorldPosition to, EntityId horse, EntityId rider) =>
+        NothingStands(from, to, horse, rider, requireClearance: false);
+
+    internal Probe NothingStands(WorldPosition from, WorldPosition to, EntityId horse, EntityId rider, bool requireClearance)
     {
-        if (!Capabilities.Is("queries.ground") || !Capabilities.Is("queries.voxel_ray")) return Probe.Yes;
+        if (!Capabilities.Is("queries.ground") || !Capabilities.Is("queries.voxel_ray")) return requireClearance ? Probe.No : Probe.Yes;
+        if (requireClearance && !Capabilities.Is("queries.placement_exclusions")) return Probe.No;
         // Kiln looks for the ground under the box first, and wants it within half a metre at every corner: so the box begins half of that over it.
         const double off = 0.25, half = 0.2, height = 1.45;
         var middle = new WorldPosition((from.X + to.X) / 2, (from.Y + to.Y) / 2 + off, (from.Z + to.Z) / 2);
@@ -181,10 +186,39 @@ internal sealed partial class LiveWorld(Mod mod, Logger log) : IStableHost, IArr
         {
             RequiredCoverage = BodyPlacementCoverage.VoxelSupportSamples | BodyPlacementCoverage.VoxelHeadroomSamples | BodyPlacementCoverage.EntityColliders,
         };
-        // The rider too: from up there their own body reaches into the place they are to get down to.
-        if (Capabilities.Is("queries.placement_exclusions") && WorldConcurrent.Open(horse) is { Status: ReadStatus.Ok } one)
-            body = body with { Exclusions = WorldConcurrent.Open(rider) is { Status: ReadStatus.Ok } other ? new[] { one.Value, other.Value } : new[] { one.Value } };
+        // Exclude both self and rider / roost: if an exclusion cannot be opened right now, wait instead of colliding with it!
+        if (Capabilities.Is("queries.placement_exclusions"))
+        {
+            ConcurrentEntity? one = null, other = null;
+            if (!horse.IsNone)
+            {
+                if (WorldConcurrent.Open(horse) is not { Status: ReadStatus.Ok } opened) return Probe.Later;
+                one = opened.Value;
+            }
+            if (!rider.IsNone)
+            {
+                if (WorldConcurrent.Open(rider) is not { Status: ReadStatus.Ok } opened) return Probe.Later;
+                other = opened.Value;
+            }
+            body = body with
+            {
+                Exclusions = (one, other) switch
+                {
+                    ({ } a, { } b) => new[] { a, b },
+                    ({ } a, null) => new[] { a },
+                    (null, { } b) => new[] { b },
+                    _ => body.Exclusions,
+                },
+            };
+        }
         var answer = Queries.CheckBodyPlacement(body);
+        if (requireClearance)
+            return answer.Status switch
+            {
+                BodyPlacementStatus.Candidate => Probe.Yes,
+                BodyPlacementStatus.PendingBudget => Probe.Later,
+                _ => Probe.No,
+            };
         return answer.Status switch
         {
             // Ground that is too steep for the box says nothing of what stands on it. The ground has been looked at already.
@@ -198,6 +232,7 @@ internal sealed partial class LiveWorld(Mod mod, Logger log) : IStableHost, IArr
     public IHuntLook Around(WorldPosition min, WorldPosition max) => (_solids ??= new(static _ => false, log.Warn)).Begin(min, max, apart: true);
 
     internal HorseFeet Feet { get; } = new();
+    internal ColliderSense Collider { get; } = new();
     internal FightsHold Hold { get; } = new();
     internal LiveTar Tar => _tar ??= new(log);
     private LiveTar? _tar;
@@ -286,6 +321,8 @@ internal sealed partial class LiveWorld(Mod mod, Logger log) : IStableHost, IArr
 
     public Task<bool> ExpectBody(EntityId player, string livery, WorldPosition? at, double? yaw = null) => Herd.Arrival.Expect(player, livery, at, yaw);
     public void ForgetExpected(EntityId player) => Herd.Arrival.Forget(player);
+    public void BodyArrived(EntityId player, EntityId horse, string livery) => Herd.Arrival.Arrived(player, horse, livery);
+    public bool OnlyBodyOf(EntityId owner, string livery, WorldPosition made) => Herd.Keeper.OnlyBodyOf(owner, livery, made);
     public async Task NextStep() => await mod.Context.Scheduler.NextTick();
 
     public void Move(EntityId horse, WorldPosition at, double yawDegrees) => _ = MoveSoon(horse, at, yawDegrees);
@@ -363,8 +400,8 @@ internal sealed partial class LiveWorld(Mod mod, Logger log) : IStableHost, IArr
 
     /// <remarks>Without the second one a horse would stay as it came out of the herd, with no saddle on. Kiln has both from 33.28 on.</remarks>
     public bool TakesBodies => Capabilities.Is(Pets.SummonCapability) && LiveLooks.Can;
-    public Task<PetResult> TakeBody(PlayerRef owner, PetId pet, EntityId body) =>
-        Pets.SummonInto(owner, pet, EntityRef.Of(body), PetRequest.New(), new PetSummonIntoOptions { KeepHealth = true });
+    public Task<PetResult> TakeBody(PlayerRef owner, PetId pet, EntityId body, bool keepHealth = true) =>
+        Pets.SummonInto(owner, pet, EntityRef.Of(body), PetRequest.New(), new PetSummonIntoOptions { KeepHealth = keepHealth });
 
     public void Heal(EntityId entity, int amount)
     {
@@ -432,6 +469,9 @@ internal sealed partial class LiveWorld(Mod mod, Logger log) : IStableHost, IArr
         PlayerStates.Available && PlayerStates.Read(player) is { } now && (now.Is(PlayerStateId.InSneakMode) || now.Is(PlayerStateId.Sneaking));
     public bool Stays(HorseBody horse) => OrderOf(horse) == PetOrder.Stay;
     public bool? InAir(EntityId horse) => Feet.InAir(horse);
+    public bool CanSenseGround => Capabilities.Is("queries.cells") && Queries.CellsAvailable;
+    public GroundHeightReading? GroundUnder(WorldPosition from, double down) => Land.Under(from, down);
+    public (bool Hit, Vector3 Normal)? SpheroidHit(EntityId horse) => Collider.Read(horse);
     public bool Show(EntityId horse, uint state) => Saddle?.Show(horse, state) == true;
     public void ClearShow(EntityId horse) => Saddle?.ClearShow(horse);
     public IGuardSteer? Steer(HorseBody horse) => Saddle?.Steer(horse);

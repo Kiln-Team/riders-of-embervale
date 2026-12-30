@@ -1,0 +1,143 @@
+{
+ "comment": "Made by art/turtle/turtle_yard.py. Seconds from the start of each clip at playback speed 1; divide by the state's speed in the graph. pos: where, in the game's axes from the entity's origin (x to the animal's right, y up, z forward), metres. strength 0 to 1.",
+ "clips": {
+  "bask": {
+   "seconds": 12.0,
+   "loop": true,
+   "lf": [],
+   "rf": [],
+   "lh": [],
+   "rh": [],
+   "moments": [
+    {
+     "kind": "exhale",
+     "at": 4.2,
+     "strength": 0.3,
+     "pos": [
+      -0.0,
+      0.994,
+      0.56
+     ]
+    },
+    {
+     "kind": "exhale",
+     "at": 10.2,
+     "strength": 0.3,
+     "pos": [
+      -0.0,
+      0.994,
+      0.56
+     ]
+    }
+   ]
+  },
+  "bask_in": {
+   "seconds": 3.2,
+   "loop": false,
+   "lf": [],
+   "rf": [],
+   "lh": [],
+   "rh": [],
+   "moments": [
+    {
+     "kind": "exhale",
+     "at": 1.6,
+     "strength": 0.4,
+     "pos": [
+      -0.0,
+      0.999,
+      0.56
+     ]
+    }
+   ]
+  },
+  "bask_out": {
+   "seconds": 2.8,
+   "loop": false,
+   "lf": [],
+   "rf": [],
+   "lh": [],
+   "rh": [],
+   "moments": [
+    {
+     "kind": "exhale",
+     "at": 1.6,
+     "strength": 0.4,
+     "pos": [
+      -0.0,
+      0.997,
+      0.56
+     ]
+    }
+   ]
+  },
+  "greet": {
+   "seconds": 7.6,
+   "loop": false,
+   "lf": [
+    {
+     "at": 3.15,
+     "strength": 0.35,
+     "pos": [
+      -0.78,
+      0.0,
+      1.61
+     ]
+    },
+    {
+     "at": 6.05,
+     "strength": 0.35,
+     "pos": [
+      -0.78,
+      0.0,
+      1.41
+     ]
+    }
+   ],
+   "rf": [],
+   "lh": [],
+   "rh": [
+    {
+     "at": 3.55,
+     "strength": 0.35,
+     "pos": [
+      0.86,
+      0.0,
+      -0.56
+     ]
+    },
+    {
+     "at": 6.5,
+     "strength": 0.35,
+     "pos": [
+      0.86,
+      0.0,
+      -0.68
+     ]
+    }
+   ],
+   "moments": [
+    {
+     "kind": "exhale",
+     "at": 1.2,
+     "strength": 0.4,
+     "pos": [
+      -0.0,
+      1.323,
+      0.57
+     ]
+    },
+    {
+     "kind": "exhale",
+     "at": 4.3,
+     "strength": 0.5,
+     "pos": [
+      -0.0,
+      1.312,
+      0.749
+     ]
+    }
+   ]
+  }
+ }
+}

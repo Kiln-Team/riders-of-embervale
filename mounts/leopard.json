@@ -6,7 +6,7 @@
   "names": {"body": "leopard-body", "graph": "leopard-moves"},
   "model": {"file": "models/mounts/leopard/leopard.glb", "clips": "models/mounts/leopard/leopard-clips.glb", "footfalls": "models/mounts/leopard/leopard.footfalls.json", "made_by": "art/kit/make.py"},
   "skeleton": {
-    "solver": false,
+    "solver": true,
     "root": "root",
     "pivot": [0, 1.36, 0.02],
     "still": ["spine_003", "seat"],
@@ -1067,12 +1067,75 @@
       "strokes": {"swim": {"share": 0.05, "pushes": 8, "push": [0.04, 0.099]}},
       "wake": {"half": 0.32, "chest": 1.15, "rump": 1.4, "push": 0.4}
     },
-    "breathes_at": 1.85
+    "momentum": {"first": 1.17, "drive": 1.15, "build": 83, "ease_in": 4.4, "outward": 2.4},
+    "run_out": 5.25,
+    "run_out_per_speed": 0.48,
+    "breathes_at": 1.85,
+    "footing": {"rise_rate": 8, "tilt_rate": 5.5, "roll_rate": 4.5, "max_pitch_rate": 42, "max_pitch_accel": 220, "max_roll_rate": 16, "max_roll_accel": 90, "crest_float": 0.12, "look_ahead": 0.62, "stance": [0.23, 0.235, 0.21, 0.34, 0.38]},
+    "hills": {"up_30_loss": 0.38, "up_max_loss": 0.55, "up_push_loss": 0.32, "uphill_breath": 0.55, "down_gain": 0.15, "boost_build": 0.9, "boost_fade": 2.4, "brace_from": 32, "brace_loss": 0.32},
+    "ground": {"snow": 1.0, "mud": 0.75, "shroud_mud": 0.65, "in": 0.45, "out": 0.6},
+    "path": {"hop_max": 1.35}
   },
   "coats": [{"key": "leopard-snow", "model": "models/mounts/leopard/leopard", "bare": "models/mounts/leopard/leopard_bare"}],
   "creature": {"tame": "mount-leopard", "wild": "wild-leopard", "pet": "leopard-", "title": "Snow Leopard", "follows": 4.5, "runs": 10},
   "parts": {
-    "armour": {"made": ["t1", "t4", "l2"]},
+    "armour": {"made": ["t1", "t4", "l2"], "shallow": ["t1", "t4", "l2"], "deep_low_drink": []},
+    "home": {
+      "bed_back": 0.25,
+      "drink_stand": 1.81,
+      "eat_stand": 1.82,
+      "drink_low_stand": 1.58,
+      "deep_rest_fallback": "sit_watch",
+      "clips": {
+        "bed_spin": 4.8, "bed_knead": 4.1, "bed_knead_down": 3.6, "bed_knead_low": 3.6,
+        "bed_down": 4.2, "bed_rest": 10, "bed_drop": 3.4, "bed_sleep": 12, "bed_wake": 2.0,
+        "bed_flat_in": false, "bed_flat": false, "bed_flat_out": false,
+        "bed_up": 3.0, "bed_up_quick": 1.6,
+        "nap_in": false, "nap": false, "nap_out": false,
+        "drink_in": 1.9, "drink": 9, "drink_out": 2.0,
+        "drink_low_in": 1.9, "drink_low": 9, "drink_low_out": 2.0,
+        "eat_trough_in": 1.9, "eat_trough": 10, "eat_trough_out": 2.0
+      },
+      "before_lie": [
+        {"clip": "bed_spin", "loops": [1, 1], "no_cut": true},
+        {"clip": "bed_knead", "loops": [1, 3]}
+      ],
+      "before_lie_down": "bed_knead_down",
+      "while_resting": [
+        {"clip": "bed_knead_low", "every": [180, 360]}
+      ],
+      "wired": [
+        "bed_spin", "bed_knead", "bed_knead_down", "bed_knead_low",
+        "bed_down", "bed_rest", "bed_drop", "bed_sleep", "bed_wake",
+        "bed_up", "bed_up_quick",
+        "drink_in", "drink", "drink_out",
+        "drink_low_in", "drink_low", "drink_low_out",
+        "eat_trough_in", "eat_trough", "eat_trough_out"
+      ]
+    },
+    "yard": {
+      "tags": ["agile", "spotted"],
+      "clips": {
+        "greet": 4.8, "play_swat": 3.7, "roll": 9.6, "stretch": 7.1,
+        "groom_in": false, "groom": false, "groom_out": false, "play": false, "yard_shake": false
+      },
+      "wired": ["greet", "play_swat", "roll", "stretch"],
+      "solo": [
+        {"clip": "roll", "bare_only": true, "clear_side": 0.5, "weight": 1.0},
+        {"clip": "stretch", "weight": 1.0}
+      ],
+      "meetings": [
+        {"kind": "greet", "with": ["spotted"], "ahead": 4.28, "angle": 180, "second_delay": 0.15, "clip": "greet", "weight": 1.3},
+        {"kind": "greet", "with": ["brush"], "ahead": 4.38, "angle": 180, "second_delay": 0.15, "clip": "greet", "partner_bare_only": true, "weight": 1.3},
+        {"kind": "play", "with": ["spotted"], "ahead": 5.0, "angle": 180, "second_delay": 0.4, "clip": "play_swat", "partner_clip": "play_swat", "trot_seconds": 6.0, "weight": 1.0}
+      ],
+      "can_greet_roost": true,
+      "nest_greet_clip": "greet",
+      "nest_greet_delay": 1.2,
+      "nest_greet_min_size": 0,
+      "nest_greet_exclude_armor": [],
+      "nest_greet_distances": [[0.6, 6.41], [0.8, 7.87], [1.0, 9.23], [1.2, 10.42]]
+    },
     "herds": {
       "map": "leopard",
       "size": [1, 1],

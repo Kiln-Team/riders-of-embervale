@@ -25,6 +25,22 @@ public sealed class HorseWindTests
         return double.PositiveInfinity;
     }
 
+    [Theory]
+    [InlineData(true)]
+    [InlineData(false)]
+    public void CareCountsCurrentGallopAndPoweredFlightEvenWithUnlimitedStamina(bool limited)
+    {
+        var rules = Rules with { Limits = limited };
+        _wind.Carry(2, Reins.Gallop, rules);
+        Assert.True(_wind.Straining);
+        _wind.Carry(0.25, 0, rules);
+        Assert.False(_wind.Straining);
+        _wind.Fly(1, new(1, 0, true), rules);
+        Assert.True(_wind.Straining);
+        _wind.Fly(0.25, new(0, 0.25, false), rules);
+        Assert.False(_wind.Straining);
+    }
+
     private void Empty() => Until(WindEffort.Strains, w => w.Share <= 0);
 
     [Fact]

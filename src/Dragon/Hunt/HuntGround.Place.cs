@@ -55,7 +55,11 @@ internal sealed partial class HuntGround
     internal void HeadFalls(Vector3 feet, Quaternion lies, bool last, double within = PlaceWaits)
     {
         NoPlace = null;
-        if (last) _queue.Clear();
+        if (last)
+        {
+            _queue.Clear();
+            _breaks.Clear();
+        }
         else _queue.RemoveAll(static w => w.Scar == HuntScar.Place);
         if (last || _held is { Want.Scar: HuntScar.Place }) _held = null;
         if (world.Destroys == FireDestroys.Nothing || within <= 0) return;

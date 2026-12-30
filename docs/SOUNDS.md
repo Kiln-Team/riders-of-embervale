@@ -348,6 +348,18 @@ plays, and how loud, stands in `src/Music/score.json`; the player's own volume f
 | `dragon-hand` | on the ground: each wing hand | the wing hand | 4 × `midboss_01_footstep` | 0.23 | 0.85 ± 0.05 | 10-70 | 6 | clip event |
 | `dragon-touch` | her feet take her weight as she comes down softly | the middle of the body | 3 × `enemy_fog_dragon_land_hard` | 0.91 | 0.92 ± 0.04 | 15-110 | 2 | clip event |
 | `dragon-sinks` | her breast comes down to the ground | the chest | 4 × `enemy_lizard_huge_bodyfall_sand` | 0.17 | 0.75 ± 0.04 | 10-60 | 2 | clip event |
+| `dragon-roost-hand` | she puts a hand into the straw | the wing hand | 2 × dragon: dragon\.roost-hand- | 0.23 | 1 ± 0 | 5-27 | 4 | clip event |
+| `dragon-roost-settle` | she sinks onto her breast | the chest | 1 × dragon: dragon\.roost-settle\Z | 0.3 | 1 ± 0 | 5-27 | 3 | clip event |
+| `dragon-roost-lift` | she pushes herself up | the chest | 1 × dragon: dragon\.roost-lift\Z | 0.19 | 1 ± 0 | 5-27 | 3 | clip event |
+| `dragon-roost-chin` | her chin settles beside her hand | the head | 2 × dragon: dragon\.roost-hand- | 0.085 | 1 ± 0 | 5-27 | 3 | clip event |
+| `dragon-roost-in` | in her sleep, while her ribs rise | her mouth | 3 × dragon: dragon\.roost-in- | 0.088 | 1 ± 0 | 5-27 | 3 | clip event |
+| `dragon-roost-out` | asleep she breathes out, sometimes with a low rumble | her mouth | 3 × dragon: dragon\.roost-out- | 0.135 | 1 ± 0 | 5-27 | 3 | clip event |
+| `dragon-roost-nose` | awake she breathes through her nose | her mouth | 3 × dragon: dragon\.roost-nose-[123]\Z | 0.085 | 1 ± 0 | 5-27 | 3 | clip event and C# |
+| `dragon-roost-murmur` | one breath in four can carry a growl | her mouth | 4 × dragon: dragon\.roost-nose- | 0.11 | 1 ± 0 | 5-27 | 3 | clip event and C# |
+| `dragon-roost-yawn` | she sighs as she falls asleep and yawns on waking | her mouth | 1 × dragon: dragon\.roost-yawn\Z | 0.3 | 1 ± 0 | 5-27 | 3 | clip event |
+| `dragon-roost-lap` | she laps at the water | her mouth | 3 × dragon: dragon\.roost-lap- | 0.065 | 1 ± 0 | 5-27 | 4 | clip event |
+| `dragon-roost-bite` | she takes a mouthful from the trough | her mouth | 3 × dragon: dragon\.roost-bite- | 0.038 | 1 ± 0 | 5-27 | 3 | clip event |
+| `dragon-roost-swallow` | she lifts her head and swallows | her throat | 1 × dragon: dragon\.roost-swallow\Z | 0.08 | 1 ± 0 | 5-27 | 3 | clip event |
 | `dragon-swing` | her wing sweeps over the ground: a rush that grows until it is there | the wing's hand | 2 × dragon: dragon\.swings- | 0.8 | 1 ± 0.03 | 15-95 | 2 | clip event |
 | `dragon-lays` | the wing slaps down on the ground at the end of it, and both of them after her gust | the wing's hand | 3 × `enemy_fog_dragon_flap` | 0.5 | 0.66 ± 0.04 | 12-80 | 3 | clip event |
 | `dragon-slam` | both her hands strike the ground at once: one deep thump | the chest | 2 × `enemy_ogre_slam_impact` | 0.62 | 0.66 ± 0.03 | 20-140 | 2 | clip event |

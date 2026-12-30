@@ -37,6 +37,27 @@ internal sealed class TamedHorse
     public DateTime? FellAt { get; set; }
     public bool Comes { get; set; }
 
+    /// <summary>Food, water and rest (0 to 1 each), plus runaway state. Null on saves from before care existed (starts at 100%).</summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public CareRecord? Care
+    {
+        get;
+        set
+        {
+            value?.Sanitize();
+            field = value;
+        }
+    }
+
+
+    /// <summary>Assigned stable place in this world, or null when the mount has no place yet.</summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public Guid? HomePlace { get; set => field = value == Guid.Empty ? null : value; }
+
+    /// <summary>Whether this mount may stroll around the yard by day when home wandering is enabled (false by default).</summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    public bool WandersAtHome { get; set; }
+
     /// <summary>What a later version writes about it beside all this. This one only keeps it.</summary>
     [JsonExtensionData]
     public Dictionary<string, JsonElement>? Rest { get; set; }
@@ -181,7 +202,8 @@ internal sealed class StableRecord
         }
         // The one whose turn it is can't be read, not even its number: it isn't gone, and none is made anew for its note.
         if (TheChosen is null && Chosen != Guid.Empty && Horses?.Find(h => h is { IsUnread: true } && h.Id == Guid.Empty) is { } lost) lost.Id = Chosen;
-        if (Owed is null || Horses is null || Horses.Exists(h => h is not { Gifts: not null, Coat: not null } || h.Id == Guid.Empty || h.Armor == HorseArmors.Unnamed || h.IsUnsaid)) Mend();
+        if (Owed is null || Owed.Exists(o => o is not { Armor.Length: > 0 } || o.Id == Guid.Empty)
+            || Horses is null || Horses.Exists(h => h is not { Gifts: not null, Coat: not null } || h.Id == Guid.Empty || h.Armor == HorseArmors.Unnamed || h.IsUnsaid)) Mend();
         if (record.HasHorse && TheChosen is null)
         {
             if (Horses!.Find(h => h.Pet == record.Pet) is { } known) Chosen = known.Id;
@@ -233,7 +255,7 @@ internal sealed class StableRecord
 
     internal void Owe(string? armor)
     {
-        if (armor is not null) Owed.Add(new OwedArmor { Id = Guid.NewGuid(), Armor = armor });
+        if (armor is { Length: > 0 }) (Owed ??= []).Add(new OwedArmor { Id = Guid.NewGuid(), Armor = armor });
     }
 
     /// <summary>One horse less, and its armour is its player's still. If its turn it was, the oldest one that can come is next; with none left the note
@@ -253,7 +275,9 @@ internal sealed class StableRecord
     /// <summary>What no version of the mod writes, but a hand in the save can; and armour from before it had names.</summary>
     private void Mend()
     {
-        Owed ??= [];
+        Owed = [.. (Owed ?? []).Where(o => o is { Armor.Length: > 0 })];
+        foreach (var owed in Owed)
+            if (owed.Id == Guid.Empty) owed.Id = Guid.NewGuid();
         Horses = [.. (Horses ?? []).Where(h => h is not null)];
         foreach (var horse in Horses)
         {

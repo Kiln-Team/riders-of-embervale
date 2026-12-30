@@ -10,9 +10,9 @@ internal sealed partial class WildHerds
     private Feeding Gives(HerdHorse horse, in WildVisitor who, MealLife how)
     {
         foreach (var (one, now) in _meals)
-            if (now.Player == who.Entity && now.Is != Fed.Over)
+            if ((now.Player == who.Entity || now.From == who.Id) && now.Is != Fed.Over)
             {
-                if (one == horse && !now.Gave) return now;
+                if (one == horse && now.Player == who.Entity && now.From == who.Id && !now.Gave) return now;
                 now.Ends();
             }
         var meal = new Feeding(host, saddle, who, horse.Mount, horse.Life, how);
@@ -30,7 +30,7 @@ internal sealed partial class WildHerds
             WildVisitor? there = null;
             if (meal.Gave || horse.Plays && Find(horse.Body) == horse)
                 foreach (var who in Now())
-                    if (who.Entity == meal.Player && who is { Up: true, Away: false }) there = who;
+                    if (who.Entity == meal.Player && who.Id == meal.From && who is { Up: true, Away: false }) there = who;
             if (Surely(meal.Player, () => meal.Step(seconds, there))) continue;
             _meals.RemoveAt(i);
             // Twice is fine.

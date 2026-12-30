@@ -39,25 +39,24 @@ def hand(at, x, z, elbow, grip, level=False):
     return dict(at=np.array(at, float), x=unit(np.array(x, float)), z=unit(np.array(z, float)), elbow=np.array(elbow, float), grip=grip, level=level)
 
 
+FREE = hand((-.38, -.35, .12), (-.32, -.42, .85), (-.62, .76, .12), (-.85, -.15, -.45), .30, level=True)     # open and low beside the hip
 HOLDS = dict(
     # The bow upright in the left fist, arm all but straight; two fingers of the right hand on the string in front of the cheek, that elbow back and level.
     bow=Hold(chest=(4.0, 58.0, 0.0), head=(3.0, 4.0, 0.0), limits=(-62.0, 84.0),
              left=hand((.13, .02, .55), (.12, .04, 1), (-1, .30, .10), (-.80, -.45, .10), .95),
              right=hand((.14, .04, -.09), (-.05, .22, 1), (.30, .92, -.20), (.70, .10, -.80), .62)),
-    # The staff slants across the body, its head to the front: the left hand leads, the right one holds the foot of it beside the hip.
-    staff=Hold(chest=(7.0, 44.0, 0.0), head=(5.0, 3.0, 0.0), limits=(-70.0, 80.0),
-               left=hand((-.04, -.22, .40), (.72, -.10, .68), (-.34, .78, .52), (-.75, -.55, -.10), .90),
-               right=hand((.31, -.25, -.36), (.75, -.45, -.48), (.10, .78, -.62), (.75, -.20, -.70), .90)),
+    # One hand, ready to thrust or lift. The elbow stays by the ribs, the free hand where it will be during the cast.
+    staff=Hold(chest=(5.0, 4.0, 0.0), head=(4.0, 3.0, 0.0), limits=(-65.0, 70.0), reach=(-4.0, 6.0), left=FREE,
+               right=hand((.36, .00, .32), (.17, .20, .96), (.78, .61, -.17), (-.21, -.96, -.14), .92)),
 )
 
-FREE = hand((-.38, -.35, .12), (-.32, -.42, .85), (-.62, .76, .12), (-.85, -.15, -.45), .30, level=True)     # the left hand, open and low beside the hip: it keeps the balance
 CASTS = dict(
     # A beam, a stream of bolts: the staff in the right hand alone, thrust at the mark at the height of the shoulder.
     beam=Hold(chest=(9.0, 8.0, 0.0), head=(4.0, 3.0, 0.0), limits=(-74.0, 86.0), slump=3.0, reach=(-4.0, 12.0), left=FREE,
-              right=hand((.33, .00, .42), (.26, -.12, .95), (.46, .88, -.02), (.80, -.55, -.10), .92)),
+              right=hand((.36, .025, .42), (.26, -.12, .95), (.46, .88, -.02), (.01, -.90, -.10), .92)),
     # A shield, a healing light round oneself: the staff held high over the right shoulder. It has no up and down.
     high=Hold(chest=(-2.0, -5.0, 0.0), head=(-4.0, 3.0, 0.0), limits=(-78.0, 84.0), slump=.5, reach=(-4.0, 6.0), shrug=(2.0, 11.0), left=FREE,
-              right=hand((.29, .33, .18), (.18, .83, .53), (.74, .22, -.63), (.90, .05, .20), .92, level=True)),
+              right=hand((.32, .33, .19), (.18, .83, .53), (.74, .22, -.63), (.90, .05, .20), .92, level=True)),
 )
 # How a cast lives: metres and degrees at most, over two seconds that end as they begin. The hand with the staff pushes and gives, the back answers, the free hand floats.
 BEAT, STRAIN = 12, dict(push=(.005, .013, .016), wrist=5.0, back=1.6, free=(.006, .017, .012))
@@ -93,6 +92,40 @@ def living(h, beat):
     return Hold((p + STRAIN["back"] * one, y + STRAIN["back"] * slow, r), h.head, left, right, h.limits, h.slump, (h.reach[-1], h.reach[1]), (h.shrug[-1], h.shrug[1]))
 
 
+STAFF, BOW = 94, 64                                         # HandR, HandL in the player's slotBoneIndexMapping
+
+
+def grip(p, weapon, aside, up):
+    """The hand follows the forearm. The weapon can turn in the fist, as in the game's channel poses.
+    In the model the staff's head is along HandR's +Y. At rest in the skeleton that is the wrist's -Y,
+    but in the forward channel it is nearly the wrist's +X. Leaving that joint alone points the beam across the rider."""
+    for s in (-1, 1):
+        _, _, _, el, _, ha, _ = ARM[s]
+        hand = p.W[ha]
+        along = unit(p.P[ha] - p.P[el])
+        bend = math.degrees(math.acos(np.clip(along @ hand[:, 0], -1, 1)))
+        if bend > 18:
+            x = rider.turned(along, unit(np.cross(along, hand[:, 0])), 18)
+            p.set(ha, rider.frame(x, hand[:, 2]))
+        if weapon == "bow" and s == -1:
+            p.set(BOW, hand @ p.b.L[BOW])                   # keep the bow upright as the wrist straightens
+    if weapon == "bow":
+        return
+    # Bring the head in towards the sight line, leaving the foot outside the elbow and thigh.
+    # At full right keep the foot higher to clear the back of a broad mount.
+    if weapon == "staff":
+        lift = 20 + .15 * up - 6 * max(0, aside - 60) / 30
+        side = -.75 + .20 * max(0, -aside - 30) / 60
+    elif weapon == "beam":
+        lift, side = 10 + .32 * up, -.10 - .22 * math.sin(math.radians(abs(aside)))
+    else:
+        lift, side = 80, -.43
+    wrist = ARM[1][5]
+    axis = Ry(aside) @ Rx(-lift) @ unit(np.array([side, 0, 1.]))
+    frame = rider.frame(axis, p.W[wrist][:, 2])[:, [2, 0, 1]]    # +Y down the shaft, +X across the palm
+    p.set(STAFF, frame, p.P[wrist] + p.W[wrist] @ [.09, .01, -.034])
+
+
 def solve(body, seat, weapon, aside, up, beat=0, nears=np.arange(0, .40, .01)):
     """-> (local turns, places, what doesn't fit) of the whole body with this hold, over one frame of a riding clip (local turns, places)."""
     h = HOLDS[weapon] if weapon in HOLDS else living(CASTS[weapon], beat)
@@ -103,26 +136,41 @@ def solve(body, seat, weapon, aside, up, beat=0, nears=np.arange(0, .40, .01)):
     Dp = W[1] @ body.W[1].T
     cp, cy, cr = h.chest
     turned = float(np.clip(cy + aside, *h.limits))
-    Dc = turn(cp - .30 * up, turned, cr)                      # leaning back to look up, forward to look down
+    Dc = turn(cp - (.18 if weapon == "staff" else .30) * up, turned, cr)                      # leaning back to look up, forward to look down
     hp, hy, hr = h.head
     Dh = turn(hp - .85 * up, float(np.clip(aside + hy, turned - 72, turned + 72)), hr)
     q = p.P[1].copy()
     keep = p.t[1].copy()
     p.trunk(q, Dp, Dc, Dh, h.slump)                           # the pelvis comes out as it went in
     p.L[1], p.t[1] = seat[0][1].copy(), keep
-    A = Ry(aside) @ Rx(-up)
+    # At the far side let the eyes finish the turn. The drawing elbow needs room behind the shoulder.
+    arms, lift = aside, up
+    if weapon == "staff":
+        arms, lift = max(aside, -73), .22 * up
+    elif weapon == "bow":
+        arms = min(aside, 78)
+    elif weapon == "beam":
+        lift = .55 * up
+    A = Ry(arms) @ Rx(-lift)
     pivot = p.P[1] + PIVOT
-    for near in nears:                                        # where an arm would be too short the whole weapon comes nearer, along its own line
+    for near in nears:                                        # where an arm would be too short bring the weapon nearer
         off = dict(arm=0.0, hand=0.0, twist=0.0, near=near)
         for s in (-1, 1):
             g = h.hand[s]
             p.shoulder(s, Dc, reach=h.reach[s], up=h.shrug[s])
-            T = Ry(aside) if g["level"] else A
-            r, e, tw = p.arm(s, pivot + T @ (g["at"] - [0, 0, near if weapon in HOLDS or s == 1 else 0]), T @ g["elbow"], T @ g["x"], T @ g["z"])
+            T = Ry(arms) if g["level"] else A
+            at = g["at"]
+            if weapon == "bow" and s == 1:
+                # Shorten the draw on a right turn so the wrist and string stay clear of the chest.
+                at = at + np.clip((aside - 15) / 45, 0, 1) * np.array([.08, .035, .125]) - [0, 0, min(.02, near)]
+            elif weapon == "bow" or s == 1:
+                at = at - [0, 0, near]
+            r, e, tw = p.arm(s, pivot + T @ at, T @ g["elbow"], T @ g["x"], T @ g["z"])
             p.fingers(s, g["grip"], thumb=.9)
             off["arm"], off["hand"], off["twist"] = max(off["arm"], r), max(off["hand"], e), max(off["twist"], abs(tw))
         if off["hand"] < .002:
             break
+    grip(p, weapon, aside, up)
     return p.L, p.t, off
 
 
@@ -162,11 +210,11 @@ def laid(clip, seat):
     return [a @ b for a, b in zip(clip[0], seat[0])], clip[1] + seat[1]
 
 
-def points(body, L, t):
-    """-> (degrees aside, degrees up) of the weapon: from the right hand to the left one for a bow; and the wrists."""
-    _, P = body.fk(L, t)
+def points(body, weapon, L, t):
+    """-> (degrees aside, degrees up) of the equipped weapon, and the wrists."""
+    W, P = body.fk(L, t)
     l, r = P[ARM[-1][5]], P[ARM[1][5]]
-    d = unit(l - r)
+    d = W[BOW][:, 2] if weapon == "bow" else W[STAFF][:, 1]
     return math.degrees(math.atan2(d[0], d[2])), math.degrees(math.asin(d[1])), l, r
 
 

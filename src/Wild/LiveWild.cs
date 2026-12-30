@@ -5,7 +5,7 @@ using Kiln;
 namespace WarHorse;
 
 /// <summary>The running game, for the horses in the wild.</summary>
-internal sealed partial class LiveWild(LiveWorld world, LiveSaddle saddle, Logger log) : IWildHost
+internal sealed partial class LiveWild(LiveWorld world, LiveSaddle saddle, Logger log) : IWildHost, IWildRefundHost
 {
     /// <summary>What a creature near a herd thinks of its horses is told again before it is forgotten.</summary>
     private const double PeaceWithin = 60, PeaceLasts = 10;
@@ -80,6 +80,8 @@ internal sealed partial class LiveWild(LiveWorld world, LiveSaddle saddle, Logge
     private readonly Dictionary<EntityId, Body> _bodies = [];
     private readonly Dictionary<CharacterKey, uint> _ids = [];
     private HerdBook? _book;
+    private WildRefunds? _refunds;
+    private WildRefunds Refunds => _refunds ??= new(this);
     private IReadOnlyList<WildVisitor> _visitors = [];
     private IReadOnlyList<PlayerBase> _bases = [];
     private readonly Dictionary<WildLife, Place[]> _places = [];
@@ -120,16 +122,29 @@ internal sealed partial class LiveWild(LiveWorld world, LiveSaddle saddle, Logge
                 return null;
             }
             _missingSince = 0;
-            if (_book is { } book) return book;
-            try { return _book = new HerdBook(WorldData.Get<WildRecord>("wild")); }
-            catch (Exception e) when (e is InvalidDataException or InvalidOperationException or KilnUnavailableException)
-            {
-                if (!_saidWhy) log.Warn($"No horses in the wild here, what the world has saved of them can't be read: {e.Message}");
-                _saidWhy = true;
-                return null;
-            }
+            return SavedBook(create: true);
         }
     }
+
+    private HerdBook? SavedBook(bool create)
+    {
+        if (!world.Ready) return null;
+        if (_book is { } book) return book;
+        try
+        {
+            if (create) return _book = new HerdBook(WorldData.Get<WildRecord>("wild"));
+            return WorldData.TryGet<WildRecord>("wild", out var saved) && saved is not null ? _book = new HerdBook(saved) : null;
+        }
+        catch (Exception e) when (e is InvalidDataException or InvalidOperationException or KilnUnavailableException)
+        {
+            if (!_saidWhy) log.Warn($"No horses in the wild here, what the world has saved of them can't be read: {e.Message}");
+            _saidWhy = true;
+            return null;
+        }
+    }
+
+    internal void Tick(double seconds) => Refunds.Tick(seconds);
+    internal void Stopping() => _refunds?.Stopping();
 
     private string? Missing()
     {
@@ -147,12 +162,14 @@ internal sealed partial class LiveWild(LiveWorld world, LiveSaddle saddle, Logge
     /// <summary>The world ends: nothing here is true in the next one.</summary>
     internal void Forget()
     {
+        _refunds?.Reset();
         _hits?.Dispose();
         _drops?.Dispose();
         _drops = null;
         _spoils.Clear();
         (_hits, _guarded, _book, _bases, _visitors, _basesAt, _missingSince, _saidHelper) = (null, [], null, [], [], 0, 0, false);
         _places.Clear();
+        foreach (var mine in _bodies.Values) LeaveTar(mine);
         _bodies.Clear();
         _ids.Clear();
         _raiders.Clear();
@@ -279,13 +296,15 @@ internal sealed partial class LiveWild(LiveWorld world, LiveSaddle saddle, Logge
     {
         try
         {
+            var owner = world.CharacterOf(player);
+            var era = Refunds.Era;
             foreach (var (item, worth) in life.Food)
             {
                 if (ItemCosts.Choose(EntityRef.Of(player), new ItemId(item)) is not { } choice) continue;
                 var paid = await ItemCosts.Take(choice, 1, Guid.NewGuid());
-                if (paid.Committed) return new(worth, () => GiveBack(paid), item);
+                if (paid.Committed) return Refunds.Meal(paid, worth, item, owner, era);
                 // It may have left the bag and it may not: the horse has it, and nobody gets two for one.
-                if (paid.Uncertain) return new(worth, static () => { }, item);
+                if (paid.Uncertain) return Refunds.UncertainMeal(paid, worth, item, owner);
             }
         }
         catch (Exception e) when (e is KilnUnavailableException or InvalidOperationException or ArgumentException) { log.Warn($"A wild horse couldn't be fed: {e.Message}"); }
@@ -298,16 +317,26 @@ internal sealed partial class LiveWild(LiveWorld world, LiveSaddle saddle, Logge
         catch (Exception e) when (e is KilnUnavailableException or InvalidOperationException or ArgumentException) { return false; }
     }
 
-    private void GiveBack(CostReceipt paid)
+    bool IWildRefundHost.Ready => world.Ready;
+    HerdBook? IWildRefundHost.Book(bool create) => SavedBook(create);
+    bool IWildRefundHost.CanReturn => Capabilities.Is(ItemCosts.StacksCapability) && ItemCosts.StacksAvailable;
+    EntityId IWildRefundHost.PlayerOf(CharacterKey character) => world.PlayerOf(character);
+    EntityRef IWildRefundHost.RefOf(EntityId player)
     {
-        _ = Back();
-
-        async Task Back()
-        {
-            try { await ItemCosts.Refund(paid, Guid.NewGuid()); }
-            catch (Exception e) when (e is KilnUnavailableException or InvalidOperationException or ArgumentException) { log.Warn($"Food for a wild horse couldn't be given back: {e.Message}"); }
-        }
+        try { return EntityRef.Of(player); }
+        catch (KilnUnavailableException) { return EntityRef.None; }
     }
+    bool IWildRefundHost.IsAlive(EntityRef holder)
+    {
+        try { return !holder.IsNone && Capabilities.Is("identity.entities") && holder.IsAlive; }
+        catch (KilnUnavailableException) { return false; }
+    }
+    Task<CostReceipt> IWildRefundHost.Refund(CostReceipt paid, Guid requestId, EntityRef? holder) =>
+        holder is { IsNone: false } to && (paid.Selection is null || to != paid.Selection.InventoryOwner)
+            ? ItemCosts.Refund(paid, requestId, to)
+            : ItemCosts.Refund(paid, requestId);
+    ItemArrival IWildRefundHost.Arrival(EntityRef holder, Guid requestId) => ItemCosts.Arrival(holder, requestId);
+    Task<CostReceipt> IWildRefundHost.Give(EntityRef holder, ItemId item, int count, Guid requestId) => ItemCosts.Give(holder, item, count, requestId);
 
     // ------------------------------------------------------------------------------------------------------- the country
 
@@ -412,8 +441,7 @@ internal sealed partial class LiveWild(LiveWorld world, LiveSaddle saddle, Logge
             // Never in a save: the book says which horses there are, and a server without the mod has none.
             var body = await horse.Spawn(at, (float)yawDegrees, new CreatureSpawnOptions { Tag = WildKinds.Tag, Flags = SpawnFlags.Transient, DespawnOnUnload = true });
             if (body.IsNone) return body;
-            _bodies[body] = new Body(EntityRef.Of(body), Mounts.Of(coat));
-            world.Herd.Saddle.Sinks(body, Mounts.Of(coat));
+            Track(body, Mounts.Of(coat));
             return body;
         }
         catch (Exception e) when (e is not OutOfMemoryException)
@@ -426,11 +454,19 @@ internal sealed partial class LiveWild(LiveWorld world, LiveSaddle saddle, Logge
         }
     }
 
+    internal void Track(EntityId body, Mount mount)
+    {
+        if (_bodies.TryGetValue(body, out var old)) LeaveTar(old);
+        _bodies[body] = new Body(EntityRef.Of(body), mount);
+        world.Herd.Saddle.Sinks(body, mount);
+    }
+
     public void Forget(EntityId body) => LetGo(body);
 
     private Body? LetGo(EntityId body)
     {
         if (!_bodies.Remove(body, out var mine)) return null;
+        LeaveTar(mine);
         world.Herd.Saddle.SinksNoMore(body);
         // A world that is being closed says nothing of its entities any more.
         if (Capabilities.Is("identity.entities") && mine.Ref.IsAlive) saddle.FreeReins(body);
@@ -448,8 +484,10 @@ internal sealed partial class LiveWild(LiveWorld world, LiveSaddle saddle, Logge
         (mine.Lease, mine.AsksAt) = (null, 0);
         return () =>
         {
+            if (_bodies.TryGetValue(body, out var old) && !ReferenceEquals(old, mine)) LeaveTar(old);
             _bodies[body] = mine;
             world.Herd.Saddle.Sinks(body, mine.Mount);
+            if (Capabilities.Is("identity.entities") && mine.Ref.IsAlive) CleanTar(body, mine, Environment.TickCount64);
         };
     }
 
@@ -695,7 +733,7 @@ internal sealed partial class LiveWild(LiveWorld world, LiveSaddle saddle, Logge
         else (mine.Flies, mine.Rode) = (flew, after == "ride");
     }
 
-    internal static bool HangsInTheAir(FlightPhase phase) => phase is FlightPhase.TakingOff or FlightPhase.Airborne or FlightPhase.Landing;
+    internal static bool HangsInTheAir(FlightPhase phase) => phase is FlightPhase.TakingOff or FlightPhase.Airborne or FlightPhase.Landing or FlightPhase.Suspended;
 
     /// <summary>One more step in the tar, if it is in it: afloat, or as much deeper as it wants to be.</summary>
     private void Lies(EntityId body, Body mine, in WildStep step)
@@ -704,10 +742,21 @@ internal sealed partial class LiveWild(LiveWorld world, LiveSaddle saddle, Logge
         var now = Environment.TickCount64;
         var seconds = mine.TarAt == 0 ? 0 : Math.Min(0.2, (now - mine.TarAt) / 1000.0);
         mine.TarAt = now;
-        var bath = mine.Mount.Reins.Swimmer!.Tar!;
         // In the step it is made in it can't be spared yet.
-        if (mine.Clean is null && now >= mine.CleansAt) (mine.CleansAt, mine.Clean) = (now + CleansAgainMs, world.Tar.SwimsIn(body, bath));
+        CleanTar(body, mine, now);
         tar.Keeps(saddle, body, seconds, step.Sinks, step.Rests);
+    }
+
+    private void CleanTar(EntityId body, Body mine, long now)
+    {
+        if (mine.Clean is null && mine.Mount.Reins.Swimmer?.Tar is { } bath && now >= mine.CleansAt)
+            (mine.CleansAt, mine.Clean) = (now + CleansAgainMs, world.Tar.SwimsIn(body, bath));
+    }
+
+    private static void LeaveTar(Body mine)
+    {
+        if (mine.Clean is { } clean) SaddleCoordinator.Quietly(clean.Dispose);
+        (mine.Clean, mine.CleansAt) = (null, 0);
     }
 
     private static Vector2 Way(double yaw)
@@ -853,7 +902,10 @@ internal sealed partial class LiveWild(LiveWorld world, LiveSaddle saddle, Logge
             saddle.Speaks(body, mount, key, reader, plays);
             key = mount.Words[key];
         }
-        if (!saddle.TryAddOffer(body, Texts.For(reader, key), a => accept(a.Player), within, out var reason) && !_saidWhy)
+        void Accept(OfferAccepted a) => accept(a.Player);
+        if (saddle.TryAddOffer(body, Texts.For(reader, key), Accept, within, out var reason) ||
+            saddle.TryAddOffer(body, null, Accept, within, out reason)) return;
+        if (!_saidWhy)
         {
             _saidWhy = true;
             log.Warn($"No prompt on the wild horse {body}: {reason}");

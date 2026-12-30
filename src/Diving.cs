@@ -11,7 +11,8 @@ internal readonly record struct DiveKeys(Vector2 Move, double? Yaw, double Pitch
 /// <param name="Under">Metres it is below the height it floats at.</param>
 /// <param name="Room">Metres from its feet down to the ground; null where nobody knows.</param>
 /// <param name="Stroke">The share of its speed that its stroke makes it faster in this step, below 0 slower (<see cref="Strokes"/>).</param>
-internal readonly record struct DiveStep(double Seconds, DiveKeys Keys, double Under, double? Room, double Stroke = 0);
+/// <param name="Winded">It is out of breath (<see cref="HorseWind"/>): a paid sprint waits until its breath comes back.</param>
+internal readonly record struct DiveStep(double Seconds, DiveKeys Keys, double Under, double? Room, double Stroke = 0, bool Winded = false);
 
 /// <summary>
 /// Where an animal goes under water, by numbers alone. With the stick pushed it swims where its rider looks, Jump takes it straight up and Crouch straight down.
@@ -22,6 +23,8 @@ internal readonly record struct DiveStep(double Seconds, DiveKeys Keys, double U
 /// <param name="own">What this one's speed gift makes of its speeds.</param>
 internal sealed class Diving(Dive how, Swimmer home, double push, WaterBrakes brakes, double own = 1)
 {
+    internal double SpeedFactor { get; set; } = own;
+
     /// <summary>Metres it keeps over the ground.</summary>
     internal const double Keeps = 0.3;
     /// <summary>From this far under on the rider's head is under water.</summary>
@@ -48,7 +51,7 @@ internal sealed class Diving(Dive how, Swimmer home, double push, WaterBrakes br
     internal void Begin(double speed, double heading)
     {
         (_time, _pitch, _comesUp, Up, Nose, _slows, _strokes) = (0, 0, false, false, 0, 0, 0);
-        (Speed, Heading) = (Math.Clamp(speed, 0, how.Sprint * own), heading);
+        (Speed, Heading) = (Math.Clamp(speed, 0, how.Sprint * SpeedFactor), heading);
     }
 
     /// <summary>Told to get off, or whatever else ends it: it comes up.</summary>
@@ -65,7 +68,8 @@ internal sealed class Diving(Dive how, Swimmer home, double push, WaterBrakes br
         if (step.Under > HeadUnder) Air = Math.Max(0, Air - dt);
         _comesUp |= Air <= 0;
         double forward = keys.Move.Y > Reins.DeadZone ? Math.Min(1, keys.Move.Y) : 0;
-        var to = forward * (keys.Sprint ? how.Sprint : how.Speed) * own;
+        var sprints = keys.Sprint && !(step.Winded && home.SprintCosts > 0);
+        var to = forward * (sprints ? how.Sprint : how.Speed) * SpeedFactor;
         var takes = Speed > to ? brakes.At(Speed) : 0;
         _slows = Math.Min(takes, _slows + takes / WaterBrakes.ComesIn * dt);
         Speed = Speed < to ? Math.Min(to, Speed + push * dt) : Math.Max(to, Speed - _slows * dt);

@@ -11,7 +11,7 @@
     "made_by": "art/kit/make.py"
   },
   "skeleton": {
-    "solver": false,
+    "solver": true,
     "root": "root",
     "pivot": [0, 1.0, 0.05],
     "still": ["spine_003", "spine_004", "spine_005", "spine_006", "seat"],
@@ -497,13 +497,44 @@
     "leap_from": 2.6,
     "rate_ease": [0.11, 0.14, 0.23],
     "water": {"wet_from": 0.173, "wades_from": 0.476, "wades_until": 0.432, "swims_until": 0.735, "drift": 0.2, "strokes": false, "wake": {"half": 0.7, "chest": 1.1, "rump": 1.2}},
+    "momentum": {"first": 0.87, "drive": 0.68, "build": 34, "ease_in": 3.6, "outward": 3.5},
+    "run_out": 4.05,
+    "run_out_per_speed": 0.46,
     "breathes_at": 1.7,
+    "footing": {"shares": [0.8, 0.5], "footprint": [1.91, 1.53, 0.20, 1.71, -1.05, 1.85, -2.50, 1.59], "rise_rate": 8, "tilt_rate": 5, "roll_rate": 4, "max_pitch_rate": 36, "max_pitch_accel": 180, "max_roll_rate": 12, "max_roll_accel": 70, "crest_float": 0.08, "look_ahead": 0.7, "stance": [1.721, 1.721, 0.67, 0.67, 0.74]},
+    "hills": {"up_30_loss": 0.34, "up_max_loss": 0.5, "up_push_loss": 0.28, "uphill_breath": 0.5, "down_gain": 0.12, "boost_build": 1.2, "boost_fade": 2.2, "brace_from": 34, "brace_loss": 0.28},
+    "ground": {"snow": 0.75, "mud": 0.85, "shroud_mud": 0.8, "in": 0.45, "out": 0.6},
+    "path": {"hop_max": 1.1},
     "sinks_for": 9
   },
   "coats": [{"key": "scorpion-desert", "model": "models/mounts/scorpion/scorpion", "bare": "models/mounts/scorpion/scorpion_bare"}],
   "creature": {"tame": "mount-scorpion", "wild": "wild-scorpion", "pet": "scorpion-", "title": "Scorpion", "follows": 6, "runs": 10},
   "parts": {
-    "armour": {"made": ["t1", "t4", "l2"]},
+    "armour": {"made": ["t1", "t4", "l2"], "shallow": [], "deep_low_drink": []},
+    "home": {
+      "bed_back": 0.0, "drink_stand": 2.80, "eat_stand": 2.80, "drink_low_stand": 1.72,
+      "clips": {"bed_down": 3.2, "bed_rest": 10.0, "bed_drop": false, "bed_sleep": 10.0, "bed_wake": false, "bed_flat_in": false, "bed_flat": false, "bed_flat_out": false, "bed_up": 2.2, "bed_up_quick": 2.2, "nap_in": false, "nap": false, "nap_out": false, "drink_in": 2.0, "drink": 9.0, "drink_out": 2.0, "drink_low_in": 2.0, "drink_low": 9.0, "drink_low_out": 2.0, "eat_trough_in": 2.0, "eat_trough": 10.0, "eat_trough_out": 2.0},
+      "aliases": {"bed_rest": "lie", "bed_sleep": "lie", "bed_up": "get_up", "bed_up_quick": "get_up"},
+      "wired": ["bed_down", "bed_rest", "bed_sleep", "bed_up", "bed_up_quick", "drink_in", "drink", "drink_out", "drink_low_in", "drink_low", "drink_low_out", "eat_trough_in", "eat_trough", "eat_trough_out"]
+    },
+    "yard": {
+      "tags": ["stinger"],
+      "clips": {
+        "greet": 5.6, "clean": 7.2,
+        "groom_in": false, "groom": false, "groom_out": false, "play": false, "yard_shake": false, "roll": false
+      },
+      "wired": ["greet", "clean"],
+      "solo": [
+        {"clip": "clean", "weight": 1.0}
+      ],
+      "meetings": [
+        {"kind": "warn", "with": ["stinger"], "ahead": 8.0, "angle": 180, "clip": "greet", "weight": 1.2},
+        {"kind": "warn", "with": ["hoof", "agile"], "ahead": 7.0, "angle": 180, "clip": "greet", "keep_distance": 7.0, "weight": 1.2},
+        {"kind": "warn", "with": ["longjaw"], "ahead": 8.0, "angle": 180, "clip": "greet", "keep_distance": 8.0, "weight": 1.2},
+        {"kind": "warn", "with": ["shelled"], "ahead": 7.3, "angle": 180, "clip": "greet", "keep_distance": 7.3, "weight": 1.2}
+      ],
+      "can_greet_roost": false
+    },
     "herds": {
       "map": "scorpion",
       "size": [1, 1],

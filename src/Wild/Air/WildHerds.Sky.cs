@@ -83,7 +83,7 @@ internal sealed partial class WildHerds
     /// <summary>It is in the stable of whoever has won it from the very step in which it gives up: between that and their feet on the ground can lie an hour, a storm or the server's end.</summary>
     private void Wins(LiveHerd herd, HerdHorse horse, WildRide ride)
     {
-        if (horse.Kept is not null || ride is not { End: WildRideEnd.Won, Run: SkyRide { Up: true } sky }) return;
+        if (horse.Kept is not null || ride is not { Over: false, End: WildRideEnd.Won, Run: SkyRide { Up: true } sky } || saddle.PlayerCharacterOf(ride.Player) != ride.Character) return;
         if (host.Wins(ride.Player, Won(horse)) is not { } id) return;
         (horse.Kept, sky.IsKept) = (id, true);
         if (!herd.Freed) host.Book?.Lose(herd.Plan, horse.Deal);
@@ -114,13 +114,14 @@ internal sealed partial class WildHerds
     }
 
     /// <summary>Theirs, but they got off it in the air, or were lost there: its body goes, as that of any other of theirs does, and it comes to them once they stand somewhere.</summary>
-    private async Task ComesLater(LiveHerd herd, HerdHorse horse, EntityId player)
+    private async Task ComesLater(LiveHerd herd, HerdHorse horse, EntityId player, uint winner, CharacterKey character)
     {
         var won = Won(horse) with { IsAloft = true };
         host.Info($"The {horse.Mount.Key} {horse.Body} of {player} was left in the air: it is out of the world and comes to them once they stand.");
         // Whatever goes wrong with that: it is theirs, and comes to them.
         Goes(herd, horse);
-        var taken = await host.Take(player, won);
-        if (!taken.Reply.Ok) host.Info($"It doesn't come to {player} by itself ({taken.Reply.Key}).");
+        if (Winner(player, winner, character) is not { } who) return;
+        var taken = await host.Take(who.Entity, won);
+        if (!taken.Reply.Ok) host.Info($"It doesn't come to {who.Entity} by itself ({taken.Reply.Key}).");
     }
 }

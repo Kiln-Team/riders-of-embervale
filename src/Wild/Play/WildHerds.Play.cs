@@ -121,7 +121,10 @@ internal sealed partial class WildHerds
     }
 
     /// <summary>Everybody as they are in this step: a game needs more than the herds' few looks a second. Who sits on a mount isn't on foot.</summary>
-    private IReadOnlyList<WildVisitor> Now() => _now ??= [.. host.Visitors().Select(v => v.Away || !Sits(v.Entity) ? v : v with { Away = true })];
+    private IReadOnlyList<WildVisitor> Now() => _now ??= Active(host.Visitors());
+
+    private IReadOnlyList<WildVisitor> Active(IReadOnlyList<WildVisitor> visitors) =>
+        [.. visitors.Select(v => v.Away || !Sits(v.Entity) ? v : v with { Away = true })];
 
     // Kiln settles the hits together after this step. Two animals see the same health, so the second must leave room for the first one's blow too.
     private readonly Dictionary<EntityId, decimal> _blows = [];
@@ -240,7 +243,7 @@ internal sealed partial class WildHerds
     {
         if (horse.Busy || !horse.Bond.Begin(who.Id)) return false;
         horse.WonBy = who.Id;
-        _ = Takes(horse, who.Entity);
+        _ = Takes(horse, who.Entity, who.Id, saddle.PlayerCharacterOf(who.Entity) ?? CharacterKey.None);
         return true;
     }
 

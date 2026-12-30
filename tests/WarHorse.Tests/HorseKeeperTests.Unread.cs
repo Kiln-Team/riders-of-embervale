@@ -307,4 +307,71 @@ public sealed partial class HorseKeeperTests
         Assert.Same(whole, notes.Of(Ada));
         Assert.Single(warnings);
     }
+
+    /// <summary>An extreme saved fall date does not throw when opening the stable or cost the player their horses.</summary>
+    [Fact]
+    public void AnExtremeFallDateStillOpensTheStableAndKeepsEveryHorse()
+    {
+        var (note, stable) = ASaveWith("\"HealthMax\":500,\"HomeSince\":null,\"FellAt\":null", "\"HealthMax\":500,\"HomeSince\":null,\"FellAt\":\"9999-12-31T23:59:59Z\"");
+        Load(note, stable);
+        try
+        {
+            Stable.Open(_keeper);
+            var horses = _kiln.As(_mod, () => Stable.HorsesOf(_ada.Entity.Id));
+            Assert.Equal(["bay", "black"], horses.Select(h => h.Livery));
+            Assert.Equal((HorseWhereabouts.Downed, TimeSpan.Zero), (horses[1].Where, horses[1].RestsFor));
+
+            var view = HorseView.Of(horses, _ada.Entity.Id, _world.Rules, []);
+            var page = WindowModel.Of(true, view, 0);
+            Assert.Equal((WindowPage.Stable, 2), (page.Page, view.Horses.Count));
+            var damaged = WindowModel.Of(true, view, 0, horses[1].Id);
+            Assert.Equal(("window/rested-other-note", true), (damaged.NoteKey, damaged.CanCall));
+        }
+        finally { Stable.Reset(); }
+
+        // Both the healthy chosen mount and the damaged entry remain usable.
+        Assert.Equal("horse/coming", Call().Key);
+        Assert.Equal("horse/rested", Call("black").Key);
+        Assert.Null(_world.RecordOf(Ada).FellAt);
+
+        // Extreme dates on the chosen mount (both bounds) also leave StateOf and HorsesOf working.
+        Assert.Equal("horse/goes-home", Ask(_keeper.SendHome).Key);
+        _world.RecordOf(Ada).FellAt = DateTime.MaxValue;
+        Assert.Equal((HorseWhereabouts.Downed, TimeSpan.Zero), (State.Where, State.RestsFor));
+        _world.RecordOf(Ada).FellAt = DateTime.MinValue;
+        Assert.Equal((HorseWhereabouts.Downed, TimeSpan.Zero), (State.Where, State.RestsFor));
+    }
+
+    /// <summary>Rest and call cooldowns also stay safe when the clock itself stands at the end of DateTime, or steps backwards.</summary>
+    [Fact]
+    public void CooldownsAndRestAtExtremeDatesDoNotOverflow()
+    {
+        _world.UtcNow = new(9999, 12, 31, 23, 59, 59, DateTimeKind.Utc);
+        Assert.Equal("horse/first", Ask(_keeper.Call).Key);
+        Assert.Equal(TimeSpan.FromSeconds(3), State.CallReadyIn);
+        Assert.Equal("horse/call-wait", Ask(_keeper.Call).Key);
+
+        // Failed unasked fetch at the end of DateTime does not overflow _notBefore.
+        Assert.Equal("horse/stays", Ask(_keeper.Stay).Key);
+        PlaceBody(300);
+        var search = new TaskCompletionSource<bool>();
+        _world.Searches.Enqueue(search.Task);
+        var sent = _kiln.As(_mod, () => _keeper.Send(_keeper.Bodies.Single(), PetOrder.Follow));
+        _kiln.StepUntil(() => _world.Expected.Count == 2, maxSteps: 100);
+        _world.Roof = true;
+        search.SetResult(true);
+        _kiln.StepUntil(() => sent.IsCompleted, maxSteps: 100);
+        Assert.False(sent.Result);
+        _world.Roof = false;
+        Assert.False(Sent(PetOrder.Follow));
+        Assert.Equal(2, _world.Expected.Count);
+
+        _kiln.Pets.Down(TheHorse().Id);
+        _kiln.Step(5);
+        Assert.Equal(TimeSpan.FromMinutes(5), State.RestsFor);
+
+        // A clock stepping backwards neither overflows nor locks the player out.
+        _world.UtcNow -= TimeSpan.FromHours(1);
+        Assert.Equal((TimeSpan.Zero, TimeSpan.Zero), (State.CallReadyIn, State.RestsFor));
+    }
 }

@@ -23,8 +23,7 @@ internal sealed partial class Prowler
     /// <summary>Which way the line lies, once somebody has come near on that day.</summary>
     internal HunterWay? Way;
     internal double Looks;
-    internal readonly Dictionary<int, IDisposable> Shown = [];
-    internal readonly HashSet<uint> Saw = [];
+    internal readonly Dictionary<int, (IDisposable Print, HashSet<uint> Saw)> Shown = [];
     /// <summary>Taken up as soon as the new ones lie over them.</summary>
     internal readonly List<IDisposable> Old = [];
     /// <summary>The log has what became of the line; and that somebody sees it.</summary>
@@ -34,7 +33,7 @@ internal sealed partial class Prowler
     internal void Wipes()
     {
         Lifts();
-        foreach (var print in Shown.Values) SaddleCoordinator.Quietly(print.Dispose);
+        foreach (var (print, _) in Shown.Values) SaddleCoordinator.Quietly(print.Dispose);
         Shown.Clear();
     }
 
@@ -174,49 +173,47 @@ internal sealed partial class WildHerds
         }
         // One line for each line of tracks, and one more when somebody comes near enough to see them: "there are no tracks" can be looked up.
         if (!tells && !(hunt.Told && !hunt.Showed && hunt.Shown.Count > 0)) return;
-        var seen = hunt.Shown.Count == 0 ? "nobody is near enough to see them" : $"{hunt.Shown.Count} show to {hunt.Saw.Count} player(s), the nearest {Nearest(hunt).ToString("0", CultureInfo.InvariantCulture)} m off";
+        var seen = hunt.Shown.Count == 0 ? "nobody is near enough to see them" : $"{hunt.Shown.Count} show to {hunt.Shown.Values.SelectMany(shown => shown.Saw).Distinct().Count()} player(s), the nearest {Nearest(hunt).ToString("0", CultureInfo.InvariantCulture)} m off";
         host.Info(tells ? $"Tracks of a wild {herd.Life.Map}{(herd.Visits ? ", asked for by a player" : "")}: {hunt.Says()}{(hunt.Way is { } way ? $"; {way.Says}" : "")}; {seen}." : $"Tracks of a wild {herd.Life.Map}: {seen}.");
         (hunt.Told, hunt.Showed) = (true, hunt.Shown.Count > 0);
     }
 
     /// <summary>Metres from a stride that shows to the nearest player.</summary>
-    private double Nearest(Prowler hunt) => hunt.Shown.Keys.Min(index => Now().Min(who => Flat.Of(who.At).To(Flat.Of(hunt.Ground[index]!.Value.At))));
+    private double Nearest(Prowler hunt) => hunt.Shown.Keys.Min(index => Now().Min(who => who.At.DistanceTo(hunt.Ground[index]!.Value.At)));
 
     /// <summary>The strides somebody can see show, the nearest first. They are taken up when nobody is near.</summary>
     private void Shows(Prowler hunt, string effect, string? cold, double within)
     {
         hunt.Lifts();
-        List<(int Index, double Far)> near = [];
-        HashSet<uint> sees = [];
+        var visitors = Now();
+        List<(int Index, double Far, HashSet<uint> Sees)> near = [];
         for (var i = 0; i < hunt.Ground.Count; i++)
         {
             if (hunt.Ground[i] is not { } stride) continue;
             var least = double.MaxValue;
-            foreach (var who in Now())
+            HashSet<uint>? sees = null;
+            foreach (var who in visitors)
             {
-                var far = Flat.Of(who.At).To(Flat.Of(stride.At));
-                if (far <= within) sees.Add(who.Id);
+                var far = who.At.DistanceTo(stride.At);
+                if (far <= within) (sees ??= []).Add(who.Id);
                 least = Math.Min(least, far);
             }
-            if (least <= within) near.Add((i, least));
+            if (sees is not null) near.Add((i, least, sees));
         }
-        // An effect reaches only who is near when it begins: for one who comes new they all begin again. The old ones go only after that, or the line would blink for whoever is there already.
-        if (!sees.IsSubsetOf(hunt.Saw))
+        var show = near.OrderBy(n => n.Far).Take(ShownMost).ToDictionary(n => n.Index, n => n.Sees);
+        foreach (var index in hunt.Shown.Keys.Where(k => !show.ContainsKey(k)).ToArray())
         {
-            hunt.Old.AddRange(hunt.Shown.Values);
-            hunt.Shown.Clear();
-        }
-        hunt.Saw.Clear();
-        hunt.Saw.UnionWith(sees);
-        var show = near.OrderBy(n => n.Far).Take(ShownMost).Select(n => n.Index).ToHashSet();
-        foreach (var index in hunt.Shown.Keys.Where(k => !show.Contains(k)).ToArray())
-        {
-            SaddleCoordinator.Quietly(hunt.Shown[index].Dispose);
+            SaddleCoordinator.Quietly(hunt.Shown[index].Print.Dispose);
             hunt.Shown.Remove(index);
         }
-        foreach (var index in show)
+        // An effect reaches only who is near it when it begins: for one who comes new to a stride, that stride begins again. The old one goes only after that, or the line would blink for whoever is there already.
+        foreach (var (index, sees) in show)
         {
-            if (hunt.Shown.ContainsKey(index)) continue;
+            if (hunt.Shown.TryGetValue(index, out var shown) && sees.IsSubsetOf(shown.Saw))
+            {
+                shown.Saw.IntersectWith(sees);
+                continue;
+            }
             var (at, turn, numbers) = hunt.Ground[index]!.Value;
             if (host.Lays(effect, at, turn, within, numbers) is not { } print)
             {
@@ -224,8 +221,9 @@ internal sealed partial class WildHerds
                 _saidNoPrints = true;
                 return;
             }
-            hunt.Shown[index] = print;
-            if (cold is not null && (index < Newest || index % ColdEvery == 0) && host.Lays(cold, at, turn, within, numbers) is { } over) hunt.Shown[index] = new Both(print, over);
+            if (shown.Print is not null) hunt.Old.Add(shown.Print);
+            hunt.Shown[index] = (print, sees);
+            if (cold is not null && (index < Newest || index % ColdEvery == 0) && host.Lays(cold, at, turn, within, numbers) is { } over) hunt.Shown[index] = (new Both(print, over), sees);
         }
     }
 

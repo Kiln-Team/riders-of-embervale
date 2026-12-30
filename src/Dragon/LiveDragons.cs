@@ -346,6 +346,7 @@ internal sealed class LiveDragons(LiveWorld world, Logger log, HorseShow? show =
             all.Add(new(player, character.Text, Off(from, at))
             {
                 Looks = looks,
+                Yaw = (float)body.YawDegrees,
                 Level = now?.Level ?? 0,
                 Health = world.TryGetHealth(player, out var health) ? Math.Clamp(health.Fraction, 0, 1) : 0,
                 // Whoever has just come into the world or back to life doesn't stand in it yet.
@@ -755,14 +756,14 @@ internal sealed class LiveDragons(LiveWorld world, Logger log, HorseShow? show =
                 return true;
             }
             // Somebody else has the right to steer it since the last order, a rider or we again after one: the flight goes on in the air, but it belongs to nobody until it is taken over.
-            var nobodys = mine.Flew && mine.Flight is { Phase: FlightPhase.Airborne, Result: FlightResult.NotStarted };
+            var nobodys = mine.Flew && mine.Flight is { Phase: FlightPhase.Airborne or FlightPhase.Suspended, Result: FlightResult.NotStarted };
             if (!mine.Flew || nobodys || mine.Flight.Phase == FlightPhase.Grounded)
             {
                 // What is beaten stays where it touched the ground.
                 if (mine.Beaten && !order.Rests) return true;
                 // It has touched the ground on its way down: the next order that leads up takes it off again.
                 if (mine.Flew && !nobodys && order.Velocity.Y <= 0) return true;
-                if (mine.Flight.TakeOff != FlightResult.Accepted && mine.Flight.Phase != FlightPhase.Airborne) return false;
+                if (mine.Flight.TakeOff != FlightResult.Accepted && mine.Flight.Phase is not (FlightPhase.Airborne or FlightPhase.Suspended)) return false;
                 var up = CreatureControl.TakeOff(now, new FlightTakeOff { Style = TakeOffStyle.Running, Body = new FlightBody(new Vector3(0, 5.6f, -3) * (DragonNumbers.MadeAt * mine.Size), new Vector3(0, 6, 5) * (DragonNumbers.MadeAt * mine.Size), 1.4f * DragonNumbers.MadeAt * mine.Size) });
                 if (up.Result != FlightResult.Accepted) return false;
                 mine.Flew = true;

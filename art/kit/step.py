@@ -20,10 +20,11 @@ class Foot:
     A hoof: load: pastern angle at full load, land: as it lands; fold: knee bend against elbow bend at (0.2, 0.5, 0.8) of the swing; curl: fetlock fold; tuck: hoof fold.
     strays: [(aside, ahead, higher), ...] metres, stride after stride: no foot comes down where it did the time before (gait.py, `strays`; not a hoof's).
     Any other leg: give: how much more each inner joint bends in the middle of the stance; fold: the same in the swing, one number or three for each joint, at (0.2, 0.5, 0.8); curl: how far the
-    foot hangs down behind in the swing, tuck: and how far its toes are up as it lands."""
+    foot hangs down behind in the swing, tuck: and how far its toes are up as it lands; folds_in: seconds in which a leg with a limit for its elbow folds as it leaves (the kit on the
+    branch kit-fox-gait, where the fox's clips are made, knows it; here it is only read)."""
 
     def __init__(self, on, duty, lead=0.0, load=46, land=26, roll=48, H=(0.42, 0.46, 0.38), fold=(1.9, 1.7, 0.8), curl=62, tuck=14, dx=0.0, swing_dx=0.0,
-                 back=0.10, over=0.06, blade=(9.0, -9.0), mid=0.5, reach_at=0.86, back_at=0.13, strength=1.0, hike=0.0, droop=0.0, off=0.80, rise=1.3, level=(), give=(), even=False, strays=()):
+                 back=0.10, over=0.06, blade=(9.0, -9.0), mid=0.5, reach_at=0.86, back_at=0.13, strength=1.0, hike=0.0, droop=0.0, off=0.80, rise=1.3, level=(), give=(), even=False, strays=(), folds_in=None):
         self.__dict__.update(locals())
         del self.__dict__["self"]
 

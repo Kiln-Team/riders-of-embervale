@@ -1,7 +1,14 @@
 {
   "comment": "The code's half of mounts/turtle.json; the makers' half is turtle.json beside it, and art/kit/game.py joins the two.",
   "order": 6,
+  "feet": {
+    "off": ["fall", "dead", "jump", "jump_air", "leap", "leap_air", "swim", "swim_fast", "tread", "shell", "shell_hit", "shell_in", "shell_out", "shell_water", "shell_water_hit", "shell_water_in", "shell_water_out", "doze", "doze_eat", "doze_peek", "trust", "wake", "bed_down", "bed_rest", "bed_drop", "bed_sleep", "bed_wake", "bed_up", "bed_up_quick", "drink_in", "drink", "drink_out", "drink_low_in", "drink_low", "drink_low_out", "eat_trough_in", "eat_trough", "eat_trough_out"],
+    "settings": {"computeSettings": {"blendInTime": 0.0, "blendOutTime": 0.0, "blendPlaneVelocity": 0.45, "reachTolerance": 0.01, "angleValidityThreshold": 45.0, "heightDifferenceSettings": {"maxFootHeightDifferenceAllowedStand": 0.7, "maxFootHeightDifferenceAllowedCrouch": 0.7}}, "raycastSettings": {"updateRate": 1, "startOffset": 0.65, "distanceThreshold": 0.01}}
+  },
   "handling": {
+    "momentum": {"first": 0.68, "drive": 0.3, "build": 14, "ease_in": 3.4, "outward": 0},
+    "run_out": 1.55,
+    "run_out_per_speed": 0.42,
     "water": {
       "brakes": [
         0.7,
@@ -29,6 +36,10 @@
       "wake": {"half": 0.95, "chest": 1.2, "rump": 2, "push": 0.6}
     },
     "breathes_at": 2.0,
+    "footing": {"shares": [0.8, 0.5], "footprint": [1.15, 0.74, -0.96, 0.82], "rise_rate": 7.5, "tilt_rate": 4.5, "roll_rate": 3.5, "max_pitch_rate": 32, "max_pitch_accel": 150, "max_roll_rate": 10, "max_roll_accel": 50, "crest_float": 0.06, "look_ahead": 0.75},
+    "hills": {"up_30_loss": 0.3, "up_max_loss": 0.48, "up_push_loss": 0.35, "uphill_breath": 0.4, "down_gain": 0.14, "boost_build": 1.5, "boost_fade": 2.8, "brace_from": 30, "brace_loss": 0.35},
+    "ground": {"snow": 0.8, "mud": 1.0, "shroud_mud": 0.9, "in": 0.45, "out": 0.6},
+    "path": {"hop_max": 0.9},
     "sinks_for": 12
   },
   "mounting": {"reach": 4.75, "longest_walk": 6.1},

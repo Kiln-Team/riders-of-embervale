@@ -426,6 +426,108 @@ public sealed class KitRulesTests
         Assert.Equal(RideTips.Rides, record.RidesWithTips);
     }
 
+    [Theory]
+    [InlineData("en")]
+    [InlineData("de")]
+    [InlineData("fr")]
+    public void TheRidingGuideMatchesEachMountsCapabilities(string language)
+    {
+        string Text(string key, object[] args) => Texts.Get(language, key, args);
+        object[] Known() => RideKeyNames.Compose("Shift", "Space", "Ctrl", "C", k => Texts.Get(language, k), (k, a) => Texts.Get(language, k, a));
+        object[] Unknown() => RideKeyNames.Compose(null, null, null, null, k => Texts.Get(language, k), (k, a) => Texts.Get(language, k, a));
+        var files = Mounts.Files();
+        Mount Custom(string baseKey, string over) =>
+            Mount.Read("custom", k => k == "custom" ? $$"""{"format": 1, "key": "custom", "like": "{{baseKey}}", {{over}}}""" : files.GetValueOrDefault(k));
+
+        foreach (var args in new[] { Known(), Unknown() })
+        {
+            var gallop = Texts.Get(language, "ride/tip-gallop", args[0]);
+            var swimFast = Texts.Get(language, "ride/tip-swim-fast", args[0]);
+            var jump = Texts.Get(language, "ride/tip-jump", args[1]);
+            var rear = Texts.Get(language, "ride/tip-rear", args[2]);
+            var kick = Texts.Get(language, "ride/tip-kick", args[3]);
+            var off = Texts.Get(language, "ride/tip-off", args[4]);
+            var move = Texts.Get(language, "window/ride-move");
+
+            foreach (var key in new[] { "horse", "pegasus" })
+            {
+                var mount = Mounts.Find(key)!;
+                Assert.Equal(Texts.Get(language, "window/ride-help", args), RideKeyNames.Format(mount, args, forWindow: true, Text));
+                Assert.Equal(Texts.Get(language, "ride/tips", args), RideKeyNames.Format(mount, args, forWindow: false, Text));
+            }
+
+            foreach (var key in new[] { "fox", "leopard", "croc", "scorpion" })
+            {
+                var mount = Mounts.Find(key)!;
+                var card = RideKeyNames.Format(mount, args, forWindow: true, Text);
+                var tips = RideKeyNames.Format(mount, args, forWindow: false, Text);
+                Assert.Equal($"{move} {gallop} · {jump} · {off}", card);
+                Assert.Equal($"{gallop}  ·  {jump}  ·  {off}", tips);
+                Assert.DoesNotContain(rear, card);
+                Assert.DoesNotContain(kick, card);
+                Assert.DoesNotContain((string)args[2], card);
+                Assert.DoesNotContain(rear, tips);
+                Assert.DoesNotContain(kick, tips);
+                Assert.DoesNotContain((string)args[2], tips);
+            }
+
+            var turtle = Mounts.Find("turtle")!;
+            Assert.Equal($"{move} {swimFast} · {jump} · {off}", RideKeyNames.Format(turtle, args, forWindow: true, Text));
+            Assert.Equal($"{swimFast}  ·  {jump}  ·  {off}", RideKeyNames.Format(turtle, args, forWindow: false, Text));
+            Assert.DoesNotContain(gallop, RideKeyNames.Format(turtle, args, forWindow: false, Text));
+
+            var frontOnly = Custom("horse", """ "fights": {"behind": false} """);
+            Assert.Equal($"{move} {gallop} · {jump} · {rear} · {off}", RideKeyNames.Format(frontOnly, args, forWindow: true, Text));
+            Assert.Equal($"{gallop}  ·  {jump}  ·  {rear}  ·  {off}", RideKeyNames.Format(frontOnly, args, forWindow: false, Text));
+
+            var behindOnly = Custom("horse", """ "fights": {"front": false} """);
+            Assert.Equal($"{move} {gallop} · {jump} · {kick} · {off}", RideKeyNames.Format(behindOnly, args, forWindow: true, Text));
+            Assert.Equal($"{gallop}  ·  {jump}  ·  {kick}  ·  {off}", RideKeyNames.Format(behindOnly, args, forWindow: false, Text));
+
+            var walkerOnly = Custom("turtle", """ "parts": {"swims": false} """);
+            Assert.Equal($"{move} {jump} · {off}", RideKeyNames.Format(walkerOnly, args, forWindow: true, Text));
+            Assert.Equal($"{jump}  ·  {off}", RideKeyNames.Format(walkerOnly, args, forWindow: false, Text));
+        }
+    }
+
+    [Fact]
+    public void RideTipsMessageCarriesTheMountAndSurvivesV23Frames()
+    {
+        var fox = Mounts.Find("fox")!;
+        var horse = Mounts.Find("horse")!;
+        var turtle = Mounts.Find("turtle")!;
+        EntityId foxId = new(11), horseId = new(12), turtleId = new(13), unknownId = new(14);
+        var tips = new RideTips(null!, null!, id => id == foxId ? fox : id == horseId ? horse : id == turtleId ? turtle : null);
+        var record = new RideRecord();
+
+        Assert.Equal(new RideTipsMessage(true, "fox"), tips.OnMountedMessage(record, foxId));
+        Assert.Equal(new RideTipsMessage(true, "horse"), tips.OnMountedMessage(record, horseId));
+        Assert.Equal(new RideTipsMessage(true, "turtle"), tips.OnMountedMessage(record, turtleId));
+        Assert.Null(tips.OnMountedMessage(record, foxId));
+        Assert.Equal(new RideTipsMessage(true, ""), tips.OnMountedMessage(new RideRecord(), unknownId));
+
+        // Mount key round-trips; empty mount stays one byte like v23.
+        Assert.Equal(new RideTipsMessage(true, "fox"), RoundTrip(new RideTipsMessage(true, "fox"), RideTipsMessage.Decode));
+        Assert.Equal(new RideTipsMessage(false, ""), RoundTrip(new RideTipsMessage(false), RideTipsMessage.Decode));
+        var plain = new NetWriter();
+        new RideTipsMessage(true).Encode(plain);
+        Assert.Equal(1, plain.Length);
+
+        // Old v23 frames, including up to three zero bytes of game padding, decode cleanly.
+        for (var pad = 0; pad <= 3; pad++)
+        {
+            var raw = new byte[1 + pad];
+            raw[0] = 1;
+            var reader = new NetReader(raw);
+            Assert.Equal(new RideTipsMessage(true, ""), RideTipsMessage.Decode(ref reader));
+        }
+
+        // Named mount wins over a stale HUD mount; an empty v23 message falls back to the HUD mount, then default.
+        Assert.Same(fox, KitClient.TipsMount(KitClient.MountFrom(new RideTipsMessage(true, "fox")), horse));
+        Assert.Same(fox, KitClient.TipsMount(KitClient.MountFrom(new RideTipsMessage(true)), fox));
+        Assert.Same(Mounts.Default, KitClient.TipsMount(KitClient.MountFrom(new RideTipsMessage(true)), null));
+    }
+
     private delegate T Decoder<out T>(ref NetReader reader);
 
     private static T RoundTrip<T>(T message, Decoder<T> decode) where T : INetMessage<T>
@@ -523,5 +625,39 @@ public sealed class KitRulesTests
         Assert.Equal(default, await KitServer.Ask(player, new HorseRequest(KitAsk.Look)));
         Assert.Equal(default, await KitServer.Ask(player, new HorseRequest(KitAsk.Livery, "purple")));
         Assert.Equal(default, await KitServer.Ask(player, new HorseRequest((KitAsk)200)));
+    }
+
+    [Fact]
+    public void ASecondCallInTheSameStepGetsOneBusyAnswerWhileTheFirstIsWaiting()
+    {
+        var pace = new AskPace();
+        EntityId ada = new(1);
+        var first = pace.BeginCall(ada, 1000, out _);
+        Assert.NotNull(first);
+        Assert.Null(pace.BeginCall(ada, 1000, out var busy));
+        Assert.True(busy);
+        Assert.Null(pace.BeginCall(ada, 1000, out busy));
+        Assert.False(busy);
+        Assert.Null(pace.BeginCall(ada, 1300, out busy));
+        Assert.True(busy);
+        Assert.True(pace.FinishCall(ada, first));
+        Assert.NotNull(pace.BeginCall(ada, 1600, out _));
+    }
+
+    [Theory]
+    [InlineData(true)]
+    [InlineData(false)]
+    public void AReplyCannotCloseAnotherPlayersWindowAfterReusingTheSlot(bool stopped)
+    {
+        var pace = new AskPace();
+        EntityId slot = new(1);
+        var old = pace.BeginCall(slot, 1000, out _);
+        Assert.NotNull(old);
+        if (stopped) pace.Clear();
+        else pace.Forget(slot);
+        var next = pace.BeginCall(slot, 1001, out _);
+        Assert.NotNull(next);
+        Assert.False(pace.FinishCall(slot, old));
+        Assert.True(pace.FinishCall(slot, next));
     }
 }

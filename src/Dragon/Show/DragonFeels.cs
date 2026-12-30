@@ -414,7 +414,7 @@ internal sealed class DragonFeels(IFeltScreen screen)
         var name = look.Look == DragonKinds.Steps && _rages.ContainsKey(word.Body) ? DragonKinds.StepsRage : look.Look;
         if (name == DragonKinds.Burns && time < DragonFeel.ShortFire) (name, size) = (DragonKinds.RockBurns, size * (float)DragonFeel.AsLarge);
         var (share, lasts) = (look.Share * (word.Less ? look.Less : 1), DragonFeel.Lasts(name, time));
-        var shown = name == DragonKinds.Burns && word is { What: DragonDoes.Erupts, Ground.Count: > 0 } ? screen.Lies(name, at, size, (float)time, word.Ground, lasts, share)
+        var shown = name is DragonKinds.Burns or DragonKinds.RockBurns && word is { What: DragonDoes.Erupts, Ground.Count: > 0 } ? screen.Lies(name, at, size, (float)time, word.Ground, lasts, share)
             : share < 1 ? screen.Show(name, at, turn, size, (float)time, round, lasts, share) : screen.Show(name, at, turn, size, (float)time, round, lasts);
         if (name == DragonKinds.MeteorStrikes && !screen.Flashes) screen.Shines(shown, Softer);
         if (name is DragonKinds.Burns or DragonKinds.RockBurns)

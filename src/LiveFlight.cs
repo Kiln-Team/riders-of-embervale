@@ -45,7 +45,7 @@ internal sealed class LiveFlight(HorseShow show, HorseTurns turns, Logger log) :
         {
             FlightPhase.Grounded or FlightPhase.TimedOut => AirPlace.Ground,
             FlightPhase.TakingOff => AirPlace.TakesOff,
-            FlightPhase.Airborne => AirPlace.Air,
+            FlightPhase.Airborne or FlightPhase.Suspended => AirPlace.Air,
             FlightPhase.Landing => AirPlace.Lands,
             FlightPhase.Falling => AirPlace.Falls,
             _ => AirPlace.Lost,
@@ -185,7 +185,7 @@ internal sealed class LiveFlight(HorseShow show, HorseTurns turns, Logger log) :
 
     /// <summary>Whether a ride's body is off the ground on a flight.</summary>
     internal static bool IsUp(RideSessionId ride) =>
-        RideSeats.ReadFlight(ride) is { Step: not 0, Phase: FlightPhase.TakingOff or FlightPhase.Airborne or FlightPhase.Landing or FlightPhase.Falling };
+        RideSeats.ReadFlight(ride) is { Step: not 0, Phase: FlightPhase.TakingOff or FlightPhase.Airborne or FlightPhase.Landing or FlightPhase.Falling or FlightPhase.Suspended };
 
     public void Show(EntityId horse, in AirPicture picture)
     {

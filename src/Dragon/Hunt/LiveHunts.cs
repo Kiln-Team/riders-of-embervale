@@ -107,9 +107,9 @@ internal sealed class LiveHunts(LiveWorld world, LiveDragons sky, WildDragons dr
 
     public IHuntScene Build(HuntTrap trap, EntityId by) => SceneAt(NewTrap(trap, by, _cut.Enqueue), trap, by);
     /// <summary>The pieces of a trap, not yet there.</summary>
-    internal TrapInTheWorld NewTrap(HuntTrap trap, EntityId by, Action<EntityId> cut)
+    internal TrapInTheWorld NewTrap(HuntTrap trap, EntityId by, Action<EntityId> cut, bool fallen = false)
     {
-        TrapInTheWorld made = new(_parts, trap, by, Ground, cut);
+        TrapInTheWorld made = new(_parts, trap, by, Ground, cut, fallen);
         made.Harpoons = new(world, _parts, trap, by, Ground, made.Leans);
         _stand.Add(made);
         return made;
@@ -242,6 +242,8 @@ internal sealed class LiveHunts(LiveWorld world, LiveDragons sky, WildDragons dr
         public bool Sneaks(EntityId player) => PlayerStates.Read(player) is { } now && (now.Is(PlayerStateId.InSneakMode) || now.Is(PlayerStateId.Sneaking));
         public bool? Clear(Vector3 from, Vector3 to) => all.Clear(At(from), At(to));
         public void Lands(in HuntHit hit, Action<HuntThrow> became) => all.Lands(_dragon, hit, At(hit.From), became);
+        public void Lands(in HuntHit hit, Action<HuntThrow> became, Func<Vector3, HuntThrow, float, (HuntThrow How, Vector3 Way)> flies) =>
+            all.Lands(_dragon, hit, At(hit.From), became, (at, how, looks) => flies(Off(at), how, looks));
         public bool NearBase(Vector3 at, float within) => all.Sky.FromBase(Flat.Of(At(at))) < within;
         public IReadOnlyList<HuntMount> Mounts() => all.Mounts(trap.Bait);
         public void Lands(in HuntKnock knock) => all.Lands(_dragon, knock);
@@ -292,6 +294,7 @@ internal sealed class LiveHunts(LiveWorld world, LiveDragons sky, WildDragons dr
         private IEnumerable<DragonVisitor> Around() => Players().Where(p => p.Entity == by || p.At.Length() < (_again.Contains(p.Entity) ? HuntNumbers.AgainReads : Reads));
 
         private WorldPosition At(Vector3 off) => new(trap.Bait.X + off.X, trap.Bait.Y + off.Y, trap.Bait.Z + off.Z);
+        private Vector3 Off(WorldPosition at) => new((float)(at.X - trap.Bait.X), (float)(at.Y - trap.Bait.Y), (float)(at.Z - trap.Bait.Z));
     }
 
     private LiveWorld TheWorld => world;
@@ -305,7 +308,7 @@ internal sealed class LiveHunts(LiveWorld world, LiveDragons sky, WildDragons dr
     public void SayOfRide(string line) => log.Info($"The dragon: {line}");
 
     /// <summary>What her blow does to somebody. As a hit of its kind, so that armor and shields count as against any other foe; how hard it has to be for that is worked back from the armor they wear (<see cref="HuntHarm"/>).</summary>
-    private void Lands(EntityId body, HuntHit hit, WorldPosition from, Action<HuntThrow> became)
+    private void Lands(EntityId body, HuntHit hit, WorldPosition from, Action<HuntThrow> became, Func<WorldPosition, HuntThrow, float, (HuntThrow How, Vector3 Way)>? flies = null)
     {
         _ = Strike();
 
@@ -351,11 +354,11 @@ internal sealed class LiveHunts(LiveWorld world, LiveDragons sky, WildDragons dr
                 if (seated)
                 {
                     // They held a guard up and it didn't hold. Whoever would only be knocked over stands beside their mount then.
-                    if (!HuntUnseats.After(how, landed.Blocked) || off is not null || (off = world.Herd.Saddle.ThrowsOff(hit.Who, body)) is null || !await LetsGo(hit.Who) || how == HuntThrow.Down) return;
+                    if (!HuntUnseats.After(how, landed.Blocked) || off is not null || (off = world.Herd.Saddle.ThrowsOff(hit.Who)) is null || !await LetsGo(hit.Who) || how == HuntThrow.Down) return;
                     falls = off is { Up: true };
                 }
                 // Up there nothing more has to throw them: they fall, and can open their glider.
-                did = falls ? HuntThrow.Down : (how is HuntThrow.Near or HuntThrow.Far || how == HuntThrow.Down && topples) && !Throws(hit.Who, how, HuntWay.YawOf(way)) ? HuntThrow.None : how;
+                did = falls ? HuntThrow.Down : how is HuntThrow.Near or HuntThrow.Far || how == HuntThrow.Down && topples ? Throws(hit.Who, how, way, landed.Blocked, flies) : how;
             }
             catch (Exception e) when (e is KilnUnavailableException or InvalidOperationException or ArgumentException or KeyNotFoundException or NotSupportedException) { Once("harm", $"A dragon's blow does nothing here: {e.Message}"); }
             finally { became(did); }
@@ -437,20 +440,20 @@ internal sealed class LiveHunts(LiveWorld world, LiveDragons sky, WildDragons dr
         return new(runs, Math.Max(runs + 0.5f, Is(GameAttributes.Movement_Sprint, StormPace.Player.Sprints)));
     }
 
-    /// <summary>The game's own thrown sequence: it has a half for whoever is in water, and pushes nobody there.</summary>
-    private static readonly Guid s_inWater = new("b3f3da5f-eb83-4feb-816c-ac5b7d3187fa");
-
     private static bool Wet(PlayerSnapshot now) => now.Is(PlayerStateId.FloatingOnWater) || now.Is(PlayerStateId.UnderWater);
 
-    private bool Throws(EntityId who, HuntThrow how, float flies)
+    private HuntThrow Throws(EntityId who, HuntThrow how, Vector3 way, bool blocked, Func<WorldPosition, HuntThrow, float, (HuntThrow How, Vector3 Way)>? flies)
     {
-        if (World.Transform(who) is not { } stands) return false;
-        var swims = PlayerStates.Read(who) is { } now && Wet(now);
-        var plays = swims ? s_inWater : HuntThrows.Of(how, (float)stands.YawDegrees, flies);
-        var played = Abilities.TryPlaySequence(who, plays, SequenceOptions.Default);
+        if (World.Transform(who) is not { } stands) return HuntThrow.None;
+        var now = PlayerStates.Read(who);
+        var (swims, grounded) = (now is not null && Wet(now), now is not null && now.Is(PlayerStateId.Grounded));
+        var looks = (float)stands.YawDegrees;
+        var picked = HuntThrows.Pick(how, way, looks, blocked, swims, grounded, throws => flies is not null ? flies(stands.Position, throws, looks) : (throws, way));
+        if (picked is not { } play) return blocked ? HuntThrow.Shoves : HuntThrow.None;
+        var played = Abilities.TryPlaySequence(who, play.Sequence, SequenceOptions.Default);
         if (played != SequencePlayResult.Started) Once($"throw {played}", $"Her blow throws nobody here: {played}");
-        else if (!swims && how >= HuntThrow.Near) _ = Watches(who);
-        return played == SequencePlayResult.Started;
+        else if (!swims && play.How >= HuntThrow.Near) _ = Watches(who);
+        return played == SequencePlayResult.Started ? play.How : HuntThrow.None;
     }
 
     private readonly Dictionary<EntityId, HuntAirborne> _flights = [];

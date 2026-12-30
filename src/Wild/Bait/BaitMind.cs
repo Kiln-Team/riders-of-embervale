@@ -105,9 +105,6 @@ internal sealed class BaitMind : IWildPlay
     /// <summary>So many metres from its middle they still count as beside it.</summary>
     private const double Beside = 15;
 
-    /// <summary>Who its prompt was last for, and how they stood then.</summary>
-    private WildVisitor? _offered;
-
     /// <summary>Only noted: asked in the middle of the game's work on the hit.</summary>
     public void Hurt(uint by) => (_struck, _striker) = (true, by);
 
@@ -124,15 +121,11 @@ internal sealed class BaitMind : IWildPlay
         (WildVisitor Who, double Far)? nearest = null;
         foreach (var who in players)
             if (who is { Up: true, Away: false } && may(who) && Flat.Of(_stood).To(Flat.Of(who.At)) is var far && (nearest is not { } other || far < other.Far)) nearest = (who, far);
-        if (nearest is not { } one) return null;
-        _offered = one.Who;
-        return (key, one.Who.Entity);
+        return nearest is { } one ? (key, one.Who.Entity) : null;
     }
 
     public void Accepts(WildVisitor who)
     {
-        // Where they were as their prompt was looked at: what comes with the key press is as old as the herd's last look.
-        if (_offered is { } there && there.Entity == who.Entity) who = there;
         if (who is not { Up: true, Away: false }) return;
         if (Does == Bait.Watches && MayLay(who) && _host.Feeds(who, _life.Meal) is { } meal)
         {

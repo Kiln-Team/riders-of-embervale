@@ -40,7 +40,8 @@ internal interface ITrapsHost
     bool NearBase(WorldPosition place);
     /// <param name="cut">Somebody hit the knot.</param>
     /// <param name="takes">Somebody took the prompt at the bait.</param>
-    ITrapBody Raise(HuntTrap trap, EntityId near, Action<EntityId> cut, Action<EntityId> takes);
+    /// <param name="fallen">The net has fallen already: put it on the ground, without its cores.</param>
+    ITrapBody Raise(HuntTrap trap, EntityId near, Action<EntityId> cut, Action<EntityId> takes, bool fallen);
     /// <summary>One trap is being hunted at, or somebody rides a dragon: there is only one at a time. That isn't worth a word.</summary>
     bool Busy { get; }
     /// <summary>A dragon has smelled it: the hunt begins. Not null: why none comes.</summary>
@@ -64,7 +65,7 @@ internal sealed class StandingTraps(ITrapsHost host)
         internal TrapRecord Record => record;
         internal HuntTrap Trap { get; } = record.Trap();
         internal ITrapBody? Body;
-        internal bool Stands, Offered, Fallen, Hunted;
+        internal bool Stands, Offered, Hunted;
         internal double Alone, Builds, Again;
         internal int Failed;
         /// <summary>For whom a dragon was called.</summary>
@@ -148,7 +149,7 @@ internal sealed class StandingTraps(ITrapsHost host)
         if (one.Body is null)
         {
             if (near > TrapNumbers.RaisedWithin || one.Again > 0 || nearest is not { } first) return;
-            one.Body = host.Raise(one.Trap, first.Entity, by => Cut(one, by), by => TakesDown(one, by));
+            one.Body = host.Raise(one.Trap, first.Entity, by => Cut(one, by), by => TakesDown(one, by), one.Record.Fallen);
             (one.Builds, one.Alone) = (0, 0);
         }
         if (!one.Stands)
@@ -165,7 +166,7 @@ internal sealed class StandingTraps(ITrapsHost host)
             return;
         }
         if (!one.Offered) one.Offered = one.Body.Offers(true);
-        if (one.Fallen || near > HuntNumbers.AloneWithin || nearest is not { } by) return;
+        if (one.Record.Fallen || near > HuntNumbers.AloneWithin || nearest is not { } by) return;
 
         one.Record.Smells -= seconds;
         if (one.Record.Smells > 0 || host.Busy) return;
@@ -196,14 +197,14 @@ internal sealed class StandingTraps(ITrapsHost host)
 
     private void Cut(Standing one, EntityId by)
     {
-        if (one.Fallen) return;
+        if (one.Record.Fallen) return;
         if (one.Hunted) host.KnotHit(by);
         else if (one is { Stands: true, Body: { } body })
         {
-            one.Fallen = true;
+            one.Record.Fallen = true;
             body.Falls();
         }
-        if (one.Fallen) host.Answer(by, StableReply.No("trap/fell"));
+        if (one.Record.Fallen) host.Answer(by, StableReply.No("trap/fell"));
     }
 
     private void Ends(Standing one, TrapEnd how)
@@ -218,7 +219,7 @@ internal sealed class StandingTraps(ITrapsHost host)
                 Strikes(one);
                 break;
             case TrapEnd.FellEarly:
-                one.Fallen = true;
+                one.Record.Fallen = true;
                 break;
             case TrapEnd.NoneCame:
                 one.Record.Smells = TrapNumbers.SmellsAgain;
@@ -301,7 +302,7 @@ internal sealed class StandingTraps(ITrapsHost host)
     private static void Lowers(Standing one)
     {
         var body = one.Body;
-        (one.Body, one.Stands, one.Offered, one.Fallen, one.Hunted) = (null, false, false, false, false);
+        (one.Body, one.Stands, one.Offered, one.Hunted) = (null, false, false, false);
         if (body is null) return;
         body.Offers(false);
         body.Remove();

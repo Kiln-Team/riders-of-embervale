@@ -13,8 +13,11 @@ internal sealed class OwnDragonModel
 
     internal OwnDragonView Now { get; private set; } = OwnDragonView.Nothing;
     internal double Alpha { get; private set; }
+    internal double Clock { get; private set; }
     /// <summary>The keys: only in their first flights, and there in the first moments.</summary>
     internal double Keys { get; private set; }
+    /// <summary>First-ride tips are active for this view.</summary>
+    internal bool Learns { get; private set; }
     /// <summary>1 while she breathes fire.</summary>
     internal double Glow { get; private set; }
     internal HudMeter Breath { get; } = new(flows: true);
@@ -37,9 +40,10 @@ internal sealed class OwnDragonModel
 
     internal bool Showing => Alpha > 0 || Keys > 0 || Mark > 0;
 
-    internal void Step(OwnDragonView said, double seconds)
+    internal void Step(OwnDragonView said, double seconds, bool showTips = true)
     {
         seconds = Math.Clamp(double.IsFinite(seconds) ? seconds : 0, 0, 0.25);
+        Clock += seconds;
         if (said.Shows)
         {
             var share = HorseHudMessage.Unpack(said.Stamina);
@@ -50,8 +54,9 @@ internal sealed class OwnDragonModel
         }
         // The last word stays while everything fades.
         Now = said.Shows || Alpha <= 0 ? said : Now with { Phase = OwnDragonShows.Nothing, Burns = false, Charges = false };
+        Learns = showTips && (said.Shows ? said.Learns : Alpha > 0 && Learns);
         Alpha = Toward(Alpha, said.Shows ? 1 : 0, seconds / (said.Shows ? FadeIn : FadeOut));
-        var reads = said is { Shows: true, Learns: true } && _since is >= KeysFrom and < KeysFrom + KeysFor;
+        var reads = said.Shows && Learns && _since is >= KeysFrom and < KeysFrom + KeysFor;
         Keys = Toward(Keys, reads ? 1 : 0, seconds / KeysFade);
         Glow = Toward(Glow, said is { Shows: true, Burns: true } ? 1 : 0, seconds / GlowIn);
         // The server says that it gathers, and this game counts: so the bar runs as smoothly as their picture. It stays as full as it was while it goes.
@@ -93,7 +98,7 @@ internal sealed class OwnDragonPainter(Func<string, string> text)
         FireFrom = Color.FromRgba(0xd2502a_ff), FireTo = Color.FromRgba(0xffb45a_ff), Empty = Color.FromRgba(0xe8604c_ff), Pale = Color.FromRgba(0x9a958a_ff);
 
     /// <summary>Her keys, in the order they are read in. The one that lands her has a line of its own (<see cref="Landing"/>).</summary>
-    internal IReadOnlyList<OwnKeys> Rows(Func<RideAction, string?> named, OwnDragonShows shows = OwnDragonShows.Flies, bool bite = true)
+    internal IReadOnlyList<OwnKeys> Rows(Func<RideAction, string?> named, OwnDragonShows shows = OwnDragonShows.Flies, bool bite = true, BarrelRoll roll = BarrelRoll.Both)
     {
         var (forward, back, sprint, jump, sneak) = (Key(RideAction.Forward, "key/forward"), Key(RideAction.Back, "key/back"), Key(RideAction.Sprint, "key/sprint"), Key(RideAction.Jump, "key/jump"), Key(RideAction.Sneak, "key/sneak-only"));
         OwnKey[] sides = named(RideAction.Left) is { } left && named(RideAction.Right) is { } right ? [new(left, true), new(right, true)] : [new(text("key/side"), false)];
@@ -107,10 +112,16 @@ internal sealed class OwnDragonPainter(Func<string, string> text)
                 fire,
                 new([jump], false, text("own-dragon/fly")), new([sneak], false, text("own-dragon/get-off")),
             ];
+        OwnKeys[] rollRow = roll switch
+        {
+            BarrelRoll.Both or BarrelRoll.DoubleTap => [new(sides, false, text("own-dragon/roll"))],
+            BarrelRoll.DodgeRoll => [new([Key(RideAction.Dodge, "key/dodge")], false, text("own-dragon/roll-dodge"))],
+            _ => [],
+        };
         return
         [
             new([new(text("key/look"), false)], false, text("own-dragon/steer")), new([sprint, forward], true, text("own-dragon/fast")), new([jump], false, text("own-dragon/up")), fire,
-            new([back], false, text("own-dragon/brake")), new([sprint, back], true, text("own-dragon/still")), new(sides, false, text("own-dragon/roll")), new([sneak, jump], true, text("own-dragon/off")),
+            new([back], false, text("own-dragon/brake")), new([sprint, back], true, text("own-dragon/still")), .. rollRow, new([sneak, jump], true, text("own-dragon/off")),
         ];
 
         OwnKey Key(RideAction action, string words) => named(action) is { } key ? new(key, true) : new(text(words), false);
@@ -129,7 +140,7 @@ internal sealed class OwnDragonPainter(Func<string, string> text)
         return all;
     }
 
-    internal void Breath(IWildPen pen, OwnDragonModel m)
+    internal void Breath(IWildPen pen, OwnDragonModel m, bool showNeeds = false)
     {
         pen.Alpha = m.Alpha;
         pen.Torn(new(0, 0, BreathWidth, BreathHeight));
@@ -150,6 +161,31 @@ internal sealed class OwnDragonPainter(Func<string, string> text)
             var ink = m.Now.Spent ? Empty : HorseHudColors.Mix(HorseHudColors.Mix(From, To, share), HorseHudColors.Mix(FireFrom, FireTo, share), m.Glow);
             pen.Fill(new(bar.X + full * i / steps, bar.Y, full / steps + 0.5f, bar.Height), ink);
         }
+        if (showNeeds && m.Now.NeedFlags != 0) DrawNeedBadges(pen, m.Now.NeedFlags, m.Alpha, m.Clock);
+    }
+
+    private static void DrawNeedBadges(IWildPen pen, byte flags, double alpha, double clock)
+    {
+        const float size = 24, gap = 5;
+        var x = BreathWidth + 6;
+        var y = (BreathHeight - size) / 2;
+        ReadOnlySpan<(CareNeedKind Kind, byte Warn, byte Pulse)> list =
+        [
+            (CareNeedKind.Food, HorseHudMessage.WarnFood, HorseHudMessage.PulseFood),
+            (CareNeedKind.Water, HorseHudMessage.WarnWater, HorseHudMessage.PulseWater),
+            (CareNeedKind.Rest, HorseHudMessage.WarnRest, HorseHudMessage.PulseRest),
+        ];
+        foreach (var (kind, warn, pulse) in list)
+        {
+            if ((flags & warn) == 0) continue;
+            var pulsing = (flags & pulse) != 0;
+            pen.Alpha = alpha * HorseHudPainter.PulseAlpha(pulsing, clock);
+            var tint = HorseHudPainter.NeedColor(kind, pulsing);
+            pen.Fill(new(x, y, size, size), Groove, 4);
+            pen.Picture(StablePainter.IconOf(kind, small: false), new(x + 3, y + 3, size - 6, size - 6), tint);
+            x += size + gap;
+        }
+        pen.Alpha = alpha;
     }
 
     internal const float LandingHeight = 34;
@@ -238,7 +274,7 @@ internal sealed class OwnDragonPainter(Func<string, string> text)
             pen.Fill(new(bar.X + full * i / steps, bar.Y, full / steps + 0.5f, bar.Height), HorseHudColors.Mix(HorseHudColors.Mix(Pale, HorseHudColors.Mix(FireFrom, FireTo, share), ready), Ink, 0.5 * whole));
         }
         pen.Fill(new(bar.X + bar.Width * (float)(DragonCharge.Ready / DragonCharge.Full) - 1, bar.Y - 3, 2, bar.Height + 6), Ink, 1);
-        if (!m.Now.Learns) return;
+        if (!m.Learns) return;
         pen.Alpha = m.Charge * m.Ready;
         var says = string.Format(System.Globalization.CultureInfo.CurrentCulture, text("own-dragon/both"), text("key/attack"));
         var wide = pen.WidthOf(says, size, false);
@@ -249,13 +285,13 @@ internal sealed class OwnDragonPainter(Func<string, string> text)
     private OwnDragonShows _shows = OwnDragonShows.Flies;
 
     /// <summary>Two rows in the air, one on the ground.</summary>
-    internal void Keys(IWildPen pen, OwnDragonModel m, Func<RideAction, string?> named)
+    internal void Keys(IWildPen pen, OwnDragonModel m, Func<RideAction, string?> named, BarrelRoll roll = BarrelRoll.Both)
     {
         pen.Alpha = m.Keys;
         const float wide = (KeysWidth - 68) / InARow;
         // The last word is gone while they fade: then they are those it had.
         if (m.Now.Shows) _shows = m.Now.Phase;
-        var rows = Rows(named, _shows, (m.Now.Moves & OwnMoves.Bite) != 0);
+        var rows = Rows(named, _shows, (m.Now.Moves & OwnMoves.Bite) != 0, roll);
         pen.Torn(new(0, 0, KeysWidth, KeysHeight - (1 - (rows.Count - 1) / InARow) * KeysRow));
         for (var i = 0; i < rows.Count; i++) Row(pen, rows[i], 34 + i % InARow * wide, 12 + i / InARow * KeysRow, wide - 14);
     }

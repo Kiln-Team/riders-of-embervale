@@ -15,7 +15,7 @@ internal sealed class FakeReach : IReachHost
     internal readonly Dictionary<EntityId, LitPrompt> Lit = [];
     internal readonly Dictionary<EntityId, Reached?> Given = [];
     internal readonly Dictionary<EntityId, EntityId> Others = [];
-    internal readonly HashSet<EntityId> Busy = [], Unlit = [];
+    internal readonly HashSet<EntityId> Busy = [], Unlit = [], PlaceProps = [];
     internal Func<Vector2, double> Height = _ => 0;
     /// <summary>Whether a line from the one place to the other goes through something. Null: nobody can look just now.</summary>
     internal Func<WorldPosition, WorldPosition, bool?> Wall = (_, _) => false;
@@ -38,6 +38,7 @@ internal sealed class FakeReach : IReachHost
     public (Probe Found, WorldPosition At) Ground(WorldPosition from, double down) =>
         Height(new((float)from.X, (float)from.Z)) is var y && y <= from.Y && y >= from.Y - down ? (Probe.Yes, @from with { Y = y }) : (Probe.No, default);
     public EntityId OtherThing(EntityId player) => Others.GetValueOrDefault(player);
+    public bool YieldsTo(EntityId other, EntityId animal) => PlaceProps.Contains(other);
     public void Gives(EntityId player, Reached? what) => (Given[player], Told) = (what, Told + 1);
 
     internal void Steps(int count = 1)
@@ -139,6 +140,16 @@ public sealed class PromptReachTests
             }
         Assert.InRange(farthest, 2, seat);
         Assert.True(found > 300, $"only {found} places");
+    }
+
+    /// <summary>Nobody reaches a prompt on an animal from farther above or below it than a slope allows.</summary>
+    [Theory, MemberData(nameof(Animals))]
+    public void HandReachesRejectsPlayersAboveOrBelowSlope(string animal)
+    {
+        var mount = Of(animal);
+        foreach (var key in (string[])["prompt/feed", "prompt/take-along", "prompt/get-on", "prompt/ride", "prompt/help-up"])
+            foreach (var up in (double[])[Hand.Slope + 0.1, 5, -(Hand.Slope + 0.1), -5])
+                Assert.False(Hand.Reaches(mount, key, default, 0, new(0, up, 0)), $"{animal} {key} at y={up}");
     }
 
     /// <summary>The most a prompt is taken from is within what Kiln is told, round every animal.</summary>
@@ -490,5 +501,36 @@ public sealed class PromptReachTests
             Assert.Equal(said, ReachedMessage.Decode(ref r));
             Assert.True(r.End);
         }
+    }
+
+    /// <summary>With a mount standing on its bed or stall, the mount's ride prompt comes first even when looking straight down at the bed.</summary>
+    [Fact]
+    public void AHomePlacePromptYieldsToTheMountStandingOnItAndHidesOwnerOnlyDragonNeckPromptsFromOthers()
+    {
+        EntityId bedProp = new(401), chest = new(402), neckProp = new(403);
+        _reach.Places[bedProp] = Stands(0, 0);
+        _reach.Places[chest] = Stands(0, 0);
+        _reach.PlaceProps.Add(bedProp);
+        Put(Body, Of("horse"), "prompt/ride", Stands(0, 0), reader: Ann);
+
+        // Owner standing beside the horse on its bed, looking straight down at the bed -> mount still wins!
+        _reach.Others[Ann] = bedProp;
+        Assert.Equal(Body, Has(Ann, 1.5, 0, looks: default));
+        Assert.Equal(bedProp, _reach.Given[Ann]!.Value.Over);
+
+        // Chest in the same spot does NOT unconditionally yield when looking away.
+        _reach.Others[Ann] = chest;
+        Assert.Equal(Body, Has(Ann, 1.5, 0, looks: default));
+        Assert.Equal(EntityId.None, _reach.Given[Ann]!.Value.Over);
+
+        // Non-owner standing right beside the home mount gets no ride prompt.
+        Assert.Equal(EntityId.None, Has(Ben, 1.5, 0));
+
+        // Owner-only neck prompt prop on a roost dragon: owner gets it; non-owner strips it (with Over = neckProp for client prediction).
+        _reach.Places[neckProp] = Stands(5, 0);
+        _reach.Lit[neckProp] = new(null, "prompt/get-on", Ann, 1.85);
+        Assert.Equal(neckProp, Has(Ann, 5.5, 0));
+        Assert.Equal(EntityId.None, Has(Ben, 5.5, 0));
+        Assert.Equal(neckProp, _reach.Given[Ben]!.Value.Over);
     }
 }

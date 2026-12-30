@@ -57,6 +57,7 @@ internal sealed class WildRide(ISaddleHost host, HorseBody horse, EntityId playe
     private double _asked = double.NegativeInfinity;
 
     internal EntityId Player { get; } = player;
+    internal CharacterKey Character { get; } = character;
     internal HorseBody Horse { get; } = horse;
     internal Bucking Bucking { get; } = bucking;
     internal ISaddleView? View { get; private set; }

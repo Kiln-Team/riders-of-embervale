@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: MIT
 #pragma warning disable KILNX033
 using System.Numerics;
+using System.Reflection;
 using Kiln;
 using Xunit;
 
@@ -24,6 +25,7 @@ public sealed class DiveShowTests
         internal readonly List<(double At, ScreenEffect Effect)> Lit = [];
         internal readonly List<(double At, ulong Which, bool AtOnce)> Stopped = [];
         internal readonly List<(double At, string Cue, double Loud)> Heard = [];
+        internal Action<string, double>? OnHear;
         internal readonly List<string> Said = [];
         internal readonly List<(double At, bool Film, bool Bars)> Seen = [];
         internal bool Barred;
@@ -58,7 +60,11 @@ public sealed class DiveShowTests
             return new((uint)Lit.Count);
         }
         public void Stop(ScreenHandle effect, bool atOnce) => Stopped.Add((Clock, effect.Value, atOnce));
-        public void Hear(string cue, double volume) => Heard.Add((Clock, cue, volume));
+        public void Hear(string cue, double volume)
+        {
+            Heard.Add((Clock, cue, volume));
+            OnHear?.Invoke(cue, volume);
+        }
         public void Says(string line) => Said.Add(line);
     }
 
@@ -471,5 +477,102 @@ public sealed class DiveShowTests
         Assert.False(game.Screen.Films || game.Screen.Barred);
         Assert.Contains(game.Screen.Lit, l => White(l.Effect));
         game.Runs(Films + 8).IsOver();
+    }
+
+    [Theory]
+    [InlineData(true)]
+    [InlineData(false)]
+    public void LiveDiveSoundsFollowTheServersVolume(bool ridden)
+    {
+        var before = HorseSounds.Volume;
+        List<(string Cue, float Volume, SoundScene Scene)> played = [];
+        var live = new LiveDiveScreen(null!, null!, (cue, volume, scene) => played.Add((cue, volume, scene)));
+
+        List<(string Cue, float Volume, SoundScene Scene)> Run(double away, float serverVolume)
+        {
+            played.Clear();
+            HorseSounds.Volume = () => serverVolume;
+            var game = ridden ? new Game() : Game.Whole();
+            game.Screen.Away = away;
+            game.Screen.OnHear = live.Hear;
+            if (ridden)
+            {
+                game.Show.Ridden(new(DragonDoes.Bomb, DragonPhase.Now, She, Place, Vector3.UnitX, 1, DragonNumbers.MadeAt));
+                for (var t = 0.0; t <= 4; t += game.Step)
+                {
+                    game.Screen.At(t);
+                    game.Show.Step(t, 1);
+                }
+            }
+            else game.Runs(Strikes + 6);
+            Assert.Equal([DiveSeen.Blow, DiveSeen.Front], game.Screen.Heard.Select(h => h.Cue));
+            return [.. played];
+        }
+
+        try
+        {
+            Assert.Empty(Run(20, 0f));
+            Assert.Empty(Run(20, -0.5f));
+
+            var nearFull = Run(20, 1f);
+            var farFull = Run(45, 1f);
+            var nearMid = Run(20, 0.4f);
+            var farMid = Run(45, 0.4f);
+            var farShare = (float)DiveShow.Share(45);
+
+            Assert.Equal([(DiveSeen.Blow, 1f, SoundScene.Ambience), (DiveSeen.Front, 1f, SoundScene.Ambience)], nearFull);
+            Assert.Equal(2, farFull.Count);
+            Assert.All(farFull, one => Assert.Equal((farShare, SoundScene.Ambience), (one.Volume, one.Scene)));
+            Assert.Equal([DiveSeen.Blow, DiveSeen.Front], farFull.Select(one => one.Cue));
+            Assert.Equal(2, nearMid.Count);
+            Assert.All(nearMid, one => Assert.Equal(0.4f, one.Volume, 0.001f));
+            Assert.Equal([DiveSeen.Blow, DiveSeen.Front], nearMid.Select(one => one.Cue));
+            Assert.Equal(2, farMid.Count);
+            Assert.All(farMid, one => Assert.Equal(farShare * 0.4f, one.Volume, 0.001f));
+            Assert.Equal([DiveSeen.Blow, DiveSeen.Front], farMid.Select(one => one.Cue));
+
+            played.Clear();
+            HorseSounds.Volume = () => 1.5f;
+            live.Hear(DiveSeen.Blow, 0.5);
+            live.Hear(DiveSeen.Front, double.NaN);
+            live.Hear(DiveSeen.Front, 0);
+            Assert.Single(played);
+            Assert.Equal((DiveSeen.Blow, 0.5f, SoundScene.Ambience), played[0]);
+        }
+        finally { HorseSounds.Volume = before; }
+    }
+
+    [Fact]
+    public void CinemaShotsGuidanceMatchesTheLastDiveShotTimingAndStart()
+    {
+        var game = Game.Whole().Runs(Strikes + 6);
+        var duration = game.Last - game.First;
+        var beforeStrike = Strikes - game.Last;
+        Assert.True(game.First < Strikes - RageCourse.Springs, "The last dive shot starts while the dragon is still on the ground.");
+        Assert.Equal(7.2, RageCourse.Films - RageCourse.Back, 3);
+        Assert.InRange(duration, 7.0, 7.5);
+        Assert.InRange(beforeStrike, RageCourse.Back - 0.05, RageCourse.Back + 0.05);
+        Assert.True(RageCourse.Spares > 0);
+
+        // Skip controls remain intact.
+        var skipped = Game.Whole().At(Films + 0.5, s => s.Presses++).Runs(Strikes + 6);
+        Assert.True(skipped.Last <= Films + 0.55);
+
+        var settingsText = typeof(PlayerSettings).GetProperty(nameof(PlayerSettings.DragonCinemaShots))!.GetCustomAttribute<CommentAttribute>()!.Text;
+        var readmeLine = File.ReadLines(Path.Combine(AssetAndProjectTests.RepoRoot, "README.md"))
+            .Single(l => l.StartsWith("| Dragon cinema shots |", StringComparison.Ordinal));
+        var readmeText = readmeLine.Split('|')[3].Trim();
+
+        foreach (var (where, text) in new[] { ("Settings.cs", settingsText), ("README.md", readmeText) })
+        {
+            Assert.DoesNotContain("three", text, StringComparison.OrdinalIgnoreCase);
+            Assert.Contains("seven", text, StringComparison.OrdinalIgnoreCase);
+            Assert.Contains("ground", text, StringComparison.OrdinalIgnoreCase);
+            Assert.Contains("six seconds", text, StringComparison.OrdinalIgnoreCase);
+            Assert.Contains("hurts", text, StringComparison.OrdinalIgnoreCase);
+            Assert.Contains("Jump", text, StringComparison.Ordinal);
+            Assert.Contains("Dodge", text, StringComparison.Ordinal);
+            Assert.True(text.Contains("All", StringComparison.Ordinal) && text.Contains("Few", StringComparison.Ordinal), where);
+        }
     }
 }

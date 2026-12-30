@@ -294,6 +294,73 @@ public sealed class HunterHerdTests : IDisposable
         Assert.DoesNotContain(first, Strides);
     }
 
+    /// <summary>One player holds the end of the line while another approaches from the far start and walks along it: each print is relayed again when the second player comes within range of it, without blinking for the first.</summary>
+    [Fact]
+    public void ASecondPlayerFollowingTheLineGetsTheEndWithoutTheFirstOneLeaving()
+    {
+        var (start, end) = (Line[0].At, Line[^1].At);
+        Put(end, away: true);
+        Assert.True(Until(() => _herds.Herds.Count == 1 && Herd.Hunt!.Whole && Strides.Any(p => Flat.Of(p.At).To(end) < 0.1), 10));
+        Run(1);
+        Assert.Contains(Strides, p => Flat.Of(p.At).To(end) < 0.1 && p.Reached(Ann.Value));
+
+        EntityId bob = new(17);
+        void PutBob(Flat at, double y = 0) => _wild.Players[bob] = new WildVisitor(bob, bob.Value, new(at.X, y, at.Z), Looks: new(1, 0, 0), Away: true);
+        var approach = start.Along(end.Toward(start), Life.SeenWithin - 5);
+        Assert.InRange(approach.To(start), 0, Life.SeenWithin);
+        Assert.True(approach.To(end) > Life.SeenWithin + 10);
+
+        PutBob(approach);
+        Run(1.5);
+        Assert.Contains(Strides, p => Flat.Of(p.At).To(start) < 0.1 && p.Reached(bob.Value));
+        Assert.DoesNotContain(Strides, p => Flat.Of(p.At).To(end) < 0.1 && p.Reached(bob.Value));
+
+        var (at, kept) = (approach, true);
+        Assert.True(Until(() => at.To(end) < 0.1, 30, () =>
+        {
+            var step = Math.Min(6 * Dt, at.To(end));
+            if (step > 0) at = at.Along(at.Toward(end), step);
+            PutBob(at);
+            kept &= Strides.Any(p => Flat.Of(p.At).To(end) < 0.1 && p.Reached(Ann.Value));
+        }));
+        Run(1.5);
+        Assert.True(kept, "the first player saw the end blink out");
+        var shown = Herd.Hunt!.Ground.OfType<Stride>().Where(s => s.At.DistanceTo(_wild.Players[bob].At) <= Life.SeenWithin).ToArray();
+        Assert.NotEmpty(shown);
+        Assert.All(shown, stride => Assert.Contains(Strides, p => p.At == stride.At && p.Reached(bob.Value) && p.Reached(Ann.Value)));
+        Assert.Contains(_wild.Prints, p => p.Effect == "leopard-cold" && Flat.Of(p.At).To(end) < 0.1 && p.Reached(bob.Value));
+        Assert.Equal(shown.Length, Strides.Length);
+
+        var before = Strides.Single(p => Flat.Of(p.At).To(end) < 0.1);
+        _wild.Players.Remove(bob);
+        Run(1);
+        PutBob(end);
+        Run(1.5);
+        var after = Strides.Single(p => Flat.Of(p.At).To(end) < 0.1);
+        Assert.NotSame(before, after);
+        Assert.True(after.Reached(bob.Value) && after.Reached(Ann.Value));
+    }
+
+    /// <summary>A player high above active prints (within flat range, beyond 3D relay range) still gets them once they climb down within range.</summary>
+    [Fact]
+    public void APlayerDescendingFromHighAboveGetsActivePrints()
+    {
+        var end = Line[^1].At;
+        Put(end, away: true);
+        Assert.True(Until(() => _herds.Herds.Count == 1 && Herd.Hunt!.Whole && Strides.Any(p => Flat.Of(p.At).To(end) < 0.1), 10));
+        Run(1);
+
+        EntityId bob = new(17);
+        var ledge = end.Along(0, Life.SeenWithin - 5);
+        _wild.Players[bob] = new WildVisitor(bob, bob.Value, new(ledge.X, 40, ledge.Z), Looks: new(1, 0, 0), Away: true);
+        Run(1.5);
+        Assert.DoesNotContain(Strides, p => Flat.Of(p.At).To(end) < 0.1 && p.Reached(bob.Value));
+
+        _wild.Players[bob] = new WildVisitor(bob, bob.Value, new(end.X, 0, end.Z), Looks: new(1, 0, 0), Away: true);
+        Run(1.5);
+        Assert.Contains(Strides, p => Flat.Of(p.At).To(end) < 0.1 && p.Reached(bob.Value));
+    }
+
     /// <summary>/horse herd leopard on level ground, on a hillside, under high mountains and between lakes: the line begins before whoever asked, near enough to be seen, and the answer says where.</summary>
     [Theory]
     [InlineData("level", 0), InlineData("level", 135), InlineData("slope", 0), InlineData("slope", 90), InlineData("slope", 270), InlineData("lake", 0), InlineData("cliff", 180), InlineData("late", 45), InlineData("mountain", 60), InlineData("shore", 0), InlineData("steep", 0), InlineData("steep", 90)]
@@ -770,6 +837,28 @@ public sealed class HunterHerdTests : IDisposable
         Run(3);
         Assert.Single(_herds.Herds);
         Assert.NotEmpty(_wild.Prints);
+    }
+
+    /// <summary>Two blows during one leap both count once she has landed, and send her away until tomorrow.</summary>
+    [Fact]
+    public void TwoBlowsDuringOneLeapSendHerAwayUntilTomorrow()
+    {
+        FollowsTheTracks();
+        Assert.True(Until(() => Is(Prowl.Leaps), 60));
+        _herds.MayBeHit(Cat.Body, Ann);
+        Assert.True(Until(() => Is(Prowl.Lands), 5));
+        _herds.MayBeHit(Cat.Body, Ann);
+        Assert.True(Until(() => !Is(Prowl.Leaps) && !Is(Prowl.Lands), 5));
+        Run(Dt);
+        Assert.Equal((Life.Blows, true), (Mind.Blows, Mind.GoneToday));
+        Assert.True(Mind.Does is Prowl.Startles or Prowl.Flees, $"expected Startles or Flees, got {Mind.Does}");
+        Assert.Single(_wild.Lines, "wild/gone");
+        _looks = Her.Toward(She);
+        Put(She);
+        Assert.True(Until(() => _wild.Bodies.Count == 0, 40), "she doesn't leave");
+        Run(2);
+        Assert.Empty(_herds.Herds);
+        Assert.Empty(_wild.Prints);
     }
 
     /// <summary>What goes wrong with her in the middle of the hunt takes her away, once, and her tracks with her.</summary>

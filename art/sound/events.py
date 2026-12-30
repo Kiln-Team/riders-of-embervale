@@ -232,6 +232,9 @@ def write(recipe):
             continue
         if key.startswith("harpoon_"):      # a thrower and its chain are heard by what they do (src/Dragon/Show/HarpoonsHeard.cs): a clip of theirs is only one length or one height out of many
             continue
+        if key != "dragon" and step["gltf"].endswith("-care-clips.glb"):
+            # Separate performances with their own times, outside the gait tables. Preserve their events.
+            continue
         own = animals.footfalls(key) if key in animals.HEARD else None
         winged = {n: foot[n] | {"wild wings": b} for n, b in beats.items()} if step["gltf"].endswith("/pegasus-wild-clips.glb") else {}      # the horse's clips by the same names have none
         for clip in step["clips"].values():

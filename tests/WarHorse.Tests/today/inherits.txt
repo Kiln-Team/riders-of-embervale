@@ -68,17 +68,38 @@ handling.bend_ease_in_air 0.45
 handling.breathes_at 2.25
 handling.build 70
 handling.ease_in 3.6
+handling.footing.crest_float 0.12
 handling.footing.folds 0.16
 handling.footing.legs_take 4
+handling.footing.look_ahead 0.65
+handling.footing.max_pitch_accel 220
+handling.footing.max_pitch_rate 42
+handling.footing.max_roll_accel 90
+handling.footing.max_roll_rate 16
 handling.footing.off_the_ground 0.15
+handling.footing.rise_rate 8
+handling.footing.roll_rate 4.5
 handling.footing.shares 0.8 0.25
 handling.footing.sinks 0.12
+handling.footing.stance 0.215 0.252 0.03 0.06 0.5
+handling.footing.tilt_rate 5.5
 handling.full_rein_after 0.35
 handling.hard_stop_from 5.4
+handling.hills.boost_fade 2.6
+handling.hills.brace_from 28
+handling.hills.brace_loss 0.4
+handling.hills.down_gain 0.15
+handling.hills.up_30_loss 0.48
+handling.hills.up_max_loss 0.62
+handling.hills.up_push_loss 0.45
+handling.hills.uphill_breath 0.75
 handling.hop 2.6
 handling.leap_from 3
 handling.light_rein 0.5
 handling.long_stop_from 9.75
+handling.path.cliff_drop 3.5
+handling.path.hop_max 1.35
+handling.path.max_nudge_deg 5
 handling.push 6.5
 handling.rate_ease 0.11 0.12 0.14 0.17 0.23
 handling.run_out 5
@@ -295,9 +316,82 @@ parts.herds.tamed.nervous 1 1.1 1.2 1.35 1.5
 parts.herds.tamed.offers_at 0.25 1.95 2.2
 parts.herds.tamed.offers_within 4
 parts.herds.turns 85
+parts.home.bed_back 0.5
+parts.home.clips.bed_down 5.6
+parts.home.clips.bed_drop 3.6
+parts.home.clips.bed_flat 12
+parts.home.clips.bed_flat_in 3.4
+parts.home.clips.bed_flat_out 2.8
+parts.home.clips.bed_rest 10
+parts.home.clips.bed_sleep 12
+parts.home.clips.bed_up 4
+parts.home.clips.bed_up_quick 2.45
+parts.home.clips.bed_wake 2.2
+parts.home.clips.drink 9
+parts.home.clips.drink_in 1.9
+parts.home.clips.drink_low 9
+parts.home.clips.drink_low_in 2.4
+parts.home.clips.drink_low_out 2.6
+parts.home.clips.drink_out 2.1
+parts.home.clips.eat_trough 10
+parts.home.clips.eat_trough_in 1.9
+parts.home.clips.eat_trough_out 2.1
+parts.home.clips.nap 12
+parts.home.clips.nap_in 2.6
+parts.home.clips.nap_out 2
+parts.home.drink_low_stand 1.28
+parts.home.drink_stand 1.86
+parts.home.eat_stand 1.86
+parts.home.wired bed_down bed_rest bed_drop bed_sleep bed_wake bed_flat_in bed_flat bed_flat_out bed_up bed_up_quick nap_in nap nap_out drink_in drink drink_out drink_low_in drink_low drink_low_out eat_trough_in eat_trough eat_trough_out
+parts.yard.can_greet_roost true
+parts.yard.clips.greet 4.4
+parts.yard.clips.groom 8
+parts.yard.clips.groom_in 2.2
+parts.yard.clips.groom_out 2
+parts.yard.clips.play 3.6
+parts.yard.clips.yard_shake 2.8
+parts.yard.meetings[0].ahead 4.92
+parts.yard.meetings[0].angle 180
+parts.yard.meetings[0].clip greet
+parts.yard.meetings[0].exclude_armor l3 t1 t6
+parts.yard.meetings[0].kind greet
+parts.yard.meetings[0].second_delay 0.3
+parts.yard.meetings[0].weight 1.4
+parts.yard.meetings[0].with hoof
+parts.yard.meetings[1].ahead 2.35
+parts.yard.meetings[1].angle 180
+parts.yard.meetings[1].bare_only true
+parts.yard.meetings[1].in_clip groom_in
+parts.yard.meetings[1].kind groom
+parts.yard.meetings[1].loop_clip groom
+parts.yard.meetings[1].loop_seconds 8
+parts.yard.meetings[1].out_clip groom_out
+parts.yard.meetings[1].partner_bare_only true
+parts.yard.meetings[1].second_delay 0.3
+parts.yard.meetings[1].side -0.94
+parts.yard.meetings[1].weight 1.2
+parts.yard.meetings[1].with hoof
+parts.yard.meetings[2].ahead 5.4
+parts.yard.meetings[2].angle 180
+parts.yard.meetings[2].clear_behind 2
+parts.yard.meetings[2].clip play
+parts.yard.meetings[2].kind play
+parts.yard.meetings[2].second_delay 1.3
+parts.yard.meetings[2].trot_seconds 6
+parts.yard.meetings[2].weight 1
+parts.yard.meetings[2].with hoof
+parts.yard.nest_greet_clip greet
+parts.yard.nest_greet_delay 1.2
+parts.yard.nest_greet_distances 0.6 5.9 0.8 7.66 1 9.25 1.2 10.68
+parts.yard.nest_greet_exclude_armor l3 t1 t6
+parts.yard.nest_greet_min_size 0.7
+parts.yard.tags hoof
 rider.clips 
 rider.short 
 seat.place 0 1.56 0.23
+skeleton.legs[0].kind hoof
+skeleton.rows.fore 0.78
+skeleton.rows.hind -0.6
 sounds.answers.cue whinny
 sounds.answers.seconds 3.2
 sounds.blows.cue breath-heavy

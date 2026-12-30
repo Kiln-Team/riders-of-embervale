@@ -144010,6 +144010,175 @@
     {
       "tool": "modelcook",
       "op": "model",
+      "gltf": "../models/stable/water_trough.glb",
+      "lods": [
+        "../models/stable/water_trough_lod1.glb",
+        "../models/stable/water_trough_lod2.glb",
+        "../models/stable/water_trough_lod3.glb"
+      ],
+      "pixelSizes": [
+        0,
+        0.02,
+        0.06,
+        0.18
+      ],
+      "materialMap": {
+        "water_trough": "stable.water_trough"
+      },
+      "name": "models/stable/water_trough",
+      "stem": "models_stable_water_trough",
+      "mode": "new",
+      "comment": "The Water Trough: a hollowed log in two cradles, water in it"
+    },
+    {
+      "tool": "modelcook",
+      "op": "model",
+      "gltf": "../models/stable/feed_trough.glb",
+      "lods": [
+        "../models/stable/feed_trough_lod1.glb",
+        "../models/stable/feed_trough_lod2.glb",
+        "../models/stable/feed_trough_lod3.glb"
+      ],
+      "pixelSizes": [
+        0,
+        0.02,
+        0.06,
+        0.18
+      ],
+      "materialMap": {
+        "feed_trough": "stable.feed_trough"
+      },
+      "name": "models/stable/feed_trough",
+      "stem": "models_stable_feed_trough",
+      "mode": "new",
+      "comment": "The Feed Trough, empty"
+    },
+    {
+      "tool": "modelcook",
+      "op": "model",
+      "gltf": "../models/stable/feed_trough_fill.glb",
+      "lods": [
+        "../models/stable/feed_trough_fill_lod1.glb",
+        "../models/stable/feed_trough_fill_lod2.glb",
+        "../models/stable/feed_trough_fill_lod3.glb"
+      ],
+      "pixelSizes": [
+        0,
+        0.02,
+        0.06,
+        0.18
+      ],
+      "materialMap": {
+        "feed_trough": "stable.feed_trough",
+        "straw": "stable.straw",
+        "straw_tufts": "stable.straw_tufts"
+      },
+      "name": "models/stable/feed_trough_fill",
+      "stem": "models_stable_feed_trough_fill",
+      "mode": "new",
+      "comment": "What lies in the Feed Trough: hay and grain, laid into the empty one"
+    },
+    {
+      "tool": "modelcook",
+      "op": "model",
+      "gltf": "../models/stable/stall.glb",
+      "lods": [
+        "../models/stable/stall_lod1.glb",
+        "../models/stable/stall_lod2.glb",
+        "../models/stable/stall_lod3.glb"
+      ],
+      "pixelSizes": [
+        0,
+        0.05,
+        0.12,
+        0.25
+      ],
+      "materialMap": {
+        "stall": "stable.stall",
+        "straw": "stable.straw",
+        "straw_tufts": "stable.straw_tufts"
+      },
+      "name": "models/stable/stall",
+      "stem": "models_stable_stall",
+      "mode": "new",
+      "comment": "The Stall: a shingled roof on six posts, straw in it"
+    },
+    {
+      "tool": "modelcook",
+      "op": "model",
+      "gltf": "../models/stable/dragon_roost.glb",
+      "lods": [
+        "../models/stable/dragon_roost_lod1.glb",
+        "../models/stable/dragon_roost_lod2.glb",
+        "../models/stable/dragon_roost_lod3.glb"
+      ],
+      "pixelSizes": [
+        0,
+        0.05,
+        0.12,
+        0.25
+      ],
+      "materialMap": {
+        "dragon_roost": "stable.dragon_roost",
+        "scorched": "stable.scorched",
+        "scorch_marks": "stable.scorch_marks"
+      },
+      "name": "models/stable/dragon_roost",
+      "stem": "models_stable_dragon_roost",
+      "mode": "new",
+      "comment": "The Dragon Roost: burnt stones round scorched earth, bones and embers"
+    },
+    {
+      "tool": "modelcook",
+      "op": "model",
+      "gltf": "../models/stable/straw_bed.glb",
+      "lods": [
+        "../models/stable/straw_bed_lod1.glb",
+        "../models/stable/straw_bed_lod2.glb",
+        "../models/stable/straw_bed_lod3.glb"
+      ],
+      "pixelSizes": [
+        0,
+        0.02,
+        0.06,
+        0.18
+      ],
+      "materialMap": {
+        "straw": "stable.straw",
+        "straw_tufts": "stable.straw_tufts"
+      },
+      "name": "models/stable/straw_bed",
+      "stem": "models_stable_straw_bed",
+      "mode": "new",
+      "comment": "The Straw Bed"
+    },
+    {
+      "tool": "modelcook",
+      "op": "model",
+      "gltf": "../models/stable/straw_bed_wide.glb",
+      "lods": [
+        "../models/stable/straw_bed_wide_lod1.glb",
+        "../models/stable/straw_bed_wide_lod2.glb",
+        "../models/stable/straw_bed_wide_lod3.glb"
+      ],
+      "pixelSizes": [
+        0,
+        0.02,
+        0.06,
+        0.18
+      ],
+      "materialMap": {
+        "straw": "stable.straw",
+        "straw_tufts": "stable.straw_tufts"
+      },
+      "name": "models/stable/straw_bed_wide",
+      "stem": "models_stable_straw_bed_wide",
+      "mode": "new",
+      "comment": "The Wide Straw Bed"
+    },
+    {
+      "tool": "modelcook",
+      "op": "model",
       "gltf": "../models/trap/post_a.glb",
       "lods": [
         "../models/trap/post_a_lod1.glb",
@@ -158879,6 +159048,420 @@
       }
     },
     {
+      "tool": "animcook",
+      "op": "clips",
+      "skeleton": "dragon",
+      "gltf": "../models/sized/dragon-care-clips.glb",
+      "comment": "Written by art/dragon/game.py from models/dragon-flight.json; don't edit by hand.",
+      "tolerance": {
+        "rotation": 0.0003
+      },
+      "clips": {
+        "dragon.bed_down.once": {
+          "animation": "bed_down",
+          "loop": false,
+          "events": [
+            {
+              "at": 1.98,
+              "sound": "b8164f25-ce91-593c-b38b-9dd6f716938c",
+              "slot": "Chest",
+              "volumeHint": "Pet",
+              "comment": "dragon-roost-settle"
+            },
+            {
+              "at": 3.52,
+              "sound": "9a79a585-30e4-5710-814f-2789abb630d6",
+              "slot": "FootRR",
+              "volumeHint": "Pet",
+              "comment": "dragon-roost-hand"
+            },
+            {
+              "at": 5.17,
+              "sound": "9a79a585-30e4-5710-814f-2789abb630d6",
+              "slot": "FootRL",
+              "volumeHint": "Pet",
+              "comment": "dragon-roost-hand"
+            }
+          ]
+        },
+        "dragon.bed_drop.once": {
+          "animation": "bed_drop",
+          "loop": false,
+          "events": [
+            {
+              "at": 0.68,
+              "sound": "2de78726-d791-5f7e-a6fa-f0eb297cc5f9",
+              "slot": "Generic01",
+              "volumeHint": "Pet",
+              "comment": "dragon-roost-yawn"
+            },
+            {
+              "at": 3.77,
+              "sound": "8a5ae7cf-ad2f-5653-b8e6-f9738dcbf994",
+              "slot": "Generic01",
+              "volumeHint": "Pet",
+              "comment": "dragon-roost-chin"
+            }
+          ]
+        },
+        "dragon.bed_rest": {
+          "animation": "bed_rest",
+          "loop": true,
+          "events": [
+            {
+              "at": 1.8,
+              "sound": "30b87fd8-842d-58ba-9a32-e144ba3cd986",
+              "slot": "Generic01",
+              "volumeHint": "Pet",
+              "comment": "dragon-roost-nose"
+            },
+            {
+              "at": 5.0,
+              "sound": "30b87fd8-842d-58ba-9a32-e144ba3cd986",
+              "slot": "Generic01",
+              "volumeHint": "Pet",
+              "comment": "dragon-roost-nose"
+            },
+            {
+              "at": 8.3,
+              "sound": "f323c1e9-ae7a-5a4a-a39e-83c9dad9e4a2",
+              "slot": "Generic01",
+              "volumeHint": "Pet",
+              "comment": "dragon-roost-murmur"
+            },
+            {
+              "at": 11.5,
+              "sound": "30b87fd8-842d-58ba-9a32-e144ba3cd986",
+              "slot": "Generic01",
+              "volumeHint": "Pet",
+              "comment": "dragon-roost-nose"
+            }
+          ]
+        },
+        "dragon.bed_sleep": {
+          "animation": "bed_sleep",
+          "loop": true,
+          "events": [
+            {
+              "at": 0.4,
+              "sound": "d39f39f5-1385-541d-b7f1-e91ab8d9273b",
+              "slot": "Generic01",
+              "volumeHint": "Pet",
+              "comment": "dragon-roost-in"
+            },
+            {
+              "at": 3.2,
+              "sound": "a5894740-8905-5449-8767-27796ae07063",
+              "slot": "Generic01",
+              "volumeHint": "Pet",
+              "comment": "dragon-roost-out"
+            },
+            {
+              "at": 6.4,
+              "sound": "d39f39f5-1385-541d-b7f1-e91ab8d9273b",
+              "slot": "Generic01",
+              "volumeHint": "Pet",
+              "comment": "dragon-roost-in"
+            },
+            {
+              "at": 9.2,
+              "sound": "a5894740-8905-5449-8767-27796ae07063",
+              "slot": "Generic01",
+              "volumeHint": "Pet",
+              "comment": "dragon-roost-out"
+            }
+          ]
+        },
+        "dragon.bed_up.once": {
+          "animation": "bed_up",
+          "loop": false,
+          "events": [
+            {
+              "at": 1.12,
+              "sound": "9a79a585-30e4-5710-814f-2789abb630d6",
+              "slot": "FootRR",
+              "volumeHint": "Pet",
+              "comment": "dragon-roost-hand"
+            },
+            {
+              "at": 2.27,
+              "sound": "9a79a585-30e4-5710-814f-2789abb630d6",
+              "slot": "FootRL",
+              "volumeHint": "Pet",
+              "comment": "dragon-roost-hand"
+            },
+            {
+              "at": 2.47,
+              "sound": "e87dea01-c770-5382-aa17-a25c32e30c2b",
+              "slot": "Chest",
+              "volumeHint": "Pet",
+              "comment": "dragon-roost-lift"
+            }
+          ]
+        },
+        "dragon.bed_up_quick.once": {
+          "animation": "bed_up_quick",
+          "loop": false,
+          "events": [
+            {
+              "at": 0.68,
+              "sound": "9a79a585-30e4-5710-814f-2789abb630d6",
+              "slot": "FootRR",
+              "volumeHint": "Pet",
+              "comment": "dragon-roost-hand"
+            },
+            {
+              "at": 1.4,
+              "sound": "9a79a585-30e4-5710-814f-2789abb630d6",
+              "slot": "FootRL",
+              "volumeHint": "Pet",
+              "comment": "dragon-roost-hand"
+            },
+            {
+              "at": 1.51,
+              "sound": "e87dea01-c770-5382-aa17-a25c32e30c2b",
+              "slot": "Chest",
+              "volumeHint": "Pet",
+              "comment": "dragon-roost-lift"
+            }
+          ]
+        },
+        "dragon.bed_wake.once": {
+          "animation": "bed_wake",
+          "loop": false,
+          "events": [
+            {
+              "at": 1.38,
+              "sound": "2de78726-d791-5f7e-a6fa-f0eb297cc5f9",
+              "slot": "Generic01",
+              "volumeHint": "Pet",
+              "comment": "dragon-roost-yawn"
+            }
+          ]
+        },
+        "dragon.drink": {
+          "animation": "drink",
+          "loop": true,
+          "events": [
+            {
+              "at": 0.12,
+              "sound": "494a3107-0d87-5e03-9d90-0879d6169374",
+              "slot": "Generic01",
+              "volumeHint": "Pet",
+              "comment": "dragon-roost-lap"
+            },
+            {
+              "at": 0.74,
+              "sound": "494a3107-0d87-5e03-9d90-0879d6169374",
+              "slot": "Generic01",
+              "volumeHint": "Pet",
+              "comment": "dragon-roost-lap"
+            },
+            {
+              "at": 1.36,
+              "sound": "494a3107-0d87-5e03-9d90-0879d6169374",
+              "slot": "Generic01",
+              "volumeHint": "Pet",
+              "comment": "dragon-roost-lap"
+            },
+            {
+              "at": 1.98,
+              "sound": "494a3107-0d87-5e03-9d90-0879d6169374",
+              "slot": "Generic01",
+              "volumeHint": "Pet",
+              "comment": "dragon-roost-lap"
+            },
+            {
+              "at": 3.99,
+              "sound": "899a9f49-c70f-531a-8c04-035a8bd2fb03",
+              "slot": "Generic02",
+              "volumeHint": "Pet",
+              "comment": "dragon-roost-swallow"
+            },
+            {
+              "at": 6.32,
+              "sound": "494a3107-0d87-5e03-9d90-0879d6169374",
+              "slot": "Generic01",
+              "volumeHint": "Pet",
+              "comment": "dragon-roost-lap"
+            },
+            {
+              "at": 6.94,
+              "sound": "494a3107-0d87-5e03-9d90-0879d6169374",
+              "slot": "Generic01",
+              "volumeHint": "Pet",
+              "comment": "dragon-roost-lap"
+            },
+            {
+              "at": 7.56,
+              "sound": "494a3107-0d87-5e03-9d90-0879d6169374",
+              "slot": "Generic01",
+              "volumeHint": "Pet",
+              "comment": "dragon-roost-lap"
+            },
+            {
+              "at": 8.54,
+              "sound": "899a9f49-c70f-531a-8c04-035a8bd2fb03",
+              "slot": "Generic02",
+              "volumeHint": "Pet",
+              "comment": "dragon-roost-swallow"
+            }
+          ]
+        },
+        "dragon.drink_in.once": {
+          "animation": "drink_in",
+          "loop": false
+        },
+        "dragon.drink_low": {
+          "animation": "drink_low",
+          "loop": true,
+          "events": [
+            {
+              "at": 0.12,
+              "sound": "494a3107-0d87-5e03-9d90-0879d6169374",
+              "slot": "Generic01",
+              "volumeHint": "Pet",
+              "comment": "dragon-roost-lap"
+            },
+            {
+              "at": 0.74,
+              "sound": "494a3107-0d87-5e03-9d90-0879d6169374",
+              "slot": "Generic01",
+              "volumeHint": "Pet",
+              "comment": "dragon-roost-lap"
+            },
+            {
+              "at": 1.36,
+              "sound": "494a3107-0d87-5e03-9d90-0879d6169374",
+              "slot": "Generic01",
+              "volumeHint": "Pet",
+              "comment": "dragon-roost-lap"
+            },
+            {
+              "at": 1.98,
+              "sound": "494a3107-0d87-5e03-9d90-0879d6169374",
+              "slot": "Generic01",
+              "volumeHint": "Pet",
+              "comment": "dragon-roost-lap"
+            },
+            {
+              "at": 3.99,
+              "sound": "899a9f49-c70f-531a-8c04-035a8bd2fb03",
+              "slot": "Generic02",
+              "volumeHint": "Pet",
+              "comment": "dragon-roost-swallow"
+            },
+            {
+              "at": 6.32,
+              "sound": "494a3107-0d87-5e03-9d90-0879d6169374",
+              "slot": "Generic01",
+              "volumeHint": "Pet",
+              "comment": "dragon-roost-lap"
+            },
+            {
+              "at": 6.94,
+              "sound": "494a3107-0d87-5e03-9d90-0879d6169374",
+              "slot": "Generic01",
+              "volumeHint": "Pet",
+              "comment": "dragon-roost-lap"
+            },
+            {
+              "at": 7.56,
+              "sound": "494a3107-0d87-5e03-9d90-0879d6169374",
+              "slot": "Generic01",
+              "volumeHint": "Pet",
+              "comment": "dragon-roost-lap"
+            },
+            {
+              "at": 8.54,
+              "sound": "899a9f49-c70f-531a-8c04-035a8bd2fb03",
+              "slot": "Generic02",
+              "volumeHint": "Pet",
+              "comment": "dragon-roost-swallow"
+            }
+          ]
+        },
+        "dragon.drink_low_in.once": {
+          "animation": "drink_low_in",
+          "loop": false
+        },
+        "dragon.drink_low_out.once": {
+          "animation": "drink_low_out",
+          "loop": false
+        },
+        "dragon.drink_out.once": {
+          "animation": "drink_out",
+          "loop": false
+        },
+        "dragon.eat_trough": {
+          "animation": "eat_trough",
+          "loop": true,
+          "events": [
+            {
+              "at": 0.4,
+              "sound": "d9b7bc66-5932-57b8-a039-815dc5279a24",
+              "slot": "Generic01",
+              "volumeHint": "Pet",
+              "comment": "dragon-roost-bite"
+            },
+            {
+              "at": 3.04,
+              "sound": "899a9f49-c70f-531a-8c04-035a8bd2fb03",
+              "slot": "Generic02",
+              "volumeHint": "Pet",
+              "comment": "dragon-roost-swallow"
+            },
+            {
+              "at": 5.25,
+              "sound": "d9b7bc66-5932-57b8-a039-815dc5279a24",
+              "slot": "Generic01",
+              "volumeHint": "Pet",
+              "comment": "dragon-roost-bite"
+            },
+            {
+              "at": 7.44,
+              "sound": "899a9f49-c70f-531a-8c04-035a8bd2fb03",
+              "slot": "Generic02",
+              "volumeHint": "Pet",
+              "comment": "dragon-roost-swallow"
+            }
+          ]
+        },
+        "dragon.eat_trough_in.once": {
+          "animation": "eat_trough_in",
+          "loop": false
+        },
+        "dragon.eat_trough_out.once": {
+          "animation": "eat_trough_out",
+          "loop": false
+        }
+      }
+    },
+    {
+      "tool": "animcook",
+      "op": "clips",
+      "skeleton": "dragon",
+      "gltf": "../models/sized/dragon-yard-clips.glb",
+      "comment": "Written by art/dragon/game.py from models/dragon-flight.json; don't edit by hand.",
+      "tolerance": {
+        "rotation": 0.0003
+      },
+      "clips": {
+        "dragon.scratch.once": {
+          "animation": "scratch",
+          "loop": false
+        },
+        "dragon.sniff_low.once": {
+          "animation": "sniff_low",
+          "loop": false
+        },
+        "dragon.stretch.once": {
+          "animation": "stretch",
+          "loop": false
+        }
+      }
+    },
+    {
       "tool": "modelcook",
       "op": "model",
       "gltf": "../models/mounts/fox/den/thicket.glb",
@@ -160316,6 +160899,160 @@
       "op": "sound",
       "name": "dragon.roar",
       "src": "../audio/dragon/roar.wav",
+      "channels": "mono"
+    },
+    {
+      "tool": "soundcook",
+      "op": "sound",
+      "name": "dragon.roost-bite-1",
+      "src": "../audio/dragon/roost-bite-1.wav",
+      "channels": "mono"
+    },
+    {
+      "tool": "soundcook",
+      "op": "sound",
+      "name": "dragon.roost-bite-2",
+      "src": "../audio/dragon/roost-bite-2.wav",
+      "channels": "mono"
+    },
+    {
+      "tool": "soundcook",
+      "op": "sound",
+      "name": "dragon.roost-bite-3",
+      "src": "../audio/dragon/roost-bite-3.wav",
+      "channels": "mono"
+    },
+    {
+      "tool": "soundcook",
+      "op": "sound",
+      "name": "dragon.roost-hand-1",
+      "src": "../audio/dragon/roost-hand-1.wav",
+      "channels": "mono"
+    },
+    {
+      "tool": "soundcook",
+      "op": "sound",
+      "name": "dragon.roost-hand-2",
+      "src": "../audio/dragon/roost-hand-2.wav",
+      "channels": "mono"
+    },
+    {
+      "tool": "soundcook",
+      "op": "sound",
+      "name": "dragon.roost-in-1",
+      "src": "../audio/dragon/roost-in-1.wav",
+      "channels": "mono"
+    },
+    {
+      "tool": "soundcook",
+      "op": "sound",
+      "name": "dragon.roost-in-2",
+      "src": "../audio/dragon/roost-in-2.wav",
+      "channels": "mono"
+    },
+    {
+      "tool": "soundcook",
+      "op": "sound",
+      "name": "dragon.roost-in-3",
+      "src": "../audio/dragon/roost-in-3.wav",
+      "channels": "mono"
+    },
+    {
+      "tool": "soundcook",
+      "op": "sound",
+      "name": "dragon.roost-lap-1",
+      "src": "../audio/dragon/roost-lap-1.wav",
+      "channels": "mono"
+    },
+    {
+      "tool": "soundcook",
+      "op": "sound",
+      "name": "dragon.roost-lap-2",
+      "src": "../audio/dragon/roost-lap-2.wav",
+      "channels": "mono"
+    },
+    {
+      "tool": "soundcook",
+      "op": "sound",
+      "name": "dragon.roost-lap-3",
+      "src": "../audio/dragon/roost-lap-3.wav",
+      "channels": "mono"
+    },
+    {
+      "tool": "soundcook",
+      "op": "sound",
+      "name": "dragon.roost-lift",
+      "src": "../audio/dragon/roost-lift.wav",
+      "channels": "mono"
+    },
+    {
+      "tool": "soundcook",
+      "op": "sound",
+      "name": "dragon.roost-nose-1",
+      "src": "../audio/dragon/roost-nose-1.wav",
+      "channels": "mono"
+    },
+    {
+      "tool": "soundcook",
+      "op": "sound",
+      "name": "dragon.roost-nose-2",
+      "src": "../audio/dragon/roost-nose-2.wav",
+      "channels": "mono"
+    },
+    {
+      "tool": "soundcook",
+      "op": "sound",
+      "name": "dragon.roost-nose-3",
+      "src": "../audio/dragon/roost-nose-3.wav",
+      "channels": "mono"
+    },
+    {
+      "tool": "soundcook",
+      "op": "sound",
+      "name": "dragon.roost-nose-4",
+      "src": "../audio/dragon/roost-nose-4.wav",
+      "channels": "mono"
+    },
+    {
+      "tool": "soundcook",
+      "op": "sound",
+      "name": "dragon.roost-out-1",
+      "src": "../audio/dragon/roost-out-1.wav",
+      "channels": "mono"
+    },
+    {
+      "tool": "soundcook",
+      "op": "sound",
+      "name": "dragon.roost-out-2",
+      "src": "../audio/dragon/roost-out-2.wav",
+      "channels": "mono"
+    },
+    {
+      "tool": "soundcook",
+      "op": "sound",
+      "name": "dragon.roost-out-3",
+      "src": "../audio/dragon/roost-out-3.wav",
+      "channels": "mono"
+    },
+    {
+      "tool": "soundcook",
+      "op": "sound",
+      "name": "dragon.roost-settle",
+      "src": "../audio/dragon/roost-settle.wav",
+      "channels": "mono"
+    },
+    {
+      "tool": "soundcook",
+      "op": "sound",
+      "name": "dragon.roost-swallow",
+      "src": "../audio/dragon/roost-swallow.wav",
+      "channels": "mono"
+    },
+    {
+      "tool": "soundcook",
+      "op": "sound",
+      "name": "dragon.roost-yawn",
+      "src": "../audio/dragon/roost-yawn.wav",
       "channels": "mono"
     },
     {
@@ -168363,6 +169100,255 @@
     {
       "tool": "soundcook",
       "op": "cue",
+      "name": "dragon-roost-hand",
+      "sounds": [
+        "dragon.roost-hand-1",
+        "dragon.roost-hand-2"
+      ],
+      "scene": "Sfx",
+      "positional": {
+        "min": 5,
+        "max": 27
+      },
+      "volume": 0.23,
+      "volumeRandomness": 0.0,
+      "pitch": 1,
+      "pitchRandomness": 0,
+      "maxCount": 4,
+      "stealingMode": "Furthest"
+    },
+    {
+      "tool": "soundcook",
+      "op": "cue",
+      "name": "dragon-roost-settle",
+      "sounds": [
+        "dragon.roost-settle"
+      ],
+      "scene": "Sfx",
+      "positional": {
+        "min": 5,
+        "max": 27
+      },
+      "volume": 0.3,
+      "volumeRandomness": 0.0,
+      "pitch": 1,
+      "pitchRandomness": 0,
+      "maxCount": 3,
+      "stealingMode": "Furthest"
+    },
+    {
+      "tool": "soundcook",
+      "op": "cue",
+      "name": "dragon-roost-lift",
+      "sounds": [
+        "dragon.roost-lift"
+      ],
+      "scene": "Sfx",
+      "positional": {
+        "min": 5,
+        "max": 27
+      },
+      "volume": 0.19,
+      "volumeRandomness": 0.0,
+      "pitch": 1,
+      "pitchRandomness": 0,
+      "maxCount": 3,
+      "stealingMode": "Furthest"
+    },
+    {
+      "tool": "soundcook",
+      "op": "cue",
+      "name": "dragon-roost-chin",
+      "sounds": [
+        "dragon.roost-hand-1",
+        "dragon.roost-hand-2"
+      ],
+      "scene": "Sfx",
+      "positional": {
+        "min": 5,
+        "max": 27
+      },
+      "volume": 0.085,
+      "volumeRandomness": 0.0,
+      "pitch": 1,
+      "pitchRandomness": 0,
+      "maxCount": 3,
+      "stealingMode": "Furthest"
+    },
+    {
+      "tool": "soundcook",
+      "op": "cue",
+      "name": "dragon-roost-in",
+      "sounds": [
+        "dragon.roost-in-1",
+        "dragon.roost-in-2",
+        "dragon.roost-in-3"
+      ],
+      "scene": "Sfx",
+      "positional": {
+        "min": 5,
+        "max": 27
+      },
+      "volume": 0.088,
+      "volumeRandomness": 0.0,
+      "pitch": 1,
+      "pitchRandomness": 0,
+      "maxCount": 3,
+      "stealingMode": "Furthest",
+      "avoidRepeatingLastX": 1
+    },
+    {
+      "tool": "soundcook",
+      "op": "cue",
+      "name": "dragon-roost-out",
+      "sounds": [
+        "dragon.roost-out-1",
+        "dragon.roost-out-2",
+        "dragon.roost-out-3"
+      ],
+      "scene": "Sfx",
+      "positional": {
+        "min": 5,
+        "max": 27
+      },
+      "volume": 0.135,
+      "volumeRandomness": 0.0,
+      "pitch": 1,
+      "pitchRandomness": 0,
+      "maxCount": 3,
+      "stealingMode": "Furthest",
+      "avoidRepeatingLastX": 1
+    },
+    {
+      "tool": "soundcook",
+      "op": "cue",
+      "name": "dragon-roost-nose",
+      "sounds": [
+        "dragon.roost-nose-1",
+        "dragon.roost-nose-2",
+        "dragon.roost-nose-3"
+      ],
+      "scene": "Sfx",
+      "positional": {
+        "min": 5,
+        "max": 27
+      },
+      "volume": 0.085,
+      "volumeRandomness": 0.0,
+      "pitch": 1,
+      "pitchRandomness": 0,
+      "maxCount": 3,
+      "stealingMode": "Furthest",
+      "avoidRepeatingLastX": 1
+    },
+    {
+      "tool": "soundcook",
+      "op": "cue",
+      "name": "dragon-roost-murmur",
+      "sounds": [
+        "dragon.roost-nose-1",
+        "dragon.roost-nose-2",
+        "dragon.roost-nose-3",
+        "dragon.roost-nose-4"
+      ],
+      "scene": "Sfx",
+      "positional": {
+        "min": 5,
+        "max": 27
+      },
+      "volume": 0.11,
+      "volumeRandomness": 0.0,
+      "pitch": 1,
+      "pitchRandomness": 0,
+      "maxCount": 3,
+      "stealingMode": "Furthest",
+      "avoidRepeatingLastX": 1
+    },
+    {
+      "tool": "soundcook",
+      "op": "cue",
+      "name": "dragon-roost-yawn",
+      "sounds": [
+        "dragon.roost-yawn"
+      ],
+      "scene": "Sfx",
+      "positional": {
+        "min": 5,
+        "max": 27
+      },
+      "volume": 0.3,
+      "volumeRandomness": 0.0,
+      "pitch": 1,
+      "pitchRandomness": 0,
+      "maxCount": 3,
+      "stealingMode": "Furthest"
+    },
+    {
+      "tool": "soundcook",
+      "op": "cue",
+      "name": "dragon-roost-lap",
+      "sounds": [
+        "dragon.roost-lap-1",
+        "dragon.roost-lap-2",
+        "dragon.roost-lap-3"
+      ],
+      "scene": "Sfx",
+      "positional": {
+        "min": 5,
+        "max": 27
+      },
+      "volume": 0.065,
+      "volumeRandomness": 0.0,
+      "pitch": 1,
+      "pitchRandomness": 0,
+      "maxCount": 4,
+      "stealingMode": "Furthest",
+      "avoidRepeatingLastX": 1
+    },
+    {
+      "tool": "soundcook",
+      "op": "cue",
+      "name": "dragon-roost-bite",
+      "sounds": [
+        "dragon.roost-bite-1",
+        "dragon.roost-bite-2",
+        "dragon.roost-bite-3"
+      ],
+      "scene": "Sfx",
+      "positional": {
+        "min": 5,
+        "max": 27
+      },
+      "volume": 0.038,
+      "volumeRandomness": 0.0,
+      "pitch": 1,
+      "pitchRandomness": 0,
+      "maxCount": 3,
+      "stealingMode": "Furthest",
+      "avoidRepeatingLastX": 1
+    },
+    {
+      "tool": "soundcook",
+      "op": "cue",
+      "name": "dragon-roost-swallow",
+      "sounds": [
+        "dragon.roost-swallow"
+      ],
+      "scene": "Sfx",
+      "positional": {
+        "min": 5,
+        "max": 27
+      },
+      "volume": 0.08,
+      "volumeRandomness": 0.0,
+      "pitch": 1,
+      "pitchRandomness": 0,
+      "maxCount": 3,
+      "stealingMode": "Furthest"
+    },
+    {
+      "tool": "soundcook",
+      "op": "cue",
       "name": "dragon-swing",
       "sounds": [
         "dragon.swings-1",
@@ -169448,6 +170434,790 @@
       "pitchRandomness": 0.0,
       "maxCount": 2,
       "stealingMode": "Furthest"
+    },
+    {
+      "tool": "animcook",
+      "op": "clips",
+      "skeleton": "warhorse",
+      "gltf": "../models/warhorse-care-clips.glb",
+      "comment": "Horse care and resting clips (ART-HANDOVER.md)",
+      "tolerance": {
+        "rotation": 0.0004
+      },
+      "clips": {
+        "warhorse.bed_down.once": {
+          "animation": "bed_down",
+          "loop": false
+        },
+        "warhorse.bed_drop.once": {
+          "animation": "bed_drop",
+          "loop": false
+        },
+        "warhorse.bed_flat": {
+          "animation": "bed_flat",
+          "loop": true
+        },
+        "warhorse.bed_flat_in.once": {
+          "animation": "bed_flat_in",
+          "loop": false
+        },
+        "warhorse.bed_flat_out.once": {
+          "animation": "bed_flat_out",
+          "loop": false
+        },
+        "warhorse.bed_rest": {
+          "animation": "bed_rest",
+          "loop": true
+        },
+        "warhorse.bed_sleep": {
+          "animation": "bed_sleep",
+          "loop": true
+        },
+        "warhorse.bed_up.once": {
+          "animation": "bed_up",
+          "loop": false
+        },
+        "warhorse.bed_up_quick.once": {
+          "animation": "bed_up_quick",
+          "loop": false
+        },
+        "warhorse.bed_wake.once": {
+          "animation": "bed_wake",
+          "loop": false
+        },
+        "warhorse.drink": {
+          "animation": "drink",
+          "loop": true
+        },
+        "warhorse.drink_in.once": {
+          "animation": "drink_in",
+          "loop": false
+        },
+        "warhorse.drink_low": {
+          "animation": "drink_low",
+          "loop": true
+        },
+        "warhorse.drink_low_in.once": {
+          "animation": "drink_low_in",
+          "loop": false
+        },
+        "warhorse.drink_low_out.once": {
+          "animation": "drink_low_out",
+          "loop": false
+        },
+        "warhorse.drink_out.once": {
+          "animation": "drink_out",
+          "loop": false
+        },
+        "warhorse.eat_trough": {
+          "animation": "eat_trough",
+          "loop": true
+        },
+        "warhorse.eat_trough_in.once": {
+          "animation": "eat_trough_in",
+          "loop": false
+        },
+        "warhorse.eat_trough_out.once": {
+          "animation": "eat_trough_out",
+          "loop": false
+        },
+        "warhorse.nap": {
+          "animation": "nap",
+          "loop": true
+        },
+        "warhorse.nap_in.once": {
+          "animation": "nap_in",
+          "loop": false
+        },
+        "warhorse.nap_out.once": {
+          "animation": "nap_out",
+          "loop": false
+        }
+      }
+    },
+    {
+      "tool": "animcook",
+      "op": "clips",
+      "skeleton": "pegasus",
+      "gltf": "../models/pegasus-care-clips.glb",
+      "comment": "Pegasus care and resting clips (ART-HANDOVER.md)",
+      "tolerance": {
+        "rotation": 0.0004
+      },
+      "clips": {
+        "pegasus.bed_down.once": {
+          "animation": "bed_down",
+          "loop": false
+        },
+        "pegasus.bed_drop.once": {
+          "animation": "bed_drop",
+          "loop": false
+        },
+        "pegasus.bed_flat": {
+          "animation": "bed_flat",
+          "loop": true
+        },
+        "pegasus.bed_flat_in.once": {
+          "animation": "bed_flat_in",
+          "loop": false
+        },
+        "pegasus.bed_flat_out.once": {
+          "animation": "bed_flat_out",
+          "loop": false
+        },
+        "pegasus.bed_rest": {
+          "animation": "bed_rest",
+          "loop": true
+        },
+        "pegasus.bed_sleep": {
+          "animation": "bed_sleep",
+          "loop": true
+        },
+        "pegasus.bed_up.once": {
+          "animation": "bed_up",
+          "loop": false
+        },
+        "pegasus.bed_up_quick.once": {
+          "animation": "bed_up_quick",
+          "loop": false
+        },
+        "pegasus.bed_wake.once": {
+          "animation": "bed_wake",
+          "loop": false
+        },
+        "pegasus.drink": {
+          "animation": "drink",
+          "loop": true
+        },
+        "pegasus.drink_in.once": {
+          "animation": "drink_in",
+          "loop": false
+        },
+        "pegasus.drink_low": {
+          "animation": "drink_low",
+          "loop": true
+        },
+        "pegasus.drink_low_in.once": {
+          "animation": "drink_low_in",
+          "loop": false
+        },
+        "pegasus.drink_low_out.once": {
+          "animation": "drink_low_out",
+          "loop": false
+        },
+        "pegasus.drink_out.once": {
+          "animation": "drink_out",
+          "loop": false
+        },
+        "pegasus.eat_trough": {
+          "animation": "eat_trough",
+          "loop": true
+        },
+        "pegasus.eat_trough_in.once": {
+          "animation": "eat_trough_in",
+          "loop": false
+        },
+        "pegasus.eat_trough_out.once": {
+          "animation": "eat_trough_out",
+          "loop": false
+        },
+        "pegasus.nap": {
+          "animation": "nap",
+          "loop": true
+        },
+        "pegasus.nap_in.once": {
+          "animation": "nap_in",
+          "loop": false
+        },
+        "pegasus.nap_out.once": {
+          "animation": "nap_out",
+          "loop": false
+        }
+      }
+    },
+    {
+      "tool": "animcook",
+      "op": "clips",
+      "skeleton": "leopard",
+      "gltf": "../models/mounts/leopard/leopard-care-clips.glb",
+      "comment": "Leopard care and resting clips (ART-HANDOVER.md)",
+      "tolerance": {
+        "rotation": 0.0004
+      },
+      "clips": {
+        "leopard.bed_spin.once": {
+          "animation": "bed_spin",
+          "loop": false
+        },
+        "leopard.bed_knead": {
+          "animation": "bed_knead",
+          "loop": true
+        },
+        "leopard.bed_knead_down.once": {
+          "animation": "bed_knead_down",
+          "loop": false
+        },
+        "leopard.bed_knead_low.once": {
+          "animation": "bed_knead_low",
+          "loop": false
+        },
+        "leopard.bed_down.once": {
+          "animation": "bed_down",
+          "loop": false
+        },
+        "leopard.bed_drop.once": {
+          "animation": "bed_drop",
+          "loop": false
+        },
+        "leopard.bed_rest": {
+          "animation": "bed_rest",
+          "loop": true
+        },
+        "leopard.bed_sleep": {
+          "animation": "bed_sleep",
+          "loop": true
+        },
+        "leopard.bed_up.once": {
+          "animation": "bed_up",
+          "loop": false
+        },
+        "leopard.bed_up_quick.once": {
+          "animation": "bed_up_quick",
+          "loop": false
+        },
+        "leopard.bed_wake.once": {
+          "animation": "bed_wake",
+          "loop": false
+        },
+        "leopard.drink": {
+          "animation": "drink",
+          "loop": true
+        },
+        "leopard.drink_in.once": {
+          "animation": "drink_in",
+          "loop": false
+        },
+        "leopard.drink_low": {
+          "animation": "drink_low",
+          "loop": true
+        },
+        "leopard.drink_low_in.once": {
+          "animation": "drink_low_in",
+          "loop": false
+        },
+        "leopard.drink_low_out.once": {
+          "animation": "drink_low_out",
+          "loop": false
+        },
+        "leopard.drink_out.once": {
+          "animation": "drink_out",
+          "loop": false
+        },
+        "leopard.eat_trough": {
+          "animation": "eat_trough",
+          "loop": true
+        },
+        "leopard.eat_trough_in.once": {
+          "animation": "eat_trough_in",
+          "loop": false
+        },
+        "leopard.eat_trough_out.once": {
+          "animation": "eat_trough_out",
+          "loop": false
+        }
+      }
+    },
+    {
+      "tool": "animcook",
+      "op": "clips",
+      "skeleton": "fox",
+      "gltf": "../models/mounts/fox/fox-care-clips.glb",
+      "comment": "Fox care and resting clips (ART-HANDOVER.md)",
+      "tolerance": {
+        "rotation": 0.0004
+      },
+      "clips": {
+        "fox.bed_down.once": {
+          "animation": "bed_down",
+          "loop": false
+        },
+        "fox.bed_drop.once": {
+          "animation": "bed_drop",
+          "loop": false
+        },
+        "fox.bed_rest": {
+          "animation": "bed_rest",
+          "loop": true
+        },
+        "fox.bed_sleep": {
+          "animation": "bed_sleep",
+          "loop": true
+        },
+        "fox.bed_up.once": {
+          "animation": "bed_up",
+          "loop": false
+        },
+        "fox.bed_up_quick.once": {
+          "animation": "bed_up_quick",
+          "loop": false
+        },
+        "fox.bed_wake.once": {
+          "animation": "bed_wake",
+          "loop": false
+        },
+        "fox.drink": {
+          "animation": "drink",
+          "loop": true
+        },
+        "fox.drink_in.once": {
+          "animation": "drink_in",
+          "loop": false
+        },
+        "fox.drink_low": {
+          "animation": "drink_low",
+          "loop": true
+        },
+        "fox.drink_low_in.once": {
+          "animation": "drink_low_in",
+          "loop": false
+        },
+        "fox.drink_low_out.once": {
+          "animation": "drink_low_out",
+          "loop": false
+        },
+        "fox.drink_out.once": {
+          "animation": "drink_out",
+          "loop": false
+        },
+        "fox.eat_trough": {
+          "animation": "eat_trough",
+          "loop": true
+        },
+        "fox.eat_trough_in.once": {
+          "animation": "eat_trough_in",
+          "loop": false
+        },
+        "fox.eat_trough_out.once": {
+          "animation": "eat_trough_out",
+          "loop": false
+        }
+      }
+    },
+    {
+      "tool": "animcook",
+      "op": "clips",
+      "skeleton": "croc",
+      "gltf": "../models/mounts/croc/croc-care-clips.glb",
+      "comment": "Life at home care clips for croc (art/croc/at_home.py).",
+      "tolerance": {
+        "rotation": 0.0004
+      },
+      "clips": {
+        "croc.bed_down.once": {
+          "animation": "bed_down",
+          "loop": false
+        },
+        "croc.bed_rest": {
+          "animation": "bed_rest",
+          "loop": true
+        },
+        "croc.bed_drop.once": {
+          "animation": "bed_drop",
+          "loop": false
+        },
+        "croc.bed_sleep": {
+          "animation": "bed_sleep",
+          "loop": true
+        },
+        "croc.bed_wake.once": {
+          "animation": "bed_wake",
+          "loop": false
+        },
+        "croc.bed_up.once": {
+          "animation": "bed_up",
+          "loop": false
+        },
+        "croc.bed_up_quick.once": {
+          "animation": "bed_up_quick",
+          "loop": false
+        },
+        "croc.drink_in.once": {
+          "animation": "drink_in",
+          "loop": false
+        },
+        "croc.drink": {
+          "animation": "drink",
+          "loop": true
+        },
+        "croc.drink_out.once": {
+          "animation": "drink_out",
+          "loop": false
+        },
+        "croc.drink_low_in.once": {
+          "animation": "drink_low_in",
+          "loop": false
+        },
+        "croc.drink_low": {
+          "animation": "drink_low",
+          "loop": true
+        },
+        "croc.drink_low_out.once": {
+          "animation": "drink_low_out",
+          "loop": false
+        },
+        "croc.eat_trough_in.once": {
+          "animation": "eat_trough_in",
+          "loop": false
+        },
+        "croc.eat_trough": {
+          "animation": "eat_trough",
+          "loop": true
+        },
+        "croc.eat_trough_out.once": {
+          "animation": "eat_trough_out",
+          "loop": false
+        }
+      }
+    },
+    {
+      "tool": "animcook",
+      "op": "clips",
+      "skeleton": "turtle",
+      "gltf": "../models/mounts/turtle/turtle-care-clips.glb",
+      "comment": "Life at home care clips for turtle (art/turtle/at_home.py).",
+      "tolerance": {
+        "rotation": 0.0004
+      },
+      "clips": {
+        "turtle.bed_down.once": {
+          "animation": "bed_down",
+          "loop": false
+        },
+        "turtle.bed_rest": {
+          "animation": "bed_rest",
+          "loop": true
+        },
+        "turtle.bed_drop.once": {
+          "animation": "bed_drop",
+          "loop": false
+        },
+        "turtle.bed_sleep": {
+          "animation": "bed_sleep",
+          "loop": true
+        },
+        "turtle.bed_wake.once": {
+          "animation": "bed_wake",
+          "loop": false
+        },
+        "turtle.bed_up.once": {
+          "animation": "bed_up",
+          "loop": false
+        },
+        "turtle.bed_up_quick.once": {
+          "animation": "bed_up_quick",
+          "loop": false
+        },
+        "turtle.drink_in.once": {
+          "animation": "drink_in",
+          "loop": false
+        },
+        "turtle.drink": {
+          "animation": "drink",
+          "loop": true
+        },
+        "turtle.drink_out.once": {
+          "animation": "drink_out",
+          "loop": false
+        },
+        "turtle.drink_low_in.once": {
+          "animation": "drink_low_in",
+          "loop": false
+        },
+        "turtle.drink_low": {
+          "animation": "drink_low",
+          "loop": true
+        },
+        "turtle.drink_low_out.once": {
+          "animation": "drink_low_out",
+          "loop": false
+        },
+        "turtle.eat_trough_in.once": {
+          "animation": "eat_trough_in",
+          "loop": false
+        },
+        "turtle.eat_trough": {
+          "animation": "eat_trough",
+          "loop": true
+        },
+        "turtle.eat_trough_out.once": {
+          "animation": "eat_trough_out",
+          "loop": false
+        }
+      }
+    },
+    {
+      "tool": "animcook",
+      "op": "clips",
+      "skeleton": "scorpion",
+      "gltf": "../models/mounts/scorpion/scorpion-care-clips.glb",
+      "comment": "Care clips for scorpion at home (ART-HANDOVER.md; rest/sleep/up reuse existing lie/get_up).",
+      "tolerance": {
+        "rotation": 0.0004
+      },
+      "clips": {
+        "scorpion.bed_down.once": {
+          "animation": "bed_down",
+          "loop": false
+        },
+        "scorpion.drink_in.once": {
+          "animation": "drink_in",
+          "loop": false
+        },
+        "scorpion.drink": {
+          "animation": "drink",
+          "loop": true
+        },
+        "scorpion.drink_out.once": {
+          "animation": "drink_out",
+          "loop": false
+        },
+        "scorpion.drink_low_in.once": {
+          "animation": "drink_low_in",
+          "loop": false
+        },
+        "scorpion.drink_low": {
+          "animation": "drink_low",
+          "loop": true
+        },
+        "scorpion.drink_low_out.once": {
+          "animation": "drink_low_out",
+          "loop": false
+        },
+        "scorpion.eat_trough_in.once": {
+          "animation": "eat_trough_in",
+          "loop": false
+        },
+        "scorpion.eat_trough": {
+          "animation": "eat_trough",
+          "loop": true
+        },
+        "scorpion.eat_trough_out.once": {
+          "animation": "eat_trough_out",
+          "loop": false
+        }
+      }
+    },
+    {
+      "tool": "animcook",
+      "op": "clips",
+      "skeleton": "warhorse",
+      "gltf": "../models/warhorse-yard-clips.glb",
+      "comment": "Horse yard clips (ART-HANDOVER.md); yard_shake avoids colliding with wild warhorse.shake.once",
+      "tolerance": {
+        "rotation": 0.0004
+      },
+      "clips": {
+        "warhorse.greet.once": {
+          "animation": "greet",
+          "loop": false
+        },
+        "warhorse.groom_in.once": {
+          "animation": "groom_in",
+          "loop": false
+        },
+        "warhorse.groom": {
+          "animation": "groom",
+          "loop": true
+        },
+        "warhorse.groom_out.once": {
+          "animation": "groom_out",
+          "loop": false
+        },
+        "warhorse.play.once": {
+          "animation": "play",
+          "loop": false
+        },
+        "warhorse.roll.once": {
+          "animation": "roll",
+          "loop": false
+        },
+        "warhorse.yard_shake.once": {
+          "animation": "shake",
+          "loop": false
+        }
+      }
+    },
+    {
+      "tool": "animcook",
+      "op": "clips",
+      "skeleton": "pegasus",
+      "gltf": "../models/pegasus-yard-clips.glb",
+      "comment": "Pegasus yard clips (ART-HANDOVER.md); yard_shake avoids colliding with wild pegasus.shake.once",
+      "tolerance": {
+        "rotation": 0.0004
+      },
+      "clips": {
+        "pegasus.greet.once": {
+          "animation": "greet",
+          "loop": false
+        },
+        "pegasus.groom_in.once": {
+          "animation": "groom_in",
+          "loop": false
+        },
+        "pegasus.groom": {
+          "animation": "groom",
+          "loop": true
+        },
+        "pegasus.groom_out.once": {
+          "animation": "groom_out",
+          "loop": false
+        },
+        "pegasus.play.once": {
+          "animation": "play",
+          "loop": false
+        },
+        "pegasus.yard_shake.once": {
+          "animation": "shake",
+          "loop": false
+        }
+      }
+    },
+    {
+      "tool": "animcook",
+      "op": "clips",
+      "skeleton": "fox",
+      "gltf": "../models/mounts/fox/fox-yard-clips.glb",
+      "comment": "Fox yard clips (ART-HANDOVER.md)",
+      "tolerance": {
+        "rotation": 0.0004
+      },
+      "clips": {
+        "fox.greet.once": {
+          "animation": "greet",
+          "loop": false
+        },
+        "fox.play_bow.once": {
+          "animation": "play_bow",
+          "loop": false
+        },
+        "fox.play_pounce.once": {
+          "animation": "play_pounce",
+          "loop": false
+        },
+        "fox.scratch.once": {
+          "animation": "scratch",
+          "loop": false
+        },
+        "fox.stretch.once": {
+          "animation": "stretch",
+          "loop": false
+        }
+      }
+    },
+    {
+      "tool": "animcook",
+      "op": "clips",
+      "skeleton": "leopard",
+      "gltf": "../models/mounts/leopard/leopard-yard-clips.glb",
+      "comment": "Snow leopard yard clips (ART-HANDOVER.md)",
+      "tolerance": {
+        "rotation": 0.0004
+      },
+      "clips": {
+        "leopard.greet.once": {
+          "animation": "greet",
+          "loop": false
+        },
+        "leopard.play_swat.once": {
+          "animation": "play_swat",
+          "loop": false
+        },
+        "leopard.roll.once": {
+          "animation": "roll",
+          "loop": false
+        },
+        "leopard.stretch.once": {
+          "animation": "stretch",
+          "loop": false
+        }
+      }
+    },
+    {
+      "tool": "animcook",
+      "op": "clips",
+      "skeleton": "croc",
+      "gltf": "../models/mounts/croc/croc-yard-clips.glb",
+      "comment": "Crocodile yard clips (ART-HANDOVER.md)",
+      "tolerance": {
+        "rotation": 0.0004
+      },
+      "clips": {
+        "croc.greet.once": {
+          "animation": "greet",
+          "loop": false
+        },
+        "croc.bask_in.once": {
+          "animation": "bask_in",
+          "loop": false
+        },
+        "croc.bask": {
+          "animation": "bask",
+          "loop": true
+        },
+        "croc.bask_out.once": {
+          "animation": "bask_out",
+          "loop": false
+        }
+      }
+    },
+    {
+      "tool": "animcook",
+      "op": "clips",
+      "skeleton": "turtle",
+      "gltf": "../models/mounts/turtle/turtle-yard-clips.glb",
+      "comment": "Turtle yard clips (ART-HANDOVER.md)",
+      "tolerance": {
+        "rotation": 0.0004
+      },
+      "clips": {
+        "turtle.greet.once": {
+          "animation": "greet",
+          "loop": false
+        },
+        "turtle.bask_in.once": {
+          "animation": "bask_in",
+          "loop": false
+        },
+        "turtle.bask": {
+          "animation": "bask",
+          "loop": true
+        },
+        "turtle.bask_out.once": {
+          "animation": "bask_out",
+          "loop": false
+        }
+      }
+    },
+    {
+      "tool": "animcook",
+      "op": "clips",
+      "skeleton": "scorpion",
+      "gltf": "../models/mounts/scorpion/scorpion-yard-clips.glb",
+      "comment": "Scorpion yard clips (ART-HANDOVER.md)",
+      "tolerance": {
+        "rotation": 0.0004
+      },
+      "clips": {
+        "scorpion.greet.once": {
+          "animation": "greet",
+          "loop": false
+        },
+        "scorpion.clean.once": {
+          "animation": "clean",
+          "loop": false
+        }
+      }
     }
   ]
 }

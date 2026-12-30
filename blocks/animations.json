@@ -6,6 +6,317 @@
       "clips": "models/warhorse-clips.glb",
       "skeleton": "warhorse",
       "retarget": {},
+      "feet": {
+        "mode": "planned",
+        "legs": [
+          ["upper_arm_L", "forearm_L", "forefoot_L", "f_toe_L"],
+          ["upper_arm_R", "forearm_R", "forefoot_R", "f_toe_R"],
+          ["thigh_L", "lower_leg_L", "hind_foot_L", "r_toe_L"],
+          ["thigh_R", "lower_leg_R", "hind_foot_R", "r_toe_R"]
+        ],
+        "plans": {
+          "f_toe_L": {
+            "hinges": {
+              "forearm_L": {
+                "axis": [
+                  -1.0,
+                  0.0,
+                  0.0
+                ],
+                "minDegrees": -8.3,
+                "maxDegrees": 122.0,
+                "foldWeight": 1.0
+              },
+              "forefoot_L": {
+                "axis": [
+                  -1.0,
+                  0.0,
+                  0.0
+                ],
+                "minDegrees": -166.3,
+                "maxDegrees": 1.2,
+                "foldWeight": -1.45
+              }
+            },
+            "ankleIndex": 3,
+            "pairGroup": 0,
+            "side": 0,
+            "sprawling": false,
+            "restFootHeightMetres": 0.184,
+            "minReachMetres": 0.51,
+            "maxReachMetres": 1.421,
+            "maxHipSwingDegrees": 40.0,
+            "maxFootPitchDegrees": 24.0,
+            "maxFootRollDegrees": 14.0,
+            "stanceDistalFoldScale": 0.45,
+            "swingHeightMetres": 0.06,
+            "maxLiftMetres": 0.24,
+            "planAheadSeconds": 0.45,
+            "liftThresholdMetres": 0.102,
+            "landThresholdMetres": 0.092,
+            "targetSmoothingPerSecond": 10.0,
+            "lockPhase": 0.75,
+            "maxFoldDegreesPerSecond": 300.0,
+            "maxAimDegreesPerSecond": 250.0,
+            "maxFootDegreesPerSecond": 125.0,
+            "blendInSeconds": 0.22,
+            "blendOutSeconds": 0.14,
+            "levelDeadZoneMetres": 0.008,
+            "maxStepUpMetres": 0.5,
+            "maxStepDownMetres": 0.45,
+            "rayStartAboveMetres": 2.4,
+            "rayMaxDownMetres": 5.0,
+            "plantLock": 0.65,
+            "maxPlantPullMetres": 0.24,
+            "maxGroundDeltaMetres": 2.4
+          },
+          "f_toe_R": {
+            "hinges": {
+              "forearm_R": {
+                "axis": [
+                  -1.0,
+                  0.0,
+                  0.0
+                ],
+                "minDegrees": -8.3,
+                "maxDegrees": 122.0,
+                "foldWeight": 1.0
+              },
+              "forefoot_R": {
+                "axis": [
+                  -1.0,
+                  0.0,
+                  0.0
+                ],
+                "minDegrees": -166.3,
+                "maxDegrees": 1.2,
+                "foldWeight": -1.45
+              }
+            },
+            "ankleIndex": 3,
+            "pairGroup": 0,
+            "side": 1,
+            "sprawling": false,
+            "restFootHeightMetres": 0.184,
+            "minReachMetres": 0.51,
+            "maxReachMetres": 1.421,
+            "maxHipSwingDegrees": 40.0,
+            "maxFootPitchDegrees": 24.0,
+            "maxFootRollDegrees": 14.0,
+            "stanceDistalFoldScale": 0.45,
+            "swingHeightMetres": 0.06,
+            "maxLiftMetres": 0.24,
+            "planAheadSeconds": 0.45,
+            "liftThresholdMetres": 0.102,
+            "landThresholdMetres": 0.092,
+            "targetSmoothingPerSecond": 10.0,
+            "lockPhase": 0.75,
+            "maxFoldDegreesPerSecond": 300.0,
+            "maxAimDegreesPerSecond": 250.0,
+            "maxFootDegreesPerSecond": 125.0,
+            "blendInSeconds": 0.22,
+            "blendOutSeconds": 0.14,
+            "levelDeadZoneMetres": 0.008,
+            "maxStepUpMetres": 0.5,
+            "maxStepDownMetres": 0.45,
+            "rayStartAboveMetres": 2.4,
+            "rayMaxDownMetres": 5.0,
+            "plantLock": 0.65,
+            "maxPlantPullMetres": 0.24,
+            "maxGroundDeltaMetres": 2.4
+          },
+          "r_toe_L": {
+            "hinges": {
+              "lower_leg_L": {
+                "axis": [
+                  -1.0,
+                  0.0,
+                  0.0
+                ],
+                "minDegrees": -136.4,
+                "maxDegrees": 21.8,
+                "foldWeight": -1.0
+              },
+              "hind_foot_L": {
+                "axis": [
+                  -1.0,
+                  0.0,
+                  0.0
+                ],
+                "minDegrees": -22.3,
+                "maxDegrees": 141.3,
+                "foldWeight": 1.2
+              }
+            },
+            "ankleIndex": 3,
+            "pairGroup": 1,
+            "side": 0,
+            "sprawling": false,
+            "restFootHeightMetres": 0.197,
+            "minReachMetres": 0.59,
+            "maxReachMetres": 1.758,
+            "maxHipSwingDegrees": 40.0,
+            "maxFootPitchDegrees": 24.0,
+            "maxFootRollDegrees": 14.0,
+            "stanceDistalFoldScale": 0.92,
+            "swingHeightMetres": 0.06,
+            "maxLiftMetres": 0.24,
+            "planAheadSeconds": 0.45,
+            "liftThresholdMetres": 0.102,
+            "landThresholdMetres": 0.092,
+            "targetSmoothingPerSecond": 10.0,
+            "lockPhase": 0.75,
+            "maxFoldDegreesPerSecond": 300.0,
+            "maxAimDegreesPerSecond": 250.0,
+            "maxFootDegreesPerSecond": 125.0,
+            "blendInSeconds": 0.22,
+            "blendOutSeconds": 0.14,
+            "levelDeadZoneMetres": 0.008,
+            "maxStepUpMetres": 0.5,
+            "maxStepDownMetres": 0.45,
+            "rayStartAboveMetres": 2.4,
+            "rayMaxDownMetres": 5.0,
+            "plantLock": 0.65,
+            "maxPlantPullMetres": 0.24,
+            "maxGroundDeltaMetres": 2.4
+          },
+          "r_toe_R": {
+            "hinges": {
+              "lower_leg_R": {
+                "axis": [
+                  -1.0,
+                  0.0,
+                  0.0
+                ],
+                "minDegrees": -136.4,
+                "maxDegrees": 21.8,
+                "foldWeight": -1.0
+              },
+              "hind_foot_R": {
+                "axis": [
+                  -1.0,
+                  0.0,
+                  0.0
+                ],
+                "minDegrees": -22.3,
+                "maxDegrees": 141.3,
+                "foldWeight": 1.2
+              }
+            },
+            "ankleIndex": 3,
+            "pairGroup": 1,
+            "side": 1,
+            "sprawling": false,
+            "restFootHeightMetres": 0.197,
+            "minReachMetres": 0.59,
+            "maxReachMetres": 1.758,
+            "maxHipSwingDegrees": 40.0,
+            "maxFootPitchDegrees": 24.0,
+            "maxFootRollDegrees": 14.0,
+            "stanceDistalFoldScale": 0.92,
+            "swingHeightMetres": 0.06,
+            "maxLiftMetres": 0.24,
+            "planAheadSeconds": 0.45,
+            "liftThresholdMetres": 0.102,
+            "landThresholdMetres": 0.092,
+            "targetSmoothingPerSecond": 10.0,
+            "lockPhase": 0.75,
+            "maxFoldDegreesPerSecond": 300.0,
+            "maxAimDegreesPerSecond": 250.0,
+            "maxFootDegreesPerSecond": 125.0,
+            "blendInSeconds": 0.22,
+            "blendOutSeconds": 0.14,
+            "levelDeadZoneMetres": 0.008,
+            "maxStepUpMetres": 0.5,
+            "maxStepDownMetres": 0.45,
+            "rayStartAboveMetres": 2.4,
+            "rayMaxDownMetres": 5.0,
+            "plantLock": 0.65,
+            "maxPlantPullMetres": 0.24,
+            "maxGroundDeltaMetres": 2.4
+          }
+        },
+        "along": {
+          "hind_foot_L_001": "hind_foot_L",
+          "r_hoof_L": "r_toe_L",
+          "lower_leg_L_001": "lower_leg_L",
+          "thigh_L_001": "thigh_L",
+          "hind_foot_R_001": "hind_foot_R",
+          "r_hoof_R": "r_toe_R",
+          "lower_leg_R_001": "lower_leg_R",
+          "thigh_R_001": "thigh_R",
+          "forearm_L_001": "forearm_L",
+          "f_hoof_L": "f_toe_L",
+          "forefoot_L_001": "forefoot_L",
+          "upper_arm_L_001": "upper_arm_L",
+          "forearm_R_001": "forearm_R",
+          "f_hoof_R": "f_toe_R",
+          "forefoot_R_001": "forefoot_R",
+          "upper_arm_R_001": "upper_arm_R"
+        },
+        "off": [
+          "fall",
+          "dead",
+          "jump",
+          "jump_air",
+          "leap",
+          "leap_air",
+          "swim",
+          "tread",
+          "bed_down",
+          "bed_rest",
+          "bed_drop",
+          "bed_sleep",
+          "bed_wake",
+          "bed_flat_in",
+          "bed_flat",
+          "bed_flat_out",
+          "bed_up",
+          "bed_up_quick",
+          "greet",
+          "groom_in",
+          "groom",
+          "groom_out",
+          "play",
+          "yard_shake",
+          "roll",
+          "rest",
+          "buck_hop"
+        ],
+        "settings": {
+          "computeSettings": {
+            "blendInTime": 0.3,
+            "blendOutTime": 0.0,
+            "blendPlaneVelocity": 0.4,
+            "pelvisVerticalVelocity": 10.0,
+            "floatGroundBlendingVelocity": 5.0,
+            "reachTolerance": 0.01,
+            "poleDistance": 0.4,
+            "angleValidityThreshold": 45.0,
+            "flatGroundMaxAngle": 10.0,
+            "heightDifferenceSettings": {
+              "maxFootHeightDifferenceAllowedStand": 1.0,
+              "maxFootHeightDifferenceAllowedCrouch": 1.0
+            },
+            "disableIKFootMinDistance": 0.15,
+            "disableIKFootMaxDistance": 0.35,
+            "maxSpeedForPelvisMotionBlending": 5.0
+          },
+          "raycastSettings": {
+            "updateRate": 1,
+            "startOffset": 0.7,
+            "distanceThreshold": 0.01
+          },
+          "advancedFootPositionSettings": {
+            "minFootAnkleAngle": 115.0,
+            "maxFootAnkleAngle": 125.0,
+            "horizontalHeelMaxOffset": 11.0,
+            "verticalHeelMaxOffset": 10.0,
+            "blendInVelocity": 10.0,
+            "blendOutVelocity": 25.0
+          }
+        }
+      },
       "idle": { "clip": "idle", "blendIn": 0.35 },
       "idleCombat": { "clip": "alert", "blendIn": 0.35 },
       "walk": {
@@ -144,7 +455,36 @@
         "buck_left": { "clip": "buck_left", "loop": false, "blendIn": 0.15, "timed": true },
         "buck_right": { "clip": "buck_right", "loop": false, "blendIn": 0.15, "timed": true },
         "buck_up": { "clip": "buck_up", "loop": false, "blendIn": 0.15, "timed": true },
-        "buck_hop": { "clip": "buck_hop", "loop": false, "blendIn": 0.15, "timed": true }
+        "buck_hop": { "clip": "buck_hop", "loop": false, "blendIn": 0.15, "timed": true },
+        "bed_down": { "clip": "bed_down", "loop": false, "blendIn": 0.2 },
+        "bed_rest": { "clip": "bed_rest", "loop": true, "blendIn": 0.2 },
+        "bed_drop": { "clip": "bed_drop", "loop": false, "blendIn": 0.4 },
+        "bed_sleep": { "clip": "bed_sleep", "loop": true, "blendIn": 0.2 },
+        "bed_wake": { "clip": "bed_wake", "loop": false, "blendIn": 0.4 },
+        "bed_flat_in": { "clip": "bed_flat_in", "loop": false, "blendIn": 0.4 },
+        "bed_flat": { "clip": "bed_flat", "loop": true, "blendIn": 0.2 },
+        "bed_flat_out": { "clip": "bed_flat_out", "loop": false, "blendIn": 0.4 },
+        "bed_up": { "clip": "bed_up", "loop": false, "blendIn": 0.4 },
+        "bed_up_quick": { "clip": "bed_up_quick", "loop": false, "blendIn": 0.4 },
+        "nap_in": { "clip": "nap_in", "loop": false, "blendIn": 0.2 },
+        "nap": { "clip": "nap", "loop": true, "blendIn": 0.2 },
+        "nap_out": { "clip": "nap_out", "loop": false, "blendIn": 0.4 },
+        "drink_in": { "clip": "drink_in", "loop": false, "blendIn": 0.2 },
+        "drink": { "clip": "drink", "loop": true, "blendIn": 0.2 },
+        "drink_out": { "clip": "drink_out", "loop": false, "blendIn": 0.4 },
+        "drink_low_in": { "clip": "drink_low_in", "loop": false, "blendIn": 0.2 },
+        "drink_low": { "clip": "drink_low", "loop": true, "blendIn": 0.2 },
+        "drink_low_out": { "clip": "drink_low_out", "loop": false, "blendIn": 0.4 },
+        "eat_trough_in": { "clip": "eat_trough_in", "loop": false, "blendIn": 0.2 },
+        "eat_trough": { "clip": "eat_trough", "loop": true, "blendIn": 0.2 },
+        "eat_trough_out": { "clip": "eat_trough_out", "loop": false, "blendIn": 0.4 },
+        "greet": { "clip": "greet", "loop": false, "blendIn": 0.2 },
+        "groom_in": { "clip": "groom_in", "loop": false, "blendIn": 0.2 },
+        "groom": { "clip": "groom", "loop": true, "blendIn": 0.2 },
+        "groom_out": { "clip": "groom_out", "loop": false, "blendIn": 0.4 },
+        "play": { "clip": "play", "loop": false, "blendIn": 0.2 },
+        "yard_shake": { "clip": "yard_shake", "loop": false, "blendIn": 0.2 },
+        "roll": { "clip": "roll", "loop": false, "blendIn": 0.3 }
       },
       "gaits": [
         { "state": "Walk", "enterAt": 0.35, "leaveBelow": 0.2 },

@@ -256,11 +256,12 @@ def describe(mount, mod, graphs):
     # Every foot has its slot, whether the code sets the feet on slopes (`solver`) or not: its step is heard there and its dust rises there.
     slots = {name: foot for name, foot in zip((*FEET, *(f"Generic{i:02d}" for i in range(MORE, 20, 2))), feet)}
     slots["Generic00"], slots["Generic01"] = "seat", mouth       # every skeleton calls the joint under its rider "seat"
+    sole_slots = m.seq("skeleton.sole_slots", len(soles), lambda v: isinstance(v, str) and v in SLOTS) if solver and m.has("skeleton.sole_slots") else None
     for i, sole in enumerate(soles):
-        if i < 4:
-            slots[f"Generic{SOLES + i:02d}"] = sole
-        else:
-            slots[f"Generic{MORE + 2 * (i - 4) + 1:02d}"] = sole
+        slot = sole_slots[i] if sole_slots else (f"Generic{SOLES + i:02d}" if i < 4 else f"Generic{MORE + 2 * (i - 4) + 1:02d}")
+        if slot in slots:
+            m.wrong.append(f"skeleton.sole_slots: {slot} is {slots[slot]}'s already")
+        slots[slot] = sole
     given = {k: v for k, v in (m.get("blocks.slots") or {}).items() if not k.endswith("comment")}
     for name in ("Head", "Pelvis", "Chest"):
         m.word(f"blocks.slots.{name}")
@@ -308,8 +309,7 @@ def describe(mount, mod, graphs):
 
     def tune(model_of_coat, moves):
         ik = {}
-        # A graph with "feet" brings the game's solver and all that goes with it (Kiln), and a value here would win over Kiln's. A solver that a step of our own makes
-        # (art/anim/hooves.py) has to be named by the creatures: one name, that of the animal's first graph, in all of its graphs.
+        # A graph with "feet" supplies its own solver id. A value here would override it on the creature.
         if solver and not any("feet" in graphs.get(g, {}) for g in (graph, moves)):
             ik = {"GenericFeetIKComponent.genericAnimationNodeId.value": str(fnv(f"{mod}.{graph}.feet")),
                   "GenericFeetIKComponent.numGenericFeetIKCount": str(len(legs)),

@@ -92,6 +92,8 @@ internal static class DragonKinds
         Roar = new("dragon-roar", 150), Tips = new("dragon-tips", 150), Passes = new("dragon-passes", 150), Beat = new("dragon-beat", 150), Pain = new("dragon-pain", 150), Growl = new("dragon-growl", 150),
         Lights = new("dragon-fire-start", 150), Breath = new("dragon-fire", 150), GoesOut = new("dragon-fire-end", 150), Burst = new("dragon-burst", 75), Grass = new("dragon-grass", 45),
         Dies = new("dragon-dies", 150), Lands = new("dragon-lands", 100),
+        // At her roost only. Her shared standing clip must stay silent in a fight and under a rider.
+        RoostNose = new("dragon-roost-nose", 27), RoostMurmur = new("dragon-roost-murmur", 27),
         // Where the fire of a tamed one comes down (FireHeard).
         Blow = new("dragon-blow", 200), Falls = new("dragon-wall", 200), Crackle = new("dragon-crackle", 70),
         // What the ground and the water give back of her wind as she flies low (OwnWash).
@@ -102,7 +104,7 @@ internal static class DragonKinds
         // The last act (RedSky): the hum of the burning sky, in the player's ears; a meteor on its way, its blow and the stones after it; and thunder from far off.
         SkyHums = new("dragon-sky", 0), MeteorRoars = new("dragon-meteor-air", 200), MeteorBlow = new("dragon-meteor-blow", 200), MeteorStones = new("dragon-meteor-stones", 110), Thunder = new("dragon-thunder", 200);
     internal static readonly IReadOnlyList<DragonCue> Cues = [Roar, Tips, Passes, Beat, Pain, Growl, Lights, Breath, GoesOut, Burst, Grass, Dies, Lands, Blow, Falls, Crackle, LowGround, LowWater,
-        Snarls, DrawsUp, SpatBursts, SpatFar, Slaps, ComesDown, Flexes, SkyHums, MeteorRoars, MeteorBlow, MeteorStones, Thunder];
+        Snarls, DrawsUp, SpatBursts, SpatFar, Slaps, ComesDown, Flexes, SkyHums, MeteorRoars, MeteorBlow, MeteorStones, Thunder, RoostNose, RoostMurmur];
     /// <summary>The fire's voice is one breath cut in three: so many seconds after its lighting begins the loop begins too, unheard, and comes up under it in so many more. Until both are through, the
     /// lighting burns on. When it took over at once, in the middle of the voice, every jet knocked there, and with a tone in it.</summary>
     internal const double LightsFor = 0.35, TakesOver = 0.5;

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: MIT
-"""Puts the joints of a model in order for legs that find the ground (art/anim/hooves.py):
+"""Puts the joints of a model in order for legs that find the ground (feet in blocks/animations.json):
 
   python3 art/model/leg_order.py models/warhorse.glb models/warhorse_lod1.glb ...
 

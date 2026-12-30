@@ -36,6 +36,25 @@ internal sealed class TamedDragon
     public string? Armor { get; set; }
     /// <summary>Server times, in UTC seconds from the Unix epoch. Older saves have none.</summary>
     public OwnDiveLimits? Dives { get; set; }
+    /// <summary>Food, water and rest (0 to 1 each), plus runaway state. Null on saves from before care existed (starts at 100%).</summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public CareRecord? Care
+    {
+        get;
+        set
+        {
+            value?.Sanitize();
+            field = value;
+        }
+    }
+
+    /// <summary>Assigned Dragon Roost in this world, or null when she has no roost yet.</summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public Guid? HomePlace { get; set => field = value == Guid.Empty ? null : value; }
+
+    /// <summary>Whether she may stroll around her roost by day when home wandering is enabled (false by default).</summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    public bool WandersAtHome { get; set; }
 
     /// <summary>What a later version writes about her beside all this. This one only keeps it.</summary>
     [JsonExtensionData]

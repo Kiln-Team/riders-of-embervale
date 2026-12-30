@@ -60,6 +60,7 @@ internal static class Hand
     /// <summary>Whether somebody who stands there has this prompt on it.</summary>
     internal static bool Reaches(Mount mount, string key, WorldPosition animal, double yaw, WorldPosition who, float size = 1)
     {
+        if (Math.Abs(who.Y - animal.Y) > Slope) return false;
         var at = On(animal, yaw, who, size);
         if (Skin(mount, at, size) > ArmTo(mount)) return false;
         return PartOf(key) switch

@@ -332,17 +332,22 @@ public sealed class SkyHerdTests : IDisposable
         Assert.False(_herds.HasUpThere(Bob));
     }
 
-    /// <summary>They get off up there. Its body goes, and it comes to them later; nobody finds a wild one that is somebody's.</summary>
-    [Fact]
-    public void WhoGetsOffTheirNewOneInTheAirKeepsIt()
+    private void GetsOffInTheAir(HerdHorse one)
     {
-        Wins(Ann);
-        var (one, body, id) = (One, One.Body, Assert.Single(_wild.Won).Id);
         Assert.True(Until(() => one.Ride is null, 6, () =>
         {
             var step = _step % 20;
             _wild.World.Input.Current = FakeWorld.Keys(_step + 1, step is >= 5 and < 9 ? PlayerInputButtons.Sneak | (step == 7 ? PlayerInputButtons.Jump : 0) : 0);
         }), Notes);
+    }
+
+    /// <summary>They get off up there. Its body goes, and it comes to them later; nobody finds a wild one that is somebody's.</summary>
+    [Fact]
+    public void WhoGetsOffTheirNewOneInTheAirKeepsIt()
+    {
+        Wins(Ann);
+        var (body, id) = (One.Body, Assert.Single(_wild.Won).Id);
+        GetsOffInTheAir(One);
         var taken = Assert.Single(_wild.TakenIn);
         Assert.Equal((id, true), (taken.Kept, taken.IsAloft));
         Assert.DoesNotContain(body, _wild.Bodies);
@@ -352,16 +357,29 @@ public sealed class SkyHerdTests : IDisposable
     }
 
     /// <summary>Something goes wrong as its body is taken away: it is theirs all the same, and nobody meets it in the wild.</summary>
-    [Fact]
-    public void WhatGoesWrongWithItsBodyDoesNotKeepItFromThem()
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public void WhatGoesWrongWithItsBodyDoesNotKeepItFromThem(bool disconnected)
     {
         Wins(Ann);
-        var id = Assert.Single(_wild.Won).Id;
+        var (body, id) = (One.Body, Assert.Single(_wild.Won).Id);
         _wild.RemoveTrips = static () => throw new InvalidOperationException("the game can't take it away");
-        _wild.World.Characters.Remove(Ann);
-        _wild.Players.Remove(Ann);
-        Run(1);
-        Assert.Equal((id, true), (Assert.Single(_wild.TakenIn).Kept, _wild.TakenIn[0].IsAloft));
+        if (disconnected)
+        {
+            _wild.World.Characters.Remove(Ann);
+            _wild.Players.Remove(Ann);
+            Run(1);
+            Assert.Empty(_wild.TakenIn);
+        }
+        else
+        {
+            GetsOffInTheAir(One);
+            var taken = Assert.Single(_wild.TakenIn);
+            Assert.Equal((id, true), (taken.Kept, taken.IsAloft));
+        }
+        var win = Assert.Single(_wild.Won);
+        Assert.Equal((Ann, body, id), (win.Player, win.Horse.Body, win.Id));
         Assert.Empty(_herds.All.SelectMany(herd => herd.Horses));
         Assert.Contains(_wild.World.Warnings, line => line.Contains("the game can't take it away"));
     }
@@ -398,16 +416,20 @@ public sealed class SkyHerdTests : IDisposable
             GetsOn(Ann);
             Run(12, () => { Answers(); Follows(Ann); });
         }
-        var body = One.Body;
+        var (body, kept) = (One.Body, One.Kept);
         Assert.True(At.Y > 20, Notes);
         _wild.World.Characters.Remove(Ann);
         _wild.Players.Remove(Ann);
         Put(Bob, _home.Along(0, 100));
         if (won)
         {
-            // It is theirs, wherever they are.
+            // The stable already has it. A departed player cannot receive another handover.
             Assert.True(Until(() => !_wild.Bodies.Contains(body), 1), Notes);
-            Assert.True(Assert.Single(_wild.TakenIn).IsAloft);
+            var win = Assert.Single(_wild.Won);
+            Assert.Equal((Ann, body), (win.Player, win.Horse.Body));
+            Assert.Equal(win.Id, kept);
+            Assert.Empty(_wild.TakenIn);
+            Assert.False(_herds.HasUpThere(Ann));
         }
         else
         {
@@ -530,5 +552,52 @@ public sealed class SkyHerdTests : IDisposable
         Assert.Single(_wild.Won);
         for (var i = 0; i < 90; i++) _wild.World.StepMoves();
         Assert.Equal(0, _wild.Held);
+    }
+
+    /// <summary>Tamed while someone stays beyond sight of its home, the next one comes after its days away and /horse find does not send anybody to an empty meadow.</summary>
+    [Fact]
+    public void AfterItsDaysAwayANewOneComesWhileSomebodyStaysNear()
+    {
+        _wild.LikedBy = (at, life) => HerdSquare.Of(at, life.Map) == _plan.Square ? 1 : 0;
+        Wins(Ann);
+        Put(Bob, _home.Along(180, 125));
+        var (first, body) = (One, One.Body);
+        Assert.True(Until(() => first.Ride is null, 6, () =>
+        {
+            var step = _step % 20;
+            _wild.World.Input.Current = FakeWorld.Keys(_step + 1, step is >= 5 and < 9 ? PlayerInputButtons.Sneak | (step == 7 ? PlayerInputButtons.Jump : 0) : 0);
+        }), Notes);
+        _wild.Players.Remove(Ann);
+        Run(2);
+        var herd = Assert.Single(_herds.Herds, h => h.Plan.Square == _plan.Square);
+        Assert.Empty(herd.Horses);
+        Assert.Empty(_wild.Bodies);
+
+        // One day short: the book and the meadow both wait.
+        for (var day = 1; day < WildWings.Life.DaysUntilNext; day++) _wild.Notes.Morning();
+        Run(3);
+        Assert.Same(herd, Assert.Single(_herds.Herds, h => h.Plan.Square == _plan.Square));
+        Assert.Empty(herd.Horses);
+        var wait = _herds.Seek(Bob, _wild.Players[Bob].At, Mounts.Winged).Then;
+        Assert.True(Until(() => wait.IsCompleted, 5));
+        Assert.Equal(["admin/find-back-tomorrow"], wait.Result.Select(line => line.Key));
+        Assert.Empty(_wild.Pins);
+
+        // On the return day while somebody watches the meadow, nothing pops in before their eyes.
+        Put(Bob, _home.Along(180, 80));
+        _wild.Notes.Morning();
+        Run(3);
+        Assert.Empty(herd.Horses);
+        Assert.Empty(_wild.Bodies);
+
+        // Once nobody sees the meadow (still within GoBeyond so the old herd stays loaded), the replacement comes and matches /horse find.
+        Put(Bob, _home.Along(180, 125));
+        var found = _herds.Seek(Bob, _wild.Players[Bob].At, Mounts.Winged).Then;
+        Assert.True(Until(() => found.IsCompleted, 5));
+        Assert.Equal(herd.Home, _wild.Pins[Bob].At);
+        Assert.True(Until(() => herd.Horses.Count == 1 && !herd.Horses[0].Body.IsNone && herd.Horses[0].Aloft, 10), Notes);
+        Assert.Same(herd, Assert.Single(_herds.Herds, h => h.Plan.Square == _plan.Square));
+        Assert.Equal((first.Deal.Place, first.Deal.Turn + 1, WildWings.Coat), (herd.Horses[0].Deal.Place, herd.Horses[0].Deal.Turn, herd.Horses[0].Deal.Coat));
+        Assert.NotEqual(body, herd.Horses[0].Body);
     }
 }

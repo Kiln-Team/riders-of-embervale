@@ -17,6 +17,8 @@ public sealed class OwnTreesTests
     private sealed class Wood : IOwnTreesWorld
     {
         internal readonly List<HuntSolid> Stand = [];
+        internal readonly Dictionary<EntityId, WorldPosition> Places = [];
+        internal readonly List<WorldPosition> Checked = [];
         internal readonly List<(EntityId Rider, EntityId Tree, bool Planted, double At)> Fallen = [];
         internal readonly List<OwnFelled> Told = [];
         internal readonly List<(WorldPosition At, Vector3 Way, float Size, double After, double Then)> Seen = [];
@@ -35,6 +37,7 @@ public sealed class OwnTreesTests
         internal EntityId Tree(double x, double z, double high = 9, string name = Oak, double foot = Ground)
         {
             EntityId one = new((uint)(1000 + Stand.Count));
+            Places[one] = new(x, foot, z);
             Stand.Add(new(name, new(x - 0.25, foot, z - 0.25), new(x + 0.25, foot + high, z + 0.25), one));
             Stand.Add(new(name, new(x - 1.5, foot + high, z - 1.5), new(x + 1.5, foot + high + 3, z + 1.5), one));
             return one;
@@ -53,7 +56,13 @@ public sealed class OwnTreesTests
             return new Look(this, min, max);
         }
 
-        public OwnLand Whose(EntityId rider, WorldPosition foot) => Holds(foot);
+        public WorldPosition? Stands(EntityId tree) => Places.TryGetValue(tree, out var at) ? at : null;
+
+        public OwnLand Whose(EntityId rider, WorldPosition foot)
+        {
+            Checked.Add(foot);
+            return Holds(foot);
+        }
 
         public bool Fells(EntityId dragon, EntityId rider, EntityId tree, bool planted, bool burnt)
         {
@@ -63,6 +72,7 @@ public sealed class OwnTreesTests
             Fallen.Add((rider, tree, planted, Now));
             if (burnt) Burnt.Add(tree);
             Stand.RemoveAll(s => s.One == tree);
+            Places.Remove(tree);
             return true;
         }
 
@@ -242,14 +252,96 @@ public sealed class OwnTreesTests
         Assert.True(Fell(1.4f) > Fell(1));
     }
 
-    /// <summary>A tree that grew again since the last look isn't in the list: what she is stopped by is asked for by itself.</summary>
+    /// <summary>A tree that grew again since the last look isn't in the list: what she is stopped by is asked for by itself, if the world can say where it stands.</summary>
     [Fact]
     public void WhatSheRanIntoFallsThoughNobodyKnewOfIt()
     {
         EntityId unknown = new(77);
-        var game = new Flight { Touches = (unknown, 20) }.Run(1);
-        Assert.Equal([unknown], game.Wood.Down);
-        Assert.Empty(new Flight { Touches = (unknown, 1) }.Run(1).Wood.Fallen);
+        var game = new Flight { Touches = (unknown, 20) };
+        game.Wood.Places[unknown] = new(0, Ground, 5);
+        Assert.Equal([unknown], game.Run(1).Wood.Down);
+
+        var slow = new Flight { Touches = (unknown, 1) };
+        slow.Wood.Places[unknown] = new(0, Ground, 5);
+        Assert.Empty(slow.Run(1).Wood.Fallen);
+
+        var unplaced = new Flight { Touches = (unknown, 20) }.Run(1);
+        Assert.Empty(unplaced.Wood.Fallen);
+        Assert.Empty(unplaced.Wood.Checked);
+    }
+
+    /// <summary>Hitting an overhanging tree checks the land where the tree stands, not under the dragon's feet, before and after the look is ready.</summary>
+    [Theory]
+    [InlineData(true, true)]
+    [InlineData(true, false)]
+    [InlineData(false, true)]
+    [InlineData(false, false)]
+    public void HittingATreeChecksItsOwnLandNotTheDragonsFeet(bool beforeList, bool treeInBase)
+    {
+        var game = new Flight { Goes = new(0, 0, 4), Feet = new(0, Ground + 1, 0) };
+        game.Wood.Takes = beforeList ? 1000 : 1;
+        game.Wood.Holds = at => treeInBase == (at.X >= 10) ? OwnLand.Theirs : OwnLand.Wild;
+        var tree = game.Wood.Tree(12, 0);
+        if (!beforeList)
+        {
+            game.Trees.Knows(new(-300, Ground - 200, -300), new(300, Ground + 200, 300), game.Wood.Stand);
+            game.Run(2);
+            game.Feet = new(0, Ground + 1, 0);
+        }
+        game.Touches = (tree, 20);
+        game.Run(1);
+        Assert.Equal(treeInBase ? [] : [tree], game.Wood.Down);
+        Assert.Equal(12, Assert.Single(game.Wood.Checked).X);
+        if (!treeInBase) Assert.Equal(12, Assert.Single(game.Wood.Seen).At.X);
+    }
+
+    /// <summary>Both the sweep and direct contact check the tree's root for bases and protected zones, for a wild dragon too.</summary>
+    [Theory]
+    [InlineData(true)]
+    [InlineData(false)]
+    public void AnOverhangingTreeChecksItsRootOnBothCollisionPaths(bool treeInBase)
+    {
+        var sweep = new Flight { Goes = new(0, 0, 35), Feet = new(0, Ground + 1, 0) };
+        sweep.Wood.Holds = at => treeInBase == (at.X >= 10) ? OwnLand.Theirs : OwnLand.Wild;
+        var tree = sweep.Wood.Tree(12, 40);
+        // A branch reaching across the base edge into the dragon's path.
+        sweep.Wood.Stand.Add(new(Oak, new(-1, Ground + 3, 39), new(12, Ground + 6, 41), tree));
+        sweep.Run(2);
+        Assert.Equal(treeInBase ? [] : [tree], sweep.Wood.Down);
+        Assert.Equal(12, Assert.Single(sweep.Wood.Checked).X);
+
+        // Protected zone on the tree's side spares it even with AlsoBases; wild dragon obeys the same rule.
+        var spared = new Flight(ridden: false) { Goes = new(0, 0, 4), Feet = new(0, Ground + 1, 0), Destroys = FireDestroys.AlsoBases };
+        spared.Trees.Comes(Dragon);
+        spared.Wood.Takes = 1000;
+        spared.Wood.Holds = at => at.X >= 10 ? OwnLand.Spared : OwnLand.Wild;
+        var root = new EntityId(77);
+        spared.Wood.Places[root] = new(12, Ground, 0);
+        spared.Touches = (root, 20);
+        spared.Run(1);
+        Assert.Empty(spared.Wood.Down);
+        Assert.Equal(12, Assert.Single(spared.Wood.Checked).X);
+    }
+
+    /// <summary>A tree whose location is gone or reused elsewhere before its wait ends is never asked about or felled.</summary>
+    [Theory]
+    [InlineData(true)]
+    [InlineData(false)]
+    public void AContactedTreeWhoseLocationVanishesOrMovesIsNotFelled(bool vanishes)
+    {
+        var game = new Flight { Goes = new(0, 0, 4), Feet = new(0, Ground + 1, 0) };
+        game.Wood.Takes = 1000;
+        var tree = new EntityId(77);
+        game.Wood.Places[tree] = new(12, Ground, 0);
+        game.Touches = (tree, 20);
+        game.Run(0.1);
+        game.Touches = null;
+        if (vanishes) game.Wood.Places.Remove(tree);
+        else game.Wood.Places[tree] = new(60, Ground, 0);
+        game.Run(1);
+        Assert.Empty(game.Wood.Down);
+        Assert.Empty(game.Wood.Checked);
+        Assert.Empty(game.Wood.Asked);
     }
 
     // ------------------------------------------------------------------------------------------------------- not too young
@@ -272,7 +364,11 @@ public sealed class OwnTreesTests
         // The land is looked at anew, and there it stands, right before her.
         var born = game.Wood.Now;
         var tree = how == "touch" ? new EntityId(77) : game.Wood.Tree(0, game.Feet.Z + 7);
-        if (how == "touch") game.Touches = (tree, 20);
+        if (how == "touch")
+        {
+            game.Wood.Places[tree] = new(0, Ground, game.Feet.Z + 7);
+            game.Touches = (tree, 20);
+        }
         else game.Trees.Knows(new(-300, Ground - 200, -300), new(300, Ground + 200, 300), game.Wood.Stand);
         if (how == "fire") game.Burns(new(0, Ground + 5, game.Feet.Z - 10), Vector3.UnitZ, null, 1);
         game.Run(3);

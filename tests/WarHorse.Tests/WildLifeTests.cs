@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: MIT
 #pragma warning disable xUnit1031  // each task is over by then: the harness has stepped until it was
 using System.Numerics;
+using System.Text.Json.Nodes;
 using Kiln;
 using Xunit;
 
@@ -35,10 +36,10 @@ public sealed class WildLifeTests : IDisposable
 
     // --------------------------------------------------------------------------------------------------------- the scene
 
-    private void Put(EntityId player, Flat at, bool sneaks = false)
+    private void Put(EntityId player, Flat at, bool sneaks = false, double y = 0)
     {
-        _wild.Players[player] = new WildVisitor(player, player.Value, new(at.X, 0, at.Z), Sneaks: sneaks);
-        _wild.World.Places[player] = new(at.X, 0, at.Z);
+        _wild.Players[player] = new WildVisitor(player, player.Value, new(at.X, y, at.Z), Sneaks: sneaks);
+        _wild.World.Places[player] = new(at.X, y, at.Z);
     }
 
     private void Leaves(EntityId player)
@@ -837,6 +838,123 @@ public sealed class WildLifeTests : IDisposable
         Assert.Equal(Plan.Size, _wild.Notes.Horses(Plan, ["bay"]).Count);
     }
 
+    [Fact]
+    public void AReplacementJoinsALoadedHerdOnceNobodySeesItsMeadow()
+    {
+        Comes();
+        var herd = Herd;
+        var dead = Horses[0];
+        var kept = Horses.Skip(1).ToArray();
+        var keptBodies = kept.Select(h => h.Body).ToArray();
+        _wild.Dead.Add(dead.Body);
+        Run(1);
+        Assert.Equal(Plan.Size - 1, Horses.Count);
+
+        // One day short, out of sight but within GoBeyond: the old herd stays loaded and waits for the timer.
+        Put(Ann, Home.Along(0, 125));
+        for (var day = 1; day < WildNumbers.DaysUntilNext; day++) _wild.Notes.Morning();
+        Run(3);
+        Assert.Same(herd, Herd);
+        Assert.Equal(Plan.Size - 1, Horses.Count);
+
+        // On the return day while somebody watches the meadow, nothing pops in before their eyes.
+        Put(Ann, Home.Along(0, 80));
+        _wild.Notes.Morning();
+        Run(3);
+        Assert.Same(herd, Herd);
+        Assert.Equal(Plan.Size - 1, Horses.Count);
+
+        // Out of sight again (still within GoBeyond): the replacement joins while existing members stay intact.
+        Put(Ann, Home.Along(0, 125));
+        Assert.True(Until(() => Horses.Count == Plan.Size && Horses.All(h => !h.Body.IsNone), 6));
+        Assert.Same(herd, Herd);
+        Assert.All(kept, h => Assert.Contains(h, Horses));
+        Assert.Equal(keptBodies, kept.Select(h => h.Body));
+        var added = Assert.Single(Horses, h => h.Deal.Place == dead.Deal.Place);
+        Assert.Equal(dead.Deal.Turn + 1, added.Deal.Turn);
+        Assert.NotEqual(dead.Deal.Seed, added.Deal.Seed);
+        Assert.Contains(added.Body, _wild.Bodies);
+    }
+
+    [Fact]
+    public void ReplacementsInALoadedHerdRespectTheBodyCap()
+    {
+        Comes();
+        var herd = Herd;
+        _wild.Dead.Add(Horses[0].Body);
+        _wild.Dead.Add(Horses[1].Body);
+        Run(1);
+        Assert.Equal(Plan.Size - 2, herd.Horses.Count);
+
+        var stand = Home.Along(0, 125);
+        Put(Ann, stand);
+        Run(1);
+        var spot = 0;
+        while (_herds.All.Sum(h => h.Horses.Count) < WildNumbers.BodiesAtOnce)
+        {
+            var at = stand.Along(spot++ * 17, 5);
+            _herds.Release(new TamedHorse(), new(at.X, 0, at.Z), 0);
+        }
+        Assert.Equal(WildNumbers.BodiesAtOnce, _herds.All.Sum(h => h.Horses.Count));
+
+        for (var day = 0; day < WildNumbers.DaysUntilNext; day++) _wild.Notes.Morning();
+        Run(3);
+        Assert.Equal(Plan.Size - 2, herd.Horses.Count);
+        Assert.Equal(WildNumbers.BodiesAtOnce, _herds.All.Sum(h => h.Horses.Count));
+
+        // Free one slot: only one of the two waiting replacements joins.
+        _wild.Dead.Add(_herds.Freed[0].Horses[0].Body);
+        Run(3);
+        Assert.Equal(Plan.Size - 1, herd.Horses.Count);
+        Assert.Equal(WildNumbers.BodiesAtOnce, _herds.All.Sum(h => h.Horses.Count));
+
+        // Free one more slot: the second joins too.
+        _wild.Dead.Add(_herds.Freed[0].Horses[0].Body);
+        Run(3);
+        Assert.Equal(Plan.Size, herd.Horses.Count);
+        Assert.Equal(WildNumbers.BodiesAtOnce, _herds.All.Sum(h => h.Horses.Count));
+        Assert.All(herd.Horses, h => Assert.False(h.Body.IsNone));
+    }
+
+    [Fact]
+    public void ABrokenOrTakenLoadedHerdDoesNotRepopulate()
+    {
+        Comes();
+        var herd = Herd;
+        var broken = Horses[0];
+        Put(Ann, Home.Along(0, 145));
+        _wild.Trips = body => { if (body == broken.Body) throw new InvalidOperationException("made up"); };
+        Run(0.5);
+        _wild.Trips = null;
+        Assert.Equal(Plan.Size - 1, Horses.Count);
+        Run(3);
+        Assert.Equal(Plan.Size - 1, Horses.Count);
+
+        // An unwanted herd that stays loaded only for a busy horse does not repopulate.
+        _wild.Dead.Add(Horses[0].Body);
+        Run(1);
+        Assert.Equal(Plan.Size - 2, Horses.Count);
+        var busy = Horses[0];
+        busy.Taken = true;
+        _wild.Settings.Taming.WildHerds = WildHerdsAmount.None;
+        for (var day = 0; day < WildNumbers.DaysUntilNext; day++) _wild.Notes.Morning();
+        Run(3);
+        Assert.Same(herd, Herd);
+        Assert.Equal(Plan.Size - 2, Horses.Count);
+
+        // A base built at the meadow before the return day stops the replacement and gives up the spot.
+        busy.Taken = false;
+        _wild.Settings.Taming.WildHerds = WildHerdsAmount.Many;
+        _wild.Base = at => at.To(Home) < 50;
+        var born = _wild.Born.Count;
+        Run(3);
+        Assert.DoesNotContain(herd, _herds.Herds);
+        Assert.All(_wild.Born.Skip(born), at => Assert.True(Flat.Of(at).To(Home) >= 50));
+        Assert.All(_herds.Herds, h => Assert.True(Flat.Of(h.Home).To(Home) >= 50));
+        var record = _wild.Notes.Find(Plan.Square)!;
+        Assert.True(!HerdBook.Stands(record) || new Flat(record.X, record.Z).To(Home) >= 50);
+    }
+
     // ----------------------------------------------------------------------------------------------------------- a taming
 
     [Fact]
@@ -1288,6 +1406,93 @@ public sealed class WildLifeTests : IDisposable
         Assert.False(horse.Eats);
     }
 
+    [Theory]
+    [InlineData(5, false)]
+    [InlineData(-5, false)]
+    [InlineData(2, false)]
+    [InlineData(2, true)]
+    public void APlayerAboveOrBelowDoesNotBlockTheFeedPrompt(double height, bool bridgeDeck)
+    {
+        Comes();
+        var horse = Horses[0];
+        if (bridgeDeck) _wild.World.GroundAt = above => (Probe.Yes, above with { Y = height });
+        // Ben stands directly above or below the horse; nobody within reach gets a prompt yet.
+        Put(Ben, Flat.Of(horse.At), y: height);
+        Run(0.5);
+        Assert.False(_wild.Prompts.ContainsKey(horse.Body));
+        // Ann steps up to its nose while Ben stays directly overhead/underneath: Ann gets the prompt and feeds it.
+        var nose = horse.Mount.Times.Outline.Front + 0.8;
+        void Place()
+        {
+            Put(Ben, Flat.Of(horse.At), y: height);
+            Before(Ann, horse, nose);
+        }
+        Place();
+        Assert.True(Until(() => Offers(horse, "prompt/feed") && _wild.Prompts[horse.Body].Reader == Ann, 2, Place), "Ann never got the feed prompt");
+        // PromptReach agrees: Ann has the prompt and Ben has none.
+        var reach = new FakeReach
+        {
+            Height = _ => bridgeDeck ? height : 0,
+            Places = { [horse.Body] = _wild.World.TransformOf(horse.Body)!.Value },
+            People = { [Ann] = (_wild.Players[Ann].At, default), [Ben] = (_wild.Players[Ben].At, default) },
+            Lit = { [horse.Body] = new(horse.Mount, "prompt/feed", _wild.Prompts[horse.Body].Reader) },
+        };
+        reach.Steps();
+        Assert.Equal(horse.Body, reach.Picks.Of(Ann)?.Body);
+        Assert.Equal(EntityId.None, reach.Picks.Of(Ben)?.Body);
+        var food = _wild.Food;
+        Accept(Ann, horse);
+        Assert.Equal(food - 1, _wild.Food);
+        Assert.True(horse.Eats);
+        Assert.Equal(Ann.Value, horse.Bond.Tamer);
+    }
+
+    [Fact]
+    public void ASatedFriendAboveDoesNotBlockAnotherPlayer()
+    {
+        Comes();
+        var horse = Horses.MinBy(h => h.Deal.Rarity)!;
+        Beside(Ann, horse);
+        while (!horse.Bond.Sated)
+        {
+            Feeds(Ann, horse);
+            Eaten(horse);
+            Run(0.3);
+        }
+        Assert.False(horse.Bond.Full);
+        Put(Ann, Flat.Of(horse.At).Along(0, WildNumbers.NearnessWithin + 5));
+        Run(0.5);
+        _wild.Told.Clear();
+        // Ann (the sated friend) stands on a bridge directly above the horse; Ben stands at its nose below.
+        var nose = horse.Mount.Times.Outline.Front + 0.8;
+        void Place()
+        {
+            Put(Ann, Flat.Of(horse.At), y: 5);
+            Before(Ben, horse, nose);
+        }
+        Place();
+        Assert.True(Until(() => Offers(horse, "prompt/feed") && _wild.Prompts[horse.Body].Reader == Ben, 2, Place), "Ben was blocked by the sated friend overhead");
+        Assert.Empty(_wild.Lines);
+    }
+
+    [Fact]
+    public void APlayerOnAnEvenSlopeWithinReachStillGetsTheFeedPrompt()
+    {
+        Comes();
+        var horse = Horses[0];
+        var (origin, yaw) = (Flat.Of(horse.At), horse.Yaw);
+        var (sin, cos) = Math.SinCos(yaw * Math.PI / 180);
+        double Slope(WorldPosition p) => Math.Clamp(0.45 * ((p.X - origin.X) * sin + (p.Z - origin.Z) * cos), 0, 2.2);
+        _wild.World.GroundAt = above => (Probe.Yes, above with { Y = Slope(above) });
+        var stand = origin.Along(yaw, 3.6);
+        Put(Ann, stand, y: Slope(new(stand.X, 0, stand.Z)));
+        Assert.True(Until(() => Offers(horse, "prompt/feed") && _wild.Prompts[horse.Body].Reader == Ann, 2));
+        var food = _wild.Food;
+        Accept(Ann, horse);
+        Assert.Equal(food - 1, _wild.Food);
+        Assert.True(horse.Eats);
+    }
+
     [Theory, InlineData(false), InlineData(true)]
     public void AMealIsGivenBackWhenTheFeederIsGoneBeforeItComes(bool replaced)
     {
@@ -1698,5 +1903,117 @@ public sealed class WildLifeTests : IDisposable
             other.Answers(horse);
         });
         Assert.True(signs > 20);
+    }
+
+    private static string WithThanks()
+    {
+        var file = (JsonObject)JsonNode.Parse(Mounts.Files()["horse"]!)!;
+        file["parts"]!["herds"]!["tamed"]!["thanks"] = "shake";
+        return file.ToJsonString();
+    }
+
+    /// <summary>Winning a mount that thanks its winner, then leaving during the thanks while another character takes that slot, must never hand the mount to the replacement character.</summary>
+    [Fact]
+    public void AWinDuringThanksIsNeverGivenToTheNextCharacterInThatSlot()
+    {
+        using var lives = Mounts.With("horse", WithThanks());
+        var plan = HerdPlan.Of(5, new(3, 3));
+        var home = plan.Spots().First();
+        var wild = new FakeWild();
+        wild.Settings.Taming.WildHerds = WildHerdsAmount.Many;
+        for (var x = 0; x < 7; x++)
+            for (var z = 0; z < 7; z++) wild.Notes.Nothing(new(x, z), 1);
+        wild.Notes.Found(plan.Square, new(home.X, 0, home.Z), 1, 1);
+        var herds = new WildHerds(wild, wild.World, null!);
+        var annKey = new CharacterKey(5, Guid.NewGuid());
+        var benKey = new CharacterKey(6, Guid.NewGuid());
+        var camKey = new CharacterKey(7, Guid.NewGuid());
+        wild.World.Characters[Ann] = annKey;
+        wild.World.Characters[Ben] = benKey;
+        ulong step = 0;
+        void PutOne(EntityId player, uint id, Flat at)
+        {
+            wild.Players[player] = new WildVisitor(player, id, new(at.X, 0, at.Z));
+            wild.World.Places[player] = new(at.X, 0, at.Z);
+        }
+        bool StepUntil(Func<bool> done, double most, Action? each = null)
+        {
+            for (var t = 0.0; t < most && !done(); t += Dt)
+            {
+                each?.Invoke();
+                (wild.World.Asked, wild.Looked) = (false, 0);
+                herds.Tick(new SaddleTick(++step, Dt));
+                wild.Obey(Dt);
+                wild.World.StepMoves();
+                wild.World.SeatAll();
+            }
+            return done();
+        }
+        // Keep Ben nearby so the herd stays loaded after Ann leaves.
+        PutOne(Ann, Ann.Value, home.Along(0, 100));
+        PutOne(Ben, Ben.Value, home.Along(0, 60));
+        StepUntil(() => false, 4);
+        var horse = Assert.Single(herds.Herds).Horses[0];
+        void BesideOne(EntityId player, uint id, double metres = 2.4) => PutOne(player, id, Flat.Of(horse.At).Along(horse.Yaw + 90, metres));
+        BesideOne(Ann, Ann.Value);
+        for (var meals = 0; meals < 12 && !(wild.Prompts.TryGetValue(horse.Body, out var p) && p.Key == "prompt/get-on"); meals++)
+        {
+            Assert.True(StepUntil(() => wild.Prompts.TryGetValue(horse.Body, out var q) && q.Key == "prompt/feed", 20));
+            wild.Prompts[horse.Body].Accept(Ann);
+            Assert.True(StepUntil(() => !horse.Eats, WildNumbers.EatsAnyway + horse.Life.Acts.EatHand.Seconds + 1));
+            StepUntil(() => false, 0.5);
+            StepUntil(() => wild.Prompts.TryGetValue(horse.Body, out var q) && q.Key == "prompt/get-on", horse.Bond.Trust > WildNumbers.FromMeals - 0.01 ? 20 : 0);
+        }
+        BesideOne(Ann, Ann.Value, 1.6);
+        wild.World.SeatBody = horse.Body;
+        wild.Prompts[horse.Body].Accept(Ann);
+        Assert.True(StepUntil(() => horse.Ride is { Bucks: true }, 6));
+        Assert.True(StepUntil(() => horse.Ride is null, 60, () =>
+            wild.World.Input.Current = FakeWorld.Keys(step + 1) with { Move = herds.SeenBy(Ann)?.Sign ?? default }));
+        Assert.NotNull(horse.Thanks);
+        Assert.Equal(Ann.Value, horse.WonBy);
+
+        // Ann leaves during the rub, and Cam takes Ann's EntityId slot.
+        wild.Players.Remove(Ann);
+        wild.World.Characters[Ann] = camKey;
+        PutOne(Ann, 900, Flat.Of(horse.At).Along(horse.Yaw + 90, 2.0));
+        StepUntil(() => false, WildNumbers.ThanksMost + 1);
+
+        Assert.Empty(wild.TakenIn);
+        Assert.Null(horse.Thanks);
+        Assert.Contains(horse, Assert.Single(herds.Herds).Horses);
+        Assert.NotEqual(WildMood.Held, horse.Mind.Mood);
+        Assert.False(wild.Prompts.TryGetValue(horse.Body, out var prompt) && prompt.Key == "prompt/take-along");
+
+        // When the winning character returns in a new slot, only they can take the mount.
+        var annBack = new EntityId(25);
+        wild.World.Characters[annBack] = annKey;
+        BesideOne(annBack, Ann.Value, 2.0);
+        Assert.True(StepUntil(() => wild.Prompts.TryGetValue(horse.Body, out var q) && q.Key == "prompt/take-along" && q.Reader == annBack, 5));
+        wild.Prompts[horse.Body].Accept(annBack);
+        Assert.Single(wild.TakenIn);
+        Assert.DoesNotContain(horse, Assert.Single(herds.Herds).Horses);
+    }
+
+    /// <summary>Leaving after winning the bucking while dismounting, and having another character take the slot, must not give them the mount.</summary>
+    [Fact]
+    public void AWinDuringDismountIsNeverGivenToTheNextCharacterInThatSlot()
+    {
+        var horse = Mounted();
+        Put(Ben, Home.Along(0, 60));
+        Assert.True(Until(() => horse.Ride is { End: WildRideEnd.Won }, 60, () => Answers(horse)));
+        Assert.NotNull(horse.Ride);
+
+        _wild.Told.Clear();
+        _wild.World.Characters[Ann] = new CharacterKey(7, Guid.NewGuid());
+        _wild.Players[Ann] = new WildVisitor(Ann, 900, new(horse.At.X + 2, 0, horse.At.Z));
+        _wild.World.Places[Ann] = new(horse.At.X + 2, 0, horse.At.Z);
+        Run(1);
+
+        Assert.Null(horse.Ride);
+        Assert.Empty(_wild.TakenIn);
+        Assert.Empty(_wild.Told);
+        Assert.Contains(horse, Horses);
+        Assert.NotEqual(WildMood.Held, horse.Mind.Mood);
     }
 }

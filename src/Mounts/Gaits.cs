@@ -12,7 +12,7 @@ internal sealed class Gaits
     /// <param name="Leads">It has two sides, and changes them in a turn.</param>
     /// <param name="Fade">Seconds the body takes to go over into it, for one with <c>next</c>.</param>
     /// <param name="Next">The gaits that may come right after it (<c>next</c>); null: any.</param>
-    private readonly record struct Row(HorseGait Gait, double Speed, double From, double Until, double Stride, (double Least, double Most) Turns, bool Leads, double Fade, HorseGait[]? Next);
+    private readonly record struct Row(HorseGait Gait, double Speed, double From, double Until, double Stride, double Starts, (double Least, double Most) Turns, bool Leads, double Fade, HorseGait[]? Next);
 
     private readonly Row[] _rows;
     private readonly Row[] _by = new Row[Known.Length];
@@ -53,7 +53,10 @@ internal sealed class Gaits
         double At(string clip) => clip.Length == 0 ? speed : part["also"][clip].Number("speed");
         var turns = part.Has("turns_at") ? part.Words("turns_at") : ["", ""];
         HorseGait[]? next = part.Has("next") ? [.. part.Words("next").Select(name => Known.FirstOrDefault(k => k.Name == name) is { Name: not null } known ? known.Gait : throw part.Wrong("next", $"has {name}, and that is no gait"))] : null;
-        return new(gait, speed, part.Number("from"), part.Number("until"), part.Number("frames") / 60, (At(turns[0]), At(turns[^1])), part.Has("other_lead"), next is null ? 0 : part.Number("fade"), next);
+        var frames = part.Number("frames");
+        // The clip maker starts on the nearest whole frame (art/kit/gait.py).
+        var starts = Math.Round(part.Number("starts", 0) * frames) / frames;
+        return new(gait, speed, part.Number("from"), part.Number("until"), frames / 60, starts, (At(turns[0]), At(turns[^1])), part.Has("other_lead"), next is null ? 0 : part.Number("fade"), next);
     }
 
     private Row By(HorseGait gait) => _by[gait - HorseGait.Walk];
@@ -62,6 +65,8 @@ internal sealed class Gaits
     internal double SpeedOf(HorseGait gait) => By(gait).Speed;
     /// <summary>Seconds of one stride, the same way.</summary>
     internal double StrideOf(HorseGait gait) => By(gait).Stride;
+    /// <summary>Where in the stride the first frame of the clip lies. Add to the clip phase to meet the feet.</summary>
+    internal double StartsAt(HorseGait gait) => By(gait).Starts;
     internal (double Least, double Most) TurnsOf(HorseGait gait) => By(gait).Turns;
     internal bool Has(HorseGait gait) => By(gait).Gait == gait;
     internal bool HasLeads(HorseGait gait) => Has(gait) && By(gait).Leads;

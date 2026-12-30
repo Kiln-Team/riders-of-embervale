@@ -6,7 +6,7 @@ using Kiln;
 namespace WarHorse;
 
 /// <summary>The running game, for <see cref="DiveShow"/>. The camera is that of <see cref="LiveBreaths"/>: a mod has one at a time.</summary>
-internal sealed class LiveDiveScreen(LiveBreaths eyes, Logger log) : IDiveScreen
+internal sealed class LiveDiveScreen(LiveBreaths eyes, Logger log, Action<string, float, SoundScene>? play = null) : IDiveScreen
 {
     private static readonly (PlayerStateId Is, string Says)[] s_needs =
     [
@@ -96,7 +96,13 @@ internal sealed class LiveDiveScreen(LiveBreaths eyes, Logger log) : IDiveScreen
 
     public void Hear(string cue, double volume)
     {
-        try { if (Sound.Available) Sound.Play2D(SoundId.Named(HorseKinds.ModId, cue), (float)Math.Clamp(volume, 0, 1), SoundScene.Ambience); }
+        var loud = (float)(Math.Clamp(volume, 0, 1) * Math.Clamp(HorseSounds.Volume(), 0f, 1f));
+        if (!(loud > 0)) return;
+        try
+        {
+            if (play is not null) play(cue, loud, SoundScene.Ambience);
+            else if (Sound.Available) Sound.Play2D(SoundId.Named(HorseKinds.ModId, cue), loud, SoundScene.Ambience);
+        }
         catch (Exception e) when (e is KilnUnavailableException or InvalidOperationException or ArgumentException) { Once(cue, $"The sound '{cue}' of her dive is not played: {e.Message}"); }
     }
 

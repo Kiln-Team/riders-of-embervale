@@ -1,0 +1,175 @@
+{
+  "config": {
+    "riding": {
+      "name": "Riding",
+      "autoPathing": {
+        "name": "Auto pathing",
+        "description": "Helps your mount hop low ledges, skirt small obstacles and slow down before walls and cliffs while you ride or it follows you."
+      },
+      "slowedBySnowAndMud": {
+        "name": "Slowed by snow and mud",
+        "description": "How much deep snow and mud slow a ridden mount. 0% means no slowdown, 100% is normal for each animal, 200% is twice as heavy."
+      }
+    },
+    "care": {
+      "name": "Care",
+      "mountsNeedCare": {
+        "name": "Mounts need care",
+        "description": "Mounts get hungry, thirsty and tired while out with you. Turn this off to keep their stats unchanged. They can still live at home."
+      },
+      "mountsNeedFood": {
+        "name": "Mounts need food",
+        "description": "Hunger reduces health and strength."
+      },
+      "mountsNeedWater": {
+        "name": "Mounts need water",
+        "description": "Thirst reduces stamina and slows its recovery."
+      },
+      "mountsNeedRest": {
+        "name": "Mounts need rest",
+        "description": "Tired mounts run and fly more slowly and jump lower."
+      },
+      "howFastTheyNeedIt": {
+        "name": "How fast needs grow",
+        "description": "At 100%, mounts get hungry, thirsty and tired at the usual rate."
+      },
+      "howFarStatsCanFall": {
+        "name": "Maximum stat loss",
+        "description": "How much a stat drops when its bar is empty."
+      },
+      "wellCaredForBonus": {
+        "name": "Bonus for good care",
+        "description": "How much all stats increase for a well-cared-for mount."
+      },
+      "foodLastsHours": {
+        "name": "Time until hungry",
+        "description": "Hours of travel from a full food bar to an empty one."
+      },
+      "waterLastsHours": {
+        "name": "Time until thirsty",
+        "description": "Hours of travel from a full water bar to an empty one."
+      },
+      "restLastsHours": {
+        "name": "Time until tired",
+        "description": "Hours of travel to use up a full rest bar at a normal pace."
+      },
+      "restAtHomeMinutes": {
+        "name": "Time to rest at home",
+        "description": "Minutes to refill the rest bar under a roof."
+      },
+      "homeWithoutPlaceFloor": {
+        "name": "Minimum without a stable",
+        "description": "A mount sent home without a place keeps at least this much in each bar. A mount you win back starts at this level."
+      },
+      "troughReachMeters": {
+        "name": "Trough range",
+        "description": "Maximum distance between a trough and the mount’s place."
+      },
+      "mountsCanRunAway": {
+        "name": "Mounts can run away",
+        "description": "A mount left with an empty bar for too long can run away. Turn this off to bring missing mounts home."
+      },
+      "howLongUntilItRunsAway": {
+        "name": "Time before running away",
+        "description": "Minutes a bar must stay empty while the mount is out."
+      },
+      "mountsGoHomeByThemselves": {
+        "name": "Mounts go home on their own",
+        "description": "A mount left far behind returns to its stable."
+      },
+      "howFarYouCanLeaveIt": {
+        "name": "How far you can leave a mount",
+        "description": "Beyond this distance, the wait before going home begins."
+      },
+      "mountsLiveAtTheirPlace": {
+        "name": "Mounts live at their place",
+        "description": "Show mounts at home while players are nearby. Turn this off to keep the furniture alone."
+      },
+      "mountsAtHomeAroundOnePlace": {
+        "name": "Mounts visible at home",
+        "description": "Show up to this many nearby mounts, starting with the closest."
+      },
+      "mountsWearTheirArmorAtHome": {
+        "name": "Keep armor on at home",
+        "description": "In heavy armor, mounts nap standing up. Armor left at home goes back on when you call."
+      },
+      "secondsBeforeGoingHome": {
+        "name": "Time before going home",
+        "description": "Seconds a mount can stay out of reach before it goes home."
+      },
+      "homeLoadMeters": {
+        "name": "Show mounts within",
+        "description": "How close you need to be to see mounts at home."
+      },
+      "homeUnloadMeters": {
+        "name": "Hide mounts beyond",
+        "description": "Mounts disappear past this distance, at least 5 meters beyond where they appear."
+      },
+      "runawayMinMeters": {
+        "name": "Nearest hiding spot",
+        "description": "How far a runaway travels at least, if it can find safe ground."
+      },
+      "runawayMaxMeters": {
+        "name": "Farthest hiding spot",
+        "description": "How far a runaway travels at most. A lower value uses the minimum distance."
+      },
+      "searchAreaMeters": {
+        "name": "Search radius",
+        "description": "How far from the map marker to look for a runaway."
+      },
+      "statsFallBelow": {
+        "name": "Low need threshold",
+        "description": "Below this level, a need lowers stats and its icon appears while riding."
+      },
+      "wellCaredAbove": {
+        "name": "Good care above",
+        "description": "Every active bar must be above this level to earn the bonus."
+      },
+      "urgentBelow": {
+        "name": "Urgent needs below",
+        "description": "Below this level, the icon pulses and you get a warning if mounts can run away."
+      },
+      "gallopRestMultiplier": {
+        "name": "Fatigue at a gallop",
+        "description": "At 2, galloping or flying hard uses up rest twice as fast."
+      },
+      "unshelteredRestLimit": {
+        "name": "Rest without a roof",
+        "description": "How far rest can recover at an uncovered bed."
+      },
+      "stayRestLimit": {
+        "name": "Rest while waiting",
+        "description": "How far rest can recover while a mount waits away from home."
+      },
+      "finalWarningMinutes": {
+        "name": "Last warning before a runaway",
+        "description": "Minutes before a neglected mount leaves when you get the last warning."
+      },
+      "stayRestSeconds": {
+        "name": "Wait before resting",
+        "description": "How long a mount told to stay waits before resting."
+      },
+      "stayLieMinutes": {
+        "name": "Wait before lying down",
+        "description": "Minutes after the order to stay before a resting mount lies down during the day."
+      },
+      "mountsMayWanderAtHome": {
+        "name": "Mounts may wander at home",
+        "description": "Mounts with a place can be set to stroll around the yard by day and meet each other. Off: the switch is hidden and all mounts stay in their place."
+      },
+      "homeWanderMeters": {
+        "name": "Home wander range",
+        "description": "How far from its place a wandering mount may stroll around the yard by day."
+      }
+    },
+    "rideFeel": {
+      "name": "Ride feel",
+      "description": "On the ground, Full pulls the camera back as you speed up and lets you feel each stride and landing. Soft only widens the view a little and pulls back gently. Off keeps the view steady.",
+      "options": { "Full": "Full", "Soft": "Soft", "Off": "Off" }
+    },
+    "showWhatMyMountNeeds": {
+      "name": "Show what my mount needs",
+      "description": "Show small pictures beside the riding bars when your mount needs food, water or rest."
+    }
+  }
+}

@@ -29,13 +29,21 @@ internal sealed class HorseFetch(IStableHost host, HorseKeeper keeper)
     private sealed class Look
     {
         internal int Left, Free;
-        internal double Waits, Pause, Calm;
+        internal double Waits, Pause, Calm, WaitingForRoom;
+        internal CharacterKey Owner;
+        internal Guid WaitingMount;
     }
 
     private readonly Dictionary<EntityId, Look> _looks = [];
     private double _since;
 
     internal void Reset() => _looks.Clear();
+
+    internal void Forget(EntityId player)
+    {
+        if (!_looks.Remove(player, out var look) || !host.Rules.MountsGoHomeByThemselves || look.Owner.IsNone) return;
+        keeper.LeftWaiting(look.Owner, look.WaitingMount);
+    }
 
     internal void Tick(double seconds)
     {
@@ -45,7 +53,7 @@ internal sealed class HorseFetch(IStableHost host, HorseKeeper keeper)
         _since = 0;
         var here = host.InGame.ToHashSet();
         foreach (var player in _looks.Keys)
-            if (!here.Contains(player)) _looks.Remove(player);
+            if (!here.Contains(player)) Forget(player);
         foreach (var player in here) Watch(player, passed);
     }
 
@@ -55,13 +63,32 @@ internal sealed class HorseFetch(IStableHost host, HorseKeeper keeper)
         if (left == LeftBehind.No)
         {
             if (!_looks.TryGetValue(player, out var last)) return;
-            (last.Left, last.Free) = (0, 0);
+            (last.Left, last.Free, last.WaitingForRoom) = (0, 0, 0);
             last.Waits -= passed;
             last.Calm += passed;
             if (last.Calm >= LongestPause) _looks.Remove(player);
             return;
         }
         if (!_looks.TryGetValue(player, out var look)) _looks[player] = look = new Look();
+        // TakeAway retires the body while the owner is under a low roof or in the air.
+        // HomeReturn cannot see it there. Keep trying to fetch it for the usual minute.
+        if (host.Rules.MountsGoHomeByThemselves)
+        {
+            var owner = host.CharacterOf(player);
+            var mount = host.StableOf(owner).Chosen;
+            if (owner != look.Owner || mount != look.WaitingMount)
+                (look.Owner, look.WaitingMount, look.WaitingForRoom) = (owner, mount, 0);
+        }
+        if (left == LeftBehind.Away && host.Rules.MountsGoHomeByThemselves)
+        {
+            look.WaitingForRoom += passed;
+            if (look.WaitingForRoom >= host.Rules.ReturnDelaySeconds && keeper.EndWait(player))
+            {
+                _looks.Remove(player);
+                return;
+            }
+        }
+        else look.WaitingForRoom = 0;
         look.Calm = 0;
         look.Waits -= passed;
         look.Left++;

@@ -115,7 +115,7 @@ internal sealed class Feeding(IWildHost host, ISaddleHost saddle, WildVisitor wh
     internal bool Step(double seconds, WildVisitor? now)
     {
         if (Is == Fed.Over) return false;
-        if (now is not { } who || Is is Fed.Asks or Fed.Ready && (_waited += seconds) > Waits)
+        if (now is not { } who || who.Entity != Player || who.Id != From || Is is Fed.Asks or Fed.Ready && (_waited += seconds) > Waits)
         {
             Ends();
             return false;
@@ -137,12 +137,13 @@ internal sealed class Feeding(IWildHost host, ISaddleHost saddle, WildVisitor wh
     public void Ends()
     {
         if (Is == Fed.Over) return;
-        if (Is == Fed.Ready) host.Info($"Player {From} feeds the wild {mount.Key}: no hand is held out, for it never began, and they have their food back.");
+        if (Is == Fed.Ready) host.Info($"Player {From} feeds the wild {mount.Key}: no hand is held out, for it never began.");
         Is = Fed.Over;
         Frees();
         if (_hand is { } hand) SaddleCoordinator.Quietly(hand.Dispose);
         _hand = null;
         if (!Gave) _meal?.GiveBack();
+        _meal = null;
     }
 
     private void Frees()

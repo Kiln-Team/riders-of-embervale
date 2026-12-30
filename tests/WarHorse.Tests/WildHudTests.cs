@@ -2,6 +2,7 @@
 // The wild horse on a player's screen: who is told what and when, how the panel moves, and both pictures drawn by a pen that writes down
 // every box and word. With WARHORSE_PAGES set to a file the pictures are written there as JSON.
 using System.Numerics;
+using System.Reflection;
 using System.Text.Json;
 using Kiln;
 using Xunit;
@@ -174,6 +175,125 @@ public sealed class WildHudTests
         server.Wants(Ben, new WildHudTaste(true));
         server.Wants(Ann, new WildHudTaste(false));
         Assert.Equal([(Ann, true), (Ann, false)], host.Tastes);
+    }
+
+    /// <summary>Opening chat or a menu pauses gameplay input samples, and a ride can end between samples: the server still hears of automatic answers on mount-up, on setting changes, and on the next ride.</summary>
+    [Fact]
+    public void AutomaticAnswersReachTheServerWhileGameplayInputIsGated()
+    {
+        const BindingFlags any = BindingFlags.Instance | BindingFlags.NonPublic;
+        var now = 10_000L;
+        var (answered, canSend) = (true, true);
+        List<bool> tastes = [];
+        List<byte> seen = [];
+        var panel = new WildHudPanel(null!, new KeyLearner(), word => seen.Add(word.Number), word => { tastes.Add(word.Answered); return canSend; }, () => answered, () => now);
+        var kit = new KitClient(null!, null!);
+        typeof(KitClient).GetField("_wild", any)!.SetValue(kit, panel);
+        var tick = typeof(KitClient).GetMethod("OnTick", any)!;
+        void Tick() => tick.Invoke(kit, [default(TickInfo)]);
+
+        // Mount-up while chat is open: no GameInput.OnSample runs, yet the first bucking message tells the server.
+        kit.OnWild(WildHudMessage.Of(Sight(1, rides: false)));
+        Tick();
+        Assert.Empty(tastes);
+        kit.OnWild(WildHudMessage.Of(Sight(1, rides: true)));
+        Assert.Equal([true], tastes);
+        now += 200;
+        kit.OnWild(WildHudMessage.Of(Sight(1, rides: true, sign: Vector2.UnitX)));
+        Tick();
+        Assert.Single(tastes);
+
+        // Changing the setting while a menu stays open still reaches the server on Client.Tick.
+        answered = false;
+        Tick();
+        Assert.Equal([true, false], tastes);
+        answered = true;
+        Tick();
+        Assert.Equal([true, false, true], tastes);
+
+        // A ride ends and another begins without any input sample or tick in between: the new ride still hears of it.
+        panel.Step(PressedKey.None);
+        tastes.Clear();
+        kit.OnWild(WildHudMessage.Of(Sight(1, rides: false)));
+        Assert.Empty(tastes);
+        kit.OnWild(WildHudMessage.Of(Sight(1, rides: true)));
+        panel.Step(PressedKey.None);
+        Assert.Equal([true], tastes);
+
+        // Silence timeout or server switch between rides also clears what the previous ride knew.
+        tastes.Clear();
+        now += HorseHudPanel.SilenceMs;
+        kit.OnWild(WildHudMessage.Of(Sight(1, rides: true)));
+        Assert.Equal([true], tastes);
+
+        tastes.Clear();
+        panel.Forget();
+        kit.OnWild(WildHudMessage.Of(Sight(1, rides: true)));
+        Assert.Equal([true], tastes);
+
+        // Another horse directly, without a non-bucking message in between, is a new ride.
+        tastes.Clear();
+        kit.OnWild(WildHudMessage.Of(Sight(1, rides: true, gifts: Plain, coat: "bay")));
+        Assert.Equal([true], tastes);
+
+        // Starting a ride with the option off sends nothing; a failed send retries on the next tick.
+        tastes.Clear();
+        kit.OnWild(WildHudMessage.Nothing);
+        answered = false;
+        kit.OnWild(WildHudMessage.Of(Sight(1, rides: true)));
+        Tick();
+        Assert.Empty(tastes);
+
+        canSend = false;
+        answered = true;
+        Tick();
+        Assert.Equal([true], tastes);
+        canSend = true;
+        Tick();
+        Tick();
+        Assert.Equal([true, true], tastes);
+
+        // A drawn sign number also reaches the server without gameplay input samples.
+        kit.OnWild(WildHudMessage.Of(Sight(1, rides: true) with { Number = 3 }));
+        typeof(WildHudPanel).GetField("_drawn", any)!.SetValue(panel, (byte)3);
+        Tick();
+        Tick();
+        Assert.Equal([(byte)3], seen);
+
+        panel.Forget();
+        Tick();
+    }
+
+    /// <summary>End-to-end with the server: two consecutive wild rides while gameplay input is gated both tell the server to answer throws.</summary>
+    [Fact]
+    public void WildHudServerReceivesAutomaticAnswersAcrossRidesWithoutInputSamples()
+    {
+        var now = 10_000L;
+        var host = new Host();
+        var server = new WildHudServer(host);
+        var panel = new WildHudPanel(null!, new KeyLearner(), word => server.Hear(Ann, word), word => { server.Wants(Ann, word); return true; }, () => true, () => now);
+        var forwarded = 0;
+        void Deliver()
+        {
+            while (forwarded < host.Sent.Count)
+            {
+                var (to, said) = host.Sent[forwarded++];
+                if (to == Ann) panel.Receive(said);
+            }
+        }
+
+        host.Sights[Ann] = Sight(1, rides: true);
+        Run(server, 0.6);
+        Deliver();
+        Assert.Equal([(Ann, true)], host.Tastes);
+
+        host.Sights[Ann] = Sight(1, rides: false);
+        Run(server, 0.25);
+        Deliver();
+        host.Sights[Ann] = Sight(1, rides: true);
+        Run(server, 0.25);
+        Deliver();
+        Assert.Equal([(Ann, true), (Ann, true)], host.Tastes);
     }
 
     // ---------------------------------------------------------------------------------------------------------- the model

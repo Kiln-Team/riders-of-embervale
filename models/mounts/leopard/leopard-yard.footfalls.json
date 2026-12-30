@@ -1,0 +1,411 @@
+{
+ "comment": "Made by art/leopard/leopard_yard.py. Seconds from the start of each clip at playback speed 1; divide by the state's speed in the graph. pos: where, in the game's axes from the entity's origin (x to the animal's right, y up, z forward), metres. strength 0 to 1.",
+ "clips": {
+  "greet": {
+   "seconds": 4.8,
+   "loop": false,
+   "lf": [
+    {
+     "at": 0.66,
+     "strength": 0.2,
+     "pos": [
+      -0.23,
+      0.0,
+      1.17
+     ]
+    },
+    {
+     "at": 3.86,
+     "strength": 0.2,
+     "pos": [
+      -0.23,
+      0.0,
+      0.93
+     ]
+    }
+   ],
+   "rf": [],
+   "lh": [],
+   "rh": [
+    {
+     "at": 0.92,
+     "strength": 0.15,
+     "pos": [
+      0.235,
+      0.0,
+      -0.62
+     ]
+    },
+    {
+     "at": 4.18,
+     "strength": 0.15,
+     "pos": [
+      0.235,
+      0.0,
+      -0.74
+     ]
+    }
+   ],
+   "moments": [
+    {
+     "kind": "exhale",
+     "at": 1.3,
+     "strength": 0.3,
+     "pos": [
+      -0.141,
+      1.498,
+      1.837
+     ]
+    },
+    {
+     "kind": "exhale",
+     "at": 2.4,
+     "strength": 0.35,
+     "pos": [
+      -0.224,
+      1.409,
+      2.032
+     ]
+    }
+   ]
+  },
+  "play_swat": {
+   "seconds": 3.7,
+   "loop": false,
+   "lf": [
+    {
+     "at": 2.68,
+     "strength": 0.35,
+     "pos": [
+      -0.23,
+      0.0,
+      0.67
+     ]
+    },
+    {
+     "at": 3.16,
+     "strength": 0.2,
+     "pos": [
+      -0.23,
+      0.0,
+      0.93
+     ]
+    }
+   ],
+   "rf": [
+    {
+     "at": 2.0,
+     "strength": 0.35,
+     "pos": [
+      0.23,
+      0.0,
+      0.73
+     ]
+    },
+    {
+     "at": 3.4,
+     "strength": 0.2,
+     "pos": [
+      0.23,
+      0.0,
+      0.77
+     ]
+    }
+   ],
+   "lh": [
+    {
+     "at": 0.58,
+     "strength": 0.2,
+     "pos": [
+      -0.285,
+      0.0,
+      -0.62
+     ]
+    },
+    {
+     "at": 2.74,
+     "strength": 0.2,
+     "pos": [
+      -0.235,
+      0.0,
+      -0.92
+     ]
+    }
+   ],
+   "rh": [
+    {
+     "at": 0.36,
+     "strength": 0.2,
+     "pos": [
+      0.285,
+      0.0,
+      -0.52
+     ]
+    },
+    {
+     "at": 3.0,
+     "strength": 0.2,
+     "pos": [
+      0.235,
+      0.0,
+      -0.74
+     ]
+    }
+   ],
+   "moments": [
+    {
+     "kind": "exhale",
+     "at": 1.02,
+     "strength": 0.4,
+     "pos": [
+      0.088,
+      1.418,
+      1.564
+     ]
+    },
+    {
+     "kind": "exhale",
+     "at": 2.0,
+     "strength": 0.4,
+     "pos": [
+      -0.112,
+      1.416,
+      1.561
+     ]
+    }
+   ]
+  },
+  "roll": {
+   "seconds": 9.6,
+   "loop": false,
+   "lf": [
+    {
+     "at": 1.18,
+     "strength": 0.2,
+     "pos": [
+      -0.25,
+      0.0,
+      1.47
+     ]
+    },
+    {
+     "at": 8.36,
+     "strength": 0.2,
+     "pos": [
+      -0.23,
+      0.0,
+      0.93
+     ]
+    }
+   ],
+   "rf": [
+    {
+     "at": 1.42,
+     "strength": 0.2,
+     "pos": [
+      0.22,
+      0.0,
+      1.4
+     ]
+    },
+    {
+     "at": 8.66,
+     "strength": 0.2,
+     "pos": [
+      0.23,
+      0.0,
+      0.77
+     ]
+    }
+   ],
+   "lh": [
+    {
+     "at": 0.92,
+     "strength": 0.2,
+     "pos": [
+      -0.335,
+      0.0,
+      -0.6
+     ]
+    },
+    {
+     "at": 9.18,
+     "strength": 0.2,
+     "pos": [
+      -0.235,
+      0.0,
+      -0.92
+     ]
+    }
+   ],
+   "rh": [
+    {
+     "at": 0.62,
+     "strength": 0.2,
+     "pos": [
+      0.335,
+      0.0,
+      -0.5
+     ]
+    },
+    {
+     "at": 8.92,
+     "strength": 0.2,
+     "pos": [
+      0.235,
+      0.0,
+      -0.74
+     ]
+    }
+   ],
+   "moments": [
+    {
+     "kind": "bodyfall",
+     "at": 2.5,
+     "strength": 0.3,
+     "pos": [
+      -0.224,
+      0.0,
+      0.005
+     ]
+    },
+    {
+     "kind": "exhale",
+     "at": 2.7,
+     "strength": 0.5,
+     "pos": [
+      0.148,
+      0.453,
+      1.783
+     ]
+    },
+    {
+     "kind": "exhale",
+     "at": 4.6,
+     "strength": 0.4,
+     "pos": [
+      0.755,
+      0.789,
+      1.618
+     ]
+    },
+    {
+     "kind": "exhale",
+     "at": 7.6,
+     "strength": 0.4,
+     "pos": [
+      -0.0,
+      0.912,
+      1.718
+     ]
+    }
+   ]
+  },
+  "stretch": {
+   "seconds": 7.1,
+   "loop": false,
+   "lf": [
+    {
+     "at": 0.5,
+     "strength": 0.3,
+     "pos": [
+      -0.23,
+      0.0,
+      1.55
+     ]
+    },
+    {
+     "at": 3.08,
+     "strength": 0.3,
+     "pos": [
+      -0.23,
+      0.0,
+      1.13
+     ]
+    },
+    {
+     "at": 6.18,
+     "strength": 0.15,
+     "pos": [
+      -0.23,
+      0.0,
+      0.93
+     ]
+    }
+   ],
+   "rf": [
+    {
+     "at": 0.84,
+     "strength": 0.3,
+     "pos": [
+      0.23,
+      0.0,
+      1.49
+     ]
+    },
+    {
+     "at": 2.78,
+     "strength": 0.3,
+     "pos": [
+      0.23,
+      0.0,
+      0.93
+     ]
+    },
+    {
+     "at": 6.48,
+     "strength": 0.15,
+     "pos": [
+      0.23,
+      0.0,
+      0.77
+     ]
+    }
+   ],
+   "lh": [
+    {
+     "at": 4.54,
+     "strength": 0.25,
+     "pos": [
+      -0.235,
+      0.0,
+      -0.9
+     ]
+    }
+   ],
+   "rh": [
+    {
+     "at": 5.71,
+     "strength": 0.25,
+     "pos": [
+      0.235,
+      0.0,
+      -0.72
+     ]
+    }
+   ],
+   "moments": [
+    {
+     "kind": "exhale",
+     "at": 2.1,
+     "strength": 0.8,
+     "pos": [
+      -0.021,
+      1.081,
+      1.531
+     ]
+    },
+    {
+     "kind": "exhale",
+     "at": 4.0,
+     "strength": 0.3,
+     "pos": [
+      -0.01,
+      1.595,
+      2.069
+     ]
+    }
+   ]
+  }
+ }
+}

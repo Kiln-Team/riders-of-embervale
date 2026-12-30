@@ -60,7 +60,11 @@ internal sealed class Swimmer
     internal double Halfway(double speed, double own) => (speed + Sprint) / 2 * own;
 
     /// <summary>What a second at this pace afloat costs. At a walk's pace and slower nothing.</summary>
-    internal double CostAt(double pace, double walk, double speed, double own) => Math.Abs(pace) <= walk + 0.1 ? 0 : Math.Abs(pace) > Halfway(speed, own) ? SprintCosts : Costs;
+    internal double CostAt(double pace, double walk, double speed, double own) => CostAt(pace, walk, speed, Sprint, own);
+
+    /// <summary>What a second at this pace costs between two speeds. At a walk's pace and slower nothing.</summary>
+    internal double CostAt(double pace, double walk, double speed, double sprint, double own) =>
+        Math.Abs(pace) <= walk + 0.1 ? 0 : Math.Abs(pace) > (speed + sprint) / 2 * own ? SprintCosts : Costs;
 
     /// <summary>Whether a state of the graph is one of these clips.</summary>
     internal bool Owns(uint state) => state == Fast || state == Dive?.Clip;

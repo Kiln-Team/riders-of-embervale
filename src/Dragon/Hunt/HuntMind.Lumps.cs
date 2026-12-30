@@ -128,8 +128,7 @@ internal sealed partial class HuntMind
                 var off = hunter.Now.At - at;
                 if (!May(hunter.Now) || Through(hunter) || Math.Abs(off.Y) > HuntNumbers.PoolHigh + 1 || DragonPrey.Flat(off) is var far && far > what.Wide) continue;
                 var near = far <= what.Near;
-                var (how, way) = Flies(hunter.Now.At, near ? HuntThrow.Near : HuntThrow.Shoves, From(at, off));
-                Lands(new(hunter.Now.Entity, what.By, near ? what.Takes.Near : what.Takes.Rim) { Throws = how, Way = way, Blocks = true, Burns = true, From = at });
+                Lands(new(hunter.Now.Entity, what.By, near ? what.Takes.Near : what.Takes.Rim) { Throws = near ? HuntThrow.Near : HuntThrow.Shoves, Way = From(at, off), Blocks = true, Burns = true, From = at });
             }
         }
     }
@@ -222,8 +221,7 @@ internal sealed partial class HuntMind
                 if (!May(hunter.Now) || Through(hunter) || hunter.Now.Flies || Math.Abs(off.Y) > HuntNumbers.PoolHigh || DragonPrey.Flat(off) > HuntNumbers.SeamWide) continue;
                 // To the side they stand on, out of it.
                 var side = off - way * Vector3.Dot(off, way);
-                var (how, goes) = Flies(hunter.Now.At, HuntThrow.Near, DragonPrey.Flat(side) > 0.2f ? Vector3.Normalize(side with { Y = 0 }) : new(way.Z, 0, -way.X));
-                Lands(new(hunter.Now.Entity, HuntBlow.Line, HuntNumbers.SeamTakes) { Throws = how, Way = goes, Burns = true, From = at });
+                Lands(new(hunter.Now.Entity, HuntBlow.Line, HuntNumbers.SeamTakes) { Throws = HuntThrow.Near, Way = DragonPrey.Flat(side) > 0.2f ? Vector3.Normalize(side with { Y = 0 }) : new(way.Z, 0, -way.X), Burns = true, From = at });
             }
         }
     }

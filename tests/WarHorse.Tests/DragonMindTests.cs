@@ -268,6 +268,132 @@ public sealed class DragonMindTests
         }
     }
 
+    /// <summary>The three low-over-the-ground rays of a pass, one for each wing and one for its body.</summary>
+    private static bool WayClear(Sky sky, DragonDive dive, float preyY)
+    {
+        var on = Vector3.Normalize((dive.To - dive.From) with { Y = 0 });
+        foreach (var off in new[] { DragonNumbers.Wing, -DragonNumbers.Wing, 0 })
+        {
+            var aside = new Vector3(on.Z, 0, -on.X) * (float)off;
+            Vector3 start = dive.From + aside, end = dive.To + on * 20 + aside;
+            start.Y = end.Y = preyY + dive.Pass.Low;
+            if (sky.Clear(start, end) != true) return false;
+        }
+        return true;
+    }
+
+    /// <summary>When its prey runs across a clearing towards a hillside during the dive, the dragon rechecks the shifted route and does not commit with a wing in the hillside.</summary>
+    [Fact]
+    public void ItDoesNotFollowARunnerIntoAHillside()
+    {
+        List<string> bad = [];
+        var wayBlocked = 0;
+        for (var nth = 0; nth < 8; nth++)
+        {
+            var sky = Hunting(nth);
+            var (sin, cos) = MathF.SinCos(nth * MathF.PI / 4);
+            var (towards, perp) = (new Vector3(sin, 0, cos), new Vector3(cos, 0, -sin));
+            sky.Land = p => Vector3.Dot(p, towards) is >= 31 and < 61 && Math.Abs(Vector3.Dot(p, perp)) < 35 ? 18 : 0;
+            Assert.True(sky.Until(() => sky.Mind.Mood == DragonMood.Dives, 200), $"{nth}: never dived");
+            var began = sky.Clock + 0.3;
+            DragonDive? settled = null;
+            float settledPreyY = 0;
+            Assert.True(sky.Until(() => sky.Mind.Mood != DragonMood.Dives, 30, each: () =>
+            {
+                if (sky.Clock > began)
+                {
+                    var far = (float)Math.Min((sky.Clock - began) * 3.5, 14);
+                    sky.Players[0] = Player() with { At = towards * far };
+                }
+                if (settled is null && sky.Mind.Settled is { } dive) (settled, settledPreyY) = (dive, sky.Players[0].At.Y);
+            }));
+            if (settled is { } chosen && !WayClear(sky, chosen, settledPreyY))
+                bad.Add($"{nth}: settled on blocked route ({chosen.From} -> {chosen.To}) with prey at {sky.Players[0].At}");
+            if (sky.Mind.GaveUp == DragonGaveUp.WayBlocked) wayBlocked++;
+        }
+        Assert.True(bad.Count == 0, $"{bad.Count} of 8 committed into hillside:\n" + string.Join("\n", bad));
+        Assert.True(wayBlocked >= 4, $"only {wayBlocked} of 8 broke off with WayBlocked");
+    }
+
+    /// <summary>A late sideways move or a downhill drop into an obstacle beside the pass is checked before committing, and a runner on clear ground is still hunted when some looks wait.</summary>
+    [Fact]
+    public void ItRechecksALateMoveBeforeSettlingAndHuntsARunnerWithPartialLooks()
+    {
+        // Late sideways step right before settling (left and right wings): the hillside starts 2.5 m outside the initial wing, so the first descent is clear.
+        foreach (var sign in new[] { 1f, -1f })
+        {
+            var sky = Hunting();
+            List<(Vector3 From, Vector3 To)> initial = [];
+            var dived = false;
+            sky.Free = (from, to) =>
+            {
+                if (dived && initial.Count < 3 && Math.Abs(from.Y - to.Y) < 0.01f) initial.Add((from, to));
+                return true;
+            };
+            Assert.True(sky.Until(() => sky.Mind.Mood == DragonMood.Dives, 200));
+            dived = true;
+            for (var i = 0; i < 4; i++) sky.Step();
+            Assert.Equal(3, initial.Count);
+            var on = Vector3.Normalize((initial[2].To - initial[2].From) with { Y = 0 });
+            var side = new Vector3(on.Z, 0, -on.X) * sign;
+            sky.Land = p => Vector3.Dot(p, side) >= DragonNumbers.Wing + 2.5f ? 24 : 0;
+            var started = sky.Clock;
+            DragonDive? settled = null;
+            Assert.True(sky.Until(() => sky.Mind.Mood != DragonMood.Dives, 30, each: () =>
+            {
+                var step = (float)Math.Clamp((sky.Clock - started - 2.0) * 3.5, 0, 5);
+                sky.Players[0] = Player() with { At = side * step };
+                settled ??= sky.Mind.Settled;
+            }));
+            Assert.Null(settled);
+            Assert.Equal(DragonGaveUp.WayBlocked, sky.Mind.GaveUp);
+            Assert.Equal(0, sky.Count(DragonMoment.Burns));
+        }
+
+        // Running downhill lowers the pass into a 10 m rise beside the strip that was clear at height 11 m.
+        {
+            var sky = Hunting();
+            List<(Vector3 From, Vector3 To)> initial = [];
+            var dived = false;
+            sky.Free = (from, to) =>
+            {
+                if (dived && initial.Count < 3 && Math.Abs(from.Y - to.Y) < 0.01f) initial.Add((from, to));
+                return true;
+            };
+            Assert.True(sky.Until(() => sky.Mind.Mood == DragonMood.Dives, 200));
+            dived = true;
+            for (var i = 0; i < 4; i++) sky.Step();
+            var on = Vector3.Normalize((initial[2].To - initial[2].From) with { Y = 0 });
+            var right = new Vector3(on.Z, 0, -on.X);
+            sky.Land = p => Vector3.Dot(p, right) >= DragonNumbers.Wing - 1 ? 10 : 0;
+            var started = sky.Clock;
+            DragonDive? settled = null;
+            Assert.True(sky.Until(() => sky.Mind.Mood != DragonMood.Dives, 30, each: () =>
+            {
+                var drop = (float)Math.Clamp((sky.Clock - started) * 1.5, 0, 3);
+                sky.Players[0] = Player() with { At = new(0, -drop, 0) };
+                settled ??= sky.Mind.Settled;
+            }));
+            Assert.Null(settled);
+            Assert.Equal(DragonGaveUp.WayBlocked, sky.Mind.GaveUp);
+            Assert.Equal(0, sky.Count(DragonMoment.Burns));
+        }
+
+        // Runner across clear ground with every second server look unavailable: should still commit and burn on several seeds.
+        var burnt = 0;
+        for (var nth = 0; nth < 12; nth++)
+        {
+            var (sky, asked) = (Hunting(nth), nth);
+            sky.Blind = () => asked++ % 2 != 0;
+            Assert.True(sky.Until(() => sky.Mind.Mood == DragonMood.Dives, 200));
+            var (from, way) = (sky.Clock, nth * MathF.Tau / 8);
+            sky.Until(() => sky.Mind.Mood != DragonMood.Dives, 30, each: () =>
+                sky.Players[0] = Player() with { At = new Vector3(MathF.Sin(way), 0, MathF.Cos(way)) * 2 * (float)(sky.Clock - from) });
+            if (sky.Count(DragonMoment.Burns) > 0) burnt++;
+        }
+        Assert.InRange(burnt, 2, 12);
+    }
+
     /// <summary>On a hillside its fire is reckoned for the slope: it lies on the ground, on its prey, and nothing of the dragon comes near the ground.</summary>
     [Theory]
     [InlineData(0.15f, 0)]

@@ -7,7 +7,7 @@
 The gaits that turn and go up and down hills, and the looks in the air that turn and climb, are in the blocks (art/anim/write_blends.py), and Kiln's cook makes them. One thing the
 blocks have no word for: a layer with states of its own. The hind legs of what flies have one (HIND), with a machine of states that goes along with the looks: in each the legs' own
 clips, by the legs' own two numbers, and nothing at all in every other state. The block says which joints and has a blend to hold the place; this writes the rest into the graph that
-the cook made. Then art/anim/hooves.py makes legs of the joints, the layer of a hit gets another rest (saved),
+the cook made. Kiln cooks the leg chains from the feet blocks. The layer of a hit gets another rest (saved),
 and art/anim/bare_graph.py makes the graph of a horse that wears nothing.
 
 A folder of its own, because Kiln cooks a package completely or not at all: one that brings assets/cooked is never cooked on the player's PC, one that doesn't gets everything in there from
@@ -181,11 +181,10 @@ def listed(files):
 def main():
     f = Finish(os.environ.get("KILN_CANDIDATE_ROOT") or sys.exit("Set KILN_CANDIDATE_ROOT to a Kiln checkout (its tools read and write the graph)."))
     import bare_graph
-    import hooves
     FINISHED.mkdir(exist_ok=True)
     for old in FINISHED.iterdir():
         old.unlink()
-    for name in (*(f"graph_{g}*.bin" for g in GRAPHS), *(f"{g}*.graph.json" for g in GRAPHS), f"{hooves.NAME}.skeleton.*"):
+    for name in (*(f"graph_{g}*.bin" for g in GRAPHS), *(f"{g}*.graph.json" for g in GRAPHS), "warhorse.skeleton.*"):
         for file in sorted(COOKED.glob(name)):
             shutil.copyfile(file, FINISHED / file.name)
     for file, graph in ((file, graph) for graph in HIND for file in sorted(FINISHED.glob(f"graph_{graph}*.bin"))):
@@ -195,12 +194,11 @@ def main():
         doc["floatInputs"] += [w for w in (f"0x{n:08x}" for n in (f.legs_turn, f.legs_climb)) if w not in doc["floatInputs"]]
         info.write_text(json.dumps(doc, indent=1), encoding="utf-8")
         print(f"{file.name}: the hind legs move in the air, {len(out)} bytes")
-    settings = hooves.main()
     for file, graph in ((file, graph) for graph in GRAPHS for file in sorted(FINISHED.glob(f"graph_{graph}*.bin"))):
         if layers := f.saved(file, graph):
             print(f"{file.name}: at rest its layer {', '.join(layers)} shows the pose below, saved")
     bare_graph.main()
-    listed({f"graphs/{p.name}": None for p in FINISHED.glob("*.bin") if (COOKED / p.name).exists()} | settings)
+    listed({f"graphs/{p.name}": None for p in FINISHED.glob("*.bin") if (COOKED / p.name).exists()})
 
 
 if __name__ == "__main__":

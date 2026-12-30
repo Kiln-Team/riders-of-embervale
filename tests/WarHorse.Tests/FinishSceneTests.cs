@@ -47,6 +47,135 @@ public sealed class FinishSceneTests
         Assert.Throws<InvalidOperationException>(() => LiveFinish.HoldForScene(shelter, Ada, _ => { held = true; return null; }));
         Assert.False(held);
         Assert.False(shelter.Any);
+
+        var (keptOff, safeOff) = (false, false);
+        var noShroud = new HuntShelter(() => 0, (_, _) => new OnDispose(() => keptOff = true), _ => { },
+            (_, _) => throw new InvalidOperationException("no rules"));
+        Assert.Throws<InvalidOperationException>(() => LiveFinish.HoldForScene(noShroud, Ada, _ => { held = true; return null; }));
+        Assert.False(held);
+        Assert.True(keptOff);
+        Assert.False(noShroud.Any);
+
+        keptOff = false;
+        var cantHold = new HuntShelter(() => 0, (_, _) => new OnDispose(() => keptOff = true), _ => { },
+            (_, _) => new OnDispose(() => safeOff = true));
+        Assert.Throws<InvalidOperationException>(() => LiveFinish.HoldForScene(cantHold, Ada, _ => throw new InvalidOperationException("no walk hold")));
+        Assert.True(keptOff);
+        Assert.True(safeOff);
+        Assert.False(cantHold.Any);
+    }
+
+    [Theory]
+    [InlineData((int)FinishEnd.Whole)]
+    [InlineData((int)FinishEnd.Skipped)]
+    [InlineData((int)FinishEnd.CalledOff)]
+    public void TheSceneProtectsFromTheShroudThroughTheSecondAfterExitAndEndsCleanly(int ending)
+    {
+        var how = (FinishEnd)ending;
+        using var kiln = new KilnHarness();
+        var mod = kiln.Load<HandsMod>(new ModManifest(HorseKinds.ModId));
+        kiln.Boot();
+        var ada = kiln.Players.Join("Ada", position: new WorldPosition(4, 0, 0)).Entity;
+        var other = kiln.Players.Join("Ed", position: new WorldPosition(8, 0, 0)).Entity;
+        var her = kiln.Entities.Create(new WorldPosition(0, 0, 0));
+        kiln.Step();
+        kiln.Combat.SetHealth(ada, 100, 100);
+        kiln.Combat.SetHealth(other, 100, 100);
+        var clock = 10.0;
+        var log = mod.Context.Log;
+        var world = new LiveWorld(null!, log);
+        var stage = kiln.As(mod, () => new LiveFinish(world, new LiveDragons(world, log), her, ada, null, log, _ => { }, () => clock));
+
+        // Active from the prompt itself, before any tick, and only for the finisher.
+        kiln.As(mod, () =>
+        {
+            Assert.True(Kiln.Rules.Of(ada).FreezeShroudTimer);
+            Assert.True(Combat.GetHealth(ada)!.Value.Invulnerable);
+            Assert.Single(Kiln.Rules.Active);
+            Assert.False(Kiln.Rules.Of(other).FreezeShroudTimer);
+            Assert.False(Combat.GetHealth(other)!.Value.Invulnerable);
+            Assert.True(Events.HasSubscribers<EntityFallEvent>());
+        });
+
+        // Hits on Ada are blocked while hits dealt by Ada still land.
+        kiln.Step();
+        kiln.Combat.Hit(ada, 25, other);
+        kiln.Combat.Hit(other, 20, ada);
+        kiln.Step(2);
+        Assert.Equal(100, kiln.Combat.Health(ada)!.Current);
+        Assert.Equal(80, kiln.Combat.Health(other)!.Current);
+
+        // Stays on through the scene and straight into the second after exit without a tick gap.
+        kiln.As(mod, () =>
+        {
+            stage.Begins();
+            clock += 5.0;
+            stage.Step(0.05);
+            Assert.True(Kiln.Rules.Of(ada).FreezeShroudTimer);
+            Assert.True(Combat.GetHealth(ada)!.Value.Invulnerable);
+            Assert.Single(Kiln.Rules.Active);
+
+            stage.Ends(how);
+            Assert.True(Kiln.Rules.Of(ada).FreezeShroudTimer);
+            Assert.True(Combat.GetHealth(ada)!.Value.Invulnerable);
+            Assert.Single(Kiln.Rules.Active);
+            Assert.False(stage.Rests);
+
+            clock += FinishTimes.SafeAfter / 2;
+            stage.Step(FinishTimes.SafeAfter / 2);
+            Assert.True(Kiln.Rules.Of(ada).FreezeShroudTimer);
+            Assert.True(Combat.GetHealth(ada)!.Value.Invulnerable);
+            Assert.False(stage.Rests);
+
+            clock += FinishTimes.SafeAfter / 2 + 0.01;
+            stage.Step(FinishTimes.SafeAfter / 2 + 0.01);
+            Assert.False(Kiln.Rules.Of(ada).FreezeShroudTimer);
+            Assert.False(Combat.GetHealth(ada)!.Value.Invulnerable);
+            Assert.Empty(Kiln.Rules.Active);
+            Assert.False(Events.HasSubscribers<EntityFallEvent>());
+            Assert.True(stage.Rests);
+        });
+
+        // Hits hurt Ada again once the second after exit is over.
+        kiln.Combat.Hit(ada, 25, other);
+        kiln.Step(2);
+        Assert.Equal(75, kiln.Combat.Health(ada)!.Current);
+        Assert.DoesNotContain(kiln.LogsOf(mod), static line => line.ToString().Contains("trouble ending", StringComparison.Ordinal));
+    }
+
+    [Theory, InlineData(false), InlineData(true)]
+    public void ForgetEndsShroudProtectionAtOnce(bool endedFirst)
+    {
+        using var kiln = new KilnHarness();
+        var mod = kiln.Load<HandsMod>(new ModManifest(HorseKinds.ModId));
+        kiln.Boot();
+        var ada = kiln.Players.Join("Ada", position: new WorldPosition(4, 0, 0)).Entity;
+        var her = kiln.Entities.Create(new WorldPosition(0, 0, 0));
+        kiln.Step();
+        kiln.Combat.SetHealth(ada, 100, 100);
+        var clock = 10.0;
+        var log = mod.Context.Log;
+        var world = new LiveWorld(null!, log);
+        var stage = kiln.As(mod, () => new LiveFinish(world, new LiveDragons(world, log), her, ada, null, log, _ => { }, () => clock));
+
+        kiln.As(mod, () =>
+        {
+            if (endedFirst) stage.Ends(FinishEnd.Whole);
+            Assert.True(Kiln.Rules.Of(ada).FreezeShroudTimer);
+            Assert.Single(Kiln.Rules.Active);
+            stage.Forget();
+            Assert.False(Kiln.Rules.Of(ada).FreezeShroudTimer);
+            Assert.False(Combat.GetHealth(ada)!.Value.Invulnerable);
+            Assert.Empty(Kiln.Rules.Active);
+            Assert.False(Events.HasSubscribers<EntityFallEvent>());
+            Assert.True(stage.Rests);
+        });
+        Assert.DoesNotContain(kiln.LogsOf(mod), static line => line.ToString().Contains("trouble ending", StringComparison.Ordinal));
+    }
+
+    private sealed class OnDispose(Action onDispose) : IDisposable
+    {
+        public void Dispose() => onDispose();
     }
 
     public sealed class HandsMod : Mod;

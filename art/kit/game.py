@@ -327,6 +327,13 @@ class Animal:
         hunts = any((move.get("lay", {}).get("parts", {}).get("herds") or {}).get(game) for move in self.moves.values() for game in ("hunts", "steals"))
         if (parts.get("swims") or {}).get("dive") or parts.get("flies") or hunts:
             out["flightRoles"] = {"grounded": "Idle", "looks": "mod"}                                        # Kiln moves a body freely only for a graph that says so (src/Dives.cs)
+        # Take the chains and any attached toes from the same rig as the slots.
+        # The graph owns the ray settings and the states in which feet stay off.
+        if self.draft["skeleton"].get("solver") and "feet" in self.code:
+            legs = animal.legs(self.draft["skeleton"]["legs"])
+            chains = [[group[0] for group in leg["joints"]] for leg in legs]
+            along = {joint: group[0] for leg in legs for group in leg["joints"] for joint in group[1:]}
+            out["feet"] = {"legs": chains, **({"along": along} if along else {}), **self.code["feet"]}
         return out
 
     @staticmethod
@@ -466,7 +473,7 @@ class Animal:
 
     # ------------------------------------------------------------------------------------------------------------------- the description
     def description(self, rider):
-        code = {k: v for k, v in self.code.items() if k not in ("steps", "moves", "comment", "in_step", "tack")}
+        code = {k: v for k, v in self.code.items() if k not in ("steps", "moves", "comment", "in_step", "tack", "feet")}
         out = {k: v for k, v in over(self.draft, code).items() if k not in ("film", "key", "format")}
         # What only the horse says about one of its gaits, sides and the like must not come up from under it (`like`).
         for table in ("paces", "mounting", "seat"):
@@ -480,7 +487,7 @@ class Animal:
         out["mounting"] = self.mounting(out["mounting"])
         out["names"] = {"body": f"{self.key}-body", "graph": f"{self.key}-moves"}
         out["model"] = {"file": f"{self.home}.glb", "clips": f"{self.home}-clips.glb", "footfalls": f"{self.home}.footfalls.json", "made_by": "art/kit/make.py"}
-        out["skeleton"] = {**self.draft["skeleton"], "solver": False}
+        out["skeleton"] = {**self.draft["skeleton"]}
         # The code asks for legs and gaits by the horse's names, and never for a clip that stands in for one of its own.
         out["missing"] = {k: v for k, v in self.draft.get("missing", {}).items() if k in LEGS and v in LEGS and k not in self.has} | {g: self.gait(g) for g in ("trot", "canter", "gallop") if g not in self.gaits}
         out["handling"] = self.handling(code.get("handling", {}))

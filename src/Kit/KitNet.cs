@@ -5,10 +5,10 @@ using Kiln;
 
 namespace WarHorse;
 
-internal enum KitAsk : byte { Look, Call, SendHome, Follow, Stay, Revive, Rename, Livery, Free, Armor, Feel, DragonArmor, DragonCall, DragonMount, DragonHome, DragonName, DragonFree }
+internal enum KitAsk : byte { Look, Call, SendHome, Follow, Stay, Revive, Rename, Livery, Free, Armor, Feel, DragonArmor, DragonCall, DragonMount, DragonHome, DragonName, DragonFree, AssignPlace, UnassignPlace, MarkRunaway, SetWander }
 
 /// <summary>Client to server. <see cref="Text"/> is the new name, the chosen livery's key, the key of the armour to put on (empty: take it off),
-/// or how much of a flight they want to feel (<see cref="FlightFeel"/>).
+/// or how much of a flight or ride they want to feel (<see cref="FlightFeel"/>, <see cref="RideFeel"/>).
 /// <see cref="Horse"/> says which one of the player's horses is called, named, dressed or set free, or which dragon is meant; everything else goes to the horse that is out.</summary>
 internal sealed record HorseRequest(KitAsk Ask, string Text = "", Guid Horse = default) : INetMessage<HorseRequest>
 {
@@ -47,6 +47,18 @@ internal sealed record HorseCard
 
     /// <summary>It goes for its owner's foes only once it has been home (<see cref="HorseState.FightsLater"/>).</summary>
     public bool FightsLater { get; init; }
+    /// <summary>Food, Water and Rest shares packed 0..250 (<see cref="HorseHudMessage.Full"/>).</summary>
+    public byte Food { get; init; } = HorseHudMessage.Full;
+    public byte Water { get; init; } = HorseHudMessage.Full;
+    public byte Rest { get; init; } = HorseHudMessage.Full;
+    /// <summary>Assigned place id, or empty when none.</summary>
+    public Guid HomePlace { get; init; }
+    /// <summary>Formatted place description ("Stall in Home"), or empty when none.</summary>
+    public string PlaceText { get; init; } = "";
+    /// <summary>True while this mount has run away and waits to be won back.</summary>
+    public bool RanAway { get; init; }
+    /// <summary>True when this mount is set to stroll around its place by day.</summary>
+    public bool Wanders { get; init; }
 
     /// <summary>One gift, 0 to 1.</summary>
     internal float Gift(HorseGift which) => (byte)(Gifts >> 8 * (int)which) / 255f;
@@ -86,10 +98,17 @@ internal sealed record HorseCard
         Rarity = s.Gifts.Rarity,
         Gifts = Pack(s.Gifts),
         FightsLater = s.FightsLater,
+        Food = HorseHudMessage.Pack(s.Care.Food),
+        Water = HorseHudMessage.Pack(s.Care.Water),
+        Rest = HorseHudMessage.Pack(s.Care.Rest),
+        HomePlace = s.HomePlace ?? Guid.Empty,
+        RanAway = s.RanAway,
     };
 
     internal void Encode(NetWriter w) => w.Guid(Id).Bool(Chosen).Byte((byte)Where).Byte((byte)Order).String(Name).String(Livery).String(Armor).Bool(ArmorStays)
         .Int32(Health).Int32(HealthMax).Single(Distance).Single(RestSeconds).Bool(RiddenByYou).Byte((byte)Rarity).UInt64(Gifts).Bool(FightsLater);
+
+    internal void EncodeCare(NetWriter w) => w.Byte(Food).Byte(Water).Byte(Rest).Guid(HomePlace).String(PlaceText).Bool(RanAway).Bool(Wanders);
 
     internal static HorseCard Decode(ref NetReader r) => new()
     {
@@ -109,6 +128,51 @@ internal sealed record HorseCard
         Rarity = (HorseRarity)r.Byte(),
         Gifts = r.UInt64(),
         FightsLater = r.Bool(),
+    };
+
+    internal HorseCard WithCare(ref NetReader r, bool withWander) => this with
+    {
+        Food = r.Byte(),
+        Water = r.Byte(),
+        Rest = r.Byte(),
+        HomePlace = r.Guid(),
+        PlaceText = r.String(1024),
+        RanAway = r.Bool(),
+        Wanders = withWander && r.Bool(),
+    };
+}
+
+/// <summary>One stable place (bed, wide bed, stall or roost) shown on the F10 Places page.</summary>
+internal sealed record PlaceCard
+{
+    public Guid Id { get; init; }
+    public StablePieceKind Kind { get; init; }
+    public string BaseName { get; init; } = "";
+    public bool Sheltered { get; init; }
+    public Guid MountId { get; init; }
+    public bool IsDragon { get; init; }
+    public string MountName { get; init; } = "";
+    public string MountCoat { get; init; } = "";
+    public string MountArmor { get; init; } = "";
+    public bool Wanders { get; init; }
+
+    internal bool IsAssigned => MountId != Guid.Empty;
+
+    internal void Encode(NetWriter w) =>
+        w.Guid(Id).Byte((byte)Kind).String(BaseName).Bool(Sheltered).Guid(MountId).Bool(IsDragon).String(MountName).String(MountCoat).String(MountArmor).Bool(Wanders);
+
+    internal static PlaceCard Decode(ref NetReader r, bool withWander = true) => new()
+    {
+        Id = r.Guid(),
+        Kind = (StablePieceKind)r.Byte(),
+        BaseName = r.String(512),
+        Sheltered = r.Bool(),
+        MountId = r.Guid(),
+        IsDragon = r.Bool(),
+        MountName = r.String(128),
+        MountCoat = r.String(64),
+        MountArmor = r.String(64),
+        Wanders = withWander && r.Bool(),
     };
 }
 
@@ -138,12 +202,21 @@ internal sealed record DragonCard
     public bool ArmorStays { get; init; }
     /// <summary>Her armour in the player's bag, and waiting for room there.</summary>
     public IReadOnlyList<ArmorChoice> Armors { get; init; } = [];
+    public byte Food { get; init; } = HorseHudMessage.Full;
+    public byte Water { get; init; } = HorseHudMessage.Full;
+    public byte Rest { get; init; } = HorseHudMessage.Full;
+    public Guid HomePlace { get; init; }
+    public string PlaceText { get; init; } = "";
+    public bool RanAway { get; init; }
+    public bool Wanders { get; init; }
 
     internal void Encode(NetWriter w)
     {
         w.Guid(Id).String(Color).Bool(Calls).String(Name).Byte((byte)Where).Bool(Beside).Single(Distance).String(WhyNot).String(Armor).Bool(ArmorStays).Byte((byte)Armors.Count);
         foreach (var one in Armors) w.String(one.Armor).Int32(one.Count).Bool(one.Waits);
     }
+
+    internal void EncodeCare(NetWriter w) => w.Byte(Food).Byte(Water).Byte(Rest).Guid(HomePlace).String(PlaceText).Bool(RanAway).Bool(Wanders);
 
     internal static DragonCard Decode(ref NetReader r)
     {
@@ -156,6 +229,17 @@ internal sealed record DragonCard
         for (var i = 0; i < armors.Length; i++) armors[i] = new(r.String(64), r.Int32(), r.Bool());
         return card with { Armors = armors };
     }
+
+    internal DragonCard WithCare(ref NetReader r, bool withWander) => this with
+    {
+        Food = r.Byte(),
+        Water = r.Byte(),
+        Rest = r.Byte(),
+        HomePlace = r.Guid(),
+        PlaceText = r.String(1024),
+        RanAway = r.Bool(),
+        Wanders = withWander && r.Bool(),
+    };
 }
 
 /// <summary>Server to client: the player's horses as they are now, what was just said about one, and whether to open the window.</summary>
@@ -164,6 +248,12 @@ internal sealed record HorseView : INetMessage<HorseView>
     /// <summary>More than a stable can have (the setting <c>HorsesPerPlayer</c>).</summary>
     internal const int MostHorses = 64;
     private const int MostArmors = 64;
+    internal int MessageLimit { get; init; } = int.MaxValue;
+    private const byte CareVersionV1 = 24;
+    private const byte CareVersionV2 = 25;
+    private const byte CareVersion = 26;
+    private const byte NeedFoodBit = 1 << 0, NeedWaterBit = 1 << 1, NeedRestBit = 1 << 2,
+        AllNeedsBits = NeedFoodBit | NeedWaterBit | NeedRestBit;
 
     public bool Open { get; init; }
     /// <summary>The call that was asked for worked (<see cref="KitServer.Comes"/>): the window closes, so that the player sees who comes.</summary>
@@ -189,6 +279,23 @@ internal sealed record HorseView : INetMessage<HorseView>
     /// <summary>The answer to the last thing asked, already in this player's language; empty for none.</summary>
     public string Line { get; init; } = "";
     public bool LineOk { get; init; } = true;
+    /// <summary>Whether mount care needs are enabled on this server (shows active Food/Water/Rest bars on cards).</summary>
+    public bool CareEnabled { get; init; }
+    /// <summary>Whether Food, Water and Rest are individually active on this server.</summary>
+    public bool CareFood { get; init; } = true;
+    public bool CareWater { get; init; } = true;
+    public bool CareRest { get; init; } = true;
+    internal bool AnyCareActive => CareEnabled && (CareFood || CareWater || CareRest);
+    public byte LowPercent { get; init; } = (byte)(CareNumbers.WarnBelow * 100);
+    public byte UrgentPercent { get; init; } = (byte)(CareNumbers.PulseBelow * 100);
+    /// <summary>Whether the Places page and place labels should be shown in F10.</summary>
+    public bool ShowPlaceLine { get; init; }
+    /// <summary>Whether the per-mount home wandering switch should be shown in F10.</summary>
+    public bool CanWander { get; init; }
+    /// <summary>When opened from a bed prompt in the world, opens directly on the Places page with this place chosen.</summary>
+    public Guid OpenPlaceId { get; init; }
+    /// <summary>Stable places visible to this player (their own assigned places + empty places they can build at).</summary>
+    public IReadOnlyList<PlaceCard> Places { get; init; } = [];
 
     internal static HorseView Of(IReadOnlyList<HorseState> horses, EntityId player, HorseRules rules, IReadOnlyList<ArmorChoice> armors) => new()
     {
@@ -198,6 +305,14 @@ internal sealed record HorseView : INetMessage<HorseView>
         Armors = [.. armors.Take(MostArmors)],
         Hits = [.. HorseArmors.Hits.Select((_, tier) => (float)rules.HitsThroughArmor(tier))],
         Powers = rules.ArmorPowers,
+        CareEnabled = rules.Care.AnyNeedActive,
+        CareFood = rules.Care.IsActive(CareNeedKind.Food),
+        CareWater = rules.Care.IsActive(CareNeedKind.Water),
+        CareRest = rules.Care.IsActive(CareNeedKind.Rest),
+        LowPercent = (byte)Math.Clamp(rules.CareSection.StatsFallBelow, 25, 75),
+        UrgentPercent = (byte)Math.Clamp(rules.CareSection.UrgentBelow, 5, 25),
+        ShowPlaceLine = rules.Care.AnyNeedActive || rules.MountsLiveAtTheirPlace,
+        CanWander = rules.MountsLiveAtTheirPlace && rules.MountsMayWanderAtHome,
         Horses = [.. horses.Take(MostHorses).Select(h => HorseCard.Of(h, player))],
         // One wait for all of them.
         CallWaitSeconds = (float)horses.Select(h => Math.Max(0, h.CallReadyIn.TotalSeconds)).DefaultIfEmpty().Max(),
@@ -213,6 +328,35 @@ internal sealed record HorseView : INetMessage<HorseView>
         foreach (var hit in Hits) w.Single(hit);
         w.Bool(Dragon is not null);
         Dragon?.Encode(w);
+        // Old clients stop here. Keep their entire view intact, even with several horses and a dragon.
+        w.Byte(CareVersion);
+        foreach (var horse in Horses) horse.EncodeCare(w);
+        Dragon?.EncodeCare(w);
+        var activeNeeds = (byte)((CareFood ? NeedFoodBit : 0) | (CareWater ? NeedWaterBit : 0) | (CareRest ? NeedRestBit : 0));
+        w.Bool(CareEnabled).Byte(activeNeeds).Byte(LowPercent).Byte(UrgentPercent).Bool(ShowPlaceLine).Bool(CanWander).Guid(OpenPlaceId);
+        // Places have no stable-size limit. Keep the clicked bed in even a very large base.
+        var cards = new NetWriter();
+        var count = 0;
+        var length = 0;
+        var budget = MessageLimit - w.Length - sizeof(ushort);
+        // Reserve room for the clicked bed without moving it between opening and the next refresh.
+        NetWriter? reserved = null;
+        if (OpenPlaceId != Guid.Empty && Places.FirstOrDefault(p => p.Id == OpenPlaceId) is { } opened)
+        {
+            reserved = new NetWriter();
+            opened.Encode(reserved);
+            if (reserved.Length > budget) reserved = null;
+        }
+        foreach (var place in Places)
+        {
+            if (place.Id == OpenPlaceId) reserved = null;
+            place.Encode(cards);
+            if (count >= ushort.MaxValue - (reserved is null ? 0 : 1) || cards.Length + (reserved?.Length ?? 0) > budget) break;
+            length = cards.Length;
+            count++;
+        }
+        w.UInt16((ushort)(count + (reserved is null ? 0 : 1))).Raw(cards.WrittenSpan[..length]);
+        if (reserved is not null) w.Raw(reserved.WrittenSpan);
     }
 
     public static HorseView Decode(ref NetReader r)
@@ -236,14 +380,55 @@ internal sealed record HorseView : INetMessage<HorseView>
         var hits = new float[Math.Min((int)r.Byte(), MostArmors)];
         for (var i = 0; i < hits.Length; i++) hits[i] = r.Single();
         var dragon = r.Bool() ? DragonCard.Decode(ref r) : null;
-        return view with { Horses = horses, Armors = armors, Hits = hits, Dragon = dragon };
+        // The game may add up to three zero bytes to a v23 message.
+        if (r.Remaining <= 3)
+            return view with { Horses = horses, Armors = armors, Hits = hits, Dragon = dragon };
+        var careVer = r.Byte();
+        if (careVer is not (CareVersionV1 or CareVersionV2 or CareVersion))
+            return view with { Horses = horses, Armors = armors, Hits = hits, Dragon = dragon };
+        var withWander = careVer >= CareVersionV2;
+        var withNeedMask = careVer >= CareVersion;
+        for (var i = 0; i < horses.Length; i++) horses[i] = horses[i].WithCare(ref r, withWander);
+        if (dragon is not null) dragon = dragon.WithCare(ref r, withWander);
+        var careEnabled = r.Bool();
+        var activeNeeds = withNeedMask ? r.Byte() : AllNeedsBits;
+        var low = r.Byte();
+        var urgent = r.Byte();
+        var showPlaceLine = r.Bool();
+        var canWander = withWander && r.Bool();
+        var openPlaceId = r.Guid();
+        var count = r.UInt16();
+        var places = count == 0 ? Array.Empty<PlaceCard>() : new PlaceCard[count];
+        for (var i = 0; i < places.Length; i++) places[i] = PlaceCard.Decode(ref r, withWander);
+        return view with
+        {
+            Horses = horses, Armors = armors, Hits = hits, Dragon = dragon,
+            CareEnabled = careEnabled,
+            CareFood = (activeNeeds & NeedFoodBit) != 0,
+            CareWater = (activeNeeds & NeedWaterBit) != 0,
+            CareRest = (activeNeeds & NeedRestBit) != 0,
+            LowPercent = low, UrgentPercent = urgent,
+            ShowPlaceLine = showPlaceLine, CanWander = canWander, OpenPlaceId = openPlaceId, Places = places,
+        };
     }
 }
 
-/// <summary>Server to the rider: show the riding keys, or take them away.</summary>
-internal sealed record RideTipsMessage(bool Show) : INetMessage<RideTipsMessage>
+/// <summary>Server to the rider: show the riding keys for this mount, or take them away.</summary>
+internal sealed record RideTipsMessage(bool Show, string Mount = "") : INetMessage<RideTipsMessage>
 {
-    public void Encode(NetWriter w) => w.Bool(Show);
+    private const byte WithMount = 1;
 
-    public static RideTipsMessage Decode(ref NetReader r) => new(r.Bool());
+    public void Encode(NetWriter w)
+    {
+        w.Bool(Show);
+        if (Mount is { Length: > 0 }) w.Byte(WithMount).String(Mount);
+    }
+
+    public static RideTipsMessage Decode(ref NetReader r)
+    {
+        var show = r.Bool();
+        // A v23 message is one bool, possibly padded by the game with up to three zero bytes.
+        var mount = r.Remaining > 1 && r.Byte() == WithMount ? r.String(64) : "";
+        return new(show, mount);
+    }
 }

@@ -37,11 +37,37 @@ public sealed class KitSettingsTests
         Assert.False(rules.PlainFlight);
         Assert.Equal(BarrelRoll.Both, rules.BarrelRoll);
         Assert.False(rules.CrashHarm);
+        Assert.True(rules.AutoPathing);
+        Assert.Equal(100, rules.SlowedBySnowAndMud);
         Assert.Equal(FlightStamina.Normal, rules.FlightStamina);
         Assert.Equal((WildDragonsAmount.Rare, DragonsHuntPlayers.Yes), (rules.Dragons.Amount, rules.Dragons.Hunt));
+        Assert.True(rules.MountsNeedCare);
+        Assert.True(rules.MountsNeedFood);
+        Assert.True(rules.MountsNeedWater);
+        Assert.True(rules.MountsNeedRest);
+        Assert.Equal(100, rules.CareRatePercent);
+        Assert.Equal(30, rules.CareMaxDropPercent);
+        Assert.Equal(5, rules.CareWellCaredBonusPercent);
+        Assert.Equal(3, rules.CareFoodHours);
+        Assert.Equal(2, rules.CareWaterHours);
+        Assert.Equal(2.5, rules.CareRestHours);
+        Assert.Equal(10, rules.CareRestAtHomeMinutes);
+        Assert.Equal(40, rules.CareNoPlaceFloorPercent);
+        Assert.Equal(16, rules.CareTroughReachMeters);
+        Assert.False(rules.MountsCanRunAway);
+        Assert.Equal(15, rules.CareRunAwayMinutes);
+        Assert.True(rules.MountsGoHomeByThemselves);
+        Assert.Equal(150, rules.CareLeaveHomeMeters);
+        Assert.True(rules.MountsLiveAtTheirPlace);
+        Assert.Equal(12, rules.MountsAtHomeCap);
+        Assert.False(rules.MountsWearArmorAtHome);
+        Assert.True(rules.MountsMayWanderAtHome);
+        Assert.Equal(15, rules.HomeWanderMeters);
         Assert.True(new PlayerSettings().ShowRidingTips);
         Assert.True(new PlayerSettings().ShowHorseOnScreen);
+        Assert.True(new PlayerSettings().ShowWhatMyMountNeeds);
         Assert.Equal(FlightFeel.Full, new PlayerSettings().FlightFeel);
+        Assert.Equal(RideFeel.Full, new PlayerSettings().RideFeel);
     }
 
     [Fact]
@@ -52,8 +78,12 @@ public sealed class KitSettingsTests
         current = new HorseSettings();
         current.Health.RestTime = 0;
         current.Riding.FriendsMayRide = true;
+        current.Riding.AutoPathing = false;
+        current.Riding.SlowedBySnowAndMud = 200;
         Assert.Equal(0, rules.RestMinutes);
         Assert.True(rules.FriendsMayRide);
+        Assert.False(rules.AutoPathing);
+        Assert.Equal(200, rules.SlowedBySnowAndMud);
 
         rules.DamageFactor = 2.5;
         Assert.Equal(2.5, current.Fighting.HorseDamage);
@@ -78,6 +108,18 @@ public sealed class KitSettingsTests
 
         current.Effects.HorseEffects = EffectsAmount.Off;
         Assert.Equal(EffectsAmount.Off, rules.EffectsAmount);
+
+        current.Care.MountsNeedCare = false;
+        current.Care.HowFarStatsCanFall = 50;
+        current.Care.MountsCanRunAway = true;
+        current.Care.HowFarYouCanLeaveIt = 250;
+        Assert.False(rules.MountsNeedCare);
+        Assert.Equal(50, rules.CareMaxDropPercent);
+        Assert.True(rules.MountsCanRunAway);
+        Assert.Equal(250, rules.CareLeaveHomeMeters);
+        Assert.False(rules.Care.Enabled);
+        Assert.Equal(0.5, rules.Care.MaxDrop, 1e-9);
+        Assert.True(rules.Care.CanRunAway);
     }
 
     /// <summary>One table for all armours. A file from before a tier was added, or one that somebody shortened, has the usual numbers for the rest.</summary>
@@ -125,11 +167,67 @@ public sealed class KitSettingsTests
                 Assert.InRange(Convert.ToDouble(property.GetValue(values)), range!.Min, range.Max);
             }
         }
-        Assert.Equal(34, seen);
+        Assert.Equal(73, seen);
         Assert.All(typeof(PlayerSettings).GetProperties(), mine =>
         {
             Assert.NotNull(mine.GetCustomAttribute<PersonalAttribute>());
             Assert.False(string.IsNullOrWhiteSpace(mine.GetCustomAttribute<CommentAttribute>()?.Text));
         });
+    }
+
+    [Theory]
+    [InlineData("en")]
+    [InlineData("de")]
+    [InlineData("fr")]
+    public void TheBuiltModHasSettingsTextForEveryCareChoice(string language)
+    {
+        var file = Path.Combine(AppContext.BaseDirectory, "WarHorse.mod", "locales", language + ".json");
+        Assert.True(File.Exists(file), file);
+        using var doc = System.Text.Json.JsonDocument.Parse(File.ReadAllText(file));
+        var config = doc.RootElement.GetProperty("config");
+        var riding = config.GetProperty("riding");
+        Assert.False(string.IsNullOrWhiteSpace(riding.GetProperty("name").GetString()));
+        HasText(riding.GetProperty("autoPathing"));
+        HasText(riding.GetProperty("slowedBySnowAndMud"));
+        var care = config.GetProperty("care");
+        Assert.False(string.IsNullOrWhiteSpace(care.GetProperty("name").GetString()));
+        foreach (var property in typeof(CareSettings).GetProperties())
+            HasText(care.GetProperty(System.Text.Json.JsonNamingPolicy.CamelCase.ConvertName(property.Name)));
+        HasText(config.GetProperty("showWhatMyMountNeeds"));
+        var ride = config.GetProperty("rideFeel");
+        HasText(ride);
+        foreach (var option in Enum.GetNames<RideFeel>())
+            Assert.False(string.IsNullOrWhiteSpace(ride.GetProperty("options").GetProperty(option).GetString()));
+
+        static void HasText(System.Text.Json.JsonElement entry)
+        {
+            Assert.False(string.IsNullOrWhiteSpace(entry.GetProperty("name").GetString()));
+            Assert.False(string.IsNullOrWhiteSpace(entry.GetProperty("description").GetString()));
+        }
+    }
+
+    [Fact]
+    public void ServerChangesToTheCareThresholdsApplyToTheNextStepAndHud()
+    {
+        var current = new HorseSettings();
+        var rules = new HorseRules(() => current);
+        var needs = new CareNeeds(0.59, 0.22, 1);
+        Assert.Equal(1, needs.Factors(rules.Care).Health);
+        current.Care = System.Text.Json.JsonSerializer.Deserialize<CareSettings>(
+            """{"StatsFallBelow":60,"WellCaredAbove":90,"UrgentBelow":25,"GallopRestMultiplier":3,"UnshelteredRestLimit":65,"StayRestLimit":55,"MountsCanRunAway":true,"FinalWarningMinutes":2}""")!;
+        Assert.True(needs.Factors(rules.Care).Health < 1);
+        Assert.False(new CareNeeds(0.85).Factors(rules.Care).WellCaredFor);
+        var flags = HorseHudMessage.PackNeeds(needs.Snapshot, rules.Care);
+        Assert.NotEqual(0, flags & HorseHudMessage.WarnFood);
+        Assert.NotEqual(0, flags & HorseHudMessage.PulseWater);
+        needs.Step(60, new(CareActivity.Out, Straining: true), rules.Care);
+        Assert.Equal(1 - 180 / rules.Care.RestLastsSeconds, needs.Rest, 8);
+        var tired = new CareNeeds(rest: 0);
+        tired.Step(1800, new(CareActivity.Staying, StayingRested: true), rules.Care);
+        Assert.Equal(0.55, tired.Rest, 8);
+        tired.Step(600, new(CareActivity.AtPlace), rules.Care);
+        Assert.Equal(0.65, tired.Rest, 8);
+        var hungry = new CareNeeds(food: 0, zeroSeconds: 779);
+        Assert.Equal(CareRunawayAlert.FiveMinutesLeft, hungry.Step(1, new(CareActivity.Out), rules.Care).Alert);
     }
 }

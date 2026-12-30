@@ -15,6 +15,8 @@ internal interface IHorseHudHost
     EntityId MountOwnerOf(EntityId player);
     HorseWind? WindOf(EntityId horse);
     bool Tires { get; }
+    /// <summary>Current care rules, for packing low-need riding warnings.</summary>
+    CareRules CareRules => CareRules.Off;
     /// <summary>The clip of what it does of itself, or null (<see cref="HorseManners.DoingOf"/>).</summary>
     string? ClipOf(EntityId horse);
     bool Fights(EntityId horse);
@@ -122,10 +124,11 @@ internal sealed class HorseHudServer(IHorseHudHost host)
     private HorseHudMessage Message(HorseHudMode mode, HorseState state, HorseDoing doing)
     {
         // Down it has nothing left, whatever its record says it will get up with.
-        return Message(mode, doing, state.Name ?? "", state.Livery, state.Armor, state.IsDowned ? 0 : ShareOf(state), state.IsDowned ? null : host.WindOf(state.Horse));
+        var needs = mode == HorseHudMode.Riding && !state.IsDowned ? HorseHudMessage.PackNeeds(state.Care, host.CareRules) : (byte)0;
+        return Message(mode, doing, state.Name ?? "", state.Livery, state.Armor, state.IsDowned ? 0 : ShareOf(state), state.IsDowned ? null : host.WindOf(state.Horse), needs);
     }
 
-    private HorseHudMessage Message(HorseHudMode mode, HorseDoing doing, string name, string coat, string? armor, double health, HorseWind? wind) => new()
+    private HorseHudMessage Message(HorseHudMode mode, HorseDoing doing, string name, string coat, string? armor, double health, HorseWind? wind, byte needFlags = 0) => new()
     {
         Mode = mode,
         Doing = doing,
@@ -137,6 +140,7 @@ internal sealed class HorseHudServer(IHorseHudHost host)
         Wind = HorseHudMessage.Pack(host.Tires ? wind?.Share ?? 1 : 1),
         Spent = host.Tires && wind is { Spent: true },
         Back = HorseHudMessage.Pack(wind?.Back ?? HorseWind.BackAt),
+        NeedFlags = needFlags,
     };
 
     private static double ShareOf(HorseState state) => state.HealthMax > 0 ? (double)state.Health / state.HealthMax : 1;

@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: MIT
+using System.Collections.Concurrent;
 using System.Diagnostics;
 using System.Numerics;
 using System.Runtime.CompilerServices;
@@ -108,24 +109,44 @@ internal sealed class PromptPlaces(Logger log, Func<EntityId, Mount?> mountOf, F
 
     private sealed record Standing(WorldPosition At);
 
+    private const int MaxRapidDisables = 5;
+    private const double RapidWindowSeconds = 60;
+    private static readonly double[] RetryBackoff = [0, 1, 2, 5, 15, 30];
+
+    /// <summary>Visible mounts currently on this screen (<see cref="DrawnLooks.Mounts"/>); used to flush Kiln's <c>WhenArchetype</c> cache. Tick thread.</summary>
+    internal Func<IEnumerable<EntityId>>? VisibleAnimals { get; set; }
+    /// <summary>Optional clock override (seconds) for deterministic tests; null uses the wall stopwatch.</summary>
+    internal Func<double>? Clock { get; set; }
+    /// <summary>World the wrap binds to; tests on the offline server harness override this to <see cref="WorldKind.Server"/>.</summary>
+    internal WorldKind WrapWorld { get; set; } = WorldKind.Client;
+
+    private readonly ConcurrentDictionary<EntityId, double> _seenAt = new();
+    private readonly ConcurrentDictionary<EntityId, byte> _skipped = new();
+    private readonly ArchetypeWatch _archetypes = new();
     private ProgramWrap? _wrap;
-    private double _triesAt;
-    private bool _said;
-    private volatile bool _off, _asked;
+    private double _triesAt, _rapidWindowStart = double.NegativeInfinity;
+    private int _rapidDisables;
+    private bool _said, _hadDisable;
+    private volatile bool _asked;
     private volatile Standing? _player;
     private volatile string? _first;
+
+    private double Now => Clock?.Invoke() ?? Stopwatch.GetTimestamp() / (double)Stopwatch.Frequency;
+    private string WrapCapability => WrapWorld == WorldKind.Client ? Capability : "systems.wraps";
 
     /// <summary>The tick thread, every step.</summary>
     internal void Tick()
     {
-        if (_off) return;
+        var now = Now;
         if (_wrap is null)
         {
-            var now = Stopwatch.GetTimestamp() / (double)Stopwatch.Frequency;
             if (now >= _triesAt) Begin(now);
             return;
         }
-        if (_first is { } first && !_said) log.Info(first);
+        _archetypes.Check(now, VisibleAnimals?.Invoke(), id => _skipped.ContainsKey(id) || _seenAt.TryGetValue(id, out var at) && now - at <= 0.5);
+        foreach (var (id, at) in _seenAt)
+            if (now - at > 5) _seenAt.TryRemove(new(id, at));
+        if (_first is { } first && !_said) log?.Info(first);
         _said |= _first is not null;
         // Only while an animal with a prompt is about.
         if (!_asked) return;
@@ -142,40 +163,85 @@ internal sealed class PromptPlaces(Logger log, Func<EntityId, Mount?> mountOf, F
     private void Begin(double now)
     {
         _triesAt = now + TriesAgain;
-        if (!Capabilities.Is(Capability)) return;
+        if (!Capabilities.Is(WrapCapability)) return;
         try
         {
-            if (Systems.Wrap(Program, new WrapOptions { World = WorldKind.Client }) is not { Ok: true, Wrap: { } wrap }) return;      // in the main menu there is no world yet
+            if (Systems.Wrap(Program, new WrapOptions { World = WrapWorld }) is not { Ok: true, Wrap: { } wrap }) return;      // in the main menu there is no world yet
             _wrap = wrap;
-            wrap.Disabled += e => Off($"{e.Stage}: {e.Reason}");
+            wrap.Disabled += e => StageDisabled(wrap, e);
             // Every chest and every plant has a prompt. Those that never move by themselves are passed over at once.
-            wrap.WhenArchetype([Component, RiderLeans.Input]);
-            wrap.When(_ => !_off).BeforeEach((ref EntityView e) => Place(ref e));
+            _archetypes.Register(wrap, Component, RiderLeans.Input);
+            wrap.When(_ => ReferenceEquals(_wrap, wrap)).BeforeEach((ref EntityView e) => Place(ref e));
+            if (_hadDisable) log?.Info($"Prompt placement stage {Program} is back in.");
         }
-        catch (Exception e) when (e is KilnUnavailableException or ArgumentException or InvalidOperationException) { Off(e.Message); }
+        catch (Exception e) when (e is KilnUnavailableException or ArgumentException or InvalidOperationException)
+        {
+            if (_wrap is { } partial) Release(partial);
+            RecordDisable(null, e.Message);
+        }
     }
 
-    private void Off(string why)
+    private void StageDisabled(ProgramWrap wrap, WrapDisabledEvent e)
     {
-        if (_off) return;
-        _off = true;
-        log.Warn($"The prompt to get on an animal is in its middle, and not at the saddle: {why}");
+        if (!ReferenceEquals(_wrap, wrap)) return;
+        Release(wrap);
+        RecordDisable(e.Stage.ToString(), e.Reason);
+    }
+
+    private void Release(ProgramWrap wrap)
+    {
+        _wrap = null;
+        _archetypes.Unregister(wrap);
+        try { wrap.Dispose(); }
+        catch (Exception ex) when (ex is KilnUnavailableException or InvalidOperationException or ObjectDisposedException) { }
+    }
+
+    private void RecordDisable(string? stage, string reason)
+    {
+        var now = Now;
+        _hadDisable = true;
+        if (now - _rapidWindowStart >= RapidWindowSeconds)
+        {
+            _rapidWindowStart = now;
+            _rapidDisables = 0;
+        }
+        _rapidDisables++;
+        var where = stage is null ? Program : $"{Program}, {stage}";
+        if (_rapidDisables >= MaxRapidDisables)
+        {
+            _triesAt = now + RapidWindowSeconds;
+            log?.Warn($"The prompt to get on an animal is in its middle, and not at the saddle: {where}: {reason} (retrying in one minute)");
+            return;
+        }
+        _triesAt = now + RetryBackoff[Math.Min(_rapidDisables - 1, RetryBackoff.Length - 1)];
+        log?.Warn($"Prompt placement stage {where} was taken out: {reason}; putting it back in.");
     }
 
     // The game's own threads, one creature at a time.
     private void Place(ref EntityView e)
     {
-        PromptSpots spots;
-        if (mountOf(e.Entity) is { } mount) spots = PromptSpots.Of(mount, partOf(e.Entity) ?? PromptPart.Saddle);
-        else if (isDragon(e.Entity)) spots = PromptSpots.Dragon;
-        else return;
-        _asked = true;
-        ref readonly var drawn = ref e.Read<Picture>(Drawn);
-        if (!drawn.Sound) return;
-        // This screen's own: neither saved nor sent, and the game itself never writes it.
-        ref var offsets = ref Unsafe.AsRef(in e.Read<Offsets>(Component));
-        var was = offsets.OnIt + offsets.InWorld;
-        var at = spots.For(drawn.Stance.Turn, drawn.Scale, _player is { } player ? drawn.From(player.At) : null, offsets.InWorld);
-        if (offsets.Puts(at)) _first ??= FormattableString.Invariant($"The prompt of the first animal here is beside it, where it belongs: ({at.X:0.00}, {at.Y:0.00}, {at.Z:0.00}) from its feet, and was at ({was.X:0.00}, {was.Y:0.00}, {was.Z:0.00}).");
+        if (_skipped.ContainsKey(e.Entity)) return;
+        try
+        {
+            PromptSpots spots;
+            if (mountOf(e.Entity) is { } mount) spots = PromptSpots.Of(mount, partOf(e.Entity) ?? PromptPart.Saddle);
+            else if (isDragon(e.Entity)) spots = PromptSpots.Dragon;
+            else return;
+            _seenAt[e.Entity] = Now;
+            _asked = true;
+            if (!e.Has(Drawn) || !e.Has(Component)) return;
+            ref readonly var drawn = ref e.Read<Picture>(Drawn);
+            if (!drawn.Sound) return;
+            // This screen's own: neither saved nor sent, and the game itself never writes it.
+            ref var offsets = ref Unsafe.AsRef(in e.Read<Offsets>(Component));
+            var was = offsets.OnIt + offsets.InWorld;
+            var at = spots.For(drawn.Stance.Turn, drawn.Scale, _player is { } player ? drawn.From(player.At) : null, offsets.InWorld);
+            if (offsets.Puts(at)) _first ??= FormattableString.Invariant($"The prompt of the first animal here is beside it, where it belongs: ({at.X:0.00}, {at.Y:0.00}, {at.Z:0.00}) from its feet, and was at ({was.X:0.00}, {was.Y:0.00}, {was.Z:0.00}).");
+        }
+        catch (Exception ex) when (ex is not OutOfMemoryException)
+        {
+            if (_skipped.Count < 1024 && _skipped.TryAdd(e.Entity, 1))
+                log?.Warn($"Prompt placement skipped {e.Entity}: {ex.GetType().Name}: {ex.Message}");
+        }
     }
 }

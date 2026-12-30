@@ -20,7 +20,7 @@ import numpy as np
 HERE = Path(__file__).resolve().parent
 MODELS = [b + l for b in ("dragon", "dragon_b") for l in ("", "_lod1", "_lod2", "_lod3")]
 WORN = {f"dragon_night{l}": f"mounts/dragon/armour/night{l}" for b in ("", "_b") for l in (b, b + "_lod1", b + "_lod2", b + "_lod3")}      # what is made for it, and of which file (art/dragon/armour/join.py)
-CLIPS = ["dragon-clips", "dragon-ground-clips", "dragon-ride-clips", "dragon-aim-clips", "dragon-stand-fire-clips", "dragon-fight-clips", "dragon-storm-clips", "dragon-stalk-clips", "dragon-net-clips", "dragon-finish-clips", "dragon-rage-clips", "dragon-chain-clips", "dragon-tug-clips", "dragon-feel-clips"]
+CLIPS = ["dragon-clips", "dragon-ground-clips", "dragon-ride-clips", "dragon-aim-clips", "dragon-stand-fire-clips", "dragon-fight-clips", "dragon-storm-clips", "dragon-stalk-clips", "dragon-net-clips", "dragon-finish-clips", "dragon-rage-clips", "dragon-chain-clips", "dragon-tug-clips", "dragon-feel-clips", "dragon-care-clips", "dragon-yard-clips"]
 NETTED = {f"{b}_net{half}{l}": b + l for b in ("dragon", "dragon_b") for half in ("", "_half") for l in ("", "_lod1", "_lod2", "_lod3")}      # the net on her (art/trap/carried.py), and of which of her bodies
 WIDE = {5120: 1, 5121: 1, 5122: 2, 5123: 2, 5125: 4, 5126: 4}
 MANY = {"SCALAR": 1, "VEC2": 2, "VEC3": 3, "VEC4": 4, "MAT4": 16}

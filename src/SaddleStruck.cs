@@ -12,22 +12,42 @@ internal readonly record struct ThrownOff(double Lets, bool Up);
 
 internal sealed partial class SaddleCoordinator
 {
+    /// <summary>What claws or a shell let through of a blow that struck a mount directly, kept for its rider's half of the same blow.</summary>
+    private sealed class GuardedBlow(double lets)
+    {
+        internal readonly double Lets = lets;
+        internal int Age;
+        internal double Until = double.MinValue;
+    }
+
+    /// <summary>Steps a direct blow's cover stays for the rider's half of it, matching <see cref="SaddleCombatEngine"/>.</summary>
+    private const int GuardRests = 6;
+
     /// <summary>Mounts that are shoved as soon as nobody sits on them: while somebody does, the reins say how fast they go.</summary>
     private readonly List<(EntityId Horse, Vector3 Way, double Until)> _shoves = [];
     /// <summary>Those that are being shoved.</summary>
     private readonly Dictionary<EntityId, Shoving> _shoving = [];
+    /// <summary>Direct blows whose guard has already been paid for on the mount (or while trying to unseat), reused for the rider's part of the same blow.</summary>
+    private readonly Dictionary<(RideSessionId Ride, EntityId By), GuardedBlow> _guarded = [];
 
     /// <summary>Every mount that is there, with somebody on it or without.</summary>
     internal IReadOnlyCollection<HorseBody> Bodies => _horses.Values;
 
     /// <summary>A blow throws somebody out of the saddle: the seat lets go of them right where they are, in this step or as soon as it can. Null: they sit on none of these.</summary>
-    internal ThrownOff? ThrowsOff(EntityId rider, EntityId by)
+    /// <param name="by">Who struck them, so claws or a shell count against it; none when the blow has already landed on them.</param>
+    internal ThrownOff? ThrowsOff(EntityId rider, EntityId by = default)
     {
         foreach (var ride in _rides.Values)
         {
             if (ride.Rider != rider || !ride.IsCurrent()) continue;
-            ThrownOff off = new(ride.Lets(by), ride.Up);
+            var lets = by.IsNone ? 1 : CoverFor(ride, by);
+            ThrownOff off = new(lets, ride.Up);
             (ride.Thrown, ride.ThrownTill) = (true, _clock + HuntUnseats.Most);
+            if (!by.IsNone && lets < 1)
+            {
+                if (_guarded.TryGetValue((ride.Id, by), out var blow)) (blow.Age, blow.Until) = (0, ride.ThrownTill);
+                else _guarded[(ride.Id, by)] = new(lets) { Until = ride.ThrownTill };
+            }
             End(ride);
             return off;
         }
@@ -45,12 +65,39 @@ internal sealed partial class SaddleCoordinator
     internal double Struck(EntityId horse, EntityId by, Func<double, double> share, Vector3 way, bool covers)
     {
         if (!_horses.TryGetValue(horse, out var body) || _host.IsHorseDead(horse)) return 0;
-        var lets = covers && On(horse) is [var ride, ..] ? ride.Lets(by) : 1;
+        var lets = 1.0;
+        if (covers && On(horse) is [var ride, ..])
+        {
+            lets = ride.Lets(by);
+            if (!by.IsNone)
+            {
+                if (lets < 1) _guarded[(ride.Id, by)] = new(lets);
+                else _guarded.Remove((ride.Id, by));
+            }
+        }
         var takes = share(lets / Math.Max(0.01, _host.Rules.HealthFactor * body.Toughness(_host.Rules)));
         if (takes <= 0) return 0;
         _host.Loses(horse, takes);
         if (way != default) _shoves.Add((horse, way, _clock + HuntUnseats.Most));
         return takes;
+    }
+
+    /// <summary>What gets through of a blow to the rider: reuses what the mount just guarded against the same attacker, so one blow costs guard stamina once.</summary>
+    private double CoverFor(Ride ride, EntityId by) =>
+        !by.IsNone && _guarded.TryGetValue((ride.Id, by), out var blow) ? blow.Lets : ride.Lets(by);
+
+    private void AgeGuarded()
+    {
+        if (_guarded.Count == 0) return;
+        foreach (var (which, blow) in _guarded)
+            if (_clock > blow.Until && ++blow.Age > GuardRests) _guarded.Remove(which);
+    }
+
+    private void ForgetGuarded(RideSessionId ride)
+    {
+        if (_guarded.Count == 0) return;
+        foreach (var which in _guarded.Keys)
+            if (which.Ride == ride) _guarded.Remove(which);
     }
 
     private void Shoves(double seconds)

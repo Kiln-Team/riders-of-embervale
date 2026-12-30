@@ -14,10 +14,18 @@
         "FootRR": "leg2_4_R",
         "Generic00": "seat",
         "Generic01": "head",
+        "Generic02": "leg1_sole_L",
+        "Generic03": "leg1_sole_R",
+        "Generic04": "leg2_sole_L",
+        "Generic05": "leg2_sole_R",
         "Generic06": "leg3_4_L",
+        "Generic07": "leg3_sole_L",
         "Generic08": "leg3_4_R",
+        "Generic09": "leg3_sole_R",
         "Generic10": "leg4_4_L",
+        "Generic11": "leg4_sole_L",
         "Generic12": "leg4_4_R",
+        "Generic13": "leg4_sole_R",
         "Generic19": "sting"
       },
       "size": {

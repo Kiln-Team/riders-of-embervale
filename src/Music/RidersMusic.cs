@@ -44,6 +44,7 @@ internal static class RidersMusic
     /// <summary>A world begins on this server.</summary>
     internal static void Begins(LiveWorld world, Func<Hunts?> hunts, Func<DragonRides?> rides, Func<WildHerds?> wild)
     {
+        Ends();
         if (Score is { } score) _says = new(new LiveTuneHost(world, hunts, rides, wild, score, Tell, _log), score);
     }
 
@@ -57,7 +58,7 @@ internal static class RidersMusic
         _says = null;
         try { says?.Ends(); }
         catch (Exception e) when (e is InvalidOperationException or KilnUnavailableException) { /* nobody is there any more, and their games end it by themselves */ }
-        Leaves();
+        finally { Leaves(); }
     }
 
     private static void Tell(EntityId player, TuneWord word)

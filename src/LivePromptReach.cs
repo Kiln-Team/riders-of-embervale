@@ -68,6 +68,8 @@ internal sealed class LivePromptReach(Logger log, LiveWorld world, Func<EntityId
     private readonly Side _server = new(WorldKind.Server, "systems.wraps"), _own = new(WorldKind.Prediction, Systems.PredictionCapability);
     private readonly ConcurrentDictionary<EntityId, byte> _lit = new();
     internal Action<ReachedMessage>? Send { private get; set; }
+    /// <summary>True when another prop (such as a mount's bed or stall) always gives way to a mount prompt.</summary>
+    internal Func<EntityId, EntityId, bool>? YieldsTo { get; set; }
     private double _again;
     private bool _saidSend;
     private ushort _count;
@@ -170,6 +172,7 @@ internal sealed class LivePromptReach(Logger log, LiveWorld world, Func<EntityId
     public Probe Clear(WorldPosition from, WorldPosition to) => Capabilities.Is("queries.voxel_ray") ? world.Clear(from, to, waits: true) : Probe.Yes;
     public (Probe Found, WorldPosition At) Ground(WorldPosition from, double down) => world.Ground(from, down, waits: true);
     public EntityId OtherThing(EntityId player) => _server.Other.GetValueOrDefault(player);
+    bool IReachHost.YieldsTo(EntityId other, EntityId animal) => YieldsTo?.Invoke(other, animal) == true;
 
     public void Failed(Exception error) => Ends(_server, error.Message);
 
@@ -294,7 +297,7 @@ internal sealed class LivePromptReach(Logger log, LiveWorld world, Func<EntityId
         else side.Other.TryRemove(e.Entity, out _);
         if (other && given.What.Over != now) return;
         // Nothing to put, and nothing of an animal's to take away.
-        if (given.What.Body.IsNone && (now.IsNone || other)) return;
+        if (given.What.Body.IsNone && (now.IsNone || other && given.What.Over != now)) return;
         Puts(ref e.WriteUnmarked<Targets>(Slots), ref e.WriteUnmarked<Asked>(Query), given.What, given.Count);
         if (!given.What.Body.IsNone && side.First is null) side.First = $"A player has the prompt of the animal {given.What.Body} from its skin on ({side.Kind}).";
     }

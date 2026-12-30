@@ -109,6 +109,12 @@ internal interface ISaddleHost
     bool Swims(EntityId horse);
     /// <summary>Metres of water over a place, 0 where it is dry; null when the world can't say it right now.</summary>
     double? Depth(WorldPosition feet);
+    /// <summary>Whether fast cached voxel cell ground queries are available on this host.</summary>
+    bool CanSenseGround => false;
+    /// <summary>Ground height from loaded voxel cells (zero ray budget); null when unavailable.</summary>
+    GroundHeightReading? GroundUnder(WorldPosition from, double down) => null;
+    /// <summary>Last step upright collider sweep contact (catches props unseen by voxel cells); null when unavailable.</summary>
+    (bool Hit, Vector3 Normal)? SpheroidHit(EntityId horse) => null;
     /// <summary>Whether it has tar under its feet.</summary>
     bool OnTar(EntityId horse, TarBath bath) => false;
     /// <summary>Whether this ground is tar.</summary>
@@ -117,6 +123,8 @@ internal interface ISaddleHost
     Probe AwaitsTar(WorldPosition ground) => InTar(ground) ? Probe.Yes : Probe.No;
     /// <summary>The share of its pace that the ground it goes on leaves it (<see cref="HandlingStep.Leaves"/>).</summary>
     double PaceLeft(EntityId horse) => 1;
+    /// <summary>Deep snow or mud currently on this body together with the game's live speed share from the same step; share is null when unreadable.</summary>
+    (SoftGround Ground, double? Share) SoftGroundOf(EntityId horse) => default;
     /// <summary>What the wind of a dragon's storm adds to its speed where it is, if it goes like that by itself. Zero: none blows.</summary>
     Vector3 Blown(EntityId horse, Vector3 goes) => default;
     /// <summary>How deep the game has sunk it into the ground it stands on, in metres.</summary>
@@ -141,6 +149,8 @@ internal interface ISaddleHost
     /// <inheritdoc cref="IWildHost.Awaits"/>
     (Probe Found, WorldPosition At) Awaits(WorldPosition from, double down) => Ground(from, down);
     Probe Clear(WorldPosition from, WorldPosition to);
+    /// <summary>The same for who can wait: what Kiln still loads is Later, not "something in the way".</summary>
+    Probe AwaitsClear(WorldPosition from, WorldPosition to) => Clear(from, to);
     /// <inheritdoc cref="IWildHost.FromAbove"/>
     (Probe Found, WorldPosition At) FromAbove(WorldPosition from, double down) => Ground(from, down);
     /// <inheritdoc cref="IWildHost.ClearAbove"/>
@@ -219,6 +229,8 @@ internal sealed partial class SaddleCoordinator
     internal Func<EntityId, bool> GetsUp { get; set; } = static _ => false;
     /// <summary>The breath of a horse, which outlives each ride on it.</summary>
     internal Func<EntityId, HorseWind?> WindOf { get; set; } = static _ => null;
+    /// <summary>Sneak + E beside an out mount feeds it by hand instead of mounting when care is enabled.</summary>
+    internal Func<EntityId, HorseBody, bool>? TryFeedOnSneak { get; set; }
 
     internal int RideCount => _rides.Count;
     internal int ViewCount => _rides.Values.Count(r => r.View is not null) + _draining.Count;
@@ -286,6 +298,7 @@ internal sealed partial class SaddleCoordinator
         void Accept(OfferAccepted accepted)
         {
             if (accepted.Entity != horse.Horse) return;
+            if (TryFeedOnSneak?.Invoke(accepted.Player, horse) == true) return;
             var answer = Mount(accepted.Player, horse.Horse);
             if (!answer.Ok) _host.Tell(accepted.Player, answer);
         }
@@ -308,8 +321,10 @@ internal sealed partial class SaddleCoordinator
     internal void OfferHelp(EntityId lying, CharacterKey owner, Func<EntityId, Task<StableReply>> help, Mount? animal = null)
     {
         _host.Speaks(lying, animal ?? Mounts.Default, "prompt/help-up", EntityId.None);
-        if (!_host.TryAddOffer(lying, _host.PromptFor(owner, animal?.Words["prompt/help-up"] ?? "prompt/help-up"), a => _ = Accept(a.Player), Prompts.Reach, out var reason))
-            _host.Warn($"No prompt on the fallen War Horse {lying}: {reason}. The stable window helps it up.");
+        void Take(OfferAccepted a) => _ = Accept(a.Player);
+        if (_host.TryAddOffer(lying, _host.PromptFor(owner, animal?.Words["prompt/help-up"] ?? "prompt/help-up"), Take, Prompts.Reach, out var reason) ||
+            _host.TryAddOffer(lying, null, Take, Prompts.Reach, out reason)) return;
+        _host.Warn($"No prompt on the fallen War Horse {lying}: {reason}. The stable window helps it up.");
 
         async Task Accept(EntityId player)
         {
@@ -405,14 +420,14 @@ internal sealed partial class SaddleCoordinator
         _leaving.RemoveAll(s => s.Id == result.Id);
         if (!_rides.ContainsKey(result.Id))
         {
-            _rides[result.Id] = new Ride(_host, request.Horse, request.Character, result, request.Way, request.IsCurrent, _log)
+            var ride = _rides[result.Id] = new Ride(_host, request.Horse, request.Character, result, request.Way, request.IsCurrent, _log)
             {
                 Wind = WindOf(request.Horse.Horse),
                 Pull = _pulls.GetValueOrDefault(request.Horse.Horse),
                 Waits = WaitsOf(request.Horse.Horse),
                 Ails = _ails ??= new(_host.Blows),
             };
-            _combat.Track(result, request.IsCurrent, request.Horse.Toughness(_host.Rules), _rides[result.Id].Lets);
+            _combat.Track(result, request.IsCurrent, () => request.Horse.Toughness(_host.Rules), by => CoverFor(ride, by));
         }
         return StableReply.Done("");
     }
@@ -541,6 +556,7 @@ internal sealed partial class SaddleCoordinator
         _clock += tick.DeltaSeconds;
         _ails?.Tick(tick.DeltaSeconds);
         _combat.Tick();
+        AgeGuarded();
         if (tick.Step % FloatsEvery == 0) Float();
         Quietly(_host.Passes);
         Leave();
@@ -747,6 +763,7 @@ internal sealed partial class SaddleCoordinator
     {
         if (!_rides.Remove(ride.Id)) return;
         _combat.Forget(ride.Id);
+        ForgetGuarded(ride.Id);
         // One that was under water and can be let up there is not up any more. A flight forgets that it was as its end is noted.
         ride.LetsUp();
         var up = ride.Up;
@@ -820,6 +837,7 @@ internal sealed partial class SaddleCoordinator
         _dropped.Clear();
         _waits.Clear();
         _shoves.Clear();
+        _guarded.Clear();
         foreach (var tar in _tars.Values) tar.Ends();
         _tars.Clear();
         foreach (var pull in _pulls.Values) pull.Ends();

@@ -122,7 +122,7 @@ internal sealed partial class OwnRide
         }
 
         // Warning window (~1.5 s before strike): ground ring, comet, HUD pull-out hint, and pre-warmed terrain check.
-        if (tti <= OwnDive.WarnBefore && way.Path < -OwnDive.WarnPath && way.Speed >= OwnDive.WarnSpeed)
+        if (tti <= OwnDive.WarnBefore && way.Path < -OwnDive.WarnPath && way.TravelSpeed >= OwnDive.WarnSpeed)
         {
             var ready = _wind.Share >= OwnDive.BreathCost && _diveLimits.CooldownLeft(DiveNow) <= 0;
             var yaw = (float)way.Heading;
@@ -405,12 +405,15 @@ internal sealed partial class OwnRide
         _hint = OwnLanding.None;
         Tell();
 
+        Things.Step(_clock, at, dive.Yaw);
         if (!dive.Done) return;
 
         host.EndDiveSite(_body);
         var stood = dive.Feet;
         if (((IOwnLand)this).Ground(stood + Vector3.UnitY * 3) is { } ground && Math.Abs(ground - stood.Y) < 4) stood.Y = (float)ground;
         _feet = OwnFeet.Standing(this, stood, dive.Yaw, _size);
+        NeedSolids(_feet);
+        LooksAbout(_feet);
         _looks.GoesOn(OwnGround.Stand, 0);
         if (_diveView)
         {
@@ -432,7 +435,7 @@ internal sealed partial class OwnRide
             var off = Off(place) - middle;
             if (MathF.Abs(off.Y) > OwnDive.HarmHeight) continue;
             var flat = DragonPrey.Flat(off);
-            var share = OwnDive.HarmOf(kind, breaths, flat, fullRadius, farRadius);
+            var share = OwnDive.HarmOf(kind, breaths, flat, fullRadius, farRadius) * CareNow.Strength;
             if (share > 0 && hit.Add(entity)) host.DiveStrike(_body, Rider, entity, share, heavy);
         }
     }

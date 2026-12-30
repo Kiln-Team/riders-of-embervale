@@ -71,8 +71,6 @@ internal sealed class IslandMind : IWildPlay
     private int _strikes;
     private EntityId _feederBody;
     private IFeeding? _meal;
-    /// <summary>Whoever its prompt is for, as they were when it was looked at.</summary>
-    private WildVisitor? _offered;
     private WildAct _eating;
     private Flat? _home;
     private WorldPosition _stood;
@@ -126,14 +124,11 @@ internal sealed class IslandMind : IWildPlay
         (WildVisitor Who, double Far)? nearest = null;
         foreach (var who in players)
             if (who is { Up: true, Away: false } && may(who) && Flat.Of(_stood).To(Flat.Of(who.At)) is var far && (nearest is not { } other || far < other.Far)) nearest = (who, far);
-        _offered = nearest?.Who;
         return nearest is { } one ? (key, one.Who.Entity) : null;
     }
 
     public void Accepts(WildVisitor who)
     {
-        // Where they were as their prompt was looked at: what comes with the key press is as old as the herd's last look.
-        if (_offered is { } there && there.Entity == who.Entity) who = there;
         if (who is not { Up: true, Away: false }) return;
         if (Does == Isle.Dozes && _peace <= 0 && MayFeed(who) && _host.Feeds(who, _life.Meal) is { } meal)
         {

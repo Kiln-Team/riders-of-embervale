@@ -23,7 +23,7 @@ public sealed class HandlingTests
 
     public HandlingTests() => _horse.Take(0, 0, _step);
 
-    private void Ride(double seconds, Vector2 stick, bool sprint = false, bool jump = false)
+    private void Ride(double seconds, Vector2 stick, bool sprint = false, bool jump = false, bool halt = false, double? most = null)
     {
         for (var i = 0; i < (int)Math.Round(seconds / Dt); i++)
         {
@@ -31,7 +31,7 @@ public sealed class HandlingTests
             var held = (sprint ? PlayerInputButtons.Sprint : 0) | (jump ? PlayerInputButtons.Jump : 0);
             var keys = _late ? default : new PlayerInputSample(PlayerInputStatus.Fresh, PlayerInputSource.Synthetic,
                 PlayerInputFields.Move | PlayerInputFields.Sprint | PlayerInputFields.Jump, _step, _step, stick, Vector3.UnitZ, held, jump && i == 0 ? PlayerInputButtons.Jump : 0, 0);
-            var order = _horse.Step(new HandlingStep(Dt, keys, _stance, _speed, _yaw, _airborne, _busy));
+            var order = _horse.Step(new HandlingStep(Dt, keys, _stance, _speed, _yaw, _airborne, _busy, Halt: halt, Most: most));
             _ride.Add((_horse.Pace, _horse.Turn, _horse.Heading, order));
             _speed = _wall || order.Move == Vector2.Zero ? 0 : order.Speed;
             _yaw = _horse.Heading;
@@ -152,6 +152,34 @@ public sealed class HandlingTests
         from = _ride.Count;
         Ride(0.1, Back);
         Assert.True(_ride[from].Speed < 0);
+    }
+
+    [Theory]
+    [InlineData(0f)]
+    [InlineData(-1f)]
+    public void AHaltStopsABackingMount(float stick)
+    {
+        Ride(1.5, Back);
+        Assert.Equal(-Reins.Back, _horse.Pace, 0.05);
+        var from = _ride.Count;
+        Ride(0.8, new Vector2(0, stick), halt: true);
+        Assert.Equal(0, _horse.Pace);
+        Assert.Equal(Vector2.Zero, _ride[^1].Order.Move);
+        Assert.True(SecondsUntil(v => v == 0, from) < 0.6, $"{SecondsUntil(v => v == 0, from):0.00} s");
+        // Staying halted does not let it start backing again.
+        Ride(0.6, Back, halt: true);
+        Assert.Equal(0, _horse.Pace);
+        Assert.Equal(Vector2.Zero, _ride[^1].Order.Move);
+    }
+
+    [Fact]
+    public void ABriefHaltWhileBackingDoesNotFreezeReverseMotion()
+    {
+        Ride(1.5, Back);
+        var from = _ride.Count;
+        Ride(2 * Dt, Back, halt: true);
+        Ride(0.6, Back);
+        Assert.Contains(_ride.Skip(from), r => r.Speed == 0);
     }
 
     [Fact]
@@ -390,5 +418,72 @@ public sealed class HandlingTests
         Assert.Equal(default, _horse.Step(new HandlingStep(Dt, default, 0, null, null, false, false)));
         _horse.Step(new HandlingStep(Dt, default, 0, null, 77, false, false));
         Assert.Equal(77, _horse.Heading, 1e-6);
+    }
+
+    [Theory]
+    [InlineData((int)RiderStance.Guards)]
+    [InlineData((int)RiderStance.Aims)]
+    public void AMovePaceLimitCapsSteppingAsideAndSlowsItDown(int stance)
+    {
+        _stance = (RiderStance)stance;
+        Ride(1.5, Right, most: 0.75);
+        Assert.All(_ride, r => Assert.True(r.Order.Speed <= 0.75 + 0.02, $"{r.Order.Speed:0.00} m/s"));
+        Assert.Equal(0.75, _horse.Pace, 0.02);
+        Assert.True(_ride[^1].Order.Move.X > 0.99);
+
+        Ride(1.5, Right);
+        Assert.Equal(Reins.Walk, _horse.Pace, 0.05);
+        Ride(1.5, Right, most: 0.75);
+        Assert.Equal(0.75, _horse.Pace, 0.02);
+        Assert.Equal(0.75, _ride[^1].Order.Speed, 0.02);
+    }
+
+    [Fact]
+    public void AMovePaceLimitCapsBackingUp()
+    {
+        Ride(1.5, Back, most: 0.75);
+        Assert.All(_ride, r => Assert.True(Math.Abs(r.Speed) <= 0.75 + 0.02, $"{r.Speed:0.00} m/s"));
+        Assert.Equal(-0.75, _horse.Pace, 0.02);
+    }
+
+    [Theory]
+    [InlineData("horse")]
+    [InlineData("croc")]
+    public void AMovePaceLimitCapsSwimmingAndSlowsASprintDown(string animal)
+    {
+        var reins = Mounts.Find(animal)!.Reins;
+        var handling = new Handling(reins);
+        ulong step = 10;
+        double speed = 0, yaw = 0;
+        handling.Take(0, 0, step);
+        List<double> speeds = [];
+
+        void Swim(double seconds, bool sprint, double? most)
+        {
+            for (var i = 0; i < (int)Math.Round(seconds / Dt); i++)
+            {
+                step++;
+                var keys = new PlayerInputSample(PlayerInputStatus.Fresh, PlayerInputSource.Synthetic,
+                    PlayerInputFields.Move | PlayerInputFields.Sprint, step, step, Ahead, Vector3.UnitZ, sprint ? PlayerInputButtons.Sprint : 0, 0, 0);
+                var order = handling.Step(new HandlingStep(Dt, keys, RiderStance.None, speed, yaw, false, false, Water: reins.FloatsFrom + 1, Swims: true, Most: most));
+                speeds.Add(order.Speed);
+                (speed, yaw) = (order.Speed, handling.Heading);
+            }
+        }
+
+        Swim(3, sprint: true, most: 1.3);
+        Assert.All(speeds, s => Assert.True(s <= 1.3 + 0.02, $"{animal} went {s:0.00} m/s"));
+        Assert.Equal(1.3, handling.Pace, 0.02);
+
+        Swim(4, sprint: true, most: null);
+        Assert.True(handling.Pace > 3.5, $"{animal} only reached {handling.Pace:0.00} m/s");
+
+        var slowing = speeds.Count;
+        Swim(6, sprint: true, most: 1.3);
+        Assert.All(speeds.Skip(slowing).Zip(speeds.Skip(slowing + 1)), pair => Assert.True(pair.Second <= pair.First + 0.01));
+        Assert.Equal(1.3, handling.Pace, 0.02);
+
+        Swim(4, sprint: true, most: 0);
+        Assert.Equal(0, handling.Pace, 0.02);
     }
 }

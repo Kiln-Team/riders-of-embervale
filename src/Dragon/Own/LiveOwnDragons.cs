@@ -55,6 +55,8 @@ internal sealed class LiveOwnDragons : IOwnDragonsHost, IFireSounds
     private readonly HashSet<EntityId> _bare = [];
     private readonly OwnViews _riders;
     private readonly Dictionary<EntityId, Breath> _breaths = [];
+    private readonly Dictionary<EntityId, (DragonClip Clip, double Started, double LastClock)> _roostClips = [];
+    private readonly Dictionary<EntityId, double?> _lowDrinks = [];
     /// <summary>Active dive crater sites being prepared or dug by tamed dragons.</summary>
     private sealed class DiveSite(WorldPosition center, LiveHuntGround live, HuntGround ground)
     {
@@ -72,6 +74,21 @@ internal sealed class LiveOwnDragons : IOwnDragonsHost, IFireSounds
     private const double OffFor = 6, OffEvery = 0.25;
     private double _clock;
     private readonly Notes<DragonStall> _stalls;
+    private readonly HashSet<CharacterKey> _reconciledStalls = [];
+    internal event Action<CharacterKey, DragonStall>? StallLoaded;
+    internal Func<EntityId, EntityId, bool>? TryFeedOnSneak { get; set; }
+    internal Func<EntityId, bool>? Resting { get; set; }
+    internal Func<EntityId, bool>? DragonServes { get; set; }
+    public bool IsStayResting(EntityId body) => Resting?.Invoke(body) == true;
+
+    internal void SetLowDrink(EntityId body, bool active, double? waterYaw)
+    {
+        if (active) _lowDrinks[body] = waterYaw;
+        else _lowDrinks.Remove(body);
+    }
+
+    public (bool Wants, double? WaterYaw) LowDrinkOf(EntityId body) =>
+        _lowDrinks.TryGetValue(body, out var yaw) ? (true, yaw) : default;
 
     /// <param name="wild">Knows whether dragons can live on this server at all.</param>
     /// <param name="sits">Whether somebody sits on something else.</param>
@@ -128,6 +145,8 @@ internal sealed class LiveOwnDragons : IOwnDragonsHost, IFireSounds
         foreach (var body in _breaths.Keys.ToArray()) Breathes(body, null);
         foreach (var breath in _breaths.Values) breath.Heard.Stop();
         _breaths.Clear();
+        _roostClips.Clear();
+        _lowDrinks.Clear();
         foreach (var neck in _necks.Values) neck.Goes();
         _necks.Clear();
         _riders.Forget();
@@ -146,6 +165,7 @@ internal sealed class LiveOwnDragons : IOwnDragonsHost, IFireSounds
         _trees.Trees.Reset();
         _said.Clear();
         _bare.Clear();
+        _reconciledStalls.Clear();
         _stalls.Forget();
     }
 
@@ -241,6 +261,8 @@ internal sealed class LiveOwnDragons : IOwnDragonsHost, IFireSounds
     {
         Breathes(dragon, null);
         if (_breaths.Remove(dragon, out var breath)) breath.Heard.Stop();
+        _roostClips.Remove(dragon);
+        _lowDrinks.Remove(dragon);
         _bare.Remove(dragon);
         _trench.Forget(dragon);
         _trees.Trees.Ends(dragon);
@@ -334,7 +356,141 @@ internal sealed class LiveOwnDragons : IOwnDragonsHost, IFireSounds
     public void LetGo(RideSessionId ride) => _seats.LetGo(ride);
 
     public bool ClimbsOff(EntityId dragon, EntityId rider, RideSessionId ride, Func<WorldPosition, bool> stands) => _seats.ClimbsOff(ride, rider, _nest.SizeOf(dragon), stands);
-    public void Offers(EntityId dragon, EntityId owner, Action<EntityId>? taken) => DragonSeats.Offer(dragon, owner, taken, line => Once("prompt", line));
+    /// <summary>Spawns an unhurtable ambient dragon on a Dragon Roost (home life).</summary>
+    internal async Task<EntityId> SpawnAmbientDragon(string color, string? armor, WorldPosition at, double yaw)
+    {
+        if (_wild.Book is null) return EntityId.None;
+        var body = await _nest.Make(color, at, yaw);
+        if (body.IsNone) return EntityId.None;
+        Tames(body);
+        var size = Math.Clamp(Rules.DragonSize, OwnNumbers.SizeLeast, OwnNumbers.SizeMost) / 100f;
+        _nest.Sizes(body, size);
+        if (armor is { Length: > 0 }) Dresses(body, color, armor);
+        return body;
+    }
+
+    /// <summary>Drives a standing, resting, sleeping or drinking pose on an ambient roost dragon via <see cref="DragonHome"/>.</summary>
+    internal void ShowAmbientDragon(EntityId dragon, double yaw, HomePosture posture, string? clipName) =>
+        MoveAmbientDragon(dragon, yaw, 0, 0, posture, clipName);
+
+    /// <summary>Moves and animates an ambient roost dragon on the ground (never flying) via <see cref="DragonHome"/> and <see cref="OwnGround"/>.</summary>
+    internal void MoveAmbientDragon(EntityId dragon, double yaw, double speed, double turn, HomePosture posture, string? clipName, double? strideFloor = null)
+    {
+        var rad = (float)(yaw * Math.PI / 180.0);
+        var attitude = Quaternion.CreateFromAxisAngle(Vector3.UnitY, rad);
+        var size = (float)DragonHome.ScaleOf(Rules);
+        if (_nest.SizeOf(dragon) != size) _nest.Sizes(dragon, size);
+        var velocity = Vector3.Zero;
+        if (speed > 0.01)
+        {
+            var (sin, cos) = MathF.SinCos(rad);
+            var vy = 0f;
+            if (strideFloor is { } floor && _world.TransformOf(dragon) is { } tf)
+                vy = (float)Math.Clamp((floor - tf.Position.Y) * 6.0, -3.0 * size, 3.0 * size);
+            velocity = new Vector3((float)(sin * speed), vy, (float)(cos * speed));
+        }
+        var order = new DragonOrder(velocity, attitude, 0, 0);
+        var clip = DragonHome.ResolveClip(clipName, posture);
+        // The care clips carry their own sounds. The shared stand clip also plays far from home.
+        var began = !_roostClips.TryGetValue(dragon, out var prev) || prev.Clip != clip;
+        _roostClips[dragon] = (clip, began ? _clock : prev.Started, _clock);
+        if (!began && posture == HomePosture.Standing && speed <= 0.01 && clipName == clip.Name)
+        {
+            var from = prev.LastClock - prev.Started;
+            var to = _clock - prev.Started;
+            var breath = clipName == OwnGround.Stand.Name ? DragonHome.StandingBreath(from, to) :
+                clipName == "sniff_low" ? DragonHome.SniffBreath(from, to) : null;
+            if (breath is { } cue) Sounds(dragon, cue);
+        }
+        ShowAmbientStep(this, dragon, new DragonStep(order, clip, began, Math.Clamp(turn, -1, 1), 0, 0, [], []));
+    }
+
+    /// <summary>Drives a standing or lying pose on a fleeing/waiting ambient dragon.</summary>
+    internal void ShowAmbientDragon(EntityId dragon, double yaw, bool sleeping, bool began) =>
+        ShowAmbientDragon(dragon, yaw, sleeping ? HomePosture.BedSleep : HomePosture.Standing, sleeping ? "bed_sleep" : null);
+
+    /// <summary>Flies a fleeing runaway dragon up and away out of sight.</summary>
+    internal void FlyAwayAmbientDragon(EntityId dragon, double yaw)
+    {
+        var rad = (float)(yaw * Math.PI / 180.0);
+        var (sin, cos) = MathF.SinCos(rad);
+        var velocity = new Vector3(sin * 24f, 10f, cos * 24f);
+        var attitude = Quaternion.CreateFromAxisAngle(Vector3.UnitY, rad);
+        var order = new DragonOrder(velocity, attitude, 0, 20f);
+        ShowAmbientStep(this, dragon, new DragonStep(order, DragonClips.Beat, false, 0, 0.5, 0, [], []));
+    }
+
+    internal static void ShowAmbientStep(IOwnRideHost host, EntityId dragon, in DragonStep step)
+    {
+        // Look obtains the current control lease. Show changes the pose alone,
+        // so even a stationary turn needs to send the order to the body.
+        if (host.Look(dragon) is null) return;
+        _ = host.Fly(dragon, step.Order);
+        host.Show(dragon, step);
+    }
+
+    /// <summary>Registers a small prompt-carrying entity (e.g. roost dragon neck prompt) with <see cref="LivePromptReach"/>.</summary>
+    internal Action<EntityId, string, double, EntityId>? LightsPrompt { get; set; }
+    /// <summary>Unregisters a prompt-carrying entity from <see cref="LivePromptReach"/>.</summary>
+    internal Action<EntityId>? DarkPrompt { get; set; }
+
+    internal void DespawnAmbientDragon(EntityId dragon)
+    {
+        ClearRoostDragonOffer(dragon);
+        Remove(dragon);
+    }
+
+    /// <summary>Detaches a roost dragon body from ambient home bookkeeping without removing her from the world or <see cref="_nest"/>.</summary>
+    internal void DetachAmbientDragon(EntityId dragon)
+    {
+        ClearRoostDragonOffer(dragon);
+        _roostClips.Remove(dragon);
+    }
+
+    internal bool IsNeckPrompt(EntityId dragon, EntityId prompt) =>
+        _necks.TryGetValue(dragon, out var neck) && neck.Entities.Contains(prompt);
+
+    /// <summary>Offers the owner-only mount prompt on a roost dragon's body and (while stationary) around her neck.</summary>
+    internal bool OfferRoostDragon(EntityId dragon, EntityId owner, bool withNeck, Action<EntityId> taken)
+    {
+        if (dragon.IsNone || owner.IsNone) return false;
+        var offered = DragonSeats.Offer(dragon, owner, taken, line => Once("prompt", line));
+        if (offered) LightsPrompt?.Invoke(dragon, "prompt/get-on", OwnNumbers.GetsOnFrom, owner);
+        if (!withNeck || _world.TransformOf(dragon) is not { } her) return offered;
+        var neck = _necks[dragon] = new(line => Once("neck", line));
+        if (neck.Put(her, _nest.SizeOf(dragon), _nest.Ground, owner, "prompt/get-on", taken, own: true))
+        {
+            foreach (var thing in neck.Entities)
+                LightsPrompt?.Invoke(thing, "prompt/get-on", 1.85, owner);
+            return true;
+        }
+        _necks.Remove(dragon);
+        neck.Goes();
+        return offered;
+    }
+
+    /// <summary>Removes roost mount prompts from a dragon body and her neck props.</summary>
+    internal void ClearRoostDragonOffer(EntityId dragon)
+    {
+        if (dragon.IsNone) return;
+        DarkPrompt?.Invoke(dragon);
+        if (_necks.Remove(dragon, out var before))
+        {
+            foreach (var thing in before.Entities) DarkPrompt?.Invoke(thing);
+            before.Goes();
+        }
+        DragonSeats.Offer(dragon, EntityId.None, null, line => Once("prompt", line));
+    }
+
+    public void Offers(EntityId dragon, EntityId owner, Action<EntityId>? taken)
+    {
+        Action<EntityId>? wrapped = taken is null ? null : p =>
+        {
+            if (TryFeedOnSneak?.Invoke(p, dragon) == true) return;
+            taken(p);
+        };
+        DragonSeats.Offer(dragon, owner, wrapped, line => Once("prompt", line));
+    }
 
     private readonly Dictionary<EntityId, NeckPrompts> _necks = [];
     public void OffersAtNeck(EntityId dragon, EntityId owner, Action<EntityId>? taken)
@@ -342,7 +498,11 @@ internal sealed class LiveOwnDragons : IOwnDragonsHost, IFireSounds
         if (_necks.Remove(dragon, out var before)) before.Goes();
         if (taken is null || _world.TransformOf(dragon) is not { } her) return;
         var neck = _necks[dragon] = new(line => Once("neck", line));
-        _ = neck.Put(her, _nest.SizeOf(dragon), _nest.Ground, owner, "prompt/get-on", taken, own: true);
+        _ = neck.Put(her, _nest.SizeOf(dragon), _nest.Ground, owner, "prompt/get-on", p =>
+        {
+            if (TryFeedOnSneak?.Invoke(p, dragon) == true) return;
+            taken(p);
+        }, own: true);
     }
 
     public PlayerInputSample Keys(EntityId rider) => PlayerStates.Available && PlayerStates.InputSessionOf(rider) is { } session ? PlayerStates.InputOf(session) : default;
@@ -397,7 +557,15 @@ internal sealed class LiveOwnDragons : IOwnDragonsHost, IFireSounds
     public Task<StableReply> Dress(EntityId player, TamedDragon hers, string? armor) => Stable.DressDragon(player, hers, armor);
     public StableReply? Returns(EntityId player, string armor) => Stable.Returns(player, armor);
 
-    public DragonStall? StallOf(EntityId player) => Capabilities.Is("kiln.saves") && _world.CharacterOf(player) is { IsNone: false } character ? _stalls.Of(character) : null;
+    internal TamedDragon? SavedDragon(CharacterKey owner) => _stalls.Of(owner).Chosen;
+
+    public DragonStall? StallOf(EntityId player)
+    {
+        if (!Capabilities.Is("kiln.saves") || _world.CharacterOf(player) is not { IsNone: false } character) return null;
+        var stall = _stalls.Of(character);
+        if (stall is { IsUnread: false } && _reconciledStalls.Add(character)) StallLoaded?.Invoke(character, stall);
+        return stall;
+    }
     public DateTime Now => DateTime.UtcNow;
     public ulong Seed() => (ulong)Random.Shared.NextInt64();
 
@@ -407,15 +575,20 @@ internal sealed class LiveOwnDragons : IOwnDragonsHost, IFireSounds
         return _nest.Clear(feet with { Y = feet.Y + 2 }, feet with { Y = feet.Y + 2 + OwnNumbers.SkyOver }) == false;
     }
 
-    public void SendsHorseHome(EntityId player)
-    {
-        if (Stable.StateOf(player) is { IsOut: false }) return;
-        _ = Goes();
+    public void SendsHorseHome(EntityId player) => _ = SendsHorseHomeAsync(player, DragonServes, Once);
 
-        async Task Goes()
+    internal static async Task SendsHorseHomeAsync(EntityId player, Func<EntityId, bool>? dragonServes, Action<string, string>? once = null)
+    {
+        if (!Stable.NeedsSendHome(player)) return;
+        try
         {
-            try { await Stable.SendHome(player); }
-            catch (Exception e) when (e is KilnUnavailableException or InvalidOperationException) { Once("horse", $"A horse stays out beside its owner's dragon: {e.Message}"); }
+            var reply = await Stable.SendHomeWhenFree(player, dragonServes is null ? null : () => dragonServes(player));
+            if (!reply.Ok && reply.Key is not ("horse/at-home" or "horse/not-ready" or "horse/none" or "horse/in-the-wild" or "horse/none-here"))
+                once?.Invoke("horse", $"A horse stays out beside its owner's dragon: {reply.Key}");
+        }
+        catch (Exception e) when (e is KilnUnavailableException or InvalidOperationException)
+        {
+            once?.Invoke("horse", $"A horse stays out beside its owner's dragon: {e.Message}");
         }
     }
 

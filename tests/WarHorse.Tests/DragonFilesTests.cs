@@ -149,8 +149,11 @@ public sealed class DragonFilesTests
         var asked = Read("art", "dragon", "game", "cook.steps.json").EnumerateArray().ToArray();
         var steps = Read("assets", "cook.json").GetProperty("steps").EnumerateArray().Where(s => s.GetProperty("tool").GetString() == "animcook"
             && (s.TryGetProperty("skeleton", out var of) && of.ToString() == "dragon" || s.TryGetProperty("name", out var name) && name.ToString() == "dragon")).ToArray();
-        // Her skeleton, and a step for each file of clips the table names: in the air, on the ground, those for a rider's hand, the poses of her head for the fire they aim, her body under it as she stands, the fight, and what the air does with her wings and tail.
-        Assert.Equal(1 + Read("models", "dragon-flight.json").GetProperty("files").EnumerateObject().Count(), asked.Length);
+        // Her skeleton, and a step for each file of clips the tables name: flight, ground, rider, fire, fight, feel, home care, and yard.
+        var filesCount = Read("models", "dragon-flight.json").GetProperty("files").EnumerateObject().Count()
+            + Read("models", "dragon-care.json").GetProperty("files").EnumerateObject().Count()
+            + Read("models", "dragon-yard.json").GetProperty("files").EnumerateObject().Count();
+        Assert.Equal(1 + filesCount, asked.Length);
         Assert.True(steps.Length == asked.Length && steps.Zip(asked).All(s => JsonElement.DeepEquals(s.First, s.Second)), $"{steps.Length} steps: {again}");
         Assert.True(JsonElement.DeepEquals(Read("blocks", "dragon.animations.json"), Read("art", "dragon", "game", "dragon.animations.json")), again);
     }
@@ -186,6 +189,136 @@ public sealed class DragonFilesTests
     {
         var states = Section("dragon.animations.json", "animations").GetProperty("dragon-moves").GetProperty("states");
         Assert.All(OwnGround.All, c => Assert.True(states.TryGetProperty(c.Shown, out var state) && state.GetProperty("loop").GetBoolean() == c.Loops, c.Name));
+        Assert.All(DragonHome.Clips.Values, c => Assert.True(states.TryGetProperty(c.Name, out var state) && state.GetProperty("loop").GetBoolean() == c.Loops, c.Name));
+    }
+
+    /// <summary>DragonHome.Clips, DragonHome.Wired, models/dragon-care.json, models/sized/dragon-care-clips.glb, assets/cook.json, blocks/dragon.animations.json, and the cooked package all agree on every clip, length and moment.</summary>
+    [Fact]
+    public void DragonCareClipsMatchGlbTableRecipeGraphAndPackage()
+    {
+        Assert.Equal(16, DragonHome.Clips.Count);
+        Assert.Equal(DragonHome.Clips.Keys.Order(StringComparer.Ordinal), DragonHome.Wired.Order(StringComparer.Ordinal));
+
+        var careTable = Read("models", "dragon-care.json");
+        Assert.Equal(careTable.GetProperty("trough").GetDouble() * DragonNumbers.MadeAt, DragonHome.TroughStand, 4);
+        Assert.Equal(careTable.GetProperty("water").GetDouble() * DragonNumbers.MadeAt, DragonHome.DrinkLowStand, 4);
+
+        var glbBytes = File.ReadAllBytes(Path.Combine(AssetAndProjectTests.RepoRoot, "models", "sized", "dragon-care-clips.glb"));
+        using var glbDoc = JsonDocument.Parse(glbBytes.AsMemory(20, BinaryPrimitives.ReadInt32LittleEndian(glbBytes.AsSpan(12))));
+        var accessors = glbDoc.RootElement.GetProperty("accessors");
+        var glbSeconds = glbDoc.RootElement.GetProperty("animations").EnumerateArray().ToDictionary(
+            a => a.GetProperty("name").GetString()!,
+            a => a.GetProperty("samplers").EnumerateArray().Max(s => accessors[s.GetProperty("input").GetInt32()].GetProperty("max")[0].GetDouble()),
+            StringComparer.Ordinal);
+        Assert.Equal(DragonHome.Clips.Keys.Order(StringComparer.Ordinal), glbSeconds.Keys.Order(StringComparer.Ordinal));
+
+        var careStates = careTable.GetProperty("states");
+        var careLinks = careTable.GetProperty("links");
+        var graphStates = Section("dragon.animations.json", "animations").GetProperty("dragon-moves").GetProperty("states");
+        var recipeClips = Read("assets", "cook.json").GetProperty("steps").EnumerateArray()
+            .Single(s => s.TryGetProperty("gltf", out var gltf) && gltf.GetString() == "../models/sized/dragon-care-clips.glb")
+            .GetProperty("clips");
+        var cookedClips = Read("assets", "cooked", "clips.json").GetProperty("clips");
+        var assets = Read("assets", "assets.json").GetProperty("entries").EnumerateArray()
+            .Where(e => e.TryGetProperty("type", out var t) && t.GetString() == "keen::JointAnimation")
+            .GroupBy(e => e.GetProperty("file").GetString()!, StringComparer.Ordinal)
+            .ToDictionary(g => g.Key, g => g.Last().GetProperty("guid").GetString()!, StringComparer.Ordinal);
+
+        foreach (var (name, spec) in DragonHome.Clips)
+        {
+            // Loops play for their full GLB length; links run 0.5 s past goOverAt so late transitions never freeze.
+            var expectedGlb = spec.Loops ? spec.Seconds : spec.Seconds + 0.5;
+            Assert.Equal(expectedGlb, glbSeconds[name], 3);
+
+            var entry = spec.Loops ? careStates.GetProperty(name) : careLinks.GetProperty(name);
+            Assert.Equal(expectedGlb, entry.GetProperty("seconds").GetDouble(), 3);
+            if (!spec.Loops) Assert.Equal(spec.Seconds, entry.GetProperty("goOverAt").GetDouble(), 3);
+            Assert.Equal(DragonHome.BlendIn, entry.GetProperty("blendIn").GetSingle(), 4);
+
+            var graphState = graphStates.GetProperty(name);
+            Assert.Equal(name, graphState.GetProperty("clip").GetString());
+            Assert.Equal(spec.Loops, graphState.GetProperty("loop").GetBoolean());
+            Assert.Equal(DragonHome.BlendIn, graphState.GetProperty("blendIn").GetSingle(), 4);
+            Assert.Equal("SmoothStep", graphState.GetProperty("blendCurve").GetString());
+
+            var key = spec.Loops ? $"dragon.{name}" : $"dragon.{name}.once";
+            var rec = recipeClips.GetProperty(key);
+            Assert.Equal(name, rec.GetProperty("animation").GetString());
+            Assert.Equal(spec.Loops, rec.GetProperty("loop").GetBoolean());
+
+            var cooked = cookedClips.GetProperty(key);
+            Assert.Equal(spec.Loops, cooked.GetProperty("loop").GetBoolean());
+            Assert.Equal(expectedGlb, cooked.GetProperty("duration").GetDouble(), 2);
+            Assert.True(cooked.GetProperty("frames").GetInt32() > 0 && cooked.GetProperty("bytes").GetInt32() > 1000, key);
+
+            var relFile = $"cooked/clip_{key}.bin";
+            Assert.True(assets.TryGetValue(relFile, out var guid), $"missing assets.json entry {relFile}");
+            Assert.Equal(cooked.GetProperty("guid").GetString(), guid, ignoreCase: true);
+            Assert.True(File.Exists(Path.Combine(AssetAndProjectTests.RepoRoot, "assets", relFile)), $"missing file assets/{relFile}");
+        }
+
+        // Heavy moments in DragonHome.Moments agree with models/dragon-care.json.
+        var careMoments = careTable.GetProperty("moments");
+        Assert.Equal([careMoments.GetProperty("bed_down").GetProperty("breastSinks")[0].GetDouble(), careMoments.GetProperty("bed_down").GetProperty("rightHandStrikes")[0].GetDouble(), careMoments.GetProperty("bed_down").GetProperty("leftHandStrikes")[0].GetDouble()],
+            DragonHome.Moments["bed_down"].Select(m => m.At).ToArray());
+        Assert.Equal([careMoments.GetProperty("bed_up").GetProperty("rightHandStrikes")[0].GetDouble(), careMoments.GetProperty("bed_up").GetProperty("leftHandStrikes")[0].GetDouble(), careMoments.GetProperty("bed_up").GetProperty("heavesUp")[0].GetDouble()],
+            DragonHome.Moments["bed_up"].Select(m => m.At).ToArray());
+        Assert.Equal([careMoments.GetProperty("bed_up_quick").GetProperty("rightHandStrikes")[0].GetDouble(), careMoments.GetProperty("bed_up_quick").GetProperty("leftHandStrikes")[0].GetDouble(), careMoments.GetProperty("bed_up_quick").GetProperty("heavesUp")[0].GetDouble()],
+            DragonHome.Moments["bed_up_quick"].Select(m => m.At).ToArray());
+
+        // Empty wired set keeps the unwired fallback onto OwnGround.Lie / OwnGround.Stand.
+        var empty = new HashSet<string>(StringComparer.Ordinal);
+        Assert.Equal(OwnGround.Lie, DragonHome.ResolveClip("bed_sleep", HomePosture.BedSleep, empty));
+        Assert.Equal(OwnGround.Stand, DragonHome.ResolveClip("drink_low", HomePosture.Drinking, empty));
+        Assert.Equal("bed_sleep", DragonHome.ResolveClip("bed_sleep", HomePosture.BedSleep).Name);
+    }
+
+    /// <summary>models/dragon-yard.json, models/sized/dragon-yard-clips.glb, assets/cook.json, and blocks/dragon.animations.json agree on every dragon yard clip.</summary>
+    [Fact]
+    public void DragonYardClipsMatchTableRecipeGraphAndGlb()
+    {
+        var yardTable = Read("models", "dragon-yard.json");
+        var links = yardTable.GetProperty("links").EnumerateObject().ToDictionary(p => p.Name, p => p.Value, StringComparer.Ordinal);
+        Assert.Equal(["scratch", "sniff_low", "stretch"], links.Keys.Order(StringComparer.Ordinal));
+
+        var graphStates = Section("dragon.animations.json", "animations").GetProperty("dragon-moves").GetProperty("states");
+        var recipeClips = Read("assets", "cook.json").GetProperty("steps").EnumerateArray()
+            .Single(s => s.TryGetProperty("gltf", out var gltf) && gltf.GetString() == "../models/sized/dragon-yard-clips.glb")
+            .GetProperty("clips");
+        Assert.Equal(links.Count, recipeClips.EnumerateObject().Count());
+
+        Dictionary<string, double>? glbSeconds = null;
+        var glbPath = Path.Combine(AssetAndProjectTests.RepoRoot, "models", "sized", "dragon-yard-clips.glb");
+        if (File.Exists(glbPath) && new FileInfo(glbPath).Length > 10_000)
+        {
+            var glbBytes = File.ReadAllBytes(glbPath);
+            using var glbDoc = JsonDocument.Parse(glbBytes.AsMemory(20, BinaryPrimitives.ReadInt32LittleEndian(glbBytes.AsSpan(12))));
+            var accessors = glbDoc.RootElement.GetProperty("accessors");
+            glbSeconds = glbDoc.RootElement.GetProperty("animations").EnumerateArray().ToDictionary(
+                a => a.GetProperty("name").GetString()!,
+                a => a.GetProperty("samplers").EnumerateArray().Max(s => accessors[s.GetProperty("input").GetInt32()].GetProperty("max")[0].GetDouble()),
+                StringComparer.Ordinal);
+            Assert.Equal(links.Keys.Order(StringComparer.Ordinal), glbSeconds.Keys.Order(StringComparer.Ordinal));
+        }
+
+        foreach (var (name, entry) in links)
+        {
+            var seconds = entry.GetProperty("seconds").GetDouble();
+            var goOverAt = entry.GetProperty("goOverAt").GetDouble();
+            Assert.InRange(seconds - goOverAt, 0.45, 0.55);
+            if (glbSeconds is not null)
+                Assert.Equal(seconds, glbSeconds[name], 3);
+
+            var graphState = graphStates.GetProperty(name);
+            Assert.Equal(name, graphState.GetProperty("clip").GetString());
+            Assert.False(graphState.GetProperty("loop").GetBoolean());
+            Assert.Equal(entry.GetProperty("blendIn").GetDouble(), graphState.GetProperty("blendIn").GetDouble(), 4);
+            Assert.Equal("SmoothStep", graphState.GetProperty("blendCurve").GetString());
+
+            var rec = recipeClips.GetProperty($"dragon.{name}.once");
+            Assert.Equal(name, rec.GetProperty("animation").GetString());
+            Assert.False(rec.GetProperty("loop").GetBoolean());
+        }
     }
 
     /// <summary>With a rider she moves as fast as her clips play, and as softly from one to the other as they fade: what the code reckons with is what the graph has. Else her feet slide.</summary>
@@ -342,7 +475,7 @@ public sealed class DragonFilesTests
     public void TheCookGetsHerInTheSizeTheCodeSays()
     {
         var models = Path.Combine(AssetAndProjectTests.RepoRoot, "models");
-        string[] all = [.. new[] { "dragon", "dragon_b", "dragon_night", "dragon_night_b" }.SelectMany(b => new[] { b, b + "_lod1", b + "_lod2", b + "_lod3" }), "dragon-clips", "dragon-ground-clips", "dragon-ride-clips", "dragon-aim-clips", "dragon-stand-fire-clips", "dragon-fight-clips", "dragon-storm-clips", "dragon-stalk-clips", "dragon-net-clips", "dragon-finish-clips", "dragon-rage-clips", "dragon-chain-clips", "dragon-tug-clips", "dragon-feel-clips"];
+        string[] all = [.. new[] { "dragon", "dragon_b", "dragon_night", "dragon_night_b" }.SelectMany(b => new[] { b, b + "_lod1", b + "_lod2", b + "_lod3" }), "dragon-clips", "dragon-ground-clips", "dragon-ride-clips", "dragon-aim-clips", "dragon-stand-fire-clips", "dragon-fight-clips", "dragon-storm-clips", "dragon-stalk-clips", "dragon-net-clips", "dragon-finish-clips", "dragon-rage-clips", "dragon-chain-clips", "dragon-tug-clips", "dragon-feel-clips", "dragon-care-clips", "dragon-yard-clips"];
         // Her own two with the net of a trap on them (art/trap/carried.py): each made from the finished file it has the body of. The net is a wild one's, so there is none in the armour (art/dragon/armour/join.py).
         var netted = all.Where(n => !n.EndsWith("-clips", StringComparison.Ordinal) && !n.StartsWith("dragon_night", StringComparison.Ordinal)).SelectMany(n => new[] { "_net", "_net_half" }, (n, net) => (Of: n, Name: n.Contains("_lod", StringComparison.Ordinal) ? n.Insert(n.IndexOf("_lod", StringComparison.Ordinal), net) : n + net)).ToArray();
         Assert.Equal(all.Concat(netted.Select(n => n.Name)).Order(StringComparer.Ordinal), Directory.EnumerateFiles(Path.Combine(models, "sized")).Select(f => Path.GetFileNameWithoutExtension(f)).Order(StringComparer.Ordinal));

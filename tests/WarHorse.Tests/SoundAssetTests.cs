@@ -121,7 +121,7 @@ public sealed class SoundAssetTests
     public void TheDragonsTakesAreMonoAt48KhzAndTheTwoThatMustNotComeLateAreShort()
     {
         var files = Directory.GetFiles(Path.Combine(Root, "audio", "dragon"), "*.wav");
-        Assert.Equal(72, files.Length);
+        Assert.Equal(94, files.Length);
         foreach (var file in files)
         {
             var name = Path.GetFileName(file);
@@ -132,6 +132,24 @@ public sealed class SoundAssetTests
             // Kiln keeps up to a second ready; anything longer is read from the disk when it is first played.
             if (new[] { "fire-start", "burst", "swings", "spits", "coughs", "snarls", "flex", "booms" }.Any(once => name.StartsWith(once, StringComparison.Ordinal))) Assert.InRange(samples.Length, 1, 48_000);
         }
+    }
+
+    [Fact]
+    public void TheRoostPlaysOnlyShortLocalSoundsFromItsOwnTakes()
+    {
+        var (sounds, cues) = Recipe();
+        var home = cues.Where(c => c.Name.StartsWith("dragon-roost-", StringComparison.Ordinal)).ToArray();
+        Assert.Equal(12, home.Length);
+        Assert.All(home, c =>
+        {
+            Assert.False(c.Loops);
+            Assert.Equal(5, c.MinDistance);
+            Assert.Equal(27, c.MaxDistance);
+            Assert.InRange(c.Volume, 0.01, 0.30);
+            Assert.NotEmpty(c.Takes);
+            Assert.All(c.Takes, t => Assert.StartsWith("../audio/dragon/roost-", sounds[t]));
+        });
+        Assert.Equal(22, home.SelectMany(c => c.Takes).Distinct().Count());
     }
 
     [Fact]
@@ -256,7 +274,7 @@ public sealed class SoundAssetTests
 
         // The clip in which it gets up has a snort of its own near the end.
         using var recipe = Json("assets", "cook.json");
-        var snort = recipe.RootElement.GetProperty("steps").EnumerateArray().Single(s => s.GetProperty("op").GetString() == "clips" && s.GetProperty("skeleton").GetString() == "warhorse").GetProperty("clips")
+        var snort = recipe.RootElement.GetProperty("steps").EnumerateArray().Single(s => s.GetProperty("op").GetString() == "clips" && s.GetProperty("skeleton").GetString() == "warhorse" && s.GetProperty("clips").TryGetProperty("warhorse.walk", out _)).GetProperty("clips")
             .GetProperty("warhorse.rise.once").GetProperty("events").EnumerateArray().Single(e => e.GetProperty("comment").GetString() == "snort");
         Assert.InRange(HorseSoundDirector.StandsAgainAfter, snort.GetProperty("at").GetDouble() + Longest("snort"), 4);
     }
@@ -377,7 +395,7 @@ public sealed class SoundAssetTests
         using var recipe = Json("assets", "cook.json");
         var clip = feet.RootElement.GetProperty("clips").GetProperty(gait);
         var length = clip.GetProperty("seconds").GetDouble();
-        var events = recipe.RootElement.GetProperty("steps").EnumerateArray().Single(s => s.GetProperty("op").GetString() == "clips" && s.GetProperty("skeleton").GetString() == "warhorse")
+        var events = recipe.RootElement.GetProperty("steps").EnumerateArray().Single(s => s.GetProperty("op").GetString() == "clips" && s.GetProperty("skeleton").GetString() == "warhorse" && s.GetProperty("clips").TryGetProperty("warhorse.walk", out _))
             .GetProperty("clips").GetProperty("warhorse." + gait).GetProperty("events").EnumerateArray().Where(e => e.TryGetProperty("sound", out _)).ToArray();
         foreach (var (leg, slot) in new[] { ("lf", "FootL"), ("rf", "FootR"), ("lh", "FootRL"), ("rh", "FootRR") })
         {
@@ -396,7 +414,7 @@ public sealed class SoundAssetTests
         using var feet = Json("models", "footfalls.json");
         using var recipe = Json("assets", "cook.json");
         var falls = 0;
-        foreach (var clip in recipe.RootElement.GetProperty("steps").EnumerateArray().Single(s => s.GetProperty("op").GetString() == "clips" && s.GetProperty("skeleton").GetString() == "warhorse").GetProperty("clips").EnumerateObject())
+        foreach (var clip in recipe.RootElement.GetProperty("steps").EnumerateArray().Single(s => s.GetProperty("op").GetString() == "clips" && s.GetProperty("skeleton").GetString() == "warhorse" && s.GetProperty("clips").TryGetProperty("warhorse.walk", out _)).GetProperty("clips").EnumerateObject())
         {
             var name = clip.Value.GetProperty("animation").GetString()!;
             var foot = feet.RootElement.GetProperty("clips").GetProperty(name);

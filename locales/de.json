@@ -1,0 +1,175 @@
+{
+  "config": {
+    "riding": {
+      "name": "Reiten",
+      "autoPathing": {
+        "name": "Automatische Wegfindung",
+        "description": "Hilft deinem Reittier beim Reiten und Folgen, kleine Absätze zu überspringen, Hindernissen auszuweichen und vor Wänden und Klippen zu bremsen."
+      },
+      "slowedBySnowAndMud": {
+        "name": "Gebremst durch Schnee und Schlamm",
+        "description": "Wie stark tiefer Schnee und Schlamm ein gerittenes Reittier verlangsamen. 0 % bremst gar nicht, 100 % ist normal je Tier, 200 % doppelt so stark."
+      }
+    },
+    "care": {
+      "name": "Pflege",
+      "mountsNeedCare": {
+        "name": "Reittiere brauchen Pflege",
+        "description": "Unterwegs werden Reittiere hungrig, durstig und müde. Ausgeschaltet bleiben ihre Werte gleich. Sie können weiter im Stall leben."
+      },
+      "mountsNeedFood": {
+        "name": "Reittiere brauchen Futter",
+        "description": "Hunger verringert Gesundheit und Stärke."
+      },
+      "mountsNeedWater": {
+        "name": "Reittiere brauchen Wasser",
+        "description": "Durst verringert die Ausdauer und verlangsamt ihre Erholung."
+      },
+      "mountsNeedRest": {
+        "name": "Reittiere brauchen Ruhe",
+        "description": "Müde Reittiere laufen und fliegen langsamer und springen weniger hoch."
+      },
+      "howFastTheyNeedIt": {
+        "name": "Wie schnell der Bedarf steigt",
+        "description": "Bei 100 % werden Reittiere im normalen Tempo hungrig, durstig und müde."
+      },
+      "howFarStatsCanFall": {
+        "name": "Größter Wertverlust",
+        "description": "Um wie viel ein Wert sinkt, wenn der zugehörige Balken leer ist."
+      },
+      "wellCaredForBonus": {
+        "name": "Bonus für gute Pflege",
+        "description": "Um wie viel alle Werte eines gut versorgten Reittiers steigen."
+      },
+      "foodLastsHours": {
+        "name": "Zeit bis zum Hunger",
+        "description": "Reisestunden, bis der volle Futterbalken leer ist."
+      },
+      "waterLastsHours": {
+        "name": "Zeit bis zum Durst",
+        "description": "Reisestunden, bis der volle Wasserbalken leer ist."
+      },
+      "restLastsHours": {
+        "name": "Zeit bis zur Müdigkeit",
+        "description": "Reisestunden bei normalem Tempo, bis der volle Ruhebalken leer ist."
+      },
+      "restAtHomeMinutes": {
+        "name": "Ruhezeit im Stall",
+        "description": "Minuten, bis der Ruhebalken unter einem Dach wieder voll ist."
+      },
+      "homeWithoutPlaceFloor": {
+        "name": "Mindestwert ohne Stall",
+        "description": "Ohne eigenen Platz behält ein heimgeschicktes Reittier mindestens so viel in jedem Balken. Nach dem Zurückgewinnen startet es mit diesem Wert."
+      },
+      "troughReachMeters": {
+        "name": "Reichweite der Tröge",
+        "description": "Größter Abstand zwischen einem Trog und dem Platz des Reittiers."
+      },
+      "mountsCanRunAway": {
+        "name": "Reittiere können weglaufen",
+        "description": "Bleibt ein Balken zu lange leer, kann das Reittier weglaufen. Schalte dies aus, um entlaufene Tiere heimzuholen."
+      },
+      "howLongUntilItRunsAway": {
+        "name": "Zeit bis zum Weglaufen",
+        "description": "So viele Minuten muss ein Balken unterwegs leer bleiben."
+      },
+      "mountsGoHomeByThemselves": {
+        "name": "Reittiere kehren allein heim",
+        "description": "Ein weit zurückgelassenes Reittier kehrt in seinen Stall zurück."
+      },
+      "howFarYouCanLeaveIt": {
+        "name": "Abstand für die Heimkehr",
+        "description": "Ab diesem Abstand beginnt die Wartezeit vor der Heimkehr."
+      },
+      "mountsLiveAtTheirPlace": {
+        "name": "Reittiere leben an ihrem Platz",
+        "description": "Zeigt Reittiere im Stall, wenn Spieler in der Nähe sind. Ausgeschaltet bleibt nur die Einrichtung."
+      },
+      "mountsAtHomeAroundOnePlace": {
+        "name": "Sichtbare Reittiere im Stall",
+        "description": "Zeigt höchstens so viele Reittiere in der Nähe, die nächsten zuerst."
+      },
+      "mountsWearTheirArmorAtHome": {
+        "name": "Rüstung im Stall anlassen",
+        "description": "In schwerer Rüstung ruhen Reittiere im Stehen. Abgelegte Rüstung tragen sie beim nächsten Ruf wieder."
+      },
+      "secondsBeforeGoingHome": {
+        "name": "Wartezeit vor der Heimkehr",
+        "description": "So viele Sekunden darf das Reittier außer Reichweite bleiben, bevor es heimkehrt."
+      },
+      "homeLoadMeters": {
+        "name": "Reittiere einblenden ab",
+        "description": "So nah musst du kommen, um Reittiere am Stall zu sehen."
+      },
+      "homeUnloadMeters": {
+        "name": "Reittiere ausblenden ab",
+        "description": "Reittiere verschwinden erst ab diesem Abstand, mindestens 5 Meter weiter als beim Einblenden."
+      },
+      "runawayMinMeters": {
+        "name": "Kürzester Fluchtweg",
+        "description": "So weit läuft ein entlaufenes Reittier mindestens, wenn es sicheren Boden findet."
+      },
+      "runawayMaxMeters": {
+        "name": "Längster Fluchtweg",
+        "description": "So weit läuft ein entlaufenes Reittier höchstens. Ein kleinerer Wert wird auf den Mindestabstand angehoben."
+      },
+      "searchAreaMeters": {
+        "name": "Suchradius",
+        "description": "So weit von der Kartenmarkierung entfernt kann das entlaufene Tier stehen."
+      },
+      "statsFallBelow": {
+        "name": "Schwelle für niedrige Werte",
+        "description": "Unter dieser Schwelle sinken die zugehörigen Werte und beim Reiten erscheint ein Symbol."
+      },
+      "wellCaredAbove": {
+        "name": "Gut versorgt über",
+        "description": "Für den Bonus müssen alle aktiven Balken über diesem Wert liegen."
+      },
+      "urgentBelow": {
+        "name": "Dringende Warnung unter",
+        "description": "Unter diesem Wert pulsiert das Symbol. Können Tiere weglaufen, erhältst du eine Warnung."
+      },
+      "gallopRestMultiplier": {
+        "name": "Ermüdung im Galopp",
+        "description": "Bei 2 ermüden Reittiere im Galopp oder bei anstrengendem Flug doppelt so schnell."
+      },
+      "unshelteredRestLimit": {
+        "name": "Ruhe ohne Dach",
+        "description": "So weit erholt sich ein Reittier auf einem Bett ohne Dach."
+      },
+      "stayRestLimit": {
+        "name": "Ruhe beim Warten",
+        "description": "So weit erholt sich ein Reittier, das unterwegs wartet."
+      },
+      "finalWarningMinutes": {
+        "name": "Letzte Warnung vor der Flucht",
+        "description": "So viele Minuten vor dem Weglaufen erhältst du die letzte Warnung."
+      },
+      "stayRestSeconds": {
+        "name": "Wartezeit bis zur Ruhe",
+        "description": "So lange wartet ein Reittier nach dem Befehl zum Bleiben, bevor es sich ausruht."
+      },
+      "stayLieMinutes": {
+        "name": "Wartezeit bis zum Hinlegen",
+        "description": "Minuten nach dem Befehl zum Bleiben, bis sich ein ruhendes Reittier tagsüber hinlegt."
+      },
+      "mountsMayWanderAtHome": {
+        "name": "Reittiere dürfen zu Hause umherstreifen",
+        "description": "Reittiere mit einem Platz können tagsüber über den Hof streifen und einander begegnen. Aus: Der Schalter verschwindet und alle bleiben an ihrem Platz."
+      },
+      "homeWanderMeters": {
+        "name": "Reichweite beim Umherstreifen",
+        "description": "So weit darf ein umherstreifendes Reittier tagsüber von seinem Platz weggehen."
+      }
+    },
+    "rideFeel": {
+      "name": "Reitgefühl",
+      "description": "Bei „Voll“ rückt die Kamera an Land mit zunehmendem Tempo zurück und du spürst die Schritte und Landungen deines Reittiers. Bei „Sanft“ weitet sich nur das Blickfeld ein wenig und die Kamera rückt leicht zurück. Bei „Aus“ bleibt die Kamera ruhig.",
+      "options": { "Full": "Voll", "Soft": "Sanft", "Off": "Aus" }
+    },
+    "showWhatMyMountNeeds": {
+      "name": "Bedarf meines Reittiers anzeigen",
+      "description": "Zeigt beim Reiten neben den Balken kleine Bilder für Hunger, Durst oder Müdigkeit."
+    }
+  }
+}

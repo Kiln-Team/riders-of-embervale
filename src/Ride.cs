@@ -39,7 +39,12 @@ internal sealed class Ride(ISaddleHost host, HorseBody horse, CharacterKey chara
 
     private readonly GaitMeter _gait = new(horse.Mount.Gaits);
     private readonly JumpWatch _jump = new();
-    private readonly Handling _handling = new(horse.Mount.Reins, horse.Numbers);
+    private readonly HorseNumbers _gifts = HorseNumbers.Of(horse.Gifts, horse.Mount);
+    private readonly Handling _handling = new(horse.Mount.Reins, horse.Numbers, horse.Mount.Hills);
+    private readonly Func<WorldPosition, double, GroundHeightReading?> _groundUnder = host.GroundUnder;
+    private readonly GroundSense _ground = new();
+    private readonly PathAssist _pathAssist = new();
+    private GroundReading _terrain;
     private readonly HorseLegs _legs = new(horse.Mount);
     private readonly Leaping? _leaping = horse.Mount.Leaps is { } leaps ? new(leaps, horse.Numbers.Jump) : null;
     private IPlayerInputReader? _input;
@@ -237,6 +242,7 @@ internal sealed class Ride(ISaddleHost host, HorseBody horse, CharacterKey chara
     /// <summary>Ends the ride, and goes on asking for it: while a move of the rider is on its way the seat doesn't let go.</summary>
     private bool Asks(SaddleTick tick)
     {
+        _cover?.Drop();
         _noMore = true;
         _asking += tick.DeltaSeconds;
         return true;
@@ -345,7 +351,12 @@ internal sealed class Ride(ISaddleHost host, HorseBody horse, CharacterKey chara
         }
         if (host.TransformOf(Horse.Horse) is not { } body) return true;
         var room = SaddleRoom.Down(host, Horse.Mount, Horse.Horse, Rider, body, _stands, late || ++_looks > LongestLook, out var way, sits: _low > 0 ? Horse.Mount.Times.SeatOn(_low).Position : default);
-        if (way is null) return room != Probe.Later || late;
+        if (way is null)
+        {
+            if (room == Probe.Later && !late) return false;
+            log.Info($"War Horse {Horse.Horse}: no way down beside it after {_looks} looks ({room}): its rider is off where they sit.");
+            return true;
+        }
         (Phase, _way, _time, _placeTime, _feetDown) = (RidePhase.Leaving, way, 0, 0, false);
         host.ShowWay(Snapshot, way);
         View?.Move(way.Clip);
@@ -369,7 +380,18 @@ internal sealed class Ride(ISaddleHost host, HorseBody horse, CharacterKey chara
 
     private void Carries(SaddleTick tick, PlayerInputSample sample, bool cameraBlocked)
     {
+        // Needs and server settings change during a ride. Keep its momentum and moves, only refresh the factors.
+        if (Horse.Care is { } read)
+        {
+            var care = read();
+            var own = _handling.Own = _gifts.WithCare(care, Horse.Mount.Flies);
+            if (_leaping is not null) _leaping.JumpFactor = own.Jump;
+            if (_dive is not null) _dive.Diving.SpeedFactor = own.Speed;
+            if (_blows is not null) _blows.Strength = own.Strength;
+            _flight?.Wings.Refresh(own);
+        }
         var gait = _shown;
+        RideMotion? ground = null;
         if (_dive is { Busy: true } && host.TransformOf(Horse.Horse) is { } deep && Dives(tick, sample, deep)) gait = HorseGait.Swimming;
         else if (host.TransformOf(Horse.Horse) is { } body && Up) gait = Flies(tick, sample, body);
         else if (host.TransformOf(Horse.Horse) is { } stands)
@@ -377,7 +399,10 @@ internal sealed class Ride(ISaddleHost host, HorseBody horse, CharacterKey chara
             body = stands;
             var seen = _gait.Observe(body.Position, tick.Step, tick.DeltaSeconds, body.YawDegrees);
             Sounds(body.Position, tick.DeltaSeconds);
-            var air = _jump.Observe(body.Position.Y, tick.DeltaSeconds, _toJump, host.InAir(Horse.Horse));
+            _terrain = SenseGround(body, sample, tick.DeltaSeconds);
+            var crestGrace = !_swims && _terrain.CrestGrace && _handling.Pace >= Horse.Mount.Reins.LeapFrom;
+            var air = _jump.Observe(body.Position.Y, tick.DeltaSeconds, _toJump, host.InAir(Horse.Horse), crestGrace);
+            air = _pathAssist.Observe(air, body.Position.Y, tick.DeltaSeconds);
             // Water caught it: that is a splash (HorseSplash) and no landing.
             if (_swims) (air, _toJump) = (JumpWatch.Moment.None, false);
             if (air == JumpWatch.Moment.TookOff) HorseEvents.RaiseJumped(Moment, log);
@@ -387,7 +412,7 @@ internal sealed class Ride(ISaddleHost host, HorseBody horse, CharacterKey chara
             else
             {
                 Steers(tick, sample, body, air == JumpWatch.Moment.TookOff);
-                gait = _flight is { RunsOut: > 0 } ? RunsOut(tick) : Shows(tick, seen, air);
+                gait = _flight is { RunsOut: > 0 } ? RunsOut(tick) : Shows(tick, seen, air, out ground);
             }
         }
         TellsCharge();
@@ -405,7 +430,7 @@ internal sealed class Ride(ISaddleHost host, HorseBody horse, CharacterKey chara
             : !_shows ? null : (_leaping is { Pushes: true } ? null : Horse.Mount.Rider.Through(_ownState)) ?? Horse.Mount.Rider.Through(_legs.Crossing ? _legs.State : HorseClips.IdOf(_legs.Shows)));
         View?.Unsaddled(Horse.IsBare);
         View?.Beats(_shows && _ownState == 0 ? _legs.Beat : Beat.None);
-        View?.Tick(tick, still ? HorseGait.Standing : gait, still ? RiderAct.None : Act(), cameraBlocked);
+        View?.Tick(tick, still ? HorseGait.Standing : gait, still ? RiderAct.None : Act(), cameraBlocked, ground);
         NoteDriver(tick);
     }
 
@@ -431,7 +456,7 @@ internal sealed class Ride(ISaddleHost host, HorseBody horse, CharacterKey chara
 
     private void Spends(KeyMove move)
     {
-        if (move.Stamina > 0) Wind?.Spend(move.Stamina, WindRules.Of(host.Rules, Horse.Numbers));
+        if (move.Stamina > 0) Wind?.Spend(move.Stamina, WindRules.Of(host.Rules, _handling.Own));
     }
 
     /// <summary>The share of its breath there is; all of it where horses don't tire.</summary>
@@ -467,28 +492,30 @@ internal sealed class Ride(ISaddleHost host, HorseBody horse, CharacterKey chara
     {
         var dive = _dive!;
         var was = dive.Under;
-        var splash = Horse.Mount.Reins.Swimmer!.Splash;
-        if (!dive.Step(Snapshot, sample, tick.DeltaSeconds, body, _steers ? Math.Abs(_handling.Pace) : _gait.Speed ?? 0))
+        var reins = Horse.Mount.Reins;
+        var home = reins.Swimmer!;
+        if (!dive.Step(Snapshot, sample, tick.DeltaSeconds, body, _steers ? Math.Abs(_handling.Pace) : _gait.Speed ?? 0, host.Rules.HorsesTire && Wind is { Spent: true }))
         {
             if (!was) return false;
             Surfaces(sample, body);
-            Sprays(splash, body, 1);
+            Sprays(home.Splash, body, 1);
             host.Heard(Call.Surfaces, Horse.Horse);
             return false;
         }
         if (!was)
         {
-            Sprays(splash, body, 1);
+            Sprays(home.Splash, body, 1);
             host.Heard(Call.Dives, Horse.Horse);
         }
         // It neither rears nor kicks down there.
         _blows?.Tick(new RideStep(tick.DeltaSeconds, body.Position, body.YawDegrees, 0, HorseGait.Airborne, host.DodgeHeld(Rider), false));
+        _cover?.Drop();
         (_toJump, _steers, _taken, _shows) = (false, false, false, true);
+        (_ownState, _ownSince, _ownStrides) = (0, 0, false);
         _turnShown = 0;
         Upright(tick.DeltaSeconds);
-        var reins = Horse.Mount.Reins;
-        if (Wind is { } wind && reins.Swimmer is { } home)
-            wind.Swim(tick.DeltaSeconds, home.CostAt(dive.Diving.Speed, reins.Walk, reins.Swim, Horse.Numbers.Speed), WindRules.Of(host.Rules, Horse.Numbers));
+        if (Wind is { } wind && home.Dive is { } spec)
+            wind.Swim(tick.DeltaSeconds, home.CostAt(dive.Diving.Speed, reins.Walk, spec.Speed, spec.Sprint, _handling.Own.Speed), WindRules.Of(host.Rules, _handling.Own));
         return true;
     }
 
@@ -498,6 +525,9 @@ internal sealed class Ride(ISaddleHost host, HorseBody horse, CharacterKey chara
         _gait.Reset();
         _jump.Reset();
         _legs.Reset();
+        _ground.Reset();
+        _pathAssist.Reset();
+        _terrain = default;
         (_swims, _soundsIn, _unsaid) = (true, 0, 0);
         (_lastJump, _lastCrouch) = (Math.Max(_lastJump, sample.SampleStep), Math.Max(_lastCrouch, sample.SampleStep));
         _handling.Take(body.YawDegrees, _dive!.Diving.Speed, _lastJump);
@@ -545,6 +575,7 @@ internal sealed class Ride(ISaddleHost host, HorseBody horse, CharacterKey chara
         var dodge = host.DodgeHeld(Rider);
         // It neither rears nor kicks up here, and a key still held as it lands begins neither.
         _blows?.Tick(new RideStep(tick.DeltaSeconds, body.Position, body.YawDegrees, 0, HorseGait.Airborne, dodge, false));
+        _cover?.Drop();
         var flight = _flight!;
         var flies = flight.Air(new FlightTick(tick.DeltaSeconds, sample, dodge, body), Snapshot);
         if (flight.Touched) host.Heard(Call.Lands, Horse.Horse);
@@ -553,6 +584,7 @@ internal sealed class Ride(ISaddleHost host, HorseBody horse, CharacterKey chara
         if (flight.Crash > 0) Crashes(flight.Crash);
         Pushes(flight);
         (_toJump, _steers, _taken, _shows) = (false, false, false, true);
+        (_ownState, _ownSince, _ownStrides) = (0, 0, false);
         _turnShown = flight.Picture.Turn;
         Upright(tick.DeltaSeconds);
         View?.Fly(flight.Picture.Seat);
@@ -567,6 +599,9 @@ internal sealed class Ride(ISaddleHost host, HorseBody horse, CharacterKey chara
         _gait.Reset();
         _jump.Reset();
         _legs.Reset();
+        _ground.Reset();
+        _pathAssist.Reset();
+        _terrain = default;
         // The depth it knew is that of the place it took off from.
         (_swims, _depth, _soundsIn, _unsaid) = (host.Swims(Horse.Horse), 0, 0, 0);
         (_lastJump, _lastCrouch) = (Math.Max(_lastJump, sample.SampleStep), Math.Max(_lastCrouch, sample.SampleStep));
@@ -659,17 +694,61 @@ internal sealed class Ride(ISaddleHost host, HorseBody horse, CharacterKey chara
         if (_cover is { Most: not null }) sample = sample with { Move = sample.Move with { Y = Math.Max(0, sample.Move.Y) } };
         var leap = Leaps(tick, sample, body.Position.Y, tookOff);
         if (leap.Landed is { } fallen && Phase == RidePhase.Seated) Pounces(body, fallen);
+        var autoPath = host.Rules.AutoPathing && !_swims && Phase == RidePhase.Seated && _cover is not { Most: not null } && _blows is not { Busy: true };
+        var riderJumped = (leap.Keys.Fields & PlayerInputFields.Jump) != 0 && (leap.Keys.Pressed & PlayerInputButtons.Jump) != 0 || leap.Springs is not null;
+        var brakeAccel = 0.75 * Horse.Mount.Reins.PullAtGallop;
+        var pathCap = PathAssist.BrakingCap(_terrain, _handling.Pace, brakeAccel, riderJumped, autoPath);
+        var leaves = Leaves();
+        var soft = leaves == 1 && !_swims ? host.SoftGroundOf(Horse.Horse) : default;
+        var groundShare = soft is { Ground: not SoftGround.None, Share: not null }
+            ? Horse.Mount.Reins.Ground.Share(soft.Ground, host.Rules.SlowedBySnowAndMud) : 1;
         var order = _handling.Step(new HandlingStep(tick.DeltaSeconds, leap.Keys, host.StanceOf(Rider), GetsOn(tick.DeltaSeconds), yaw, _jump.Airborne,
-            _blows is { Busy: true }, Phase != RidePhase.Seated || _cover is { Halts: true }, Wind is { Spent: true }, _depth, _swims, leap.Slower, leap.Springs, _blows?.Most ?? _cover?.Most, leap.Pace, Stroke(tick.DeltaSeconds), Leaves()));
-        if (tookOff) order = order with { Lift = Leap.Lift(Horse.Numbers.Jump) };
+            _blows is { Busy: true }, Phase != RidePhase.Seated || _cover is { Halts: true }, Wind is { Spent: true }, _depth, _swims, leap.Slower, leap.Springs, _blows?.Most ?? _cover?.Most, leap.Pace, Stroke(tick.DeltaSeconds), leaves,
+            Slope: _swims ? 0 : _terrain.Slope, PathCap: pathCap, Ground: groundShare));
+        var reinInput = (leap.Keys.Fields & PlayerInputFields.Move) != 0 ? leap.Keys.Move.X : 0;
+        var forward = leap.Keys.Status == PlayerInputStatus.Fresh && (leap.Keys.Fields & PlayerInputFields.Move) != 0
+            && leap.Keys.Move.Y > Reins.DeadZone && _leaping is not ({ Gathered: not null } or { Leaps: true })
+            && Pull is not { Sticks: true };
+        var path = host.JumpAvailable ? _terrain : _terrain with { AutoHop = false };
+        order = _pathAssist.Apply(order, path, _handling.Pace, reinInput, riderJumped, _jump.Airborne, tick.DeltaSeconds, Horse.Mount, autoPath && forward);
+        if (forward && autoPath && !riderJumped && _depth <= Horse.Mount.Reins.WetFrom && _leaves == 1 && _blows is not { Moves: true })
+            order = CarryTurn(order, _handling.TurnCarry, tick.DeltaSeconds, _terrain, body.Position, _groundUnder);
+        if (!host.JumpAvailable && order.Jump) order = order with { Jump = false };
+        if (tookOff && order.Rise is null) order = order with { Lift = Leap.Lift(_handling.Own.Jump) };
         if (leap.Rise is { } rise) order = order with { Rise = rise, Lift = 0 };
-        if (leap.Breath > 0) Wind?.Spend(leap.Breath, WindRules.Of(host.Rules, Horse.Numbers));
-        _steers = host.Drive(Horse, _ordered = order);
+        if (leap.Breath > 0) Wind?.Spend(leap.Breath, WindRules.Of(host.Rules, _handling.Own));
+        _ordered = order;
+        // Take back the game's own slowdown in the same step so the body moves at our mount's share.
+        var driven = soft is { Ground: not SoftGround.None, Share: { } gameShare } && !order.Flies && !order.Jump && order.Speed > 0
+            ? order with { Speed = order.Speed / Math.Clamp(gameShare, GroundGoing.MinGameShare, 1) } : order;
+        _steers = host.Drive(Horse, driven);
+        if (!_steers) _pathAssist.Reset();
         // Nobody can slow a horse that Kiln's own seat steers: that one doesn't tire.
         // A leap has had its share of breath already: the way it flies costs nothing more.
         if (_steers && _leaping is not { Leaps: true } && Wind is { } wind) Breathes(wind, tick.DeltaSeconds);
         _toJump = order.Jump;
         NotesNoTurn(tick.DeltaSeconds, yaw);
+    }
+
+    /// <summary>Keep the reins and facing exact. Widen only this step's track, and only
+    /// with ground under both its destination and the outside shoulder ahead.</summary>
+    internal static HandlingOrder CarryTurn(HandlingOrder order, double degrees, double dt, GroundReading terrain,
+        WorldPosition feet, Func<WorldPosition, double, GroundHeightReading?> under)
+    {
+        if (!(Math.Abs(degrees) >= 0.05) || dt is not (> 0 and <= 0.1) || order.Jump || order.Flies || order.Move != order.Look
+            || terrain is not { Clearance: >= -0.2 and <= 0.2, Hazard: GroundHazard.None, NudgeSign: 0, AutoHop: false, CrestGrace: false })
+            return order;
+
+        var (sin, cos) = Math.SinCos(degrees * Math.PI / 180);
+        var move = new Vector2((float)(order.Look.X * cos - order.Look.Y * sin), (float)(order.Look.Y * cos + order.Look.X * sin));
+        var step = order.Speed * dt;
+        return Supported(step, 0) && Supported(step + 0.6, -Math.CopySign(0.5, degrees)) ? order with { Move = move } : order;
+
+        bool Supported(double ahead, double aside)
+        {
+            var from = new WorldPosition(feet.X + move.X * ahead + move.Y * aside, feet.Y + 0.6, feet.Z + move.Y * ahead - move.X * aside);
+            return under(from, 1.2) is { Ok: true, Found: true, Inside: false } g && Math.Abs(g.Height - feet.Y) <= 0.35;
+        }
     }
 
     /// <summary>For how long its rider has turned its head as far as it goes, and which way its body looked as that began.</summary>
@@ -730,13 +809,27 @@ internal sealed class Ride(ISaddleHost host, HorseBody horse, CharacterKey chara
     /// <summary>What a leap at an enemy tells its body now; null: nothing of the kind.</summary>
     private HandlingOrder? Leapt => Phase == RidePhase.Seated ? _blows?.Goes : null;
 
+    private GroundReading SenseGround(EntityTransform body, in PlayerInputSample sample, double seconds)
+    {
+        if (!host.CanSenseGround || _swims || Phase != RidePhase.Seated)
+        {
+            _ground.Reset();
+            _pathAssist.Reset();
+            return default;
+        }
+        var moving = (sample.Fields & PlayerInputFields.Move) != 0 && sample.Move.Y > Reins.DeadZone || Math.Abs(_handling.Pace) >= GroundSense.StillSpeed;
+        var brakeAccel = 0.75 * Horse.Mount.Reins.PullAtGallop;
+        return _ground.Sense(body.Position, _steers ? _handling.Heading : body.YawDegrees, _handling.Pace, moving, brakeAccel, seconds, Horse.Mount,
+            pathing: host.Rules.AutoPathing, airborne: _jump.Airborne, _groundUnder, host.SpheroidHit(Horse.Horse), jumpFactor: _handling.Own.Jump);
+    }
+
     /// <summary>Afloat, one that is at home there works as its own numbers say, everywhere else as any horse does on land.</summary>
     private void Breathes(HorseWind wind, double seconds)
     {
-        var rules = WindRules.Of(host.Rules, Horse.Numbers);
+        var rules = WindRules.Of(host.Rules, _handling.Own);
         if (_swims && Horse.Mount.Reins.Swimmer is { } home)
-            wind.Swim(seconds, home.CostAt(_handling.Pace, Horse.Mount.Reins.Walk, Horse.Mount.Reins.Swim, Horse.Numbers.Speed), rules);
-        else wind.Carry(seconds, _handling.Pace, rules);
+            wind.Swim(seconds, home.CostAt(_handling.Pace, Horse.Mount.Reins.Walk, Horse.Mount.Reins.Swim, _handling.Own.Speed), rules);
+        else wind.Carry(seconds, _handling.EffortPace, rules, uphillStrain: _swims ? 0 : _handling.UphillStrain);
     }
 
     /// <summary>What its rider's screen shows of a leap it gathers itself for; null: nothing.</summary>
@@ -771,7 +864,7 @@ internal sealed class Ride(ISaddleHost host, HorseBody horse, CharacterKey chara
 
     /// <summary>What the horse's body shows, chosen in the step in which it goes so. The rider's pose starts with it: two starts a tenth of a
     /// second apart would leave the rider a sixth of a stride off the saddle.</summary>
-    private HorseGait Shows(SaddleTick tick, HorseGait seen, JumpWatch.Moment air)
+    private HorseGait Shows(SaddleTick tick, HorseGait seen, JumpWatch.Moment air, out RideMotion? ground)
     {
         // Steered by Kiln's seat, or by nobody, it goes as it is seen to go.
         var leapt = Leapt;
@@ -784,33 +877,38 @@ internal sealed class Ride(ISaddleHost host, HorseBody horse, CharacterKey chara
         var legs = _legs.Step(new LegsStep(tick.DeltaSeconds, pace, steers ? _handling.Turn : 0, air, _jump.Airborne, steers ? _handling.HardStop : 0, bend,
             _depth, _swims, free ? _handling.Wants : null, host.Mixes));
         var leaps = _leaping?.Look(legs, _legs.Begins) ?? _leaping?.RunsOn(legs);
-        var own = _blows is { Over: > 0 and var strikes } && host.Show(Horse.Horse, strikes) ? strikes
-            : leaps is not null && host.Show(Horse.Horse, leaps.State) ? leaps.State
-            : FastStroke(legs, pace) is { } stroke && host.Show(Horse.Horse, stroke) ? stroke : 0;
-        var covers = Covers(tick.DeltaSeconds, pace, own != 0);
-        if (own == 0 && covers != 0 && host.Show(Horse.Horse, covers)) own = covers;
+        var taken = _blows is { Over: > 0 and var strikes } && host.Show(Horse.Horse, strikes) ? strikes
+            : leaps is not null && host.Show(Horse.Horse, leaps.State) ? leaps.State : 0;
+        var stroke = taken == 0 ? FastStroke(legs, pace) : null;
+        var covers = Covers(tick.DeltaSeconds, pace, taken != 0, stroke is not null);
+        var own = taken != 0 ? taken
+            : covers != 0 && host.Show(Horse.Horse, covers) ? covers
+            : stroke is { } fast && host.Show(Horse.Horse, fast) ? fast : 0;
         _ownSince = own == _ownState ? _ownSince + tick.DeltaSeconds : 0;
         _ownState = own;
         _ownStrides = own != 0 && own == leaps?.State && _leaping is { InStride: true };
         _shows = _ownState != 0 || (_legs.Mixed || _legs.Crossing ? host.Show(Horse.Horse, _legs.State) : host.Show(Horse.Horse, legs));
-        host.Bend(Horse.Horse, _turnShown = bend, _leaping?.Lands, _legs.Number);
+        host.Bend(Horse.Horse, _turnShown = bend, _pathAssist.Stepping ? HorseTurns.ShortHop : _leaping?.Lands, _legs.Number);
         Leans(tick.DeltaSeconds, pace, bend);
+        ground = _swims || Phase is not (RidePhase.Seated or RidePhase.Stopping) ? null
+            : new RideMotion(pace, _shows && _ownState == 0 && !_jump.Airborne && !_pathAssist.Stepping ? _legs.StrideAfter(0)?.Share : null, air == JumpWatch.Moment.Landed);
         if (_shows || _jump.Airborne) return _legs.Gait;
         return seen != HorseGait.Backing && _driver?.RequestedState is { } state ? HorseClips.GaitOf(state) : seen;
     }
 
     /// <summary>One step of what lasts as long as a key is held. The state its body shows for it; 0: none.</summary>
-    /// <param name="shown">It shows something else of its own.</param>
-    private uint Covers(double seconds, double pace, bool shown)
+    /// <param name="taken">A blow or a leap has the body.</param>
+    /// <param name="fast">It is in its fast swimming stroke.</param>
+    private uint Covers(double seconds, double pace, bool taken, bool fast)
     {
         // After a blow over a gait the gait begins anew, and its rider's clip with it; not when its legs go on in the stride it was in all the while.
-        if (!shown && _ownState != 0 && _cover is not { Shows: not 0 } && !(_ownStrides && _legs.Anew)) _legs.Again();
+        if (!taken && !fast && _ownState != 0 && _cover is not { Shows: not 0 } && !(_ownStrides && _legs.Anew)) _legs.Again();
         if (_cover is not { } cover) return 0;
         var (holds, before) = (_holds, cover.Shows);
         cover.Step(new CoverStep(seconds, holds == 0 ? null : Horse.Mount.KeyMoves.FirstOrDefault(move => move.Slot == holds && move.Held is not null),
-            !shown && Phase == RidePhase.Seated && !_downAfter && !_jump.Airborne && Leapt is null && _blows is not { Striking: true } && _dive is not { Under: true },
+            !taken && Phase == RidePhase.Seated && !_downAfter && !_jump.Airborne && Leapt is null && _blows is not { Striking: true } && !Up,
             _legs.Shows, _legs.Begins, pace, _swims, Breath));
-        if (before != 0 && cover.Shows == 0 && !shown) _legs.Again();
+        if (before != 0 && cover.Shows == 0 && !taken && !fast) _legs.Again();
         return cover.Shows;
     }
 
@@ -831,7 +929,7 @@ internal sealed class Ride(ISaddleHost host, HorseBody horse, CharacterKey chara
     private uint? FastStroke(Legs legs, double pace)
     {
         if (legs != Legs.Swim || Horse.Mount.Reins.Swimmer is not { Fast: { } state } home) return null;
-        var halfway = home.Halfway(Horse.Mount.Reins.Swim, Horse.Numbers.Speed);
+        var halfway = home.Halfway(Horse.Mount.Reins.Swim, _handling.Own.Speed);
         _fast = pace > (_fast ? halfway - 0.5 : halfway + 0.5);
         return _fast ? state : null;
     }
@@ -873,6 +971,7 @@ internal sealed class Ride(ISaddleHost host, HorseBody horse, CharacterKey chara
     {
         // Under water nobody would fly it any more.
         if (_dive is { } dive) SaddleCoordinator.Quietly(() => dive.LetsUp(Snapshot));
+        _cover?.Drop();
         var (driver, hold, blows) = (_driver, _dodgeHold, _blows);
         (_driver, _dodgeHold, _blows, _input) = (null, null, null, null);
         if (hold is not null) SaddleCoordinator.Quietly(hold.Dispose);
@@ -884,5 +983,8 @@ internal sealed class Ride(ISaddleHost host, HorseBody horse, CharacterKey chara
         _gait.Reset();
         _jump.Reset();
         _legs.Reset();
+        _ground.Reset();
+        _pathAssist.Reset();
+        _terrain = default;
     }
 }

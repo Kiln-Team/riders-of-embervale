@@ -31,6 +31,7 @@ internal readonly record struct CardStatus(string Key, CardTone Tone, int? Minut
     {
         // One that is out can still be sent home, so that is what its card says.
         HorseWhereabouts.Home when horse.IsUnread => new("window/unread", CardTone.Bad),
+        _ when !horse.IsAway && horse.RanAway => new("window/ran-away", CardTone.Bad),
         HorseWhereabouts.Changing => new("window/changing", CardTone.Busy),
         HorseWhereabouts.Ridden => new(horse.RiddenByYou ? "window/riding" : "window/friend-riding", CardTone.Busy),
         HorseWhereabouts.Downed when horse.Distance >= 0 => new("window/downed", CardTone.Bad),
@@ -105,6 +106,10 @@ internal sealed record WindowModel
     public bool ShowHelpUp { get; init; }
     /// <summary>... and its owner stands close enough to do it, or it rests at home: then it is helped up beside them.</summary>
     public bool CanHelpUp { get; init; }
+    /// <summary>This mount ran away and waits to be found and fed back.</summary>
+    public bool IsRanAway { get; init; }
+    /// <summary>"Mark area" takes the place of Call while the mount has run away.</summary>
+    public bool CanMarkArea { get; init; }
     public bool CanRename { get; init; }
     public bool CanSetFree { get; init; }
     /// <summary>The looks are there to click: only where horses needn't be tamed, and for the horse whose turn it is.</summary>
@@ -122,7 +127,7 @@ internal sealed record WindowModel
 
     /// <summary>On Call wherever that makes sense, so that one press is enough. One that has rested at home could be helped up as well: it is called.</summary>
     internal WindowFocus Focus =>
-        CanHelpUp && !(CanCall && Metres is null) ? WindowFocus.HelpUp : CanCall ? WindowFocus.Call : CanOrder ? WindowFocus.Order : Picked != Guid.Empty ? WindowFocus.Card : WindowFocus.None;
+        CanHelpUp && !(CanCall && Metres is null) ? WindowFocus.HelpUp : CanCall || CanMarkArea ? WindowFocus.Call : CanOrder ? WindowFocus.Order : Picked != Guid.Empty ? WindowFocus.Card : WindowFocus.None;
 
     /// <param name="picked">The horse the player clicked; it may be gone.</param>
     /// <param name="cantDraw">Whether this player's game can't draw an armour on a coat.</param>
@@ -154,6 +159,7 @@ internal sealed record WindowModel
         var downed = horse.Where == HorseWhereabouts.Downed;
         var out_ = horse.Where == HorseWhereabouts.Out;
         var known = !horse.IsAway;
+        var ranAway = known && horse.RanAway;
         var away = horse.Livery switch { Unread.One => "stable/unread", Unread.All => "stable/unread-all", _ => "window/away" };
         var armors = horse.ArmorStays || !known ? [] : view.Armors.Where(a => a.Armor != horse.Armor).GroupBy(a => a.Armor)
             .Select(a => ArmorOffer.Of(a.Key, a.Sum(one => one.Count), a.Any(one => one.Waits), horse.Livery, view)).ToList();
@@ -163,7 +169,7 @@ internal sealed record WindowModel
         {
             Page = WindowPage.Stable,
             Horse = horse,
-            NoteKey = !known ? away : !downed ? horse.FightsLater ? "window/fights-later" : horse.Armor.Length > 0 && cantDraw?.Invoke(horse.Livery, horse.Armor) == true ? "armor/not-drawn" : "" : (body, rest > 0) switch
+            NoteKey = !known ? away : ranAway ? "window/ran-away-note" : !downed ? horse.FightsLater ? "window/fights-later" : horse.Armor.Length > 0 && cantDraw?.Invoke(horse.Livery, horse.Armor) == true ? "armor/not-drawn" : view.ShowPlaceLine && horse.HomePlace == Guid.Empty ? "place/no-stable-note" : "" : (body, rest > 0) switch
             {
                 (true, true) => "window/downed-note",
                 (true, false) => "window/downed-rested-note",
@@ -171,34 +177,36 @@ internal sealed record WindowModel
                 (false, true) => horse.Chosen ? "window/resting-note" : "window/resting-other-note",
                 (false, false) => horse.Chosen ? "window/rested-note" : "window/rested-other-note",
             },
-            NoteArgs = downed && rest > 0 ? [Clock(rest)] : [],
-            Metres = body && (out_ || downed) ? (int)Math.Round(horse.Distance) : null,
-            CanCall = known && wait == 0 && horse.Where switch
+            NoteArgs = !ranAway && downed && rest > 0 ? [Clock(rest)] : [],
+            Metres = !ranAway && body && (out_ || downed) ? (int)Math.Round(horse.Distance) : null,
+            IsRanAway = ranAway,
+            CanMarkArea = ranAway,
+            CanCall = known && !ranAway && wait == 0 && horse.Where switch
             {
                 HorseWhereabouts.Home or HorseWhereabouts.Out => true,
                 HorseWhereabouts.Downed => rest <= 0,
                 _ => false,
             },
             CallWait = wait,
-            OffersMount = out_ && body && horse.Distance <= HorseKeeper.MountRange,
-            ShowOrders = out_ || horse.Where is HorseWhereabouts.Ridden or HorseWhereabouts.Changing || downed && body,
+            OffersMount = !ranAway && out_ && body && horse.Distance <= HorseKeeper.MountRange,
+            ShowOrders = !ranAway && (out_ || horse.Where is HorseWhereabouts.Ridden or HorseWhereabouts.Changing || downed && body),
             OffersStay = horse.Order != HorseOrder.Stay,
-            CanOrder = out_,
+            CanOrder = !ranAway && out_,
             // also one that lies where it can't get up: at home its owner can help it up anywhere
-            CanSendHome = out_ || downed && body,
-            ShowHelpUp = downed && horse.Chosen,
-            CanHelpUp = downed && horse.Chosen && horse.Distance <= HorseKinds.ReviveRange,
+            CanSendHome = !ranAway && (out_ || downed && body),
+            ShowHelpUp = !ranAway && downed && horse.Chosen,
+            CanHelpUp = !ranAway && downed && horse.Chosen && horse.Distance <= HorseKinds.ReviveRange,
             // the server keeps a name for one that it can read (HorseKeeper.Rename)
             CanRename = !horse.IsUnread,
-            // the server refuses it for a horse that lies, rests or is ridden (HorseKeeper.Free)
-            CanSetFree = known && horse.Where is HorseWhereabouts.Home or HorseWhereabouts.Out,
+            // the server refuses it for a horse that lies, rests or is ridden (HorseKeeper.Free); a runaway mount can still be set free
+            CanSetFree = known && (ranAway || horse.Where is HorseWhereabouts.Home or HorseWhereabouts.Out),
             ShowLooks = !view.Tamed && horse.Chosen,
             // the server refuses it for a horse that lies or is ridden (HorseKeeper.SetLivery)
-            CanChangeLook = known && !view.Tamed && horse.Chosen && horse.Where is HorseWhereabouts.Home or HorseWhereabouts.Out,
+            CanChangeLook = known && !ranAway && !view.Tamed && horse.Chosen && horse.Where is HorseWhereabouts.Home or HorseWhereabouts.Out,
             ShowArmor = armorHere,
             Worn = armorHere && horse.Armor.Length > 0 ? ArmorOffer.Of(horse.Armor, 1, false, horse.Livery, view) : null,
             // the server refuses it for a horse that is ridden or lies in the world (HorseKeeper.Dress)
-            CanChangeArmor = known && armorHere && (horse.Where is HorseWhereabouts.Home or HorseWhereabouts.Out || downed && !body),
+            CanChangeArmor = known && !ranAway && armorHere && (horse.Where is HorseWhereabouts.Home or HorseWhereabouts.Out || downed && !body),
             // The rarest first, where one looks first. Nothing at all stands last: a quick click on the first picture never undresses a horse.
             Armors = [.. armors.OrderByDescending(a => a.Legendary)],
             ArmorNoteKey = armorNote,
@@ -212,6 +220,7 @@ internal sealed record WindowModel
     private static WindowModel OfDragon(HorseView view, DragonCard dragon, bool armorHere)
     {
         var known = !dragon.IsUnread;
+        var ranAway = known && dragon.RanAway;
         // Whatever goes between her owner's bag and her is noted with the mounts. While that can't be read, she keeps on what she wears (HorseKeeper.Returns, HorseKeeper.DressDragon).
         var keeps = view.Horses is [{ Livery: Unread.All }];
         var armors = dragon.ArmorStays ? [] : dragon.Armors.Where(a => a.Armor != dragon.Armor).GroupBy(a => a.Armor)
@@ -222,20 +231,22 @@ internal sealed record WindowModel
         {
             Page = WindowPage.Stable,
             Dragon = dragon,
-            Note = dragon.WhyNot,
-            NoteKey = known && keeps ? "stable/unread-all" : "",
-            Metres = dragon is { Where: HorseWhereabouts.Out, Distance: >= 0 } ? (int)Math.Round(dragon.Distance) : null,
-            CanCall = known && dragon.WhyNot.Length == 0,
-            OffersMount = dragon.Beside,
-            ShowOrders = dragon.Where != HorseWhereabouts.Home,
+            Note = ranAway ? "" : dragon.WhyNot,
+            NoteKey = known && keeps ? "stable/unread-all" : ranAway ? "window/ran-away-note" : known && view.ShowPlaceLine && dragon.HomePlace == Guid.Empty ? "place/no-roost-note" : "",
+            Metres = !ranAway && dragon is { Where: HorseWhereabouts.Out, Distance: >= 0 } ? (int)Math.Round(dragon.Distance) : null,
+            IsRanAway = ranAway,
+            CanMarkArea = ranAway,
+            CanCall = known && !ranAway && dragon.WhyNot.Length == 0,
+            OffersMount = !ranAway && dragon.Beside,
+            ShowOrders = !ranAway && dragon.Where != HorseWhereabouts.Home,
             // the server refuses both while her owner is on her (OwnDragons.Home, OwnDragons.Free)
-            CanSendHome = dragon.Where == HorseWhereabouts.Out,
-            CanSetFree = known && dragon.Where != HorseWhereabouts.Ridden && !(keeps && dragon.Armor.Length > 0),
+            CanSendHome = !ranAway && dragon.Where == HorseWhereabouts.Out,
+            CanSetFree = known && (ranAway || dragon.Where != HorseWhereabouts.Ridden) && !(keeps && dragon.Armor.Length > 0),
             CanRename = known,
             ShowArmor = armorHere,
             Worn = armorHere && dragon.Armor.Length > 0 ? ArmorOffer.OfDragon(dragon.Armor, 1, false, view) : null,
             // the server refuses it while her owner is on her (OwnDragons.Dress)
-            CanChangeArmor = known && !keeps && armorHere && dragon.Where != HorseWhereabouts.Ridden,
+            CanChangeArmor = known && !ranAway && !keeps && armorHere && dragon.Where != HorseWhereabouts.Ridden,
             Armors = armors,
             ArmorNoteKey = note,
         };
@@ -253,6 +264,10 @@ internal sealed record WindowModel
         StableClick.Look => new(KitAsk.Livery, clicked.Key),
         StableClick.Wear => new(Dragon is null ? KitAsk.Armor : KitAsk.DragonArmor, clicked.Key, clicked.Horse),
         StableClick.Free => new(Dragon is null ? KitAsk.Free : KitAsk.DragonFree, Horse: clicked.Horse),
+        StableClick.MarkArea => new(KitAsk.MarkRunaway, Horse: clicked.Horse),
+        StableClick.AssignPlace => new(KitAsk.AssignPlace, clicked.Key, clicked.Horse),
+        StableClick.ClearPlace => new(KitAsk.UnassignPlace, Horse: clicked.Horse),
+        StableClick.SetWander => new(KitAsk.SetWander, clicked.Key, clicked.Horse),
         _ => null,
     };
 

@@ -16,6 +16,7 @@ internal sealed class AskPace
     private sealed class Last
     {
         public long Look = long.MinValue / 2, Ask = long.MinValue / 2;
+        public bool Calling, AnsweredBusy;
     }
 
     private readonly Dictionary<EntityId, Last> _players = [];
@@ -27,6 +28,28 @@ internal sealed class AskPace
         if (now - (look ? last.Look : last.Ask) < Between) return false;
         if (look) last.Look = now;
         else last.Ask = now;
+        return true;
+    }
+
+    // One immediate busy answer even if two clicks arrived together. Further
+    // repeats are paced as usual and never reach the mount while it is coming.
+    internal object? BeginCall(EntityId player, long now, out bool busy)
+    {
+        var allowed = Allows(player, false, now);
+        var last = _players[player];
+        busy = last.Calling && (allowed || !last.AnsweredBusy);
+        if (busy) last.AnsweredBusy = true;
+        if (!allowed || last.Calling) return null;
+        last.Calling = true;
+        last.AnsweredBusy = false;
+        return last;
+    }
+
+    // A player slot can have a new occupant by the time the turn ends.
+    internal bool FinishCall(EntityId player, object call)
+    {
+        if (!_players.TryGetValue(player, out var last) || last != call) return false;
+        last.Calling = false;
         return true;
     }
 

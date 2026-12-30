@@ -236,4 +236,27 @@ public sealed class DuelHerdTests : IDisposable
         Until(() => false, 10);
         Assert.Equal((Duel.Lies, Life.Wins), (Mind.Does, _wild.Harmed.Count));
     }
+
+    /// <summary>Outside the allowed side at the last herd look, she moves left while the sting is stuck and presses the fresh jump prompt before the next herd look.</summary>
+    [Fact]
+    public void AFreshJumpPromptAfterMovingLeftBeforeTheNextHerdLookGetsHerOn()
+    {
+        Comes();
+        Sticks();
+        Put(At.Along(It.Yaw + 90, 3));
+        Until(() => false, WildNumbers.ThinksEvery + Dt);
+        Assert.Equal(Duel.Stuck, Mind.Does);
+        Assert.Null(Prompt);
+        Put(At.Along(It.Yaw - 90, 2.5));
+        Until(() => false, Dt);
+        Assert.Equal("prompt/jump-on", Prompt);
+        _wild.World.SeatBody = It.Body;
+        var looks = 0;
+        _wild.OnVisitors = () => looks++;
+        _wild.Prompts[It.Body].Accept(Ann);
+        _wild.OnVisitors = null;
+        Assert.Equal(1, looks);
+        Assert.NotNull(It.Ride);
+        Assert.Equal(Duel.Carries, Mind.Does);
+    }
 }

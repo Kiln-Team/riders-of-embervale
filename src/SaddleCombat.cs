@@ -41,7 +41,7 @@ internal interface ISaddleCombatHost
 /// </summary>
 internal sealed class SaddleCombatEngine(ISaddleCombatHost host)
 {
-    private readonly record struct Pair(RideSessionId Ride, EntityId Rider, EntityId Horse, Func<bool> IsCurrent, double Health, Func<EntityId, double>? Lets);
+    private readonly record struct Pair(RideSessionId Ride, EntityId Rider, EntityId Horse, Func<bool> IsCurrent, Func<double>? Health, Func<EntityId, double>? Lets);
 
     private readonly List<Pair> _pairs = [];
     /// <summary>Kiln hands over all hits of a step at once, before any of them counts: what they take of a horse's health together.</summary>
@@ -50,8 +50,10 @@ internal sealed class SaddleCombatEngine(ISaddleCombatHost host)
     /// <summary>One blow at a horse and its rider.</summary>
     private sealed class Blow
     {
-        /// <summary>What the horse has lost to it, and how much of that in its rider's stead.</summary>
-        internal int Took, ForRider;
+        /// <summary>What the horse has lost to it directly (<see cref="OnHorse"/>) and in its rider's stead (<see cref="ForRider"/>), and the raw rider damage absorbed (<see cref="FromRider"/>).</summary>
+        internal int OnHorse, ForRider, FromRider;
+        /// <summary>What claws or a shell let through of it; null before it has been asked.</summary>
+        internal double? Lets;
         /// <summary>Steps since it was last there.</summary>
         internal int Age;
     }
@@ -80,7 +82,7 @@ internal sealed class SaddleCombatEngine(ISaddleCombatHost host)
 
     /// <param name="health">The horse's own (<see cref="HorseBody.Toughness"/>).</param>
     /// <param name="lets">The share of a blow by this enemy that gets through to the two (<see cref="Covering"/>); null: all of it.</param>
-    internal void Track(RideSnapshot ride, Func<bool> isCurrent, double health = 1, Func<EntityId, double>? lets = null)
+    internal void Track(RideSnapshot ride, Func<bool> isCurrent, Func<double>? health = null, Func<EntityId, double>? lets = null)
     {
         _pairs.Add(new(ride.Id, ride.Rider, ride.Id.Body, isCurrent, health, lets));
         Listen();
@@ -109,10 +111,14 @@ internal sealed class SaddleCombatEngine(ISaddleCombatHost host)
             if (hit.Target != pair.Horse && hit.Target != pair.Rider || !pair.IsCurrent()) continue;
             var status = host.InspectRide(pair.Ride);
             // Claws or a shell stand between an enemy and both of them. What gets through goes on as any blow does.
-            if (status == RideStatus.Active && !hit.Attacker.IsNone && !hit.IsBy(pair.Rider) && !hit.IsBy(pair.Horse) && pair.Lets?.Invoke(hit.Attacker) is < 1 and var share)
+            if (status == RideStatus.Active && !hit.Attacker.IsNone && !hit.IsBy(pair.Rider) && !hit.IsBy(pair.Horse) && pair.Lets is not null)
             {
-                hit.Amount = (int)Math.Round(hit.Amount * share);
-                if (hit.Canceled = hit.Amount <= 0) return;
+                var share = Of(hit.Blow, pair.Horse) is { } blow ? blow.Lets ??= pair.Lets(hit.Attacker) : pair.Lets(hit.Attacker);
+                if (share < 1)
+                {
+                    hit.Amount = (int)Math.Round(hit.Amount * share);
+                    if (hit.Canceled = hit.Amount <= 0) return;
+                }
             }
             if (hit.Target == pair.Horse)
             {
@@ -132,9 +138,19 @@ internal sealed class SaddleCombatEngine(ISaddleCombatHost host)
         hit.Amount -= blow?.ForRider ?? 0;
         hit.Canceled = hit.Amount <= 0;
         if (hit.Canceled) return;
-        if (blow is not null) blow.Took += hit.Amount;
-        SpeakFor(horse, hit.Amount);
+        var absorbed = Math.Min(hit.Amount, Left(horse));
+        if (absorbed <= 0) return;
+        if (blow is not null) blow.OnHorse += absorbed;
+        SpeakFor(horse, absorbed);
     }
+
+    private int Left(EntityId horse) =>
+        host.TryGetHealth(horse, out var health) && !health.Dead && !health.Invulnerable
+            ? Math.Max(0, health.Current - _spokenFor.GetValueOrDefault(horse))
+            : 0;
+
+    private static int Capacity(long health, double factor) =>
+        health <= 0 ? 0 : (int)Math.Min(int.MaxValue, Math.Ceiling(health * factor));
 
     /// <summary>What is known of that blow at that horse, or null for one without a number.</summary>
     private Blow? Of(uint number, EntityId horse)
@@ -152,19 +168,22 @@ internal sealed class SaddleCombatEngine(ISaddleCombatHost host)
         // A hit Kiln.Pets would refuse on the horse (a fall, a trap, fire, another player): moved, nobody would take it.
         if (!host.Rules.HorseTakesRidersHits || !host.CanHurtHorse(hit.Attacker) || !host.HitsAvailable) return;
         // A tougher horse (HealthFactor) loses less health to the same hit, so it can take more of it (HorseGuard).
-        var factor = Math.Max(0.01, host.Rules.HealthFactor * pair.Health);
+        var factor = Math.Max(0.01, host.Rules.HealthFactor * (pair.Health?.Invoke() ?? 1));
         var blow = Of(hit.Blow, pair.Horse);
-        var rest = hit.Amount - (int)Math.Round((blow?.Took ?? 0) * factor);
+        var covered = blow is null ? 0L : (long)blow.FromRider + Capacity(blow.OnHorse, factor);
+        var rest = hit.Amount - covered;
         if (rest <= 0)
         {
             hit.Canceled = true;
             return;
         }
-        if (!host.TryGetHealth(pair.Horse, out var health) || health.Dead || health.Invulnerable) return;
-        var left = health.Current - _spokenFor.GetValueOrDefault(pair.Horse);
+        hit.Amount = (int)rest;
+        var left = Left(pair.Horse);
         if (left <= 0) return;
+        var more = Capacity((long)(blow?.OnHorse ?? 0) + (blow?.ForRider ?? 0) + left, factor) - covered;
+        if (more <= 0) return;
 
-        var takes = Math.Min(rest, (int)Math.Ceiling(left * factor));
+        var takes = (int)Math.Min(rest, more);
         Task<HitResult> forwarded;
         _forwarding = true;
         try
@@ -181,8 +200,8 @@ internal sealed class SaddleCombatEngine(ISaddleCombatHost host)
         if (forwarded.IsCompleted) return;
         var loses = HorseGuard.Softened(takes, factor);
         SpeakFor(pair.Horse, loses);
-        if (blow is not null) (blow.Took, blow.ForRider) = (blow.Took + loses, blow.ForRider + loses);
-        hit.Amount = rest - takes;
+        if (blow is not null) (blow.ForRider, blow.FromRider) = (blow.ForRider + loses, blow.FromRider + takes);
+        hit.Amount = (int)(rest - takes);
         hit.Canceled = hit.Amount <= 0;
     }
 

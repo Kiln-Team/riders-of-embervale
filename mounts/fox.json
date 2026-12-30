@@ -6,7 +6,7 @@
   "names": {"body": "fox-body", "graph": "fox-moves"},
   "model": {"file": "models/mounts/fox/fox.glb", "clips": "models/mounts/fox/fox-clips.glb", "footfalls": "models/mounts/fox/fox.footfalls.json", "made_by": "art/kit/make.py"},
   "skeleton": {
-    "solver": false,
+    "solver": true,
     "root": "root",
     "pivot": [0, 1.55, 0.0],
     "still": ["spine_003", "seat"],
@@ -174,7 +174,7 @@
       "from": 0.35,
       "until": 0.2,
       "frames": 48,
-      "duty": 0.62,
+      "duty": 0.604,
       "whole": true,
       "bend": {"yaw": {"chest": 5.5, "loin": -6.5, "neck": 14, "head": 8, "tail": 9, "tail_curl": 24}, "cross": 0.0, "long": 0, "high": 0.06},
       "lands": {"lh": 0, "lf": 0.2083, "rh": 0.5, "rf": 0.7083},
@@ -197,12 +197,26 @@
         "head_yaw": [[10.12, 0.203]],
         "tail": [6.0, [6.99, 0.476, 2]],
         "tail_yaw": [[18.91, 0.961]],
-        "y": [-0.01, [0.014, 0.18, 2]],
+        "y": [-0.065, [0.014, 0.18, 2]],
         "tail_curl_yaw": [[15.26, 0.72]],
         "tail_curl": [0, [9.88, 0.092, 2]],
         "yaw": [[2.6, 0.55]]
       },
-      "fore": {},
+      "fore": {
+        "H": [0.22, 0.31, 0.24],
+        "fold": [[-2, -4, -2], [14, 40, 8]],
+        "give": [8, 0],
+        "back_at": 0.22,
+        "reach_at": 0.8,
+        "off": 0.55,
+        "folds_in": 0.16,
+        "roll": 40,
+        "rise": 0.5,
+        "curl": 50,
+        "tuck": 4,
+        "hike": 0.06,
+        "droop": 0.05
+      },
       "hind": {"dx": 0.03, "roll": 27, "off": 0.72}
     },
     "trot": {
@@ -222,7 +236,25 @@
       "lands": {"lf": 0, "rh": 0, "rf": 0.5, "lh": 0.5},
       "bounce": 0.8,
       "drop": 0.0,
-      "fore": {"H": [0.42, 0.52, 0.36], "blade": [14, -14], "back": 0.1, "over": 0.06, "off": 0.6, "roll": 50, "curl": 84, "rise": 1.6, "dx": -0.05},
+      "fore": {
+        "H": [0.3, 0.38, 0.25],
+        "fold": [[-6, -6, -4], [14, 52, 6]],
+        "give": [-5, -7],
+        "blade": [14, -14],
+        "back": 0.1,
+        "back_at": 0.22,
+        "over": 0.03,
+        "reach_at": 0.78,
+        "off": 0.5,
+        "folds_in": 0.16,
+        "roll": 38,
+        "rise": 1.0,
+        "curl": 50,
+        "tuck": 8,
+        "hike": 0.08,
+        "droop": 0.05,
+        "dx": -0.05
+      },
       "hind": {"H": [0.36, 0.38, 0.27], "back": 0.1, "over": 0.04, "off": 0.6, "roll": 34, "rise": 2.0, "curl": 60, "dx": 0.08, "swing_dx": 0.05},
       "body": {
         "neck": [-4.3, [12.02, 0.134, 2]],
@@ -240,7 +272,7 @@
         "tail": [16, [4.15, 0.352, 2]],
         "tail_yaw": [[16.34, 0.447]],
         "pitch": [0, [1.8, 0.3, 2]],
-        "y": [0.004, [0.013, 0.44, 2]],
+        "y": [-0.06, [0.013, 0.44, 2]],
         "ear_l": [9, [2.5, 0.3, 2]],
         "ear_r": [9, [2.5, 0.3, 2]],
         "tail_curl_yaw": [[20.31, 0.184]],
@@ -270,17 +302,21 @@
       "drop": 0.0,
       "fore": {
         "swing_dx": [-0.03, -0.02, 0.01],
-        "H": [0.58, 0.62, 0.48],
+        "H": [0.55, 0.59, 0.45],
+        "fold": [[-6, -6, 0], [40, 34, 14]],
         "blade": [16, -14],
         "back": 0.2,
         "back_at": 0.16,
         "over": 0.16,
-        "reach_at": 0.82,
+        "reach_at": 0.78,
         "off": 0.5,
+        "folds_in": 0.08,
         "roll": 40,
         "rise": 2.0,
         "curl": 88,
         "tuck": 0,
+        "hike": 0.06,
+        "droop": 0.05,
         "lead": 0.06,
         "dx": -0.02
       },
@@ -299,7 +335,7 @@
         "lead": -0.02
       },
       "body": {
-        "y": [{"keys": [[0, -0.03], [0.1, -0.02], [0.2, -0.005], [0.3, -0.011], [0.4, -0.023], [0.5, -0.039], [0.6, -0.052], [0.7, -0.058], [0.8, -0.05], [0.9, -0.046]]}],
+        "y": [{"keys": [[0, -0.031], [0.1, -0.02], [0.2, -0.005], [0.3, -0.012], [0.4, -0.03], [0.5, -0.058], [0.6, -0.081], [0.7, -0.087], [0.8, -0.069], [0.9, -0.053]]}],
         "pitch": [{"keys": [[0, 2.3], [0.1, 6.6], [0.2, 8.1], [0.3, 7.7], [0.4, 4.1], [0.5, 0.0], [0.6, -3.2], [0.7, -4.5], [0.8, -2.9], [0.9, -0.1]]}],
         "loin": [{"keys": [[0, 31.0], [0.1, 21.0], [0.2, 6.0], [0.3, -7.0], [0.4, -12.0], [0.5, -10.0], [0.6, -1.0], [0.7, 13.0], [0.8, 27.0], [0.9, 33.0]]}],
         "chest": [{"keys": [[0, -6.0], [0.1, -3.0], [0.2, 1.0], [0.3, 4.0], [0.4, 5.0], [0.5, 3.0], [0.6, 0.0], [0.7, -3.0], [0.8, -6.0], [0.9, -7.0]]}],
@@ -318,7 +354,8 @@
         "roll": [[1.6, 0.2]],
         "yaw": [[1.6, 0.1]],
         "head_yaw": [[8.93, 0.586]]
-      }
+      },
+      "rf": {"lead": 0.04}
     },
     "gallop": {
       "after": false,
@@ -349,17 +386,21 @@
       "drop": 0.0,
       "fore": {
         "swing_dx": [-0.02, -0.02, 0.0],
-        "H": [0.72, 0.76, 0.68],
+        "H": [0.68, 0.72, 0.64],
+        "fold": [[-4, -6, -2], [40, 38, 10]],
         "blade": [18, -15],
         "back": 0.38,
-        "back_at": 0.16,
+        "back_at": 0.18,
         "over": 0.46,
-        "reach_at": 0.78,
+        "reach_at": 0.75,
         "off": 0.4,
+        "folds_in": 0.08,
         "roll": 36,
         "rise": 2.4,
         "curl": 92,
         "tuck": 0,
+        "hike": 0.04,
+        "droop": 0.05,
         "lead": 0.1,
         "dx": -0.03
       },
@@ -378,7 +419,7 @@
         "lead": -0.05
       },
       "body": {
-        "y": [{"keys": [[0, -0.048], [0.1, -0.027], [0.2, 0.017], [0.3, 0.037], [0.4, 0.026], [0.5, -0.017], [0.6, -0.064], [0.7, -0.071], [0.8, -0.068], [0.9, -0.063]]}],
+        "y": [{"keys": [[0, -0.049], [0.1, -0.027], [0.2, 0.017], [0.3, 0.036], [0.4, 0.022], [0.5, -0.026], [0.6, -0.078], [0.7, -0.085], [0.8, -0.077], [0.9, -0.067]]}],
         "pitch": [{"keys": [[0, 1.4], [0.1, 7.2], [0.2, 10.6], [0.3, 10.0], [0.4, 5.7], [0.5, 0.6], [0.6, -4.0], [0.7, -7.3], [0.8, -6.6], [0.9, -2.9]]}],
         "loin": [{"keys": [[0, 42.0], [0.1, 25.0], [0.2, 3.0], [0.3, -12.0], [0.4, -17.0], [0.5, -14.0], [0.6, -3.0], [0.7, 18.0], [0.8, 38.0], [0.9, 46.0]]}],
         "chest": [{"keys": [[0, -8.0], [0.1, -3.0], [0.2, 2.0], [0.3, 6.0], [0.4, 8.0], [0.5, 6.0], [0.6, 2.0], [0.7, -4.0], [0.8, -8.0], [0.9, -9.0]]}],
@@ -397,7 +438,8 @@
         "roll": [[1.4, 0.2]],
         "yaw": [[1.4, 0.1]],
         "head_yaw": [[8.47, 0.584]]
-      }
+      },
+      "rf": {"lead": 0.05}
     }
   },
   "paces": {
@@ -548,7 +590,14 @@
       "strokes": {"swim": {"share": 0.05, "pushes": 8, "push": [0.04, 0.1]}},
       "wake": {"half": 0.42, "chest": 1.3, "rump": 1.5, "push": 0.5}
     },
-    "breathes_at": 2.05
+    "momentum": {"first": 1.28, "drive": 1.35, "build": 96, "ease_in": 5.0, "outward": 1.9},
+    "run_out": 5.8,
+    "run_out_per_speed": 0.43,
+    "breathes_at": 2.05,
+    "footing": {"rise_rate": 8, "tilt_rate": 5.5, "roll_rate": 4.5, "max_pitch_rate": 42, "max_pitch_accel": 220, "max_roll_rate": 16, "max_roll_accel": 90, "crest_float": 0.12, "look_ahead": 0.65, "hollow_reach": 0.30, "stance": [0.15, 0.18, 0.06, 0.27, 0.68]},
+    "hills": {"up_30_loss": 0.38, "up_max_loss": 0.55, "up_push_loss": 0.32, "uphill_breath": 0.55, "down_gain": 0.15, "boost_build": 0.8, "boost_fade": 2.4, "brace_from": 32, "brace_loss": 0.32},
+    "ground": {"snow": 0.9, "mud": 0.8, "shroud_mud": 0.7, "in": 0.45, "out": 0.6},
+    "path": {"hop_max": 1.35}
   },
   "coats": [
     {"key": "fox-red", "model": "models/mounts/fox/fox", "bare": "models/mounts/fox/fox_bare"},
@@ -556,7 +605,55 @@
   ],
   "creature": {"tame": "mount-fox", "wild": "wild-fox", "pet": "fox-", "title": "Fox", "follows": 4.5, "runs": 10},
   "parts": {
-    "armour": {"made": ["t1", "t4", "l2"]},
+    "armour": {"made": ["t1", "t4", "l2"], "shallow": [], "deep_low_drink": []},
+    "home": {
+      "bed_back": 0.25,
+      "drink_stand": 1.88,
+      "eat_stand": 1.88,
+      "drink_low_stand": 1.67,
+      "deep_rest_fallback": "sit_watch",
+      "clips": {
+        "bed_down": 4.2, "bed_rest": 10, "bed_drop": 3.4, "bed_sleep": 12, "bed_wake": 2.0,
+        "bed_flat_in": false, "bed_flat": false, "bed_flat_out": false,
+        "bed_up": 3.0, "bed_up_quick": 1.6,
+        "nap_in": false, "nap": false, "nap_out": false,
+        "drink_in": 1.9, "drink": 9, "drink_out": 2.0,
+        "drink_low_in": 1.9, "drink_low": 9, "drink_low_out": 2.0,
+        "eat_trough_in": 1.9, "eat_trough": 10, "eat_trough_out": 2.0
+      },
+      "wired": [
+        "bed_down", "bed_rest", "bed_drop", "bed_sleep", "bed_wake",
+        "bed_up", "bed_up_quick",
+        "drink_in", "drink", "drink_out",
+        "drink_low_in", "drink_low", "drink_low_out",
+        "eat_trough_in", "eat_trough", "eat_trough_out"
+      ]
+    },
+    "yard": {
+      "tags": ["agile", "brush"],
+      "clips": {
+        "greet": 4.8, "play_bow": 3.6, "play_pounce": 4.4, "scratch": 5.6, "stretch": 7.1,
+        "groom_in": false, "groom": false, "groom_out": false, "play": false, "yard_shake": false, "roll": false
+      },
+      "wired": ["greet", "play_bow", "play_pounce", "scratch", "stretch"],
+      "solo": [
+        {"clip": "scratch", "weight": 1.1},
+        {"clip": "stretch", "weight": 1.0},
+        {"clip": "play_pounce", "clear_ahead": 3.5, "weight": 0.8}
+      ],
+      "meetings": [
+        {"kind": "greet", "with": ["spotted"], "ahead": 4.38, "angle": 180, "second_delay": 0.15, "clip": "greet", "bare_only": true, "weight": 1.3},
+        {"kind": "greet", "with": ["brush"], "ahead": 4.48, "angle": 180, "second_delay": 0.15, "clip": "greet", "bare_only": true, "partner_bare_only": true, "weight": 1.3},
+        {"kind": "play", "with": ["spotted"], "ahead": 5.0, "angle": 180, "second_delay": 0.4, "clip": "play_bow", "partner_clip": "play_swat", "trot_seconds": 6.0, "weight": 1.2}
+      ],
+      "can_greet_roost": true,
+      "nest_greet_clip": "greet",
+      "nest_greet_delay": 1.2,
+      "nest_greet_min_size": 0,
+      "nest_greet_bare_only": true,
+      "nest_greet_exclude_armor": [],
+      "nest_greet_distances": [[0.6, 6.39], [0.8, 7.96], [1.0, 9.39], [1.2, 10.66]]
+    },
     "herds": {
       "map": "fox",
       "size": [1, 1],
@@ -867,9 +964,9 @@
     },
     "begins": {
       "trot": {"walk": 0.9, "wade": false, "canter": 0.9, "gallop": 0.3, "canter_off": false, "gallop_off": false},
-      "canter": {"trot": 0.85, "canter": false, "canter_off": false, "gallop": 0.9, "gallop_off": false, "walk": 0.7, "stop_short": 0.3048},
+      "canter": {"trot": 0.8, "canter": false, "canter_off": false, "gallop": 0.9, "gallop_off": false, "walk": 0.7, "stop_short": 0.3048},
       "gallop": {"trot": 0.95, "canter": 0.1, "canter_off": false, "gallop": false, "gallop_off": false, "walk": 0.65, "stop": 0.3562, "leap": 0.6875},
-      "walk": {"wade": false, "trot": 0.05, "canter": 0.1, "gallop": 0.7, "canter_off": false, "gallop_off": false},
+      "walk": {"wade": false, "trot": 0.0, "canter": 0.1, "gallop": 0.75, "canter_off": false, "gallop_off": false},
       "wade": false,
       "canter_off": false,
       "gallop_off": false
@@ -1099,11 +1196,11 @@
       ]
     },
     "springs": {
-      "leap_spring_run": {"takeoff": 0.0667, "begins": {"gallop": 0.5563, "canter": 0.5548}},
+      "leap_spring_run": {"takeoff": 0.0667, "begins": {"gallop": 0.5563, "canter": 0.5348}},
       "leap_spring_run_2": {"takeoff": 0.2, "begins": {"gallop": 0.9563, "canter": 0.8748}},
       "leap_spring_run_3": {"takeoff": 0.15, "begins": {"gallop": 0.3063, "canter": 0.2748}},
-      "leap_spring_trot": {"takeoff": 0.1667, "begins": {"trot": 0.2559, "walk": 0.1917}},
-      "leap_spring_trot_2": {"takeoff": 0.1667, "begins": {"trot": 0.7559, "walk": 0.6917}}
+      "leap_spring_trot": {"takeoff": 0.1667, "begins": {"trot": 0.2559, "walk": 0.1317}},
+      "leap_spring_trot_2": {"takeoff": 0.1667, "begins": {"trot": 0.7559, "walk": 0.6317}}
     },
     "in_step": {"strides": 4},
     "land_run_until": 0.6333,

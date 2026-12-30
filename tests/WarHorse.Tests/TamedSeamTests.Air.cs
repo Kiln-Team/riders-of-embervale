@@ -70,4 +70,83 @@ public sealed partial class TamedSeamTests
         Assert.Equal("horse/coming", Ask(_ben, _keeper.ComeAfter).Key);
         Assert.Equal(HorseWhereabouts.Out, Assert.Single(HorsesOf(_ben)).Where);
     }
+
+    private HerdHorse WonInTheAir(bool fullStable)
+    {
+        InTheAir();
+        World.Rules.HorsesPerPlayer = 1;
+        Give(_ada, WildWings.Coat, Swift);
+        Put(_ada, new(5000, 5000));
+        Assert.True(Ask(_ada, _keeper.Call).Ok);
+        World.Places[BodyOf(Ada)] = new(5012, 0, 5000);
+        Run(0.1);
+        Assert.Equal("stable/set-free", Ask(_ada, p => _keeper.Free(p, HorsesOf(_ada)[0].Id)).Key);
+        var free = Assert.Single(Assert.Single(_herds.Freed).Horses);
+        Assert.True(Until(() => free.Aloft, 2));
+        Assert.True(Until(() => !free.Aloft, 90, () => Put(_ben, Flat.Of(free.At).Along(0, 60))));
+        Put(_ada, Flat.Of(free.At).Along(0, 50));
+
+        Put(_ben, Flat.Of(free.At).Along(0, 30));
+        Run(20);
+        GetsOn(_ben, free);
+        if (fullStable) Give(_ben, "bay");
+        void Rides() => _wild.Players[_ben] = new WildVisitor(_ben, _ben.Value, World.Places[_ben] = World.Places[free.Body], Away: true);
+        Assert.True(Until(() => free.Ride is { End: WildRideEnd.Won }, 80, () =>
+        {
+            World.Input.Current = FakeWorld.Keys(_step + 1) with { Move = _herds.SeenBy(_ben)?.Sign ?? default };
+            Rides();
+        }), "they never win up there");
+        Assert.Equal(!fullStable, free.Kept is not null);
+        return free;
+    }
+
+    [Fact]
+    public void OneWithWingsIsStillInTheWinnersStableAfterLeavingMidFlightAndRejoining()
+    {
+        using var lives = WildWings.Lives();
+        var free = WonInTheAir(fullStable: false);
+        var win = Assert.Single(_wild.Won);
+        Assert.Equal((_ben, free.Body), (win.Player, win.Horse.Body));
+        _kiln.Pets.Leave(Ben);
+        World.Characters.Remove(_ben);
+        _wild.Players.Remove(_ben);
+        Run(2);
+
+        Assert.Empty(_wild.TakenIn);
+        Assert.DoesNotContain(win.Horse.Body, _wild.Bodies);
+        Assert.Empty(_herds.Freed.SelectMany(herd => herd.Horses));
+        var back = Join(Ben);
+        var mine = Assert.Single(HorsesOf(back));
+        Assert.Equal((win.Id, WildWings.Coat, HorseWhereabouts.Home), (mine.Id, mine.Livery, mine.Where));
+        Assert.True(Ask(back, _keeper.Call).Ok);
+        Assert.Equal(HorseWhereabouts.Out, Assert.Single(HorsesOf(back)).Where);
+    }
+
+    /// <summary>Winning a flying mount in the air, then leaving while another character takes that slot, must not grant or hand off the mount to the next character.</summary>
+    [Theory]
+    [InlineData(true)]
+    [InlineData(false)]
+    public void OneWithWingsLeftInTheAirDoesNotGoToTheNextCharacterInThatSlot(bool fullStable)
+    {
+        using var lives = WildWings.Lives();
+        var free = WonInTheAir(fullStable);
+
+        // Ben leaves mid-air and Cam (whose stable has room) takes Ben's slot.
+        var cam = Kiln.TestKit.HarnessPets.Character(3);
+        _wild.Told.Clear();
+        _wild.TakenIn.Clear();
+        World.Characters[_ben] = cam;
+        _wild.Players[_ben] = new WildVisitor(_ben, 900, World.Places[free.Body], Away: true);
+        Run(2);
+
+        Assert.Null(free.Ride);
+        Assert.Empty(_wild.TakenIn);
+        Assert.Empty(World.StableOf(cam).Horses);
+        Assert.DoesNotContain(_wild.Told, t => t.Player == _ben);
+        if (!fullStable)
+        {
+            Assert.Empty(_herds.Freed.SelectMany(herd => herd.Horses));
+            Assert.Single(World.StableOf(Ben).Horses);
+        }
+    }
 }

@@ -70,7 +70,7 @@ public sealed class BareGraphTests
     {
         var (dressed, bare) = (Read("assets", "graphs", $"{Dressed}{body}.graph.json"), Read("assets", "graphs", $"{Bare}{body}.graph.json"));
         Assert.Equal(dressed.EnumerateObject().Select(p => p.Name), bare.EnumerateObject().Select(p => p.Name));
-        foreach (var of in dressed.EnumerateObject().Where(p => p.Name != "guid"))
+        foreach (var of in dressed.EnumerateObject().Where(p => p.Name is not ("guid" or "feet")))
             Assert.True(of.Value.GetRawText() == bare.GetProperty(of.Name).GetRawText(), $"{of.Name}: {Again}");
         var states = bare.GetProperty("states");
         Assert.All(Mounts.Default.Moves.Select(move => move.Sequence).Concat(HorseClips.Ours.Values.Select(s => s.Name)).Concat(HorseClips.Timed.Select(c => c.Name)), s => Assert.True(states.TryGetProperty(s, out _), s));
@@ -82,10 +82,10 @@ public sealed class BareGraphTests
             Assert.Equal(info.GetProperty("guid").GetGuid(), Assert.Single(Pack, p => p.File == $"graphs/graph_{name}{body}.bin").Id);
     }
 
-    /// <summary>With the second ids of the clips in place of the first, and their hashes, the one graph is the other, byte for byte: every fade, every speed, the hooves on the ground.</summary>
+    /// <summary>With the second ids of the clips and solver in place of the first, and their hashes, the one graph is the other, byte for byte: every fade, every speed, the hooves on the ground.</summary>
     [Theory]
     [InlineData(""), InlineData(".warhorse-body")]
-    public void NothingInTheGraphDiffersButTheClipsIds(string body)
+    public void OnlyClipsAndSolverHaveNewIds(string body)
     {
         var (graph, bare, other) = (Cooked($"graphs/graph_{Dressed}{body}.bin"), Cooked($"graphs/graph_{Bare}{body}.bin"), Undressed());
         Assert.NotEmpty(other);
@@ -95,6 +95,14 @@ public sealed class BareGraphTests
             Assert.True(Put(graph, clip.ToByteArray(), second.ToByteArray()) > 0, $"{clip} is in no state");
             Put(graph, BitConverter.GetBytes(Hash(clip)), BitConverter.GetBytes(Hash(second)));
         }
+        foreach (var part in new[] { "", ".f_toe_L", ".f_toe_R", ".r_toe_L", ".r_toe_R" })
+        {
+            byte[] Id(string name) => BitConverter.GetBytes(Encoding.UTF8.GetBytes($"kiln-warhorse.{name}.feet{part}").Aggregate(2166136261u, (hash, b) => (hash ^ b) * 16777619u));
+            Assert.True(Put(graph, Id(Dressed), Id(Bare)) > 0, $"missing solver or chain {part}");
+        }
+        Served Settings(string name) => Assert.Single(Pack, p => p.File == $"cooked/feet_{name}.bin");
+        Assert.Equal(Cooked(Settings(Dressed).File), Cooked(Settings(Bare).File));
+        Assert.Equal(1, Put(graph, Settings(Dressed).Id.ToByteArray(), Settings(Bare).Id.ToByteArray()));
         Assert.True(graph.AsSpan().SequenceEqual(bare), Again);
 
         static int Put(byte[] into, byte[] old, byte[] now)

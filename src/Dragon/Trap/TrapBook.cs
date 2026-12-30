@@ -34,6 +34,8 @@ public sealed class TrapRecord
     public float FeetUp { get; set; }
     /// <summary>Seconds with a hunter near until a dragon smells it.</summary>
     public double Smells { get; set; }
+    /// <summary>The net fell with no dragon in it: it lies on the ground until somebody takes the trap down.</summary>
+    public bool Fallen { get; set; }
 
     internal WorldPosition Bait => new(X, Y, Z);
     internal bool Sound => Owner is { Length: > 0 } && double.IsFinite(X + Y + Z + Smells) && float.IsFinite(Yaw + FirstUp + OtherUp + FeetUp);

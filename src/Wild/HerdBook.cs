@@ -14,6 +14,24 @@ public sealed class WildRecord
     public int Day { get; set; }
     /// <summary>By square, "x,z" for horses and "map:x,z" for any other animal (<see cref="WildLife.Map"/>). A square nobody has been near isn't here.</summary>
     public Dictionary<string, HerdRecord> Herds { get; set; } = [];
+    /// <summary>Wild feed taken from a player that could not be given back yet. Not written when empty.</summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public List<OwedMealRecord>? Owed { get; set; }
+}
+
+/// <summary>One meal taken for a wild animal that still has to go back to its owner.</summary>
+public sealed class OwedMealRecord
+{
+    /// <summary>The give's request id (<see cref="ItemCosts.Give"/>): made once, kept until it arrives.</summary>
+    public Guid Id { get; set; }
+    /// <summary>The character who paid (<see cref="CharacterKey.Text"/>).</summary>
+    public string Owner { get; set; } = "";
+    /// <summary>The item id.</summary>
+    public uint Item { get; set; }
+    /// <summary>How many items are still owed.</summary>
+    public int Count { get; set; } = 1;
+
+    internal bool Sound => Id != Guid.Empty && Item != 0 && Count > 0 && CharacterKey.TryParse(Owner, out var key) && !key.IsNone;
 }
 
 public sealed class HerdRecord

@@ -260,12 +260,12 @@ internal sealed class BaitRider(ISaddleHost host, HorseBody horse, EntityId ride
         // As far as its body really gets: by the clock, a slow server let them go in the middle of the tar.
         _carried += SaddleTick.Moved(seconds);
         var at = Flat.Of(body.Position);
-        if (!_depths!.Aground) (_firm, _cameIn, _turnsTo, _ways) = (null, null, null, 0);
+        if (!_depths!.Aground) (_firm, _cameIn, _turnsTo, _ways, _atItsEnd) = (null, null, null, 0, false);
         else _firm ??= (at, _t);
         // One that a stone holds up there is ashore too.
         if (_cameIn is not null || _firm is { } firm && (firm.At.To(at) >= CarriesUp || _t - firm.Since >= CarriesUpAtMost))
         {
-            Turns(seconds, body, at.To(bank));
+            Turns(seconds, body, at, bank);
             return default(Vector3);
         }
         var off = Handling.Off(at.Toward(bank), _yaw);
@@ -277,7 +277,7 @@ internal sealed class BaitRider(ISaddleHost host, HorseBody horse, EntityId ride
 
     /// <summary>On the bank: one way after the other is looked at from where it stands, and it turns to the first that has room for them and a step to spare. Where none has, it goes on a little, if the
     /// bank does; at its end any firm place will do.</summary>
-    private void Turns(double seconds, EntityTransform body, double further)
+    private void Turns(double seconds, EntityTransform body, Flat at, Flat bank)
     {
         var from = _cameIn ??= _yaw;
         if (_ashore || _nowhere) return;
@@ -293,11 +293,11 @@ internal sealed class BaitRider(ISaddleHost host, HorseBody horse, EntityId ride
         }
         if (_ways == Turned.Length && !_atItsEnd)
         {
-            if (_wentOn < GoesOnAtMost && further >= CarriesUp)
-                switch (SaddleRoom.Firm(host, Facing(body, from), new(0, (float)CarriesUp)))
+            if (_wentOn < GoesOnAtMost && at.To(bank) >= CarriesUp)
+                switch (SaddleRoom.Firm(host, Facing(body, at.Toward(bank)), new(0, (float)CarriesUp)))
                 {
                     case Probe.Later: return;
-                    case Probe.Yes: GoesOn(); return;
+                    case Probe.Yes: GoesOn(at); return;
                 }
             _atItsEnd = true;
         }
@@ -311,10 +311,10 @@ internal sealed class BaitRider(ISaddleHost host, HorseBody horse, EntityId ride
             }
             return;
         }
-        if (!(_nowhere = _wentOn >= GoesOnAtMost || further < CarriesUp)) GoesOn();
+        _nowhere = true;
     }
 
-    private void GoesOn() => (_cameIn, _ways, _firm, _atItsEnd, _wentOn) = (null, 0, null, false, _wentOn + 1);
+    private void GoesOn(Flat at) => (_cameIn, _ways, _firm, _atItsEnd, _wentOn) = (null, 0, (at, _t), false, _wentOn + 1);
 
     private static EntityTransform Facing(EntityTransform body, double yaw) => body with { Rotation = Quaternion.CreateFromAxisAngle(Vector3.UnitY, (float)(yaw * Math.PI / 180)) };
 

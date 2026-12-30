@@ -101,7 +101,7 @@ internal sealed class Covering(Func<KeyMove, bool> ready, Action<KeyMove> starts
     /// <summary>The ride is over, or something else has the body.</summary>
     internal void Drop()
     {
-        if (_part is not Part.None && _move is { } move) starts(move);
+        if (_part is not (Part.None or Part.Out) && _move is { } move) starts(move);
         Show(Part.None, null, null);
         (_move, _asked, _struck) = (null, false, false);
     }

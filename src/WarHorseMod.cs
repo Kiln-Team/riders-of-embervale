@@ -9,6 +9,7 @@ public sealed class WarHorseMod : Mod
 {
     private LiveWorld? _world;
     private Herd? _herd;
+    private LiveWild? _country;
     private WildHerds? _wild;
     private WildDragons? _dragons;
     private DragonRides? _rides;
@@ -19,6 +20,12 @@ public sealed class WarHorseMod : Mod
     private OwnDragons? _own;
     private LiveOwnDragons? _nest;
     private LiveTraps? _laid;
+    private LivePlaces? _places;
+    private LiveCare? _care;
+    private LiveFeedTroughFills? _troughFills;
+    private LiveHomeLife? _home;
+    private LiveHomeReturn? _homeReturn;
+    private LiveRunaways? _runaways;
     private Prompts? _prompts;
     private LivePromptReach? _reach;
     private ArmorPowers? _powers;
@@ -66,7 +73,10 @@ public sealed class WarHorseMod : Mod
         _air = new AirRush(Log, _leans) { Feel = static () => Settings.Player.FlightFeel };
         _looks = new DrawnLooks(new LiveLooks(() => sight.All), HorseModels.Made, line => Log.Warn(line));
         _springs.MountOf = _leans.MountOf = _looks.MountOf;
+        _springs.RiddenMount = _leans.CurrentRide;
+        _springs.HasRider = _leans.HasRider;
         _promptPlaces = new PromptPlaces(Log, _looks.MountOf, animal => _leans?.Dragons?.Is(animal) == true, animal => _reach?.PartOf(animal));
+        _springs.VisibleMounts = _promptPlaces.VisibleAnimals = () => _looks.KnownMounts;
         StableWindow.CantDraw = _looks.CantDraw;
         var (looks, show) = (_looks, _show = new ArmorShow(new LiveShow(Log, sight.Bearing), ArmorRows.Made, static () => Settings.Rules.EffectsAmount,
             once: ArmorRows.Heard, hum: new ArmorHum(new LiveWind(Log), ArmorRows.Loops, static () => HorseSounds.Volume())));
@@ -120,7 +130,7 @@ public sealed class WarHorseMod : Mod
             if (e.Tag == "kiln.pets" && HorseKinds.LiveryOfBody(e.TemplateName, e.Template, BodyOf) is { } livery)
                 herd.Keeper.Made(e.Entity, livery, herd.Arrival.Made(e.Entity, livery, e.Position), e.Position);
         });
-        var country = new LiveWild(world, saddle, Log);
+        var country = _country = new LiveWild(world, saddle, Log);
         var wild = _wild = new WildHerds(country, saddle, Log) { SaddleHoldsCamera = herd.Saddle.HoldsCamera };
         var targets = world.GuardTargets;
         targets.IsBeingTamed = wild.IsBeingTamed;
@@ -134,7 +144,7 @@ public sealed class WarHorseMod : Mod
         Events.On<TamingExpiredEvent>(Ended);
         (country.Counts, country.MostOf) = (wild.Counts, wild.MostOf);
         herd.Saddle.OthersHoldCamera = wild.HoldsCamera;
-        herd.Saddle.SitsElsewhere = wild.Carries;
+        herd.Saddle.SitsElsewhere = herd.Keeper.SitsElsewhere = wild.Carries;
         herd.Saddle.OnWildOnes = wild.OnBacks;
         herd.Keeper.LivesInTheWild = wild.HasRoomFor;
         herd.Keeper.IsUpWithOne = wild.HasUpThere;
@@ -151,38 +161,118 @@ public sealed class WarHorseMod : Mod
         var hunts = _hunts = new Hunts(traps);
         traps.KnotHit = hunts.KnotHit;
         world.DragonFight = at => hunts.Mind is not null && hunts.Trap is { } trap && at.DistanceTo(trap.Bait) <= HuntNumbers.SeesWithin;
-        RidersMusic.Begins(world, () => _hunts, () => _rides, () => _wild);
+        void BeginMusic() => RidersMusic.Begins(world, () => _hunts, () => _rides, () => _wild);
+        BeginMusic();
+        Events.On<ServerStartedEvent>(_ => BeginMusic());
         var laid = _laid = new LiveTraps(world, traps, hunts, static (player, says) => Kit.TellTrapper(player, says), Log);
         Kit.TeachTraps(world, dragons, () => laid.Book, Log);
-        var nest = _nest = new LiveOwnDragons(world, sky, p => herd.Saddle.Rides.Any(r => r.Rider == p) || wild.Carries(p) || rides.Carries(p) || AtHarpoon(p), Log);
+        var nest = _nest = new LiveOwnDragons(world, sky, p => herd.Saddle.Rides.Any(r => r.Rider == p) || wild.Carries(p) || rides.Carries(p) || AtHarpoon(p), Log)
+        {
+            LightsPrompt = reach.Lights,
+            DarkPrompt = reach.Dark,
+        };
         sky.Fells = nest.WildFell;
         Kit.TeachDragonArmor(nest.StallOf, Log);
         var own = _own = new OwnDragons(nest);
+        var places = _places = new LivePlaces(world, saddle.Prompts, Log) { DragonStallOf = nest.StallOf, OpenPlacesUi = Kit.OpenPlaces };
+        herd.Keeper.Places = places.Book;
+        Stable.PlacesOfPlayer = places.Book.PlacesForPlayer;
+        Stable.PlaceOfMount = (p, id, isDragon) => world.CharacterOf(p) is { IsNone: false } key ? places.Book.PlaceOf(key, id, isDragon) : null;
+        Stable.AssignPlaceToMount = places.Assign;
+        Stable.UnassignPlaceById = places.Unassign;
+        Stable.SetMountWandersAtHome = places.SetWanders;
+        own.Freed += (p, id) => { if (world.CharacterOf(p) is { IsNone: false } key) places.Book.ReleaseMount(key, id, isDragon: true); };
+        own.Renamed += (p, d) => { if (world.CharacterOf(p) is { IsNone: false } key) places.Book.SyncMount(key, d.Id, isDragon: true, d.Name, d.Color, d.Armor); };
+        nest.StallLoaded += places.ReconcileDragon;
+        places.Listen();
+        var care = _care = new LiveCare(world, saddle, places, own, nest, Log);
+        var troughFills = _troughFills = new LiveFeedTroughFills(world, places, care, Log);
+        troughFills.Listen();
+        var home = _home = new LiveHomeLife(world, saddle, places, care, own, nest, Log);
+        reach.YieldsTo = home.Life.PlaceYieldsTo;
+        var homeReturn = _homeReturn = new LiveHomeReturn(world, own, nest, Log);
+        var runaways = _runaways = new LiveRunaways(world, saddle, places, care, own, nest, Log);
+        care.AttachHome(home.Life);
+        runaways.AttachHome(home.Life);
+        home.HasActiveRunaway = runaways.Life.HoldsMount;
+        care.Ticker.PausesDrain = homeReturn.IsReturning;
+        care.RunawayAlertHandler = runaways.HandleAlert;
+        care.RunawayHandler = runaways.HandleDue;
+        herd.Keeper.VacateHomeBody = (owner, id, pos) => home.Life.VacateForCall(owner, id, isDragon: false, pos);
+        herd.Keeper.WaitVacateHomeBody = (owner, id, pos) => home.Life.VacateForCallAsync(owner, id, isDragon: false, pos);
+        herd.Keeper.FreedMount += (p, owner, id) => runaways.Life.OnMountFreed(p, owner, id, isDragon: false);
+        own.HorseCallPending = herd.Keeper.IsBusy;
+        nest.DragonServes = p => own.RideOf(p) is { Serves: true };
+        own.BeforeCall = (p, id) => { if (world.CharacterOf(p) is { IsNone: false } key) home.Life.VacateForCall(key, id, isDragon: true, world.PositionOf(p)); };
+        own.Freed += (p, id) => { if (world.CharacterOf(p) is { IsNone: false } key) runaways.Life.OnMountFreed(p, key, id, isDragon: true); };
+        herd.Saddle.TryFeedOnSneak = care.TryFeedHorseOnSneak;
+        nest.TryFeedOnSneak = care.TryFeedDragonOnSneak;
+        herd.Manners.Resting = care.IsStayResting;
+        nest.Resting = care.IsStayResting;
+        Stable.FeedNearest = care.FeedNearestAsync;
+        Stable.MarkRunawayArea = runaways.MarkOnMap;
+        Events.On<PlayerLeftEvent>(e =>
+        {
+            care.ForgetPlayer(e.Player.Entity);
+            homeReturn.OnPlayerLeft(e.Player.Entity);
+        });
         back.Keeper = (p, looks, her, camera, pose) => _own is { } theirs && theirs.Takes(p, looks, her, () => nest.Receives(p, her.Body, camera, pose));
         hunts.NoRoom = p => _own?.MayTame(p);
         hunts.Climbs = p => _own?.MayTame(p) ?? (_rides is { } now ? now.Climb(p, hunts.Lies, () => hunts.Climb(p)) : StableReply.No("ride/not-now"));
-        HorseEvents.Called += CallsHorse;
+        WatchHorseSwitch(CallsHorse);
         herd.Saddle.OthersHoldCamera = p => wild.HoldsCamera(p) || back.HoldsCamera(p) || nest.HoldsCamera(p);
         wild.OthersCarry = p => rides.Carries(p) || own.Carries(p) || AtHarpoon(p);
-        herd.Saddle.SitsElsewhere = p => wild.Carries(p) || wild.OthersCarry(p);
+        herd.Saddle.SitsElsewhere = herd.Keeper.SitsElsewhere = p => wild.Carries(p) || wild.OthersCarry(p);
         var powers = _powers = new ArmorPowers(new LivePowers(world, Log));
         Events.On<EntityDamagedEvent>(Meets);
         Events.On<DayStartedEvent>(_ => country.Book?.Morning());
-        Events.On<ServerStoppingEvent>(_ =>
-        {
-            RidersMusic.Ends();
-            powers.Reset();
-            EndOwn(own, nest);
-            EndHunts(hunts, rides, laid, traps);
-            EndDragons(dragons, sky);
-            DragonShows.Burnt?.Reset();
-            wild.Reset();
-            country.Forget();
-            saddle.Prompts.Forget();
-            herd.Reset();
-            world.Forget();
-        });
+        Events.On<ServerStoppingEvent>(_ => StopEach(Log.Warn, "World stop",
+            ("ride log", () => _springs?.FlushRide()),
+            ("music", RidersMusic.Ends),
+            ("armor powers", powers.Reset),
+            ("tamed dragons", () => EndOwn(own, nest)),
+            ("dragon traps", () => EndHunts(hunts, rides, laid, traps)),
+            ("wild dragons", () => EndDragons(dragons, sky)),
+            ("burnt ground", () => DragonShows.Burnt?.Reset()),
+            ("wild refunds stop", country.Stopping),
+            ("wild herds", wild.Reset),
+            ("wild country", country.Forget),
+            ("runaways", runaways.Reset),
+            ("home returns", homeReturn.Reset),
+            ("home life", home.Reset),
+            ("feed trough fills", troughFills.Reset),
+            ("mount care", care.Reset),
+            ("stable places", places.Reset),
+            ("prompts", saddle.Prompts.Forget),
+            ("herd", herd.Reset),
+            ("world", world.Forget)));
         Context.Tick.Pre += Tick;
+    }
+
+    internal static void StopEach(Action<string> warn, string where, params (string Name, Action Stop)[] steps)
+    {
+        foreach (var (name, stop) in steps)
+        {
+            try { stop(); }
+            catch (Exception e) when (e is not OutOfMemoryException)
+            {
+                warn($"{where}: {name} failed to stop cleanly: {e.Message}");
+            }
+        }
+    }
+
+    /// <summary>Subscribes <paramref name="onSwitch"/> to every horse event that makes a mount the one out with its owner.</summary>
+    internal static Action WatchHorseSwitch(Action<HorseMoment> onSwitch)
+    {
+        HorseEvents.Called += onSwitch;
+        HorseEvents.Arrived += onSwitch;
+        HorseEvents.Revived += onSwitch;
+        return () =>
+        {
+            HorseEvents.Called -= onSwitch;
+            HorseEvents.Arrived -= onSwitch;
+            HorseEvents.Revived -= onSwitch;
+        };
     }
 
     private void CallsHorse(HorseMoment moment) => _own?.HorseCalled(moment.Owner);
@@ -196,45 +286,53 @@ public sealed class WarHorseMod : Mod
 
     public override void OnUnload()
     {
-        Context.Tick.Pre -= Tick;
-        WarmUp.End();
-        _air?.End();
-        Client.Tick -= Waters;
-        _water?.End();
-        _ears?.End();
-        _show?.End();
-        _tack?.End();
-        StableWindow.CantDraw = null;
-        HorseSounds.Detach();
-        HorseEffects.Detach();
-        Kit.Detach();
-        RiderWays.Detach();
-        DragonShows.Begins(null);
-        DragonShows.Detach();
-        HarpoonWords.Detach();
-        RidersMusic.Ends();
-        RidersMusic.Detach();
-        WatersUnder.Detach();
-        SaddleAim.Detach();
-        StormWinds.Detach();
-        RiderReach.Detach();
-        _reach?.Detach();
-        _reach = null;
-        _powers?.Reset();
-        _powers = null;
-        EndOwn(_own, _nest);
-        (_own, _nest) = (null, null);
-        EndHunts(_hunts, _rides, _laid, _traps);
-        EndDragons(_dragons, _sky);
+        StopEach(Log.Warn, "Unload",
+            ("tick hook", () => Context.Tick.Pre -= Tick),
+            ("ride log", () => _springs?.FlushRide()),
+            ("warm up", WarmUp.End),
+            ("air rush", () => _air?.End()),
+            ("water tick", () => Client.Tick -= Waters),
+            ("swim water", () => _water?.End()),
+            ("armor ears", () => _ears?.End()),
+            ("armor show", () => _show?.End()),
+            ("tack sounds", () => _tack?.End()),
+            ("window draw hook", () => StableWindow.CantDraw = null),
+            ("horse sounds", HorseSounds.Detach),
+            ("horse effects", HorseEffects.Detach),
+            ("kit", Kit.Detach),
+            ("rider ways", RiderWays.Detach),
+            ("dragon view", () => DragonShows.Begins(null)),
+            ("dragon shows", DragonShows.Detach),
+            ("harpoon words", HarpoonWords.Detach),
+            ("music", RidersMusic.Ends),
+            ("music hook", RidersMusic.Detach),
+            ("waters under", WatersUnder.Detach),
+            ("saddle aim", SaddleAim.Detach),
+            ("storm winds", StormWinds.Detach),
+            ("rider reach", RiderReach.Detach),
+            ("prompt reach", () => _reach?.Detach()),
+            ("armor powers", () => _powers?.Reset()),
+            ("tamed dragons", () => EndOwn(_own, _nest)),
+            ("dragon traps", () => EndHunts(_hunts, _rides, _laid, _traps)),
+            ("wild dragons", () => EndDragons(_dragons, _sky)),
+            ("wild refunds stop", () => _country?.Stopping()),
+            ("wild herds", () => _wild?.Reset()),
+            ("wild country", () => _country?.Forget()),
+            ("runaways", () => _runaways?.Reset()),
+            ("home returns", () => _homeReturn?.Reset()),
+            ("home life", () => _home?.Reset()),
+            ("feed trough fills", () => _troughFills?.Reset()),
+            ("mount care", () => _care?.Reset()),
+            ("stable places", () => _places?.Reset()),
+            ("herd", () => _herd?.Reset()),
+            ("stable", Stable.Reset),
+            ("horse events", HorseEvents.Reset));
+
+        // Release the old world's references even when a component threw during its last reset.
+        (_parts, _reach, _powers, _own, _nest) = (null, null, null, null, null);
         (_dragons, _sky, _rides, _back, _hunts, _traps, _laid) = (null, null, null, null, null, null, null);
-        _wild?.Reset();
-        _wild = null;
-        _prompts = null;
-        _herd?.Reset();
-        _herd = null;
-        _world = null;
-        Stable.Reset();
-        HorseEvents.Reset();
+        (_wild, _country, _runaways, _homeReturn, _home, _troughFills, _care) = (null, null, null, null, null, null, null);
+        (_places, _prompts, _herd, _world) = (null, null, null, null);
     }
 
     /// <summary>Milliseconds this mod's last step took. The lab writes it down for every step (lab/README.md).</summary>
@@ -263,10 +361,17 @@ public sealed class WarHorseMod : Mod
             (One("The horses"), () => Horses(SaddleTick.From(_now))),
             (One("What a horse's armor does"), () => { if (_herd is { } herd) _powers?.Tick(ArmorPowers.Sitting(herd.Saddle.Rides), SaddleTick.From(_now).DeltaSeconds); }),
             (One("The wild animals"), () => Wild(SaddleTick.From(_now))),
+            (One("Owed food of the wild animals"), () => _country?.Tick(_seconds)),
             (One("The wild dragons"), () => Dragons(_seconds)),
             (One("The ride on a wild dragon"), () => Rides(_seconds)),
             (One("The traps"), () => Traps(_seconds)),
             (One("The tamed dragons"), () => OwnOnes(_seconds)),
+            (One("The places of the mounts"), () => _places?.Tick(_seconds)),
+            (One("The fillings of the feed troughs"), () => _troughFills?.Tick(_seconds)),
+            (One("The mounts returning home"), () => _homeReturn?.Tick(_seconds)),
+            (One("The care of the mounts"), () => _care?.Tick(_seconds)),
+            (One("The mounts at home"), () => _home?.Tick(_seconds)),
+            (One("Mounts that ran away"), () => _runaways?.Tick(_seconds)),
             (One("The music of the dragon fight and the pegasus"), () => RidersMusic.Tick(_seconds)),
             (One("Freshly raised ground"), () => _world?.WatchFills(_seconds, Held)),
             (One("Burnt ground"), () => Burnt(_seconds)),
@@ -482,6 +587,11 @@ public sealed class WarHorseMod : Mod
         if (_herd is not { } herd) throw new CommandException(Texts.For(c.Source.Player, "horse/not-ready"));
         // Off a wild one they go by letting go, and read there what came of it.
         if (_wild?.LetsGo(c.Source.Player) == true) return;
+        if (_own?.RideOf(c.Source.Player) is { Carries: true } dragon)
+        {
+            if (!dragon.RequestDismount()) c.Reply(Texts.For(c.Source.Player, DragonArmor.Busy));
+            return;
+        }
         c.Reply(herd.Saddle.Dismount(c.Source.Player).For(c.Source.Player));
     }
 }

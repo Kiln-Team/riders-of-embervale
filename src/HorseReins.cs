@@ -89,9 +89,14 @@ internal sealed class HorseReins(HorseHold hold, Logger log)
         return true;
     }
 
+    /// <summary>The share of any speed that the game lets a body have right now, by the grounds and effects that hold it back; null when it can't be read.</summary>
+    internal double? Share(EntityId horse) =>
+        Looks() && World.ReadBytes(horse, Speeds) is { } bytes && bytes.Length >= _at
+        && BitConverter.ToSingle(bytes, _at - (WalkSlot - ShareSlot) * 4) is var share && float.IsFinite(share) && share >= 0
+            ? share : null;
+
     /// <summary>The share of any speed that the game lets a body have right now, by the grounds and effects that hold it back; 1 when it doesn't say.</summary>
-    internal double Leaves(EntityId horse) =>
-        Looks() && World.ReadBytes(horse, Speeds) is { } bytes && bytes.Length >= _at && BitConverter.ToSingle(bytes, _at - (WalkSlot - ShareSlot) * 4) is >= 0 and < 1 and var share ? share : 1;
+    internal double Leaves(EntityId horse) => Share(horse) is < 1 and var share ? share : 1;
 
     /// <summary>An animal's own three (blocks/creatures.json). With other numbers this game keeps something else there, and nothing is written over it.</summary>
     internal static bool AreOwn(Reins reins, Vector3 speeds) =>

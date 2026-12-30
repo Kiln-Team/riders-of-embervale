@@ -144,9 +144,9 @@ internal sealed class TrapInTheWorld
     private readonly LiveTrapMoves _moves;
     private readonly TrapPlay _play;
 
-    internal TrapInTheWorld(TrapParts parts, HuntTrap trap, EntityId by, Func<WorldPosition, double?> ground, Action<EntityId> cut)
+    internal TrapInTheWorld(TrapParts parts, HuntTrap trap, EntityId by, Func<WorldPosition, double?> ground, Action<EntityId> cut, bool fallen = false)
     {
-        (this.parts, this.trap, this.by, this.ground, this.cut) = (parts, trap, by, ground, cut);
+        (this.parts, this.trap, this.by, this.ground, this.cut, _thrown) = (parts, trap, by, ground, cut, fallen);
         _moves = new(parts, trap, by, ground, NetGoes, () => Goes(_posts), Stays, LiesAtOnce);
         _play = new(_moves);
     }
@@ -174,9 +174,10 @@ internal sealed class TrapInTheWorld
         _placed = true;
         parts.Clears(trap.Bait);
         PostsStay();
-        foreach (var (foot, other) in Feet) _cores.Add(Put(TrapParts.CoreAt(foot, other, trap.Ahead)));
+        if (!_thrown) foreach (var (foot, other) in Feet) _cores.Add(Put(TrapParts.CoreAt(foot, other, trap.Ahead)));
         _bait = Put(TrapParts.BaitAt(trap.Bait, trap.Ahead));
-        Net(HuntNet.Hangs);
+        if (_thrown) Still(HuntNet.OnTheGround);
+        else Net(HuntNet.Hangs);
         _fails |= _bait.IsNone || _posts.Concat(_cores).Any(p => p.IsNone) || _net.Count == 0;
         if (_fails) return null;
         Guards();

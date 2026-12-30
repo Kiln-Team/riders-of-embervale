@@ -14,6 +14,7 @@ public sealed class HorseSettings
     public RidingSettings Riding { get; set; } = new();
     public FightingSettings Fighting { get; set; } = new();
     public DragonSettings Dragons { get; set; } = new();
+    public CareSettings Care { get; set; } = new();
     public HealthSettings Health { get; set; } = new();
     public HornSettings Horn { get; set; } = new();
     public SoundSettings Sound { get; set; } = new();
@@ -72,12 +73,19 @@ public sealed class RidingSettings
     [Comment("How a flying pegasus moves. Blended: it leans and beats its wings the way it flies. Simple: only the plain moves, if the blended ones look wrong or stand still on your screen."), Synced]
     public FlightLooks FlightAnimation { get; set; } = FlightLooks.Blended;
 
-    [Comment("How a fast pegasus rolls once round to the side. Double Tap: tap left or right twice. Dodge Roll: press Dodge Roll while you hold left or right. Both: either of them."), Synced]
+    [Comment("How a fast pegasus or dragon rolls once round to the side. Double Tap: tap left or right twice. Dodge Roll: press Dodge Roll while you hold left or right. Both: either of them. Off: neither."), Synced]
     public BarrelRoll BarrelRoll { get; set; } = BarrelRoll.Both;
 
     // Its older key was on by default and never did anything, so what a file still has under that one doesn't count.
     [Comment("On: a pegasus that flies hard into the ground gets hurt, the harder, the more, and straight down at full speed nearly to death. Its rider doesn't. Off: it only needs a moment to get up."), Synced]
     public bool CrashHarm { get; set; }
+
+    [Comment("On: your mount hops low ledges, nudges past small obstacles and slows down before walls and cliffs while you ride or it follows you. Off: it goes straight where steered."), Synced]
+    public bool AutoPathing { get; set; } = true;
+
+    [Comment("How much deep snow and mud slow a ridden mount, in percent. 0: no slowdown, 100: normal for each animal, 200: twice the loss."), Synced]
+    [Range(0, 200, 25, Unit = "%")]
+    public int SlowedBySnowAndMud { get; set; } = 100;
 }
 
 /// <summary>What flying costs a pegasus and what gives it its breath back.</summary>
@@ -125,6 +133,148 @@ public sealed class DragonSettings
 
     [Comment("What dragons destroy. Nothing: ground, walls, trees and rocks all stay, in the fight at a trap too. Wild And Ruins: outside bases, the fire of a player's dragon digs up the ground, breaks walls and fells trees, and a dragon at a trap tears up the clearing with all its blows. The ground is whole again after the server's next restart. Also Bases: the same in bases, and there the holes stay. A player's dragon does it where its rider may build: somebody else's base is then safe only if the server's groups or its list of members keep that rider out. A dragon at a trap does it in every base the fight reaches. Dragons that come by themselves only fell trees, with Also Bases in every base too. Protected places are always safe."), Synced]
     public FireDestroys WhatFireDestroys { get; set; } = FireDestroys.WildAndRuins;
+}
+
+public sealed class CareSettings
+{
+    [Comment("Mounts get hungry, thirsty and tired while they are out with you, and recover at home or when you care for them. Off: no needs at all, stats stay as they are, while places and life at home stay."), Synced]
+    public bool MountsNeedCare { get; set; } = true;
+
+    [Comment("Mounts get hungry while out with you. Low food lowers health and strength."), Synced]
+    public bool MountsNeedFood { get; set; } = true;
+
+    [Comment("Mounts get thirsty while out with you. Low water lowers stamina and how fast it recovers."), Synced]
+    public bool MountsNeedWater { get; set; } = true;
+
+    [Comment("Mounts get tired while out with you, twice as fast at a gallop. Low rest lowers speed, jump and flight speed."), Synced]
+    public bool MountsNeedRest { get; set; } = true;
+
+    [Comment("How fast mounts get hungry, thirsty and tired, in percent of normal."), Synced]
+    [Range(25, 400, 5, Unit = "%")]
+    public int HowFastTheyNeedIt { get; set; } = CareNumbers.DefaultRatePercent;
+
+    [Comment("How far stats can fall when a need reaches zero, in percent."), Synced]
+    [Range(0, 60, 5, Unit = "%")]
+    public int HowFarStatsCanFall { get; set; } = CareNumbers.DefaultMaxDropPercent;
+
+    [Comment("Extra stats when all active needs are above 80%, in percent."), Synced]
+    [Range(0, 20, 1, Unit = "%")]
+    public int WellCaredForBonus { get; set; } = CareNumbers.DefaultWellCaredBonusPercent;
+
+    [Comment("How many hours of travel until food goes from full to empty."), Synced]
+    [Range(0.5, 24, 0.5, Unit = "h")]
+    public double FoodLastsHours { get; set; } = CareNumbers.DefaultFoodHours;
+
+    [Comment("How many hours of travel until water goes from full to empty."), Synced]
+    [Range(0.5, 24, 0.5, Unit = "h")]
+    public double WaterLastsHours { get; set; } = CareNumbers.DefaultWaterHours;
+
+    [Comment("How many hours of travel until rest goes from full to empty. Galloping counts double."), Synced]
+    [Range(0.5, 24, 0.5, Unit = "h")]
+    public double RestLastsHours { get; set; } = CareNumbers.DefaultRestHours;
+
+    [Comment("How many minutes at a sheltered place bring rest from empty to full. Without a roof it rises at the same speed up to 70%."), Synced]
+    [Range(1, 60, 1, Unit = "min")]
+    public double RestAtHomeMinutes { get; set; } = CareNumbers.DefaultRestAtHomeMinutes;
+
+    [Comment("Minimum percent every need comes back with when a mount is sent home without a place."), Synced]
+    [Range(0, 100, 5, Unit = "%")]
+    public int HomeWithoutPlaceFloor { get; set; } = CareNumbers.DefaultNoPlaceFloorPercent;
+
+    [Comment("How far from a mount's place a feed or water trough still serves it."), Synced]
+    [Range(4, 48, 1, Unit = "m")]
+    public double TroughReachMeters { get; set; } = CareNumbers.DefaultTroughReachMeters;
+
+    [Comment("On: a mount whose need stays at zero too long while out runs away and has to be found and fed back. Off: it only gets weaker."), Synced]
+    public bool MountsCanRunAway { get; set; }
+
+    [Comment("How many minutes of play at zero a mount waits before running away."), Synced]
+    [Range(5, 120, 1, Unit = "min")]
+    public double HowLongUntilItRunsAway { get; set; } = CareNumbers.DefaultRunAwayMinutes;
+
+    [Comment("On: a mount left behind goes home to its stable by itself. Off: one left behind stays where it is."), Synced]
+    public bool MountsGoHomeByThemselves { get; set; } = true;
+
+    [Comment("Beyond this distance, the wait before going home begins."), Synced]
+    [Range(50, 500, 10, Unit = "m")]
+    public double HowFarYouCanLeaveIt { get; set; } = CareNumbers.DefaultLeaveHomeMeters;
+
+    [Comment("Mounts with a place stand and live there while a player is nearby. Off: home works as before with no bodies, and the pieces stay as furniture."), Synced]
+    public bool MountsLiveAtTheirPlace { get; set; } = true;
+
+    [Comment("At most this many mounts stand at home around one place in the world at once. Beyond that, the ones farthest away wait out of sight."), Synced]
+    [Range(0, 24, 1)]
+    public int MountsAtHomeAroundOnePlace { get; set; } = CareNumbers.DefaultHomeBodyCap;
+
+    [Comment("Seconds a mount can stay out of reach before it goes home."), Synced]
+    [Range(10, 600, 5, Unit = "s")]
+    public int SecondsBeforeGoingHome { get; set; } = (int)CareNumbers.LeaveHomeDelaySeconds;
+
+    [Comment("How close you need to be to see mounts at home."), Synced]
+    [Range(30, 120, 5, Unit = "m")]
+    public int HomeLoadMeters { get; set; } = (int)CareNumbers.HomeLoadRadius;
+
+    [Comment("Mounts disappear past this distance, at least 5 meters beyond where they appear."), Synced]
+    [Range(40, 200, 5, Unit = "m")]
+    public int HomeUnloadMeters { get; set; } = (int)CareNumbers.HomeUnloadRadius;
+
+    [Comment("How far a runaway travels at least, if it can find safe ground."), Synced]
+    [Range(100, 600, 25, Unit = "m")]
+    public int RunawayMinMeters { get; set; } = (int)CareNumbers.RunAwayMinDistance;
+
+    [Comment("How far a runaway travels at most. A lower value uses the minimum distance."), Synced]
+    [Range(150, 1200, 25, Unit = "m")]
+    public int RunawayMaxMeters { get; set; } = (int)CareNumbers.RunAwayMaxDistance;
+
+    [Comment("How far from the map marker to look for a runaway."), Synced]
+    [Range(50, 250, 5, Unit = "m")]
+    public int SearchAreaMeters { get; set; } = (int)CareNumbers.RunAwayMapCircleRadius;
+
+    [Comment("Below this level, a need lowers stats and its icon appears while riding."), Synced]
+    [Range(25, 75, 5, Unit = "%")]
+    public int StatsFallBelow { get; set; } = (int)(CareNumbers.DegradeBelow * 100);
+
+    [Comment("Every active bar must be above this level to earn the bonus."), Synced]
+    [Range(75, 95, 5, Unit = "%")]
+    public int WellCaredAbove { get; set; } = (int)(CareNumbers.WellCaredAbove * 100);
+
+    [Comment("Below this level, the icon pulses and you get a warning if mounts can run away."), Synced]
+    [Range(5, 25, 5, Unit = "%")]
+    public int UrgentBelow { get; set; } = (int)(CareNumbers.PulseBelow * 100);
+
+    [Comment("At 2, galloping or flying hard uses up rest twice as fast."), Synced]
+    [Range(1, 5, 0.25)]
+    public double GallopRestMultiplier { get; set; } = CareNumbers.GallopRestMultiplier;
+
+    [Comment("How far rest can recover at an uncovered bed."), Synced]
+    [Range(0, 100, 5, Unit = "%")]
+    public int UnshelteredRestLimit { get; set; } = (int)(CareNumbers.RestUnshelteredCap * 100);
+
+    [Comment("How far rest can recover while a mount waits away from home."), Synced]
+    [Range(0, 100, 5, Unit = "%")]
+    public int StayRestLimit { get; set; } = (int)(CareNumbers.RestStayCap * 100);
+
+    [Comment("Minutes before a neglected mount leaves when you get the last warning."), Synced]
+    [Range(1, 5, 1, Unit = "min")]
+    public int FinalWarningMinutes { get; set; } = (int)(CareNumbers.RunAwayFinalWarningSeconds / 60);
+
+    [Comment("How long a mount told to stay waits before resting."), Synced]
+    [Range(5, 300, 5, Unit = "s")]
+    public int StayRestSeconds { get; set; } = (int)CareNumbers.StayRestAfterSeconds;
+
+    [Comment("Minutes after the order to stay before a resting mount lies down during the day."), Synced]
+    [Range(1, 30, 1, Unit = "min")]
+    public int StayLieMinutes { get; set; } = (int)(CareNumbers.StayLieAfterSeconds / 60);
+
+    [Comment("Off: mounts stand bare at home without their armor so they can lie down and sleep cleanly; their armor stays saved and comes back as soon as you call them. On: they keep their armor at home and nap standing up unless their armor is shallow enough to lie down in."), Synced]
+    public bool MountsWearTheirArmorAtHome { get; set; }
+
+    [Comment("Mounts with a place can be set to stroll around the yard by day and meet each other. Off: the switch is hidden and all mounts stay in their place."), Synced]
+    public bool MountsMayWanderAtHome { get; set; } = true;
+
+    [Comment("How far from its place a wandering mount may stroll around the yard by day."), Synced]
+    [Range(5, 40, 1, Unit = "m")]
+    public double HomeWanderMeters { get; set; } = CareNumbers.DefaultHomeWanderMeters;
 }
 
 public sealed class HealthSettings
@@ -190,7 +340,10 @@ public sealed class PlayerSettings
     [Comment("How much of a pegasus's speed and a dragon's weight you feel on your own screen. Full: the view widens as you get faster, leans into turns and moves with the wing beats, and the air rushes past you. Your view also shakes when a dragon strikes near you, trembles with her steps and is knocked aside when she hits you. Calm: only a little of that, for anyone who gets motion sick. Off: none of it."), Personal("only changes what you see")]
     public FlightFeel FlightFeel { get; set; } = FlightFeel.Full;
 
-    [Comment("While you tame a dragon in the air, the view changes for a moment now and then, as in a film. All: every time. Few: only at the beginning and at the end. None: you always look over the dragon from behind. With All and Few you also see the top of the last dive in a fight with her that way, for not quite three seconds. Nothing of hers hurts you meanwhile, and Jump or Dodge gives you your own view back at once."), Personal("only changes what you see")]
+    [Comment("On the ground, Full pulls the camera back as you speed up and lets you feel each stride and landing. Soft only widens the view a little and pulls back gently. Off keeps the view steady."), Personal("only changes what you see")]
+    public RideFeel RideFeel { get; set; } = RideFeel.Full;
+
+    [Comment("While you tame a dragon in the air, the view changes for a moment now and then, as in a film. All: every time. Few: only at the beginning and at the end. None: you always look over the dragon from behind. With All and Few, the last dive in a fight with her also plays as a film shot for a little over seven seconds: it starts while she is still on the ground, follows her up to the top of the dive, and ends six seconds before she strikes. Nothing hurts you meanwhile, and Jump or Dodge gives you your own view back at once."), Personal("only changes what you see")]
     public CinemaShots DragonCinemaShots { get; set; } = CinemaShots.All;
 
     [Comment("While a dragon fights within 40 meters of you, your camera stands a little farther back and higher, so that you see her wings. It comes back while you aim a bow or a staff, ride or are in a menu. Off: the game's own view all the time, also during her last dive."), Personal("only changes what you see")]
@@ -207,6 +360,9 @@ public sealed class PlayerSettings
 
     [Comment("The quick keys of every taming are done for you, on the back of a wild mount and on a wild dragon. For anyone who can't press keys quickly. You still see each sign and how the animal tries to throw you off, but nothing you press counts then, except the key to let go. Finding an animal, winning its trust and the fight with a dragon stay as they are."), Personal("only changes who answers the signs you see")]
     public bool TameWithoutQuickKeys { get; set; }
+
+    [Comment("Shows a small picture beside your mount's bars while riding when it needs food, water or rest."), Personal("only changes what you see")]
+    public bool ShowWhatMyMountNeeds { get; set; } = true;
 }
 
 /// <summary>The server's rules under the names the rest of the mod reads. Each read is the current value of the settings file, so a
@@ -250,6 +406,8 @@ internal sealed class HorseRules
     public bool PlainFlight { get => _values().Riding.FlightAnimation == FlightLooks.Simple; set => _values().Riding.FlightAnimation = value ? FlightLooks.Simple : FlightLooks.Blended; }
     public BarrelRoll BarrelRoll { get => _values().Riding.BarrelRoll; set => _values().Riding.BarrelRoll = value; }
     public bool CrashHarm { get => _values().Riding.CrashHarm; set => _values().Riding.CrashHarm = value; }
+    public bool AutoPathing { get => _values().Riding.AutoPathing; set => _values().Riding.AutoPathing = value; }
+    public int SlowedBySnowAndMud { get => _values().Riding.SlowedBySnowAndMud; set => _values().Riding.SlowedBySnowAndMud = value; }
     public double DamageFactor { get => _values().Fighting.HorseDamage; set => _values().Fighting.HorseDamage = value; }
     private DragonRules _dragons = new();
     public DragonRules Dragons => _values().Dragons is { } set && (set.WildDragons, set.DragonsHuntPlayers, set.DragonHealth, set.DragonDamage) != (_dragons.Amount, _dragons.Hunt, _dragons.Health, _dragons.Damage)
@@ -272,6 +430,32 @@ internal sealed class HorseRules
     public double CallCooldownSeconds { get => _values().Horn.WaitBetweenCalls; set => _values().Horn.WaitBetweenCalls = value; }
     public int SoundVolume { get => _values().Sound.HorseCallsAndHornVolume; set => _values().Sound.HorseCallsAndHornVolume = value; }
     public EffectsAmount EffectsAmount { get => _values().Effects.HorseEffects; set => _values().Effects.HorseEffects = value; }
+
+    internal CareSettings CareSection => _values().Care ??= new();
+    public bool MountsNeedCare { get => CareSection.MountsNeedCare; set => CareSection.MountsNeedCare = value; }
+    public bool MountsNeedFood { get => CareSection.MountsNeedFood; set => CareSection.MountsNeedFood = value; }
+    public bool MountsNeedWater { get => CareSection.MountsNeedWater; set => CareSection.MountsNeedWater = value; }
+    public bool MountsNeedRest { get => CareSection.MountsNeedRest; set => CareSection.MountsNeedRest = value; }
+    public int CareRatePercent { get => CareSection.HowFastTheyNeedIt; set => CareSection.HowFastTheyNeedIt = value; }
+    public int CareMaxDropPercent { get => CareSection.HowFarStatsCanFall; set => CareSection.HowFarStatsCanFall = value; }
+    public int CareWellCaredBonusPercent { get => CareSection.WellCaredForBonus; set => CareSection.WellCaredForBonus = value; }
+    public double CareFoodHours { get => CareSection.FoodLastsHours; set => CareSection.FoodLastsHours = value; }
+    public double CareWaterHours { get => CareSection.WaterLastsHours; set => CareSection.WaterLastsHours = value; }
+    public double CareRestHours { get => CareSection.RestLastsHours; set => CareSection.RestLastsHours = value; }
+    public double CareRestAtHomeMinutes { get => CareSection.RestAtHomeMinutes; set => CareSection.RestAtHomeMinutes = value; }
+    public int CareNoPlaceFloorPercent { get => CareSection.HomeWithoutPlaceFloor; set => CareSection.HomeWithoutPlaceFloor = value; }
+    public double CareTroughReachMeters { get => CareSection.TroughReachMeters; set => CareSection.TroughReachMeters = value; }
+    public bool MountsCanRunAway { get => CareSection.MountsCanRunAway; set => CareSection.MountsCanRunAway = value; }
+    public double CareRunAwayMinutes { get => CareSection.HowLongUntilItRunsAway; set => CareSection.HowLongUntilItRunsAway = value; }
+    public bool MountsGoHomeByThemselves { get => CareSection.MountsGoHomeByThemselves; set => CareSection.MountsGoHomeByThemselves = value; }
+    internal int ReturnDelaySeconds => Math.Clamp(CareSection.SecondsBeforeGoingHome, 10, 600);
+    public double CareLeaveHomeMeters { get => CareSection.HowFarYouCanLeaveIt; set => CareSection.HowFarYouCanLeaveIt = value; }
+    public bool MountsLiveAtTheirPlace { get => CareSection.MountsLiveAtTheirPlace; set => CareSection.MountsLiveAtTheirPlace = value; }
+    public int MountsAtHomeCap { get => CareSection.MountsAtHomeAroundOnePlace; set => CareSection.MountsAtHomeAroundOnePlace = value; }
+    public bool MountsWearArmorAtHome { get => CareSection.MountsWearTheirArmorAtHome; set => CareSection.MountsWearTheirArmorAtHome = value; }
+    public bool MountsMayWanderAtHome { get => CareSection.MountsMayWanderAtHome; set => CareSection.MountsMayWanderAtHome = value; }
+    public double HomeWanderMeters { get => CareSection.HomeWanderMeters; set => CareSection.HomeWanderMeters = value; }
+    internal CareRules Care => CareRules.From(this);
 }
 
 internal static class Settings
@@ -296,10 +480,11 @@ internal static class Settings
     internal static void Register()
     {
         var server = Config.Register<HorseSettings>(ConfigKind.Server);
-        Rules = new HorseRules(() => server.Value);
+        // Kiln changes both objects where they are, and wants to be asked for them on this thread. What draws reads them on others: it has them from here.
+        var live = server.Value;
+        Rules = new HorseRules(() => live);
         _keepsDragonSize = percent => server.Set($"{nameof(HorseSettings.Dragons)}.{nameof(DragonSettings.TamedDragonSize)}", percent);
         var player = Config.Register<PlayerSettings>(ConfigKind.Client);
-        // Kiln changes this object where it is, and wants to be asked for it on this thread. What draws reads it on others: it has it from here.
         var mine = player.Value;
         _player = () => mine;
     }

@@ -26,6 +26,7 @@ internal sealed class HorseHudPanel
     private HorseHudModel? _shown;
     private long _lookedAt;
     private float _lift, _lifted, _height;
+    private double _clock;
 
     /// <summary>Where it was drawn in this frame, for the panel that stands over it; null while it isn't there.</summary>
     internal UiRect? Stands { get; private set; }
@@ -63,6 +64,10 @@ internal sealed class HorseHudPanel
     /// <summary>The player sits on their own animal.</summary>
     internal bool Rides => _heard is { Said.Mode: HorseHudMode.Riding } heard && Environment.TickCount64 - heard.At < SilenceMs;
 
+    /// <summary>The animal this player sits on, as the server last said; null when not riding or stale.</summary>
+    internal Mount? RidingMount => _heard is { Said.Mode: HorseHudMode.Riding } heard && Environment.TickCount64 - heard.At < SilenceMs
+        ? Mounts.Of(heard.Said.Livery) : null;
+
     /// <summary>Another server, or none: what the last one said is not true here.</summary>
     internal void Forget() => _heard = new(HorseHudMessage.Nothing, 0);
 
@@ -78,7 +83,8 @@ internal sealed class HorseHudPanel
         var at = panel.Rect;
         var y = at.Y - Lift(ui, at);
         Stands = new(at.X, y, at.Width, at.Height);
-        painter.Draw(ui, _model, at.X, y, panel.Scale);
+        _clock += Math.Clamp(double.IsFinite(ui.DeltaSeconds) ? ui.DeltaSeconds : 0, 0, 0.25);
+        painter.Draw(ui, _model, at.X, y, panel.Scale, showNeeds: Settings.Player.ShowWhatMyMountNeeds, clock: _clock);
     }
 
     /// <summary>While the player writes in the chat, which opens in its corner, during a film shot, and while the game shows none of its own HUD. Under a menu Kiln

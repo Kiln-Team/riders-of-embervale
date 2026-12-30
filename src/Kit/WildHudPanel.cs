@@ -8,7 +8,9 @@ namespace WarHorse;
 
 /// <param name="says">To the server.</param>
 /// <param name="wants">To the server: whether the throws are to be answered for this player.</param>
-internal sealed class WildHudPanel(HorseHudPanel own, KeyLearner keys, Action<WildHudSeen> says, Action<WildHudTaste> wants)
+/// <param name="answers">Whether the throws are to be answered for this player; null: their setting.</param>
+/// <param name="clock">Milliseconds that go on; null: the computer's own.</param>
+internal sealed class WildHudPanel(HorseHudPanel own, KeyLearner keys, Action<WildHudSeen> says, Func<WildHudTaste, bool> wants, Func<bool>? answers = null, Func<long>? clock = null)
 {
     /// <summary>Where they come in, in units of a screen 1080 high: the bars from the left and over the lower edge, clear of the player's own horse;
     /// the arrows over the hotbar.</summary>
@@ -20,6 +22,8 @@ internal sealed class WildHudPanel(HorseHudPanel own, KeyLearner keys, Action<Wi
     private readonly WildHudModel _model = new();
     private readonly WildHudPainter _painter = new(k => Texts.Local(k));
     private readonly WildPen _pen = new();
+    private readonly Func<bool> _answers = answers ?? (static () => Settings.Player.TameWithoutQuickKeys);
+    private readonly Func<long> _clock = clock ?? (static () => Environment.TickCount64);
     private volatile Heard _heard = new(WildHudMessage.Nothing, 0);
     private HudPanel? _panel, _arrows;
     private WildHudModel? _sample;
@@ -72,37 +76,59 @@ internal sealed class WildHudPanel(HorseHudPanel own, KeyLearner keys, Action<Wi
     /// <summary>The server's word (main thread; <see cref="Draw"/> runs on the render thread).</summary>
     internal void Receive(WildHudMessage message)
     {
+        var now = _clock();
+        var same = RidesAt(now) && !message.IsAnother(_heard.Said);
+        // A new ride begins on the server with nobody answering for them, even when no step ran between two rides.
+        if (!message.Bucks || !same) _answered = false;
         // The next ride counts from 1 again.
-        if (message.Number == 0) (_drawn, _told) = (0, 0);
-        _heard = new(message, Environment.TickCount64);
+        if (message.Number == 0 || !same) (_drawn, _told) = (0, 0);
+        _heard = new(message, now);
+        Step();
     }
 
-    /// <summary>They sit on one that wants them off.</summary>
-    internal bool Rides => _heard is { Said.Bucks: true } heard && Environment.TickCount64 - heard.At < HorseHudPanel.SilenceMs;
+    private bool RidesAt(long now) => _heard is { Said.Bucks: true } heard && now - heard.At < HorseHudPanel.SilenceMs;
 
-    /// <summary>One step of the player's game.</summary>
+    /// <summary>They sit on one that wants them off.</summary>
+    internal bool Rides => RidesAt(_clock());
+
+    /// <summary>One step of the player's game, whether their keys are read in it or not.</summary>
+    internal void Step()
+    {
+        var rides = Rides;
+        var answered = rides && _answers();
+        // A ride begins with nobody answering for them, and that needs no word.
+        if (rides && answered != _answered)
+        {
+            if (wants(new WildHudTaste(answered))) _answered = answered;
+        }
+        else if (!rides) _answered = false;
+        if (_drawn is var drawn && drawn != 0 && drawn != _told && drawn == _heard.Said.Number) says(new WildHudSeen(_told = drawn));
+    }
+
+    /// <summary>One step of the player's game, with what they hold down.</summary>
     /// <param name="pressed">What they hold down.</param>
     internal void Step(PressedKey pressed)
     {
         _pressed.Step(pressed);
-        var answered = Rides && Settings.Player.TameWithoutQuickKeys;
-        // A ride begins with nobody answering for them, and that needs no word.
-        if (answered != _answered && Rides) wants(new WildHudTaste(answered));
-        _answered = answered;
-        if (_drawn is var drawn && drawn != 0 && drawn != _told && drawn == _heard.Said.Number) says(new WildHudSeen(_told = drawn));
+        Step();
     }
 
     /// <summary>Another server, or none: what the last one said is not true here.</summary>
-    internal void Forget() => _heard = new(WildHudMessage.Nothing, 0);
+    internal void Forget()
+    {
+        _heard = new(WildHudMessage.Nothing, 0);
+        (_drawn, _told, _answered) = (0, 0, false);
+        _pressed.Step(PressedKey.None);
+    }
 
     private void Draw(UiDraw ui)
     {
         if (_panel is not { } panel || _arrows is not { } arrows) return;
         var heard = _heard;
-        var on = Environment.TickCount64 - heard.At < HorseHudPanel.SilenceMs && !HorseHudPanel.StepsAside(Ui.Screens.Current);
+        var on = _clock() - heard.At < HorseHudPanel.SilenceMs && !HorseHudPanel.StepsAside(Ui.Screens.Current);
         var pressed = _pressed.Take();
         // The right key goes down by itself then, and one of their own is no wrong one.
-        if (Settings.Player.TameWithoutQuickKeys) pressed = WildHudModel.Answer(heard.Said);
+        if (_answers()) pressed = WildHudModel.Answer(heard.Said);
         _model.Step(on ? heard.Said : WildHudMessage.Nothing, ui.DeltaSeconds, pressed);
         // The switch for the player's own horse isn't for this one: without its bars nobody can tell a good horse from a poor one.
         (panel.Visible, arrows.Visible) = (_model.Showing, _model.Bucking);
@@ -141,7 +167,7 @@ internal sealed class WildHudPanel(HorseHudPanel own, KeyLearner keys, Action<Wi
     private float Lift(UiDraw ui, UiRect at, float more)
     {
         if (ui.Height != _height) (_height, _lift, _lifted, _lookedAt) = (ui.Height, 0, 0, 0);
-        var now = Environment.TickCount64;
+        var now = _clock();
         if (now - _lookedAt >= LookAroundMs)
         {
             _lookedAt = now;

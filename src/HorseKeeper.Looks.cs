@@ -24,18 +24,39 @@ internal sealed partial class HorseKeeper
         if (LookOfNew(coat, host.StableOf(owner).TheChosen) is { } look && host.SetLook(body, look)) _dressed.Add(body);
     }
 
+    /// <summary>Whether <paramref name="owner"/> is the only nearby player whose mount of <paramref name="coat"/> is being summoned at <paramref name="at"/>.</summary>
+    internal bool OnlyBodyOf(EntityId owner, string coat, WorldPosition at) =>
+        !Ready || WhoseComes(coat, at, spawningOnly: true) == owner;
+
     /// <summary>Kiln.Pets brings a horse back when its owner logs in, and gets a fallen one up where it lies. None when that can't be told.</summary>
-    private EntityId WhoseComes(string coat, WorldPosition at)
+    private EntityId WhoseComes(string coat, WorldPosition at, bool spawningOnly = false)
     {
         var whose = EntityId.None;
         foreach (var player in host.InGame)
         {
-            if (host.CharacterOf(player) is not { IsNone: false, IsAccountOnly: false } key || RecordOf(key) is not { HasHorse: true } record || record.Livery != coat) continue;
-            if (PetDesk.Get(new PetId(record.Pet)) is not { Body.IsNone: true } pet) continue;
-            var near = pet.Transition switch { PetTransition.Spawning => host.PositionOf(player), PetTransition.Reviving => pet.RecoveryAnchor, _ => null };
-            if (near is not { } there || there.DistanceTo(at) > MadeWithin) continue;
-            if (!whose.IsNone) return EntityId.None;
-            whose = player;
+            if (host.CharacterOf(player) is not { IsNone: false, IsAccountOnly: false } key) continue;
+            foreach (var pet in PetDesk.HorsesOf(key))
+            {
+                if (HorseKinds.LiveryOf(pet.Definition) != coat) continue;
+                // A falling mount or a canceled revive also spawns a kiln.pets body (a lying decor one), which must never be taken for another's mount.
+                if (pet.Transition == PetTransition.Downing)
+                {
+                    var lying = pet.RecoveryAnchor ?? (pet.Body.IsNone ? null : host.PositionOf(pet.Body.Id)) ?? host.PositionOf(player);
+                    if (lying is null || lying.Value.DistanceTo(at) <= MadeWithin) return EntityId.None;
+                    continue;
+                }
+                if (pet.Transition == PetTransition.None && pet.Life == PetLife.Downed && pet.Presence == PetPresence.RecoveryAnchor && pet.DownedBody.IsNone)
+                {
+                    if (pet.RecoveryAnchor is { } anchor && anchor.DistanceTo(at) <= MadeWithin) return EntityId.None;
+                    continue;
+                }
+                if (!pet.Body.IsNone) continue;
+                var near = pet.Transition switch { PetTransition.Spawning => host.PositionOf(player), PetTransition.Reviving => pet.RecoveryAnchor, _ => null };
+                if (near is not { } there || there.DistanceTo(at) > MadeWithin) continue;
+                if (!whose.IsNone) return EntityId.None;
+                if (spawningOnly && pet.Transition != PetTransition.Spawning) return EntityId.None;
+                whose = player;
+            }
         }
         return whose;
     }

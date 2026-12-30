@@ -20,37 +20,141 @@ internal sealed partial class HorseKeeper(IStableHost host, Logger log)
     internal const int LongestName = 24;
 
     private HashSet<CharacterKey> _busy = [];
+    /// <summary>Mounts whose home body is finishing a no-cut clip in view before <see cref="Summon"/> spawns the pet body.</summary>
+    private HashSet<(CharacterKey Owner, Guid MountId)> _waitingHomeVacate = [];
     private readonly Dictionary<CharacterKey, DateTime> _called = [];
+    private readonly Dictionary<CharacterKey, int> _callMarks = [];
+    private readonly Dictionary<CharacterKey, int> _pendingHome = [];
     /// <summary>Whose horse is just being brought without having been asked for.</summary>
     private HashSet<CharacterKey> _fetched = [];
     /// <summary>One that couldn't be brought is let alone for a while: each try is announced with embers.</summary>
     private readonly Dictionary<CharacterKey, DateTime> _notBefore = [];
     private static readonly TimeSpan LetAlone = TimeSpan.FromSeconds(5);
 
+    /// <summary>Despawns any home body immediately (e.g. login restore); returns its spot/yaw if the caller is nearby.</summary>
+    internal Func<CharacterKey, Guid, WorldPosition?, (WorldPosition At, double Yaw)?>? VacateHomeBody { get; set; }
+    /// <summary>Async vacate for player calls: may wait for a no-cut home clip to finish in view before vacating.</summary>
+    internal Func<CharacterKey, Guid, Func<WorldPosition?>, Task<(WorldPosition At, double Yaw)?>>? WaitVacateHomeBody { get; set; }
+
+    internal bool WaitingAtHome(EntityId player)
+    {
+        if (_waitingHomeVacate.Count == 0) return false;
+        var owner = host.CharacterOf(player);
+        return _waitingHomeVacate.Any(pair => pair.Owner == owner);
+    }
+
+    /// <summary>True while a request or Kiln pet transition is in flight for this player's mount.</summary>
+    internal bool IsBusy(EntityId player)
+    {
+        if (!Ready || host.CharacterOf(player) is not { IsNone: false, IsAccountOnly: false } owner) return false;
+        if (_busy.Contains(owner)) return true;
+        return Current(owner, host.RecordOf(owner)) is { Transition: not PetTransition.None };
+    }
+
+    /// <summary>True while this player's mount is out, on its way, or busy in a request or transition.</summary>
+    internal bool NeedsSendHome(EntityId player) =>
+        Ready && host.CharacterOf(player) is { IsNone: false, IsAccountOnly: false } owner && NeedsSendHome(owner);
+
+    private bool NeedsSendHome(CharacterKey owner)
+    {
+        if (_busy.Contains(owner)) return true;
+        var record = host.RecordOf(owner);
+        if (Current(owner, record) is not { } pet) return record.Comes;
+        if (pet.Transition != PetTransition.None) return true;
+        if (pet.Life == PetLife.Downed && !WasLost(pet, record)) return false;
+        return !pet.Body.IsNone || pet.WantsSummoned || record.Comes;
+    }
+
+    private void NoteCall(CharacterKey owner) => _callMarks[owner] = _callMarks.GetValueOrDefault(owner) + 1;
+
+    /// <summary>
+    /// Sends this player's mount home for another mount, waiting out any in-flight request or pet transition
+    /// and retrying transient busy replies. Stops at once if the other mount is no longer active or a newer mount call begins.
+    /// </summary>
+    internal Task<StableReply> SendHomeWhenFree(EntityId player, Func<bool>? stillWanted = null)
+    {
+        if (!Ready) return Task.FromResult(StableReply.No("horse/not-ready"));
+        var owner = host.CharacterOf(player);
+        if (owner.IsNone || owner.IsAccountOnly || host.PlayerOf(owner) != player) return Task.FromResult(StableReply.No("horse/not-ready"));
+        if (!NeedsSendHome(owner)) return Task.FromResult(StableReply.Done(""));
+        var busy = _busy;
+        var session = host.RefOf(player).Entity;
+        var mark = _callMarks.GetValueOrDefault(owner);
+        var token = _pendingHome.GetValueOrDefault(owner) + 1;
+        _pendingHome[owner] = token;
+        return Run();
+
+        async Task<StableReply> Run()
+        {
+            StableReply last = StableReply.Done("");
+            try
+            {
+                for (var steps = 0; ; steps++)
+                {
+                    if (busy != _busy || !Ready || host.PlayerOf(owner) != player || host.RefOf(player).Entity != session)
+                        return StableReply.No("horse/not-ready");
+                    if (_pendingHome.GetValueOrDefault(owner) != token || _callMarks.GetValueOrDefault(owner) != mark || stillWanted?.Invoke() == false)
+                        return StableReply.Done("");
+                    if (!NeedsSendHome(owner)) return StableReply.Done("");
+                    if (!IsBusy(player))
+                    {
+                        last = await SendHome(player);
+                        if (last.Ok || last.Key != "horse/busy") return last;
+                    }
+                    if (steps >= WaitsForItsTurn * 2) break;
+                    await host.NextStep();
+                }
+            }
+            catch (OperationCanceledException) { return StableReply.No("horse/not-ready"); }
+            return last.Key.Length > 0 ? last : StableReply.No("horse/busy");
+        }
+    }
+
     internal bool Ready => host.Ready && Capabilities.Is(Pets.RecordsCapability) && Capabilities.Is(Pets.SummonCapability);
 
     // ------------------------------------------------------------------------------------------------ what a player asks
 
-    internal Task<StableReply> Call(EntityId player) =>
+    private void AnnounceCall(CharacterKey key, EntityId player, EntityId body)
+    {
+        _called[key] = host.UtcNow;
+        NoteCall(key);
+        HorseEvents.RaiseCalled(new(body, player, body.IsNone ? EntityId.None : host.RiderOf(body)), log);
+    }
+
+    private bool Sits(EntityId player, EntityId except = default) =>
+        IsUpWithOne(player) || SitsElsewhere(player) || _bodies.Values.Any(h => h.Horse != except && host.RiderOf(h.Horse) == player);
+
+    private bool SitsOnAnother(EntityId player, CharacterKey owner) =>
+        IsUpWithOne(player) || SitsElsewhere(player) || _bodies.Values.Any(h => h.Owner != owner && host.RiderOf(h.Horse) == player);
+
+    internal Task<StableReply> Call(EntityId player)
+    {
         // Just landed they call it, and it is on its way already.
-        host.CharacterOf(player) is var caller && _fetched.Contains(caller)
-            ? Task.FromResult(StableReply.Done("horse/coming", NameOf(RecordOf(caller))).On(AnimalOf(caller))) : CallNow(player);
+        if (host.CharacterOf(player) is { IsNone: false } caller && _fetched.Contains(caller))
+            return Task.FromResult((SitsOnAnother(player, caller)
+                ? StableReply.No("horse/get-down-first")
+                : StableReply.Done("horse/coming", NameOf(RecordOf(caller)))).On(AnimalOf(caller)));
+        return CallNow(player);
+    }
 
     private Task<StableReply> CallNow(EntityId player) => Ask(player, async (key, who, record) =>
     {
         // Without a horse there is nothing that has to rest between two calls either.
         if (host.Rules.HorsesMustBeTamed && !HasHorse(key)) return Missing(key);
+        if (host.StableOf(key).TheChosen is { Care.HasRunAway: true } runaway)
+            return StableReply.No("care/is-ran-away", NameOf(runaway.Name)).On(Mounts.Of(runaway.Coat));
+        if (SitsOnAnother(player, key)) return StableReply.No("horse/get-down-first");
         if (CallReadyIn(key) is { TotalSeconds: > 0 } wait)
             return StableReply.No("horse/call-wait", (int)Math.Ceiling(wait.TotalSeconds));
-        _called[key] = host.UtcNow;
-        var pet = await Settle(key, who, record);
+        var pet = await SettleForCall(key, who, record);
         if (pet is null && HasHorse(key)) return Missing(key);
         var body = pet is null ? EntityId.None : pet.Body.Id;
-        HorseEvents.RaiseCalled(new(body, player, body.IsNone ? EntityId.None : host.RiderOf(body)), log);
+        if (Sits(player, body)) return StableReply.No("horse/get-down-first");
 
         var near = !body.IsNone && Distance(player, body) <= MountRange;
         // Fallen, it is not coming anyway: that answer is of more use than the one about the roof.
-        if (pet is not null && (pet.Life == PetLife.Downed || RestsInItsStall(pet, record))) return await CallFallen(player, who, record, pet);
+        if (pet is not null && (pet.Life == PetLife.Downed || RestsInItsStall(pet, record)))
+            return await CallFallen(key, player, who, record, pet);
         if (!near && !host.RoomFor(player, record.Livery)) return StableReply.No("horse/no-room");
         // Kiln.Pets would put it on the bottom of the lake.
         if (body.IsNone && !host.OnTheirFeet(player)) return StableReply.No("horse/no-room");
@@ -58,16 +162,33 @@ internal sealed partial class HorseKeeper(IStableHost host, Logger log)
         {
             (record.Share, record.HomeSince, record.FellAt, record.Comes) = (null, null, null, false);
             if (await Grant(who, record) is { } refused) return refused;
+            if (Sits(player)) return StableReply.No("horse/get-down-first");
+            if (!CanStand(player, record.Livery)) return StableReply.No("horse/no-room");
+            AnnounceCall(key, player, EntityId.None);
             var first = await Summon(who, record, null);
             return first.Ok ? StableReply.Done("horse/first") : first;
         }
-        if (body.IsNone) return await Summon(who, record, null);
+        if (body.IsNone)
+        {
+            AnnounceCall(key, player, EntityId.None);
+            return await Summon(who, record, null);
+        }
 
         var rider = host.RiderOf(body);
         if (rider == player) return StableReply.No("horse/riding");
         if (!rider.IsNone) return StableReply.No("horse/friend-rides", NameOf(record));
-        if (near) return host.Mount(player, body);
-        if (Distance(player, body) is not { } far || far > FarAway) return await Fetch(who, record, pet, called: true);
+        if (near)
+        {
+            AnnounceCall(key, player, body);
+            return host.Mount(player, body);
+        }
+        if (Distance(player, body) is not { } far || far > FarAway)
+        {
+            if (!MayCome(player, record.Livery, called: true)) return StableReply.No("horse/no-room");
+            AnnounceCall(key, player, body);
+            return await Fetch(who, record, pet, called: true);
+        }
+        AnnounceCall(key, player, body);
         return await Come(who, record, pet);
     });
 
@@ -78,6 +199,7 @@ internal sealed partial class HorseKeeper(IStableHost host, Logger log)
         {
             if (!record.Comes) return StableReply.No("horse/at-home", NameOf(record));
             record.Comes = false;
+            ApplyHomeNoPlace(host.StableOf(key).TheChosen);
             NoteChange(player);
             return StableReply.Done("horse/goes-home", NameOf(record));
         }
@@ -87,9 +209,12 @@ internal sealed partial class HorseKeeper(IStableHost host, Logger log)
             if (rider == player) return StableReply.No("horse/get-down-first");
             host.EndRide(pet.Body.Id, StableReply.No("ride/sent-home").On(Mounts.Of(record.Livery)));
         }
-        Wanted?.Invoke(pet.Body.Id);
+        if (!pet.Body.IsNone) Wanted?.Invoke(pet.Body.Id);
         var home = await PetDesk.Dismiss(who, pet.Id);
-        return home.Ok ? StableReply.Done("horse/goes-home", NameOf(record)) : Refused(home, record);
+        if (!home.Ok) return Refused(home, record);
+        record.Comes = false;
+        ApplyHomeNoPlace(host.StableOf(key).TheChosen);
+        return StableReply.Done("horse/goes-home", NameOf(record));
     });
 
     internal Task<StableReply> Follow(EntityId player) => Order(player, PetOrder.Follow, "horse/follows");
@@ -97,15 +222,21 @@ internal sealed partial class HorseKeeper(IStableHost host, Logger log)
 
     internal Task<StableReply> Revive(EntityId player) => Ask(player, async (key, who, record) =>
     {
+        if (Sits(player)) return StableReply.No("horse/get-down-first");
         if (await Settle(key, who, record) is not { } pet) return Missing(key);
-        if (RestsInItsStall(pet, record)) return await CallFallen(player, who, record, pet);
+        if (Sits(player)) return StableReply.No("horse/get-down-first");
+        if (RestsInItsStall(pet, record)) return await CallFallen(key, player, who, record, pet);
         if (pet.Life != PetLife.Downed) return StableReply.No("horse/on-its-feet", NameOf(record));
         if (pet.Presence != PetPresence.RecoveryAnchor)
         {
+            if (!CanStand(player, record.Livery)) return StableReply.No("horse/no-room");
+            NoteCall(key);
             // It rests at home: bring it to where its owner stands, still down, so that it can be helped up there.
             var laid = await PetDesk.Summon(who, pet.Id);
             if (!laid.Ok) return Refused(laid, record);
+            if (Sits(player)) return StableReply.No("horse/get-down-first");
         }
+        else NoteCall(key);
         var up = await PetDesk.Revive(who, pet.Id);
         return up.Ok ? StableReply.Done("horse/helped-up", NameOf(record)) : Refused(up, record, lies: true);
     });
@@ -128,6 +259,10 @@ internal sealed partial class HorseKeeper(IStableHost host, Logger log)
         var stays = pet.RequestedOrder == PetOrder.Stay && !host.WaitsOutside(pet.Id);
         var at = pet.Body.IsNone ? null : host.PositionOf(pet.Body.Id);
         if (await Replace(who, record, pet, look.Key, ShareOf(pet, record)) is { } refused) return refused;
+        var stable = host.StableOf(key);
+        stable.Agree(record, host.UtcNow);
+        if (stable.TheChosen is { } changed)
+            Places?.SyncMount(key, changed.Id, isDragon: false, changed.Name, changed.Coat, changed.Armor);
         if (at is null) return Dressed(StableReply.Done("horse/at-home"), record, look);
         var back = await Summon(who, record, at);
         if (back.Ok && stays) _ = await PetDesk.Order(who, new PetId(record.Pet), PetOrder.Stay);
@@ -144,6 +279,8 @@ internal sealed partial class HorseKeeper(IStableHost host, Logger log)
 
     private Task<StableReply> Order(EntityId player, PetOrder order, string done) => Ask(player, async (key, who, record) =>
     {
+        if (host.StableOf(key).TheChosen is { Care.HasRunAway: true } runaway)
+            return StableReply.No("care/is-ran-away", NameOf(runaway.Name));
         if (await Settle(key, who, record) is not { } pet) return Missing(key);
         if (pet.Life == PetLife.Downed) return StableReply.No("horse/fallen-first", NameOf(record));
         if (pet.Body.IsNone && !(record.Comes && order == PetOrder.Follow))
@@ -188,10 +325,10 @@ internal sealed partial class HorseKeeper(IStableHost host, Logger log)
         {
             if (MayCome(owner, horse.Livery))
             {
-                if (_notBefore.TryGetValue(horse.Owner, out var then) && host.UtcNow < then) return false;
+                if (_notBefore.TryGetValue(horse.Owner, out var then) && then > host.UtcNow && then - host.UtcNow <= LetAlone) return false;
                 var came = await FetchUnasked(owner);
                 if (came.Ok) _notBefore.Remove(horse.Owner);
-                else _notBefore[horse.Owner] = host.UtcNow + LetAlone;
+                else _notBefore[horse.Owner] = host.UtcNow <= DateTime.MaxValue - LetAlone ? host.UtcNow + LetAlone : DateTime.MaxValue;
                 return came.Ok;
             }
             // From a fight it has to be called off, wherever its owner is.
@@ -246,21 +383,93 @@ internal sealed partial class HorseKeeper(IStableHost host, Logger log)
 
     /// <summary>A fallen horse that has rested comes home healed in part: a new record in the place of the fallen one, which Kiln.Pets
     /// only lets stand up where it lies. One that rested in its stall has a new one already.</summary>
-    private async Task<StableReply> CallFallen(EntityId player, PlayerRef who, HorseRecord record, PetSnapshot pet)
+    private async Task<StableReply> CallFallen(CharacterKey key, EntityId player, PlayerRef who, HorseRecord record, PetSnapshot pet)
     {
         if (StillRests(record.FellAt, NameOf(record)) is { } rests) return rests;
-        if (!host.RoomFor(player, record.Livery) || !host.OnTheirFeet(player)) return StableReply.No("horse/no-room");
+        if (Sits(player)) return StableReply.No("horse/get-down-first");
+        if (!CanStand(player, record.Livery)) return StableReply.No("horse/no-room");
         var share = host.Rules.RestHealthPercent / 100;
         if (pet.Life != PetLife.Downed) (record.Share, record.HomeSince, record.FellAt) = (share, host.UtcNow, null);
         else if (await Replace(who, record, pet, HorseKinds.LiveryOf(pet.Definition)!, share) is { } refused) return refused;
+        if (Sits(player)) return StableReply.No("horse/get-down-first");
+        if (!CanStand(player, record.Livery)) return StableReply.No("horse/no-room");
+        AnnounceCall(key, player, EntityId.None);
         var back = await Summon(who, record, null);
         return back.Ok ? StableReply.Done("horse/rested", NameOf(record)) : back;
     }
 
+    // Kiln may take a step to grant the pet record. Until Summon asks for the bed,
+    // the home body must be allowed to finish its turn even though the keeper is busy.
+    private async Task<PetSnapshot?> SettleForCall(CharacterKey key, PlayerRef who, HorseRecord record)
+    {
+        if (WaitVacateHomeBody is null || !host.Rules.MountsLiveAtTheirPlace || host.StableOf(key).TheChosen is not { } chosen)
+            return await Settle(key, who, record);
+        var waiting = _waitingHomeVacate;
+        var token = (key, chosen.Id);
+        waiting.Add(token);
+        try { return await Settle(key, who, record); }
+        finally { waiting.Remove(token); }
+    }
+
     private async Task<StableReply> Summon(PlayerRef who, HorseRecord record, WorldPosition? at)
     {
-        await host.ExpectBody(who.Entity.Id, record.Livery, at);
-        return await ComeOut(who, record);
+        var fresh = at is null;
+        if (fresh && Sits(who.Entity.Id)) return StableReply.No("horse/get-down-first");
+        if (fresh && !CanStand(who.Entity.Id, record.Livery)) return StableReply.No("horse/no-room");
+        double? yaw = null;
+        if (at is null)
+        {
+            var key = host.CharacterOf(who.Entity.Id);
+            var chosen = !key.IsNone ? host.StableOf(key).TheChosen : null;
+            if (chosen is not null)
+            {
+                if (WaitVacateHomeBody is { } waitVacate)
+                {
+                    var task = waitVacate(key, chosen.Id, () => host.PositionOf(who.Entity.Id));
+                    (WorldPosition At, double Yaw)? nearHome;
+                    if (task.IsCompleted)
+                    {
+                        nearHome = await task;
+                    }
+                    else
+                    {
+                        var waiting = _waitingHomeVacate;
+                        var token = (key, chosen.Id);
+                        var petId = record.Pet;
+                        waiting.Add(token);
+                        try
+                        {
+                            // Show "On its way" immediately in the horn window, before the turn finishes.
+                            NoteChange(who.Entity.Id);
+                            nearHome = await task;
+                        }
+                        catch (OperationCanceledException) when (task.IsCanceled) { return StableReply.No("horse/not-ready"); }
+                        finally { waiting.Remove(token); }
+                        // A no-cut home clip may take a few seconds to finish: verify the caller and mount are still ready.
+                        if (waiting != _waitingHomeVacate || !Ready || host.PlayerOf(key) != who.Entity.Id ||
+                            host.RefOf(who.Entity.Id).Entity != who.Entity) return StableReply.No("horse/not-ready");
+                        if (host.StableOf(key).TheChosen != chosen || chosen.Id != token.Id || record.Pet != petId)
+                            return StableReply.No("stable/not-here");
+                        if (host.PositionOf(who.Entity.Id) is null) return StableReply.No("horse/not-ready");
+                        if (Sits(who.Entity.Id))
+                            return StableReply.No("horse/get-down-first");
+                        if (host.StableOf(key).TheChosen is { Care.HasRunAway: true } runaway)
+                            return StableReply.No("care/is-ran-away", NameOf(runaway.Name));
+                        if (!CanStand(who.Entity.Id, record.Livery))
+                            return StableReply.No("horse/no-room");
+                        if (PetDesk.Get(new PetId(record.Pet)) is not { Life: PetLife.Ready, Body.IsNone: true })
+                            return StableReply.No("horse/busy");
+                    }
+                    if (nearHome is { } spot) (at, yaw) = (spot.At, spot.Yaw);
+                }
+                else if (VacateHomeBody is { } vacate && vacate(key, chosen.Id, host.PositionOf(who.Entity.Id)) is { } nearHome)
+                {
+                    (at, yaw) = (nearHome.At, nearHome.Yaw);
+                }
+            }
+        }
+        await host.ExpectBody(who.Entity.Id, record.Livery, at, yaw);
+        return await ComeOut(who, record, fresh ? () => Sits(who.Entity.Id) ? StableReply.No("horse/get-down-first") : CanStand(who.Entity.Id, record.Livery) ? null : StableReply.No("horse/no-room") : null);
     }
 
     /// <summary>So often Kiln is asked for a place beside the owner before the player reads that there is no room, each time in another step.
@@ -268,17 +477,21 @@ internal sealed partial class HorseKeeper(IStableHost host, Logger log)
     /// place to gallop from may just have used them.</summary>
     internal const int GroundTries = 6;
 
-    private async Task<StableReply> ComeOut(PlayerRef who, HorseRecord record)
+    private async Task<StableReply> ComeOut(PlayerRef who, HorseRecord record, Func<StableReply?>? guard = null)
     {
         PetResult came;
         try
         {
+            if (guard?.Invoke() is { } stop) return stop;
             came = await PetDesk.Summon(who, new PetId(record.Pet));
             for (var tries = 1; tries < GroundTries && came.Refusal == PetRefusal.NoSafeGround; tries++)
             {
                 await host.NextStep();
+                if (guard?.Invoke() is { } stopRetry) return stopRetry;
                 came = await PetDesk.Summon(who, new PetId(record.Pet));
             }
+            if (came is { Ok: true, Pet: { Life: PetLife.Ready, Body.IsNone: false } pet } && HorseKinds.LiveryOf(pet.Definition) is { } livery)
+                host.BodyArrived(who.Entity.Id, pet.Body.Id, livery);
         }
         finally { host.ForgetExpected(who.Entity.Id); }
         return came.Ok ? StableReply.Done("horse/coming", NameOf(record)) : Refused(came, record);
@@ -304,6 +517,7 @@ internal sealed partial class HorseKeeper(IStableHost host, Logger log)
     private async Task<StableReply> Fetch(PlayerRef who, HorseRecord record, PetSnapshot pet, bool called)
     {
         var player = who.Entity.Id;
+        if (Sits(player, pet.Body.Id)) return StableReply.No("horse/get-down-first");
         // Asked before it goes: it is better off where it stands than at home.
         if (!MayCome(player, record.Livery, called)) return StableReply.No("horse/no-room");
         var gallops = await host.ExpectBody(player, record.Livery, null);
@@ -312,12 +526,15 @@ internal sealed partial class HorseKeeper(IStableHost host, Logger log)
         var answer = now is null ? StableReply.No("horse/try-again")
             : now.Life == PetLife.Downed ? DownOrLost(record)
             : Ridden(player, now, record);
+        if (answer is null && Sits(player, now!.Body.Id)) answer = StableReply.No("horse/get-down-first");
+        if (!called && answer is null && host.Rules.MountsGoHomeByThemselves && Defending?.Invoke(pet.Id) == true)
+            answer = StableReply.Done("");
         // Its owner can have taken off, gone in or dived.
         if (answer is null && !MayCome(player, record.Livery, called)) answer = StableReply.No("horse/no-room");
         // No open ground around its owner, or it is near by now and nobody called it: if it can, it walks.
         if (answer is null && !(gallops && called) && !now!.Body.IsNone && !HasToBeFetched(player, now.Body.Id)) answer = await Come(who, record, now);
         answer ??= await PutAway(who, record, now!);
-        if (answer is null) return await ComeOut(who, record);
+        if (answer is null) return await ComeOut(who, record, () => Sits(player) ? StableReply.No("horse/get-down-first") : MayCome(player, record.Livery, called) ? null : StableReply.No("horse/no-room"));
         host.ForgetExpected(player);
         return answer.Value;
     }
@@ -344,12 +561,14 @@ internal sealed partial class HorseKeeper(IStableHost host, Logger log)
     /// <summary>The one they call can stand where this player is.</summary>
     internal bool MayCome(EntityId player) => MayCome(player, RecordOf(host.CharacterOf(player)).Livery);
 
+    private bool CanStand(EntityId player, string coat) => host.RoomFor(player, coat) && host.OnTheirFeet(player);
+
     /// <summary>A horse can stand where this player is.</summary>
     /// <param name="player">Its owner.</param>
     /// <param name="coat">Of which animal it is one.</param>
     /// <param name="called">They want it now: then a jump is no reason to say no.</param>
     internal bool MayCome(EntityId player, string coat, bool called = false) =>
-        host.RoomFor(player, coat) && host.OnTheirFeet(player) && (called ? host.AirOf(player) != OwnerAir.Flies : host.AirOf(player) == OwnerAir.No);
+        !Sits(player) && CanStand(player, coat) && (called ? host.AirOf(player) != OwnerAir.Flies : host.AirOf(player) == OwnerAir.No);
 
     /// <summary>
     /// No word reaches it there. Kiln hands a body over only while the game works it, and the game puts one to sleep that no player is near: after
@@ -367,12 +586,35 @@ internal sealed partial class HorseKeeper(IStableHost host, Logger log)
         if (!Ready) return LeftBehind.No;
         var key = host.CharacterOf(player);
         if (key.IsNone || key.IsAccountOnly || RecordOf(key) is not { } record || !record.HasHorse && !record.Comes) return LeftBehind.No;
-        if (host.StableOf(key).TheChosen is { IsAway: true }) return LeftBehind.No;
+        if (host.StableOf(key).TheChosen is { IsAway: true } or { Care.HasRunAway: true }) return LeftBehind.No;
         if (Current(key, record) is not { } pet) return record.Comes ? LeftBehind.Away : LeftBehind.No;
-        if (pet.Transition != PetTransition.None) return LeftBehind.No;
+        if (pet.Transition != PetTransition.None || host.Rules.MountsGoHomeByThemselves && Defending?.Invoke(pet.Id) == true) return LeftBehind.No;
         if (pet.Body.IsNone) return record.Comes ? LeftBehind.Away : LeftBehind.No;
         // Told to stay it stays, and one that waits outside is called by the shelter.
         return pet.RequestedOrder != PetOrder.Stay && RiderOf(pet).IsNone && IsOutOfReach(player, pet.Body.Id) ? LeftBehind.Out : LeftBehind.No;
+    }
+
+    /// <summary>After logout the player lookup is already gone. Use the character and mount that were waiting.</summary>
+    internal void LeftWaiting(CharacterKey owner, Guid mount)
+    {
+        if (!Ready || mount == Guid.Empty || host.StableOf(owner).TheChosen is not { } horse || horse.Id != mount) return;
+        var record = host.RecordOf(owner);
+        if (!record.Comes) return;
+        record.Comes = false;
+        ApplyHomeNoPlace(horse);
+    }
+
+    /// <summary>A follower has been waiting outside the world for a minute with nowhere to land.</summary>
+    internal bool EndWait(EntityId player)
+    {
+        var owner = host.CharacterOf(player);
+        if (_busy.Contains(owner) || IsUpWithOne(player) || LeftBehindBy(player) != LeftBehind.Away) return false;
+        var record = RecordOf(owner);
+        record.Comes = false;
+        ApplyHomeNoPlace(host.StableOf(owner).TheChosen);
+        NoteChange(player);
+        host.Tell(player, StableReply.Done("care/went-home", NameOf(record)).On(Mounts.Of(record.Livery)));
+        return true;
     }
 
     /// <summary>It was left behind and comes after its owner, who didn't ask.</summary>
@@ -460,7 +702,7 @@ internal sealed partial class HorseKeeper(IStableHost host, Logger log)
         }
         var livery = HorseKinds.LiveryOf(kept.Definition)!;
         // Kiln has it down, but it was only lost: it didn't fall, and nobody has to help it up.
-        var anew = kept.Life == PetLife.Downed ? record.Comes
+        var anew = kept.Life == PetLife.Downed ? WasLost(kept, record)
             : kept.Life == PetLife.Ready && kept.Body.IsNone && HorseKinds.DefinitionOf(livery) != kept.Definition;
         if (anew && await Replace(who, record, kept, livery, ShareOf(kept, record)) is null)
             return PetDesk.Get(new PetId(record.Pet));
@@ -484,11 +726,11 @@ internal sealed partial class HorseKeeper(IStableHost host, Logger log)
     /// <summary>Runs one request of a player at a time, and turns everything that can go wrong into a line, in the words of the animal it is about.</summary>
     /// <param name="subject">That animal's coat, where it isn't the one whose turn it is. Asked before the request runs: it may be gone after.</param>
     /// <param name="takes">It is about the one they have just won.</param>
-    private async Task<StableReply> Ask(EntityId player, Func<CharacterKey, PlayerRef, HorseRecord, Task<StableReply>> request, Func<CharacterKey, string?>? subject = null, bool takes = false)
+    private async Task<StableReply> Ask(EntityId player, Func<CharacterKey, PlayerRef, HorseRecord, Task<StableReply>> request, Func<CharacterKey, string?>? subject = null, bool takes = false, CharacterKey expected = default)
     {
         if (!Ready) return StableReply.No("horse/not-ready");
         var key = host.CharacterOf(player);
-        if (key.IsNone || key.IsAccountOnly) return StableReply.No("horse/not-ready");
+        if (key.IsNone || key.IsAccountOnly || !expected.IsNone && key != expected) return StableReply.No("horse/not-ready");
         if (!takes && IsUpWithOne(player)) return StableReply.No("horse/get-down-first").On(AnimalOf(key));
         // This world's: a request that began in the last one still ends, and must not open the door for a second one here.
         var busy = _busy;

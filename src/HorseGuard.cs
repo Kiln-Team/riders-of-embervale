@@ -371,6 +371,7 @@ internal sealed class HorseGuard(IHorseGuardHost host, IBlowHost blows, Logger l
         var gait = swims ? HorseGait.Swimming : charge.Jump.Airborne ? HorseGait.Airborne : movedGait;
         var speed = charge.Gait.Speed ?? 0;
         var step = new RideStep(seconds, at.Position, at.YawDegrees, speed, gait, Dodge: false, Back: false);
+        charge.Blows.Strength = charge.Body.Numbers.Strength;
         charge.Blows.PreferredPrey = charge.Foe;
 
         var mount = charge.Body.Mount;

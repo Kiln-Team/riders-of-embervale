@@ -194,15 +194,19 @@ public sealed class RiderRoomTests(ITestOutputHelper said)
         var (gaits, ways) = (0, Animals.Select(Rider).SelectMany(rider => rider.Names.Select(rider.Full)).ToArray());
         foreach (var state in RiderRoom.States.Where(state => state.Mixed))
         {
-            var blend = RiderRoom.Pose(state).Blend!;
-            int[] row = [.. blend.Clips.Keys.Concat(blend.Nested.Keys).Select(int.Parse).Order()];
-            Assert.Equal((Goes.Gait, null), (blend.Input, blend.Circular));
-            foreach (var seat in state.Seats)
-                foreach (var before in ways.Where(full => full.StartsWith(seat.Full.Split('/')[0], StringComparison.Ordinal)))
-                {
-                    Assert.Contains(RiderRoom.Says(seat.Full, RiderRoom.Says(before, default)).Gait, row.Select(at => (short)at));
-                    gaits++;
-                }
+            var pose = RiderRoom.Pose(state).Blend!;
+            IEnumerable<PlayerAnimBlend> rows = pose.Input == Goes.Seat ? pose.Nested.Values : [pose];
+            foreach (var blend in rows)
+            {
+                int[] row = [.. blend.Clips.Keys.Concat(blend.Nested.Keys).Select(int.Parse).Order()];
+                Assert.Equal((Goes.Gait, null), (blend.Input, blend.Circular));
+                foreach (var seat in state.Seats)
+                    foreach (var before in ways.Where(full => full.StartsWith(seat.Full.Split('/')[0], StringComparison.Ordinal)))
+                    {
+                        Assert.Contains(RiderRoom.Says(seat.Full, RiderRoom.Says(before, default)).Gait, row.Select(at => (short)at));
+                        gaits++;
+                    }
+            }
         }
         Assert.InRange(gaits, 1000, int.MaxValue);
     }

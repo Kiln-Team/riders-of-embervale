@@ -30,14 +30,15 @@ internal static class Mounts
         }
     }
 
-    /// <summary>Whether that is the foot solver of one of them (<see cref="Footing.Solver"/>). The game's own creatures have others. It is asked for each creature in each picture.</summary>
-    internal static bool HasSolver(uint number)
+    /// <summary>Which animal has this foot solver, even before its model arrives. The game's own creatures have others.</summary>
+    internal static Mount? OfSolver(uint number)
     {
-        if (number == 0) return false;
+        if (number == 0) return null;
         foreach (var mount in s_book.All)
-            if (mount.Footing.Solver == number) return true;
-        return false;
+            if (mount.Footing.MatchesSolver(number)) return mount;
+        return null;
     }
+    internal static bool HasSolver(uint number) => OfSolver(number) is not null;
     /// <summary>Why an animal isn't there. In a finished mod there is nothing here, and a test sees to that. A game that finds something goes on without that animal.</summary>
     internal static IReadOnlyList<string> Faults => s_book.Faults;
 

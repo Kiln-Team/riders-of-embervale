@@ -134,6 +134,128 @@ public sealed class SaddleCombatTests
         Assert.Equal(20, Assert.Single(_world.Forwarded).Amount);
     }
 
+    [Theory]
+    [InlineData(10, 1.0, 20, 20, 10)]
+    [InlineData(10, 1.0, 15, 20, 10)]
+    [InlineData(10, 1.0, 6, 20, 10)]
+    [InlineData(10, 1.0, 20, 8, 0)]
+    [InlineData(10, 1.38, 20, 20, 6)]
+    [InlineData(10, 1.38, 6, 20, 6)]
+    public void OneBlowOnANearlyFallenHorseLeavesTheSameExcessInEitherOrder(int health, double toughness, int horseHit, int riderHit, int expectedRider)
+    {
+        int Run(bool horseFirst)
+        {
+            var world = new FakeWorld();
+            world.SetHealth(Horse, health);
+            world.Enemies.Add(Enemy);
+            world.Seats[Session] = Snapshot();
+            var engine = new SaddleCombatEngine(world);
+            engine.Track(Snapshot(), () => true, () => toughness);
+
+            var horse = new SaddleHurtContext { Target = Horse, Attacker = Enemy, Amount = horseHit, Blow = 7 };
+            var rider = new SaddleHurtContext { Target = Rider, Attacker = Enemy, Amount = riderHit, Blow = 7 };
+            if (horseFirst)
+            {
+                engine.ProcessHurt(ref horse);
+                engine.ProcessHurt(ref rider);
+            }
+            else
+            {
+                engine.ProcessHurt(ref rider);
+                engine.ProcessHurt(ref horse);
+            }
+            return rider.Canceled ? 0 : rider.Amount;
+        }
+
+        Assert.Equal(expectedRider, Run(horseFirst: false));
+        Assert.Equal(expectedRider, Run(horseFirst: true));
+    }
+
+    [Fact]
+    public void AHorseThatFellToABlowStillCountsForItsRidersPartOfThatBlow()
+    {
+        _world.SetHealth(Horse, 10);
+        Ride();
+        var horse = Hit(new() { Target = Horse, Attacker = Enemy, Amount = 15, Blow = 7 });
+        Assert.Equal((15, false), (horse.Amount, horse.Canceled));
+
+        // By the next step the horse is down; only the excess past its 10 health reaches the rider.
+        _engine.Tick();
+        _world.SetHealth(Horse, 0);
+        var rider = Hit(new() { Target = Rider, Attacker = Enemy, Amount = 20, Blow = 7 });
+        Assert.Equal((10, false), (rider.Amount, rider.Canceled));
+        Assert.Empty(_world.Forwarded);
+    }
+
+    [Fact]
+    public void AnInvulnerableHorseHitFirstDoesNotShieldItsRider()
+    {
+        _world.SetHealth(Horse, 100, invulnerable: true);
+        Ride();
+        Hit(new() { Target = Horse, Attacker = Enemy, Amount = 20, Blow = 7 });
+        var rider = Hit(new() { Target = Rider, Attacker = Enemy, Amount = 20, Blow = 7 });
+        Assert.Equal((20, false), (rider.Amount, rider.Canceled));
+        Assert.Empty(_world.Forwarded);
+    }
+
+    [Theory]
+    [InlineData(1.38, 13)]
+    [InlineData(2.0, 13)]
+    [InlineData(3.0, 13)]
+    [InlineData(0.7, 13)]
+    public void OneBiteIsOneHitForAnyToughness(double toughness, int amount)
+    {
+        Seat(RideStatus.Active);
+        _engine.Track(Snapshot(), () => true, () => toughness);
+        for (var step = 0; step < 5; step++)
+        {
+            Assert.True(Hit(new() { Target = Rider, Attacker = Enemy, Amount = amount, Blow = 7 }).Canceled);
+            _engine.Tick();
+        }
+        Assert.Equal(amount, Assert.Single(_world.Forwarded).Amount);
+    }
+
+    [Fact]
+    public void AGuardedBlowOnlyAsksCoverOnce()
+    {
+        Seat(RideStatus.Active);
+        var asks = 0;
+        var share = 0.25;
+        _engine.Track(Snapshot(), () => true, () => 1.38, _ => { asks++; return share; });
+
+        // Repeated rider bite over five steps and the same blow on the horse ask cover once.
+        for (var step = 0; step < 5; step++)
+        {
+            Assert.True(Hit(new() { Target = Rider, Attacker = Enemy, Amount = 52, Blow = 7 }).Canceled);
+            _engine.Tick();
+        }
+        Assert.True(Hit(new() { Target = Horse, Attacker = Enemy, Amount = 36, Blow = 7 }).Canceled);
+        Assert.Equal(1, asks);
+        Assert.Equal(13, Assert.Single(_world.Forwarded).Amount);
+
+        // One swing hitting horse first then rider asks cover once.
+        var horse = Hit(new() { Target = Horse, Attacker = Enemy, Amount = 20, Blow = 8 });
+        Assert.Equal((5, false), (horse.Amount, horse.Canceled));
+        Assert.True(Hit(new() { Target = Rider, Attacker = Enemy, Amount = 20, Blow = 8 }).Canceled);
+        Assert.Equal(2, asks);
+
+        // A guarded blow reduced to zero does not ask cover again on its repeats.
+        for (var step = 0; step < 5; step++)
+        {
+            Assert.True(Hit(new() { Target = Rider, Attacker = Enemy, Amount = 1, Blow = 9 }).Canceled);
+            _engine.Tick();
+        }
+        Assert.Equal(3, asks);
+
+        // Dropping guard mid-bite does not charge again or let the repeat through.
+        Assert.True(Hit(new() { Target = Rider, Attacker = Enemy, Amount = 20, Blow = 10 }).Canceled);
+        share = 1;
+        _engine.Tick();
+        Assert.True(Hit(new() { Target = Rider, Attacker = Enemy, Amount = 20, Blow = 10 }).Canceled);
+        Assert.Equal(4, asks);
+        Assert.Equal([13, 5], _world.Forwarded.Select(f => f.Amount));
+    }
+
     [Fact]
     public void ATougherHorseTakesMoreForItsRider()
     {

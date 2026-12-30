@@ -49,11 +49,13 @@ internal sealed record OwnDragonView : INetMessage<OwnDragonView>
     public bool Learns { get; init; }
     /// <summary>Which fight moves are possible where she is right now.</summary>
     public OwnMoves Moves { get; init; }
+    /// <summary>Low-need warning bitmask while riding (<see cref="HorseHudMessage.NeedFlags"/>).</summary>
+    public byte NeedFlags { get; init; }
 
     internal bool Shows => Phase is OwnDragonShows.Flies or OwnDragonShows.Stands;
 
-    public void Encode(NetWriter w) => w.Byte((byte)Phase).Byte(Stamina).Bool(Spent).Bool(Burns).Bool(Charges).Byte((byte)Mark).Byte((byte)Landing).Bool(Learns).Byte((byte)Moves);
-    public static OwnDragonView Decode(ref NetReader r) => new() { Phase = (OwnDragonShows)r.Byte(), Stamina = r.Byte(), Spent = r.Bool(), Burns = r.Bool(), Charges = r.Bool(), Mark = (OwnMark)r.Byte(), Landing = (OwnLanding)r.Byte(), Learns = r.Bool(), Moves = (OwnMoves)r.Byte() };
+    public void Encode(NetWriter w) => w.Byte((byte)Phase).Byte(Stamina).Bool(Spent).Bool(Burns).Bool(Charges).Byte((byte)Mark).Byte((byte)Landing).Bool(Learns).Byte((byte)Moves).Byte(NeedFlags);
+    public static OwnDragonView Decode(ref NetReader r) => new() { Phase = (OwnDragonShows)r.Byte(), Stamina = r.Byte(), Spent = r.Bool(), Burns = r.Bool(), Charges = r.Bool(), Mark = (OwnMark)r.Byte(), Landing = (OwnLanding)r.Byte(), Learns = r.Bool(), Moves = (OwnMoves)r.Byte(), NeedFlags = r.Remaining > 0 ? r.Byte() : (byte)0 };
 }
 
 internal enum OwnWord : byte

@@ -58,10 +58,18 @@ internal sealed class HorseWind(Gaits gaits)
     /// <summary>It strains now, and not for much longer.</summary>
     internal bool Laboured { get; private set; }
 
-    /// <summary>One step under a rider at <paramref name="pace"/> metres per second.</summary>
-    internal void Carry(double seconds, double pace, WindRules rules)
+    /// <summary>Current effort for rest needs, independent of the stamina limit or a past gallop.</summary>
+    internal bool Straining { get; private set; }
+
+    /// <summary>One step under a rider at <paramref name="pace"/> metres per second. <paramref name="uphillStrain"/>: extra breath drain share when sprinting uphill (0 on flat/downhill).</summary>
+    internal void Carry(double seconds, double pace, WindRules rules, double uphillStrain = 0)
     {
         _band = gaits.Band(Math.Abs(pace), _band);
+        if (uphillStrain > 0 && gaits.InsteadOf(HorseGait.Gallop) == HorseGait.Gallop)
+        {
+            Step(seconds, WindEffort.Strains, rules with { Lasts = rules.Lasts / (1 + uphillStrain) });
+            return;
+        }
         Step(seconds, gaits.GaitOf(_band) switch
         {
             HorseGait.Gallop => WindEffort.Strains,
@@ -79,6 +87,7 @@ internal sealed class HorseWind(Gaits gaits)
     {
         _worked = true;
         if (!double.IsFinite(seconds) || seconds <= 0) return;
+        Straining = effort == WindEffort.Strains;
         if (!rules.Limits)
         {
             (Share, Spent, Laboured, _waits) = (1, false, false, 0);
@@ -120,6 +129,7 @@ internal sealed class HorseWind(Gaits gaits)
     {
         _worked = true;
         if (!double.IsFinite(seconds) || seconds <= 0) return;
+        Straining = effort.Works && effort.Strains > 0;
         if (!rules.Limits)
         {
             (Share, Spent, Laboured, _waits) = (1, false, false, 0);
@@ -152,12 +162,12 @@ internal sealed class HorseWind(Gaits gaits)
 /// (<see cref="HorseRecord.Comes"/>), and it rests on its way.</summary>
 internal sealed class HorseWinds(Func<HorseRules> rules)
 {
-    private readonly Dictionary<EntityId, (HorseWind Wind, HorseNumbers Own)> _winds = [];
-    private readonly Dictionary<(CharacterKey Owner, Guid Horse), (HorseWind Wind, HorseNumbers Own)> _onTheirWay = [];
+    private readonly Dictionary<EntityId, (HorseWind Wind, Func<HorseNumbers> Own)> _winds = [];
+    private readonly Dictionary<(CharacterKey Owner, Guid Horse), (HorseWind Wind, Func<HorseNumbers> Own)> _onTheirWay = [];
 
     internal int Count => _winds.Count;
 
-    internal void Add(HorseBody body) => _winds[body.Horse] = (_onTheirWay.Remove((body.Owner, body.Id), out var kept) ? kept.Wind : new HorseWind(body.Mount.Gaits), body.Numbers);
+    internal void Add(HorseBody body) => _winds[body.Horse] = (_onTheirWay.Remove((body.Owner, body.Id), out var kept) ? kept.Wind : new HorseWind(body.Mount.Gaits), () => body.Numbers);
 
     /// <param name="comes">It is back in a moment, in another body.</param>
     internal void Remove(HorseBody body, bool comes = false)
@@ -176,10 +186,10 @@ internal sealed class HorseWinds(Func<HorseRules> rules)
     {
         if (_winds.Count == 0 && _onTheirWay.Count == 0) return;
         var now = rules();
-        foreach (var (wind, own) in _winds.Values) wind.EndStep(seconds, WindRules.Of(now, own));
+        foreach (var (wind, own) in _winds.Values) wind.EndStep(seconds, WindRules.Of(now, own()));
         foreach (var (horse, (wind, own)) in _onTheirWay)
         {
-            wind.EndStep(seconds, WindRules.Of(now, own));
+            wind.EndStep(seconds, WindRules.Of(now, own()));
             // Rested, it is like any other that comes from home.
             if (wind.Share >= 1) _onTheirWay.Remove(horse);
         }

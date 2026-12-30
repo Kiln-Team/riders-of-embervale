@@ -109,7 +109,13 @@ internal sealed class FakeEarth : IHuntGroundWorld, IHuntPlace
             }
         changed(true);
     }
-    void IHuntGroundWorld.Breaks(Vector3 at, float radius, double after, bool burnt, bool wildOnly) => Broke.Add((at, radius, burnt));
+    internal Action<Vector3, float, double, bool>? OnBreaks { get; set; }
+    internal Action<double>? OnStep { get; set; }
+    void IHuntGroundWorld.Breaks(Vector3 at, float radius, double after, bool burnt, bool wildOnly)
+    {
+        Broke.Add((at, radius, burnt));
+        OnBreaks?.Invoke(at, radius, after, burnt);
+    }
     void IHuntGroundWorld.Shows(in HuntGroundMoment moment) => Shown.Add(moment);
     internal List<(EntityId Who, Vector3 To)> Lifted { get; } = [];
     void IHuntGroundWorld.Lifts(EntityId who, Vector3 to) => Lifted.Add((who, to));
@@ -123,6 +129,7 @@ internal sealed class FakeEarth : IHuntGroundWorld, IHuntPlace
     /// <summary>The game takes the ball in the step after.</summary>
     void IHuntGroundWorld.Step(double seconds)
     {
+        OnStep?.Invoke(seconds);
         foreach (var asked in _asked.ToArray())
         {
             _asked.Remove(asked);
@@ -501,17 +508,174 @@ public sealed class HuntGroundTests
         Assert.True(earth.Was(0, 20) - earth.High(0, 20) >= 0.9f, $"at the bottom of the hollow it went down {earth.Was(0, 20) - earth.High(0, 20):0.00} m");
     }
 
+    private sealed class BreakWood(List<HuntSolid> stand) : IOwnTreesWorld
+    {
+        internal readonly List<(EntityId Tree, bool Burnt)> Fallen = [];
+        public IHuntLook Around(WorldPosition min, WorldPosition max) => new Look(stand);
+        public OwnLand Whose(EntityId rider, WorldPosition foot) => OwnLand.Wild;
+        public bool Fells(EntityId dragon, EntityId rider, EntityId tree, bool planted, bool burnt)
+        {
+            Fallen.Add((tree, burnt));
+            return true;
+        }
+        private sealed class Look(List<HuntSolid> all) : IHuntLook { public IReadOnlyList<HuntSolid>? Next() => all; }
+    }
+
     [Fact]
     public void WhereHerFireBreaksOffTheTrenchStops()
     {
-        var earth = new FakeEarth();
+        var dragon = new EntityId(1);
+        var (nearTree, farRock) = (new EntityId(101), new EntityId(102));
+        WorldPosition At(float x, float z) => new(FakeHunt.Bait.X + x, FakeHunt.Bait.Y, FakeHunt.Bait.Z + z);
+        HuntSolid Solid(EntityId id, string name, float x, float z) => new(name, new(FakeHunt.Bait.X + x - 0.5, FakeHunt.Bait.Y, FakeHunt.Bait.Z + z - 0.5), new(FakeHunt.Bait.X + x + 0.5, FakeHunt.Bait.Y + 6, FakeHunt.Bait.Z + z + 0.5), id);
+        var wood = new BreakWood([Solid(nearTree, "Grassland_Tree_02", -11, 5), Solid(farRock, "Scatter_Grassland_Rock_03", 13, 5)]);
+        var trees = new OwnTrees(wood) { Counts = static name => OwnTrees.IsTree(name) || OwnTrees.IsRock(name) };
+        trees.Comes(dragon);
+        trees.Looks(new(FakeHunt.Bait.X - 45, FakeHunt.Bait.Y - 25, FakeHunt.Bait.Z - 45), new(FakeHunt.Bait.X + 45, FakeHunt.Bait.Y + 25, FakeHunt.Bait.Z + 45));
+        var earth = new FakeEarth
+        {
+            OnBreaks = (at, radius, after, burnt) => trees.Breaks(dragon, At(at.X, at.Z), radius, after, burnt),
+            OnStep = seconds => trees.Step(seconds, FireDestroys.WildAndRuins),
+        };
         var (floor, ground) = Clearing(earth);
+        // Let OwnTrees finish its look and age it so immediate breaks fall right away.
+        Run(ground, floor, 2);
         ground.Struck(HuntScar.Trench, new(-20, 0, 5), Vector3.UnitX, 36, 1.5);
         Run(ground, floor, 0.5);
+        // An unrelated gob's scorch must stay when her stream breaks off.
+        ground.Struck(HuntScar.Spit, new(0, 0, -10));
         ground.BreaksOff();
         Run(ground, floor, 4);
         Assert.Equal(0, earth.Was(10, 5) - earth.High(10, 5), 2);
         Assert.True(earth.High(-19, 5) < -0.9f);
+        var trenchPaint = earth.Dug.Where(static d => d.Paint && MathF.Abs(d.At.Z - 5) < 1).ToArray();
+        Assert.Equal(2, trenchPaint.Length);
+        Assert.All(trenchPaint, p => Assert.True(p.At.X < -6, $"burnt past the end at {p.At}"));
+        Assert.Contains(earth.Dug, static d => d.Paint && MathF.Abs(d.At.Z + 10) < 1);
+        var trenchBroke = earth.Broke.Where(static b => MathF.Abs(b.At.Z - 5) < 1).ToArray();
+        Assert.Equal(2, trenchBroke.Count());
+        Assert.All(trenchBroke, b => Assert.True(b.Burnt && b.At.X < -6, $"broke past the end at {b.At}"));
+        Assert.Equal([(nearTree, true)], wood.Fallen);
+    }
+
+    [Fact]
+    public void WhereHerGroundFireBreaksOffItStopsToo()
+    {
+        var earth = new FakeEarth();
+        var (floor, ground) = Clearing(earth);
+        ground.Struck(HuntScar.Fan, default, Vector3.UnitZ);
+        Run(ground, floor, 0.2);
+        ground.BreaksOff();
+        Run(ground, floor, 2);
+        Assert.InRange(earth.Dug.Count(static d => d.Paint), 1, 4);
+        Assert.InRange(earth.Broke.Count, 1, 4);
+
+        // Choked mid-way through a ground line of fire: trench, scorch and tree breaks stop where the flames did.
+        var lineEarth = new FakeEarth();
+        var hunt = new FakeHunt(seed: 3, clearing: true, land: lineEarth);
+        hunt.Put(FakeHunt.Ada, hunt.At(34, 5));
+        hunt.Until(HuntStage.Eats).Mind.KnotHit(FakeHunt.Ada);
+        hunt.Until(HuntStage.Loose);
+        hunt.Hunters.Clear();
+        hunt.Put(FakeHunt.Ada, hunt.Beside(-20, -20));
+        hunt.Until(h => h.Mind.Blow == HuntBlow.None && h.Mind.Moving == HuntMove.None, 20);
+        hunt.Put(FakeHunt.Ada, hunt.Beside(0, 18));
+        for (var i = 0; i < 90 && hunt.Mind.Order(new(HuntBlow.Line, null), FakeHunt.Ada) != HuntDo.Begins; i++) hunt.Step();
+        Assert.Equal(HuntBlow.Line, hunt.Mind.Blow);
+        var stroke = HuntStroke.Of(HuntBlow.Line);
+        var (dugBefore, brokeBefore) = (lineEarth.Dug.Count, lineEarth.Broke.Count);
+        hunt.For(stroke.Sign + 0.4);
+        Assert.Equal(HuntBlow.Line, hunt.Mind.Blow);
+        var way = Vector3.Transform(Vector3.UnitZ, HuntWay.Level(hunt.Mind.Way!.Yaw));
+        var start = hunt.Feet + way * HuntStroke.LineFrom;
+        var jaws = HuntStroke.JetAt(HuntBlow.Line, stroke.Sign + 0.35).From;
+        var throat = hunt.Feet + Vector3.Transform(jaws, HuntWay.Level(hunt.Mind.Way.Yaw));
+        hunt.Hit(FakeHunt.Ada, HuntNumbers.ChokesAt * hunt.Mind.AsMuch * 1.2, throat);
+        hunt.Step();
+        Assert.Equal(HuntBlow.None, hunt.Mind.Blow);
+        hunt.For(4);
+        float Along(Vector3 at) => Vector3.Dot((at - start) with { Y = 0 }, way);
+        var linePaint = lineEarth.Dug.Skip(dugBefore).Where(static d => d.Paint).ToArray();
+        var lineBroke = lineEarth.Broke.Skip(brokeBefore).Where(static b => b.Burnt).ToArray();
+        Assert.NotEmpty(linePaint);
+        Assert.NotEmpty(lineBroke);
+        Assert.All(linePaint, p => Assert.True(Along(p.At) < 18, $"ground line burnt {Along(p.At):0.0} m along"));
+        Assert.All(lineBroke, b => Assert.True(Along(b.At) < 18, $"ground line broke {Along(b.At):0.0} m along"));
+        var far = start + way * 30;
+        Assert.Equal(0, lineEarth.Was(far.X, far.Z) - lineEarth.High(far.X, far.Z), 2);
+    }
+
+    /// <summary>Caught by a harpoon halfway through a flying fire run: what the flames reached stays scorched and broken, and the rest of the strip stays whole.</summary>
+    [Fact]
+    public void HarpoonedMidFireRunTheRestOfTheStripStaysWhole()
+    {
+        var caught = 0;
+        EntityId[] gunners = [FakeHunt.Ada, FakeHunt.Bo];
+        for (ulong seed = 1; seed <= 8 && caught == 0; seed++)
+        {
+            var (hunt, earth) = HuntAirTests.Up(seed, 1, Step);
+            hunt.Armed = true;
+            hunt.Dry = true;
+            hunt.Put(FakeHunt.Cy, hunt.Beside(14, 22));
+            hunt.Until(h => h.Mind.Throwers.Count == 2 && h.Mind.Throwers[0].Does == ThrowerDoes.Stands, 40);
+            for (var i = 0; i < 2; i++)
+            {
+                hunt.Put(gunners[i], hunt.Mind.Throwers[i].Foot);
+                hunt.Hunters[gunners[i]] = hunt.Hunters[gunners[i]] with { Rolls = true };
+            }
+            hunt.Step();
+            for (var i = 0; i < 2; i++) hunt.Mind.TakesThrower(gunners[i], i);
+            for (var end = hunt.Clock + 60; hunt.Clock < end && hunt.Mind.Stage == HuntStage.Up && caught == 0;)
+            {
+                if (hunt.Mind.InTheAir == HuntUp.Burns)
+                {
+                    var began = hunt.Clock;
+                    var (dugBefore, brokeBefore) = (earth.Dug.Count, earth.Broke.Count);
+                    var cracks = hunt.Signs.Where(s => s.At >= began - 3 && s.Sign is { What: DragonDoes.Cracks, Phase: DragonPhase.Sign }).ToArray();
+                    if (cracks.Length < 2) break;
+                    var way = cracks[0].Sign.Way;
+                    var from = cracks[0].Sign.At - way * (HuntNumbers.CracksEvery / 2);
+                    var far = from + way * 33;
+                    var farWas = earth.High(far.X, far.Z);
+                    hunt.For(0.35);
+                    if (hunt.Mind.InTheAir != HuntUp.Burns) break;
+                    var her = hunt.Feet + Vector3.Transform(DragonNumbers.Turns, hunt.Now!.Value.Attitude);
+                    var shot = false;
+                    for (var i = 0; i < 2; i++)
+                    {
+                        var t = hunt.Mind.Throwers[i];
+                        if (t.Does != ThrowerDoes.Loaded || (her - t.Pivot).Length() >= ChainNumbers.BoltFar - 4) continue;
+                        var aim = Vector3.Normalize(her + hunt.Mind.Way!.Velocity * ((her - t.Pivot).Length() / ChainNumbers.BoltFast) - t.Pivot);
+                        hunt.Mind.Shoots(gunners[i], ChainBolt.LooksFor(aim), 0);
+                        shot = true;
+                        break;
+                    }
+                    if (!shot)
+                    {
+                        hunt.Until(h => h.Mind.InTheAir != HuntUp.Burns, 3);
+                        continue;
+                    }
+                    hunt.Until(h => h.Mind.IsTied == HuntTied.One || h.Mind.InTheAir != HuntUp.Burns, 0.8);
+                    if (hunt.Mind.IsTied != HuntTied.One) continue;
+                    var ranFor = hunt.Clock - began;
+                    if (ranFor >= 1.0) break;
+                    caught++;
+                    var reached = (float)(ranFor * HuntNumbers.StripSpeed);
+                    hunt.For(4);
+                    float Along(Vector3 at) => Vector3.Dot((at - from) with { Y = 0 }, way);
+                    var stripPaint = earth.Dug.Skip(dugBefore).Where(static d => d.Paint).ToArray();
+                    var stripBroke = earth.Broke.Skip(brokeBefore).Where(static b => b.Burnt).ToArray();
+                    Assert.NotEmpty(stripPaint);
+                    Assert.NotEmpty(stripBroke);
+                    Assert.All(stripPaint, p => Assert.True(Along(p.At) <= reached + 3, $"seed {seed}: strip painted {Along(p.At):0.0} m along after {ranFor:0.00} s ({reached:0.0} m)"));
+                    Assert.All(stripBroke, b => Assert.True(Along(b.At) <= reached + 3, $"seed {seed}: strip broke {Along(b.At):0.0} m along after {ranFor:0.00} s ({reached:0.0} m)"));
+                    Assert.Equal(farWas, earth.High(far.X, far.Z), 2);
+                    break;
+                }
+                hunt.Step();
+            }
+        }
+        Assert.True(caught > 0, "never caught her mid-strip");
     }
 
     [Fact]

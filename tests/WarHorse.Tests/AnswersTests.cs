@@ -124,10 +124,19 @@ public sealed class AnswersTests
         Assert.True(way.Goes(28, false, ago));
     }
 
-    /// <summary>As long as Kiln holds a body in the air no order on foot moves it: its leap over, it has to be let fall. It hung there for good.</summary>
+    /// <summary>As long as Kiln holds a body in the air no order on foot moves it: its leap over, it has to be let fall. It hung there for good. Suspended (API 0.2.80+) also stays in the air.</summary>
     [Fact]
     public void WhatKilnHoldsInTheAirHasToBeLetDown()
     {
-        Assert.Equal([FlightPhase.TakingOff, FlightPhase.Airborne, FlightPhase.Landing], Enum.GetValues<FlightPhase>().Where(LiveWild.HangsInTheAir).OrderBy(phase => phase switch { FlightPhase.TakingOff => 0, FlightPhase.Airborne => 1, _ => 2 }));
+        Assert.Equal([FlightPhase.TakingOff, FlightPhase.Airborne, FlightPhase.Landing, FlightPhase.Suspended],
+            Enum.GetValues<FlightPhase>().Where(LiveWild.HangsInTheAir).OrderBy(phase => phase switch { FlightPhase.TakingOff => 0, FlightPhase.Airborne => 1, FlightPhase.Landing => 2, _ => 3 }));
+    }
+
+    /// <summary>From Kiln API 0.2.80 on, a body whose chunk waits reads FlightPhase.Suspended instead of Airborne: our flight must treat it as in the air, not lost.</summary>
+    [Fact]
+    public void SuspendedFlightCountsAsInTheAir()
+    {
+        var now = LiveFlight.Of(new FlightReading { Step = 42, Phase = FlightPhase.Suspended });
+        Assert.Equal(AirPlace.Air, now.Place);
     }
 }

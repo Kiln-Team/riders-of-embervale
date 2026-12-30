@@ -36,6 +36,7 @@ public sealed class WildPlayHerdTests : IDisposable
         /// <summary>The longest step it was told of.</summary>
         internal double Longest;
         internal Action<WildVisitor> OnAccept = _ => { };
+        internal Func<IReadOnlyList<WildVisitor>, (string Key, EntityId Reader)?>? OnOffer;
 
         public bool Plays => Begun && !Over;
         public bool Gone => false;
@@ -48,7 +49,7 @@ public sealed class WildPlayHerdTests : IDisposable
         }
         public void Hurt(uint by) => Hurts.Add(by);
         public double Takes(uint by) => Share;
-        public (string Key, EntityId Reader)? Offer(IReadOnlyList<WildVisitor> players) => Prompt;
+        public (string Key, EntityId Reader)? Offer(IReadOnlyList<WildVisitor> players) => OnOffer is not null ? OnOffer(players) : Prompt;
         public void Accepts(WildVisitor who) => OnAccept(who);
         public void Rode(WildRideEnd end, uint who)
         {
@@ -136,6 +137,40 @@ public sealed class WildPlayHerdTests : IDisposable
         Assert.Null(pressed);
         _wild.Prompts[horse.Body].Accept(Ann);
         Assert.Equal(16u, pressed);
+    }
+
+    /// <summary>A press on an animal at its game reads players once, checking the prompt and handling the press with the same current visitor.</summary>
+    [Fact]
+    public void AKeyPressChecksThePromptAndHandlesItFromOneVisitorLook()
+    {
+        var horse = Begins();
+        var (looks, offered, accepted) = (0, (WildVisitor?)null, (WildVisitor?)null);
+        _game.OnOffer = players =>
+        {
+            var ann = players.FirstOrDefault(p => p.Entity == Ann);
+            if (ann.Entity.IsNone || Flat.Of(ann.At).To(Flat.Of(horse.At)) > 3) return null;
+            offered = ann;
+            return ("prompt/get-on", Ann);
+        };
+        _game.OnAccept = who => accepted = who;
+        Put(Ann, Flat.Of(horse.At).Along(horse.Yaw + 90, 6));
+        Until(() => false, WildNumbers.ThinksEvery + Dt);
+        Assert.Null(Prompt);
+        var inside = Flat.Of(horse.At).Along(horse.Yaw - 90, 1.6);
+        Put(Ann, inside);
+        Until(() => false, Dt);
+        Assert.Equal("prompt/get-on", Prompt);
+        offered = null;
+        _wild.OnVisitors = () =>
+        {
+            if (++looks > 1) _wild.Players[Ann] = _wild.Players[Ann] with { At = new(99, 0, 99), Id = Ann.Value + 1 };
+        };
+        _wild.Prompts[horse.Body].Accept(Ann);
+        _wild.OnVisitors = null;
+        Assert.Equal(1, looks);
+        Assert.NotNull(offered);
+        Assert.Equal(offered, accepted);
+        Assert.Equal(inside, Flat.Of(accepted!.Value.At));
     }
 
     /// <summary>It takes the share of a blow that its game says, and hears of each.</summary>
@@ -361,7 +396,7 @@ public sealed class WildPlayHerdTests : IDisposable
     {
         _wild.Settings.Taming.WildHorsesCanBeHurt = true;
         var horse = Begins();
-        horse.Thanks = (Ann, 0);
+        horse.Thanks = (Ann, Ann.Value, default, 0);
         Assert.Equal(0, _herds.Counts(horse.Body, Ben));
         Assert.Empty(_game.Hurts);
         horse.Thanks = null;
@@ -506,9 +541,9 @@ public sealed class WildPlayHerdTests : IDisposable
         Assert.All(_wild.World.DodgeHolds, hold => Assert.True(hold.Disposed));
     }
 
-    /// <summary>Its game ends, its body goes or the world does before it has bitten: they have their food back.</summary>
+    /// <summary>Its game ends, its body goes, the world does or another character takes their slot before it has bitten: they have their food back.</summary>
     [Theory]
-    [InlineData("game"), InlineData("world"), InlineData("gone")]
+    [InlineData("game"), InlineData("world"), InlineData("gone"), InlineData("another")]
     public void WhatEndsBeforeItHasBittenGivesTheFoodBack(string what)
     {
         var horse = Begins();
@@ -518,10 +553,24 @@ public sealed class WildPlayHerdTests : IDisposable
         Assert.Equal(Fed.Runs, meal.Is);
         if (what == "game") _game.Over = true;
         else if (what == "world") _herds.Reset();
+        else if (what == "another") _wild.Players[Ann] = _wild.Players[Ann] with { Id = Ann.Value + 1 };
         else _wild.Players.Remove(Ann);
         Until(() => false, 0.2);
         Assert.Equal((Fed.Over, false, 1), (meal.Is, meal.Gave, _wild.GivenBack));
         NothingIsHeld();
+    }
+
+    /// <summary>Another character taking the same slot does not reuse the departed character's pending meal: it ends and returns their food, and starts a new one.</summary>
+    [Fact]
+    public void AnotherCharacterInTheSameSlotStartsANewMeal()
+    {
+        _ = Begins();
+        var first = _game.Host.Feeds(_wild.Players[Ann], Meal)!;
+        var other = _wild.Players[Ann] with { Id = Ann.Value + 1 };
+        _wild.Players[Ann] = other;
+        var second = _game.Host.Feeds(other, Meal)!;
+        Assert.NotSame(first, second);
+        Assert.Equal((Fed.Over, 1, Fed.Ready, other.Id), (first.Is, _wild.GivenBack, second.Is, second.From));
     }
 
     /// <summary>To make a body is the dearest thing the herds do: where several come into the world at once, a step has one at the most. One whose ground never comes holds up none of the others.</summary>

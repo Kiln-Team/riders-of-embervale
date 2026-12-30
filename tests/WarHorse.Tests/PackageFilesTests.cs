@@ -67,6 +67,7 @@ public sealed class PackageFilesTests
         foreach (var file in Directory.EnumerateFiles(Path.Combine(Root, "src"), "*.cs", SearchOption.AllDirectories))
             named.UnionWith(Regex.Matches(File.ReadAllText(file), "\"([a-z0-9/_-]+\\.png)\"").Select(m => m.Groups[1].Value));
         foreach (var gift in Enum.GetValues<HorseGift>()) named.Add(StablePainter.IconOf(gift, small: false));
+        foreach (var need in Enum.GetValues<CareNeedKind>()) named.Add(StablePainter.IconOf(need, small: false));
         foreach (var livery in Liveries.All)
         {
             named.UnionWith([$"icons/hud/{livery.Key}.png", $"icons/portraits/{livery.Key}.png"]);
@@ -100,7 +101,7 @@ public sealed class PackageFilesTests
     }
 
     /// <summary>Kiln cooks a package on the player's PC only if it brings no cooked file at all. So what that cook doesn't make, or makes otherwise, has to be somewhere else, and in the list after the
-    /// cook's own: the later one of two with the same id is served. Those are the graphs with what art/anim/turn_graph.py adds to them, the horse's skeleton and the settings of its feet (hooves.py) and the
+    /// cook's own: the later one of two with the same id is served. Those are the graphs with what art/anim/turn_graph.py adds to them, the horse's skeleton and the
     /// events without the sounds of tack (bare_graph.py). The graphs of the dragon and of every animal that came after the pegasus need
     /// nothing more than the cook makes (turn_graph.py: GRAPHS), so that PC's own are the right ones.</summary>
     [Fact]
@@ -112,7 +113,7 @@ public sealed class PackageFilesTests
         using var list = JsonDocument.Parse(File.ReadAllText(Path.Combine(Root, "assets", "assets.json")));
         var served = list.RootElement.GetProperty("entries").EnumerateArray().Where(e => e.TryGetProperty("guid", out _))
             .GroupBy(e => (e.GetProperty("guid").GetString(), e.GetProperty("type").GetString(), e.GetProperty("part").GetInt32())).Select(g => g.Last().GetProperty("file").GetString()!).ToList();
-        Regex ours = new(@"/(graph_(warhorse|pegasus)-.+|warhorse\.skeleton|feet_warhorse|clip_(warhorse|pegasus)-bare\..+\.(events|notify))\.bin$");
+        Regex ours = new(@"/(graph_(warhorse|pegasus)-.+|warhorse\.skeleton|clip_(warhorse|pegasus)-bare\..+\.(events|notify))\.bin$");
         var (made, by) = (served.Where(f => ours.IsMatch(f)).ToList(), packed.ToHashSet(StringComparer.Ordinal));
         Assert.Equal(8, made.Count(f => f.Contains("/graph_", StringComparison.Ordinal)));
         Assert.All(served.Where(f => f.Contains("/graph_", StringComparison.Ordinal) && !ours.IsMatch(f)), f => Assert.StartsWith("cooked/", f));
@@ -120,7 +121,7 @@ public sealed class PackageFilesTests
         Assert.All(made, f => Assert.Contains("assets/" + f, by));
     }
 
-    /// <summary>The finished graphs, the feet and the skeleton (art/anim/turn_graph.py) stand behind all that a cook makes: of two files with one id Kiln
+    /// <summary>The finished graphs and the skeleton (art/anim/turn_graph.py) stand behind all that a cook makes: of two files with one id Kiln
     /// serves the later one. A cook with new looks in it puts those at the end, and then the finished files have to go there again.</summary>
     [Fact]
     public void TheFinishedGraphsAreTheLastInTheListOfAssets()

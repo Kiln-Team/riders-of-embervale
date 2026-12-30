@@ -1,7 +1,9 @@
 // SPDX-License-Identifier: MIT
 using System.Numerics;
+using System.Reflection;
 using System.Text.Json.Nodes;
 using Kiln;
+using Kiln.TestKit;
 using Xunit;
 
 namespace WarHorse.Tests;
@@ -332,5 +334,172 @@ public sealed class BlowReachTests
         Assert.Null(BlowBoxes.Of(Event("HandR", "SphereColliderData", """{"radius": 3.0}"""))!.Value.Box);
         Assert.Null(BlowBoxes.Of(Event("HandR", "BoxColliderData", size, "0.0"))!.Value.Box);
         Assert.Null(BlowBoxes.Of(null));
+    }
+
+    public sealed class ReachMod : Mod;
+
+    private sealed class AimBodySpy : ISaddlePresentationHost
+    {
+        public MountBody? Body { get; private set; }
+        public EntityTransform? BodyTransform(EntityId body) => new(default, Quaternion.Identity, Vector3.One);
+        public bool IsPoseLive(string name) => false;
+        public (IPoseHandle? Lease, string? Reason) RequestPose(EntityId rider, string name, double startsIn) => (null, "none");
+        public void SetPoseInput(IPoseHandle lease, string input, float value) { }
+        public void ReleasePose(IPoseHandle lease) { }
+        public bool CanAcquireRemoteCamera(EntityId rider) => false;
+        public bool CanManageCamera() => false;
+        public CameraProfile OutOfRock(CameraProfile view) => view;
+        public Task<CameraResult> SetCamera(EntityId rider, CameraOverride view) => Task.FromResult(new CameraResult(false, "no", CameraReason.ClientCapability, default, 0, CameraCommitScope.None));
+        public Task<CameraResult> UpdateCamera(CameraLease lease, CameraOverride view) => Task.FromResult(new CameraResult(false, "no", CameraReason.ClientCapability, lease, 0, CameraCommitScope.None));
+        public Task<CameraResult> EndCamera(CameraLease lease) => Task.FromResult(new CameraResult(false, "no", CameraReason.ClientCapability, lease, 0, CameraCommitScope.None));
+        public FlightFeel FlightFeelOf(EntityId rider) => FlightFeel.Off;
+        public CameraProfile Follows(CameraProfile air, AirCamera? view) => air;
+        public void PushCamera(CameraLease lease, in AirKick kick) { }
+        public AimNow AimOf(EntityId rider, EntityId horse, in MountBody body) { Body = body; return default; }
+        public bool HasRoom(EntityId rider) => true;
+        public bool Swings(EntityId rider) => false;
+        public double? SitsSince(EntityId rider) => null;
+        public void Shows(EntityId rider, in AimShown shown) { }
+        public double NowSeconds() => 0;
+        public void Info(string message) { }
+        public void Warn(string message) { }
+    }
+
+    /// <summary>Every mount in mounts/*.json resolves to its own body geometry while keeping the horse and saddled pegasus unchanged.</summary>
+    [Fact]
+    public void EveryMountHasABodyForItsOwnSize()
+    {
+        var horse = Mounts.Find("horse")!;
+        var pegasus = Mounts.Find("pegasus")!;
+        Assert.Equal(MountBody.Horse, MountBody.Of(horse));
+        Assert.Equal(MountBody.Horse, MountBody.Of(pegasus));
+
+        var barePegasus = MountBody.Of(pegasus, bare: true);
+        Assert.Equal(pegasus.Times.Bare!.Value.Y, barePegasus.SeatHeight, 4);
+        Assert.Equal(MountBody.Horse.Nose - (pegasus.Times.Bare.Value.Z - pegasus.Times.Seat.Position.Z), barePegasus.Nose, 3);
+
+        var scaled = MountBody.Horse.Scaled(1.5);
+        Assert.Equal((MountBody.Horse.SeatHeight * 1.5, MountBody.Horse.HalfWidth * 1.5, MountBody.Horse.Nose * 1.5, MountBody.Horse.Back),
+            (scaled.SeatHeight, scaled.HalfWidth, scaled.Nose, scaled.Back));
+
+        var noWake = Mount.Read("mule", key => key == "mule"
+            ? """{"key": "mule", "like": "horse", "order": 9, "coats": [{"key": "dun"}], "handling": {"water": {"wake": false}}}"""
+            : Mounts.Files().GetValueOrDefault(key));
+        Assert.Equal(MountBody.Horse, MountBody.Of(noWake));
+
+        var sword = Blows[0];
+        foreach (var mount in Mounts.All)
+        {
+            var body = MountBody.Of(mount);
+            Assert.Equal(mount.Times.Seat.Position.Y, body.SeatHeight, 4);
+            Assert.True(body.HalfWidth > 0 && body.Nose >= .4 && body.Back == MountBody.Horse.Back, $"{mount}: {body}");
+            for (var look = -100; look <= 100; look += 20)
+            {
+                var raw = Went(sword, body, look);
+                var went = Swept(raw).ToArray();
+                foreach (var (name, middle, tall, round) in Foes)
+                    foreach (var off in (double[])[0, .6, 1.2])
+                    {
+                        var at = Stands(body, look, off + round);
+                        var nearest = went.Min(w => Enumerable.Range(0, 9).Min(i => Away(w, at + Vector3.UnitY * (float)(middle - tall + 2 * tall * i / 8))));
+                        Assert.True(nearest < round, $"{mount} {body}, look {look}, {name} {off} m off: misses by {nearest - round:f2} m");
+                    }
+                foreach (var (m, x, y, z) in raw)
+                    for (var corner = 0; corner < 8; corner++)
+                    {
+                        var at = m + ((corner & 1) == 0 ? x : -x) + ((corner & 2) == 0 ? y : -y) + ((corner & 4) == 0 ? z : -z);
+                        Assert.True(BlowReach.From(body, at.X, at.Z) <= BlowReach.Reach + .03, $"{mount} look {look}: {at}");
+                        Assert.True(at.Z >= -body.Back - .03, $"{mount} look {look}: {at} is behind them");
+                    }
+            }
+        }
+    }
+
+    /// <summary>Selecting a crocodile through Mounts.Of -> SaddlePresentation -> RiderReach.Sits uses its geometry for both the hit sweep and the ground/wall rays.</summary>
+    [Fact]
+    public void LiveReachOnACrocodileUsesItsGeometryForSweepAndRays()
+    {
+        var croc = Mounts.Of(Mounts.Find("croc")!.Coats[0].Key);
+        var spy = new AimBodySpy();
+        var view = new SaddlePresentation(new RideSnapshot(new RideSessionId(1, new EntityId(2048), 7, 100), Rider, SaddlePolicy.ModId, RideStatus.Active, RideReason.None), croc, spy);
+        view.Tick(new SaddleTick(1, 1 / 30.0), HorseGait.Standing, RiderAct.None, false);
+        Assert.NotNull(spy.Body);
+        var body = spy.Body.Value;
+        Assert.Equal(MountBody.Of(croc), body);
+
+        using var kiln = new KilnHarness();
+        var mod = kiln.Load<ReachMod>(new ModManifest(HorseKinds.ModId));
+        kiln.Boot();
+        const double groundY = 50.0;
+        var seatY = groundY + croc.Times.Seat.Position.Y;
+        var seat = new EntityTransform(new(0, seatY, 0), Quaternion.Identity, Vector3.One);
+        double floorY = groundY;
+        double? wallZ = null;
+        kiln.Queries.Voxels = ray =>
+        {
+            if (Math.Abs(ray.From.X - ray.To.X) < 1e-3 && Math.Abs(ray.From.Z - ray.To.Z) < 1e-3)
+                return ray.From.Y >= floorY && ray.To.Y <= floorY ? FakeVoxelAnswer.Hit(ray.From with { Y = floorY }, 0x2f2607aa, 0x6c01) : FakeVoxelAnswer.Clear;
+            return wallZ is { } w && ray.To.Z >= w ? FakeVoxelAnswer.Hit(new(0, groundY + BlowReach.Height, w), 0x2f2607aa, 0x6c01) : FakeVoxelAnswer.Clear;
+        };
+
+        kiln.As(mod, () =>
+        {
+            RiderReach.Attach(mod.Context.Log);
+            try
+            {
+                const BindingFlags any = BindingFlags.Instance | BindingFlags.Static | BindingFlags.NonPublic;
+                var here = typeof(RiderReach).GetField("_here", any)!.GetValue(null)!;
+                var reaches = (Reaches)typeof(RiderReach).GetField("_reaches", any)!.GetValue(here)!;
+                var read = (HashSet<uint>)typeof(RiderReach).GetField("_read", any)!.GetValue(here)!;
+                var blowId = Guid.NewGuid();
+                var sword = Blows[0].Box;
+                reaches.Learn(blowId, sword);
+                foreach (var a in new uint[] { 1, 2, 3, 4 }) read.Add(a);
+
+                Vector3 BoxMiddle()
+                {
+                    var now = System.Diagnostics.Stopwatch.GetTimestamp() / (double)System.Diagnostics.Stopwatch.Frequency;
+                    var led = reaches.Leads(Rider.Value, blowId, Vector3.One, now);
+                    Assert.NotNull(led);
+                    return new Vector3((float)(led.Value.X / WorldPlace.One), (float)(led.Value.Y / WorldPlace.One), (float)(led.Value.Z / WorldPlace.One))
+                        + Vector3.Transform(sword.Offset, led.Value.Turn);
+                }
+
+                RiderReach.Swings(Rider, BlowSide.Ahead, (-.1, .1), 2, .25);
+                RiderReach.Sits(Rider, seat, 0, 0, body, 1);
+
+                // Ground and wall rays probe past the crocodile's nose and aim at BlowReach.Height over ground.
+                Assert.True(kiln.Queries.Rays.Count >= 2);
+                var groundRay = kiln.Queries.Rays[^2];
+                var wallRay = kiln.Queries.Rays[^1];
+                Assert.Equal(body.Nose + BlowReach.Reach / 2, groundRay.From.Z, 2);
+                Assert.Equal(body.Nose + BlowReach.Reach, wallRay.To.Z, 2);
+                Assert.InRange(wallRay.To.Y, groundY + BlowReach.Height - .05, groundY + BlowReach.Height + .05);
+
+                // A 1H sword aimed straight ahead hits a wolf 1 m past a 2.3 m nose (starts at 3.3 m from seat, center 3.8 m) at wolf height.
+                var level = BoxMiddle();
+                Assert.True(level.Z + sword.Longest >= 3.8, $"crocodile sword sweep ended at z={level.Z + sword.Longest:f2} m");
+                Assert.InRange(level.Y, groundY + BlowReach.Height - .05, groundY + BlowReach.Height + .05);
+
+                // Uphill by 0.6 m: with the crocodile's own seat height the hit box rises by 0.6 m instead of clamping early.
+                floorY = groundY + .6;
+                RiderReach.Sits(Rider, seat, 0, 0, body, 2);
+                var uphill = BoxMiddle();
+                Assert.Equal(level.Y + .6f, uphill.Y, 2);
+
+                // A wall at 3.4 m is beyond horse reach (3.0 m) yet inside crocodile reach: the crocodile's wall ray catches it and stops the sweep before the wall.
+                (floorY, wallZ) = (groundY, 3.4);
+                RiderReach.Sits(Rider, seat, 0, 0, body, 3);
+                var walled = BoxMiddle();
+                Assert.True(walled.Z + sword.Longest <= 3.4 + BlowReach.IntoWalls + 1e-3, $"sweep passed wall at 3.4 m: farZ={walled.Z + sword.Longest:f2}");
+
+                // Contrast: the same sword on a horse stops at Horse.Nose + Reach (3.0 m), falling short of 3.3 m.
+                wallZ = null;
+                RiderReach.Sits(Rider, new EntityTransform(new(0, groundY + MountBody.Horse.SeatHeight, 0), Quaternion.Identity, Vector3.One), 0, 0, MountBody.Horse, 4);
+                var onHorse = BoxMiddle();
+                Assert.InRange(onHorse.Z + sword.Longest, 2.95, 3.05);
+            }
+            finally { RiderReach.Detach(); }
+        });
     }
 }

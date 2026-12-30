@@ -22,6 +22,7 @@ internal sealed class LiveHorseHud(LiveWorld world, NetChannel channel) : IHorse
 
     public HorseWind? WindOf(EntityId horse) => world.Herd.Winds.Of(horse);
     public bool Tires => Settings.Rules.HorsesTire;
+    public CareRules CareRules => Settings.Rules.Care;
     public string? ClipOf(EntityId horse) => world.Herd.Manners.DoingOf(horse);
     public bool Comes(EntityId horse) => world.Herd.Arrival.Comes(horse);
     public bool Fights(EntityId horse) => PetOf(horse) is { } pet && world.Herd.Guard.Fights(pet);

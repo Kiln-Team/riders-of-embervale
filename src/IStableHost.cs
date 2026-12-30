@@ -45,6 +45,8 @@ internal interface IStableHost
     /// <paramref name="yaw"/> or its owner. False when there is no good place to gallop from: then it stands where Kiln.Pets makes it.</summary>
     Task<bool> ExpectBody(EntityId player, string livery, WorldPosition? at, double? yaw = null);
     void ForgetExpected(EntityId player);
+    /// <summary>Kiln.Pets has named whose body this is. Places it if its arrival waited on that.</summary>
+    void BodyArrived(EntityId player, EntityId horse, string livery) { }
     EntityTransform? TransformOf(EntityId entity);
     void Tell(EntityId player, StableReply line);
     void Warn(string message);
@@ -57,7 +59,8 @@ internal interface IStableHost
     /// <summary>This Kiln can make a wild horse's body its owner's (<see cref="TakeBody"/>), and draw it with a saddle on.</summary>
     bool TakesBodies { get; }
     /// <summary>The body becomes that of this horse, which has none. Refused, it is as it was.</summary>
-    Task<PetResult> TakeBody(PlayerRef owner, PetId pet, EntityId body);
+    /// <param name="keepHealth">True: keep the living body's health (wild taming). False: keep the pet's saved health (home handover).</param>
+    Task<PetResult> TakeBody(PlayerRef owner, PetId pet, EntityId body, bool keepHealth = true);
 }
 
 /// <summary>Horse armour in the bags of the players, by its key (<see cref="HorseArmors"/>), and the disk that keeps both.</summary>
@@ -66,12 +69,12 @@ internal interface IArmorHost
     /// <summary>This armour is an item here, so it can leave a horse.</summary>
     bool IsItem(string armor);
     /// <summary>Those in a player's bag, each as often as they have it. Null when it can't be told.</summary>
-    IReadOnlyList<string>? Carried(EntityId player);
-    /// <summary>Takes one out of the bag. The same request never takes a second one, also after a restart. False: nothing happened. Null: it
-    /// isn't known whether the item is gone.</summary>
-    Task<bool?> Take(EntityId player, string armor, Guid request);
-    /// <summary>Puts one into the bag. False: nothing happened, as a rule because there is no room.</summary>
-    Task<bool> Give(EntityId player, string armor);
+    IReadOnlyList<string>? Carried(EntityRef player);
+    /// <summary>Takes one out of the bag of that session. The same request never takes a second one, also after a restart. False: nothing
+    /// happened. Null: it isn't known whether the item is gone.</summary>
+    Task<bool?> Take(EntityRef player, string armor, Guid request);
+    /// <summary>Puts one into the bag of that session. False: nothing happened, as a rule because there is no room or the session ended.</summary>
+    Task<bool> Give(EntityRef player, string armor);
     /// <summary>Has the game write the world now, and with it the characters of all players. Over when that is done, or takes too long; true
     /// when it is done.</summary>
     Task<bool> Save();
@@ -90,11 +93,18 @@ internal sealed class Worn(string? armor)
 /// <param name="Id">Which of its owner's horses it is (<see cref="TamedHorse.Id"/>).</param>
 /// <param name="Worn">What it wears; null when that isn't known.</param>
 /// <param name="WasWild">It is the body of a wild horse that was tamed: its creature's own look has no saddle.</param>
-internal readonly record struct HorseBody(EntityId Horse, CharacterKey Owner, PetId Pet, string Livery, HorseGifts? Gifts = null, Guid Id = default, Worn? Worn = null, bool WasWild = false)
+internal readonly record struct HorseBody(EntityId Horse, CharacterKey Owner, PetId Pet, string Livery, HorseGifts? Gifts = null, Guid Id = default, Worn? Worn = null, bool WasWild = false, Func<CareFactors>? Care = null)
 {
     /// <summary>Which animal it is: its coat says so.</summary>
     internal Mount Mount { get; } = Mounts.Of(Livery);
-    internal HorseNumbers Numbers => HorseNumbers.Of(Gifts, Mount);
+    internal HorseNumbers Numbers
+    {
+        get
+        {
+            var own = HorseNumbers.Of(Gifts, Mount);
+            return Care is null ? own : own.WithCare(Care(), Mount.Flies);
+        }
+    }
     /// <summary>The creature its body was made as. A tamed one keeps the body it had in the herd, and Kiln takes the gaits of no other creature for it.</summary>
     internal string Creature => WasWild ? WildKinds.CreatureOf(Livery) : HorseKinds.CreatureOf(Livery);
     /// <summary>Whoever rides it sits on its bare back.</summary>

@@ -5,7 +5,7 @@ using Xunit;
 namespace WarHorse.Tests;
 
 /// <summary>A player's PC cooks the graphs and the horse's skeleton anew from the recipe. Ours have more in them (art/anim/turn_graph.py), so they ship in assets/graphs. Of two files with one id Kiln serves the one that
-/// assets.json names later. A cook that finds a line of its own missing or changed writes all of its lines at the end, and then the plain graphs would win without a word: no feet on the ground, no hind legs in the air.</summary>
+/// assets.json names later. A cook that finds a line of its own missing or changed writes all of its lines at the end, and then the plain graphs would win without a word: no saved hit poses, no hind legs in the air.</summary>
 public sealed class OwnGraphsTests
 {
     private static readonly string Root = FindRoot();
@@ -29,6 +29,9 @@ public sealed class OwnGraphsTests
         Assert.All(all[^twice.Length..], e => Assert.StartsWith("graphs/", e.File, StringComparison.Ordinal));
         // Whatever the cook doesn't make itself is not in its folder: it would be gone on the player's PC.
         Assert.Empty(Directory.EnumerateFiles(Path.Combine(Root, "assets", "cooked"), "*-bare.*.bin").Where(f => Path.GetFileName(f).StartsWith("clip_", StringComparison.Ordinal)));
-        Assert.False(File.Exists(Path.Combine(Root, "assets", "cooked", "feet_warhorse.bin")));
+        Assert.DoesNotContain(all, e => e.File == "graphs/feet_warhorse.bin");
+        Assert.False(File.Exists(Path.Combine(Root, "assets", "graphs", "feet_warhorse.bin")));
+        foreach (var graph in new[] { "warhorse-moves", "warhorse-bare" })
+            Assert.Single(all, e => e.File == $"cooked/feet_{graph}.bin");
     }
 }

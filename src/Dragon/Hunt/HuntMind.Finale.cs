@@ -332,8 +332,7 @@ internal sealed partial class HuntMind
             var off = hunter.Now.At - at;
             if (!May(hunter.Now) || Through(hunter) || _clock < StandsFree(hunter.Now.Entity) || off.Y < -below || off.Y > (hunter.Now.Flies ? HuntFinale.ReachesFlyers : HuntFinale.ReachesUp) || DragonPrey.Flat(off) is var far && far > HuntFinale.Rim) continue;
             var direct = far <= HuntFinale.Direct;
-            var (how, goes) = Flies(hunter.Now.At, direct ? HuntThrow.Far : HuntThrow.Down, From(at, off));
-            Lands(new(hunter.Now.Entity, HuntBlow.Meteors, direct ? HuntFinale.DirectTakes : HuntFinale.RimTakes) { Throws = how, Way = goes, Blocks = !direct, From = at });
+            Lands(new(hunter.Now.Entity, HuntBlow.Meteors, direct ? HuntFinale.DirectTakes : HuntFinale.RimTakes) { Throws = direct ? HuntThrow.Far : HuntThrow.Down, Way = From(at, off), Blocks = !direct, From = at });
         }
     }
 }

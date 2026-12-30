@@ -266,7 +266,7 @@ internal sealed class Storm
     /// <summary>Metres the ground lies over the middle there, as the shaders read it out of these numbers.</summary>
     internal static float Height(IReadOnlyList<float> words, double bearing, float far)
     {
-        var x = (bearing / Math.Tau + 1) % 1 * Bearings;
+        var x = (bearing / Math.Tau % 1 + 1) % 1 * Bearings;
         var (i, q) = ((int)x % Bearings, (float)Smooth(0, 1, x - Math.Floor(x)));
         var (one, next) = (Of(i), Of((i + 1) % Bearings));
         var (near, wide) = (float.Lerp(one.Near, next.Near, q), float.Lerp(one.Far, next.Far, q));

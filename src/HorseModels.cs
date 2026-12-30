@@ -67,6 +67,28 @@ internal sealed partial class HorseModels(IReadOnlyList<HorseModels.Animal> join
         return name == NameOf(body, null) ? null : IdOf(name);
     }
 
+    /// <summary>The bare model of <paramref name="coat"/> (no saddle, bridle or armour), used at home when armour-at-home is off.</summary>
+    internal string BareNameOf(string coat)
+    {
+        var saddled = NameOf(coat, null);
+        return BareNameFor(coat, saddled) ?? saddled;
+    }
+
+    /// <summary>The bare model override for a body of <paramref name="coat"/>'s tame creature; null when that creature is already bare.</summary>
+    internal Guid? BareModelOn(string coat)
+    {
+        var saddled = NameOf(coat, null);
+        var bare = BareNameFor(coat, saddled);
+        return bare is null || bare == saddled ? null : IdOf(bare);
+    }
+
+    private static string? BareNameFor(string coat, string saddled)
+    {
+        if (saddled.StartsWith(Wild, StringComparison.Ordinal)) return saddled;
+        if (saddled.StartsWith("models/tack_", StringComparison.Ordinal)) return Wild + saddled["models/tack_".Length..];
+        return Liveries.Find(coat)?.Bare is { Length: > 0 } bare ? bare : null;
+    }
+
     /// <summary>Kiln's rule for a model that the mod's cook made.</summary>
     internal static Guid IdOf(string name) => BlockIds.Derive(HorseKinds.ModId, "model", name);
 
@@ -117,11 +139,19 @@ internal sealed partial class HorseModels(IReadOnlyList<HorseModels.Animal> join
 
     private HashSet<Guid>? _nothing;
 
-    /// <summary>The same of a model. A wild one is drawn with it too.</summary>
+    /// <summary>The same of a model. A wild one or bare home body is drawn with it too.</summary>
     internal bool IsBare(Guid model)
     {
         var animals = Animals;
-        return (_nothing ??= [.. animals.SelectMany(a => a.Coats.Values).Where(name => name.StartsWith(Wild, StringComparison.Ordinal)).Select(IdOf)]).Contains(model);
+        if (_nothing is null)
+        {
+            HashSet<Guid> bare = [];
+            foreach (var animal in animals)
+                foreach (var (coat, name) in animal.Coats)
+                    if (BareNameFor(coat, name) is { } bareName) bare.Add(IdOf(bareName));
+            _nothing = bare;
+        }
+        return _nothing.Contains(model);
     }
 
     private Dictionary<Guid, string>? _bare;
@@ -134,7 +164,18 @@ internal sealed partial class HorseModels(IReadOnlyList<HorseModels.Animal> join
     {
         if (LookOf(model) is { } look) return look.Coat;
         var animals = Animals;
-        return (_bare ??= animals.SelectMany(a => a.Coats).DistinctBy(c => c.Value).ToDictionary(c => IdOf(c.Value), c => c.Key)).GetValueOrDefault(model);
+        if (_bare is null)
+        {
+            Dictionary<Guid, string> coats = [];
+            foreach (var animal in animals)
+                foreach (var (coat, name) in animal.Coats)
+                {
+                    coats.TryAdd(IdOf(name), coat);
+                    if (BareNameFor(coat, name) is { } bareName) coats.TryAdd(IdOf(bareName), coat);
+                }
+            _bare = coats;
+        }
+        return _bare.GetValueOrDefault(model);
     }
 
     internal IEnumerable<string> CoatsBeside(string coat) => Of(ref coat).Coats.Keys;

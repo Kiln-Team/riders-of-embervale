@@ -190,18 +190,18 @@ internal sealed class RiderReach(Logger log)
         if ((here._sweeps is null || here._hands is null) && now >= here._triesAt) here.Begin(now);
     }
 
-    /// <summary>On the server, every step of a ride with a weapon to strike with: where they sit, how they look, and which attack they are at (0: none).</summary>
-    internal static void Sits(EntityId rider, in EntityTransform seat, double yaw, double look, uint attack)
+    /// <summary>On the server, every step of a ride with a weapon to strike with: where they sit, how they look, what they sit on, and which attack they are at (0: none).</summary>
+    internal static void Sits(EntityId rider, in EntityTransform seat, double yaw, double look, in MountBody body, uint attack)
     {
         if (_here is not { _off: false } here) return;
         var now = Now;
-        here._reaches.Sits(rider, seat.Position.X, seat.Position.Y, seat.Position.Z, yaw, look, MountBody.Horse, now);
+        here._reaches.Sits(rider, seat.Position.X, seat.Position.Y, seat.Position.Z, yaw, look, body, now);
         // The seat itself is an action too. A swing begins some steps before its hit.
         if (attack == 0 || here._reaches.SideOf(rider) is not { } side) return;
         if (here._read.Add(attack)) here.Read(attack);
         var again = here._asked.TryGetValue(rider, out var asked) && asked.Attack == attack && now - asked.At < Reaches.Forgets;
         if (again && now - asked.At < AsksAgain) return;
-        if (here.Look(rider, seat.Position, yaw, BlowReach.Way(look, side), MountBody.Horse, again)) here._asked[rider] = (attack, now);
+        if (here.Look(rider, seat.Position, yaw, BlowReach.Way(look, side), body, again)) here._asked[rider] = (attack, now);
     }
 
     // How the ground lies where they strike at, and whether a wall stands before it. False: the world has no answer in this step (all mods share its rays), and is asked again in the next.

@@ -44,6 +44,7 @@ internal sealed class NeckPrompts(Action<string> fails)
 
     private readonly List<OurThing> _there = [];
     internal IEnumerable<WorldPosition> At => _there.Select(static one => one.Put);
+    internal IEnumerable<EntityId> Entities => _there.Select(static one => one.Entity);
     private IDisposable? _whole;
 
     /// <summary>Where they stand.</summary>

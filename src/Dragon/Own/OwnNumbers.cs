@@ -304,8 +304,8 @@ internal static class OwnNumbers
     /// </summary>
     internal const double TreeKnown = 0.5;
     internal const int TreeKnownSteps = 10;
-    /// <summary>What she flew into has its foot no farther than so many metres from her feet, or it is another one.</summary>
-    internal const double TreeMet = 40;
+    /// <summary>What she flew into has its foot in the look no farther than so many metres from where it stands, or it is another one.</summary>
+    internal const double TreeMet = 4;
     /// <summary>Metres round its foot in which the land has to be free for it.</summary>
     internal const float TreeStands = 0.5f;
     /// <summary>Which trees stand about is known for so far to each side, and up and down; it is looked at again after so many seconds, or for where she will be in so many, and is good for no longer than the last number.

@@ -67,7 +67,7 @@ internal sealed class Dives(IDiveHost host, ISaddleHost world, EntityId horse, D
     }
 
     /// <summary>One step of a dive. True while it is under.</summary>
-    internal bool Step(RideSnapshot ride, in PlayerInputSample sample, double seconds, in EntityTransform body, double speed)
+    internal bool Step(RideSnapshot ride, in PlayerInputSample sample, double seconds, in EntityTransform body, double speed, bool winded = false)
     {
         Reads(sample, seconds);
         _since += seconds;
@@ -94,7 +94,7 @@ internal sealed class Dives(IDiveHost host, ISaddleHost world, EntityId horse, D
         // It never got away from the water's hold.
         if (_since > LeavesAfter && now.Place == AirPlace.Ground) return Ends(ride);
         var way = diving.Step(new DiveStep(seconds, _keys, Math.Max(0, host.WaterOver(body.Position) - floats), now.Height,
-            strokes?.At(clip ?? HorseClips.IdOf(Legs.Swim), _since) ?? 0));
+            strokes?.At(clip ?? HorseClips.IdOf(Legs.Swim), _since) ?? 0, winded));
         if (diving.Up) return Ends(ride);
         var heading = (float)(diving.Heading * Math.PI / 180);
         var attitude = Quaternion.CreateFromAxisAngle(Vector3.UnitY, heading) * Quaternion.CreateFromAxisAngle(Vector3.UnitX, (float)(-diving.Nose * Math.PI / 180));

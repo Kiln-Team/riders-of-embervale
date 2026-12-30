@@ -732,6 +732,42 @@ public sealed class HunterMindTests : IDisposable
         Assert.True(Far > from);
     }
 
+    /// <summary>A blow while it springs and another while it lands both count once the leap is over: the leap still finishes, and with two blows it leaves for the day instead of hissing.</summary>
+    [Theory]
+    [InlineData(true, false), InlineData(true, true), InlineData(false, true)]
+    public void BlowsDuringOneLeapAllCountOnceItHasLanded(bool dodges, bool second)
+    {
+        Until(() => _cat.Does == Prowl.Leaps);
+        _cat.Hurt(Id);
+        Flies();
+        Assert.Equal((Prowl.Leaps, 0, false), (_cat.Does, _cat.Blows, _cat.GoneToday));
+        if (dodges) StepsAside(1.5);
+        Until(() => _cat.Does == Prowl.Lands);
+        if (second)
+        {
+            _cat.Hurt(Id);
+            Step();
+            Assert.Equal((Prowl.Lands, 0, false), (_cat.Does, _cat.Blows, _cat.GoneToday));
+        }
+        Until(() => _cat.Does is not (Prowl.Leaps or Prowl.Lands));
+        Step();
+        if (!second)
+        {
+            Assert.Equal((Prowl.Hisses, 1, 0, false), (_cat.Does, _cat.Blows, _cat.Misses, _cat.GoneToday));
+            Assert.Empty(_game.Told);
+            return;
+        }
+        Assert.Equal((Life.Blows, 0, true, 0u), (_cat.Blows, _cat.Misses, _cat.GoneToday, _cat.Keeps));
+        Assert.True(_cat.Does is Prowl.Startles or Prowl.Flees, $"expected Startles or Flees, got {_cat.Does}");
+        Assert.DoesNotContain(Prowl.Hisses, _phases);
+        Assert.Equal(["wild/gone"], _game.Told);
+        Until(() =>
+        {
+            TurnsAway();
+            return _cat.Gone;
+        });
+    }
+
     /// <summary>Beside them the ground falls off, so far away and so deep.</summary>
     [Theory]
     [InlineData(5, 10), InlineData(5, 4.4), InlineData(2.5, 3.2)]

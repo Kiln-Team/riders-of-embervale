@@ -102,6 +102,7 @@ public sealed partial class HorseKeeperTests
     [Fact]
     public void AHorseThatComesByItselfWithItsOwnerIsDressedInThatStepToo()
     {
+        _world.Rules.MountsGoHomeByThemselves = false;
         Out("bay", "t4-crimson");
         Leave(Ada);
         EntityId made = new(9001), far = new(9002), other = new(9003);

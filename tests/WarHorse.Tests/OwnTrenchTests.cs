@@ -186,6 +186,75 @@ public sealed class OwnTrenchTests
     }
 
     [Fact]
+    public void AWallLeftWholeByTheSettingOrABaseCanStillBeBrokenLater()
+    {
+        var way = Vector3.UnitZ;
+
+        // Spared by Nothing, then Wild And Ruins on a new breath (and once really broken, still holed).
+        OwnDigs byNothing = new(new Land());
+        var ruin = At(10, Ground + 3);
+        Assert.Empty(Burn(byNothing, 12, _ => ruin, FireDestroys.Nothing, OwnStruck.Wall, way));
+        Passes(byNothing, 2);
+        Assert.Equal(OwnNumbers.BlastsInto, Burn(byNothing, 12, _ => ruin, FireDestroys.WildAndRuins, OwnStruck.Wall, way).Count);
+        Passes(byNothing, 2);
+        Assert.Empty(Burn(byNothing, 12, _ => At(11, Ground + 3), FireDestroys.WildAndRuins, OwnStruck.Wall, way));
+
+        // Setting turned back on right away, within the same breath.
+        var fresh = At(10, Ground + 3, 10);
+        Assert.Empty(Burn(byNothing, 6, _ => fresh, FireDestroys.Nothing, OwnStruck.Wall, way));
+        Assert.Equal(OwnNumbers.BlastsInto, Burn(byNothing, 12, _ => fresh, FireDestroys.WildAndRuins, OwnStruck.Wall, way).Count);
+
+        // Spared by a base under Wild And Ruins, then broken once Also Bases is on (new breath and mid-breath).
+        OwnDigs inBase = new(new Land { Holds = _ => OwnLand.Theirs });
+        Assert.Empty(Burn(inBase, 12, _ => ruin, FireDestroys.WildAndRuins, OwnStruck.Wall, way));
+        Passes(inBase, 2);
+        Assert.Equal(OwnNumbers.BlastsInto, Burn(inBase, 12, _ => ruin, FireDestroys.AlsoBases, OwnStruck.Wall, way).Count);
+        Passes(inBase, 2);
+        Assert.Empty(Burn(inBase, 12, _ => At(11, Ground + 3), FireDestroys.AlsoBases, OwnStruck.Wall, way));
+
+        OwnDigs rightAway = new(new Land { Holds = _ => OwnLand.Theirs });
+        Assert.Empty(Burn(rightAway, 12, _ => ruin, FireDestroys.WildAndRuins, OwnStruck.Wall, way));
+        Assert.Equal(OwnNumbers.BlastsInto, Burn(rightAway, 12, _ => ruin, FireDestroys.AlsoBases, OwnStruck.Wall, way).Count);
+
+        // One rider refused in somebody else's base does not shield the wall from its owner, and does not spam checks in one breath.
+        EntityId otherDragon = new(2), ben = new(8);
+        var annChecks = 0;
+        OwnDigs rights = new(new RiderLand(rider =>
+        {
+            if (rider == Ann)
+            {
+                annChecks++;
+                return OwnLand.Spared;
+            }
+            return OwnLand.Theirs;
+        }));
+        Assert.Empty(Burn(rights, 18, _ => ruin, FireDestroys.AlsoBases, OwnStruck.Wall, way));
+        Assert.Equal(OwnNumbers.BlastsInto, annChecks);
+        List<OwnBlast> benBlasts = [];
+        for (var i = 0; i < 12; i++)
+        {
+            rights.Strikes(otherDragon, ben, new(ruin, way, 30, OwnStruck.Wall, Step));
+            benBlasts.AddRange(rights.Step(Step, FireDestroys.AlsoBases).Select(b => b.Blast));
+        }
+        Assert.Equal(OwnNumbers.BlastsInto, benBlasts.Count);
+
+        // Each broken wall uses one of the HolesKept slots, and refused walls never evict real holes.
+        OwnDigs cap = new(new Land { Holds = at => at.X >= OwnNumbers.HolesKept * 10 ? OwnLand.Theirs : OwnLand.Wild });
+        for (var h = 0; h < OwnNumbers.HolesKept; h++)
+            Assert.Equal(OwnNumbers.BlastsInto, Burn(cap, 12, _ => At(10, Ground + 3, h * 10), FireDestroys.WildAndRuins, OwnStruck.Wall, way).Count);
+        Assert.Empty(Burn(cap, 12, _ => At(10, Ground + 3, OwnNumbers.HolesKept * 10), FireDestroys.Nothing, OwnStruck.Wall, way));
+        Assert.Empty(Burn(cap, 12, _ => At(10, Ground + 3, (OwnNumbers.HolesKept + 1) * 10), FireDestroys.WildAndRuins, OwnStruck.Wall, way));
+        Passes(cap, 2);
+        Assert.Empty(Burn(cap, 12, _ => At(11, Ground + 3, 0), FireDestroys.WildAndRuins, OwnStruck.Wall, way));
+    }
+
+    private sealed class RiderLand(Func<EntityId, OwnLand> whose) : IOwnDigWorld
+    {
+        public double? Ground(WorldPosition place) => OwnTrenchTests.Ground;
+        public OwnLand Whose(EntityId rider, WorldPosition at, float radius) => whose(rider);
+    }
+
+    [Fact]
     public void TheSideOfATrenchIsNoWall()
     {
         OwnDigs digs = new(new Land());

@@ -15,7 +15,7 @@ internal sealed partial class OwnRide
     private Action? _besideStop;
 
     private bool? ClearBeside(Vector3 from, Vector3 to) =>
-        _feet is { } feet && !feet.Blocked(from, to) && host.Clear(World(from), World(to)) == true;
+        _feet is { } feet && !WaitsForSolids && !feet.Blocked(from, to) && host.Clear(World(from), World(to)) == true;
 
     internal bool TryBesideBlow(OwnBlow blow, Vector3 foe)
     {
@@ -105,7 +105,7 @@ internal sealed partial class OwnRide
             return;
         }
         foreach (var burn in _besideFire.Step(seconds, burns, mouth, jet, _inFire, Beside.Foe, reach,
-            OwnBeside.Heat * host.Rules.DamageFactor, leavesPatches: false))
+            OwnBeside.Heat * host.Rules.DamageFactor * CareNow.Strength, leavesPatches: false))
         {
             Beside.Hit();
             host.BurnAlone(Rider, burn, Beside.Retaliates);

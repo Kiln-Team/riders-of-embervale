@@ -11,6 +11,8 @@ internal interface IOwnTreesWorld
     IHuntLook Around(WorldPosition min, WorldPosition max);
     /// <summary>How high the ground is below a place, from high up too; null: nobody can tell.</summary>
     double? Ground(WorldPosition below) => null;
+    /// <summary>Where that thing stands; null: nobody can tell.</summary>
+    WorldPosition? Stands(EntityId tree) => null;
     /// <summary>Whose the land is a tree stands on.</summary>
     OwnLand Whose(EntityId rider, WorldPosition foot);
     /// <summary>It falls, if it is one that may.</summary>
@@ -103,8 +105,8 @@ internal sealed class OwnTrees(IOwnTreesWorld world)
         internal ulong TouchedIn;
         /// <summary>What burns or was struck, and when it falls, though not before that step. <c>Way</c> is from where the blow came; nothing: her fire did it.</summary>
         internal readonly Dictionary<EntityId, (double When, int Step, Stands One, Vector3 Way, bool WildOnly)> Burns = [];
-        /// <summary>What she flew into though no look had known it: where she was, and since when it is known.</summary>
-        internal readonly Dictionary<EntityId, (double At, int Step, WorldPosition Feet)> Met = [];
+        /// <summary>What she flew into though no look had known it: where it stands, and since when it is known.</summary>
+        internal readonly Dictionary<EntityId, (double At, int Step, WorldPosition Foot)> Met = [];
         /// <summary>So many may fall now.</summary>
         internal double May = OwnNumbers.TreesAtOnce;
         internal OwnFelled Came;
@@ -299,19 +301,26 @@ internal sealed class OwnTrees(IOwnTreesWorld world)
     {
         var speed = velocity.Length();
         var way = Vector3.Normalize(speed > 0.1f ? velocity : Vector3.Transform(Vector3.UnitZ, body.Attitude));
-        // What it really touched it need not look for.
+        // What it really touched it need not look for, if the world can say where it stands.
         if (body.Against is { IsNone: false } against && body.Met is { } met && met.Step != her.TouchedIn)
         {
             her.TouchedIn = met.Step;
-            if (met.Hits >= OwnNumbers.FellsFrom && !_done.ContainsKey(against))
+            if (met.Hits >= OwnNumbers.FellsFrom && !_done.ContainsKey(against) && world.Stands(against) is { } foot)
             {
-                if (MayAsk(against, body.Feet, OwnNumbers.TreeMet)) Meets(against, body.Feet);
-                else her.Met.TryAdd(against, (_now, _step, body.Feet));
+                if (MayAsk(against, foot, OwnNumbers.TreeMet))
+                {
+                    her.Met.Remove(against);
+                    Meets(against, foot);
+                }
+                else if (!her.Met.TryGetValue(against, out var had) || had.Foot.DistanceTo(foot) >= 1)
+                    her.Met[against] = (_now, _step, foot);
             }
         }
         if (her.Met.Count > 0)
-            foreach (var (one, (at, step, feet)) in her.Met.ToArray())
-                if (Long(at, step) && her.Met.Remove(one)) Meets(one, feet);
+            foreach (var (one, (at, step, stood)) in her.Met.ToArray())
+                if ((Long(at, step) || MayAsk(one, stood, OwnNumbers.TreeMet)) && her.Met.Remove(one)
+                    && !_done.ContainsKey(one) && world.Stands(one) is { } now && now.DistanceTo(stood) < 1)
+                    Meets(one, now);
         // A look takes seconds: it is known what stands about before she is down there, while she still stands on it, and wherever her fire reaches it.
         // From high up the game itself doesn't say how high.
         var over = body.OverGround ?? (world.Ground(body.Feet) is { } ground ? body.Feet.Y - ground : 0);
@@ -356,9 +365,9 @@ internal sealed class OwnTrees(IOwnTreesWorld world)
             }
         }
 
-        void Meets(EntityId one, WorldPosition feet)
+        void Meets(EntityId one, WorldPosition foot)
         {
-            if (Fell(her, one, feet, destroys, fire: false)) Crashes(HuntTrap.At(feet, new(0, DragonNumbers.Hangs * size, 0)), 0);
+            if (Fell(her, one, foot, destroys, fire: false)) Crashes(HuntTrap.At(foot, new(0, DragonNumbers.Hangs * size, 0)), 0);
         }
 
         void Crashes(WorldPosition at, double after) => world.Shows(at, way, DragonFeel.Weight(size), after);

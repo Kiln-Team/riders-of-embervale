@@ -661,4 +661,17 @@ public sealed class IslandMindTests : IDisposable
         Assert.True(Raid.Ran);
         Assert.Equal(1.0, Turtle.Bar);
     }
+
+    /// <summary>Accepts uses the current visitor handed to it, not a visitor remembered from an earlier prompt check.</summary>
+    [Fact]
+    public void AcceptsUsesTheCurrentVisitorRatherThanAnEarlierOffer()
+    {
+        Before();
+        Step();
+        Assert.Equal("prompt/feed", Prompt);
+        Turtle.Accepts(_who with { At = new(0, 0, -5) });
+        Turtle.Accepts(_who with { Id = 99, At = new(0, 0, -5) });
+        Assert.Equal(Isle.Dozes, Turtle.Does);
+        Assert.Null(_game.Meal);
+    }
 }

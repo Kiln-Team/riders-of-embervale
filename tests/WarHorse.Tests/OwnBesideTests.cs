@@ -59,6 +59,43 @@ public sealed class OwnBesideTests(ITestOutputHelper output)
         return game;
     }
 
+    [Fact]
+    public void OrdersUseTheDragonsNameAndDescribeDefenseInsteadOfFollowing()
+    {
+        var game = LyingBesideOwner();
+        var dragon = game.StallOf(Ann)!.Chosen!;
+        Assert.Null(dragon.Name);
+        var stay = game.All.Order(Ann, stay: true)!.Value;
+        Assert.Equal("Your dragon waits here.", stay.For(EntityId.None));
+        Assert.True(game.Ride.Beside.Stays);
+
+        game.Rule.HorseDefendsOwner = true;
+        var defend = game.All.Order(Ann, stay: false)!.Value;
+        Assert.False(game.Ride.Beside.Stays);
+        Assert.Equal("own-dragon/guards", defend.Key);
+        Assert.Equal(new TextKey("own-dragon/name"), Assert.Single(defend.Args));
+        Assert.Equal("Your dragon waits here and can defend you nearby.", defend.For(EntityId.None));
+        dragon.Name = "Cinder";
+        var named = game.All.Order(Ann, stay: false)!.Value;
+        Assert.Equal("Cinder", Assert.Single(named.Args));
+        Assert.Equal("Cinder waits here and can defend you nearby.", named.For(EntityId.None));
+    }
+
+    [Theory]
+    [InlineData(false, true)]
+    [InlineData(true, false)]
+    public void FollowNeverPromisesDefenseWhenUnavailable(bool enabled, bool combat)
+    {
+        var game = LyingBesideOwner();
+        game.Rule.HorseDefendsOwner = enabled;
+        game.CombatOn = combat;
+        game.All.Order(Ann, stay: true);
+        var reply = game.All.Order(Ann, stay: false)!.Value;
+        Assert.False(game.Ride.Beside.Stays);
+        Assert.Equal("own-dragon/guard-off", reply.Key);
+        Assert.Equal("Your dragon waits here. Defense is off.", reply.For(EntityId.None));
+    }
+
     /// <summary>Standing dragon waiting on the ground, with her current forward frame returned after standing and settling.</summary>
     private static (FakeOwn Game, Vector3 Feet, Quaternion Level) StandingBesideOwner()
     {
@@ -543,5 +580,20 @@ public sealed class OwnBesideTests(ITestOutputHelper output)
         Assert.Equal(calls, game.AloneBreathCalls);
         Assert.Empty(game.Burnt);
         Assert.Empty(game.Struck);
+    }
+
+    [Fact]
+    public void DefendingTheOwnerInterruptsDrinkingEvenWithAStaleWaterTarget()
+    {
+        var (game, feet, level) = StandingBesideOwner();
+        game.Rule.MountsNeedCare = true;
+        game.LowDrinkTarget = (game.Ride.Body, game.Ride.Feet!.Yaw);
+        game.Run(20, () => game.Dragon.Step.Clip.Name == "drink_low");
+        Assert.Equal("drink_low", game.Dragon.Step.Clip.Name);
+        AddFoe(game, Wolf, feet + Vector3.Transform(new Vector3(0, 0, 18), level));
+        game.All.Seen(Ann, Wolf, 15, healing: false);
+        Assert.True(game.Ride.Beside.IsFighting);
+        game.Run(0.25);
+        Assert.False(game.Dragon.Step.Clip.Name.StartsWith("drink_low", StringComparison.Ordinal));
     }
 }

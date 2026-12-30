@@ -143,6 +143,10 @@
     "en": "Move as you do on foot. Gallop: {0} · Jump: {1} · Rear: {2} · Kick: {3} · Get off: {4}",
     "text": "Déplacez-vous comme à pied. Galoper : {0} · Sauter : {1} · Se cabrer : {2} · Ruer : {3} · Descendre : {4}"
   },
+  "window/ride-move": {
+    "en": "Move as you do on foot.",
+    "text": "Déplacez-vous comme à pied."
+  },
   "window/close": {
     "en": "Close",
     "text": "Fermer"
@@ -182,6 +186,30 @@
   "ride/tips": {
     "en": "Gallop: {0}  ·  Jump: {1}  ·  Rear: {2}  ·  Kick: {3}  ·  Get off: {4}",
     "text": "Galoper : {0}  ·  Sauter : {1}  ·  Se cabrer : {2}  ·  Ruer : {3}  ·  Descendre : {4}"
+  },
+  "ride/tip-gallop": {
+    "en": "Gallop: {0}",
+    "text": "Galoper : {0}"
+  },
+  "ride/tip-swim-fast": {
+    "en": "Swim fast: {0}",
+    "text": "Nager vite : {0}"
+  },
+  "ride/tip-jump": {
+    "en": "Jump: {0}",
+    "text": "Sauter : {0}"
+  },
+  "ride/tip-rear": {
+    "en": "Rear: {0}",
+    "text": "Se cabrer : {0}"
+  },
+  "ride/tip-kick": {
+    "en": "Kick: {0}",
+    "text": "Ruer : {0}"
+  },
+  "ride/tip-off": {
+    "en": "Get off: {0}",
+    "text": "Descendre : {0}"
   },
   "ride/closer": {
     "en": "Stand closer to the horse.",
@@ -370,6 +398,10 @@
   "wild/no-food": {
     "en": "Wild horses eat grain, vegetables, fruit and sugar. You have none of that with you.",
     "text": "Les chevaux sauvages mangent des céréales, des légumes, des fruits et du sucre. Vous n'en avez pas sur vous."
+  },
+  "wild/food-waits": {
+    "en": "Your bag is full: you get the food back as soon as there is room.",
+    "text": "Votre sac est plein : vous récupérerez la nourriture dès qu'il y aura de la place."
   },
   "wild/sated": {
     "en": "It has eaten enough. Stay calmly beside it until it trusts you.",
@@ -2059,6 +2091,10 @@
     "en": "Roll: press twice",
     "text": "Tonneau : deux fois"
   },
+  "own-dragon/roll-dodge": {
+    "en": "Roll: with left or right",
+    "text": "Tonneau : avec gauche ou droite"
+  },
   "own-dragon/off": {
     "en": "Let go",
     "text": "Lâcher prise"
@@ -2142,6 +2178,14 @@
   "own-dragon/home": {
     "en": "Your dragon flies home.",
     "text": "Votre dragon rentre."
+  },
+  "own-dragon/guards": {
+    "en": "{0} waits here and can defend you nearby.",
+    "text": "{0} attend ici et peut vous défendre si vous restez à proximité."
+  },
+  "own-dragon/guard-off": {
+    "en": "{0} waits here. Defense is off.",
+    "text": "{0} attend ici. La défense est désactivée."
   },
   "own-dragon/not-out": {
     "en": "Your dragon isn't out.",
@@ -2726,5 +2770,281 @@
   "music/list": {
     "en": "Name one, and after it the layers you want to hear alone, as in /horse music ground1 beat grand. There are:",
     "text": "Donnez un nom, puis les couches à entendre seules, par exemple /horse music ground1 beat grand. Il y a :"
+  },
+  "place/not-found": {
+    "en": "That place is no longer there.",
+    "text": "Cette place n'est plus là."
+  },
+  "place/no-permission": {
+    "en": "You can't use places in this base.",
+    "text": "Vous ne pouvez pas utiliser de places dans cette base."
+  },
+  "place/needs-roost": {
+    "en": "A dragon needs a Dragon Roost.",
+    "text": "Un dragon a besoin d'un perchoir de dragon."
+  },
+  "place/roost-only": {
+    "en": "Only a dragon can use a Dragon Roost.",
+    "text": "Seul un dragon peut utiliser un perchoir de dragon."
+  },
+  "place/too-small": {
+    "en": "{0} is too large for this place. Use a Wide Straw Bed.",
+    "text": "{0} est trop grand pour cette place. Utilisez une grande paillasse."
+  },
+  "place/taken": {
+    "en": "That place already belongs to {0}.",
+    "text": "Cette place appartient déjà à {0}."
+  },
+  "place/someone-mount": {
+    "en": "someone else's mount",
+    "text": "une autre monture"
+  },
+  "place/given": {
+    "en": "{0} now lives here ({1}).",
+    "text": "{0} vit maintenant ici ({1})."
+  },
+  "place/already-empty": {
+    "en": "This place is already empty.",
+    "text": "Cette place est déjà libre."
+  },
+  "place/emptied": {
+    "en": "This place is empty now.",
+    "text": "Cette place est maintenant libre."
+  },
+  "place/lost": {
+    "en": "{0}'s place is gone. It stays safely in your stable.",
+    "text": "La place de {0} a disparu. Votre monture reste en sécurité dans votre écurie."
+  },
+  "place/prompt-empty": {
+    "en": "Give this place to a mount",
+    "text": "Donner cette place à une monture"
+  },
+  "place/prompt-taken": {
+    "en": "{0}'s place",
+    "text": "Place de {0}"
+  },
+  "place/piece-straw-bed": {
+    "en": "Straw Bed",
+    "text": "Paillasse"
+  },
+  "place/piece-wide-straw-bed": {
+    "en": "Wide Straw Bed",
+    "text": "Grande paillasse"
+  },
+  "place/piece-stall": {
+    "en": "Stall",
+    "text": "Box"
+  },
+  "place/piece-roost": {
+    "en": "Dragon Roost",
+    "text": "Perchoir de dragon"
+  },
+  "place/piece-feed-trough": {
+    "en": "Feed Trough",
+    "text": "Mangeoire"
+  },
+  "place/piece-water-trough": {
+    "en": "Water Trough",
+    "text": "Abreuvoir"
+  },
+  "care/off": {
+    "en": "Mounts don't need feeding on this server.",
+    "text": "Les montures n'ont pas besoin d'être nourries sur ce serveur."
+  },
+  "care/full": {
+    "en": "{0} isn't hungry right now.",
+    "text": "{0} n'a pas faim pour le moment."
+  },
+  "care/fed": {
+    "en": "{0} has eaten, {1}%.",
+    "text": "{0} a mangé, {1} %."
+  },
+  "care/no-mount-near": {
+    "en": "Stand beside your mount to feed it.",
+    "text": "Placez-vous à côté de votre monture pour la nourrir."
+  },
+  "care/meat-needed": {
+    "en": "It eats raw meat. You have none with you.",
+    "text": "Il mange de la viande crue. Vous n'en avez pas sur vous."
+  },
+  "care/tip-food": {
+    "en": "{0} is getting hungry. Feed it by hand or put feed in a Feed Trough at its stable.",
+    "text": "{0} commence à avoir faim. Nourrissez-le à la main ou mettez du fourrage dans une mangeoire à son écurie."
+  },
+  "care/tip-water": {
+    "en": "{0} is getting thirsty. Let it stand in or beside water, or place a Water Trough at its stable.",
+    "text": "{0} commence à avoir soif. Laissez-le dans l'eau ou près de l'eau, ou placez un abreuvoir à son écurie."
+  },
+  "care/tip-rest": {
+    "en": "{0} is getting tired. Let it wait for a while, or send it home to rest in its stable.",
+    "text": "{0} commence à fatiguer. Laissez-le attendre un moment, ou renvoyez-le se reposer à son écurie."
+  },
+  "care/went-home": {
+    "en": "{0} went home.",
+    "text": "{0} est rentré à son écurie."
+  },
+  "care/warn-20-food": {
+    "en": "{0} is very hungry.",
+    "text": "{0} a très faim."
+  },
+  "care/warn-20-water": {
+    "en": "{0} is very thirsty.",
+    "text": "{0} a très soif."
+  },
+  "care/warn-20-rest": {
+    "en": "{0} is exhausted.",
+    "text": "{0} est épuisé."
+  },
+  "care/warn-0-food": {
+    "en": "{0} won't stay much longer without food.",
+    "text": "{0} ne restera plus longtemps sans nourriture."
+  },
+  "care/warn-0-water": {
+    "en": "{0} won't stay much longer without water.",
+    "text": "{0} ne restera plus longtemps sans eau."
+  },
+  "care/warn-0-rest": {
+    "en": "{0} won't stay much longer without rest.",
+    "text": "{0} ne restera plus longtemps sans repos."
+  },
+  "care/warn-soon-food": {
+    "en": "{0} will run away soon without food!",
+    "text": "{0} va bientôt s'enfuir sans nourriture !"
+  },
+  "care/warn-soon-water": {
+    "en": "{0} will run away soon without water!",
+    "text": "{0} va bientôt s'enfuir sans eau !"
+  },
+  "care/warn-soon-rest": {
+    "en": "{0} will run away soon without rest!",
+    "text": "{0} va bientôt s'enfuir sans repos !"
+  },
+  "care/ran-away": {
+    "en": "{0} has run away! Open your stable (F10) to mark where it went.",
+    "text": "{0} s'est enfui ! Ouvrez votre écurie (F10) pour marquer sa zone."
+  },
+  "care/is-ran-away": {
+    "en": "{0} ran away. Find it and feed it to win it back.",
+    "text": "{0} s'est enfui. Retrouvez-le et nourrissez-le pour le regagner."
+  },
+  "care/not-your-runaway": {
+    "en": "Only its owner can win {0} back.",
+    "text": "Seul son propriétaire peut regagner {0}."
+  },
+  "care/win-back-progress": {
+    "en": "{0} takes the food ({1}/{2}).",
+    "text": "{0} prend la nourriture ({1}/{2})."
+  },
+  "care/won-back": {
+    "en": "{0} trusts you again and is back in your stable!",
+    "text": "{0} vous fait de nouveau confiance et est de retour dans votre écurie !"
+  },
+  "care/marked-map": {
+    "en": "Marked the area (within {1} m) where {0} was last seen.",
+    "text": "Zone marquée (dans un rayon de {1} m) où {0} a été vu pour la dernière fois."
+  },
+  "care/marked-compass": {
+    "en": "Marked the direction of {0} on your compass.",
+    "text": "Direction de {0} marquée sur votre boussole."
+  },
+  "care/mark-failed": {
+    "en": "Could not mark {0} on the map right now.",
+    "text": "Impossible de marquer {0} sur la carte pour le moment."
+  },
+  "care/mark-label": {
+    "en": "{0} (search area)",
+    "text": "{0} (zone de recherche)"
+  },
+  "care/not-runaway": {
+    "en": "None of your mounts has run away.",
+    "text": "Aucune de vos montures ne s'est enfuie."
+  },
+  "window/tab-mounts": {
+    "en": "Mounts",
+    "text": "Montures"
+  },
+  "window/tab-places": {
+    "en": "Places",
+    "text": "Places"
+  },
+  "window/ran-away": {
+    "en": "Ran away",
+    "text": "Enfui"
+  },
+  "window/ran-away-note": {
+    "en": "It ran away. Mark the area on your map, find it and feed it to win it back.",
+    "text": "Il s'est enfui. Marquez la zone sur votre carte, retrouvez-le et nourrissez-le pour le regagner."
+  },
+  "window/mark-area": {
+    "en": "Mark area",
+    "text": "Marquer la zone"
+  },
+  "place/in-base": {
+    "en": "{0} in {1}",
+    "text": "{0} à {1}"
+  },
+  "place/none-yet": {
+    "en": "No place yet",
+    "text": "Pas encore de place"
+  },
+  "place/no-stable-note": {
+    "en": "No stable yet. Craft a Straw Bed, Wide Straw Bed or Stall at the Workbench and place it in a base.",
+    "text": "Pas encore d'écurie. Fabriquez une Paillasse, une Grande paillasse ou un Box à l'établi et posez-le dans une base."
+  },
+  "place/no-roost-note": {
+    "en": "No stable yet. Craft a Dragon Roost at the Workbench and place it in a base.",
+    "text": "Pas encore de perchoir. Fabriquez un Perchoir de dragon à l'établi et posez-le dans une base."
+  },
+  "place/none-built": {
+    "en": "Craft a Straw Bed, Wide Straw Bed, Stall or Dragon Roost at the Workbench and place it in a base.",
+    "text": "Fabriquez une Paillasse, une Grande paillasse, un Box ou un Perchoir de dragon à l'établi et posez-le dans une base."
+  },
+  "place/empty": {
+    "en": "Empty",
+    "text": "Libre"
+  },
+  "place/sheltered": {
+    "en": "Sheltered",
+    "text": "À l'abri"
+  },
+  "place/open-sky": {
+    "en": "Open sky",
+    "text": "À ciel ouvert"
+  },
+  "place/pick-mount": {
+    "en": "Click a mount below to give it this place.",
+    "text": "Cliquez sur une monture ci-dessous pour lui donner cette place."
+  },
+  "place/clear": {
+    "en": "Clear place",
+    "text": "Libérer la place"
+  },
+  "place/count-one": {
+    "en": "1 place",
+    "text": "1 place"
+  },
+  "place/count": {
+    "en": "{0} places",
+    "text": "{0} places"
+  },
+  "place/stays-in": {
+    "en": "Stays in its place",
+    "text": "Reste à sa place"
+  },
+  "place/out-and-about": {
+    "en": "Out and about",
+    "text": "En balade dehors"
+  },
+  "place/wander-on": {
+    "en": "{0} may stroll around its place by day.",
+    "text": "{0} peut se promener autour de sa place le jour."
+  },
+  "place/wander-off": {
+    "en": "{0} stays in its place now.",
+    "text": "{0} reste désormais à sa place."
+  },
+  "place/wander-off-server": {
+    "en": "Mounts staying out and about is off on this server.",
+    "text": "La promenade des montures à la maison est désactivée sur ce serveur."
   }
 }

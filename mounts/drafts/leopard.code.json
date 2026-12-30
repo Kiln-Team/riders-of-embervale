@@ -1,13 +1,24 @@
 {
   "comment": "The code's half of mounts/leopard.json; the makers' half is leopard.json beside it, and art/kit/game.py joins the two.",
   "order": 3,
+  "feet": {
+    "off": ["fall", "dead", "jump", "jump_air", "leap", "leap_air", "swim", "tread", "leap_fly", "leap_spring", "leap_spring_walk", "leap_spring_walk_2", "leap_spring_walk_3", "leap_spring_walk_4", "leap_spring_trot", "leap_spring_trot_2", "leap_spring_trot_3", "leap_spring_trot_4", "leap_spring_canter", "leap_spring_canter_2", "leap_spring_canter_3", "leap_spring_run", "leap_spring_run_2", "leap_spring_run_3", "pounce_spring", "pounce_fly", "pounce_run", "pounce_run_2", "pounce_run_3", "pounce_hit", "pounce_miss", "pounce_push", "pounce_rake", "crouch", "crouch_wiggle", "sit_down", "sit_watch", "sit_up", "eat_hand", "throw_left", "throw_left_round", "throw_right", "throw_right_round", "bed_down", "bed_rest", "bed_drop", "bed_sleep", "bed_wake", "bed_up", "bed_up_quick", "bed_spin", "bed_knead", "bed_knead_down", "bed_knead_low", "drink_in", "drink", "drink_out", "drink_low_in", "drink_low", "drink_low_out", "eat_trough_in", "eat_trough", "eat_trough_out"],
+    "settings": {"computeSettings": {"blendInTime": 0.0, "blendOutTime": 0.0, "blendPlaneVelocity": 0.45, "reachTolerance": 0.01, "angleValidityThreshold": 45.0, "heightDifferenceSettings": {"maxFootHeightDifferenceAllowedStand": 1.0, "maxFootHeightDifferenceAllowedCrouch": 1.0}}, "raycastSettings": {"updateRate": 1, "startOffset": 0.7, "distanceThreshold": 0.01}}
+  },
   "handling": {
+    "momentum": {"first": 1.17, "drive": 1.15, "build": 83, "ease_in": 4.4, "outward": 2.4},
+    "run_out": 5.25,
+    "run_out_per_speed": 0.48,
     "water": {
       "drift": 0.2,
       "strokes": {"swim": {"share": 0.05, "pushes": 8, "push": [0.04, 0.099]}},
       "wake": {"half": 0.32, "chest": 1.15, "rump": 1.4, "push": 0.4}
     },
-    "breathes_at": 1.85
+    "breathes_at": 1.85,
+    "footing": {"rise_rate": 8, "tilt_rate": 5.5, "roll_rate": 4.5, "max_pitch_rate": 42, "max_pitch_accel": 220, "max_roll_rate": 16, "max_roll_accel": 90, "crest_float": 0.12, "look_ahead": 0.62},
+    "hills": {"up_30_loss": 0.38, "up_max_loss": 0.55, "up_push_loss": 0.32, "uphill_breath": 0.55, "down_gain": 0.15, "boost_build": 0.9, "boost_fade": 2.4, "brace_from": 32, "brace_loss": 0.32},
+    "ground": {"snow": 1.0, "mud": 0.75, "shroud_mud": 0.65, "in": 0.45, "out": 0.6},
+    "path": {"hop_max": 1.35}
   },
   "mounting": {"reach": 4.75, "longest_walk": 5.6},
   "coats": [

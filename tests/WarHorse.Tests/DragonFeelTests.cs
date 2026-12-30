@@ -23,14 +23,19 @@ public sealed class DragonFeelTests
         internal readonly List<(EntityId Rider, double Metres)> Knocked = [];
         internal WorldPosition Body = Feet;
         internal Quaternion Turn = Quaternion.Identity;
-        public double? Ground(WorldPosition from, double down) => from.Y >= 100 && from.Y - down <= 100 ? 100 : null;
+        internal Func<double, double, double>? Land;
+        public double? Ground(WorldPosition from, double down)
+        {
+            var y = Land?.Invoke(from.X, from.Z) ?? 100;
+            return from.Y >= y && from.Y - down <= y ? y : null;
+        }
         public (WorldPosition Feet, Quaternion Turn)? Where(EntityId body) => (Body, Turn);
         public float Size(EntityId body) => 1;
         public void Tell(DragonBreathWord word) { }
         public void Tell(DragonFeltWord word) => Felt.Add(word);
         public void Tell(DragonStruckWord word) => Hits.Add(word);
         public void Tell(DragonCloudWord word) { }
-        public EffectsAmount Amount => EffectsAmount.Full;
+        public EffectsAmount Amount { get; set; } = EffectsAmount.Full;
         public void Jolts(WorldPosition at, in FeltShake shake, double hard)
         {
             Jolted++;
@@ -133,6 +138,64 @@ public sealed class DragonFeelTests
         var near = flames.Single(f => f.At.X == Feet.X + 5);
         Assert.Equal([near.Handle], screen.Stopped);
         Assert.Equal([near.At], screen.Doused);
+    }
+
+    /// <summary>When an older trench bursts again its short fire uses the seven heights the server measured for its sides, keeping the same effect, size, duration and light.</summary>
+    [Theory]
+    [InlineData(EffectsAmount.Full, 1f)]
+    [InlineData(EffectsAmount.Reduced, 0.67f)]
+    public void FireInAnEruptingTrenchUsesTheSevenHeightsMeasuredForItsSides(EffectsAmount amount, float share)
+    {
+        var host = new Server
+        {
+            Amount = amount,
+            Land = (x, _) => 100 + 0.35 * (x - Feet.X) - 1.1 * Math.Max(0, 1 - Math.Pow((x - Feet.X) / 2.5, 2)),
+        };
+        new DragonShow(host).Does(new(DragonDoes.Erupts, DragonPhase.Now, She, Feet, Vector3.UnitZ, HuntNumbers.SeamWide, Digs: true));
+        var sent = Assert.Single(host.Felt);
+        Assert.Equal(DragonFeltWord.Bearings, sent.Ground.Count);
+        Assert.Contains(sent.Ground, h => h > 0.2f);
+        Assert.Contains(sent.Ground, h => h < -0.2f);
+
+        var writer = new NetWriter();
+        sent.Encode(writer);
+        var reader = new NetReader(writer.ToArray());
+        var heard = DragonFeltWord.Decode(ref reader);
+        Assert.True(heard.Sound);
+        Assert.Equal(sent.Ground, heard.Ground);
+
+        var screen = new Screen();
+        var feels = new DragonFeels(screen);
+        feels.Hear(heard);
+        feels.Step(10);
+
+        // The eruption curtain stays on Show; the short fire passes all seven heights to Lies.
+        Assert.Contains(screen.Fight, f => f.Look == DragonKinds.Erupts);
+        var laid = Assert.Single(screen.Laid);
+        Assert.Equal(DragonKinds.RockBurns, laid.Look);
+        Assert.Equal(heard.At, laid.At);
+        Assert.Equal((float)(0.8 * DragonFeel.AsLarge), laid.Size, 4);
+        Assert.Equal(4f, laid.Number0);
+        Assert.Equal(DragonFeel.Lasts(DragonKinds.RockBurns, 4), laid.Lasts);
+        Assert.Equal(share, laid.Share, 3);
+        Assert.Equal(sent.Ground, laid.Ground);
+
+        var lit = Assert.Single(screen.Lit);
+        Assert.Equal(heard.At, lit.At);
+        Assert.Equal(4.3, lit.Seconds, 3);
+        Assert.Equal(8 * laid.Size, lit.Metres, 3);
+        feels.Hear(Says(DragonDoes.Douses, DragonPhase.Now) with { At = heard.At, Reach = 10 });
+        feels.Step(11);
+        Assert.Single(screen.Stopped);
+        Assert.Equal([heard.At], screen.Doused);
+
+        // Without measured heights it falls back to Show with the same short fire.
+        var flat = new Screen();
+        var flatFeels = new DragonFeels(flat);
+        flatFeels.Hear(heard with { Ground = [] });
+        flatFeels.Step(10);
+        Assert.Empty(flat.Laid);
+        Assert.Contains(flat.Fight, f => f.Look == DragonKinds.RockBurns);
     }
 
     [Theory]
@@ -732,6 +795,14 @@ public sealed class DragonFeelTests
             Fight.Add((look, at, turn, number0, number7, lasts));
             return new VfxHandle(++_handles);
         }
+        internal readonly List<(string Look, WorldPosition At, float Size, float Number0, float[] Ground, double? Lasts, float Share)> Laid = [];
+        public VfxHandle Lies(string look, WorldPosition at, float size, float number0, IReadOnlyList<float> ground, double? lasts, float share)
+        {
+            Laid.Add((look, at, size, number0, [.. ground], lasts, share));
+            return Show(look, at, Quaternion.Identity, size, number0, float.NaN, lasts);
+        }
+        internal readonly List<(WorldPosition At, double Seconds, float Metres)> Lit = [];
+        public void Burns(WorldPosition at, double seconds, float metres) => Lit.Add((at, seconds, metres));
         public VfxHandle Wear(string look, EntityId body, Slot slot)
         {
             Worn.Add((body, slot));

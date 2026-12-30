@@ -68,6 +68,8 @@ internal sealed class DrawnLooks(ILookHost host, HorseModels models, Action<stri
 
     /// <summary>Which animal this is, by its model: a player's game hears nothing else of that. Null for anything that isn't ours, and as long as it hasn't been looked at. Any thread.</summary>
     internal Mount? MountOf(EntityId horse) => _mounts.GetValueOrDefault(horse);
+    /// <summary>Visible mounts currently known on this screen. Any thread.</summary>
+    internal IEnumerable<EntityId> KnownMounts => _mounts.Keys;
 
     /// <summary>Whether it is drawn in saddle and bridle alone. Any thread.</summary>
     internal bool InTack(EntityId horse) => _tack.ContainsKey(horse);

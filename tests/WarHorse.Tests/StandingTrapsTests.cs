@@ -52,9 +52,9 @@ public sealed class StandingTrapsTests
         public TrapsRecord? Book => World;
         public IReadOnlyList<TrapHunter> Hunters() => Here;
         public bool NearBase(WorldPosition place) => AtBase;
-        public ITrapBody Raise(HuntTrap trap, EntityId near, Action<EntityId> cut, Action<EntityId> takes)
+        public ITrapBody Raise(HuntTrap trap, EntityId near, Action<EntityId> cut, Action<EntityId> takes, bool fallen)
         {
-            Bodies.Add(new() { All = this, Cut = cut, Takes = takes });
+            Bodies.Add(new() { All = this, Cut = cut, Takes = takes, Fell = fallen });
             return Bodies[^1];
         }
 
@@ -150,6 +150,8 @@ public sealed class StandingTrapsTests
         Assert.NotNull(_server.Hunt);
         // The server stops in the middle of the hunt: the trap is there again as new.
         _server.Ends(TrapEnd.Stopped);
+        Runs(1);
+        Assert.False(_server.Bodies[^1].Fell);
         _traps.Reset();
         Assert.Single(_server.World!.Traps);
         Assert.All(_server.Bodies, b => Assert.True(b.Gone));
@@ -167,7 +169,9 @@ public sealed class StandingTrapsTests
         _server.Bodies.Clear();
         _traps = new(_server);
         Runs(TrapNumbers.SmellsLeast - 5);
-        Assert.True(Assert.Single(_server.Bodies).Prompt);
+        var raised = Assert.Single(_server.Bodies);
+        Assert.True(raised.Prompt);
+        Assert.False(raised.Fell);
         Assert.Null(_server.Hunt);
         Runs(6);
         Assert.NotNull(_server.Hunt);
@@ -236,6 +240,59 @@ public sealed class StandingTrapsTests
         Assert.True(body.Prompt);
         body.Takes(Ada.Entity);
         Assert.Single(_server.Given);
+    }
+
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public void AFallenNetStaysDownWhenTheClearingEmptiesAndAfterAReload(bool duringCall)
+    {
+        var body = Lays();
+        if (duringCall)
+        {
+            Runs(TrapNumbers.SmellsLeast + 1);
+            Assert.NotNull(_server.Hunt);
+            _server.Ends(TrapEnd.FellEarly);
+            Runs(1);
+        }
+        else
+        {
+            body.Cut(Bo.Entity);
+            Assert.True(body.Fell);
+            Assert.Equal([(Bo.Entity, "trap/fell")], _server.Told);
+        }
+        Assert.True(body.Prompt);
+
+        // Everyone leaves until its pieces are lowered, then returns.
+        _server.Here = [Ada with { At = HuntTrap.At(Meadow, new(400, 0, 0)) }];
+        Runs(TrapNumbers.GoneAfter + 1);
+        Assert.True(body.Gone);
+        Assert.Equal(1, _traps.Count);
+
+        _server.Here = [Ada];
+        Runs(TrapNumbers.SmellsLeast + 60);
+        var raised = _server.Bodies[^1];
+        Assert.NotSame(body, raised);
+        Assert.True(raised.Fell);
+        Assert.Null(_server.Hunt);
+        Assert.True(raised.Prompt);
+        var told = _server.Told.Count;
+        raised.Cut(Bo.Entity);
+        Assert.Equal(told, _server.Told.Count);
+
+        // Saved with the world and reloaded: still fallen, still recoverable.
+        _traps.Reset();
+        _server.World = JsonSerializer.Deserialize<TrapsRecord>(JsonSerializer.Serialize(_server.World));
+        _server.Bodies.Clear();
+        _traps = new(_server);
+        Runs(TrapNumbers.SmellsLeast + 60);
+        var reloaded = Assert.Single(_server.Bodies);
+        Assert.True(reloaded.Fell);
+        Assert.Null(_server.Hunt);
+        Assert.True(reloaded.Prompt);
+        reloaded.Takes(Ada.Entity);
+        Assert.Equal((true, 0, 0), (reloaded.Gone, _traps.Count, _server.World!.Traps.Count));
+        Assert.Equal([Ada.Entity], _server.Given);
     }
 
     [Theory]

@@ -397,6 +397,101 @@ public sealed class ShoreTests : IDisposable
     }
 
     [Fact]
+    public void Shore_look_advances_through_all_points_and_times_out_under_small_budgets()
+    {
+        var life = AtTheEdge();
+        List<Flat> seen = [];
+        var land = new Land(Lake(60, 0.35))
+        {
+            NeverThere = at =>
+            {
+                var i = seen.IndexOf(at);
+                if (i < 0)
+                {
+                    i = seen.Count;
+                    seen.Add(at);
+                }
+                return i < WildNumbers.LooksPerStep;
+            },
+        };
+        var shore = new Shore(new(60, Level, 0), life);
+        var answer = Probe.Later;
+        for (var step = 0; step < 3 * WildNumbers.AsksInVain && answer == Probe.Later; step++)
+        {
+            var left = WildNumbers.LooksPerStep;
+            answer = shore.Look(land, ref left);
+        }
+        Assert.Equal(Probe.No, answer);
+        Assert.True(shore.InVain);
+        Assert.Equal(2 * Looks.Ways, seen.Count);
+
+        // Even a smaller budget advances across steps and reaches the same silent-round timeout.
+        HashSet<Flat> smallSeen = [];
+        var stuck = new Land(static _ => Level) { NeverThere = at => { smallSeen.Add(at); return true; } };
+        var small = new Shore(new(0, Level, 0), life);
+        var smallSteps = 0;
+        var smallAnswer = Probe.Later;
+        for (var max = 5 * WildNumbers.AsksInVain; smallSteps < max && smallAnswer == Probe.Later; smallSteps++)
+        {
+            var left = 5;
+            smallAnswer = small.Look(stuck, ref left);
+        }
+        Assert.Equal(Probe.No, smallAnswer);
+        Assert.True(small.InVain);
+        Assert.Equal(2 * Looks.Ways, smallSeen.Count);
+        Assert.Equal(4 * WildNumbers.AsksInVain, smallSteps);
+    }
+
+    [Fact]
+    public void Visit_switches_spots_or_gives_up_when_shore_ring_never_loads()
+    {
+        var middle = new Flat(1300, 1250);
+        Flat[] pools = [new(middle.X + 90, middle.Z), new(middle.X - 120, middle.Z)];
+        _ = Knowing((pools[0].X, pools[0].Z + 17), (pools[1].X, pools[1].Z + 17));
+        double To(Flat place) => pools.Min(pool => pool.To(place));
+        var land = new Land(place => Level + Math.Clamp((To(place) - 20) * 0.2, 0, 4)) { Pool = place => To(place) < 20 };
+        var stuckSpot = new Flat(pools[0].X, pools[0].Z + 17);
+        List<Flat> ring = [];
+        var wild = new FakeWild
+        {
+            Land = place => (Probe.Yes, new(place.X, land.Of(place), place.Z), true),
+            Deep = static _ => 0,
+            Pool = land.Pool,
+            Loads = place =>
+            {
+                if (place.To(stuckSpot) < 1 || place.To(stuckSpot) > 25) return false;
+                var i = ring.IndexOf(place);
+                if (i < 0)
+                {
+                    i = ring.Count;
+                    ring.Add(place);
+                }
+                return i < WildNumbers.LooksPerStep;
+            },
+        };
+        wild.Settings.Taming.WildHerds = WildHerdsAmount.None;
+        var ann = new EntityId(16);
+        wild.World.Characters[ann] = new CharacterKey(5, Guid.NewGuid());
+        wild.Players[ann] = new(ann, 1, new(middle.X, land.Of(middle), middle.Z));
+        var herds = new WildHerds(wild, wild.World, null!);
+        ulong step = 0;
+
+        var switched = herds.Visit(ann, 0, Mounts.Find(WildCroc.Key));
+        for (var i = 0; i < 4 * WildNumbers.AsksInVain + 200 && !switched.IsCompleted; i++) herds.Tick(new SaddleTick(++step, 1 / 30.0));
+        Assert.True(switched.IsCompleted);
+        Assert.Equal((true, "admin/herd-water"), (switched.Result.Ok, switched.Result.Key));
+        Assert.Equal(2 * Looks.Ways, ring.Count);
+        Assert.InRange(herds.Freed.Last().Home.X - middle.X, -141, -99);
+
+        ring.Clear();
+        var gaveUp = herds.Visit(ann, 0, Mounts.Find(WildCroc.Key));
+        for (var i = 0; i < 4 * WildNumbers.AsksInVain + 200 && !gaveUp.IsCompleted; i++) herds.Tick(new SaddleTick(++step, 1 / 30.0));
+        Assert.True(gaveUp.IsCompleted);
+        Assert.Equal((false, "admin/herd-no-water"), (gaveUp.Result.Ok, gaveUp.Result.Key));
+        Assert.Equal(2 * Looks.Ways, ring.Count);
+    }
+
+    [Fact]
     public void A_square_of_the_map_with_a_lake_in_it_has_a_home_for_one()
     {
         var life = AtTheEdge();

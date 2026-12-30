@@ -93,7 +93,7 @@ internal sealed partial class HuntMind
             if (now < heave.From || now - seconds >= heave.To) continue;
             if (now - seconds < heave.From) _heaved.Clear();
             var at = _way!.Feet + Vector3.Transform(heave.At, HuntWay.Level(_way.Yaw));
-            foreach (var hunter in _hunters.Values)
+            foreach (var hunter in Reached)
             {
                 var off = Undug(hunter.Now.At) - at;
                 if (!May(hunter.Now) || Through(hunter) || hunter.Now.Flies || Math.Abs(off.Y) > 2 || DragonPrey.Flat(off) > heave.Reach || !_heaved.Add(hunter.Now.Entity)) continue;

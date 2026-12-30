@@ -6,7 +6,9 @@ using Kiln;
 namespace WarHorse;
 
 /// <param name="clock">Milliseconds that go on; null: the computer's own.</param>
-internal sealed class OwnDragonPanel(Action<OwnDragonWord> says, KeyLearner keys, Func<long>? clock = null)
+/// <param name="showTips">Whether riding tips are shown; null: the player's setting.</param>
+/// <param name="barrelRoll">Which input rolls in the air; null: the server's setting.</param>
+internal sealed class OwnDragonPanel(Action<OwnDragonWord> says, KeyLearner keys, Func<long>? clock = null, Func<bool>? showTips = null, Func<BarrelRoll>? barrelRoll = null)
 {
     internal const float BreathFromBottom = 96, KeysFromBottom = 190;
     /// <summary>The server says something at least once a second. After so long without a word the flight is over here.</summary>
@@ -25,6 +27,8 @@ internal sealed class OwnDragonPanel(Action<OwnDragonWord> says, KeyLearner keys
     private OwnDragonModel? _sample;
     private bool _aims, _fires, _both;
     private readonly Func<long> _clock = clock ?? (static () => Environment.TickCount64);
+    private readonly Func<bool> _showTips = showTips ?? (static () => Settings.Player.ShowRidingTips);
+    private readonly Func<BarrelRoll> _barrelRoll = barrelRoll ?? (static () => Settings.Rules.BarrelRoll);
     /// <summary>When their keys were read last. After a window, or as they have only just got on, no click is a bite until then: it may be the one that shut the window. The other moves' keys wait as long.</summary>
     private long _read, _quietUntil;
     // Menus can open and shut between two input samples. Only the sampling thread touches the click itself.
@@ -51,7 +55,7 @@ internal sealed class OwnDragonPanel(Action<OwnDragonWord> says, KeyLearner keys
             Anchor = HudAnchor.BottomCenter,
             OffsetY = -BreathFromBottom,
             PlayHudOnly = true,
-            Preview = ui => Sample(ui, _breath, _painter.Breath),
+            Preview = ui => Sample(ui, _breath, (pen, model) => _painter.Breath(pen, model)),
         });
         _hints = Hud.Panel("own-dragon-keys", new HudPanelOptions
         {
@@ -62,7 +66,7 @@ internal sealed class OwnDragonPanel(Action<OwnDragonWord> says, KeyLearner keys
             Anchor = HudAnchor.BottomCenter,
             OffsetY = -KeysFromBottom,
             PlayHudOnly = true,
-            Preview = ui => Sample(ui, _hints, (pen, model) => _painter.Keys(pen, model, Named)),
+            Preview = ui => Sample(ui, _hints, (pen, model) => PaintKeys(pen, model)),
         });
         (_breath.Visible, _hints.Visible) = (false, false);
         Ui.Screens.Changed += ScreenChanged;
@@ -188,18 +192,29 @@ internal sealed class OwnDragonPanel(Action<OwnDragonWord> says, KeyLearner keys
     {
         MoveAnchor = null;
         if (_breath is not { } breath || _hints is not { } hints) return;
-        _model.Step(HorseHudPanel.StepsAside(Ui.Screens.Current) ? OwnDragonView.Nothing : Said, ui.DeltaSeconds);
+        StepHud(ui.DeltaSeconds, HorseHudPanel.StepsAside(Ui.Screens.Current));
         (breath.Visible, hints.Visible) = (_model.Alpha > 0, _model.Keys > 0);
         if (_model.Alpha > 0 && breath.IsVisible)
         {
             MoveAnchor = (breath.Rect, breath.Scale, _model.Alpha);
-            _painter.Breath(_pen.On(ui, breath.Rect.X, breath.Rect.Y, breath.Scale), _model);
+            _painter.Breath(_pen.On(ui, breath.Rect.X, breath.Rect.Y, breath.Scale), _model, showNeeds: Settings.Player.ShowWhatMyMountNeeds);
         }
         if (_model.Landing > 0 && breath.IsVisible) _painter.Landing(_pen.On(ui, breath.Rect.X, breath.Rect.Y, breath.Scale), _model, Named);
         // Exactly in the middle, for that is where their look goes: no panel somebody can move.
         if (_model.Mark > 0) _painter.Mark(_pen.On(ui, 0, 0, ui.Height / 1080), _model, ui.Width / ui.Height * 540, 540);
         if (_model.Charge > 0) _painter.Charge(_pen.On(ui, 0, 0, ui.Height / 1080), _model, ui.Width / ui.Height * 540, 540);
-        if (_model.Keys > 0 && hints.IsVisible) _painter.Keys(_pen.On(ui, hints.Rect.X, hints.Rect.Y, hints.Scale), _model, Named);
+        if (_model.Keys > 0 && hints.IsVisible) PaintKeys(_pen.On(ui, hints.Rect.X, hints.Rect.Y, hints.Scale));
+    }
+
+    internal void PaintKeys(IWildPen pen, OwnDragonModel? model = null) => _painter.Keys(pen, model ?? _model, Named, _barrelRoll());
+
+    internal IReadOnlyList<OwnKeys> KeysShown(OwnDragonShows? shows = null) =>
+        _painter.Rows(Named, shows ?? (_model.Now.Shows ? _model.Now.Phase : OwnDragonShows.Flies), (_model.Now.Moves & OwnMoves.Bite) != 0, _barrelRoll());
+
+    internal OwnDragonModel StepHud(double seconds, bool aside = false)
+    {
+        _model.Step(aside ? OwnDragonView.Nothing : Said, seconds, showTips: _showTips());
+        return _model;
     }
 
     private void Sample(UiDraw ui, HudPanel? panel, Action<IWildPen, OwnDragonModel> draw)

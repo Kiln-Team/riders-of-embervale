@@ -47,6 +47,32 @@ internal static class RideKeyNames
     internal static object[] Flying(KeyLearner keys) =>
         [Of(keys, RideAction.Sprint) ?? Texts.Local("key/sprint"), Of(keys, RideAction.Jump) ?? Texts.Local("key/jump"), Of(keys, RideAction.Sneak) ?? Texts.Local("key/sneak-only")];
 
+    /// <summary>The riding tips line for <paramref name="mount"/> on the player's screen.</summary>
+    internal static string Tips(KeyLearner keys, Mount mount) =>
+        Format(mount, Now(keys), forWindow: false, static (k, a) => Texts.Local(k, a));
+
+    /// <summary>
+    /// Formats the stable window's riding help or the in-world riding tips for <paramref name="mount"/>, mentioning only the actions
+    /// it can perform. Mounts with gallop, front blow and rear blow keep the existing lines unchanged.
+    /// </summary>
+    internal static string Format(Mount mount, object[] args, bool forWindow, Func<string, object[], string> text)
+    {
+        var gallop = mount.Gaits.Has(HorseGait.Gallop);
+        var rear = mount.Fights.Front is not null;
+        var kick = mount.Fights.Behind is not null;
+        if (gallop && rear && kick) return text(forWindow ? "window/ride-help" : "ride/tips", args);
+
+        List<string> parts = new(5);
+        if (gallop) parts.Add(text("ride/tip-gallop", [args[0]]));
+        else if (mount.Reins.Swimmer is { } swim && swim.Sprint > mount.Reins.Swim) parts.Add(text("ride/tip-swim-fast", [args[0]]));
+        parts.Add(text("ride/tip-jump", [args[1]]));
+        if (rear) parts.Add(text("ride/tip-rear", [args[2]]));
+        if (kick) parts.Add(text("ride/tip-kick", [args[3]]));
+        parts.Add(text("ride/tip-off", [args[4]]));
+        var joined = string.Join(forWindow ? " · " : "  ·  ", parts);
+        return forWindow ? $"{text("window/ride-move", [])} {joined}" : joined;
+    }
+
     /// <remarks>In the saddle the dodge key rears, and with "back" held kicks (src/HorseBlows.cs).</remarks>
     internal static object[] Compose(string? sprint, string? jump, string? dodge, string? sneak, Func<string, string> text,
         Func<string, object, string> fill) =>
@@ -66,14 +92,17 @@ internal sealed class KitClient
     /// <summary>After so long a ride without it the stick can't be read here.</summary>
     private const long NoStickMs = 2_000;
 
+    private sealed record TipsShown(long Until, Mount? Mount);
+
     private readonly KeyLearner _keys = new();
-    private readonly FeelTeller _feel;
+    private readonly FeelTeller<FlightFeel> _feel;
+    private readonly FeelTeller<RideFeel> _rideFeel;
     private StableWindow? _window;
     private HorseHudPanel? _horse;
     private WildHudPanel? _wild;
     private KeyListener? _listener;
     private IDisposable? _samples;
-    private long _tipsUntil;
+    private volatile TipsShown? _tips;
     private readonly bool[] _held = new bool[5];
     private bool _pressSaid;
     /// <summary>What of a taming's keys is down in this step, for the two rides that ask for them.</summary>
@@ -95,7 +124,13 @@ internal sealed class KitClient
     internal KitClient(NetChannel channel, ModContext context)
     {
         (_channel, _context) = (channel, context);
-        _feel = new(() => Settings.Player.FlightFeel, feel => channel.SendToServer(new HorseRequest(KitAsk.Feel, feel.ToString())));
+        _feel = new(() => Settings.Player.FlightFeel, feel => Tell(feel.ToString()));
+        _rideFeel = new(() => Settings.Player.RideFeel, feel => Tell(FlightFeels.Word(feel)));
+        bool Tell(string word)
+        {
+            try { return channel?.SendToServer(new HorseRequest(KitAsk.Feel, word)) == true; }
+            catch (Exception e) when (e is KilnUnavailableException or InvalidOperationException) { return false; }
+        }
         Alone One(string what) => new(what, () => _context?.Log);
         (_learnsNames, _learnsMoves) = (One("The names of a player's keys"), One("Which keys a player moves with"));
         // Each by itself: what goes wrong with one of them takes no key away from the others.
@@ -116,6 +151,7 @@ internal sealed class KitClient
         _steps =
         [
             (One("The end of one's own dragon's fire while a window is open"), () => _own?.Waits(Environment.TickCount64)),
+            (One("The wild mount under this player"), () => _wild?.Step()),
             (One("The dragon's bar"), () => _boss?.Step()),
             (One("The bars of a film"), FilmBars.Step),
             (One("The view behind a harpoon"), () => _harpoon?.Step()),
@@ -128,15 +164,22 @@ internal sealed class KitClient
 
     internal void OnView(HorseView view) => _window?.Receive(view);
 
+    internal static Mount? MountFrom(RideTipsMessage message) =>
+        message.Mount.Length > 0 ? Mounts.Find(message.Mount) : null;
+
+    internal static Mount TipsMount(Mount? named, Mount? riding) => named ?? riding ?? Mounts.Default;
+
     internal void OnTips(RideTipsMessage message)
     {
         if (!message.Show || !Settings.Player.ShowRidingTips)
         {
+            _tips = null;
             Hud.Remove(TipsLine);
             return;
         }
-        _tipsUntil = Environment.TickCount64 + TipsMs;
-        var line = Hud.Show(TipsLine, () => Environment.TickCount64 < _tipsUntil ? Texts.Local("ride/tips", RideKeyNames.Now(_keys)) : "",
+        _tips = new(Environment.TickCount64 + TipsMs, MountFrom(message));
+        var line = Hud.Show(TipsLine, () => _tips is { } tips && Environment.TickCount64 < tips.Until && Settings.Player.ShowRidingTips
+            ? RideKeyNames.Tips(_keys, TipsMount(tips.Mount, _horse?.RidingMount)) : "",
             HudAnchor.BottomCenter);
         line.PlayHudOnly = true;
     }
@@ -148,6 +191,7 @@ internal sealed class KitClient
         _moves?.Hears(message);
         _charge?.Hears(message);
         _feel.Hears(message.Mode);
+        _rideFeel.Hears(message.Mode);
     }
 
     /// <summary>A move of one of the mount keys is there again in so many seconds.</summary>
@@ -156,10 +200,18 @@ internal sealed class KitClient
     internal void OnCharge(MountCharge charge) => _charge?.Hears(charge);
 
     /// <summary>The wild horse beside this player, or under them.</summary>
-    internal void OnWild(WildHudMessage message) => _wild?.Receive(message);
+    internal void OnWild(WildHudMessage message)
+    {
+        _wild?.Receive(message);
+        _feel.Hears(message);
+    }
 
     /// <summary>The ride on a wild dragon this player is on.</summary>
-    internal void OnRide(DragonRideView view) => _dragon?.Receive(view);
+    internal void OnRide(DragonRideView view)
+    {
+        _feel.Hears(view);
+        _dragon?.Receive(view);
+    }
 
     /// <summary>A dragon that fights near this player.</summary>
     internal void OnBoss(DragonBossView view) => _boss?.Receive(view);
@@ -168,6 +220,7 @@ internal sealed class KitClient
     /// <summary>The flight on their own dragon.</summary>
     internal void OnOwnDragon(OwnDragonView view)
     {
+        _feel.Hears(view);
         _own?.Receive(view);
         _moves?.HearsExtra(view.Shows, OwnDragonPainter.Slots(view.Moves));
     }
@@ -203,6 +256,7 @@ internal sealed class KitClient
         FilmBars.Attach(action => RideKeyNames.Of(_keys, action));
         DragonShows.SkipsFinish = () => _channel.SendToServer(new FinishWord());
         _channel.Ready += OnServer;
+        Network.Disconnected += OnDisconnected;
         Client.Tick += OnTick;
         LearnKeys();
     }
@@ -229,9 +283,11 @@ internal sealed class KitClient
         if (_horse is not null)
         {
             _channel.Ready -= OnServer;
+            Network.Disconnected -= OnDisconnected;
             Client.Tick -= OnTick;
             FilmBars.Detach();
         }
+        ForgetFeel();
         _moves?.Detach();
         _charge?.Detach();
         _horse?.Detach();
@@ -245,6 +301,7 @@ internal sealed class KitClient
         DragonShows.Fight(false, false);
         _listener = null;
         _samples = null;
+        _tips = null;
         _window = null;
         _moves = null;
         _charge = null;
@@ -258,10 +315,24 @@ internal sealed class KitClient
         _harpoon = null;
     }
 
+    /// <summary>The server cleared what it knew of players' choices, or the connection ended.</summary>
+    internal void ForgetFeel()
+    {
+        _feel.Forget();
+        _rideFeel.Forget();
+    }
+
+    private void OnDisconnected(NetPeer peer)
+    {
+        if (peer.IsServer) ForgetFeel();
+    }
+
     // On a player who hosts, it is raised for each friend who joins too: their own panel stays.
     private void OnServer(NetPeer peer)
     {
         if (!peer.IsServer) return;
+        _tips = null;
+        ForgetFeel();
         _horse?.Forget();
         _moves?.Forget();
         _charge?.Forget();

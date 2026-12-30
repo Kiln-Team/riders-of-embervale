@@ -28,7 +28,58 @@
   "air": false
  },
  "parts": {
-  "armour": {"needed": true},
+  "armour": {"needed": true, "shallow": ["t1", "t4", "t4-crimson", "t4-violet", "t4-azure", "t4-forest", "t4-gilded", "l1"], "deep_low_drink": ["l3"]},
+  "home": {
+   "bed_back": 0.5,
+   "drink_stand": 1.86,
+   "eat_stand": 1.86,
+   "drink_low_stand": 1.28,
+   "clips": {
+    "bed_down": 5.6, "bed_rest": 10, "bed_drop": 3.6, "bed_sleep": 12, "bed_wake": 2.2,
+    "bed_flat_in": 3.4, "bed_flat": 12, "bed_flat_out": 2.8,
+    "bed_up": 4.0, "bed_up_quick": 2.45,
+    "nap_in": 2.6, "nap": 12, "nap_out": 2.0,
+    "drink_in": 1.9, "drink": 9, "drink_out": 2.1,
+    "drink_low_in": 2.4, "drink_low": 9, "drink_low_out": 2.6,
+    "eat_trough_in": 1.9, "eat_trough": 10, "eat_trough_out": 2.1
+   },
+   "wired": [
+    "bed_down", "bed_rest", "bed_drop", "bed_sleep", "bed_wake",
+    "bed_flat_in", "bed_flat", "bed_flat_out",
+    "bed_up", "bed_up_quick",
+    "nap_in", "nap", "nap_out",
+    "drink_in", "drink", "drink_out",
+    "drink_low_in", "drink_low", "drink_low_out",
+    "eat_trough_in", "eat_trough", "eat_trough_out"
+   ]
+  },
+  "yard": {
+   "tags": ["hoof"],
+   "clips": {
+    "greet": 4.4,
+    "groom_in": 2.2, "groom": 8.0, "groom_out": 2.0,
+    "play": 3.6,
+    "yard_shake": 2.8,
+    "roll": 9.67
+   },
+   "wired": ["greet", "groom_in", "groom", "groom_out", "play", "yard_shake", "roll"],
+   "solo": [
+    {"clip": "roll", "after_clip": "yard_shake", "bare_only": true, "clear_side": 1.0, "weight": 1.0},
+    {"clip": "yard_shake", "weight": 1.0},
+    {"clip": "play", "clear_behind": 2.0, "weight": 0.7}
+   ],
+   "meetings": [
+    {"kind": "greet", "with": ["hoof"], "ahead": 4.92, "angle": 180, "second_delay": 0.3, "clip": "greet", "exclude_armor": ["l3", "t1", "t6"], "weight": 1.4},
+    {"kind": "groom", "with": ["hoof"], "ahead": 2.35, "side": -0.94, "angle": 180, "second_delay": 0.3, "in_clip": "groom_in", "loop_clip": "groom", "out_clip": "groom_out", "loop_seconds": 8.0, "bare_only": true, "partner_bare_only": true, "weight": 1.2},
+    {"kind": "play", "with": ["hoof"], "ahead": 5.4, "angle": 180, "second_delay": 1.3, "clip": "play", "clear_behind": 2.0, "trot_seconds": 6.0, "weight": 1.0}
+   ],
+   "can_greet_roost": true,
+   "nest_greet_clip": "greet",
+   "nest_greet_delay": 1.2,
+   "nest_greet_min_size": 0.7,
+   "nest_greet_exclude_armor": ["l3", "t1", "t6"],
+   "nest_greet_distances": [[0.6, 5.90], [0.8, 7.66], [1.0, 9.25], [1.2, 10.68]]
+  },
   "herds": {
    "map": "",
    "size": [3, 6],
@@ -556,6 +607,7 @@
   "build": 170.0
  },
  "handling": {
+  "momentum": {"first": 1.05, "drive": 0.88, "build": 52, "ease_in": 4.1, "outward": 3.2},
   "back": 1.6,
   "set_off": 1.1,
   "push": 6.5,
@@ -583,7 +635,10 @@
   "leap_from": 3,
   "breathes_at": 2.25,
   "water": {"wet_from": 0.4, "wades_from": 1.1, "wades_until": 1.0, "swims_until": 1.7, "push": 2.6, "drag": 12, "brakes": [0.8, 0.25], "pull": 5, "ease": 0.35, "strokes": {"swim": {"share": 0, "pushes": 8, "push": [0.04, 0.096]}}, "wake": {"half": 0.4, "chest": 1.1, "rump": 1.2, "push": 0.4}},
-  "footing": {"shares": [0.8, 0.25], "legs_take": 4, "sinks": 0.12, "folds": 0.16, "off_the_ground": 0.15}
+  "footing": {"shares": [0.8, 0.25], "legs_take": 4, "sinks": 0.12, "folds": 0.16, "off_the_ground": 0.15, "rise_rate": 8, "tilt_rate": 5.5, "roll_rate": 4.5, "max_pitch_rate": 42, "max_pitch_accel": 220, "max_roll_rate": 16, "max_roll_accel": 90, "crest_float": 0.12, "look_ahead": 0.65, "stance": [0.215, 0.252, 0.03, 0.06, 0.5]},
+  "hills": {"up_30_loss": 0.48, "up_max_loss": 0.62, "up_push_loss": 0.45, "uphill_breath": 0.75, "down_gain": 0.15, "boost_build": 1.1, "boost_fade": 2.6, "brace_from": 28, "brace_loss": 0.4},
+  "ground": {"snow": 0.75, "mud": 0.75, "shroud_mud": 0.65, "in": 0.45, "out": 0.6},
+  "path": {"hop_max": 1.35, "max_nudge_deg": 5, "cliff_drop": 3.5}
  },
  "fights": {
   "front": {"clip": "rear", "hits_at": 1.5, "ahead": 1.6, "radius": 1.7, "again": 7, "strength": 1.5, "reaction": "heavy", "push": 60, "top_speed": 2.5},

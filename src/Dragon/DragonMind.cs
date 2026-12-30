@@ -120,10 +120,14 @@ internal sealed class DragonMind
     private Vector3 _looked;
     /// <summary>Seconds until the first flame meets the ground.</summary>
     private double _flameIn;
-    private bool _settled, _brokeOff, _looksForPrey, _sent;
+    private bool _settled, _settling, _brokeOff, _looksForPrey, _sent;
     /// <summary>Whose way low over the ground has been seen to be free: 1 the one wing's, 2 the other's, 4 its body's.</summary>
     private const int AllOfIt = 7;
+    /// <summary>Metres either end of a checked ray may shift before it is looked at again.</summary>
+    private const float WayMove = 0.1f;
     private int _waySeen;
+    /// <summary>Where each bit of <see cref="_waySeen"/> was seen to be free.</summary>
+    private readonly (Vector3 Start, Vector3 End)[] _wayRays = new (Vector3, Vector3)[3];
     /// <summary>The jet leaves its mouth now; it has done so on this dive; and it has met the ground.</summary>
     private bool _breathes, _breathed, _burnt, _swept;
     /// <summary>It shuts its wings on this dive.</summary>
@@ -533,7 +537,7 @@ internal sealed class DragonMind
         // A hill beside its way: from another side of its circle there is none. What nobody could look at is looked at again on the way down.
         _waySeen = 0;
         var even = IsEven(dive) && ComesOver(dive, at);
-        if (!even || !WayIsFree(dive))
+        if (!even || !WayIsFree(dive, _prey.At.Y + dive.Pass.Low))
         {
             _asks = DragonNumbers.LandEvery;
             Refused = even ? Refused with { Blocked = Refused.Blocked + 1 } : Refused with { Uneven = Refused.Uneven + 1 };
@@ -541,7 +545,7 @@ internal sealed class DragonMind
         }
         _dives++;
         (_dive, _flameIn) = (dive, dive.FlameAt);
-        (_settled, _brokeOff, _breathed, _burnt, _swept, _opens, _waySeen) = (false, false, false, false, false, false, 0);
+        (_settled, _settling, _brokeOff, _breathed, _burnt, _swept, _opens, _waySeen) = (false, false, false, false, false, false, false, 0);
         (_pull, _thinks, _sawAt) = (null, 0, 0);
         _looked = _prey.At;
         _shut = DragonClips.Shuts(dive.Falls, at.Y - _prey.At.Y - dive.Pass.Low);
@@ -637,7 +641,12 @@ internal sealed class DragonMind
                 why = WhyNot(at, players);
             }
             if (why == DragonGaveUp.No && _looksForPrey && !StillSees(at)) why = DragonGaveUp.SomethingBetween;
-            if (why == DragonGaveUp.No && _waySeen != AllOfIt && !WayIsFree(_dive)) why = DragonGaveUp.WayBlocked;
+            if (why == DragonGaveUp.No && _waySeen != AllOfIt && !WayIsFree(_dive, _way.Lowest)) why = DragonGaveUp.WayBlocked;
+            if (why == DragonGaveUp.No && _settling)
+            {
+                if (_waySeen == AllOfIt) (_settled, _settling) = (true, false);
+                else if (_flameIn - seconds < DragonNumbers.SettlesBefore) why = DragonGaveUp.WayBlocked;
+            }
             if (why != DragonGaveUp.No)
             {
                 (_brokeOff, GaveUp) = (true, why);
@@ -675,12 +684,13 @@ internal sealed class DragonMind
         if (Health < DragonNumbers.FleesBelow) return DragonGaveUp.Wounded;
         if (Still(players) is not { } prey) return DragonGaveUp.PreyWentOutOfReach;
         _prey = prey;
-        if (_settled) return DragonGaveUp.No;
+        if (_settled || _settling) return DragonGaveUp.No;
         // One that runs may be out of its reach for a moment. What counts is where they are when the place is settled.
         if (DragonAim.Best(_way, at, prey.At, _dive, _eyes, DragonPrey.Flat(prey.At - _looked) < DragonNumbers.Stands) is { } dive)
         {
             (_dive, _flameIn) = (dive, dive.FlameAt);
             _way.Aim(prey.At, dive.Falls, dive.Curve);
+            ForgetMovedWay(dive, _way.Lowest);
         }
         else dive = _dive with { Aside = double.MaxValue };
         if (_flameIn - DragonNumbers.ThinksEvery >= DragonNumbers.SettlesBefore) return DragonGaveUp.No;
@@ -689,11 +699,10 @@ internal sealed class DragonMind
             Lost = dive.Aside < double.MaxValue ? dive : null;
             return DragonGaveUp.NoWayDown;
         }
-        if (_waySeen != AllOfIt) return DragonGaveUp.WayBlocked;
         // Nobody else is burnt with one of the shroud's creatures.
         var fire = new DragonFire(dive.From, dive.To, 1, _rules());
         if (prey.Character is null && players.Any(p => fire.Along(p.At, DragonNumbers.FromPlayers - DragonNumbers.StripWide) is not null)) return DragonGaveUp.PlayerTooNear;
-        _settled = true;
+        _settling = true;
         return DragonGaveUp.No;
     }
 
@@ -705,21 +714,48 @@ internal sealed class DragonMind
         return free;
     }
 
+    /// <summary>Forgets any of the three looks whose ray has shifted since it was seen to be free.</summary>
+    private void ForgetMovedWay(in DragonDive dive, float low)
+    {
+        if (_waySeen == 0) return;
+        var on = Vector3.Normalize((dive.To - dive.From) with { Y = 0 });
+        for (var i = 0; i < 3; i++)
+        {
+            var side = 1 << i;
+            if ((_waySeen & side) == 0) continue;
+            var (start, end) = WayRay(dive, on, low, i);
+            if (Vector3.DistanceSquared(start, _wayRays[i].Start) > WayMove * WayMove || Vector3.DistanceSquared(end, _wayRays[i].End) > WayMove * WayMove)
+                _waySeen &= ~side;
+        }
+    }
+
     /// <summary>Three looks along its way low over the ground, one for each wing and one for its body, and each until somebody could take it. False: there is something.</summary>
-    private bool WayIsFree(in DragonDive dive)
+    private bool WayIsFree(in DragonDive dive, float low)
     {
         var on = Vector3.Normalize((dive.To - dive.From) with { Y = 0 });
-        for (var (side, off) = (1, DragonNumbers.Wing); side < AllOfIt; (side, off) = (side * 2, side == 1 ? -DragonNumbers.Wing : 0))
+        for (var i = 0; i < 3; i++)
         {
+            var side = 1 << i;
             if ((_waySeen & side) != 0) continue;
-            var aside = new Vector3(on.Z, 0, -on.X) * (float)off;
-            Vector3 start = dive.From + aside, end = dive.To + on * 20 + aside;
-            start.Y = end.Y = _prey.At.Y + (float)dive.Pass.Low;
+            var (start, end) = WayRay(dive, on, low, i);
             var free = _host.Clear(start, end);
             if (free == false) return false;
-            if (free == true) _waySeen |= side;
+            if (free == true)
+            {
+                _waySeen |= side;
+                _wayRays[i] = (start, end);
+            }
         }
         return true;
+    }
+
+    private static (Vector3 Start, Vector3 End) WayRay(in DragonDive dive, Vector3 on, float low, int index)
+    {
+        var off = index switch { 0 => DragonNumbers.Wing, 1 => -DragonNumbers.Wing, _ => 0 };
+        var aside = new Vector3(on.Z, 0, -on.X) * (float)off;
+        Vector3 start = dive.From + aside, end = dive.To + on * 20 + aside;
+        start.Y = end.Y = low;
+        return (start, end);
     }
 
     private Vector3 MouthOf(Vector3 at) => at + Vector3.Transform(DragonNumbers.Mouth, _attitude);

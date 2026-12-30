@@ -30,4 +30,10 @@ internal static class DragonArmor
 
     /// <summary>The item here, or none: its block is not in this start's data.</summary>
     internal static Kiln.ItemId ItemId => HorseArmors.ItemNamed(Item);
+
+    /// <summary>Her armor (The Stolen Night) goes no deeper than she does herself, so she may lie down in it (ART-HANDOVER.md).</summary>
+    internal static bool CanLieDownIn(string? armor) => string.IsNullOrEmpty(armor) || armor == Key;
+
+    /// <summary>No armor of hers clips deeply while drinking at ground level (ART-HANDOVER.md).</summary>
+    internal static bool CanDrinkLowIn(string? armor) => true;
 }

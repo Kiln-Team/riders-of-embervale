@@ -227,7 +227,8 @@ internal sealed partial class FakeHunt : IHuntHost, IHuntSteed
     public DragonRules Rules => new() { CanBeBeaten = Beatable };
     public IReadOnlyList<DragonVisitor> Players() => [.. Hunters.Values];
     public bool Sneaks(EntityId player) => Sneaking.Contains(player);
-    public bool? Clear(Vector3 from, Vector3 to) => !Wall;
+    internal Func<Vector3, Vector3, bool?>? Clears { get; set; }
+    public bool? Clear(Vector3 from, Vector3 to) => Clears is not null ? Clears(from, to) : !Wall;
     /// <summary>Metres from a base there.</summary>
     internal Func<Vector3, float> FromBase { get; set; } = static _ => 200;
     public bool NearBase(Vector3 at, float within) => FromBase(at) < within;
@@ -236,6 +237,8 @@ internal sealed partial class FakeHunt : IHuntHost, IHuntSteed
     private readonly Queue<(double At, Action Tells)> _became = [];
     /// <summary>For how many her health was made; 0: she doesn't know.</summary>
     public int MadeFor { get; init; }
+    /// <summary>The launch-time throw check passed with the last hit.</summary>
+    internal Func<Vector3, HuntThrow, float, (HuntThrow How, Vector3 Way)>? LastFlies { get; private set; }
     public void Lands(in HuntHit hit, Action<HuntThrow> became)
     {
         var how = Becomes(hit);
@@ -243,6 +246,12 @@ internal sealed partial class FakeHunt : IHuntHost, IHuntSteed
         Assert.True(hit.Way == default || Math.Abs(hit.Way.Length() - 1) < 0.001f, $"{hit}");
         Harmed.Add((Clock, hit));
         HarmedBy.Add(hit.Blow);
+    }
+
+    public void Lands(in HuntHit hit, Action<HuntThrow> became, Func<Vector3, HuntThrow, float, (HuntThrow How, Vector3 Way)> flies)
+    {
+        LastFlies = flies;
+        Lands(hit, became);
     }
 
     public void Sounds(DragonCue cue)

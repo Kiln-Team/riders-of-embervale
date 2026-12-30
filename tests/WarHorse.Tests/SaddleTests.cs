@@ -62,6 +62,20 @@ public sealed class SaddleTests : IDisposable
     }
 
     [Fact]
+    public void AFallenHorsesHelpPromptFallsBackToTheGamesOwnWord()
+    {
+        var lying = new EntityId(2049);
+        var helped = EntityId.None;
+        _world.RefuseOwnWords = true;
+        _saddle.OfferHelp(lying, Owner, player => { helped = player; return Task.FromResult(StableReply.Done("")); });
+        Assert.True(_world.Prompts.TryGetValue(lying, out var prompt));
+        Assert.Null(prompt.Text);
+        Assert.Empty(_world.Warnings);
+        _world.Press(Rider, lying);
+        Assert.Equal(Rider, helped);
+    }
+
+    [Fact]
     public void OnlyTheOwnerMountsUntilFriendsMay()
     {
         _world.Press(Other, Horse);

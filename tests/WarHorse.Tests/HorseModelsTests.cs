@@ -117,6 +117,24 @@ public sealed class HorseModelsTests
         Assert.Equal("pegasus", made.CoatOf(HorseModels.IdOf(made.NameOf("pegasus", null))));
     }
 
+    /// <summary>Every mount drawn bare at home is recognized by its coat (so prompts sit at its saddle) and marked bare (so tack sounds stay quiet).</summary>
+    [Fact]
+    public void BareHomeModelsAreRecognizedForAllAnimals()
+    {
+        var made = HorseModels.Made;
+        foreach (var coat in Liveries.All)
+        {
+            var bareName = made.BareNameOf(coat.Key);
+            var bareId = HorseModels.IdOf(bareName);
+            Assert.Equal(coat.Key, made.CoatOf(bareId));
+            Assert.True(made.IsBare(bareId), $"{coat.Key} bare model {bareName} should count as bare");
+            Assert.False(made.IsTack(bareId), $"{coat.Key} bare model {bareName} should not count as tack");
+            var overrideId = made.BareModelOn(coat.Key);
+            if (coat.Key == "pegasus") Assert.Null(overrideId);
+            else Assert.Equal(bareId, overrideId);
+        }
+    }
+
     /// <summary>A tamed one lives on in the body it had in the wild, and one that is made for its owner gets a body of its own: all three are drawn with one model, so nothing pops onto it or off it.</summary>
     [Fact]
     public void ATamedPegasusIsDrawnWithTheModelItHadInTheWild()

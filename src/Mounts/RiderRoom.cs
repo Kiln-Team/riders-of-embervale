@@ -248,13 +248,34 @@ internal static class RiderRoom
         }
     }
 
-    // By the gait, and in each by the seat. Around the circle of the seats lies a blend that is none: the same circle with a quiet back is some turns further on. All seats of a gait last as long as each other.
+    // The game advances by the smoothed gait's duration only if gait is the outer blend.
+    // Where the mount nests gait under its running leap, nest it under the choice to aim
+    // here too. The same circles, numbers and fades, but both clocks now change rate together.
     private static PlayerAnimBlend Mixed(Seat[] seats)
     {
-        var gaits = seats.GroupBy(seat => seat.At!.Value.Gait!.Value).ToDictionary(gait => Number(gait.Key), gait => Sits([.. gait]));
-        // One alone is there twice: Kiln wants two in a blend.
-        if (gaits.Count == 1) gaits[Number(seats[0].At!.Value.Gait!.Value + 1)] = gaits.Values.Single();
-        return Split(new() { Input = Goes.Gait, Smoothing = Goes.Glides }, gaits);
+        var rows = seats.GroupBy(seat => seat.At!.Value.Gait!.Value).ToArray();
+        if (Mounts.All.Any(m => m.Rider.Whose == seats[0].Animal && m.Leaps?.Running is { ByNumber: true })
+            && rows.All(row => row.Any(Aims)))
+            return new()
+            {
+                Input = Goes.Seat, Smoothing = Goes.Glides,
+                Nested =
+                {
+                    [Number(Goes.Turned)] = Gaits(false),
+                    [Number(Goes.Round - Goes.Turned)] = Gaits(true),
+                },
+            };
+        return Gaits(null);
+
+        static bool Aims(Seat seat) => seat.At!.Value.Seat >= Goes.Round / 2;
+
+        PlayerAnimBlend Gaits(bool? aiming)
+        {
+            var gaits = rows.ToDictionary(row => Number(row.Key), row => aiming is null ? Sits([.. row]) : Circle([.. row.Where(seat => Aims(seat) == aiming)]));
+            // One alone is there twice: Kiln wants two in a blend.
+            if (gaits.Count == 1) gaits[Number(rows[0].Key + 1)] = gaits.Values.Single();
+            return Split(new() { Input = Goes.Gait, Smoothing = Goes.Glides }, gaits);
+        }
     }
 
     private static PlayerAnimBlend Split(PlayerAnimBlend blend, Dictionary<string, (string? Clip, PlayerAnimBlend? Blend)> at)

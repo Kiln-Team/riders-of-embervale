@@ -248,6 +248,36 @@ public sealed partial class HorseKeeperTests : IDisposable
         Assert.True(Call().Ok);
     }
 
+    [Theory]
+    [InlineData("first", "water")]
+    [InlineData("first", "roof")]
+    [InlineData("rested", "water")]
+    [InlineData("rested", "roof")]
+    public void AFirstOrRestedCallAbortsIfItsOwnerEntersWaterOrGoesIndoorsDuringTheDelay(string which, string why)
+    {
+        if (which == "rested")
+        {
+            Call();
+            _kiln.Pets.Down(TheHorse().Id);
+            _kiln.Step(5);
+            _world.UtcNow += TimeSpan.FromMinutes(_world.Rules.RestMinutes + 1);
+        }
+        var search = new TaskCompletionSource<bool>();
+        _world.Searches.Enqueue(search.Task);
+        _world.UtcNow += TimeSpan.FromMinutes(1);
+        var before = _world.Expected.Count;
+        var call = _kiln.As(_mod, () => _keeper.Call(_ada.Entity.Id));
+        _kiln.StepUntil(() => _world.Expected.Count > before, maxSteps: 100);
+        Assert.False(call.IsCompleted);
+        if (why == "water") _world.OnFeet = false;
+        else _world.Roof = true;
+        search.SetResult(false);
+        _kiln.StepUntil(() => call.IsCompleted, maxSteps: 100);
+        Assert.Equal("horse/no-room", call.Result.Key);
+        Assert.Empty(_kiln.Pets.Bodies);
+        Assert.Equal(HorseWhereabouts.Home, State.Where);
+    }
+
     [Fact]
     public void ACallWhileSomebodyRidesSaysWho()
     {
@@ -471,5 +501,61 @@ public sealed partial class HorseKeeperTests : IDisposable
         _kiln.StepUntil(() => task.IsCompleted, maxSteps: 100);
         Assert.True(task.Result.Ok, task.Result.Reason);
         return task.Result;
+    }
+
+    [Fact]
+    public void AnOldFetchFlagCannotSummonASavedRunaway()
+    {
+        Assert.True(Call().Ok);
+        Assert.True(Ask(_keeper.SendHome).Ok);
+        _world.Rules.MountsNeedCare = _world.Rules.MountsCanRunAway = true;
+        var mine = _world.StableOf(Ada).TheChosen!;
+        mine.Care = new CareRecord { RanAway = new() };
+        _world.RecordOf(Ada).Comes = true;
+        Assert.Equal(LeftBehind.No, _kiln.As(_mod, () => _keeper.LeftBehindBy(_ada.Entity.Id)));
+        Assert.False(Ask(_keeper.Follow).Ok);
+        Assert.Empty(_kiln.Pets.Bodies);
+        Assert.True(mine.Care.HasRunAway);
+    }
+
+    [Fact]
+    public void AutomaticFetchLeavesAFightingMountWithItsOpponent()
+    {
+        _world.Rules.MountsGoHomeByThemselves = true;
+        Assert.True(Call().Ok);
+        PlaceBody(160);
+        _keeper.Defending = _ => true;
+        Assert.Equal(LeftBehind.No, _kiln.As(_mod, () => _keeper.LeftBehindBy(_ada.Entity.Id)));
+        _keeper.Defending = _ => false;
+        Assert.Equal(LeftBehind.Out, _kiln.As(_mod, () => _keeper.LeftBehindBy(_ada.Entity.Id)));
+    }
+
+    [Theory]
+    [InlineData(true)]
+    [InlineData(false)]
+    public void AFollowerThatCannotReachItsOwnerEventuallyGoesHome(bool auto)
+    {
+        _world.Rules.MountsGoHomeByThemselves = auto;
+        _world.Rules.MountsNeedCare = true;
+        Assert.True(Call().Ok);
+        PlaceBody(250);
+        _world.Roof = true;
+        MyStable.TheChosen!.Care = new() { Food = 0.1 };
+        var fetch = new HorseFetch(_world, _keeper);
+        void Watch(int steps)
+        {
+            for (var i = 0; i < steps; i++)
+            {
+                _kiln.As(_mod, () => fetch.Tick(1));
+                _kiln.Step(5);
+            }
+        }
+        Watch(5);
+        Assert.Empty(_kiln.Pets.Bodies);
+        Assert.True(_world.RecordOf(Ada).Comes);
+        Watch(65);
+        Assert.Equal(!auto, _world.RecordOf(Ada).Comes);
+        Assert.Equal(auto ? 0.4 : 0.1, MyStable.TheChosen.Care.Food);
+        Assert.Equal(auto, _world.KeysTold(_ada.Entity.Id).Contains("care/went-home"));
     }
 }

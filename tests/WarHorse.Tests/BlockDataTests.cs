@@ -136,19 +136,38 @@ public sealed class BlockDataTests
             Assert.True((string)block!["ai"]!["like"]! == "vukah", $"{name} is made from another creature than the one the patch is for");
             var tune = (JsonObject)block["ai"]!["tune"]!;
             Assert.Equal("true", (string)tune["SlopeAlignment.isEnabled"]!);
-            // The pegasus has no foot solver (LegsTests), so no leg of it takes a part of the slope: its body lies on it.
-            var feet = (string)block["animation"]! == "warhorse-moves";
-            Assert.Equal(feet ? "4" : null, (string?)tune["GenericFeetIKComponent.numGenericFeetIKCount"]);
-            Assert.Equal(feet ? "true" : null, (string?)tune["AnimationGraphComponent2.hasPostProcessGraph"]);
-            Assert.Equal(feet ? "true" : null, (string?)tune["ServerAnimationGraphComponent2.hasPostProcessGraph"]);
+            // Kiln writes the solver and post-process components from the animation block.
+            var anim = (string)block["animation"]!;
+            Assert.DoesNotContain(tune, field => field.Key.Contains("GenericFeetIK", StringComparison.Ordinal) || field.Key.Contains("hasPostProcessGraph", StringComparison.Ordinal));
+            var mount = anim == "pegasus-moves" ? Mounts.Find("pegasus")! : Mounts.Default;
             foreach (var way in (string[])["Longitudinal", "Lateral"])
             {
                 var share = double.Parse((string)tune[$"SlopeAlignment.default{way}Factor"]!, System.Globalization.CultureInfo.InvariantCulture);
-                // A player's screen reckons back from the horse's tilt to the slope.
-                Assert.Equal(way == "Longitudinal" ? feet ? Mounts.Default.Footing.Along : 1 : Mounts.Default.Footing.Across, share, 6);
+                // A player's screen reckons back from the mount's tilt to the slope.
+                Assert.Equal(way == "Longitudinal" ? mount.Footing.ServerAlong : mount.Footing.Across, share, 6);
                 Assert.Equal((string)tune[$"SlopeAlignment.default{way}Factor"]!, (string)tune[$"SlopeAlignment.current{way}Factor"]!);
             }
         }
+    }
+
+    /// <summary>A player's screen reckons back from the lean the server sends to the slope across: every animal's own share has to stand in all its creatures, the wild ones too.</summary>
+    [Fact]
+    public void EveryAnimalsShareOfASlopeAcrossIsTheOneItsCreaturesHave()
+    {
+        var read = 0;
+        foreach (var mount in Mounts.All)
+            foreach (var name in (string[])[$"{mount.Key}.creatures.json", $"{mount.Key}.wild.json"])
+            {
+                if (!System.IO.File.Exists(Path.Combine(AssetAndProjectTests.RepoRoot, "blocks", name))) continue;
+                foreach (var (creature, block) in (JsonObject)File("blocks", name)["creatures"]!)
+                    foreach (var when in (string[])["default", "current"])
+                    {
+                        if (block!["ai"]?["tune"]?[$"SlopeAlignment.{when}LateralFactor"] is not { } share) continue;
+                        Assert.True(Math.Abs(mount.Footing.Across - double.Parse((string)share!, System.Globalization.CultureInfo.InvariantCulture)) < 1e-6, $"{creature} in blocks/{name}: {share}, its mount leans by {mount.Footing.Across}");
+                        read++;
+                    }
+            }
+        Assert.True(read >= 10, $"only {read} found");
     }
 
     /// <summary>The smoke of the breath was far too thick. It is in the game's own jet: its puffs are made thinner and its fog is taken out, each as an entry of its own, for this player's eyes only, and

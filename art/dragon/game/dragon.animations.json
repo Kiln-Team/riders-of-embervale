@@ -4207,6 +4207,120 @@
           "loop": false,
           "blendIn": 0.3,
           "blendCurve": "SmoothStep"
+        },
+        "bed_rest": {
+          "clip": "bed_rest",
+          "loop": true,
+          "blendIn": 0.4,
+          "blendCurve": "SmoothStep"
+        },
+        "bed_sleep": {
+          "clip": "bed_sleep",
+          "loop": true,
+          "blendIn": 0.4,
+          "blendCurve": "SmoothStep"
+        },
+        "drink": {
+          "clip": "drink",
+          "loop": true,
+          "blendIn": 0.4,
+          "blendCurve": "SmoothStep"
+        },
+        "drink_low": {
+          "clip": "drink_low",
+          "loop": true,
+          "blendIn": 0.4,
+          "blendCurve": "SmoothStep"
+        },
+        "eat_trough": {
+          "clip": "eat_trough",
+          "loop": true,
+          "blendIn": 0.4,
+          "blendCurve": "SmoothStep"
+        },
+        "bed_down": {
+          "clip": "bed_down",
+          "loop": false,
+          "blendIn": 0.4,
+          "blendCurve": "SmoothStep"
+        },
+        "bed_drop": {
+          "clip": "bed_drop",
+          "loop": false,
+          "blendIn": 0.4,
+          "blendCurve": "SmoothStep"
+        },
+        "bed_up": {
+          "clip": "bed_up",
+          "loop": false,
+          "blendIn": 0.4,
+          "blendCurve": "SmoothStep"
+        },
+        "bed_up_quick": {
+          "clip": "bed_up_quick",
+          "loop": false,
+          "blendIn": 0.4,
+          "blendCurve": "SmoothStep"
+        },
+        "bed_wake": {
+          "clip": "bed_wake",
+          "loop": false,
+          "blendIn": 0.4,
+          "blendCurve": "SmoothStep"
+        },
+        "drink_in": {
+          "clip": "drink_in",
+          "loop": false,
+          "blendIn": 0.4,
+          "blendCurve": "SmoothStep"
+        },
+        "drink_low_in": {
+          "clip": "drink_low_in",
+          "loop": false,
+          "blendIn": 0.4,
+          "blendCurve": "SmoothStep"
+        },
+        "drink_low_out": {
+          "clip": "drink_low_out",
+          "loop": false,
+          "blendIn": 0.4,
+          "blendCurve": "SmoothStep"
+        },
+        "drink_out": {
+          "clip": "drink_out",
+          "loop": false,
+          "blendIn": 0.4,
+          "blendCurve": "SmoothStep"
+        },
+        "eat_trough_in": {
+          "clip": "eat_trough_in",
+          "loop": false,
+          "blendIn": 0.4,
+          "blendCurve": "SmoothStep"
+        },
+        "eat_trough_out": {
+          "clip": "eat_trough_out",
+          "loop": false,
+          "blendIn": 0.4,
+          "blendCurve": "SmoothStep"
+        },
+        "scratch": {
+          "clip": "scratch",
+          "loop": false,
+          "blendIn": 0.4,
+          "blendCurve": "SmoothStep"
+        },
+        "sniff_low": {
+          "clip": "sniff_low",
+          "loop": false,
+          "blendIn": 0.4,
+          "blendCurve": "SmoothStep"
+        },
+        "stretch": {
+          "clip": "stretch",
+          "loop": false,
+          "blendIn": 0.4,
+          "blendCurve": "SmoothStep"
         }
       },
       "layers": [

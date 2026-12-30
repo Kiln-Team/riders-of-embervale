@@ -77,13 +77,14 @@ public sealed class SpringsTests
 
     /// <summary>The solver lifts and lowers a hoof. Legs that stand off to the side come from joints it can't work with, and only a player would see them: then the log says so.</summary>
     [Theory]
-    [InlineData(0, 0, false)]
-    [InlineData(0.08, 25, false)]
-    [InlineData(1.2, 0, true)]
-    [InlineData(0, 90, true)]
-    public void LegsThatComeOutWrongAreNoticed(double aside, double turned, bool wrong)
+    [InlineData(0, 0, false, false)]
+    [InlineData(0.08, 25, false, false)]
+    [InlineData(1.2, 0, false, true)]
+    [InlineData(0, 90, false, true)]
+    [InlineData(1.28, 101, true, false)] // in the air the hind legs hang by clips of their own, which don't move the soles
+    public void LegsThatComeOutWrongAreNoticed(double aside, double turned, bool flies, bool wrong)
     {
-        var body = new HorseSprings.Body();
+        var body = new HorseSprings.Body { Flies = flies };
         for (var i = 0; i < HorseSprings.Settled; i++)
         {
             var place = new HorseSprings.Stance { X = 1L << 40, Y = 41L << 32, Z = i * 100_000_000L, Turn = Quaternion.CreateFromAxisAngle(Vector3.UnitY, 1) };
@@ -100,8 +101,8 @@ public sealed class SpringsTests
         Assert.Equal(wrong ? HorseSprings.Settled : 0, body.Wrong);
         Assert.InRange(body.Astray, wrong ? (HorseSprings.Settled - 1) * Frame - 1e-6 : 0, wrong ? (HorseSprings.Settled - 1) * Frame + 1e-6 : 0);
         Assert.Equal(body.Astray, body.Longest);
-        Assert.InRange(body.Strayed, aside - 1e-3, aside + 1e-3);
-        Assert.InRange(body.Turned, turned - 0.1, turned + 0.1);
+        Assert.InRange(body.Strayed, flies ? 0 : aside - 1e-3, flies ? 0 : aside + 1e-3);
+        Assert.InRange(body.Turned, flies ? 0 : turned - 0.1, flies ? 0 : turned + 0.1);
         // What the log says of the first horse: each hoof, and where the clip has it, seen from the horse.
         Assert.Contains($"{HorseSprings.Soles}: {Stands[0].Aside:0.00} 0.05 {Stands[0].Ahead:0.00} up 0.00 1.00 0.00", body.Told, StringComparison.Ordinal);
     }

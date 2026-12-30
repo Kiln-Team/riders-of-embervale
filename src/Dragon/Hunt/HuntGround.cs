@@ -160,12 +160,14 @@ internal sealed partial class HuntGround(IHuntGroundWorld world, HuntFloor? floo
     private const float HeapGap = 0.6f, HeapInHole = 0.3f;
     private const double HeapAfter = 0.1;
 
-    /// <summary>What is waiting for its step. <paramref name="Heaps"/>: so many heaps a hole throws up when it opens. A heap (<paramref name="Heap"/>) is <paramref name="Depth"/> high instead of deep.</summary>
-    private sealed record Want(HuntScar Scar, Vector3 Spot, float Half, float Depth, int Rank, double Due, Vector3 Way, bool Paint, int Heaps = 0, bool Heap = false, int Bank = 0);
+    /// <summary>What is waiting for its step. <paramref name="Heaps"/>: so many heaps a hole throws up when it opens. A heap (<paramref name="Heap"/>) is <paramref name="Depth"/> high instead of deep. <paramref name="Fire"/>: when her flames reach it, if it belongs to a stream that can break off.</summary>
+    private sealed record Want(HuntScar Scar, Vector3 Spot, float Half, float Depth, int Rank, double Due, Vector3 Way, bool Paint, int Heaps = 0, bool Heap = false, int Bank = 0, double Fire = double.NegativeInfinity);
 
     private enum Verdict { Digs, Waits, Shallow, Water, Shroud, Posts, Base, Spared, Holed }
 
     private readonly List<Want> _queue = [];
+    /// <summary>Trees and rocks in the way of a stream of fire: broken only once the flames get there, so none fall past where her fire broke off.</summary>
+    private readonly List<(Vector3 Spot, float Radius, double Due)> _breaks = [];
     /// <summary>One ball that has been taken or thrown up, and from when on the game's own ground shows it.</summary>
     private sealed class Taken(HuntDig dig)
     {
@@ -201,7 +203,7 @@ internal sealed partial class HuntGround(IHuntGroundWorld world, HuntFloor? floo
     /// <summary>The net is on its posts or on her: nothing is dug under the posts.</summary>
     internal bool NetHangs { get; set; } = true;
     internal HuntGroundCount Count { get; private set; }
-    internal int Queued => _queue.Count + (_held is null ? 0 : 1);
+    internal int Queued => _queue.Count + _breaks.Count + (_held is null ? 0 : 1);
 
     // ---------------------------------------------------------------------------------------------- what a blow leaves
 
@@ -335,8 +337,9 @@ internal sealed partial class HuntGround(IHuntGroundWorld world, HuntFloor? floo
                     foreach (var turn in (int[])[-28, 0, 28])
                     {
                         var spot = at + Turned(way, turn) * far;
-                        Paint(spot, 4, 0.08 * i++);
-                        world.Breaks(spot, 4, 0.1, true);
+                        var wait = 0.08 * i++;
+                        Paint(spot, 4, wait, fire: wait);
+                        Breaks(spot, 4, wait);
                     }
                 }
                 break;
@@ -344,12 +347,16 @@ internal sealed partial class HuntGround(IHuntGroundWorld world, HuntFloor? floo
         }
     }
 
-    /// <summary>Her fire broke off: what of a trench hasn't come yet doesn't come.</summary>
-    internal void BreaksOff() => _queue.RemoveAll(w => w.Scar == HuntScar.Trench && w.Due > _now);
+    /// <summary>Her fire broke off: what her flames haven't reached yet doesn't dig, burn or fall.</summary>
+    internal void BreaksOff()
+    {
+        _queue.RemoveAll(w => w.Fire > _now);
+        _breaks.RemoveAll(b => b.Due > _now);
+    }
 
     private static Vector3 Turned(Vector3 way, float degrees) => Vector3.Transform(way, HuntWay.Level(degrees));
 
-    private void Adds(HuntScar scar, Vector3 spot, float wide, float deep, int rank, double wait, Vector3 way = default, bool paint = false, int heaps = 0)
+    private void Adds(HuntScar scar, Vector3 spot, float wide, float deep, int rank, double wait, Vector3 way = default, bool paint = false, int heaps = 0, double fire = double.NegativeInfinity)
     {
         if (!_digs && !paint) return;
         // A blow comes from her feet or her mouth; what it leaves lies where the ground is, however far down a trench runs into a hollow.
@@ -360,7 +367,7 @@ internal sealed partial class HuntGround(IHuntGroundWorld world, HuntFloor? floo
             _ = _land.Knows(spot, Ball(wide / 2, deep) + Beyond);
             world.Expects(spot);
         }
-        _queue.Add(new(scar, spot, wide / 2, deep, rank, _now + wait, way, paint, heaps));
+        _queue.Add(new(scar, spot, wide / 2, deep, rank, _now + wait, way, paint, heaps, Fire: double.IsFinite(fire) ? _now + fire : double.NegativeInfinity));
     }
 
     private void Crater(HuntScar scar, Vector3 at, float wide, float deep, int rank, int heaps = 0, Vector3 way = default)
@@ -369,7 +376,13 @@ internal sealed partial class HuntGround(IHuntGroundWorld world, HuntFloor? floo
         Adds(scar, at, wide, deep, rank, 0, way, heaps: heaps);
     }
     private void Furrow(HuntScar scar, Vector3 at, double wait) => Adds(scar, at, 2.5f, 0.6f, 3, wait);
-    private void Paint(Vector3 at, float radius, double wait) => Adds(HuntScar.Burnt, at, 2 * radius, 0, 4, wait, paint: true);
+    private void Paint(Vector3 at, float radius, double wait, double fire = double.NegativeInfinity) => Adds(HuntScar.Burnt, at, 2 * radius, 0, 4, wait, paint: true, fire: fire);
+
+    private void Breaks(Vector3 spot, float radius, double wait)
+    {
+        if (wait <= 0) world.Breaks(spot, radius, 0, true);
+        else _breaks.Add((spot, radius, _now + wait));
+    }
 
     /// <summary>
     /// Earth thrown up where the rim of her great crater comes is swept away with it: left standing, the wall there would be higher by that, and the crater had to be less deep than she lies in it. So the
@@ -459,12 +472,17 @@ internal sealed partial class HuntGround(IHuntGroundWorld world, HuntFloor? floo
     {
         var bites = (int)MathF.Floor(length / TrenchEvery) + 1;
         // Every third bite throws its earth to both sides.
-        for (var i = 0; i < bites; i++) Adds(HuntScar.Trench, from + way * Math.Min(i * TrenchEvery, length), TrenchWide, TrenchDeep, 0, over * i / bites, way, heaps: i % 3 == 1 ? 2 : 0);
+        for (var i = 0; i < bites; i++)
+        {
+            var at = over * i / bites;
+            Adds(HuntScar.Trench, from + way * Math.Min(i * TrenchEvery, length), TrenchWide, TrenchDeep, 0, at, way, heaps: i % 3 == 1 ? 2 : 0, fire: at);
+        }
         for (var on = 3f; on < length; on += 6)
         {
             var spot = from + way * on;
-            Paint(spot, 3, over * on / length + BurntAfter);
-            world.Breaks(spot, 4, over * on / length, true);
+            var at = over * on / length;
+            Paint(spot, 3, at + BurntAfter, fire: at);
+            Breaks(spot, 4, at);
         }
     }
 
@@ -527,6 +545,16 @@ internal sealed partial class HuntGround(IHuntGroundWorld world, HuntFloor? floo
         foreach (var one in world.Gone()) floor?.Gone(one);
         // From when she is loose it has to be known at any time what stands there: a crater that opens a second after her blow is no crater of hers.
         if (!NetHangs) world.Expects(floor?.Middle ?? Vector3.Zero);
+        if (destroys == FireDestroys.Nothing) _breaks.Clear();
+        else
+            for (var i = 0; i < _breaks.Count;)
+                if (_breaks[i].Due <= _now)
+                {
+                    var (spot, radius, _) = _breaks[i];
+                    _breaks.RemoveAt(i);
+                    world.Breaks(spot, radius, 0, true);
+                }
+                else i++;
         world.Step(seconds);
         while (_settling.TryPeek(out var one) && one.Shows <= _now)
         {
@@ -881,6 +909,7 @@ internal sealed partial class HuntGround(IHuntGroundWorld world, HuntFloor? floo
     internal void Forgets(Vector3 middle, float radius)
     {
         _queue.RemoveAll(w => Flat(w.Spot - middle) < radius * radius);
+        _breaks.RemoveAll(b => Flat(b.Spot - middle) < radius * radius);
         if (_held is { } held && Flat(held.Want.Spot - middle) < radius * radius) _held = null;
     }
 

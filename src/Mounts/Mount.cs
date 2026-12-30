@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: MIT
+using System.Collections.Frozen;
 using Kiln;
 
 namespace WarHorse;
@@ -30,6 +31,10 @@ internal sealed class Mount
     internal GiftRanges Gifts { get; }
     /// <summary>Null: nothing fits it.</summary>
     internal Armour? Armour { get; }
+    /// <summary>Per-animal home bed/trough geometry and care clip lengths (<c>parts.home</c>); null when not authored yet.</summary>
+    internal HomeSpecs? Home { get; }
+    /// <summary>Per-animal daytime yard clip lengths, solo acts, and pair meetings (<c>parts.yard</c>); null when not authored yet.</summary>
+    internal YardSpecs? Yard { get; }
     internal Gaits Gaits { get; }
     internal Reins Reins { get; }
     internal Lean Lean { get; }
@@ -37,6 +42,10 @@ internal sealed class Mount
     /// <summary>Where a rider sits, and how they get there.</summary>
     internal MountTimes Times { get; }
     internal Footing Footing { get; }
+    internal Hills Hills { get; }
+    internal Pathing Path { get; }
+    /// <summary>Animation states of this mount's great leaps and pounces where terrain suspension must stand back.</summary>
+    internal FrozenSet<uint> CarriedStates { get; }
     internal Fights Fights { get; }
     internal Habits Habits { get; }
     /// <summary>All clips that code starts on it.</summary>
@@ -75,11 +84,15 @@ internal sealed class Mount
         WildCoats = Wild is not null ? [.. Coats.Select(coat => coat.Key)] : [];
         (Kinds, Gifts) = (new(file, Coats[0].Key), new(file));
         Armour = parts?.Find("armour") is { } armour ? Armour.Of(armour) : null;
+        Home = parts?.Find("home") is { } home ? new(home) : null;
+        Yard = parts?.Find("yard") is { } yard ? new(yard) : null;
         Reins = new(file, Gaits);
         Lean = new(file, Gaits, Reins);
         Clips = new(file, Gaits);
         Times = new(file);
         Footing = new(file);
+        Hills = new(file);
+        Path = new(file);
         var moves = new Moves(file);
         (Fights, Habits, Moves) = (new(file, moves), new(file, moves), moves.All);
         Voice = new(file);
@@ -92,6 +105,7 @@ internal sealed class Mount
         LeapMove = all.FirstOrDefault(move => move.AfterLeap is not null);
         GuardJump = parts?.Find("slam") is { } slam ? GuardJump.Slam(slam, file)
             : Leaps is { } l && LeapMove is { } m && !KeyMoves.Any(move => move.Held is null) ? GuardJump.From(l, m) : null;
+        CarriedStates = BuildCarriedStates(Leaps, all, GuardJump);
         // Until the tools in art/ write a section about its room.
         var room = file["made"]["room"];
         Ways = PlaceWay.Read(file["made"].Find("ways"));
@@ -102,6 +116,30 @@ internal sealed class Mount
 
     /// <param name="files">The text of each file by its key, for one that is mostly like another one.</param>
     internal static Mount Read(string key, Func<string, string?> files) => new(MountPart.File(key, files));
+
+    private static FrozenSet<uint> BuildCarriedStates(Leaps? leaps, IReadOnlyList<KeyMove> moves, GuardJump? guardJump)
+    {
+        HashSet<uint> states = [];
+        if (leaps is not null)
+        {
+            if (leaps.Springs is { } s) states.Add(s.State);
+            if (leaps.Flies is { } f) states.Add(f.State);
+            if (leaps.Running is { } r)
+                foreach (var sp in r.Springs) states.Add(sp.Look.State);
+        }
+        foreach (var m in moves)
+            if (m.Springs is { } sp)
+            {
+                states.Add(sp.Up.State);
+                states.Add(sp.Flies.State);
+            }
+        if (guardJump is not null)
+        {
+            if (guardJump.Springs is { } gs) states.Add(gs.State);
+            if (guardJump.Flies is { } gf) states.Add(gf.State);
+        }
+        return states.Count == 0 ? FrozenSet<uint>.Empty : states.ToFrozenSet();
+    }
 
     public override string ToString() => Key;
 }

@@ -1,0 +1,178 @@
+{
+  "format": 1,
+  "comment": "The six stable and care pieces players craft and place inside a base, all using their cooked custom models from assets/assets.json (ART-HANDOVER.md). Placed templates are kiln-warhorse.<name>.prop. Feed Trough stays one container for its whole life: non-craftable prop feed-trough-look supplies its 2.20x0.75x0.96 box collider via visual.like (Kiln 33.42 forbids colliders directly on ContainerBlock), and non-craftable prop feed-trough-fill (models/stable/feed_trough_fill, tiny 5 cm box buried in the trough's floor) is placed at the same origin while the trough holds mount feed. Per-language texts on PropBlock/ContainerBlock require Kiln after 33.43 (minimum stays 33.42), so item names/descriptions stay English here while prompts/UI/chat are localized in i18n/.",
+  "props": {
+    "straw-bed": {
+      "name": "Straw Bed",
+      "description": "A bed of straw for one mount. Place it under a roof in a base, then give the place to a mount.",
+      "visual": { "model": "ebff8763-9e9d-528c-8d09-c70222a2f29a", "icon": "icons/stable/straw-bed.png" },
+      "colliders": [ { "center": [0, 0.025, 0], "size": [2.2, 0.05, 2.8] } ],
+      "placement": { "on": "floor", "inBase": true },
+      "recipe": {
+        "station": "0x4da88f73",
+        "needs": {
+          "Material_T1_Plant_Fibre": 15,
+          "Material_T1_Twigs": 8,
+          "Material_T1_Wood_Logs": 4
+        },
+        "unlock": "knowledge:war-horn"
+      }
+    },
+    "wide-straw-bed": {
+      "name": "Wide Straw Bed",
+      "description": "A wide bed of straw for a larger mount. Place it under a roof in a base, then give the place to a mount.",
+      "visual": { "model": "70280450-33cd-55f5-b657-3d96751e3daa", "icon": "icons/stable/straw-bed-wide.png" },
+      "colliders": [ { "center": [0, 0.03, 0], "size": [3.5, 0.06, 4.5] } ],
+      "placement": { "on": "floor", "inBase": true },
+      "recipe": {
+        "station": "0x4da88f73",
+        "needs": {
+          "Material_T1_Plant_Fibre": 25,
+          "Material_T1_Twigs": 12,
+          "Material_T1_Wood_Logs": 8
+        },
+        "unlock": "knowledge:war-horn"
+      }
+    },
+    "stable-stall": {
+      "name": "Stall",
+      "description": "A covered stall with straw and rails for one mount. Counts as sheltered on its own.",
+      "visual": { "model": "18060962-ec22-560c-813a-4372b1d44221", "icon": "icons/stable/stall.png" },
+      "colliders": [
+        { "center": [-1.95, 1.7, 2.45], "size": [0.25, 3.4, 0.25] },
+        { "center": [-1.95, 1.7, -0.02], "size": [0.25, 3.4, 0.25] },
+        { "center": [-1.95, 1.7, -2.5], "size": [0.25, 3.4, 0.25] },
+        { "center": [1.95, 1.7, 2.45], "size": [0.25, 3.4, 0.25] },
+        { "center": [1.95, 1.7, -0.02], "size": [0.25, 3.4, 0.25] },
+        { "center": [1.95, 1.7, -2.5], "size": [0.25, 3.4, 0.25] },
+        { "center": [-1.95, 0.8, -0.02], "size": [0.14, 1.6, 4.7] },
+        { "center": [1.95, 0.8, -0.02], "size": [0.14, 1.6, 4.7] },
+        { "center": [0, 0.92, -2.58], "size": [3.7, 1.84, 0.14] },
+        { "center": [-0.42, 4.8, 0], "size": [0.85, 0.46, 5.95] },
+        { "center": [-1.26, 4.2, 0], "size": [0.85, 0.46, 5.95] },
+        { "center": [-2.1, 3.6, 0], "size": [0.85, 0.46, 5.95] },
+        { "center": [0.42, 4.8, 0], "size": [0.85, 0.46, 5.95] },
+        { "center": [1.26, 4.2, 0], "size": [0.85, 0.46, 5.95] },
+        { "center": [2.1, 3.6, 0], "size": [0.85, 0.46, 5.95] },
+        { "center": [0, 0.03, 0], "size": [3, 0.06, 4.2] }
+      ],
+      "placement": { "on": "floor", "inBase": true },
+      "recipe": {
+        "station": "0x4da88f73",
+        "needs": {
+          "Material_T1_Wood_Logs": 20,
+          "Material_T1_Plant_Fibre": 20,
+          "Material_T1_Twigs": 15,
+          "Material_T1_Nails": 10
+        },
+        "unlock": "knowledge:war-horn"
+      }
+    },
+    "roost": {
+      "name": "Dragon Roost",
+      "description": "A wide ring of stone, bones and embers for a tamed dragon. Needs no roof.",
+      "visual": { "model": "667428f6-03ae-582a-b1be-a5cec83f80c2", "icon": "icons/stable/dragon_roost.png" },
+      "colliders": [
+        { "center": [0, 0.04, 0.2], "size": [15, 0.08, 13.4] },
+        { "center": [-9.48, 0.65, -4.2], "size": [1.6, 1.6, 1.3] },
+        { "center": [-10.09, 0.9, -1.6], "size": [1.6, 2.1, 1.3] },
+        { "center": [-9.99, 0.55, 1.2], "size": [1.6, 1.4, 1.3] },
+        { "center": [-9.58, 0.85, 3.9], "size": [1.6, 2, 1.3] },
+        { "center": [-9.79, 0.45, 6.4], "size": [1.6, 1.2, 1.3] },
+        { "center": [-7.21, 0.5, -6.8], "size": [1.6, 1.3, 1.3] },
+        { "center": [-4.74, 0.35, -8.2], "size": [1.6, 1, 1.3] },
+        { "center": [9.58, 0.65, 5.4], "size": [1.6, 1.6, 1.3] },
+        { "center": [9.17, 0.3, 7.4], "size": [1.6, 0.9, 1.3] },
+        { "center": [7.7, 0.25, 6.6], "size": [0.8, 0.5, 1.1] },
+        { "center": [-7.9, 0.5, 5.7], "size": [0.9, 1, 2.4] }
+      ],
+      "placement": { "on": "floor", "inBase": true },
+      "tweak": { "equipment.maxDistance": 24 },
+      "recipe": {
+        "station": "0x4da88f73",
+        "needs": {
+          "Build_TerrainMaterial_T1_Stone": 60,
+          "Material_T2_Giant_Bones": 16,
+          "Material_T1_Charcoal": 20
+        },
+        "unlock": "knowledge:war-horn"
+      }
+    },
+    "water-trough": {
+      "name": "Water Trough",
+      "description": "Always full of fresh water. Every mount with a place within reach drinks from it.",
+      "visual": { "model": "613fbaa5-b800-5638-b5b3-d6aa032d31fe", "icon": "icons/stable/water-trough.png" },
+      "colliders": [ { "center": [0, 0.375, 0], "size": [2.24, 0.75, 0.9] } ],
+      "placement": { "on": "floor", "inBase": true },
+      "recipe": {
+        "station": "0x4da88f73",
+        "needs": {
+          "Material_T1_Wood_Logs": 8,
+          "Material_T1_Nails": 4,
+          "Build_TerrainMaterial_T1_Stone": 6
+        },
+        "unlock": "knowledge:war-horn"
+      }
+    },
+    "feed-trough-look": {
+      "name": "Feed Trough",
+      "description": "A trough for mount feed.",
+      "visual": { "model": "767309f1-6b8c-5c7f-850d-87042c64cced", "icon": "icons/stable/feed_trough.png" },
+      "colliders": [ { "center": [0, 0.375, 0], "size": [2.2, 0.75, 0.96] } ],
+      "placement": { "on": "floor", "inBase": true }
+    },
+    "feed-trough-fill": {
+      "name": "Feed Trough Filling",
+      "description": "Hay and grain lying inside a filled Feed Trough.",
+      "visual": { "model": "e5bd9586-3d4a-58db-81d9-9eaca643095a", "icon": "icons/stable/feed_trough.png" },
+      "colliders": [ { "center": [0, 0.25, 0], "size": [0.05, 0.05, 0.05] } ],
+      "placement": { "on": "floor", "inBase": true }
+    }
+  },
+  "containers": {
+    "feed-trough": {
+      "name": "Feed Trough",
+      "description": "A trough for mount feed. Every mount with a place within reach eats what it likes from it.",
+      "visual": { "like": "feed-trough-look", "model": "767309f1-6b8c-5c7f-850d-87042c64cced", "icon": "icons/stable/feed_trough.png" },
+      "tweakPlaced": {
+        "ColliderResourceComponent.colliders[0].dataArray[0].offset.x": 0,
+        "ColliderResourceComponent.colliders[0].dataArray[0].offset.y": 0.375,
+        "ColliderResourceComponent.colliders[0].dataArray[0].offset.z": 0,
+        "ColliderResourceComponent.colliders[0].dataArray[0].shape.halfSize.x": 1.1,
+        "ColliderResourceComponent.colliders[0].dataArray[0].shape.halfSize.y": 0.375,
+        "ColliderResourceComponent.colliders[0].dataArray[0].shape.halfSize.z": 0.48,
+        "ColliderResourceComponent.colliders[0].joltObjects[0].hash": 451793650
+      },
+      "tweak": {
+        "equipment.placementColliders[0].dataArray[0].offset.x": 0,
+        "equipment.placementColliders[0].dataArray[0].offset.y": 0.375,
+        "equipment.placementColliders[0].dataArray[0].offset.z": 0,
+        "equipment.placementColliders[0].dataArray[0].shape.halfSize.x": 1.1,
+        "equipment.placementColliders[0].dataArray[0].shape.halfSize.y": 0.375,
+        "equipment.placementColliders[0].dataArray[0].shape.halfSize.z": 0.48,
+        "equipment.placementColliders[0].joltObjects[0].hash": 451793650,
+        "equipment.placementAABBmin.x": -1.1,
+        "equipment.placementAABBmin.y": 0,
+        "equipment.placementAABBmin.z": -0.48,
+        "equipment.placementAABBmax.x": 1.1,
+        "equipment.placementAABBmax.y": 0.75,
+        "equipment.placementAABBmax.z": 0.48
+      },
+      "slots": 16,
+      "craftingStock": false,
+      "areaDeposit": false,
+      "windowTitle": "Feed Trough",
+      "lid": { "moves": false },
+      "placement": { "on": "floor", "inBase": true },
+      "recipe": {
+        "station": "0x4da88f73",
+        "needs": {
+          "Material_T1_Wood_Logs": 8,
+          "Material_T1_Nails": 4,
+          "Material_T1_Plant_Fibre": 6
+        },
+        "unlock": "knowledge:war-horn"
+      }
+    }
+  }
+}

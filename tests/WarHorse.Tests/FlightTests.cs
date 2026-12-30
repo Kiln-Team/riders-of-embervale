@@ -310,9 +310,9 @@ public class FlightTests : IDisposable
 
     public void Dispose() => _moments.Dispose();
 
-    private void Mount(string livery, HorseGifts? gifts = null)
+    private void Mount(string livery, HorseGifts? gifts = null, Func<CareFactors>? care = null)
     {
-        _saddle.Offer(new HorseBody(Horse, Owner, default, livery, gifts, Worn: _worn));
+        _saddle.Offer(new HorseBody(Horse, Owner, default, livery, gifts, Worn: _worn, Care: care));
         _world.Press(Rider, Horse);
         _world.SeatAll();
         Go(0.6);
@@ -486,6 +486,34 @@ public class FlightTests : IDisposable
         Go(0.5);
         Assert.Equal(1, _sky.TakeOffs);
         Assert.DoesNotContain("air/winded", _world.KeysTold(Rider));
+    }
+
+    [Fact]
+    public void CareChangesFlightSpeedWithoutLandingOrChangingTheNextMount()
+    {
+        _saddle.Withdraw(Horse);
+        Go(0.1);
+        var care = new CareRecord { Rested = 0.65 };
+        _world.Rules.MountsNeedCare = true;
+        _world.Rules.HorsesTire = false;
+        Mount("pegasus", HorseGifts.Average, () => CareRecord.FactorsOf(care, _world.Rules.Care));
+        Up(30);
+        var speed = Wings.Boosted;
+        Go(6, 1, hold: Sprint);
+        Assert.Equal(speed, Ride.Flight!.Wings.Speed, 0.3);
+        care.Rested = 0;
+        Go(6, 1, hold: Sprint);
+        // Excess speed carries over, just as after a dive. Brake to a hover to measure the new limit from below.
+        Assert.InRange(Ride.Flight.Wings.Speed, speed * 0.7, speed - 1);
+        Go(4, -1, hold: Sprint);
+        Assert.True(Ride.Flight.Wings.Hovers);
+        // The first wing stroke adds speed above the limit too. Let that extra speed bleed off.
+        Go(30, 1, hold: Sprint);
+        Assert.Equal(speed * 0.7, Ride.Flight.Wings.Speed, 0.3);
+        _world.Rules.MountsNeedCare = false;
+        Go(6, 1, hold: Sprint);
+        Assert.Equal(speed, Ride.Flight.Wings.Speed, 0.3);
+        Assert.Equal(speed, Wings.Boosted);
     }
 
     private void Again(HorseGifts gifts)
@@ -686,7 +714,16 @@ public class FlightTests : IDisposable
         }
         var plain = Ridden("bay", false);
         Assert.True(plain.Count > 2900 && plain.Count(o => o.Jump) > 10);
-        Assert.Equal(plain, Ridden(livery, sky));
+        var other = Ridden(livery, sky);
+        if (livery == "bay") Assert.Equal(plain, other);
+        else
+        {
+            // It sets off with a push of its own (handling.momentum), and is a horse in everything else.
+            Assert.True(other.Count > 2900 && other.Count(o => o.Jump) > 10);
+            // In a jump an order flies too: no longer than a horse does.
+            Assert.InRange(other.Count(o => o.Flies), 0.8 * plain.Count(o => o.Flies), 1.2 * plain.Count(o => o.Flies));
+            Assert.InRange(other.Max(o => o.Speed), 0.9 * plain.Max(o => o.Speed), 1.1 * plain.Max(o => o.Speed));
+        }
     }
 
     // -------------------------------------------------------------------------------------------------------- coming down
@@ -1000,6 +1037,62 @@ public class FlightTests : IDisposable
         from = _world.Places[Horse].Z;
         Go(0.5, 1, hold: Sprint);
         Assert.InRange(_world.Places[Horse].Z - from, 5, 6.5);
+    }
+
+    /// <summary>Pulling back into flight with Jump during a running landing costs the same breath as a beat in ordinary flight.</summary>
+    [Theory]
+    [InlineData(FlightStamina.Relaxed, 1)]
+    [InlineData(FlightStamina.Normal, 1)]
+    [InlineData(FlightStamina.Demanding, 1)]
+    [InlineData(FlightStamina.Normal, 4)]
+    public void FlyingOnOutOfARunningLandingCostsABeat(FlightStamina stamina, int every)
+    {
+        Up(60);
+        _pitch = -40;
+        Go(2.6, 1);
+        _dt = every / 60.0;
+        _pitch = -18;
+        Go(20, 1, until: () => Ride.Flight!.Part == FlightPart.TouchesDown);
+        Assert.Equal(FlightPart.TouchesDown, Ride.Flight!.Part);
+        Assert.True(Ride.Flight.Wings.Level > 17, $"{Ride.Flight.Wings.Level:0.0} m/s");
+        Bar(0.5);
+        _world.Rules.FlightStamina = stamina;
+        Go(_dt, 1);
+        Assert.Equal(FlightPart.TouchesDown, Ride.Flight.Part);
+        var before = Share;
+        Go(_dt, 1, hold: Jump);
+        Assert.Equal(FlightPart.Flies, Ride.Flight.Part);
+        Assert.True(Ride.Flight.Wings.Beat);
+        var toll = AirToll.Of(Wings, stamina);
+        var rules = WindRules.Of(_world.Rules);
+        var fastRest = _dt * toll.Fast * Wings.Smooth((Ride.Flight.Wings.Speed - Wings.FastFrom) / (Wings.FastAt - Wings.FastFrom)) / rules.Returns;
+        Assert.Equal(Math.Clamp(before - toll.Beat / rules.Lasts + fastRest, 0, 1), Share, 0.002);
+        _pitch = Wings.LevelLook;
+        Go(1, 1);
+        Assert.True(Ride.Up);
+        Assert.True(Y > 2, $"{Y:0.0} m");
+    }
+
+    /// <summary>With just enough breath left for one last beat, flying on out of a running landing spends it.</summary>
+    [Fact]
+    public void FlyingOnOutOfARunningLandingCanSpendTheLastBreath()
+    {
+        Up(60);
+        _pitch = -40;
+        Go(2.6, 1);
+        _pitch = -18;
+        Go(20, 1, until: () => Ride.Flight!.Part == FlightPart.TouchesDown);
+        Assert.Equal(FlightPart.TouchesDown, Ride.Flight!.Part);
+        Rested();
+        _wind.Fly(1, new AirEffort(0.97 * _world.Rules.GallopSeconds, 0, true), WindRules.Of(_world.Rules), Wings.Normal.Back);
+        Assert.False(_wind.Spent);
+        Go(_dt, 1);
+        Assert.Equal(FlightPart.TouchesDown, Ride.Flight.Part);
+        Go(_dt, 1, hold: Jump);
+        Assert.Equal(FlightPart.Flies, Ride.Flight.Part);
+        Assert.True(Ride.Flight.Wings.Beat);
+        Assert.Equal(0, Share);
+        Assert.True(_wind.Spent);
     }
 
     /// <summary>What is more than a gallop is more than its own gallop.</summary>

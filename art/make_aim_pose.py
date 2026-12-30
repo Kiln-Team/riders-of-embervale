@@ -23,14 +23,42 @@ POSES = base.ROOT / "assets" / "poses"                         # what lies over 
 NOTHING = (0.0, 0.0, 0.0)                                     # a layer's size is added too: 0 leaves the body as big as it is
 
 
+def sample(clip, i, default):
+    from kfc import anim
+    q, t, _ = anim.sample_frame(clip, float(i), default)
+    return [rider.mat(np.array(x) / np.linalg.norm(x)) for x in q], np.array(t)
+
+
 def riding(name, default):
     from kfc import anim
     clip = anim.parse((base.WHOLE / f"clip_rider_{name}.bin").read_bytes())
-    out = []
-    for i in range(clip.frame_count + 1):
-        q, t, _ = anim.sample_frame(clip, float(i), default)
-        out.append(([rider.mat(np.array(x) / np.linalg.norm(x)) for x in q], np.array(t)))
-    return out
+    return [sample(clip, i, default) for i in range(clip.frame_count + 1)]
+
+
+def check_grip(body, frame, name, weapon, aside, up):
+    """Measure the assembled pose. A pair of plausible wrist positions says nothing about the elbow or the equipped weapon."""
+    W, P = body.fk(*frame)
+    for side in (-1, 1):
+        _, _, _, elbow, _, wrist, _ = rider.ARM[side]
+        forearm = rider.unit(P[wrist] - P[elbow])
+        assert forearm @ W[wrist][:, 0] > math.cos(math.radians(25)), f"{name}: bent wrist {wrist}"
+    mark = rider.Ry(aside) @ rider.Rx(-up)[:, 2]
+    if weapon == "bow":
+        assert W[aiming.BOW][:, 2] @ mark > .95, f"{name}: bow off target"
+        return
+    shaft = W[aiming.STAFF][:, 1]
+    if weapon == "high":
+        assert shaft[1] > .85, f"{name}: staff lowered"
+        return
+    assert shaft @ mark > .45, f"{name}: staff turned away from the mark"
+    if weapon == "staff":
+        _, shoulder, _, elbow, _, wrist, _ = rider.ARM[1]
+        arm = rider.Ry(-aside) @ (P[elbow] - P[shoulder])
+        fore = rider.Ry(-aside) @ (P[wrist] - P[elbow])
+        assert arm[1] < -.035 and -.05 < arm[0] < .21, f"{name}: elbow high or out of place {arm}"
+        assert fore[1] > .07 and fore[2] > .02, f"{name}: forearm must rise and reach ahead {fore}"
+        head = P[aiming.STAFF] + .796 * shaft
+        assert shaft[1] > .08 and (head - P[1]) @ rider.Ry(aside)[:, 2] > .55, f"{name}: staff head low or behind the rider"
 
 
 def write(path, frames, default, key, size, loop):
@@ -51,6 +79,7 @@ def write(path, frames, default, key, size, loop):
 
 
 def main():
+    from kfc import anim
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", help="write all of it there")
     a = ap.parse_args()
@@ -74,20 +103,28 @@ def main():
         L, t, off = aiming.solve(body, rest, weapon, aside, up)
         assert off["hand"] < .003, f"{name}: a hand is {off['hand'] * 1000:.0f} mm off the weapon"
         hold = aiming.over(body, rest, (L, t))
-        y0, p0, l0, r0 = aiming.points(body, L, t)
+        path = out / f"clip_rider_{name}.bin"
+        total += write(path, [hold] * 31, default, key, None, True)
+        hold = sample(anim.parse(path.read_bytes()), 0, default)
+        y0, p0, l0, r0 = aiming.points(body, weapon, L, t)
         for seat in ("saddle_aims", "saddle_aims_trot_0", "saddle_aims_canter_left_0", "saddle_aims_gallop_1", "saddle_aims_gallop_right_2", "saddle_aims_jump"):
             for f in seats[seat][::12]:
-                y, p, l, r = aiming.points(body, *aiming.laid(hold, f))
+                frame = aiming.laid(hold, f)
+                check_grip(body, frame, name, weapon, aside, up)
+                y, p, l, r = aiming.points(body, weapon, *frame)
                 worst["aim"] = max(worst["aim"], abs((y - y0 + 180) % 360 - 180) * math.cos(math.radians(p0)), abs(p - p0))
                 worst["hand"] = max(worst["hand"], 1000 * abs(np.linalg.norm(l - r) - np.linalg.norm(l0 - r0)))
-        total += write(out / f"clip_rider_{name}.bin", [hold] * 31, default, key, None, True)
     for name, aside in aiming.TURNING.items():
         total += write(out / f"clip_rider_{name}.bin", [aiming.over(body, rest, aiming.twist(body, rest, aside))] * 31, default, key, None, True)
     longest = 0
     for name, what in aiming.CASTING.items():
         frames, off = aiming.cast(body, rest, *what)
         assert off["hand"] < .003, f"{name}: a hand is {off['hand'] * 1000:.0f} mm off its place"
-        size = write(out / f"clip_rider_{name}.bin", frames, default, key, None, True)
+        path = out / f"clip_rider_{name}.bin"
+        size = write(path, frames, default, key, None, True)
+        clip = anim.parse(path.read_bytes())
+        for i in range(aiming.BEAT):
+            check_grip(body, aiming.laid(sample(clip, i, default), seats["saddle_aims"][0]), name, *what)
         total, longest = total + size, max(longest, size)
     assert worst["aim"] < 16 and worst["hand"] < 1, worst
     nothing = [np.eye(3) for _ in range(body.n)], np.zeros((body.n, 3))

@@ -11,6 +11,28 @@ namespace WarHorse;
 internal readonly record struct MountBody(double SeatHeight, double HalfWidth, double Nose, double Back)
 {
     internal static readonly MountBody Horse = new(SaddlePolicy.SaddleOffset.Position.Y, .4, 1.5, .4);
+
+    // Metres by which the first animal's mounting outline stands out beyond its nose (2.35 - 0.23 - 1.50) and flanks (0.80 - 0.40).
+    private const double OutlineAhead = .62, OutlineSide = .4;
+
+    /// <summary>This animal's body for a rider's blows: its seat height, its flank half-width and how far its outline reaches ahead of the seat.</summary>
+    internal static MountBody Of(Mount mount, bool bare = false)
+    {
+        var seat = mount.Times.SeatOn(bare ? 1 : 0).Position;
+        var nose = Math.Max(.4, Math.Round((double)mount.Times.Outline.Front - seat.Z - OutlineAhead, 4));
+        return new(Math.Max(0, seat.Y), HalfOf(mount), nose, Horse.Back);
+    }
+
+    /// <summary>The same body scaled with the animal; the room behind the rider's thigh is theirs.</summary>
+    internal MountBody Scaled(double scale) => Math.Abs(scale - 1) < 1e-4 ? this : new(SeatHeight * scale, HalfWidth * scale, Nose * scale, Back);
+
+    private static double HalfOf(Mount mount)
+    {
+        if (mount.Reins.Wake is { } wake) return wake.Half;
+        var wide = 0.0;
+        foreach (var corner in mount.Times.Outline.Corners) wide = Math.Max(wide, Math.Abs(corner.X));
+        return Math.Max(.2, Math.Round(wide - OutlineSide, 4));
+    }
 }
 
 /// <summary>The box with which the game counts the hits of one blow: where its middle is from the hand, how it is turned there, and half its size, along the axes of the hand.</summary>

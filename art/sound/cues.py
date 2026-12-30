@@ -304,8 +304,11 @@ def write_recipe(game):
     path = ROOT / "assets" / "cook.json"
     recipe = json.loads(path.read_text(encoding="utf-8"))
     recipe["guidNamespace"] = NAMESPACE
-    others = [s for s in recipe.get("steps", []) if s.get("tool", recipe.get("tool")) != "soundcook"]
-    recipe["steps"] = others + steps(game)
+    # Keep later steps (including the other animals' care clips) in place when refreshing the sound bank.
+    prior = recipe.get("steps", [])
+    first = next((i for i, s in enumerate(prior) if s.get("tool", recipe.get("tool")) == "soundcook"), len(prior))
+    later = [s for s in prior[first:] if s.get("tool", recipe.get("tool")) != "soundcook"]
+    recipe["steps"] = prior[:first] + steps(game) + later
     count = events.write(recipe)
     path.write_text(json.dumps(recipe, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     # The dragon's own list of her steps, which art/dragon/game.py puts into the recipe: the same sounds, or they are gone after its next run (a test compares the two).

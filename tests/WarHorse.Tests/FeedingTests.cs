@@ -121,6 +121,24 @@ public sealed class FeedingTests
         }
     }
 
+    /// <summary>Another character in the same player slot ends the meal just like leaving: before the bite the food goes back, after it only the hand drops.</summary>
+    [Theory]
+    [InlineData(0.5, 1), InlineData(2.0, 0)]
+    public void AnotherCharacterInTheSameSlotEndsTheMeal(double after, int back)
+    {
+        var meal = Asks();
+        meal.Starts(s_lies, Faces);
+        var swapped = false;
+        var lasts = Lasts(meal, t =>
+        {
+            if (swapped || t < after) return;
+            swapped = true;
+            _wild.Players[Ann] = _wild.Players[Ann] with { Id = Ann.Value + 1 };
+        });
+        Assert.InRange(lasts, after, after + 2 * Dt);
+        Assert.Equal((Fed.Over, back == 0, back, 0), (meal.Is, meal.Gave, _wild.GivenBack, _wild.Held));
+    }
+
     /// <summary>The game can't say at once whether their place is free: they face the animal, and are put there in the step in which it can. Not once both clips have run for a while.</summary>
     [Theory]
     [InlineData(3, 2), InlineData(10, 1)]
@@ -149,6 +167,18 @@ public sealed class FeedingTests
         // Too late.
         meal.Starts(s_lies, Faces);
         Assert.Equal((Fed.Over, 0, 0), (meal.Is, _wild.Hands.Count, _wild.Aside.Count));
+    }
+
+    /// <summary>Ending before the animal begins asks to give the food back without claiming in the log that it is already back in the bag.</summary>
+    [Fact]
+    public void EndingBeforeTheAnimalBeginsDoesNotClaimTheFoodIsBack()
+    {
+        var meal = Asks();
+        Assert.Equal(Fed.Ready, meal.Is);
+        meal.Ends();
+        Assert.Equal(1, _wild.GivenBack);
+        Assert.Contains(_wild.Infos, line => line.Contains("for it never began", StringComparison.Ordinal));
+        Assert.DoesNotContain(_wild.Infos, line => line.Contains("food back", StringComparison.OrdinalIgnoreCase));
     }
 
     [Fact]

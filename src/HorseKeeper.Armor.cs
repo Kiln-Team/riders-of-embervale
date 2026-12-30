@@ -31,8 +31,8 @@ internal sealed partial class HorseKeeper
     private IReadOnlyList<ArmorChoice> Choices(EntityId player, IEnumerable<string> armors)
     {
         if (!Ready || host.CharacterOf(player) is not { IsNone: false, IsAccountOnly: false } key) return [];
-        var waits = host.StableOf(key).Owed?.Where(o => !o.Given).Select(o => o.Armor).ToArray() ?? [];
-        var carried = host.Armors.Carried(player) ?? [];
+        var waits = host.StableOf(key).Owed?.Where(o => o is { Given: false, Armor.Length: > 0 }).Select(o => o.Armor).ToArray() ?? [];
+        var carried = host.Armors.Carried(host.RefOf(player).Entity) ?? [];
         return [.. armors.SelectMany(a => new[] { new ArmorChoice(a, carried.Count(c => c == a), false), new(a, waits.Count(w => w == a), true) }).Where(c => c.Count > 0)];
     }
 
@@ -44,6 +44,7 @@ internal sealed partial class HorseKeeper
         if (stable.Find(horse) is not { } mine) return StableReply.No("stable/not-here");
         if (Away(mine) is { } away) return away;
         var name = NameOf(mine.Name);
+        if (mine.Care?.HasRunAway == true) return StableReply.No("care/is-ran-away", name).On(Mounts.Of(mine.Coat));
         if (mine.Armor == armor) return StableReply.Done("");
         if (mine.Id == stable.Chosen && Current(key, record) is { } pet)
         {
@@ -58,15 +59,20 @@ internal sealed partial class HorseKeeper
         }
         else if (HorseArmors.Find(armor) is not { } wanted || !host.Armors.IsItem(armor)) return StableReply.No("armor/not-carried");
         else if (!HorseArmors.Fits(wanted, mine.Coat)) return StableReply.No("armor/no-fit", name);
-        else if (stable.Owed.Find(o => o.Armor == armor && !o.Given) is { } waiting)
+        else if (stable.Owed.Find(o => o is { Given: false } && o.Armor == armor) is { } waiting)
         {
             stable.Owed.Remove(waiting);
             stable.Owe(mine.Armor);
             Wear(mine, armor);
         }
-        else if (!await PutOn(player, stable, mine.Id, mine.Armor, armor, on => Wear(mine, on))) return StableReply.No("armor/not-carried");
-        NoteChange(player);
-        var all = await HandOver(player, stable);
+        else
+        {
+            var look = mine.Look;
+            if (await PutOn(key, who, stable, mine.Id, mine.Armor, armor, on => Wear(mine, on), before => Wear(mine, before, mine.Look ?? look)) is { } refused) return refused;
+        }
+        Places?.SyncMount(key, mine.Id, isDragon: false, mine.Name, mine.Coat, mine.Armor);
+        NoteChange(key);
+        var all = await HandOver(key, who, stable);
         return armor is not null ? StableReply.Done("armor/on", name, new TextKey(HorseArmors.Find(armor)!.NameKey))
             : StableReply.Done(all ? "armor/off" : "armor/off-waits", name);
     }, key => host.StableOf(key).Find(horse)?.Coat);
@@ -75,8 +81,8 @@ internal sealed partial class HorseKeeper
     internal Task<StableReply> DressDragon(EntityId player, TamedDragon hers, string? armor)
     {
         // Asked twice before the first answer: the line that says a horse is busy would be about the wrong animal.
-        if (Ready && host.CharacterOf(player) is { IsNone: false } who && _busy.Contains(who)) return Task.FromResult(StableReply.No(DragonArmor.Busy));
-        return Ask(player, async (key, _, _) =>
+        if (Ready && host.CharacterOf(player) is { IsNone: false } owner && _busy.Contains(owner)) return Task.FromResult(StableReply.No(DragonArmor.Busy));
+        return Ask(player, async (key, who, _) =>
         {
             var stable = host.StableOf(key);
             FinishPayment(stable);
@@ -89,15 +95,16 @@ internal sealed partial class HorseKeeper
                 hers.Armor = null;
             }
             else if (armor != DragonArmor.Key || !host.Armors.IsItem(armor)) return StableReply.No("armor/not-carried");
-            else if (stable.Owed.Find(o => o.Armor == armor && !o.Given) is { } waiting)
+            else if (stable.Owed.Find(o => o is { Given: false } && o.Armor == armor) is { } waiting)
             {
                 stable.Owed.Remove(waiting);
                 stable.Owe(hers.Armor);
                 hers.Armor = armor;
             }
-            else if (!await PutOn(player, stable, hers.Id, hers.Armor, armor, on => hers.Armor = on)) return StableReply.No("armor/not-carried");
-            NoteChange(player);
-            var all = await HandOver(player, stable);
+            else if (await PutOn(key, who, stable, hers.Id, hers.Armor, armor, on => hers.Armor = on, before => hers.Armor = before) is { } refused) return refused;
+            Places?.SyncMount(key, hers.Id, isDragon: true, hers.Name, hers.Color, hers.Armor);
+            NoteChange(key);
+            var all = await HandOver(key, who, stable);
             return armor is not null ? StableReply.Done("armor/on", name, new TextKey(DragonArmor.NameKey))
                 : StableReply.Done(all ? "armor/off" : "armor/off-waits", name);
         }, _ => Liveries.Default);  // the plain words, whatever their horse is
@@ -121,25 +128,48 @@ internal sealed partial class HorseKeeper
     /// <summary>It is no item here, so no bag can take it.</summary>
     private bool Stays(string? worn) => worn is not null && !host.Armors.IsItem(worn);
 
-    /// <summary>False when the bag didn't have it any more: then nothing has changed.</summary>
+    /// <summary>Null when the bag paid (or its receipt was lost). Otherwise why not, with nothing changed.</summary>
     /// <param name="wearer">The horse, or the dragon.</param>
-    private async Task<bool> PutOn(EntityId player, StableRecord stable, Guid wearer, string? before, string armor, Action<string?> wear)
+    private async Task<StableReply?> PutOn(CharacterKey key, PlayerRef who, StableRecord stable, Guid wearer, string? before, string armor, Action<string?> wear, Action<string?> revert)
     {
-        if (host.Armors.Carried(player)?.Contains(armor) != true) return false;
+        if (!IsHere(key, who.Entity)) return StableReply.No("horse/not-ready");
+        if (host.Armors.Carried(who.Entity)?.Contains(armor) != true) return StableReply.No("armor/not-carried");
         // It has it on before the bag gives it up, and that is on the disk first: a stop in between doubles it.
+        var busy = _busy;
         var payment = stable.Paying = new ArmorPayment { Request = Guid.NewGuid(), Horse = wearer, Armor = armor, Before = before };
         wear(armor);
-        NoteChange(player);
-        _ = await host.Armors.Save();
-        if (await host.Armors.Take(player, armor, payment.Request) == false)
+        NoteChange(key);
+        bool saved;
+        try { saved = await host.Armors.Save(); }
+        catch (Exception)
         {
-            stable.Paying = null;
-            wear(payment.Before);
-            NoteChange(player);
-            return false;
+            RollBack();
+            throw;
+        }
+        if (!saved)
+        {
+            RollBack();
+            return StableReply.No("horse/try-again");
+        }
+        if (busy != _busy || !IsHere(key, who.Entity))
+        {
+            RollBack();
+            return StableReply.No("horse/not-ready");
+        }
+        if (await host.Armors.Take(who.Entity, armor, payment.Request) == false)
+        {
+            RollBack();
+            return StableReply.No(busy == _busy && IsHere(key, who.Entity) ? "armor/not-carried" : "horse/not-ready");
         }
         FinishPayment(stable);
-        return true;
+        return null;
+
+        void RollBack()
+        {
+            stable.Paying = null;
+            revert(payment.Before);
+            if (busy == _busy) NoteChange(key);
+        }
     }
 
     /// <summary>The horse keeps the new armour, and its player gets the old one. Also for a payment that a stop has cut off: whether the bag gave
@@ -151,9 +181,9 @@ internal sealed partial class HorseKeeper
         stable.Owe(payment.Before);
     }
 
-    private void Wear(TamedHorse mine, string? armor)
+    private void Wear(TamedHorse mine, string? armor, string? look = null)
     {
-        (mine.Armor, mine.Look) = (armor, null);
+        (mine.Armor, mine.Look) = (armor, look);
         foreach (var body in _bodies.Values)
         {
             if (body.Id != mine.Id || body.Worn is not { } worn) continue;
@@ -164,24 +194,30 @@ internal sealed partial class HorseKeeper
 
     /// <summary>Puts all armour that is owed to this player into their bag; true when nothing has to wait for room.</summary>
     /// <param name="changed">Something has changed before this. Without that and with a bag that is still full there is nothing to save.</param>
-    private async Task<bool> HandOver(EntityId player, StableRecord stable, bool changed = true)
+    private async Task<bool> HandOver(CharacterKey key, PlayerRef who, StableRecord stable, bool changed = true)
     {
+        var busy = _busy;
         var room = true;
-        foreach (var owed in stable.Owed.Where(o => !o.Given && host.Armors.IsItem(o.Armor)).ToArray())
+        foreach (var owed in stable.Owed.Where(o => o is { Given: false, Armor.Length: > 0 } && host.Armors.IsItem(o.Armor)).ToArray())
         {
-            owed.Had = host.Armors.Carried(player)?.Count(a => a == owed.Armor) ?? 0;
-            if (!(room = await Give(player, owed.Armor))) break;
+            if (busy != _busy || !IsHere(key, who.Entity) || host.Armors.Carried(who.Entity) is not { } carried)
+            {
+                room = false;
+                break;
+            }
+            owed.Had = carried.Count(a => a == owed.Armor);
+            if (!(room = await Give(who.Entity, owed.Armor))) break;
             owed.Given = changed = true;
-            _handed[owed.Id] = host.RefOf(player).Entity;
+            if (busy == _busy) _handed[owed.Id] = who.Entity;
         }
-        if (!changed) return room;
-        NoteChange(player);
-        _ = Confirm(player, stable);
+        if (!changed || busy != _busy) return room;
+        NoteChange(key);
+        _ = Confirm(key, stable);
         return room;
     }
 
     /// <summary>What can't be given now stays owed.</summary>
-    private async Task<bool> Give(EntityId player, string armor)
+    private async Task<bool> Give(EntityRef player, string armor)
     {
         try { return await host.Armors.Give(player, armor); }
         catch (Exception e) when (e is not OutOfMemoryException)
@@ -193,19 +229,22 @@ internal sealed partial class HorseKeeper
 
     /// <summary>Whatever was done is on the disk soon. What is in a bag there is no longer owed: until then a game that stops could bring the
     /// character back without it.</summary>
-    private async Task Confirm(EntityId player, StableRecord stable)
+    private async Task Confirm(CharacterKey key, StableRecord stable)
     {
         try
         {
-            var given = stable.Owed.Where(o => o.Given).ToArray();
+            var busy = _busy;
+            var given = stable.Owed.Where(o => o is { Given: true }).ToArray();
             var saved = await host.Armors.Save();
+            if (busy != _busy) return;
             foreach (var owed in given)
-                if (saved && _handed.TryGetValue(owed.Id, out var session) && IsHere(player, session) && stable.Owed.Remove(owed)) _handed.Remove(owed.Id);
+                if (saved && _handed.TryGetValue(owed.Id, out var session) && IsHere(key, session) && stable.Owed.Remove(owed)) _handed.Remove(owed.Id);
         }
         catch (Exception e) when (e is not OutOfMemoryException) { host.Warn($"The world was not saved after a horse's armor changed: {e.Message}"); }
     }
 
-    private bool IsHere(EntityId player, EntityRef session) => !host.CharacterOf(player).IsNone && host.RefOf(player).Entity == session;
+    private bool IsHere(CharacterKey key, EntityRef session) =>
+        !key.IsNone && !session.IsNone && host.CharacterOf(session.Id) == key && host.RefOf(session.Id).Entity == session;
 
     /// <summary>Looks now and then for armour that still has to reach its player: there was no room, or a stop came in between.</summary>
     internal void Tick(double seconds)
@@ -216,27 +255,28 @@ internal sealed partial class HorseKeeper
         foreach (var player in host.InGame.ToArray())
         {
             if (host.CharacterOf(player) is not { IsNone: false, IsAccountOnly: false } key || _busy.Contains(key)) continue;
-            if (host.StableOf(key) is { } stable && (stable.Paying is not null || stable.Owed?.Exists(o => host.Armors.IsItem(o.Armor)) == true))
-                _ = Ask(player, (_, _, _) => Arrive(player, stable));
+            if (host.StableOf(key) is { } stable && (stable.Paying is not null || stable.Owed?.Exists(o => o is { Armor.Length: > 0 } && host.Armors.IsItem(o.Armor)) == true))
+                _ = Ask(player, (owner, who, _) => Arrive(owner, who, stable));
         }
     }
 
-    private async Task<StableReply> Arrive(EntityId player, StableRecord stable)
+    private async Task<StableReply> Arrive(CharacterKey key, PlayerRef who, StableRecord stable)
     {
         // Their bag isn't there yet: an armour that is in it would be given twice.
-        if (host.Armors.Carried(player) is not { } carried) return StableReply.Done("");
+        if (!IsHere(key, who.Entity) || host.Armors.Carried(who.Entity) is not { } carried) return StableReply.Done("");
         var changed = stable.Paying is not null;
         FinishPayment(stable);
         // One that is no item here (a later version's) can't be seen in a bag, so nobody can say whether it is there: that version will.
-        foreach (var owed in stable.Owed.Where(o => o.Given && host.Armors.IsItem(o.Armor)).ToArray())
+        foreach (var owed in stable.Owed.Where(o => o is { Given: true, Armor.Length: > 0 } && host.Armors.IsItem(o.Armor)).ToArray())
         {
             changed = true;
-            if (_handed.TryGetValue(owed.Id, out var session) && IsHere(player, session)) continue;
+            if (_handed.TryGetValue(owed.Id, out var session) && IsHere(key, session)) continue;
             // Another start of the game: it is in the bag that came back, or it never got to the disk.
+            _handed.Remove(owed.Id);
             if (carried.Count(a => a == owed.Armor) > owed.Had) stable.Owed.Remove(owed);
             else owed.Given = false;
         }
-        if (stable.Owed.Count > 0) await HandOver(player, stable, changed);
+        if (stable.Owed.Count > 0) await HandOver(key, who, stable, changed);
         return StableReply.Done("");
     }
 }

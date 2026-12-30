@@ -12,29 +12,31 @@ internal sealed class LiveArmors(Mod mod, Logger log) : IArmorHost
     /// <summary>The bags hold the armour of horses and that of the dragon; one key each, and one way in and out.</summary>
     private static ItemId IdOf(string armor) => armor == DragonArmor.Key ? DragonArmor.ItemId : HorseArmors.ItemIdOf(armor);
 
+    private static bool IsAlive(EntityRef player) => !player.IsNone && (!Capabilities.Is("identity.entities") || player.IsAlive);
+
     public bool IsItem(string armor) => Capabilities.Is("kiln.items") && IdOf(armor) is { IsNone: false } item && Items.Get(item) is not null;
 
-    public IReadOnlyList<string>? Carried(EntityId player)
+    public IReadOnlyList<string>? Carried(EntityRef player)
     {
-        if (!Capabilities.Is("kiln.items") || Items.Read(player) is not { Initialized: true } bag) return null;
+        if (!Capabilities.Is("kiln.items") || !IsAlive(player) || Items.Read(player.Id) is not { Initialized: true } bag) return null;
         List<string> all = [];
         foreach (var armor in HorseArmors.All.Select(a => a.Key).Append(DragonArmor.Key))
             if (IdOf(armor) is { IsNone: false } item) all.AddRange(Enumerable.Repeat(armor, bag.Count(item)));
         return all;
     }
 
-    public async Task<bool?> Take(EntityId player, string armor, Guid request)
+    public async Task<bool?> Take(EntityRef player, string armor, Guid request)
     {
-        if (!ItemCosts.StacksAvailable || ItemCosts.Choose(PlayerRef.Of(player).Entity, IdOf(armor)) is not { } slot) return false;
+        if (!ItemCosts.StacksAvailable || !IsAlive(player) || IdOf(armor) is not { IsNone: false } item || ItemCosts.Choose(player, item) is not { } slot) return false;
         var paid = await ItemCosts.Take(slot, 1, request);
         if (!paid.Committed) log.Info($"A horse's armor didn't leave its player's bag: {paid.State}, {paid.Reason}");
         return paid.State switch { CostState.Committed => true, CostState.Refused => false, _ => null };
     }
 
-    public async Task<bool> Give(EntityId player, string armor)
+    public async Task<bool> Give(EntityRef player, string armor)
     {
-        if (!Capabilities.Is("kiln.items")) return false;
-        var given = await Items.Give(player, IdOf(armor), options: GiveOptions.AllOrNothing | GiveOptions.Notify);
+        if (!Capabilities.Is("kiln.items") || !IsAlive(player) || IdOf(armor) is not { IsNone: false } item) return false;
+        var given = await Items.Give(player.Id, item, options: GiveOptions.AllOrNothing | GiveOptions.Notify);
         if (given.Status is not (ItemsStatus.Done or ItemsStatus.NoRoom)) log.Info($"A horse's armor didn't get into its player's bag: {given.Reason}");
         return given.Status == ItemsStatus.Done;
     }

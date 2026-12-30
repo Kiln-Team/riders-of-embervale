@@ -224,4 +224,56 @@ public sealed partial class TamedSeamTests
         Assert.True(_kiln.As(_mod, () => _keeper.TryLook(_ada, coat)).Ok);
         Assert.Equal(Saddled(coat), LookOf(body));
     }
+
+    [Fact]
+    public void WinningAWildHorseFromAHerdDismissesAWaitingDragonQuietly()
+    {
+        World.Rules.HorsesPerPlayer = 1;
+        Give(_ada, "bay");
+        var nest = new FakeOwn();
+        Assert.True(nest.All.Give(FakeOwn.Ann, "b").Ok);
+        Assert.Equal("own-dragon/coming", nest.All.Call(FakeOwn.Ann).Key);
+        nest.Run(90, () => nest.Ride.Phase == OwnPhase.Waits);
+        Assert.Equal((OwnPhase.Waits, true, 1), (nest.Ride.Phase, nest.All.CardOf(FakeOwn.Ann)!.Calls, nest.All.Out));
+
+        var stop = WarHorseMod.WatchHorseSwitch(m => { if (m.Owner == _ada) nest.All.HorseCalled(FakeOwn.Ann); });
+        HorseView ViewOf() => HorseView.Of(HorsesOf(_ada), _ada, World.Rules, []) with { Dragon = nest.All.CardOf(FakeOwn.Ann) };
+        try
+        {
+            var horse = OneToTake();
+            var wild = horse.Body;
+            World.Rules.HorsesPerPlayer = 2;
+            GetsOn(_ada, horse);
+            // Full stable when the bucking ends: handover fails and the waiting dragon stays out and selected.
+            World.Rules.HorsesPerPlayer = 1;
+            HoldsOn(_ada, horse);
+            Assert.Equal("stable/full", _wild.Lines.Last());
+            Assert.Equal((OwnPhase.Waits, OwnEnd.None, true, 1),
+                (nest.Ride.Phase, nest.Ride.End, nest.All.CardOf(FakeOwn.Ann)!.Calls, nest.All.Out));
+            Assert.Equal(nest.Stalls[FakeOwn.Ann].Chosen!.Id, WindowModel.Of(true, ViewOf(), 0).Picked);
+
+            // Freeing the old mount and taking the won wild horse adopts its body in place and sends the dragon home.
+            Assert.True(Ask(_ada, p => _keeper.Free(p, HorsesOf(_ada)[0].Id)).Ok);
+            _moments.Names.Clear();
+            Beside(_ada, horse);
+            Accepts(_ada, horse, "prompt/take-along");
+            Run(1);
+
+            var mine = Assert.Single(HorsesOf(_ada));
+            Assert.Equal((wild, HorseWhereabouts.Out), (BodyOf(Ada), mine.Where));
+            Assert.Equal([wild], _wild.HandedOver);
+            Assert.Empty(World.Expected);
+            Assert.Equal([true], _came);
+            Assert.DoesNotContain("Called", _moments.Names);
+            Assert.Equal(TimeSpan.Zero, mine.CallReadyIn);
+            Assert.Equal((OwnEnd.Sent, false, mine.Id),
+                (nest.Ride.End, nest.All.CardOf(FakeOwn.Ann)!.Calls, WindowModel.Of(true, ViewOf(), 0).Picked));
+            nest.Run(20);
+            Assert.Equal(0, nest.All.Out);
+        }
+        finally
+        {
+            stop();
+        }
+    }
 }

@@ -25,11 +25,21 @@ internal sealed class KitCommands(KitServer server, Func<Herd?> herd, Func<WildH
     [Command("horse home", Description = "Sends your mount home.")]
     private Task Home(CommandContext c) => Say(c, Stable.SendHome);
 
-    [Command("horse follow", Description = "Your mount follows you.")]
+    [Command("horse follow", Description = "Your mount follows you. A dragon waits and can defend you if the server allows it.")]
     private Task Follow(CommandContext c) => OrderOrDragon(c, false, Stable.Follow);
 
     [Command("horse stay", Description = "Your mount waits where it is.")]
     private Task Stay(CommandContext c) => OrderOrDragon(c, true, Stable.Stay);
+
+    [Command("horse feed", Description = "Feeds your mount by hand.")]
+    private Task Feed(CommandContext c) => Say(c, Stable.Feed);
+
+    [Command("horse mark", Description = "Marks the search area of a mount that ran away on your map.")]
+    private void MarkRunaway(CommandContext c)
+    {
+        var player = Own(c);
+        c.Reply(Stable.MarkRunaway(player).For(player));
+    }
 
     private Task OrderOrDragon(CommandContext c, bool stay, Func<EntityId, Task<StableReply>> horseOrder)
     {

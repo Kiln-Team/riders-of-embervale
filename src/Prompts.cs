@@ -6,6 +6,7 @@ namespace WarHorse;
 /// <summary>What the prompts need of the running game.</summary>
 internal interface IPromptHost
 {
+    bool Available => true;
     bool Exists(EntityId horse);
     /// <summary>An earlier prompt is still being taken off it.</summary>
     bool Leaves(EntityId horse);
@@ -57,6 +58,9 @@ internal sealed class Prompts(IPromptHost host)
 
     private readonly Dictionary<EntityId, Wanted> _waiting = [];
     private readonly Dictionary<EntityId, LitPrompt> _next = [], _lit = [];
+
+    /// <summary>Whether the running game can put prompts on entities.</summary>
+    internal bool Available => host.Available;
 
     /// <summary>Only prompts Kiln accepted. While a replacement waits the old offer number can still be on the body.</summary>
     internal IReadOnlyDictionary<EntityId, LitPrompt> Lit => _lit;

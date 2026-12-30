@@ -74,7 +74,7 @@ def block(T):
         go = {**L['walk_in_ridden'], 'blendIn': 0, 'sync': True}; S |= {k + '_walk' + n: S['walk_ridden' + n] for k in ('burn', 'hold') for n in ('', '_back')} | {n: S['walk_ridden_on'] for n in (*WALKS('walk'), 'burn_walk_anew')}; L |= {k + '_walk_in': L['walk_in_ridden'] for k in ('burn', 'hold')} | {n: go for n in WALKS('walk_in')}
     engine = lambda n: dict(clip=n, blendIn=T['states'][n]['blendIn'], blendCurve=T['states'][n]['blendCurve'])   # what the engine itself may ask for when the mod plays nothing: one plain clip (Kiln wants just one for flightRoles.grounded)
     return dict(format=1, comment=NOTE + ' Numbers the mod holds: turn (-1 left, 1 right), climb (-1 sinking, 1 rising; for the ride_ states down to -2, and there turn 1 is 60 degrees of lean and climb 1 is 40 degrees of way), look (0 ahead, 1 down at the ground, on the inner side of the turn, or -1 over her left shoulder at the rider; 3 to 5 while a rider flies her: her tail, 3 to the left, 4 straight, 5 to the right). In crash, dead and their _low ones turn and climb are the ground under her: turn -1 falls away 20 degrees to her left, 1 to her right, climb -1 falls away 20 degrees ahead of her, 1 rises; both for the way she looked when crash began. ridden (0 wild, 1 with a rider on her: the spikes where they sit go down and one stands up to hold on to; 1 to 1.9 = 1 + the seconds since the rider pressed wrong: she jerks; 3 to 5 her head turned to the left or right, 4 ahead). While she burns (the burn_ states) ridden and climb say where the fire goes: ridden 4 + side / 70, climb (height + 20) / 45, degrees in her own axes. No more than these four: a graph has room for four of its own. A link is left at its goOverAt.',
-                animations={GRAPH: dict(clips=CLIPS, skeleton=SKELETON, retarget={}, idle=engine('glide'), walk=engine('beat'), run=engine('beat'), states=placed({**S, **L}),
+                animations={GRAPH: dict(clips=CLIPS, skeleton=SKELETON, retarget={}, idle=engine('glide'), walk=engine('beat'), run=engine('beat'), states={**placed({**S, **L}), **{n: state(e, loop) for part, loop in (('care_states', True), ('care_links', False)) for n, e in T.get(part, {}).items()}},
                                         layers=[dict(name='look', mode='additive', reference='look_ahead', bones=NECK + EYES, loop=True, **by('look', {'-1': 'look_back', '0': 'look_ahead', '1': down, '2': 'look_ahead'})),
                                                 # the tail while she is ridden in the air: the same number further up, 3 to 5, so that it needs none of its own; and `turn`, which is quicker, holds its end back a little (ride.py, AGAINST)
                                                 dict(name='tail', mode='additive', reference='look_ahead', bones=T['layer']['ride_tail_left_left']['joints'], loop=True, **by('look', {'2': 'look_ahead', '3': by('turn', {'-1': 'ride_tail_left_left', '1': 'ride_tail_left_right'}), '5': by('turn', {'-1': 'ride_tail_right_left', '1': 'ride_tail_right_right'})})),
@@ -125,7 +125,7 @@ def held():
 
 
 def steps(T):
-    clip = lambda n, loop: (f'{SKELETON}.{n}' + ('' if loop else '.once'), dict(animation=n, loop=loop)); all_ = [clip(n, loop) for part, loop in (('states', True), ('links', False), ('layer', True)) for e in T[part].values() for n in e['clips']] + [clip('look_ahead', False)] + [clip(n, e['loop']) for n, e in T.get('bow', dict(clips={}))['clips'].items()] + [clip(n, e['loop']) for n, e in T.get('feel', dict(clips={}))['clips'].items()] + ([clip(n, True) for n in (*T['aim']['clips'], *(n for k in ('stand', 'walk') for n in T['aim'].get(k, dict(clips={}))['clips']))] +[clip(n, e['loop']) for n, e in T['aim']['breath'].items()] if 'aim' in T else [])
+    clip = lambda n, loop: (f'{SKELETON}.{n}' + ('' if loop else '.once'), dict(animation=n, loop=loop)); all_ = [clip(n, loop) for part, loop in (('states', True), ('links', False), ('layer', True), ('care_states', True), ('care_links', False)) for e in T.get(part, {}).values() for n in e['clips']] + [clip('look_ahead', False)] + [clip(n, e['loop']) for n, e in T.get('bow', dict(clips={}))['clips'].items()] + [clip(n, e['loop']) for n, e in T.get('feel', dict(clips={}))['clips'].items()] + ([clip(n, True) for n in (*T['aim']['clips'], *(n for k in ('stand', 'walk') for n in T['aim'].get(k, dict(clips={}))['clips']))] +[clip(n, e['loop']) for n, e in T['aim']['breath'].items()] if 'aim' in T else [])
     return [dict(tool='animcook', op='skeleton', name=SKELETON, gltf=f'../{SIZED}dragon.glb', comment=NOTE), *(dict(tool='animcook', op='clips', skeleton=SKELETON, gltf='../' + file.replace('models/', SIZED), comment=NOTE, tolerance=dict(rotation=.0003), clips={k: v for k, v in sorted(all_) if v['animation'] in names} | (held() if 'burn_breath_in' in names else {})) for file, names in T['files'].items())]
 
 
@@ -139,7 +139,15 @@ def heard(S):
 def text(x): return json.dumps(x, indent=2, ensure_ascii=False) + '\n'
 
 
-def make(table=ROOT / 'models/dragon-flight.json'): T = json.loads(Path(table).read_text()); OUT.mkdir(exist_ok=True); (OUT / 'dragon.animations.json').write_text(text(block(T))); (OUT / 'cook.steps.json').write_text(text(heard(steps(T)) if Path(table).resolve() == ROOT / 'models/dragon-flight.json' else steps(T))); print(sum(len(x['clips']) for x in steps(T)[1:]), 'clips,', len(block(T)['animations'][GRAPH]['states']), 'states')
+def with_care(T, table):
+    for extra in ('dragon-care.json', 'dragon-yard.json'):
+        p = Path(table).with_name(extra)
+        if not p.exists(): continue
+        C = json.loads(p.read_text())
+        T = {**T, 'files': {**T['files'], **C['files']}, 'care_states': {**T.get('care_states', {}), **C['states']}, 'care_links': {**T.get('care_links', {}), **C['links']}}
+    return T
+
+def make(table=ROOT / 'models/dragon-flight.json'): T = with_care(json.loads(Path(table).read_text()), table); OUT.mkdir(exist_ok=True); (OUT / 'dragon.animations.json').write_text(text(block(T))); (OUT / 'cook.steps.json').write_text(text(heard(steps(T)) if Path(table).resolve() == ROOT / 'models/dragon-flight.json' else steps(T))); print(sum(len(x['clips']) for x in steps(T)[1:]), 'clips,', len(block(T)['animations'][GRAPH]['states']), 'states')
 
 
 def install(mod, check=False):
@@ -153,7 +161,7 @@ def install(mod, check=False):
 
 def stand(to, models=ROOT / 'models'):
     to = Path(to); [(to / d).mkdir(parents=True, exist_ok=True) for d in ('assets', 'blocks', 'models', SIZED)]; (to / 'kiln.mod.json').write_text(text(dict(id='kiln-warhorse', name='kiln-warhorse', version='0.0.1'))); (to / 'assets/cook.json').write_text(text(dict(format=1, tool='modelcook', out='cooked', mod='kiln-warhorse', steps=[])))
-    for n in ('dragon.glb', 'dragon-clips.glb', 'dragon-ground-clips.glb', 'dragon-ride-clips.glb', 'dragon-aim-clips.glb', 'dragon-stand-fire-clips.glb', 'dragon-fight-clips.glb', 'dragon-storm-clips.glb', 'dragon-stalk-clips.glb', 'dragon-net-clips.glb', 'dragon-finish-clips.glb', 'dragon-rage-clips.glb', 'dragon-chain-clips.glb', 'dragon-tug-clips.glb', 'dragon-feel-clips.glb'): [shutil.copyfile(Path(models) / n, to / d / n) for d in ('models', SIZED)]
+    for n in ('dragon.glb', 'dragon-clips.glb', 'dragon-ground-clips.glb', 'dragon-ride-clips.glb', 'dragon-aim-clips.glb', 'dragon-stand-fire-clips.glb', 'dragon-fight-clips.glb', 'dragon-storm-clips.glb', 'dragon-stalk-clips.glb', 'dragon-net-clips.glb', 'dragon-finish-clips.glb', 'dragon-rage-clips.glb', 'dragon-chain-clips.glb', 'dragon-tug-clips.glb', 'dragon-feel-clips.glb', 'dragon-care-clips.glb', 'dragon-yard-clips.glb'): [shutil.copyfile(Path(models) / n, to / d / n) for d in ('models', SIZED)]
     box = dict(min=[-24, -10, -14], max=[24, 24, 14]); (to / 'blocks/dragon.bodies.json').write_text(text(dict(format=1, bodies={'dragon-a-body': dict(model='models/dragon.glb', skeleton=SKELETON, slots=dict(Head='head', Chest='spine_004', Pelvis='pelvis'), size=dict(radius=1.6, height=4.5), colliders=[dict(shape='capsule', radius=1.6, height=6)], visualBounds=box)}))); install(to)
 
 

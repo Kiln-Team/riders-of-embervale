@@ -13,7 +13,7 @@ public sealed partial class KitTextsTests
     private static partial Regex Placeholder();
 
     /// <summary>A text key written out in the code.</summary>
-    [GeneratedRegex("\"((?:admin|horse|cmd|window|ride|prompt|key|livery|hud|wild|stable|armor|gift|rarity|coat|air|dragon-ride|dragon-hunt|own-dragon)/[a-z0-9/-]*[a-z0-9])\"")]
+    [GeneratedRegex("\"((?:admin|horse|cmd|window|ride|prompt|key|livery|hud|wild|stable|armor|gift|rarity|coat|air|dragon-ride|dragon-hunt|own-dragon|place|care)/[a-z0-9/-]*[a-z0-9])\"")]
     private static partial Regex KeyInCode();
 
     private static string Root()
@@ -157,6 +157,8 @@ public sealed partial class KitTextsTests
         string[] short_ = ["window/no-horse", "window/home", "window/changing", "window/follow", "window/stay", "window/defend", "window/riding",
             "window/friend-riding", "window/downed", "window/resting", "window/rested", "window/call", "window/mount-button", "window/follow-button",
             "window/stay-button", "window/home-button", "window/help-up", "window/save-name", "window/keep-name", "window/name-button",
+            "window/tab-mounts", "window/tab-places", "window/ran-away", "window/mark-area",
+            "place/empty", "place/sheltered", "place/open-sky", "place/clear", "place/stays-in", "place/out-and-about",
             "stable/free", "stable/free-sure", "stable/empty", "stable/pick"];
         foreach (var language in new[] { "en", "fr", "de" })
             foreach (var key in short_)

@@ -78,6 +78,7 @@ public sealed class PoolTests : IDisposable
         Assert.True(_world.Places[Horse].Z > 150, "it got to the deep water");
         var hash = Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(string.Join('\n', _lines))))[..16];
         // Until 24 Dec, 2:07 PM: 2247 3A01D3C2F7961CD5. The water's brake is all that changed since (Handling.Swims): with the old one put back into the code of 11 PM it was that value again.
-        Assert.Equal("2249 E71D195EDE5CD643", $"{_lines.Count} {hash}");
+        // Until 29 Dec: 2249 E71D195EDE5CD643. Since then a horse has a momentum of its own on land (handling.momentum).
+        Assert.Equal("2240 C7F5DFF3695D9AB8", $"{_lines.Count} {hash}");
     }
 }

@@ -53,7 +53,8 @@ public sealed class VfxBlockTests
     private static (Event[] Events, Dictionary<string, bool> Loops) Clips()
     {
         using var recipe = JsonDocument.Parse(File.ReadAllText(Path.Combine(Root, "assets", "cook.json")));
-        var step = recipe.RootElement.GetProperty("steps").EnumerateArray().Single(s => s.GetProperty("op").GetString() == "clips" && s.GetProperty("skeleton").GetString() == "warhorse");
+        // Its clips for the stable are a step of their own, without effects.
+        var step = recipe.RootElement.GetProperty("steps").EnumerateArray().Single(s => s.GetProperty("op").GetString() == "clips" && s.GetProperty("skeleton").GetString() == "warhorse" && s.GetProperty("clips").TryGetProperty("warhorse.walk", out _));
         var events = new List<Event>();
         var loops = new Dictionary<string, bool>();
         foreach (var clip in step.GetProperty("clips").EnumerateObject())

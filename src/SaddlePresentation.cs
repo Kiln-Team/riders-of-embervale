@@ -11,7 +11,7 @@ internal interface ISaddleView
     /// <summary>Stopped, and the player has their own camera back.</summary>
     bool Drained { get; }
     bool CameraActiveOrPending { get; }
-    void Tick(SaddleTick tick, HorseGait gait, RiderAct act, bool cameraBlocked);
+    void Tick(SaddleTick tick, HorseGait gait, RiderAct act, bool cameraBlocked, RideMotion? ground = null);
     /// <summary>A clip that takes the rider up or down, over whatever the horse does; null once they sit.</summary>
     void Move(string? clip);
     /// <summary>The rider's pose while the horse flies; null on the ground.</summary>
@@ -56,11 +56,12 @@ internal interface ISaddlePresentationHost
     Task<CameraResult> EndCamera(CameraLease lease);
     /// <summary>What this player wants to feel of a flight.</summary>
     FlightFeel FlightFeelOf(EntityId rider);
-    /// <summary>The view in the air (<see cref="SaddlePolicy.InFlight"/>), which goes along with the speed by itself as <paramref name="view"/> says; null: it stays as it is.</summary>
+    RideFeel RideFeelOf(EntityId rider) => FlightFeels.RideOf(rider);
+    /// <summary>The view goes along with the speed by itself as <paramref name="view"/> says. Null keeps it steady.</summary>
     CameraProfile Follows(CameraProfile air, AirCamera? view);
     void PushCamera(CameraLease lease, in AirKick kick);
     /// <summary>What they do with a ranged weapon in this step, and which way they look from this horse.</summary>
-    AimNow AimOf(EntityId rider, EntityId horse);
+    AimNow AimOf(EntityId rider, EntityId horse, in MountBody body);
     /// <summary>There is room for them to stand up; without it the game lets nobody aim.</summary>
     bool HasRoom(EntityId rider);
     /// <summary>They are in the middle of a swing, which a change of the legs would end.</summary>
@@ -80,6 +81,7 @@ internal sealed class SaddlePresentation : ISaddleView
     private readonly RiderPose _pose;
     private readonly RideSnapshot _ride;
     private readonly Mount _mount;
+    private readonly MountBody _body, _bareBody;
     private SaddleCamera _camera;
     private readonly AimSeat _aim = new();
     private readonly QuietSeat _quiet;
@@ -91,6 +93,7 @@ internal sealed class SaddlePresentation : ISaddleView
     internal SaddlePresentation(RideSnapshot ride, Mount mount, ISaddlePresentationHost host, string? climb = null, double seconds = 0, bool cameraBlocked = false, bool bare = false)
     {
         (Rider, _horse, _ride, _mount, _host) = (ride.Rider, ride.Id.Body, ride, mount, host);
+        (_body, _bareBody) = (MountBody.Of(mount), MountBody.Of(mount, bare: true));
         _quiet = new QuietSeat(mount.Rider);
         _pose = new RiderPose(host, ride.Rider, mount) { Moving = climb, Unsaddled = bare };
         _pose.Update(0, HorseGait.Standing, RiderAct.None);
@@ -103,7 +106,7 @@ internal sealed class SaddlePresentation : ISaddleView
     internal RiderPose Pose => _pose;
     internal SaddleCamera Camera => _camera;
 
-    public void Tick(SaddleTick tick, HorseGait gait, RiderAct act, bool cameraBlocked)
+    public void Tick(SaddleTick tick, HorseGait gait, RiderAct act, bool cameraBlocked, RideMotion? ground = null)
     {
         if (_stopped)
         {
@@ -111,7 +114,7 @@ internal sealed class SaddlePresentation : ISaddleView
             return;
         }
         _pose.Update(tick.DeltaSeconds, gait, act);
-        var now = _host.AimOf(Rider, _horse);
+        var now = _host.AimOf(Rider, _horse, _pose.Unsaddled ? _bareBody : _body);
         // Nobody aims from the back of a horse that bucks.
         if (_pose.Moving is null && _pose.Bare is null)
         {
@@ -129,7 +132,7 @@ internal sealed class SaddlePresentation : ISaddleView
         // Their view went back when they got off, but the seat didn't let go of them and they sit again.
         if (_pose.Moving is null && _camera.Drained) _camera = new SaddleCamera(_ride, _mount, _host, 0, cameraBlocked);
         if (_camera.Flies) _camera.Wanted = _host.FlightFeelOf(Rider);
-        _camera.Tick(cameraBlocked, now.Aims);
+        _camera.Tick(cameraBlocked, now.Aims, ground, gait, tick.DeltaSeconds);
     }
 
     private void Show(in AimShown shown)
@@ -258,13 +261,13 @@ internal sealed class LiveSaddlePresentationHost(Logger log) : ISaddlePresentati
         catch (Exception e) when (e is KilnUnavailableException or InvalidOperationException) { why = e.Message; }
         if (why is null || _saidPush) return;
         _saidPush = true;
-        log.Info($"A push of the view in the air didn't come: {why}");
+        log.Info($"A push of the rider's view didn't come: {why}");
     }
 
     private static Task<CameraResult> Unavailable(CameraLease lease) =>
         Task.FromResult(new CameraResult(false, "camera unavailable", CameraReason.ClientCapability, lease, 0, CameraCommitScope.None));
 
-    public AimNow AimOf(EntityId rider, EntityId horse)
+    public AimNow AimOf(EntityId rider, EntityId horse, in MountBody body)
     {
         if (!PlayerStates.Available || PlayerStates.Read(rider) is not { } now) return default;
         var aims = now.Is(PlayerStateId.RangedAim) || now.Is(PlayerStateId.RangedAimAndCharge) || now.Is(PlayerStateId.RangedFire) || now.Is(PlayerStateId.RangedFireEaseOut);
@@ -277,7 +280,7 @@ internal sealed class LiveSaddlePresentationHost(Logger log) : ISaddlePresentati
         {
             aside = Math.IEEERemainder(Math.Atan2(keys.Look.X, keys.Look.Z) * 180 / Math.PI - under.YawDegrees, 360);
             up = Math.Asin(Math.Clamp(keys.Look.Y, -1, 1)) * 180 / Math.PI;
-            if (arms.Swing() && BodyTransform(rider) is { } seat) RiderReach.Sits(rider, seat, under.YawDegrees, aside, now.Action?.Sequence ?? 0);
+            if (arms.Swing() && BodyTransform(rider) is { } seat) RiderReach.Sits(rider, seat, under.YawDegrees, aside, body.Scaled(SaddlePolicy.ResolveBodyScale(under)), now.Action?.Sequence ?? 0);
         }
         return new(wants, aims, arms, aside, up, PlayerStates.EquipmentOf(rider)?.Held.Id ?? 0, now.Health ?? 0);
     }

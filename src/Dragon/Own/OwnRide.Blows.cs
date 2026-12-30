@@ -215,12 +215,14 @@ internal sealed partial class OwnRide
 
     private void Deal(in OwnBlowHit hit)
     {
+        var strength = CareNow.Strength;
+        var scaled = strength == 1.0 ? hit : hit with { Amount = Math.Max(1, (int)Math.Round(hit.Amount * strength)) };
         if (_blowAlone)
         {
             Beside.Hit();
-            host.StrikeAlone(Rider, hit, Beside.Retaliates && hit.Target == Beside.Foe);
+            host.StrikeAlone(Rider, scaled, Beside.Retaliates && scaled.Target == Beside.Foe);
         }
-        else host.Strike(Rider, hit);
+        else host.Strike(Rider, scaled);
     }
 
     private void StepRing(double seconds)

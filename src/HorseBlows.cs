@@ -52,6 +52,8 @@ internal readonly record struct RideStep(double Seconds, WorldPosition At, doubl
 /// <param name="ails">What its moves leave on enemies, which outlives the ride too.</param>
 internal sealed class HorseBlows(IBlowHost host, Mount mount, HorseMoment who, Logger log, double strength = 1, MoveWaits? waits = null, Ails? ails = null)
 {
+    internal double Strength { get; set; } = strength;
+
     private readonly Dictionary<EntityId, double> _trampled = [];
     private IReadOnlyList<EntityId> _about = [];
     private double _lookAgain;
@@ -332,7 +334,7 @@ internal sealed class HorseBlows(IBlowHost host, Mount mount, HorseMoment who, L
     private void Bites(KeyMove move, double times, HitReaction reaction, byte push)
     {
         if (host.HealthOf(_prey) is <= 0) return;
-        Hit(_prey, HorseBlow.Move, Balance.Damage(move.Blow, host.LevelOf(who.Horse), host.Rules.DamageFactor * strength * times * (who.Rider.IsNone ? 0.5 : 1)), reaction, push, 0);
+        Hit(_prey, HorseBlow.Move, Balance.Damage(move.Blow, host.LevelOf(who.Horse), host.Rules.DamageFactor * Strength * times * (who.Rider.IsNone ? 0.5 : 1)), reaction, push, 0);
     }
 
     private void LetsGo()
@@ -346,7 +348,7 @@ internal sealed class HorseBlows(IBlowHost host, Mount mount, HorseMoment who, L
     private int Land(Blow blow, in RideStep step)
     {
         var level = host.LevelOf(who.Horse);
-        var factor = host.Rules.DamageFactor * strength;
+        var factor = host.Rules.DamageFactor * Strength;
         var amount = Balance.Damage(blow, level, factor * (_move?.AfterLeap?.Times(_fallen) ?? 1));
         var at = Ahead(step, blow.Ahead);
         foreach (var foe in _move is { } move ? Within(at, blow.Radius, move.Height) : host.FoesNear(at, blow.Radius))
@@ -375,7 +377,7 @@ internal sealed class HorseBlows(IBlowHost host, Mount mount, HorseMoment who, L
             if (_trampled.TryGetValue(foe, out var again) && again > _now) continue;
             if (host.PositionOf(foe) is not { } at || at.DistanceTo(chest) > how.Radius || !host.IsFoe(foe)) continue;
             _trampled[foe] = _now + how.Again;
-            Hit(foe, HorseBlow.Trample, Balance.TrampleDamage(mount, step.Speed, host.LevelOf(who.Horse), host.Rules.DamageFactor * strength),
+            Hit(foe, HorseBlow.Trample, Balance.TrampleDamage(mount, step.Speed, host.LevelOf(who.Horse), host.Rules.DamageFactor * Strength),
                 Balance.TrampleReaction(mount.Gaits, step.Speed), Balance.TramplePush(step.Speed), (float)step.Speed);
         }
         if (_trampled.Count > 32)

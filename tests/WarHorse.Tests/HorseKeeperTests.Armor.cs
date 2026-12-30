@@ -483,4 +483,259 @@ public sealed partial class HorseKeeperTests
             Assert.Equal(["t4-crimson"], Armors.BagOf(_world.PlayerOf(Ada)));
         }
     }
+
+    [Fact]
+    public void ADelayedArmorClickCannotPutReturnedArmorBackOnARunaway()
+    {
+        Assert.True(Call().Ok);
+        Assert.True(Ask(_keeper.SendHome).Ok);
+        _world.Rules.MountsNeedCare = _world.Rules.MountsCanRunAway = true;
+        var mine = MyStable.TheChosen!;
+        mine.Care = new CareRecord { RanAway = new() };
+        var returned = Assert.IsType<string>(mine.Armor);
+        MyStable.Owe(returned);
+        mine.Armor = mine.Look = null;
+        Assert.Equal("care/is-ran-away", Dress(mine.Id, returned).Key);
+        Assert.Null(mine.Armor);
+        Assert.Equal(returned, Assert.Single(MyStable.Owed).Armor);
+    }
+
+    /// <summary>A damaged save with a null or empty armor debt must not block choices, valid debts, or other players' refunds.</summary>
+    [Fact]
+    public void ANullArmorDebtDoesNotBlockChoicesValidDebtsOrOtherPlayers()
+    {
+        // Ada sits first in InGame with only a null debt and no pending payment; Ben follows with a real waiting armor.
+        _world.Stables[Ada] = JsonSerializer.Deserialize<StableRecord>("""{"Owed":[null]}""")!;
+        var ben = Join(Ben);
+        _world.StableOf(Ben).Owe("t5");
+        Assert.Equal([_ada.Entity.Id, ben.Entity.Id], _world.InGame.ToArray());
+
+        // Before Agree runs, choices and the five-second tick must skip the broken entry and still serve Ben.
+        Assert.Empty(_kiln.As(_mod, () => _keeper.ArmorsOf(_ada.Entity.Id)));
+        Assert.Empty(_kiln.As(_mod, () => _keeper.DragonArmorsOf(_ada.Entity.Id)));
+        WaitForTheBag();
+        Assert.Equal(["t5"], Armors.BagOf(ben.Entity.Id));
+        Assert.Empty(_world.StableOf(Ben).Owed);
+
+        // Mixed broken entries alongside two valid debts (with missing Ids) and a newer version's armor.
+        var futureId = new Guid("00000001-0001-0002-0304-05060708090a");
+        _world.Stables[Ada] = JsonSerializer.Deserialize<StableRecord>(
+            $$"""{"Owed":[null,{"Armor":null},{"Armor":""},{"Armor":"t5"},{"Armor":"t6"},{"Id":"{{futureId}}","Armor":"t8"}]}""")!;
+        Assert.Equal([new ArmorChoice("t5", 1, Waits: true), new ArmorChoice("t6", 1, Waits: true)],
+            _kiln.As(_mod, () => _keeper.ArmorsOf(_ada.Entity.Id)));
+        WaitForTheBag();
+        Assert.Equal(["t5", "t6"], Bag);
+        var kept = Assert.Single(MyStable.Owed);
+        Assert.Equal((futureId, "t8"), (kept.Id, kept.Armor));
+
+        // Agree mends null/empty entries and fills missing Ids on its own.
+        var mended = JsonSerializer.Deserialize<StableRecord>("""{"Owed":[null,{"Armor":null},{"Armor":""},{"Armor":"t5"}]}""")!;
+        mended.Agree(new HorseRecord(), _world.UtcNow);
+        var one = Assert.Single(mended.Owed);
+        Assert.Equal("t5", one.Armor);
+        Assert.NotEqual(Guid.Empty, one.Id);
+
+        // Returns before Agree on a save with Owed: null must not throw and still refunds on the next step.
+        _world.Stables[Ada] = JsonSerializer.Deserialize<StableRecord>("""{"Owed":null}""")!;
+        Assert.Null(_kiln.As(_mod, () => _keeper.Returns(_ada.Entity.Id, DragonArmor.Key)));
+        _kiln.As(_mod, () => _keeper.Tick(0.03));
+        _kiln.Step(5);
+        Assert.Equal(["t5", "t6", DragonArmor.Key], Bag);
+        Assert.Empty(MyStable.Owed);
+    }
+
+    /// <summary>Another player taking over the same entity slot during a slow armor swap is neither charged nor given the old armor.</summary>
+    [Theory]
+    [InlineData("before the save", false)]
+    [InlineData("after the save", false)]
+    [InlineData("before the item is taken", false)]
+    [InlineData("before the save", true)]
+    public void AnotherPlayerOrSessionInTheSameSlotDoesNotPayForAHorsesArmour(string when, bool sameCharacter)
+    {
+        Give("bay");
+        var slot = _ada.Entity.Id;
+        var horse = State.Id;
+        Bag.Add("t5");
+        TaskCompletionSource held = new();
+        var paused = false;
+        Armors.At = where =>
+        {
+            if (paused || where != when) return Task.CompletedTask;
+            paused = true;
+            return held.Task;
+        };
+        var swap = _kiln.As(_mod, () => _keeper.Dress(slot, horse, "t5"));
+        _kiln.StepUntil(() => paused, maxSteps: 60);
+        Assert.True(paused);
+        // Ada leaves; Ben (or a new session of Ada) occupies the same slot carrying t5.
+        _kiln.Pets.Leave(Ada);
+        _world.Characters.Remove(slot);
+        _world.Session++;
+        _world.Characters[slot] = sameCharacter ? Ada : Ben;
+        Armors.Bags[slot] = ["t5"];
+        held.SetResult();
+        _kiln.StepUntil(() => swap.IsCompleted, maxSteps: 600);
+        Assert.Equal("horse/not-ready", swap.Result.Key);
+        Assert.Equal(["t5"], Armors.BagOf(slot));
+        Assert.Equal("t4-crimson", MyStable.Horses[0].Armor);
+        Assert.Null(MyStable.Paying);
+        Assert.Empty(MyStable.Owed);
+    }
+
+    /// <summary>An owed armor stays in the original character's stable if someone else takes their slot before or between gives.</summary>
+    [Theory]
+    [InlineData("after the item is taken")]
+    [InlineData("before the item is given")]
+    public void OwedArmourNeverGoesToAnotherPlayerInTheSameSlotAfterTake(string when)
+    {
+        Give("bay");
+        var slot = _ada.Entity.Id;
+        var horse = State.Id;
+        Bag.Add("t5");
+        TaskCompletionSource held = new();
+        var paused = false;
+        Armors.At = where =>
+        {
+            if (paused || where != when) return Task.CompletedTask;
+            paused = true;
+            return held.Task;
+        };
+        var swap = _kiln.As(_mod, () => _keeper.Dress(slot, horse, "t5"));
+        _kiln.StepUntil(() => paused, maxSteps: 60);
+        Assert.True(paused);
+        // Ada's t5 is already gone (or about to be refunded); Ada leaves and Ben takes the slot.
+        _kiln.Pets.Leave(Ada);
+        _world.Characters.Remove(slot);
+        _world.Session++;
+        _world.Characters[slot] = Ben;
+        Armors.Bags[slot] = [];
+        held.SetResult();
+        _kiln.StepUntil(() => swap.IsCompleted, maxSteps: 600);
+        _kiln.Step(5);
+        Assert.Empty(Armors.BagOf(slot));
+        Assert.Equal("t5", MyStable.Horses[0].Armor);
+        var owed = Assert.Single(MyStable.Owed);
+        Assert.Equal(("t4-crimson", false), (owed.Armor, owed.Given));
+        // When Ada returns in a new session, she receives her refund.
+        Armors.At = _ => Task.CompletedTask;
+        _world.Characters.Remove(slot);
+        _world.Session++;
+        var back = Join(Ada);
+        Armors.Bags[back.Entity.Id] = [];
+        WaitForTheBag();
+        Assert.Equal(["t4-crimson"], Armors.BagOf(back.Entity.Id));
+        Assert.Empty(MyStable.Owed);
+    }
+
+    /// <summary>When two armors are owed and the slot changes hands after the first give, the second is not given to the newcomer and the first is not cleared for the newcomer's session.</summary>
+    [Fact]
+    public void HandOverDoesNotGiveFurtherItemsOrConfirmForAnotherPlayerInTheSameSlot()
+    {
+        Give("bay");
+        var slot = _ada.Entity.Id;
+        MyStable.Owe("t4-crimson");
+        MyStable.Owe("t5");
+        var swapped = false;
+        Armors.At = where =>
+        {
+            if (where == "after the item is given" && !swapped)
+            {
+                swapped = true;
+                // Ada just received the first armor, then leaves before the loop continues and Ben takes the slot.
+                _kiln.Pets.Leave(Ada);
+                _world.Characters.Remove(slot);
+                _world.Session++;
+                _world.Characters[slot] = Ben;
+                Armors.Bags[slot] = [];
+            }
+            return Task.CompletedTask;
+        };
+        WaitForTheBag();
+        Assert.True(swapped);
+        Assert.Empty(Armors.BagOf(slot));
+        Assert.Equal(2, MyStable.Owed.Count);
+        Assert.Contains(MyStable.Owed, o => o.Armor == "t4-crimson" && o.Given);
+        Assert.Contains(MyStable.Owed, o => o.Armor == "t5" && !o.Given);
+        // Ada rejoins from before her bag saved the first armor: she gets both back.
+        Armors.At = _ => Task.CompletedTask;
+        _world.Characters.Remove(slot);
+        _world.Session++;
+        var back = Join(Ada);
+        Armors.Bags[back.Entity.Id] = [];
+        WaitForTheBag();
+        Assert.Equal(["t4-crimson", "t5"], Armors.BagOf(back.Entity.Id));
+        Assert.Empty(MyStable.Owed);
+    }
+
+    /// <summary>If the world save before taking an armor fails, nothing leaves the bag and a restart loses nothing.</summary>
+    [Fact]
+    public void AFailedSaveTakesNoHorseArmourFromTheBag()
+    {
+        Give("bay");
+        MyStable.Horses[0].Armor = null;
+        Bag.Add("t5");
+        var worldBefore = JsonSerializer.Serialize(MyStable);
+        Armors.SavesWork = false;
+        var reply = Dress(State.Id, "t5");
+        Assert.False(reply.Ok);
+        Assert.Equal("horse/try-again", reply.Key);
+        Assert.Null(State.Armor);
+        Assert.Equal(["t5"], Bag);
+        Assert.Empty(Armors.Paid);
+        Assert.Null(MyStable.Paying);
+        Assert.Empty(MyStable.Owed);
+        // Restart with the old world save and the player's latest bag: the armor is still there.
+        var bagAfter = JsonSerializer.Serialize(Bag);
+        _kiln.As(_mod, _keeper.Reset);
+        Armors.SavesWork = true;
+        _world.Stables[Ada] = JsonSerializer.Deserialize<StableRecord>(worldBefore)!;
+        Bag.Clear();
+        Bag.AddRange(JsonSerializer.Deserialize<string[]>(bagAfter)!);
+        WaitForTheBag();
+        Assert.Equal(["t5"], Bag);
+        Assert.Null(MyStable.Horses[0].Armor);
+    }
+
+    /// <summary>A refused armor swap or failed save leaves both the worn armor and any /horse look intact.</summary>
+    [Fact]
+    public void ARefusedArmourSwapKeepsAnAdminLook()
+    {
+        var body = Out("bay", "t4-crimson");
+        Assert.True(TryLook("black-t1").Ok);
+        Assert.Equal(("black-t1", Look("black-t1")), (MyStable.Horses[0].Look, LookOf(body)));
+
+        // Item moved out of the bag during the save: Take refuses.
+        Bag.Add("t5");
+        Armors.At = where =>
+        {
+            if (where == "before the item is taken") Bag.Clear();
+            return Task.CompletedTask;
+        };
+        Assert.Equal("armor/not-carried", Dress(State.Id, "t5").Key);
+        Assert.Equal("t4-crimson", State.Armor);
+        Assert.Equal("black-t1", MyStable.Horses[0].Look);
+        Assert.Equal(Look("black-t1"), LookOf(body));
+        Assert.Equal("t1", _keeper.ArmorOn(body));
+
+        // Failed world save before Take.
+        Armors.At = _ => Task.CompletedTask;
+        Armors.SavesWork = false;
+        Bag.Add("t5");
+        Assert.Equal("horse/try-again", Dress(State.Id, "t5").Key);
+        Assert.Equal("t4-crimson", State.Armor);
+        Assert.Equal("black-t1", MyStable.Horses[0].Look);
+        Assert.Equal(Look("black-t1"), LookOf(body));
+        Assert.Equal(["t5"], Bag);
+
+        // Sending home and calling back still keeps the look.
+        Armors.SavesWork = true;
+        Assert.True(Ask(_keeper.SendHome).Ok);
+        Assert.True(Call().Ok);
+        Assert.Equal(Look("black-t1"), LookOf(Body));
+
+        // Once a swap actually succeeds, the admin look is cleared as documented.
+        Assert.Equal("armor/on", Dress(State.Id, "t5").Key);
+        Assert.Equal("t5", State.Armor);
+        Assert.Null(MyStable.Horses[0].Look);
+    }
 }

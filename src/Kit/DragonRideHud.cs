@@ -31,7 +31,7 @@ internal sealed class DragonRideModel
     /// <summary>What came of the last key, for a moment: 1 as it comes, 0 when that is over.</summary>
     internal RideAnswer Answer { get; private set; }
     internal double Answers { get; private set; }
-    private int _answered;
+    private (int Prompt, RideAnswer Answer) _answered;
     /// <summary>What the player's own game has said to a key already, by the same rules as the server, and how long ago.</summary>
     private (int Prompt, KeySays Says, double Ago) _mine;
     private PressedKey _was;
@@ -60,7 +60,7 @@ internal sealed class DragonRideModel
         {
             _phase = said.Phase == Now.Phase ? _phase + seconds : 0;
             var share = Math.Clamp(HorseHudMessage.Unpack(said.Stamina) / full, 0, 1);
-            if (!Now.Shows || !Showing) (_answered, Prompt, KeyAlpha, Answers, _mine, _was) = (said.Answered, 0, 0, 0, default, pressed);
+            if (!Now.Shows || !Showing) (_answered, Prompt, KeyAlpha, Answers, _mine, _was) = ((said.Answered, said.Answer), 0, 0, 0, default, pressed);
             if (Alpha <= 0) Strength.Jump(share);
             else Strength.Aim(share);
             Now = said;
@@ -72,11 +72,11 @@ internal sealed class DragonRideModel
         foreach (var action in s_actions) Press(action).Step((pressed & PressedKeys.Of(action)) != 0, KeySays.Nothing, seconds);
         Plate.Step(false, KeySays.Nothing, seconds);
         _mine.Ago += seconds;
-        if (said.Shows && said.Answered != _answered)
+        if (said.Shows && (said.Answered != _answered.Prompt || said.Answered != 0 && said.Answer == RideAnswer.LetGo && _answered.Answer != RideAnswer.LetGo))
         {
-            _answered = said.Answered;
-            // What the player has seen already isn't said twice.
-            if (_mine.Prompt == said.Answered && _mine.Says == SaysOf(said.Answer)) Answer = said.Answer;
+            _answered = (said.Answered, said.Answer);
+            // What the player has seen already isn't said twice; letting go follows a right hold on the same prompt.
+            if (said.Answer != RideAnswer.LetGo && _mine.Prompt == said.Answered && _mine.Says == SaysOf(said.Answer)) Answer = said.Answer;
             else Says(said.Answer);
         }
         else Answers = Toward(Answers, 0, seconds / AnswerFor);

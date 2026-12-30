@@ -41,7 +41,7 @@ internal sealed class LiveSaddle(Mod mod, LiveWorld world, Logger log) : ISaddle
     public bool TryAddOffer(EntityId horse, string? text, Action<OfferAccepted> accept, double within, out string? reason)
     {
         reason = "prompts are not available";
-        if (!Offers.Available) return false;
+        if (!Prompts.Available) return false;
         // The game's own word when ours doesn't fit into a prompt.
         if (text is { } own && System.Text.Encoding.UTF8.GetByteCount(own) is 0 or > 63) return false;
         return Prompts.TryAdd(horse, text, accept, out reason, within);
@@ -49,12 +49,16 @@ internal sealed class LiveSaddle(Mod mod, LiveWorld world, Logger log) : ISaddle
 
     public void RemoveOffer(EntityId horse)
     {
-        if (Offers.Available) Prompts.Remove(horse);
+        if (Prompts.Available) Prompts.Remove(horse);
     }
 
-    /// <summary>Every prompt on a horse, wild or not, goes through here.</summary>
-    internal Prompts Prompts => _prompts ??= new(this);
+    /// <summary>Replaces Kiln's <see cref="Offers"/> behind <see cref="Prompts"/> where offline tests have none.</summary>
+    internal IPromptHost? PromptHost { get; set; }
 
+    /// <summary>Every prompt on a horse, wild or not, goes through here.</summary>
+    internal Prompts Prompts => _prompts ??= new(PromptHost ?? this);
+
+    bool IPromptHost.Available => Offers.Available;
     bool IPromptHost.Exists(EntityId horse) => World.Available && World.Exists(horse);
     bool IPromptHost.Leaves(EntityId horse) => Offers.Status(horse) == OfferStatus.Removing;
     void IPromptHost.Remove(EntityId horse) => Offers.Remove(horse);
@@ -209,10 +213,29 @@ internal sealed class LiveSaddle(Mod mod, LiveWorld world, Logger log) : ISaddle
     public bool? InAir(EntityId horse) => world.Feet.InAir(horse);
     public bool Swims(EntityId horse) => world.Swims(horse);
     public double? Depth(WorldPosition feet) => world.Depth(feet);
+    public bool CanSenseGround => Capabilities.Is("queries.cells") && Queries.CellsAvailable;
+    public GroundHeightReading? GroundUnder(WorldPosition from, double down) => world.Land.Under(from, down);
+    public (bool Hit, Vector3 Normal)? SpheroidHit(EntityId horse) => world.Collider.Read(horse);
     public bool OnTar(EntityId horse, TarBath bath) => world.Tar.Under(horse, bath);
     public bool InTar(WorldPosition ground) => world.InTar(ground);
     public Probe AwaitsTar(WorldPosition ground) => world.AwaitsTar(ground);
     public double PaceLeft(EntityId horse) => (_reins ??= new HorseReins(_hold, log)).Leaves(horse);
+    private readonly HashSet<(SoftGround, int)> _groundsTold = [];
+    public (SoftGround Ground, double? Share) SoftGroundOf(EntityId horse)
+    {
+        if (!Capabilities.Is("abilities.buff_list")) return default;
+        // Nothing holds it back, so there is nothing to look up.
+        if ((_reins ??= new HorseReins(_hold, log)).Share(horse) is not (< 0.999 and var share)) return default;
+        try
+        {
+            var buffs = Abilities.BuffsOf(horse);
+            var ground = GroundGoing.FromBuffs(buffs);
+            if (_groundsTold.Count < 12 && _groundsTold.Add((ground, (int)Math.Round(share * 20))))
+                log.Info($"War Horse {horse}: the game leaves it {share:P0} of its speed here; {(ground == SoftGround.None ? "no snow or mud of ours, left as it is" : $"{ground}, our own share instead")} (effects {string.Join(" ", buffs.Select(b => $"{b.Id:X8}"))}).");
+            return (ground, share);
+        }
+        catch (Exception e) when (e is KilnUnavailableException or InvalidOperationException) { return default; }
+    }
     public Vector3 Blown(EntityId horse, Vector3 goes) => StormWinds.BlowsAt(horse) && world.PositionOf(horse) is { } at ? StormWinds.On(horse, at, goes) : default;
     public double SunkBy(EntityId horse) => world.Tar.Sunk(horse);
     public void LiesIn(EntityId horse, double depth) => world.Tar.Lies(horse, depth);
@@ -312,6 +335,7 @@ internal sealed class LiveSaddle(Mod mod, LiveWorld world, Logger log) : ISaddle
     public (Probe Found, WorldPosition At) Ground(WorldPosition from, double down) => world.Ground(from, down);
     public (Probe Found, WorldPosition At) Awaits(WorldPosition from, double down) => world.Ground(from, down, waits: true);
     public Probe Clear(WorldPosition from, WorldPosition to) => world.Clear(from, to);
+    public Probe AwaitsClear(WorldPosition from, WorldPosition to) => world.Clear(from, to, waits: true);
     public (Probe Found, WorldPosition At) FromAbove(WorldPosition from, double down) => world.FromAbove(from, down);
     public Probe ClearAbove(WorldPosition from, WorldPosition to) => world.ClearAbove(from, to);
     public bool DeepWater(WorldPosition at) => world.DeepWater(at);

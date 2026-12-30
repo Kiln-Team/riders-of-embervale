@@ -269,8 +269,7 @@ internal sealed partial class HuntMind
                 _ => (0, HuntThrow.None),
             };
             if (takes <= 0) continue;
-            var (how, goes) = Flies(hunter.Now.At, throws, From(_dive, off));
-            Lands(new(hunter.Now.Entity, HuntBlow.Bombs, takes) { Throws = how, Way = goes, From = _dive });
+            Lands(new(hunter.Now.Entity, HuntBlow.Bombs, takes) { Throws = throws, Way = From(_dive, off), From = _dive });
         }
         RocksFly();
         if (_plunges || _standsFor) FinaleStrikes(_dive, _digs);
@@ -340,8 +339,7 @@ internal sealed partial class HuntMind
         {
             var off = Undug(hunter.Now.At) - _dive;
             if (!May(hunter.Now) || Through(hunter) || Math.Abs(off.Y) > 5 || DragonPrey.Flat(off) > HuntNumbers.OutWide && DragonPrey.Flat(hunter.Now.At - hands) > HuntNumbers.OutHandsWide) continue;
-            var (how, goes) = Flies(hunter.Now.At, HuntThrow.Far, From(_dive, off));
-            Lands(new(hunter.Now.Entity, HuntBlow.Climbs, HuntNumbers.OutTakes) { Throws = how, Way = goes, From = _dive });
+            Lands(new(hunter.Now.Entity, HuntBlow.Climbs, HuntNumbers.OutTakes) { Throws = HuntThrow.Far, Way = From(_dive, off), From = _dive });
         }
         ChipsFly();
     }

@@ -490,7 +490,7 @@ public sealed class DragonRideCameraTests
         }
         public void SetPoseInput(IPoseHandle lease, string input, float value) => Assert.NotNull(Posed);
         public void ReleasePose(IPoseHandle lease) => Assert.NotNull(Posed);
-        public AimNow AimOf(EntityId rider, EntityId horse) => throw new NotSupportedException();
+        public AimNow AimOf(EntityId rider, EntityId horse, in MountBody body) => throw new NotSupportedException();
         public bool HasRoom(EntityId rider) => throw new NotSupportedException();
         public bool Swings(EntityId rider) => Posed is null ? throw new NotSupportedException() : false;
         public double? SitsSince(EntityId rider) => Posed is null ? throw new NotSupportedException() : null;
@@ -916,6 +916,54 @@ public sealed class DragonRideHudTests
         Assert.Equal((RideKey.Hold, 1.0, 1.0, true), (model.Key, model.KeyAlpha, model.Left, model.Holds));
         Run(model, Asks(5, RideKey.Rein) with { Answered = 4, Answer = RideAnswer.Right }, 0.1);
         Assert.Equal((RideKey.Rein, false), (model.Key, model.Holds));
+    }
+
+    /// <summary>Letting go after a right Hold keeps the same prompt id: the slip still shows red once on the Hold key, whether the green answer is gone or still fading.</summary>
+    [Fact]
+    public void LettingGoAfterHoldingShowsTheMistakeOnce()
+    {
+        // Held long enough for the green answer to fade, then let go.
+        var model = new DragonRideModel();
+        Run(model, Asks(0), 0.5);
+        Run(model, Asks(4, RideKey.Hold), 0.3);
+        Pressed(model, Asks(4, RideKey.Hold), PressedKey.Interact, 1 / 60.0);
+        var held = Asks(0) with { Answered = 4, Answer = RideAnswer.Right, Holds = true };
+        Pressed(model, held, PressedKey.Interact, 1);
+        Assert.Equal((RideKey.Hold, 0.0, 1.0, true), (model.Key, model.Answers, model.KeyAlpha, model.Holds));
+        var letGo = Asks(0) with { Answered = 4, Answer = RideAnswer.LetGo, Holds = false, Grips = 1 };
+        model.Step(letGo, 1 / 60.0);
+        Assert.Equal((RideKey.Hold, false, RideAnswer.LetGo, 1.0, 1.0, KeySays.Wrong, 1.0, 0.0), (model.Key, model.Holds, model.Answer, model.Answers, model.KeyAlpha, model.Plate.Says, model.Plate.Shake, model.Plate.Pop));
+        // Repeated views don't replay it; it finishes, fades out, and gives way to the next key.
+        model.Step(letGo, 0.1);
+        Assert.True(model.Answers < 1 && model.Plate.Shake < 1);
+        Run(model, letGo, 0.8);
+        Assert.Equal((0.0, 0.0), (model.Answers, model.KeyAlpha));
+        Run(model, Asks(5, RideKey.Rein) with { Answered = 4, Answer = RideAnswer.LetGo }, 0.1);
+        Assert.Equal((RideKey.Rein, 0.0, false), (model.Key, model.Answers, model.Holds));
+
+        // Let go while the green answer is still showing: switches immediately to the red mistake once.
+        var quick = new DragonRideModel();
+        Run(quick, Asks(0), 0.5);
+        Run(quick, Asks(4, RideKey.Hold), 0.3);
+        Pressed(quick, Asks(4, RideKey.Hold), PressedKey.Interact, 1 / 60.0);
+        Pressed(quick, held, PressedKey.None, 0.15);
+        Assert.True(quick.Answer == RideAnswer.Right && quick.Answers > 0);
+        quick.Step(letGo, 1 / 60.0);
+        Assert.Equal((RideKey.Hold, false, RideAnswer.LetGo, 1.0, 1.0, KeySays.Wrong, 1.0, 0.0), (quick.Key, quick.Holds, quick.Answer, quick.Answers, quick.KeyAlpha, quick.Plate.Says, quick.Plate.Shake, quick.Plate.Pop));
+        Run(quick, letGo, 0.8);
+        Assert.Equal((0.0, 0.0), (quick.Answers, quick.KeyAlpha));
+
+        // Also on the last grip, when the ride enters Throws on the same step as LetGo, or after an earlier local wrong guess on that prompt.
+        var thrown = new DragonRideModel();
+        Run(thrown, Asks(0), 0.5);
+        Run(thrown, Asks(4, RideKey.Hold), 0.3);
+        Pressed(thrown, Asks(4, RideKey.Hold), PressedKey.Jump, 1 / 60.0);
+        Run(thrown, held, 1);
+        var falls = Asks(0, phase: DragonRidePhase.Throws) with { Answered = 4, Answer = RideAnswer.LetGo, Holds = false, Grips = 0 };
+        thrown.Step(falls, 1 / 60.0);
+        Assert.Equal((RideKey.Hold, false, RideAnswer.LetGo, 1.0, 1.0, KeySays.Wrong, 1.0), (thrown.Key, thrown.Holds, thrown.Answer, thrown.Answers, thrown.KeyAlpha, thrown.Plate.Says, thrown.Plate.Shake));
+        Run(thrown, falls, 0.8);
+        Assert.Equal((0.0, 0.0), (thrown.Answers, thrown.KeyAlpha));
     }
 
     [Fact]

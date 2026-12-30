@@ -90,7 +90,7 @@ internal sealed class Flight(IFlightHost host, ISaddleHost world, HorseBody hors
     internal const double SetsDownFor = 5;
 
     /// <summary>The numbers of the animal under the rider, and what it can show.</summary>
-    private readonly Wings _how = horse.Mount.Air!.Wings.Of(horse.Numbers);
+    private Wings _how => _wings.How;
     private readonly AirLooks _looks = horse.Mount.Air!.Looks;
     private readonly Flying _wings = new(horse.Mount.Air!.Wings, horse.Numbers);
     private readonly AirShow _show = new(horse.Mount.Air!.Looks, horse.WasWild);
@@ -848,11 +848,11 @@ internal sealed class Flight(IFlightHost host, ISaddleHost world, HorseBody hors
     /// <summary>Its hooves are on the ground. It is still flown until it is no faster than a gallop; then the ground has it.</summary>
     private bool TouchesDown(RideSnapshot ride, in AirKeys keys, in AirNow now, AirMet? met, double? height, double dt)
     {
-        Tires(dt);
         (Touched, _touched) = (!_touched, true);
         if (Touched) Pushes = (AirPush.Lands, 0);
         if (now.Place == AirPlace.Ground)
         {
+            Tires(dt);
             // To the end of the stride it is in: that is where a gait takes over.
             RunsOut = _settles ? 0 : _how.Stride - Math.Max(0, _time - 0.1) % _how.Stride;
             return Down(ride, "touched down", _wings.Level);
@@ -863,7 +863,9 @@ internal sealed class Flight(IFlightHost host, ISaddleHost world, HorseBody hors
         {
             FliesOn(ride, "its rider flies on");
             var wish = Hears(keys.Wish);
-            _wings.Step(new AirStep(dt, wish, Breath));
+            (_wings.Toll, _wings.StrokeIn) = (Toll, _show.StrokeIn);
+            var effort = _wings.Step(new AirStep(dt, wish, Breath, Bar: Bar));
+            Tires(dt, effort);
             Order(ride, _wings.Velocity, _show.Fly(dt, _wings, wish, 0, host.PlainLooks), dt);
             return true;
         }
@@ -872,6 +874,7 @@ internal sealed class Flight(IFlightHost host, ISaddleHost world, HorseBody hors
             if (Crashed(wall)) return Crashes(ride, now, met, dt);
             Along(wall.Normal);
         }
+        Tires(dt);
         var most = _settles ? 0 : _wades ? Reins.Trot : _wings.RunsOffTo;
         _wings.Runs(dt, keys.Wish, most);
         Faces(dt);

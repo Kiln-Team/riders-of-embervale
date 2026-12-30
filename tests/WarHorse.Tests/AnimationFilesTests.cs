@@ -27,7 +27,11 @@ public sealed class AnimationFilesTests
     private static JsonElement Body(string animal) => Read("blocks", animal == "warhorse" ? "bodies.json" : $"{animal}.bodies.json").GetProperty("bodies").GetProperty($"{animal}-body");
     private static JsonElement Footfalls => Read("models", "footfalls.json").GetProperty("clips");
     private static JsonElement RecipeOf(string animal) => Read("assets", "cook.json").GetProperty("steps").EnumerateArray()
-        .Single(s => s.TryGetProperty("op", out var op) && op.GetString() == "clips" && s.GetProperty("skeleton").GetString() == animal && !InTheSky(s.GetProperty("gltf").GetString()!) && !InTheWild(s.GetProperty("gltf").GetString()!)).GetProperty("clips");
+        .Single(s => s.TryGetProperty("op", out var op) && op.GetString() == "clips" && s.GetProperty("skeleton").GetString() == animal && !InTheSky(s.GetProperty("gltf").GetString()!) && !InTheWild(s.GetProperty("gltf").GetString()!) && !InCare(s.GetProperty("gltf").GetString()!) && !InYard(s.GetProperty("gltf").GetString()!)).GetProperty("clips");
+    private static JsonElement CareRecipeOf(string animal) => Read("assets", "cook.json").GetProperty("steps").EnumerateArray()
+        .Single(s => s.TryGetProperty("op", out var op) && op.GetString() == "clips" && s.GetProperty("skeleton").GetString() == animal && InCare(s.GetProperty("gltf").GetString()!)).GetProperty("clips");
+    private static JsonElement YardRecipeOf(string animal) => Read("assets", "cook.json").GetProperty("steps").EnumerateArray()
+        .Single(s => s.TryGetProperty("op", out var op) && op.GetString() == "clips" && s.GetProperty("skeleton").GetString() == animal && InYard(s.GetProperty("gltf").GetString()!)).GetProperty("clips");
     /// <summary>What only a wild pegasus does has a file of its own (art/pegasus/anim/unbroken.py); a horse's wild clips lie with its others.</summary>
     private static JsonElement WildRecipe => Read("assets", "cook.json").GetProperty("steps").EnumerateArray()
         .Single(s => s.TryGetProperty("op", out var op) && op.GetString() == "clips" && InTheWild(s.GetProperty("gltf").GetString()!)).GetProperty("clips");
@@ -36,8 +40,21 @@ public sealed class AnimationFilesTests
     private static bool InTheWild(string clips) => clips.EndsWith("/pegasus-wild-clips.glb", StringComparison.Ordinal);
     /// <summary>The files of its flight: AirLooksTests and HindLegsTests.</summary>
     private static bool InTheSky(string clips) => clips.EndsWith("-air-clips.glb", StringComparison.Ordinal) || clips.EndsWith("-hind-clips.glb", StringComparison.Ordinal);
+    /// <summary>The files of its life at home (sleeping on a bed, napping, drinking and eating at a trough): EveryCareClipIsCookedAndWired.</summary>
+    private static bool InCare(string clips) => clips.EndsWith("-care-clips.glb", StringComparison.Ordinal);
+    /// <summary>The files of its daytime yard behavior (greeting, grooming, playing, rolling, shaking): EveryYardClipIsInTheRecipeAndGraph.</summary>
+    private static bool InYard(string clips) => clips.EndsWith("-yard-clips.glb", StringComparison.Ordinal);
     /// <summary>The states the pegasus flies with are its own: AirLooksTests.</summary>
     private static bool InTheAir(string state) => AirLooksTests.Pegasus.All.Any(look => AirLooksTests.Pegasus.Of(look).Name == state);
+    private static bool AtHome(string state) => state.StartsWith("bed_", StringComparison.Ordinal)
+        || state is "nap" or "nap_in" or "nap_out"
+        || state.StartsWith("drink", StringComparison.Ordinal)
+        || state.StartsWith("eat_trough", StringComparison.Ordinal);
+    private static bool InYardState(string state) => state is "greet" or "groom_in" or "groom" or "groom_out" or "play" or "roll" or "yard_shake"
+        or "play_bow" or "play_pounce" or "scratch" or "stretch" or "play_swat"
+        or "bask_in" or "bask" or "bask_out" or "clean";
+    private static bool InYardState(string animal, string state) => InYardState(state) && !(animal == "croc" && state == "roll");
+    private static bool HorseOnlyYard(string state) => state == "roll";
 
     private static IEnumerable<string> ClipsOf(JsonElement c) =>
         c.ValueKind == JsonValueKind.String ? [c.GetString()!]
@@ -66,7 +83,7 @@ public sealed class AnimationFilesTests
     {
         var graph = GraphOf(animal);
         string[] fields = ["idle", "idleCombat", "walk", "run", "sprint", "fall", "dead", "hit", "stagger"];
-        var wanted = fields.Select(f => graph.GetProperty(f)).Concat(graph.GetProperty("states").EnumerateObject().Where(s => !InTheAir(s.Name)).Select(s => s.Value))
+        var wanted = fields.Select(f => graph.GetProperty(f)).Concat(graph.GetProperty("states").EnumerateObject().Where(s => !InTheAir(s.Name) && !AtHome(s.Name) && !InYardState(s.Name)).Select(s => s.Value))
             .SelectMany(ClipsOf).Distinct().Order(StringComparer.Ordinal).ToArray();
         var cooked = RecipeOf(animal).EnumerateObject().Select(c => c.Value.GetProperty("animation").GetString()!).Distinct().Order(StringComparer.Ordinal).ToArray();
         Assert.Equal(cooked, wanted);
@@ -86,6 +103,123 @@ public sealed class AnimationFilesTests
                 Assert.True(new[] { "", ".once" }.Any(once => guids.TryGetValue($"cooked/clip_{animal}.{clip}{once}.bin", out var guid) && bytes.AsSpan().IndexOf(new Guid(guid).ToByteArray()) >= 0), $"{Path.GetFileName(file)} has no {clip}: cook again");
         }
         Assert.Equal(cooked, Footfalls.EnumerateObject().Select(c => c.Name).Where(c => animal == "warhorse" || !ForHills(c) && !Wild(c)).Order(StringComparer.Ordinal));
+    }
+
+    [Theory]
+    [InlineData("warhorse", "horse", "models/warhorse-care.footfalls.json", 22)]
+    [InlineData("pegasus", "pegasus", "models/pegasus-care.footfalls.json", 22)]
+    [InlineData("leopard", "leopard", "models/mounts/leopard/leopard-care.footfalls.json", 20)]
+    [InlineData("fox", "fox", "models/mounts/fox/fox-care.footfalls.json", 16)]
+    [InlineData("croc", "croc", "models/mounts/croc/croc-care.footfalls.json", 16)]
+    [InlineData("turtle", "turtle", "models/mounts/turtle/turtle-care.footfalls.json", 16)]
+    [InlineData("scorpion", "scorpion", "models/mounts/scorpion/scorpion-care.footfalls.json", 10)]
+    public void EveryCareClipIsCookedAndWired(string animal, string mountKey, string footfallsPath, int expectedCount)
+    {
+        var graph = GraphOf(animal);
+        Assert.True(graph.GetProperty("idle").GetProperty("blendIn").GetDouble() >= 0.3, $"{animal}: idle blendIn must cover bed_up_quick tail (>= 0.3 s)");
+        Assert.True(graph.GetProperty("walk").GetProperty("blendIn").GetDouble() >= 0.3, $"{animal}: walk blendIn must cover bed_up_quick tail (>= 0.3 s)");
+
+        var careStates = graph.GetProperty("states").EnumerateObject().Where(s => AtHome(s.Name)).ToDictionary(s => s.Name, s => s.Value, StringComparer.Ordinal);
+        Assert.Equal(expectedCount, careStates.Count);
+
+        var recipe = CareRecipeOf(animal).EnumerateObject().ToDictionary(c => c.Name, c => c.Value, StringComparer.Ordinal);
+        Assert.Equal(expectedCount, recipe.Count);
+
+        var ffDoc = Read(footfallsPath.Split('/'));
+        var footfalls = ffDoc.TryGetProperty("clips", out var clipsObj) ? clipsObj : ffDoc;
+        var cookedClips = Read("assets", "cooked", "clips.json").GetProperty("clips");
+        var assets = Read("assets", "assets.json").GetProperty("entries").EnumerateArray()
+            .Where(e => e.TryGetProperty("type", out var t) && t.GetString() == "keen::JointAnimation")
+            .GroupBy(e => e.GetProperty("file").GetString()!, StringComparer.Ordinal)
+            .ToDictionary(g => g.Key, g => g.Last().GetProperty("guid").GetString()!, StringComparer.Ordinal);
+
+        var mount = Mounts.Find(mountKey)!;
+        Assert.NotNull(mount.Home);
+
+        foreach (var (name, state) in careStates)
+        {
+            var loop = state.GetProperty("loop").GetBoolean();
+            Assert.Equal(name, state.GetProperty("clip").GetString());
+            var key = loop ? $"{animal}.{name}" : $"{animal}.{name}.once";
+            Assert.True(recipe.TryGetValue(key, out var rec), $"{animal}: missing cook recipe clip {key}");
+            Assert.Equal(name, rec.GetProperty("animation").GetString());
+            Assert.Equal(loop, rec.GetProperty("loop").GetBoolean());
+
+            var ff = footfalls.GetProperty(name);
+            Assert.Equal(loop, ff.GetProperty("loop").GetBoolean());
+            var ffSeconds = ff.GetProperty("seconds").GetDouble();
+            Assert.Equal(ffSeconds, mount.Home!.DurationOf(name), 2);
+            Assert.NotNull(LiveCare.StateIdOf(mount, name));
+
+            Assert.True(cookedClips.TryGetProperty(key, out var cooked), $"{animal}: missing cooked clips.json entry {key}");
+            Assert.Equal(loop, cooked.GetProperty("loop").GetBoolean());
+            Assert.Equal(ffSeconds, cooked.GetProperty("duration").GetDouble(), 2);
+            Assert.True(cooked.GetProperty("frames").GetInt32() > 0 && cooked.GetProperty("bytes").GetInt32() > 1000, key);
+
+            var relFile = $"cooked/clip_{key}.bin";
+            Assert.True(assets.TryGetValue(relFile, out var guid), $"{animal}: missing assets.json entry {relFile}");
+            Assert.Equal(cooked.GetProperty("guid").GetString(), guid, ignoreCase: true);
+            Assert.True(File.Exists(Path.Combine(Root, "assets", relFile)), $"missing file assets/{relFile}");
+        }
+
+        // Every clip listed in parts.home.wired must either be an alias of an existing state or a cooked care clip above.
+        var allStates = graph.GetProperty("states");
+        foreach (var wiredName in mount.Home!.Clips.Keys.Where(name => mount.Home.WiredClipId(name) is not null))
+            Assert.True(careStates.ContainsKey(wiredName) || mount.Home.Aliases.ContainsKey(wiredName), $"{animal}: wired clip '{wiredName}' has no cooked care clip or alias");
+
+        // Aliased lying names (e.g. scorpion bed_rest/bed_sleep -> lie, bed_up* -> get_up) reuse existing states without cooking twice.
+        foreach (var (name, target) in mount.Home!.Aliases)
+        {
+            Assert.True(allStates.TryGetProperty(target, out _), $"{animal}: alias {name} -> missing graph state {target}");
+            var existing = allStates.GetProperty(target);
+            var key = $"{animal}.{existing.GetProperty("clip").GetString()}" + (existing.GetProperty("loop").GetBoolean() ? "" : ".once");
+            Assert.Equal(mount.Home.DurationOf(name), cookedClips.GetProperty(key).GetProperty("duration").GetDouble(), 2);
+            Assert.False(careStates.ContainsKey(name), $"{animal}: alias {name} should reuse existing state {target}");
+            Assert.False(recipe.ContainsKey($"{animal}.{name}") || recipe.ContainsKey($"{animal}.{name}.once"), $"{animal}: alias {name} must not be double-cooked");
+            Assert.Equal(PlayerAnimStates.IdOf(BlockIds.Derive(SaddlePolicy.ModId, "state", target)), LiveCare.StateIdOf(mount, name));
+        }
+    }
+
+    [Theory]
+    [InlineData("warhorse", "models/warhorse-yard.footfalls.json", 7)]
+    [InlineData("pegasus", "models/pegasus-yard.footfalls.json", 6)]
+    [InlineData("fox", "models/mounts/fox/fox-yard.footfalls.json", 5)]
+    [InlineData("leopard", "models/mounts/leopard/leopard-yard.footfalls.json", 4)]
+    [InlineData("croc", "models/mounts/croc/croc-yard.footfalls.json", 4)]
+    [InlineData("turtle", "models/mounts/turtle/turtle-yard.footfalls.json", 4)]
+    [InlineData("scorpion", "models/mounts/scorpion/scorpion-yard.footfalls.json", 2)]
+    public void EveryYardClipIsInTheRecipeAndGraph(string animal, string footfallsPath, int expectedCount)
+    {
+        var graph = GraphOf(animal);
+        var yardStates = graph.GetProperty("states").EnumerateObject().Where(s => InYardState(animal, s.Name)).ToDictionary(s => s.Name, s => s.Value, StringComparer.Ordinal);
+        Assert.Equal(expectedCount, yardStates.Count);
+
+        var recipe = YardRecipeOf(animal).EnumerateObject().ToDictionary(c => c.Name, c => c.Value, StringComparer.Ordinal);
+        Assert.Equal(expectedCount, recipe.Count);
+
+        var ffDoc = Read(footfallsPath.Split('/'));
+        var footfalls = ffDoc.TryGetProperty("clips", out var clipsObj) ? clipsObj : ffDoc;
+        Assert.Equal(expectedCount, footfalls.EnumerateObject().Count());
+
+        var off = graph.TryGetProperty("feet", out var feet)
+            ? feet.GetProperty("off").EnumerateArray().Select(e => e.GetString()!).ToHashSet(StringComparer.Ordinal)
+            : null;
+
+        foreach (var (name, state) in yardStates)
+        {
+            var loop = state.GetProperty("loop").GetBoolean();
+            Assert.Equal(name, state.GetProperty("clip").GetString());
+            var key = loop ? $"{animal}.{name}" : $"{animal}.{name}.once";
+            Assert.True(recipe.TryGetValue(key, out var rec), $"{animal}: missing yard cook recipe clip {key}");
+            Assert.Equal(loop, rec.GetProperty("loop").GetBoolean());
+
+            var animName = rec.GetProperty("animation").GetString()!;
+            Assert.True(footfalls.TryGetProperty(animName, out var ff), $"{animal}: missing footfalls entry for {animName}");
+            Assert.Equal(loop, ff.GetProperty("loop").GetBoolean());
+            Assert.True(ff.GetProperty("seconds").GetDouble() > 0.5, $"{animal}: {animName} duration");
+            if (off is not null)
+                Assert.Contains(name, off);
+        }
     }
 
     /// <summary>A wild horse under its first rider.</summary>
@@ -180,6 +314,7 @@ public sealed class AnimationFilesTests
         Assert.Equal(["Generic02", "Generic03", "Generic04", "Generic05"], slots[true].Select(s => s.Name));
         Assert.All(slots[true], s => Assert.StartsWith("wing_", its.GetProperty(s.Name).GetString()));
         Assert.All(slots[false], s => Assert.Equal(s.Value.GetString(), its.GetProperty(s.Name).GetString()));
+        Assert.Equal(["f_sole_L", "f_sole_R", "r_sole_L", "r_sole_R"], ((string[])["Generic06", "Generic07", "Generic08", "Generic09"]).Select(s => its.GetProperty(s).GetString()));
 
         var horse = RecipeOf("warhorse").EnumerateObject().ToLookup(c => ForHills(c.Name));
         Assert.Equal(22, horse[true].Count());
@@ -187,17 +322,17 @@ public sealed class AnimationFilesTests
             RecipeOf("pegasus").EnumerateObject().ToDictionary(c => c.Name, c => c.Value.GetRawText()));
 
         JsonElement Cooked(string animal) => Read("assets", "graphs", $"{animal}-moves.{animal}-body.graph.json");
-        static string[] OnTheGround(JsonElement graph) => [.. graph.GetProperty("states").EnumerateObject().Where(s => !InTheAir(s.Name) && !Wild(s.Name)).Select(s => s.Name + s.Value.GetRawText())];
+        static string[] OnTheGround(JsonElement graph) => [.. graph.GetProperty("states").EnumerateObject().Where(s => !InTheAir(s.Name) && !Wild(s.Name) && !HorseOnlyYard(s.Name)).Select(s => s.Name + s.Value.GetRawText())];
         Assert.Equal(OnTheGround(Cooked("warhorse")), OnTheGround(Cooked("pegasus")));
-        Assert.Equal(Cooked("warhorse").GetProperty("states").EnumerateObject().Count(s => !Wild(s.Name)), OnTheGround(Cooked("warhorse")).Length);
+        Assert.Equal(Cooked("warhorse").GetProperty("states").EnumerateObject().Count(s => !Wild(s.Name) && !HorseOnlyYard(s.Name)), OnTheGround(Cooked("warhorse")).Length);
         string[] Numbers(string animal) => [.. Cooked(animal).GetProperty("floatInputs").EnumerateArray().Select(n => n.GetString()!)];
         var both = Numbers("warhorse").Intersect(Numbers("pegasus")).ToArray();
         Assert.Contains($"0x{HorseTurns.Turn:x8}", both);
         Assert.Equal([$"0x{HorseSprings.Slope:x8}"], Numbers("warhorse").Except(both));
         Assert.Equal(3, Numbers("pegasus").Except(both).Count());                       // for its flight: HindLegsTests
 
-        static string Without(JsonElement graph) => string.Join("\n", graph.EnumerateObject().Where(p => p.Name is not ("skeleton" or "clips" or "comment" or "flightRoles" or "layers"))
-            .Select(p => $"{p.Name}: {(p.Name == "states" ? string.Join(", ", p.Value.EnumerateObject().Where(s => !InTheAir(s.Name) && !Wild(s.Name)).Select(s => s.Name + JsonSerializer.Serialize(s.Value))) : JsonSerializer.Serialize(p.Value))}"));
+        static string Without(JsonElement graph) => string.Join("\n", graph.EnumerateObject().Where(p => p.Name is not ("skeleton" or "clips" or "comment" or "flightRoles" or "layers" or "feet"))
+            .Select(p => $"{p.Name}: {(p.Name == "states" ? string.Join(", ", p.Value.EnumerateObject().Where(s => !InTheAir(s.Name) && !Wild(s.Name) && !HorseOnlyYard(s.Name)).Select(s => s.Name + JsonSerializer.Serialize(s.Value))) : JsonSerializer.Serialize(p.Value))}"));
     }
 
     /// <summary>A wild one moves as the tame one does and has the wild horse's day and its bucking besides, and what it alone does in the air. Those of the horse are on the clock, and that takes the two numbers by which a tame one's hind legs hang.</summary>
@@ -230,6 +365,10 @@ public sealed class AnimationFilesTests
         }
         Assert.Null(wild["layers"]);
         Assert.True(((JsonObject)tame).Remove("layers"));
+        var tameOff = tame["feet"]!["off"]!.AsArray().Select(x => (string)x!).ToArray();
+        var wildOff = wild["feet"]!["off"]!.AsArray().Select(x => (string)x!).ToArray();
+        Assert.Equal(tameOff.Concat(["rest", "buck_hop", "flings"]), wildOff);
+        ((JsonObject)wild["feet"]!)["off"] = tame["feet"]!["off"]!.DeepClone();
         Assert.Equal(tame.ToJsonString(), wild.ToJsonString());
     }
 

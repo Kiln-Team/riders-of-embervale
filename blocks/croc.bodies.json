@@ -14,6 +14,10 @@
         "FootRR": "r_toe_R",
         "Generic00": "seat",
         "Generic01": "head",
+        "Generic02": "f_sole_L",
+        "Generic03": "f_sole_R",
+        "Generic04": "r_sole_L",
+        "Generic05": "r_sole_R",
         "Generic19": "jaw"
       },
       "size": {

@@ -20,7 +20,14 @@ internal sealed class KitServer(NetChannel channel, Logger log, Func<OwnDragons?
             if (!player.IsNone) FlightFeels.Hear(player, request.Text);
             return;
         }
-        if (!player.IsNone && _pace.Allows(player, request.Ask == KitAsk.Look, Environment.TickCount64)) _ = Handle(player, request);
+        if (player.IsNone) return;
+        var now = Environment.TickCount64;
+        if (request.Ask == KitAsk.Call && Settings.Rules.MountsLiveAtTheirPlace)
+        {
+            var call = _pace.BeginCall(player, now, out var busy);
+            if (call is not null || busy) _ = Handle(player, request, call, busy);
+        }
+        else if (_pace.Allows(player, request.Ask == KitAsk.Look, now)) _ = Handle(player, request);
     }
 
     internal void Attach()
@@ -51,11 +58,18 @@ internal sealed class KitServer(NetChannel channel, Logger log, Func<OwnDragons?
     /// <summary>Shows the window on a player's game. False when their game has no window (no War Horse on it).</summary>
     internal bool Open(EntityId player) => Send(player, default, open: true);
 
-    private async Task Handle(EntityId player, HorseRequest request)
+    /// <summary>Shows the window on the Places page with <paramref name="placeId"/> chosen.</summary>
+    internal bool OpenPlace(EntityId player, Guid placeId) => Send(player, default, open: true, openPlaceId: placeId);
+
+    private async Task Handle(EntityId player, HorseRequest request, object? call = null, bool busy = false)
     {
         try
         {
-            var reply = await Ask(player, request, own());
+            StableReply reply;
+            var current = true;
+            try { reply = busy ? StableReply.No("any:horse/busy") : await Ask(player, request, own()); }
+            finally { if (call is not null) current = _pace.FinishCall(player, call); }
+            if (!current) return;
             var comes = Comes(request, reply);
             Send(player, reply, open: false, close: comes);
             // The window is gone by the time this could be read in it.
@@ -98,15 +112,45 @@ internal sealed class KitServer(NetChannel channel, Logger log, Func<OwnDragons?
         KitAsk.DragonCall or KitAsk.DragonMount or KitAsk.DragonHome or KitAsk.DragonName or KitAsk.DragonFree when dragons is not null =>
             dragons.Asked(player, request.Horse, request.Ask, request.Text),
         KitAsk.Livery when Liveries.Find(request.Text) is { } livery => await Stable.SetLivery(player, livery.Key),
+        KitAsk.AssignPlace when TryParseMountTarget(request.Text, out var mountId, out var isDragon) => Stable.AssignPlace(player, request.Horse, mountId, isDragon),
+        KitAsk.UnassignPlace => Stable.UnassignPlace(player, request.Horse),
+        KitAsk.MarkRunaway => Stable.MarkRunaway(player, request.Horse),
+        KitAsk.SetWander when TryParseWanderTarget(request.Text, out var wanderMountId, out var wanderDragon, out var wanders) => Stable.SetWanders(player, wanderMountId, wanderDragon, wanders),
         _ => default,
     };
+
+    internal static bool TryParseMountTarget(string text, out Guid mountId, out bool isDragon)
+    {
+        (mountId, isDragon) = (Guid.Empty, false);
+        var sep = text.IndexOf(':');
+        if (sep <= 0 || sep + 2 != text.Length) return false;
+        var kind = text[sep + 1];
+        if (kind is not ('0' or '1')) return false;
+        if (!Guid.TryParse(text.AsSpan(0, sep), out mountId) || mountId == Guid.Empty) return false;
+        isDragon = kind == '1';
+        return true;
+    }
+
+    internal static bool TryParseWanderTarget(string text, out Guid mountId, out bool isDragon, out bool wanders)
+    {
+        (mountId, isDragon, wanders) = (Guid.Empty, false, false);
+        var sep = text.IndexOf(':');
+        if (sep <= 0 || sep + 4 != text.Length || text[sep + 2] != ':') return false;
+        var kind = text[sep + 1];
+        var mode = text[sep + 3];
+        if (kind is not ('0' or '1') || mode is not ('0' or '1')) return false;
+        if (!Guid.TryParse(text.AsSpan(0, sep), out mountId) || mountId == Guid.Empty) return false;
+        isDragon = kind == '1';
+        wanders = mode == '1';
+        return true;
+    }
 
     private void OnChanged(EntityId player)
     {
         if (_pace.IsWatching(player, Environment.TickCount64)) Send(player, default, open: false);
     }
 
-    private bool Send(EntityId player, StableReply reply, bool open, bool close = false)
+    private bool Send(EntityId player, StableReply reply, bool open, bool close = false, Guid openPlaceId = default)
     {
         var view = Stable.Ready(out var why)
             ? HorseView.Of(Stable.HorsesOf(player), player, Settings.Rules, Stable.ArmorsOf(player))
@@ -121,7 +165,46 @@ internal sealed class KitServer(NetChannel channel, Logger log, Func<OwnDragons?
                     Armors = Stable.DragonArmorsOf(player),
                 },
             };
+        if (view.Ready && view.ShowPlaceLine)
+        {
+            var places = Stable.PlacesOf(player);
+            view = view with
+            {
+                Horses = [.. view.Horses.Select(h =>
+                {
+                    if (h.IsUnread || h.IsAway) return h;
+                    var p = Stable.PlaceOf(player, h.Id, isDragon: false);
+                    return h with { PlaceText = FormatPlace(player, p), Wanders = p?.WandersAtHome ?? false };
+                })],
+                Dragon = view.Dragon is { IsUnread: false } d
+                    ? Stable.PlaceOf(player, d.Id, isDragon: true) is var dp
+                        ? d with { PlaceText = FormatPlace(player, dp), Wanders = dp?.WandersAtHome ?? false }
+                        : d
+                    : view.Dragon,
+                MessageLimit = channel.MaxMessageBytes,
+                Places = [.. places.Select(p => new PlaceCard
+                {
+                    Id = p.Id,
+                    Kind = p.Kind,
+                    BaseName = p.BaseName,
+                    Sheltered = p.Sheltered,
+                    MountId = p.MountId,
+                    IsDragon = p.IsDragon,
+                    MountName = p.Record.MountName ?? "",
+                    MountCoat = p.Record.MountCoat ?? "",
+                    MountArmor = p.Record.MountArmor ?? "",
+                    Wanders = p.WandersAtHome,
+                })],
+            };
+        }
         if (view.Ready && reply.Key is { Length: > 0 }) view = view with { Line = reply.For(player), LineOk = reply.Ok };
-        return channel.SendTo(player, view with { Open = open, Close = close });
+        return channel.SendTo(player, view with { Open = open, Close = close, OpenPlaceId = openPlaceId });
+    }
+
+    private static string FormatPlace(EntityId player, PlaceEntry? place)
+    {
+        if (place is null) return "";
+        var piece = Texts.For(player, PlaceBook.PlaceTitleKey(place.Kind).Key);
+        return string.IsNullOrWhiteSpace(place.BaseName) ? piece : Texts.For(player, "place/in-base", piece, place.BaseName);
     }
 }

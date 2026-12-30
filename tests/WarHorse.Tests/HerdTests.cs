@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: MIT
 #pragma warning disable xUnit1031  // each task is over by then: the harness has stepped until it was
+using System.Text.Json;
 using Kiln;
 using Kiln.TestKit;
 using Xunit;
@@ -196,9 +197,12 @@ public sealed class HerdTests : IDisposable
         Assert.Equal(["ride/not-yours"], _world.KeysTold(friend));
     }
 
-    [Fact]
-    public void AnOwnerWhoLeavesInTheSaddleLeavesNothingAndFindsTheHorseAgain()
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public void AnOwnerWhoLeavesInTheSaddleLeavesNothingAndFindsTheHorseAgain(bool autoReturn)
     {
+        _world.Rules.MountsGoHomeByThemselves = autoReturn;
         CallAndMount();
         var pet = TheHorse.Id;
         _kiln.Pets.Leave(Ada);
@@ -213,7 +217,9 @@ public sealed class HerdTests : IDisposable
         _world.Characters[_ada] = Ada;
         Tick(10);
         Assert.Equal(pet, TheHorse.Id);
-        Assert.Single(_herd.Keeper.Bodies);
+        Assert.Equal(!autoReturn, TheHorse.WantsSummoned);
+        if (autoReturn) Assert.Empty(_herd.Keeper.Bodies);
+        else Assert.Single(_herd.Keeper.Bodies);
     }
 
     [Fact]
@@ -433,5 +439,41 @@ public sealed class HerdTests : IDisposable
         Tick(5);
         Assert.Empty(_moments.Names);
         Assert.Empty(_world.Told);
+    }
+
+    /// <summary>A damaged stable with a null armor debt must not throw out of Herd.Tick, skip Winds/Manners, or block later players.</summary>
+    [Fact]
+    public void ANullArmorDebtDoesNotBreakTheHerdTickOrLaterPlayers()
+    {
+        var benKey = HarnessPets.Character(2);
+        var ben = _kiln.Pets.Join(benKey, new WorldPosition(0, 0, 0)).Entity.Id;
+        _world.Characters[ben] = benKey;
+        _world.Places[ben] = new(0, 0, 0);
+
+        // Ben has a horse out and a waiting armor debt; Ada sits ahead of Ben with a null debt and no pending payment.
+        var called = _kiln.As(_mod, () => _herd.Keeper.Call(ben));
+        for (var i = 0; i < 600 && !called.IsCompleted; i++) Tick();
+        Assert.Equal("horse/first", called.Result.Key);
+        var benBody = Body;
+        _world.Places[benBody] = new(2, 0, 0);
+        _world.StableOf(benKey).Owe("t5");
+
+        // Wind is spent (cleared by one step) and the horse is rising so Winds.Tick and Manners.Tick have visible work on the five-second step.
+        var wind = _herd.Winds.Of(benBody)!;
+        wind.Spend(0.5, WindRules.Of(_world.Rules));
+        Tick(2);
+        var shareBefore = wind.Share;
+        _world.Stables[Ada] = JsonSerializer.Deserialize<StableRecord>("""{"Owed":[null]}""")!;
+        _herd.Manners.Rise(_herd.Keeper.Bodies.Single());
+        Assert.True(_herd.Manners.IsRising(benBody));
+
+        _kiln.As(_mod, () => _herd.Tick(new SaddleTick(++_step, HorseKeeper.HandOverEvery + 0.1)));
+        _kiln.Step(5);
+
+        Assert.Equal(["t5"], _world.Armors.BagOf(ben));
+        Assert.Empty(_world.StableOf(benKey).Owed);
+        Assert.True(wind.Share > shareBefore, $"expected Winds.Tick to recover breath from {shareBefore}, got {wind.Share}");
+        Assert.False(_herd.Manners.IsRising(benBody));
+        Assert.Contains(_world.Manners, m => m.Name == "rise");
     }
 }

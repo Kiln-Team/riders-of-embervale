@@ -42,6 +42,13 @@ internal static class Stable
     internal static Task<StableReply> Call(EntityId player, Guid horse) => s_keeper?.Call(player, horse) ?? Closed;
 
     internal static Task<StableReply> SendHome(EntityId player) => s_keeper?.SendHome(player) ?? Closed;
+    internal static bool NeedsSendHome(EntityId player)
+    {
+        try { return s_keeper?.NeedsSendHome(player) ?? false; }
+        catch (Exception e) when (e is KilnUnavailableException or InvalidOperationException) { return false; }
+    }
+    internal static Task<StableReply> SendHomeWhenFree(EntityId player, Func<bool>? stillWanted = null) =>
+        s_keeper?.SendHomeWhenFree(player, stillWanted) ?? Closed;
     internal static Task<StableReply> Follow(EntityId player) => s_keeper?.Follow(player) ?? Closed;
     internal static Task<StableReply> Stay(EntityId player) => s_keeper?.Stay(player) ?? Closed;
 
@@ -131,10 +138,47 @@ internal static class Stable
     /// <summary>Something <see cref="StateOf"/> shows changed for this player (in game). Health and distance change without it.</summary>
     internal static event Action<EntityId>? Changed;
 
+    /// <summary>Feeds the player's nearest mount by hand.</summary>
+    internal static Func<EntityId, Task<StableReply>>? FeedNearest { get; set; }
+    internal static Task<StableReply> Feed(EntityId player) => FeedNearest?.Invoke(player) ?? Closed;
+
+    /// <summary>Marks a runaway mount's ~150 m search area on the owner's map.</summary>
+    internal static Func<EntityId, Guid, StableReply>? MarkRunawayArea { get; set; }
+    internal static StableReply MarkRunaway(EntityId player, Guid mountId = default) => MarkRunawayArea?.Invoke(player, mountId) ?? NotReady;
+
+    /// <summary>Stable places visible to a player, and giving or clearing a place from F10.</summary>
+    internal static Func<EntityId, IReadOnlyList<PlaceEntry>>? PlacesOfPlayer { get; set; }
+    internal static Func<EntityId, Guid, bool, PlaceEntry?>? PlaceOfMount { get; set; }
+    internal static Func<EntityId, Guid, Guid, bool, StableReply>? AssignPlaceToMount { get; set; }
+    internal static Func<EntityId, Guid, StableReply>? UnassignPlaceById { get; set; }
+    internal static Func<EntityId, Guid, bool, bool, StableReply>? SetMountWandersAtHome { get; set; }
+
+    internal static IReadOnlyList<PlaceEntry> PlacesOf(EntityId player)
+    {
+        try { return PlacesOfPlayer?.Invoke(player) ?? []; }
+        catch (Exception e) when (e is KilnUnavailableException or InvalidOperationException) { return []; }
+    }
+
+    internal static PlaceEntry? PlaceOf(EntityId player, Guid mountId, bool isDragon)
+    {
+        try { return PlaceOfMount?.Invoke(player, mountId, isDragon); }
+        catch (Exception e) when (e is KilnUnavailableException or InvalidOperationException) { return null; }
+    }
+
+    internal static StableReply AssignPlace(EntityId player, Guid placeId, Guid mountId, bool isDragon) =>
+        AssignPlaceToMount?.Invoke(player, placeId, mountId, isDragon) ?? NotReady;
+
+    internal static StableReply UnassignPlace(EntityId player, Guid placeId) =>
+        UnassignPlaceById?.Invoke(player, placeId) ?? NotReady;
+
+    internal static StableReply SetWanders(EntityId player, Guid mountId, bool isDragon, bool wanders) =>
+        SetMountWandersAtHome?.Invoke(player, mountId, isDragon, wanders) ?? NotReady;
+
     internal static void Reset()
     {
         Open(null);
-        (Changed, SetFree) = (null, null);
+        (Changed, SetFree, FeedNearest, MarkRunawayArea) = (null, null, null, null);
+        (PlacesOfPlayer, PlaceOfMount, AssignPlaceToMount, UnassignPlaceById, SetMountWandersAtHome) = (null, null, null, null, null);
     }
 
     private static void Raise(EntityId player) => Changed?.Invoke(player);

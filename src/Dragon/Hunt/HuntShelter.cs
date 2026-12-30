@@ -18,7 +18,8 @@ internal sealed class HuntShelter(Func<double> now, Func<IReadOnlyList<EntityId>
     private IDisposable? _kept;
     private int _turn;
 
-    internal bool Any => _kept is not null;
+    internal bool Any => _kept is not null || _waiting is not null || _safe.Count > 0;
+    internal bool Complete => _kept is not null && (safeFor is null || _safe.Count > 0);
 
     internal void For(IReadOnlyList<EntityId> who, double seconds, double after = 0)
     {

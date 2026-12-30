@@ -42,7 +42,7 @@ internal interface IStablePen
     void EndScroll();
 }
 
-internal enum StableClick { None, Pick, Call, First, Order, SendHome, HelpUp, Name, Free, Look, Armor, Wear, Close }
+internal enum StableClick { None, Pick, Call, First, Order, SendHome, HelpUp, Name, Free, Look, Armor, Wear, Close, MarkArea, TabMounts, TabPlaces, PickPlace, AssignPlace, ClearPlace, SetWander }
 
 /// <summary>What was clicked, on which horse, and which look or armour (<see cref="StableClick.Wear"/> without one: take off what it wears).</summary>
 internal readonly record struct StableClicked(StableClick What, Guid Horse = default, string Key = "");
@@ -55,8 +55,10 @@ internal readonly record struct StableClicked(StableClick What, Guid Horse = def
 /// <param name="Dressing">The armours to choose from are there, where the gifts and the buttons are otherwise.</param>
 /// <param name="Refocus">They have just come or gone: the focus goes to the first of them, or back to what the horse wears.</param>
 /// <param name="Fresh">The window has just opened (<see cref="FirstFocus"/>): the focus gets its place.</param>
+/// <param name="OnPlaces">True while the player is viewing the Places page.</param>
+/// <param name="PickedPlace">Selected place on the Places page, or empty for the first place.</param>
 internal readonly record struct StableSays(string Line = "", bool LineOk = true, string Keys = "", bool AsksToFree = false, bool Naming = false, bool Fresh = false,
-    bool Dressing = false, bool Refocus = false);
+    bool Dressing = false, bool Refocus = false, bool OnPlaces = false, Guid PickedPlace = default);
 
 internal sealed class StablePainter(Func<string, object[], string> text)
 {
@@ -138,13 +140,25 @@ internal sealed class StablePainter(Func<string, object[], string> text)
 
     internal static string IconOf(HorseGift gift, bool small) => $"icons/gifts/{gift.ToString().ToLowerInvariant()}{(small ? "-small" : "")}.png";
 
+    /// <summary>The picture of a need: an apple, a drop, a moon. White, and tinted where it is drawn.</summary>
+    internal static string IconOf(CareNeedKind need, bool small) => $"icons/needs/{CareNeeds.KeyOf(need)}{(small ? "-small" : "")}.png";
+
     /// <param name="secondsSinceView">How old the server's word is.</param>
     internal StableClicked Draw(IStablePen pen, StableLayout at, HorseView view, WindowModel model, StableSays says, double secondsSinceView)
     {
         (_pen, _at) = (pen, at);
         var clicked = default(StableClicked);
-        Head(view);
-        if (Cards(view, model, says, secondsSinceView) is { } picked) clicked = new(StableClick.Pick, picked);
+        if (Head(view, says) is { } tab && tab != StableClick.None) clicked = new(tab);
+        if (says.OnPlaces && (view.ShowPlaceLine || view.Places.Count > 0))
+        {
+            if (DrawPlaces(view, says) is { What: not StableClick.None } placed) clicked = placed;
+            if (pen.Hints(at.Hints, view.Places.Count > 0)) clicked = new(StableClick.Close);
+            return clicked;
+        }
+        var cardWander = default(StableClicked);
+        string? wanderHover = null;
+        if (Cards(view, model, says, secondsSinceView, ref cardWander, ref wanderHover) is { } picked) clicked = new(StableClick.Pick, picked);
+        if (cardWander.What != StableClick.None) clicked = cardWander;
         pen.Fill(new(0, at.Lower, at.Width, 1), UiToken.Rule);
         var about = model.Picked != Guid.Empty;
         var place = about && model.ShowArmor ? ArmorPlace(model, says) : default;
@@ -160,24 +174,58 @@ internal sealed class StablePainter(Func<string, object[], string> text)
             gift = Words(horse);
             if (model.ShowLooks && Looks(horse, model) is { } look) clicked = new(StableClick.Look, horse.Id, look);
         }
-        About(view, model, says, place.Pointed, shown, gift);
+        About(view, model, says, place.Pointed, shown, gift, wanderHover);
         if (says.Dressing && about) ArmorLine(model, shown);
         if (!says.Naming && !says.Dressing && Buttons(model, says) is var pressed && pressed != StableClick.None) clicked = new(pressed, model.Picked);
         if (pen.Hints(at.Hints, view.Horses.Count + view.Dragons > 1)) clicked = new(StableClick.Close);
         return clicked;
     }
 
-    private void Head(HorseView view)
+    private StableClick Head(HorseView view, StableSays says)
     {
         _pen.Picture("icons/war-horn.png", new(0, 0, StableLayout.HeadHeight, StableLayout.HeadHeight));
-        _pen.Say(T("stable/title"), StableLayout.HeadHeight + 16, 2, GameTextStyle.UiWindowTitle, 40);
-        // One stall holds no count worth reading.
-        if (view.Stalls > 1) _pen.Say(T(CountKey(view), view.Horses.Count, Math.Max(view.Stalls, view.Horses.Count)), _at.Width, 14, GameTextStyle.UiControl, 22, Quiet, TextAlign.Right);
+        var title = T("stable/title");
+        _pen.Say(title, StableLayout.HeadHeight + 16, 2, GameTextStyle.UiWindowTitle, 40);
+        var tabClick = StableClick.None;
+        if (view.ShowPlaceLine || view.Places.Count > 0)
+        {
+            var x = StableLayout.HeadHeight + 16 + _pen.WidthOf(title, GameTextStyle.UiWindowTitle, 40) + 28;
+            if (Tab("##tab-mounts", T("window/tab-mounts"), ref x, !says.OnPlaces)) tabClick = StableClick.TabMounts;
+            x += 10;
+            if (Tab("##tab-places", T("window/tab-places"), ref x, says.OnPlaces)) tabClick = StableClick.TabPlaces;
+        }
+        if (says.OnPlaces)
+        {
+            if (view.Places.Count > 0)
+            {
+                var label = view.Places.Count == 1 ? T("place/count-one") : T("place/count", view.Places.Count);
+                _pen.Say(label, _at.Width, 14, GameTextStyle.UiControl, 22, Quiet, TextAlign.Right);
+            }
+        }
+        else if (view.Stalls > 1)
+        {
+            // One stall holds no count worth reading.
+            _pen.Say(T(CountKey(view), view.Horses.Count, Math.Max(view.Stalls, view.Horses.Count)), _at.Width, 14, GameTextStyle.UiControl, 22, Quiet, TextAlign.Right);
+        }
+        return tabClick;
+
+        bool Tab(string id, string label, ref float x, bool active)
+        {
+            var w = _pen.WidthOf(label, GameTextStyle.UiControl, 20) + 28;
+            var box = new Box(x, 8, w, 34);
+            var (hit, hovered) = _pen.Hit(id, box);
+            _pen.Fill(box, active ? UiToken.Selected : hovered ? UiToken.Hover : UiToken.PanelDark);
+            _pen.Line(box, active ? Color.FromRgba(0xf5c558_ff) : Color.FromRgba(0x5c5d6a_ff), active ? 2 : 1);
+            _pen.Say(label, box.X + box.Width / 2, box.Y + 5, GameTextStyle.UiControl, 20, active ? Ink : Quiet, TextAlign.Center);
+            _pen.FocusRing(box);
+            x += w;
+            return hit;
+        }
     }
 
     // ------------------------------------------------------------------------------------------------------------- the cards
 
-    private Guid? Cards(HorseView view, WindowModel model, StableSays says, double seconds)
+    private Guid? Cards(HorseView view, WindowModel model, StableSays says, double seconds, ref StableClicked wanderClick, ref string? wanderHover)
     {
         Guid? picked = null;
         _pen.BeginScroll(_at.Cards, _at.CardsHeight);
@@ -187,7 +235,7 @@ internal sealed class StablePainter(Func<string, object[], string> text)
             // The dragon's card stands after the horses', in the place of an empty stall where one would be.
             if (i == view.Horses.Count && view.Dragon is { } dragon)
             {
-                if (DragonPlace(at, dragon, model.Dragon is not null, says.Fresh, model.Focus == WindowFocus.Card)) picked = dragon.Id;
+                if (DragonPlace(at, dragon, model.Dragon is not null, says.Fresh, model.Focus == WindowFocus.Card, view, ref wanderClick, ref wanderHover)) picked = dragon.Id;
                 continue;
             }
             if (i >= view.Horses.Count)
@@ -199,7 +247,7 @@ internal sealed class StablePainter(Func<string, object[], string> text)
             }
             var horse = view.Horses[i];
             var mine = horse.Id == model.Horse?.Id;
-            if (Card(at, horse, mine, says.Fresh, model.Focus == WindowFocus.Card, seconds)) picked = horse.Id;
+            if (Card(at, horse, mine, says.Fresh, model.Focus == WindowFocus.Card, seconds, view, ref wanderClick, ref wanderHover)) picked = horse.Id;
         }
         _pen.EndScroll();
         return picked;
@@ -207,9 +255,11 @@ internal sealed class StablePainter(Func<string, object[], string> text)
 
     /// <param name="opens">The window has just been opened: the card it opens with is in sight, however many there are.</param>
     /// <param name="focus">And that card has the focus.</param>
-    private bool Card(Box at, HorseCard horse, bool picked, bool opens, bool focus, double seconds)
+    private bool Card(Box at, HorseCard horse, bool picked, bool opens, bool focus, double seconds, HorseView view, ref StableClicked wanderClick, ref string? wanderHover)
     {
-        var (clicked, hovered) = _pen.Hit($"##horse-{horse.Id:N}", at, opens && picked && focus);
+        var showSwitch = view.ShowPlaceLine && view.CanWander && !horse.IsUnread && !horse.IsAway && !horse.RanAway && horse.HomePlace != Guid.Empty;
+        var cardHit = showSwitch ? at with { Height = _at.PlaceRowY - 3 } : at;
+        var (clicked, hovered) = _pen.Hit($"##horse-{horse.Id:N}", cardHit, opens && picked && focus);
         if (opens && picked) _pen.Shows();
         _pen.Fill(at, picked ? UiToken.Selected : hovered ? UiToken.Hover : UiToken.PanelDark);
         _pen.Line(at, Color.FromRgba(0x5c5d6a_ff), 1);
@@ -235,6 +285,8 @@ internal sealed class StablePainter(Func<string, object[], string> text)
             var place = _at.CardGift((int)gift);
             Gift(gift, new(at.X + place.X, at.Y + place.Y, place.Width, place.Height), 35, 12, horse.Gift(gift));
         }
+        if (!horse.IsUnread && !horse.IsAway)
+            CardCareAndPlace(at, horse.Id, isDragon: false, horse.HomePlace, horse.RanAway, horse.Wanders, horse.Food, horse.Water, horse.Rest, horse.PlaceText, view, ref wanderClick, ref wanderHover);
         return clicked;
     }
 
@@ -266,9 +318,11 @@ internal sealed class StablePainter(Func<string, object[], string> text)
     }
 
     /// <summary>Her card, laid out as a horse's: her portrait, her name, where she is, and what she wears.</summary>
-    private bool DragonPlace(Box at, DragonCard dragon, bool picked, bool opens, bool focus)
+    private bool DragonPlace(Box at, DragonCard dragon, bool picked, bool opens, bool focus, HorseView view, ref StableClicked wanderClick, ref string? wanderHover)
     {
-        var (clicked, hovered) = _pen.Hit($"##dragon-{dragon.Id:N}", at, opens && picked && focus);
+        var showSwitch = view.ShowPlaceLine && view.CanWander && !dragon.IsUnread && !dragon.RanAway && dragon.HomePlace != Guid.Empty;
+        var cardHit = showSwitch ? at with { Height = _at.PlaceRowY - 3 } : at;
+        var (clicked, hovered) = _pen.Hit($"##dragon-{dragon.Id:N}", cardHit, opens && picked && focus);
         if (opens && picked) _pen.Shows();
         _pen.Fill(at, picked ? UiToken.Selected : hovered ? UiToken.Hover : UiToken.PanelDark);
         _pen.Line(at, Color.FromRgba(0x5c5d6a_ff), 1);
@@ -284,6 +338,7 @@ internal sealed class StablePainter(Func<string, object[], string> text)
         var (where, ink) = dragon.Where switch
         {
             _ when dragon.IsUnread => (T("window/unread"), Bad),
+            _ when dragon.RanAway => (T("window/ran-away"), Bad),
             HorseWhereabouts.Ridden => (T("own-dragon/riding"), Busy),
             HorseWhereabouts.Out => (T(DragonArmor.SheIsOut), Good),
             _ => (T("window/home"), Quiet),
@@ -293,7 +348,329 @@ internal sealed class StablePainter(Func<string, object[], string> text)
         var first = _at.CardGift(0);
         var wears = dragon.Armor.Length == 0 ? T("own-dragon/bare") : T(dragon.Armor == DragonArmor.Key ? DragonArmor.NameKey : "armor/unknown");
         _pen.Say(_pen.Fit(wears, GameTextStyle.UiControl, 21, at.Width - 32), at.X + first.X, at.Y + first.Y, GameTextStyle.UiControl, 21, dragon.Armor.Length > 0 ? Legendary : Faint);
+        CardCareAndPlace(at, dragon.Id, isDragon: true, dragon.HomePlace, dragon.RanAway, dragon.Wanders, dragon.Food, dragon.Water, dragon.Rest, dragon.PlaceText, view, ref wanderClick, ref wanderHover);
         return clicked;
+    }
+
+    private const float CompactSwitchWidth = 56, CompactSwitchHeight = 22;
+
+    private static readonly Color CareWarnFrom = Color.FromRgba(0xc97b2e_ff), CareWarnTo = Color.FromRgba(0xf5b858_ff),
+        CareCritFrom = Color.FromRgba(0xb53c32_ff), CareCritTo = Color.FromRgba(0xf07264_ff),
+        FoodFrom = Color.FromRgba(0xb8863c_ff), FoodTo = Color.FromRgba(0xf0c96a_ff),
+        WaterFrom = Color.FromRgba(0x3e7fb5_ff), WaterTo = Color.FromRgba(0x7fd0ff_ff),
+        RestFrom = Color.FromRgba(0x7c6cb8_ff), RestTo = Color.FromRgba(0xc4b5f5_ff);
+
+    private void CardCareAndPlace(Box at, Guid mountId, bool isDragon, Guid homePlace, bool ranAway, bool wanders, byte food, byte water, byte rest, string placeText, HorseView view, ref StableClicked wanderClick, ref string? wanderHover)
+    {
+        if (view.AnyCareActive)
+        {
+            const float gap = 8;
+            var width = at.Width - 32;
+            var count = (view.CareFood ? 1 : 0) + (view.CareWater ? 1 : 0) + (view.CareRest ? 1 : 0);
+            var slotW = (width - (count - 1) * gap) / count;
+            var x = at.X + 18;
+            var y = at.Y + _at.CareRowY;
+            if (view.CareFood)
+            {
+                CareNeedBar(view, CareNeedKind.Food, (float)HorseHudMessage.Unpack(food), x, y, slotW, FoodFrom, FoodTo);
+                x += slotW + gap;
+            }
+            if (view.CareWater)
+            {
+                CareNeedBar(view, CareNeedKind.Water, (float)HorseHudMessage.Unpack(water), x, y, slotW, WaterFrom, WaterTo);
+                x += slotW + gap;
+            }
+            if (view.CareRest)
+                CareNeedBar(view, CareNeedKind.Rest, (float)HorseHudMessage.Unpack(rest), x, y, slotW, RestFrom, RestTo);
+        }
+        if (view.ShowPlaceLine)
+        {
+            var showSwitch = view.CanWander && homePlace != Guid.Empty && !ranAway;
+            var labelWidth = showSwitch ? at.Width - 32 - CompactSwitchWidth - 8 : at.Width - 32;
+            var label = placeText.Length > 0 ? placeText : T("place/none-yet");
+            _pen.Say(_pen.Fit(label, GameTextStyle.UiControl, 17, Math.Max(30, labelWidth)), at.X + 18, at.Y + _at.PlaceRowY, GameTextStyle.UiControl, 17, placeText.Length > 0 ? Quiet : Faint);
+            if (showSwitch)
+            {
+                var sw = new Box(at.Right - 14 - CompactSwitchWidth, at.Y + _at.PlaceRowY - 1, CompactSwitchWidth, CompactSwitchHeight);
+                DrawCompactWanderSwitch("##wander", sw, mountId, isDragon, wanders, ref wanderClick, ref wanderHover);
+            }
+        }
+    }
+
+    /// <summary>Compact two-picture switch: left = Stays in its place (stall/roof), right = Out and about (yard path & sun).</summary>
+    private void DrawCompactWanderSwitch(string prefix, Box at, Guid mountId, bool isDragon, bool wanders, ref StableClicked clicked, ref string? hoverKey)
+    {
+        var halfW = at.Width / 2;
+        var stayBox = new Box(at.X, at.Y, halfW, at.Height);
+        var roamBox = new Box(at.X + halfW, at.Y, at.Width - halfW, at.Height);
+
+        var (stayHit, stayHov) = _pen.Hit($"{prefix}-stay-{mountId:N}", stayBox);
+        var stayFocus = _pen.Focused;
+        _pen.Fill(stayBox, !wanders ? UiToken.Selected : stayHov ? UiToken.Hover : UiToken.PanelDark);
+        _pen.Line(stayBox, !wanders ? Color.FromRgba(0xf5c558_ff) : Color.FromRgba(0x5c5d6a_cc), !wanders ? 2 : 1);
+        DrawStayGlyph(stayBox, !wanders ? Ink : Faint);
+        _pen.FocusRing(stayBox);
+
+        var (roamHit, roamHov) = _pen.Hit($"{prefix}-roam-{mountId:N}", roamBox);
+        var roamFocus = _pen.Focused;
+        _pen.Fill(roamBox, wanders ? UiToken.Selected : roamHov ? UiToken.Hover : UiToken.PanelDark);
+        _pen.Line(roamBox, wanders ? Color.FromRgba(0xf5c558_ff) : Color.FromRgba(0x5c5d6a_cc), wanders ? 2 : 1);
+        DrawRoamGlyph(roamBox, wanders ? Good : Faint);
+        _pen.FocusRing(roamBox);
+
+        if (stayHov || stayFocus) hoverKey = "place/stays-in";
+        else if (roamHov || roamFocus) hoverKey = "place/out-and-about";
+
+        if (stayHit) clicked = new(StableClick.SetWander, mountId, $"{mountId:N}:{(isDragon ? 1 : 0)}:0");
+        else if (roamHit) clicked = new(StableClick.SetWander, mountId, $"{mountId:N}:{(isDragon ? 1 : 0)}:1");
+    }
+
+    /// <summary>Labeled two-picture switch shown in the Places detail panel.</summary>
+    private float DrawLabeledWanderSwitch(Box about, float g, Guid mountId, bool isDragon, bool wanders, ref StableClicked clicked)
+    {
+        var fontSize = 16 * g;
+        var stayLabel = T("place/stays-in");
+        var roamLabel = T("place/out-and-about");
+        var glyphW = 20 * g;
+        var pad = 10 * g;
+        var stayW = pad + glyphW + 6 * g + _pen.WidthOf(stayLabel, GameTextStyle.UiControl, fontSize) + pad;
+        var roamW = pad + glyphW + 6 * g + _pen.WidthOf(roamLabel, GameTextStyle.UiControl, fontSize) + pad;
+        var totalW = stayW + roamW;
+        var h = 34 * g;
+        var y = about.Y + 40 * g;
+        var x = about.Right - totalW;
+
+        var stayBox = new Box(x, y, stayW, h);
+        var roamBox = new Box(x + stayW, y, roamW, h);
+
+        var (stayHit, stayHov) = _pen.Hit($"##picked-wander-stay-{mountId:N}", stayBox);
+        _pen.Fill(stayBox, !wanders ? UiToken.Selected : stayHov ? UiToken.Hover : UiToken.PanelDark);
+        _pen.Line(stayBox, !wanders ? Color.FromRgba(0xf5c558_ff) : Color.FromRgba(0x5c5d6a_cc), !wanders ? 2 : 1);
+        DrawStayGlyph(new(stayBox.X + pad - 2, stayBox.Y + (h - 18 * g) / 2, glyphW, 18 * g), !wanders ? Ink : Faint);
+        _pen.Say(stayLabel, stayBox.X + pad + glyphW + 6 * g, stayBox.Y + (h - fontSize * 1.2f) / 2, GameTextStyle.UiControl, fontSize, !wanders ? Ink : Quiet);
+        _pen.FocusRing(stayBox);
+
+        var (roamHit, roamHov) = _pen.Hit($"##picked-wander-roam-{mountId:N}", roamBox);
+        _pen.Fill(roamBox, wanders ? UiToken.Selected : roamHov ? UiToken.Hover : UiToken.PanelDark);
+        _pen.Line(roamBox, wanders ? Color.FromRgba(0xf5c558_ff) : Color.FromRgba(0x5c5d6a_cc), wanders ? 2 : 1);
+        DrawRoamGlyph(new(roamBox.X + pad - 2, roamBox.Y + (h - 18 * g) / 2, glyphW, 18 * g), wanders ? Good : Faint);
+        _pen.Say(roamLabel, roamBox.X + pad + glyphW + 6 * g, roamBox.Y + (h - fontSize * 1.2f) / 2, GameTextStyle.UiControl, fontSize, wanders ? Ink : Quiet);
+        _pen.FocusRing(roamBox);
+
+        if (stayHit) clicked = new(StableClick.SetWander, mountId, $"{mountId:N}:{(isDragon ? 1 : 0)}:0");
+        else if (roamHit) clicked = new(StableClick.SetWander, mountId, $"{mountId:N}:{(isDragon ? 1 : 0)}:1");
+        return totalW;
+    }
+
+    /// <summary>Stall/roof pictogram: pitched roof, upright posts, straw inside.</summary>
+    private void DrawStayGlyph(Box at, Color color)
+    {
+        var cx = at.X + at.Width / 2;
+        var cy = at.Y + at.Height / 2;
+        _pen.Fill(new(cx - 4, cy - 6, 8, 2), color);
+        _pen.Fill(new(cx - 7, cy - 4, 14, 2), color);
+        _pen.Fill(new(cx - 6, cy - 2, 2, 8), color);
+        _pen.Fill(new(cx + 4, cy - 2, 2, 8), color);
+        _pen.Fill(new(cx - 3, cy + 3, 6, 3), Color.FromRgba(0xd9b15f_ff));
+    }
+
+    /// <summary>Open yard pictogram: sun dot above, stepping trail and meadow strip below.</summary>
+    private void DrawRoamGlyph(Box at, Color color)
+    {
+        var cx = at.X + at.Width / 2;
+        var cy = at.Y + at.Height / 2;
+        _pen.Fill(new(cx + 3, cy - 6, 4, 4), Color.FromRgba(0xf3d692_ff));
+        _pen.Fill(new(cx - 7, cy + 4, 14, 2), color);
+        _pen.Fill(new(cx - 6, cy + 1, 3, 2), color);
+        _pen.Fill(new(cx - 2, cy - 1, 3, 2), color);
+        _pen.Fill(new(cx + 2, cy + 1, 3, 2), color);
+    }
+
+    private void CareNeedBar(HorseView view, CareNeedKind kind, float value, float x, float y, float width, Color from, Color to)
+    {
+        var (cFrom, cTo) = value < view.UrgentPercent / 100f ? (CareCritFrom, CareCritTo)
+            : value < view.LowPercent / 100f ? (CareWarnFrom, CareWarnTo) : (from, to);
+        _pen.Picture(IconOf(kind, small: true), new(x, y, 18, 18), cTo);
+        Meter(new(x + 23, y + 4, Math.Max(8, width - 23), 10), value, Groove, cFrom, cTo);
+    }
+
+    // --------------------------------------------------------------------------------------------------------- the Places page
+
+    private StableClicked DrawPlaces(HorseView view, StableSays says)
+    {
+        var clicked = default(StableClicked);
+        var places = view.Places;
+        var picked = says.PickedPlace == Guid.Empty ? places.FirstOrDefault() : places.FirstOrDefault(p => p.Id == says.PickedPlace);
+
+        string? placeWanderHover = null;
+        _pen.BeginScroll(_at.Cards, _at.PlacesHeight(places.Count));
+        if (places.Count == 0)
+        {
+            var empty = _at.PlaceCard(0);
+            _pen.Fill(empty, Color.FromRgba(0x202431_55));
+            _pen.Line(empty, Color.FromRgba(0x5c5d6a_88), 1);
+            _pen.Say(T("place/empty"), empty.X + empty.Width / 2, empty.Y + empty.Height / 2 - 12, GameTextStyle.UiControl, 20, Faint, TextAlign.Center);
+        }
+        else
+        {
+            for (var i = 0; i < places.Count; i++)
+            {
+                var p = places[i];
+                var isPicked = p.Id == picked?.Id;
+                if (DrawPlaceCard(_at.PlaceCard(i), p, isPicked, says.Fresh, view.CanWander, ref clicked, ref placeWanderHover)) clicked = new(StableClick.PickPlace, p.Id);
+            }
+        }
+        _pen.EndScroll();
+
+        _pen.Fill(new(0, _at.Lower, _at.Width, 1), UiToken.Rule);
+        var about = _at.About;
+        var g = _at.Grow;
+        if (picked is null)
+        {
+            _pen.Say(T("place/none-yet"), about.X, about.Y, GameTextStyle.UiSubsection, 30 * g);
+            var help = says.PickedPlace == Guid.Empty ? "place/none-built" : "place/not-found";
+            _pen.Lines(says.Line.Length > 0 ? says.Line : T(help), about with { Y = about.Y + 40 * g, Height = about.Height - 40 * g }, 19 * g,
+                says is { Line.Length: > 0, LineOk: false } ? Bad : Quiet);
+            return clicked;
+        }
+
+        var pieceTitle = T(PlaceBook.PlaceTitleKey(picked.Kind).Key);
+        var heading = string.IsNullOrWhiteSpace(picked.BaseName) ? pieceTitle : T("place/in-base", pieceTitle, picked.BaseName);
+        var shelter = T(picked.Sheltered ? "place/sheltered" : "place/open-sky");
+        var shelterWide = _pen.WidthOf(shelter, GameTextStyle.UiControl, 20 * g) + 24;
+        _pen.Say(shelter, about.Right, about.Y + 10 * g, GameTextStyle.UiControl, 20 * g, picked.Sheltered ? Good : Bad, TextAlign.Right);
+        _pen.Say(_pen.Fit(heading, GameTextStyle.UiSubsection, 30 * g, about.Width - shelterWide), about.X, about.Y, GameTextStyle.UiSubsection, 30 * g);
+        var switchReserved = 0f;
+        if (view.CanWander && picked.IsAssigned)
+            switchReserved = DrawLabeledWanderSwitch(about, g, picked.MountId, picked.IsDragon, picked.Wanders, ref clicked) + 16;
+        var infoLine = says.Line.Length > 0 ? says.Line : placeWanderHover is not null ? T(placeWanderHover) : T("place/pick-mount");
+        var infoInk = says.Line.Length > 0 ? says.LineOk ? Busy : Bad : placeWanderHover is not null ? Ink : Quiet;
+        _pen.Lines(infoLine, about with { Y = about.Y + 40 * g, Width = Math.Max(80, about.Width - switchReserved), Height = about.Height - 40 * g }, 19 * g, infoInk);
+
+        var clearLabel = T("place/clear");
+        var clearW = _pen.ButtonWidth(clearLabel, false);
+
+        // Visual mount picker: portraits of all known mounts; incompatible ones are dimmed and disabled.
+        List<(Guid Id, bool IsDragon, string Name, string Coat, string Armor, string? Portrait, bool Fits)> choices = [];
+        foreach (var h in view.Horses)
+        {
+            if (h.IsUnread || h.IsAway) continue;
+            choices.Add((h.Id, false, NameOf(h, text), h.Livery, h.Armor, PortraitOf(h, _pen.Has), StableBlocks.Fits(picked.Kind, Mounts.Of(h.Livery))));
+        }
+        if (view.Dragon is { IsUnread: false } d)
+            choices.Add((d.Id, true, DragonName(d), d.Color, d.Armor, PortraitOf(d, _pen.Has), StableBlocks.FitsRoost(picked.Kind)));
+
+        if (choices.Count > 0)
+        {
+            const float gap = 10;
+            var pickerH = Math.Max(48, _at.Buttons.Bottom - _at.Words.Y);
+            var labelSize = 15 * g;
+            var labelH = labelSize * 1.25f;
+            var maxSide = Math.Clamp(pickerH - labelH - 4, 32, 96);
+            var side = Math.Clamp((_at.Width - clearW - 2 * gap - (choices.Count - 1) * gap) / choices.Count, 32, maxSide);
+            for (var i = 0; i < choices.Count; i++)
+            {
+                var c = choices[i];
+                var current = picked.IsAssigned && picked.MountId == c.Id && picked.IsDragon == c.IsDragon;
+                var tile = new Box(i * (side + gap), _at.Words.Y, side, side);
+                var (hit, hovered) = _pen.Hit($"##assign-{c.Id:N}", tile, disabled: !c.Fits);
+                _pen.Fill(tile, hovered ? UiToken.Hover : UiToken.PanelDark);
+                if (c.Portrait is { } picture) _pen.Picture(picture, tile, c.Fits || current ? null : Color.FromRgba(0xffffff_70));
+                else ArmorPicture(c.Armor, c.IsDragon, tile, c.Fits ? Faint : Off);
+                if (!c.Fits) _pen.Fill(tile, Color.FromRgba(0x202431_b0));
+                _pen.Line(tile, current ? Color.FromRgba(0xf5c558_ff) : Color.FromRgba(0x5c5d6a_ff), current ? 3 : 1);
+                _pen.FocusRing(tile);
+                var fitName = _pen.Fit(c.Name, GameTextStyle.UiSecondary, labelSize, side + gap - 4);
+                _pen.Say(fitName, tile.X + tile.Width / 2, tile.Bottom + 3, GameTextStyle.UiSecondary, labelSize, current ? Ink : c.Fits ? Quiet : Faint, TextAlign.Center);
+                if (hit && !current) clicked = new(StableClick.AssignPlace, picked.Id, $"{c.Id:N}:{(c.IsDragon ? 1 : 0)}");
+            }
+        }
+
+        var btn = _at.Buttons;
+        if (_pen.Button("###stable-clear-place", clearLabel, new(btn.Right - clearW, btn.Y, clearW, btn.Height), UiButtonKind.Secondary, disabled: !picked.IsAssigned))
+            clicked = new(StableClick.ClearPlace, picked.Id);
+        return clicked;
+    }
+
+    private bool DrawPlaceCard(Box at, PlaceCard p, bool picked, bool opens, bool canWander, ref StableClicked wanderClick, ref string? wanderHover)
+    {
+        var showSwitch = canWander && p.IsAssigned;
+        var cardHit = showSwitch ? at with { Height = 86 } : at;
+        var (clicked, hovered) = _pen.Hit($"##place-{p.Id:N}", cardHit, opens && picked);
+        if (opens && picked) _pen.Shows();
+        _pen.Fill(at, picked ? UiToken.Selected : hovered ? UiToken.Hover : UiToken.PanelDark);
+        _pen.Line(at, Color.FromRgba(0x5c5d6a_ff), 1);
+        _pen.Fill(at with { Width = 5 }, p.Sheltered ? Good : Bad);
+        if (picked) _pen.Line(at, Color.FromRgba(0xf5c558_ff), 3);
+        _pen.FocusRing(new(at.X + 3, at.Y + 3, at.Width - 6, at.Height - 6));
+
+        var iconBox = new Box(at.X + 14, at.Y + 14, 62, 62);
+        var iconPath = StableBlocks.Of(p.Kind).Icon;
+        if (_pen.Has(iconPath)) _pen.Picture(iconPath, iconBox);
+        else DrawPieceBadge(p.Kind, iconBox);
+
+        var tx = iconBox.Right + 10;
+        var tw = Math.Max(40, at.Right - 12 - tx);
+        _pen.Say(_pen.Fit(T(PlaceBook.PlaceTitleKey(p.Kind).Key), GameTextStyle.UiListName, 20, tw), tx, at.Y + 12, GameTextStyle.UiListName, 20);
+        if (p.BaseName.Length > 0) _pen.Say(_pen.Fit(p.BaseName, GameTextStyle.UiControl, 17, tw), tx, at.Y + 38, GameTextStyle.UiControl, 17, Quiet);
+        _pen.Say(_pen.Fit(T(p.Sheltered ? "place/sheltered" : "place/open-sky"), GameTextStyle.UiControl, 16, tw), tx, at.Y + 60, GameTextStyle.UiControl, 16, p.Sheltered ? Good : Bad);
+
+        _pen.Fill(new(at.X + 14, at.Y + 84, at.Width - 28, 1), UiToken.Rule);
+        if (p.IsAssigned)
+        {
+            var mini = new Box(at.X + 14, at.Y + 92, 42, 42);
+            if (p.IsDragon)
+            {
+                var dCard = new DragonCard { Color = p.MountCoat, Armor = p.MountArmor };
+                if (PortraitOf(dCard, _pen.Has) is { } dp) _pen.Picture(dp, mini);
+                else ArmorPicture(p.MountArmor, true, mini);
+            }
+            else if (Liveries.Find(p.MountCoat) is not null)
+            {
+                _pen.Picture(PortraitOf(new HorseCard { Livery = p.MountCoat, Armor = p.MountArmor }, _pen.Has), mini);
+            }
+            var who = p.MountName.Length > 0 ? p.MountName : p.IsDragon ? T(DragonArmor.HerName) : T(Liveries.CoatKeyOf(p.MountCoat));
+            var nameRight = showSwitch ? at.Right - 12 - CompactSwitchWidth - 8 : at.Right - 12;
+            _pen.Say(_pen.Fit(who, GameTextStyle.UiControl, 19, Math.Max(30, nameRight - (mini.Right + 10))), mini.Right + 10, at.Y + 102, GameTextStyle.UiControl, 19, Ink);
+            if (showSwitch)
+            {
+                var sw = new Box(at.Right - 12 - CompactSwitchWidth, at.Y + 101, CompactSwitchWidth, CompactSwitchHeight);
+                DrawCompactWanderSwitch("##place-wander", sw, p.MountId, p.IsDragon, p.Wanders, ref wanderClick, ref wanderHover);
+            }
+        }
+        else
+        {
+            _pen.Say(_pen.Fit(T("place/empty"), GameTextStyle.UiControl, 19, at.Width - 28), at.X + 14, at.Y + 102, GameTextStyle.UiControl, 19, Faint);
+        }
+        return clicked;
+    }
+
+    private void DrawPieceBadge(StablePieceKind kind, Box at)
+    {
+        _pen.Fill(at, Color.FromRgba(0x161923_ff));
+        _pen.Line(at, Color.FromRgba(0x5c5d6a_cc), 1);
+        var straw = Color.FromRgba(0xd9b15f_ff);
+        var wood = Color.FromRgba(0x9a6d43_ff);
+        var stone = Color.FromRgba(0x9ea7b3_ff);
+        switch (kind)
+        {
+            case StablePieceKind.StrawBed:
+                _pen.Fill(new(at.X + 12, at.Y + 34, at.Width - 24, 16), straw);
+                break;
+            case StablePieceKind.WideStrawBed:
+                _pen.Fill(new(at.X + 6, at.Y + 30, at.Width - 12, 22), straw);
+                break;
+            case StablePieceKind.Stall:
+                _pen.Fill(new(at.X + 8, at.Y + 12, at.Width - 16, 8), wood);
+                _pen.Fill(new(at.X + 10, at.Y + 20, 6, 30), wood);
+                _pen.Fill(new(at.Right - 16, at.Y + 20, 6, 30), wood);
+                _pen.Fill(new(at.X + 16, at.Y + 38, at.Width - 32, 12), straw);
+                break;
+            default:
+                _pen.Fill(new(at.X + 10, at.Y + 18, at.Width - 20, 26), stone);
+                _pen.Fill(new(at.X + 18, at.Y + 26, at.Width - 36, 10), Color.FromRgba(0xd46a3a_ff));
+                break;
+        }
     }
 
     /// <summary>She in her colour, in the Stolen Night where she wears it. Null: this build has no picture of her.</summary>
@@ -333,13 +710,13 @@ internal sealed class StablePainter(Func<string, object[], string> text)
     /// <param name="pointed">The pointer or the focus is on what the horse wears.</param>
     /// <param name="shown">The armour in the rows that it is on.</param>
     /// <param name="gift">The gift that it is on, of one with wings.</param>
-    private void About(HorseView view, WindowModel model, StableSays says, bool pointed, ArmorOffer? shown, HorseGift? gift)
+    private void About(HorseView view, WindowModel model, StableSays says, bool pointed, ArmorOffer? shown, HorseGift? gift, string? wanderHover = null)
     {
         var at = _at.About;
         var g = _at.Grow;
         if (model.Dragon is { } dragon)
         {
-            DragonAbout(dragon, model, says, pointed, shown);
+            DragonAbout(dragon, model, says, pointed, shown, wanderHover);
             return;
         }
         if (model.Horse is not { } horse)
@@ -358,6 +735,7 @@ internal sealed class StablePainter(Func<string, object[], string> text)
         {
             { AsksToFree: true } => (T(horse, model.Worn is not null ? "stable/free-note-armor" : "stable/free-note"), Bad),
             _ when shown is { PowerKey: { } power } => (T(horse, power), Legendary),
+            _ when wanderHover is not null => (T(wanderHover), Ink),
             _ when pointed && !horse.IsUnread => (model.Worn is { } worn ? Effect(horse, worn) + (worn.PowerKey is { } does ? " " + T(horse, does) : "") : T(horse, "armor/bare"), Quiet),
             _ when gift is { } its => (T(horse, AirGiftKeys[(int)its]), Quiet),
             { Line.Length: > 0 } => (says.Line, says.LineOk ? Busy : Bad),
@@ -369,7 +747,7 @@ internal sealed class StablePainter(Func<string, object[], string> text)
 
     /// <summary>Her name, how far off she is, and one line for whatever matters most: that setting her free is for good, what the armour pointed at does, what the server said, why a button is grey,
     /// what she wears does, or how she is flown.</summary>
-    private void DragonAbout(DragonCard dragon, WindowModel model, StableSays says, bool pointed, ArmorOffer? shown)
+    private void DragonAbout(DragonCard dragon, WindowModel model, StableSays says, bool pointed, ArmorOffer? shown, string? wanderHover = null)
     {
         var at = _at.About;
         var g = _at.Grow;
@@ -383,6 +761,7 @@ internal sealed class StablePainter(Func<string, object[], string> text)
         {
             { AsksToFree: true } => (T(dragon.Armor.Length > 0 ? "own-dragon/free-note-armor" : "own-dragon/free-note"), Bad),
             _ when shown is { PowerKey: { } power } => (T(power), Legendary),
+            _ when wanderHover is not null => (T(wanderHover), Ink),
             _ when pointed && !dragon.IsUnread && model.NoteKey.Length == 0 => (worn, Quiet),
             { Line.Length: > 0 } => (says.Line, says.LineOk ? Busy : Bad),
             // At the place of her armour the reason is the one why that is grey.
@@ -548,7 +927,9 @@ internal sealed class StablePainter(Func<string, object[], string> text)
         _buttons.Clear();
         string L(string key) => model.Horse is { } its ? T(its, key) : T(key);
         if (model.ShowHelpUp) Add("help", L("window/help-up"), StableClick.HelpUp, UiButtonKind.Primary, model.CanHelpUp, model.Focus == WindowFocus.HelpUp);
-        if (model.Picked != Guid.Empty || model.CanCall || model.CallWait > 0)
+        if (model.CanMarkArea)
+            Add("mark", L("window/mark-area"), StableClick.MarkArea, UiButtonKind.Primary, true, model.Focus == WindowFocus.Call);
+        else if (model.Picked != Guid.Empty || model.CanCall || model.CallWait > 0)
         {
             var call = L(model.OffersMount ? "window/mount-button" : "window/call");
             // There is a wait between two calls of a horse, not of the dragon.

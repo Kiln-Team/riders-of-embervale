@@ -56,8 +56,10 @@ internal sealed class FakeWild : IWildHost
     public HorseRules Rules => new(Settings);
     public HerdBook? Book => Closed ? null : Notes;
     internal bool MissesNextLook;
+    internal Action? OnVisitors;
     public IReadOnlyList<WildVisitor> Visitors()
     {
+        OnVisitors?.Invoke();
         if (!MissesNextLook) return [.. Players.Values];
         MissesNextLook = false;
         throw new InvalidOperationException("the world went away during the look");
@@ -323,11 +325,12 @@ internal sealed class FakeWild : IWildHost
     /// <summary>Something that goes wrong as a print is laid.</summary>
     internal Action? PrintTrips { get; set; }
 
-    internal sealed class Laid(List<Laid> all, string effect, WorldPosition at, IReadOnlyList<float>? numbers) : IDisposable
+    internal sealed class Laid(List<Laid> all, string effect, WorldPosition at, IReadOnlyList<float>? numbers, HashSet<uint> reached) : IDisposable
     {
         internal IReadOnlyList<float>? Numbers => numbers;
         internal string Effect => effect;
         internal WorldPosition At => at;
+        internal bool Reached(uint player) => reached.Contains(player);
         public void Dispose() => Assert.True(all.Remove(this), "it was taken up twice");
     }
 
@@ -335,7 +338,8 @@ internal sealed class FakeWild : IWildHost
     {
         PrintTrips?.Invoke();
         if (!HasPrints) return null;
-        Prints.Add(new(Prints, effect, at, numbers));
+        HashSet<uint> reached = [.. Players.Values.Where(who => who.At.DistanceTo(at) <= within + 10).Select(who => who.Id)];
+        Prints.Add(new(Prints, effect, at, numbers, reached));
         return Prints[^1];
     }
 

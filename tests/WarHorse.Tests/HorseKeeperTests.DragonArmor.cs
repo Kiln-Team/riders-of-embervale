@@ -181,4 +181,83 @@ public sealed partial class HorseKeeperTests
         Assert.Equal([DragonArmor.Key], Bag);
         Assert.Empty(MyStable.Owed);
     }
+
+    /// <summary>Another player taking over the same slot during a dragon armor swap is neither charged nor given a refund.</summary>
+    [Fact]
+    public void AnotherPlayerInTheSameSlotDoesNotPayForADragonsArmour()
+    {
+        var slot = _ada.Entity.Id;
+        Bag.Add(DragonArmor.Key);
+        TaskCompletionSource held = new();
+        Armors.At = where => where == "before the save" ? held.Task : Task.CompletedTask;
+        var swap = _kiln.As(_mod, () => _keeper.DressDragon(slot, _hers, DragonArmor.Key));
+        _kiln.Step(3);
+        _kiln.Pets.Leave(Ada);
+        _world.Characters.Remove(slot);
+        _world.Session++;
+        _world.Characters[slot] = Ben;
+        Armors.Bags[slot] = [DragonArmor.Key];
+        held.SetResult();
+        _kiln.StepUntil(() => swap.IsCompleted, maxSteps: 600);
+        Assert.Equal("horse/not-ready", swap.Result.Key);
+        Assert.Equal([DragonArmor.Key], Armors.BagOf(slot));
+        Assert.Null(_hers.Armor);
+        Assert.Null(MyStable.Paying);
+        Assert.Empty(MyStable.Owed);
+    }
+
+    /// <summary>If a dragon armor's unequip refund is delayed across a slot change, the newcomer never receives it and the owner gets it on return.</summary>
+    [Fact]
+    public void OwedDragonArmourNeverGoesToAnotherPlayerInTheSameSlot()
+    {
+        var slot = _ada.Entity.Id;
+        _hers.Armor = DragonArmor.Key;
+        TaskCompletionSource held = new();
+        var paused = false;
+        Armors.At = where =>
+        {
+            if (paused || where != "before the item is given") return Task.CompletedTask;
+            paused = true;
+            return held.Task;
+        };
+        var off = _kiln.As(_mod, () => _keeper.DressDragon(slot, _hers, null));
+        _kiln.StepUntil(() => paused, maxSteps: 60);
+        Assert.True(paused);
+        _kiln.Pets.Leave(Ada);
+        _world.Characters.Remove(slot);
+        _world.Session++;
+        _world.Characters[slot] = Ben;
+        Armors.Bags[slot] = [];
+        held.SetResult();
+        _kiln.StepUntil(() => off.IsCompleted, maxSteps: 600);
+        _kiln.Step(5);
+        Assert.Null(_hers.Armor);
+        Assert.Empty(Armors.BagOf(slot));
+        var owed = Assert.Single(MyStable.Owed);
+        Assert.Equal((DragonArmor.Key, false), (owed.Armor, owed.Given));
+        Armors.At = _ => Task.CompletedTask;
+        _world.Characters.Remove(slot);
+        _world.Session++;
+        var back = Join(Ada);
+        Armors.Bags[back.Entity.Id] = [];
+        WaitForTheBag();
+        Assert.Equal([DragonArmor.Key], Armors.BagOf(back.Entity.Id));
+        Assert.Empty(MyStable.Owed);
+    }
+
+    /// <summary>If the world save before taking a dragon armor fails, nothing leaves the bag.</summary>
+    [Fact]
+    public void AFailedSaveTakesNoDragonArmourFromTheBag()
+    {
+        Bag.Add(DragonArmor.Key);
+        Armors.SavesWork = false;
+        var reply = DressHer(DragonArmor.Key);
+        Assert.False(reply.Ok);
+        Assert.Equal("horse/try-again", reply.Key);
+        Assert.Null(_hers.Armor);
+        Assert.Equal([DragonArmor.Key], Bag);
+        Assert.Empty(Armors.Paid);
+        Assert.Null(MyStable.Paying);
+        Assert.Empty(MyStable.Owed);
+    }
 }

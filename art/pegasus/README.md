@@ -45,6 +45,7 @@ The rider in pictures and checks is a figure made from the game's skeleton. It s
 | `look/` | A small renderer for single pictures, the pose sheet and the turntable, and `scene.tilt`, the one control that turns the whole animal, seat included, about (0, 1.80, 0.23) |
 | `photo/` | Scenes, cameras, light and Blender materials of the pictures |
 
+| `anim/at_home.py` | Lies down, rests, sleeps, gets up, naps, drinks, eats: the horse's clips of `art/anim/resting.py` with wings (`models/pegasus-care-clips.glb`) |
 | `wild.py`, `wild_mane.py` | The wild one's body without tack, and its mane |
 
 ## The wild pegasus

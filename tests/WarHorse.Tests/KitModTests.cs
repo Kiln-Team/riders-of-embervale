@@ -2,6 +2,7 @@
 // The mod on Kiln's offline server: it loads, makes its two config files, and the commands answer a player, the console and somebody
 // who is not an admin. The horn's block does not compile there (the offline server cannot register item resources), so
 // KitTextsTests reads the block file instead and `kiln lint` checks it.
+using System.Collections;
 using System.Reflection;
 using System.Runtime.CompilerServices;
 using System.Text.Json.Nodes;
@@ -137,7 +138,8 @@ public sealed class KitModTests(BuiltMod built) : IClassFixture<BuiltMod>
         var ride = new RideSnapshot(new RideSessionId(1, horse, 7, 100), rider, "kiln-warhorse", RideStatus.Active, RideReason.None);
         var view = Activator.CreateInstance(Of("SaddlePresentation"), any, null, [ride, Of("Mounts").GetProperty("Default", BindingFlags.Static | BindingFlags.Public | BindingFlags.NonPublic)!.GetValue(null), host, "saddle_up_l1", 1.5, false, false], null)!;
         object? View(string member, params object?[] with) => view.GetType().GetMethod(member, any)!.Invoke(view, with);
-        void Rides(string gait) => View("Tick", Activator.CreateInstance(Of("SaddleTick"), 1ul, 0.05), Enum.Parse(Of("HorseGait"), gait), Enum.Parse(Of("RiderAct"), "None"), false);
+        void Rides(string gait) => View("Tick", Activator.CreateInstance(Of("SaddleTick"), 1ul, 0.05), Enum.Parse(Of("HorseGait"), gait),
+            Enum.Parse(Of("RiderAct"), "None"), false, gait == "Standing" ? null : Activator.CreateInstance(Of("RideMotion"), 8.0, null, false));
 
         Rides("Standing");
         View("Move", [null]);
@@ -222,6 +224,107 @@ public sealed class KitModTests(BuiltMod built) : IClassFixture<BuiltMod>
         }
     }
 
+    private static void IgnoreWord<T>(T _) { }
+
+    [Fact]
+    public void TurningOffShowRidingTipsReachesTheDragonHudPanel()
+    {
+        const BindingFlags any = BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic;
+        using var kiln = new KilnHarness();
+        var mod = Start(kiln);
+        var asm = mod.Instance.GetType().Assembly;
+        var wordType = asm.GetType("WarHorse.OwnDragonWord", throwOnError: true)!;
+        var says = Delegate.CreateDelegate(typeof(Action<>).MakeGenericType(wordType),
+            typeof(KitModTests).GetMethod(nameof(IgnoreWord), BindingFlags.Static | BindingFlags.NonPublic)!.MakeGenericMethod(wordType));
+        var keys = Activator.CreateInstance(asm.GetType("WarHorse.KeyLearner", throwOnError: true)!, nonPublic: true)!;
+        var panelType = asm.GetType("WarHorse.OwnDragonPanel", throwOnError: true)!;
+        var panel = Activator.CreateInstance(panelType, any, null, [says, keys, null, null, null], null)!;
+        var viewType = asm.GetType("WarHorse.OwnDragonView", throwOnError: true)!;
+        var showsType = asm.GetType("WarHorse.OwnDragonShows", throwOnError: true)!;
+        var view = Activator.CreateInstance(viewType)!;
+        viewType.GetProperty("Phase")!.SetValue(view, Enum.Parse(showsType, "Flies"));
+        viewType.GetProperty("Stamina")!.SetValue(view, (byte)255);
+        viewType.GetProperty("Learns")!.SetValue(view, true);
+        viewType.GetProperty("Charges")!.SetValue(view, true);
+        var receive = panelType.GetMethod("Receive", any)!;
+        var stepHud = panelType.GetMethod("StepHud", any)!;
+
+        void SetTips(bool on) => kiln.As(mod, () => Config.All.Single(f => f.ModId == "kiln-warhorse" && f.Kind == ConfigKind.Client).Set("showRidingTips", on));
+        (double Alpha, double Keys, double Landing, double Charge) Run(double seconds)
+        {
+            receive.Invoke(panel, [view]);
+            object? model = null;
+            for (var t = 0.0; t < seconds - 1e-9; t += 0.05) model = stepHud.Invoke(panel, [0.05, false]);
+            var mt = model!.GetType();
+            return ((double)mt.GetProperty("Alpha", any)!.GetValue(model)!, (double)mt.GetProperty("Keys", any)!.GetValue(model)!,
+                (double)mt.GetProperty("Landing", any)!.GetValue(model)!, (double)mt.GetProperty("Charge", any)!.GetValue(model)!);
+        }
+
+        SetTips(false);
+        Assert.Equal((1.0, 0.0, 0.0, 1.0), Run(4));
+        SetTips(true);
+        Assert.Equal((1.0, 1.0, 1.0, 1.0), Run(2));
+        SetTips(false);
+        Assert.Equal((1.0, 0.0, 0.0, 1.0), Run(2));
+    }
+
+    [Fact]
+    public void AServersBarrelRollChoiceReachesTheDragonHudPanelOnAnyThread()
+    {
+        const BindingFlags any = BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic;
+        using var kiln = new KilnHarness();
+        var mod = Start(kiln);
+        var asm = mod.Instance.GetType().Assembly;
+        var wordType = asm.GetType("WarHorse.OwnDragonWord", throwOnError: true)!;
+        var says = Delegate.CreateDelegate(typeof(Action<>).MakeGenericType(wordType),
+            typeof(KitModTests).GetMethod(nameof(IgnoreWord), BindingFlags.Static | BindingFlags.NonPublic)!.MakeGenericMethod(wordType));
+        var keys = Activator.CreateInstance(asm.GetType("WarHorse.KeyLearner", throwOnError: true)!, nonPublic: true)!;
+        var panelType = asm.GetType("WarHorse.OwnDragonPanel", throwOnError: true)!;
+        var panel = Activator.CreateInstance(panelType, any, null, [says, keys, null, null, null], null)!;
+        var keysShown = panelType.GetMethod("KeysShown", any)!;
+        var serverConfig = Config.All.Single(f => f.ModId == "kiln-warhorse" && f.Kind == ConfigKind.Server);
+
+        string[] ReadOnRenderThread()
+        {
+            string[]? lines = null;
+            Exception? error = null;
+            var draws = new Thread(() =>
+            {
+                try
+                {
+                    var rows = (System.Collections.IEnumerable)keysShown.Invoke(panel, [null])!;
+                    lines = [.. rows.Cast<object>().Select(r => (string)r.GetType().GetProperty("Does", any)!.GetValue(r)!)];
+                }
+                catch (Exception e) { error = e; }
+            });
+            draws.Start();
+            draws.Join();
+            Assert.Null(error);
+            return lines!;
+        }
+
+        var twice = Texts.Get("en", "own-dragon/roll");
+        var dodge = Texts.Get("en", "own-dragon/roll-dodge");
+
+        kiln.As(mod, () => serverConfig.Set("riding.barrelRoll", nameof(BarrelRoll.DodgeRoll)));
+        var dodgeRows = ReadOnRenderThread();
+        Assert.Contains(dodge, dodgeRows);
+        Assert.DoesNotContain(twice, dodgeRows);
+
+        kiln.As(mod, () => serverConfig.Set("riding.barrelRoll", nameof(BarrelRoll.Off)));
+        var offRows = ReadOnRenderThread();
+        Assert.DoesNotContain(twice, offRows);
+        Assert.DoesNotContain(dodge, offRows);
+
+        kiln.As(mod, () => serverConfig.Set("riding.barrelRoll", nameof(BarrelRoll.DoubleTap)));
+        var tapRows = ReadOnRenderThread();
+        Assert.Contains(twice, tapRows);
+        Assert.DoesNotContain(dodge, tapRows);
+
+        kiln.As(mod, () => serverConfig.Set("riding.barrelRoll", nameof(BarrelRoll.Both)));
+        Assert.Contains(twice, ReadOnRenderThread());
+    }
+
     [Fact]
     public void TheHorsesSoundsStopWithTheMod()
     {
@@ -231,6 +334,124 @@ public sealed class KitModTests(BuiltMod built) : IClassFixture<BuiltMod>
         Assert.NotNull(listening.GetValue(null));
         kiln.As(mod, mod.Instance.OnUnload);
         Assert.Null(listening.GetValue(null));
+    }
+
+    /// <summary>A host leaves one world for the menu and hosts another: the mod stays loaded, the first world's playback and listeners are cleared, and the next world gets a fresh music sender.</summary>
+    [Fact]
+    public void TheMusicStartsFreshInTheSecondHostedWorld()
+    {
+        using var kiln = new KilnHarness(new KilnHarnessOptions { Side = HarnessSide.HostingClient });
+        var mod = Start(kiln);
+        var ada = kiln.Players.Join("Ada", position: new WorldPosition(100, 10, 100));
+        var bo = kiln.Players.Join("Bo", position: new WorldPosition(108, 10, 100));
+        kiln.Step();
+        CheckMusicAcrossHostedWorlds(kiln, mod, ada.Entity, bo.Entity);
+        Assert.True(mod.IsLoaded, kiln.DumpLogs());
+        Assert.DoesNotContain(kiln.LogsOf(mod), line => line.Level == LogLevel.Error && line.ToString().Contains("[mod:kiln-warhorse]", StringComparison.Ordinal));
+        TheKitForgetsTheMod();
+        kiln.Unload(mod);
+    }
+
+    [MethodImpl(MethodImplOptions.NoInlining)]
+    private static void CheckMusicAcrossHostedWorlds(KilnHarness kiln, ModHandle mod, EntityId host, EntityId friend)
+    {
+        const BindingFlags any = BindingFlags.Instance | BindingFlags.Static | BindingFlags.Public | BindingFlags.NonPublic;
+        var asm = mod.Instance.GetType().Assembly;
+        Type Of(string name) => asm.GetType($"WarHorse.{name}", throwOnError: true)!;
+        var music = Of("RidersMusic");
+        var saysField = music.GetField("_says", any)!;
+        var mindField = music.GetField("_mind", any)!;
+        var heardField = music.GetField("s_heard", any)!;
+        var tuneSays = Of("TuneSays");
+        var toldField = tuneSays.GetField("_told", any)!;
+        var clockField = tuneSays.GetField("_clock", any)!;
+        var hostField = tuneSays.GetFields(any).Single(f => f.FieldType.Name == "ITuneHost");
+        var tuneWord = Of("TuneWord");
+        var tuneStage = Of("TuneStage");
+        var tuneIs = Of("TuneIs");
+        var toldType = tuneSays.GetNestedType("Told", any)!;
+        var tuneTryWord = Of("TuneTryWord");
+
+        object Word(string stage) => Activator.CreateInstance(tuneWord, Enum.Parse(tuneStage, stage), 0f, -1f, 1f, (byte)0, (byte)0, Enum.Parse(tuneIs, "None"))!;
+        IDictionary Told(object says) => (IDictionary)toldField.GetValue(says)!;
+        double Clock(object says) => (double)clockField.GetValue(says)!;
+        EntityId[] SeenPlayers(object says) => kiln.As(mod, () =>
+        {
+            var tuneHost = hostField.GetValue(says)!;
+            return ((IEnumerable<(EntityId Player, WorldPosition At, bool Up)>)tuneHost.GetType().GetMethod("Players", any)!.Invoke(tuneHost, null)!)
+                .Select(p => p.Player).OrderBy(p => p.Value).ToArray();
+        });
+        bool MindAny() => (bool)mindField.GetValue(null)!.GetType().GetProperty("Any", any)!.GetValue(mindField.GetValue(null))!;
+        int HeardCount() => ((ICollection)heardField.GetValue(null)!).Count;
+        void SeedActive(object says, string stage)
+        {
+            var word = Word(stage);
+            var told = Activator.CreateInstance(toldType, word, 0.0, 0.0)!;
+            Told(says)[host] = told;
+            Told(says)[friend] = told;
+            var mind = mindField.GetValue(null)!;
+            mind.GetType().GetMethod("Hear", any)!.Invoke(mind, [word, 10.0, 0.0]);
+            var heard = heardField.GetValue(null)!;
+            var itemType = heard.GetType().GetGenericArguments()[0];
+            var item = Activator.CreateInstance(itemType, word, Activator.CreateInstance(tuneTryWord, "", (byte)0), 10.0, 0.0)!;
+            heard.GetType().GetMethod("Enqueue")!.Invoke(heard, [item]);
+        }
+        static void Post<T>(KilnHarness k, ServerPhase phase, params object[] args) where T : KilnEvent
+        {
+            k.Run(() =>
+            {
+                typeof(Lifecycle).GetProperty(nameof(Lifecycle.Phase))!.SetValue(null, phase);
+                var ev = (T)typeof(T).GetConstructors(BindingFlags.Instance | BindingFlags.NonPublic | BindingFlags.Public)[0].Invoke(args);
+                Events.Post(ev);
+            });
+        }
+
+        var expectedPlayers = new[] { host, friend }.OrderBy(p => p.Value).ToArray();
+
+        // World 1: sender is live and sees both host and friend.
+        var says1 = saysField.GetValue(null);
+        Assert.True(says1 is not null);
+        Assert.Equal(expectedPlayers, SeenPlayers(says1!));
+        SeedActive(says1!, "Lure");
+        Assert.Equal(2, Told(says1!).Count);
+        Assert.True(MindAny());
+        Assert.Equal(1, HeardCount());
+
+        // Host leaves World 1 for the menu: listeners and playback are cleared and the sender stops, while the mod stays loaded.
+        Post<ServerStoppingEvent>(kiln, ServerPhase.Stopping, kiln.CurrentStep, "world-stopping");
+        kiln.Run(() => typeof(Lifecycle).GetProperty(nameof(Lifecycle.Phase))!.SetValue(null, ServerPhase.Idle));
+        Assert.Equal(0, Told(says1!).Count);
+        Assert.False(MindAny());
+        Assert.Equal(0, HeardCount());
+        Assert.True(saysField.GetValue(null) is null);
+
+        // Host starts World 2: a fresh music sender begins and ticks for both host and friend.
+        Post<ServerStartingEvent>(kiln, ServerPhase.Starting, kiln.CurrentStep);
+        Post<ServerStartedEvent>(kiln, ServerPhase.Running, kiln.CurrentStep, "world-started");
+        var says2 = saysField.GetValue(null);
+        Assert.True(says2 is not null, "the second hosted world did not get a music sender");
+        Assert.False(ReferenceEquals(says1, says2));
+        Assert.Equal(0, Told(says2!).Count);
+        Assert.Equal(0, Clock(says2!));
+        Assert.Equal(expectedPlayers, SeenPlayers(says2!));
+        kiln.Step(5);
+        Assert.True(Clock(says2!) > 0, "the second world's music sender did not advance on server ticks");
+
+        // Starting another world even without a stop event still clears the old world's listeners and playback.
+        SeedActive(says2!, "Ground");
+        Assert.Equal(2, Told(says2!).Count);
+        Assert.True(MindAny());
+        Post<ServerStartingEvent>(kiln, ServerPhase.Starting, kiln.CurrentStep);
+        Post<ServerStartedEvent>(kiln, ServerPhase.Running, kiln.CurrentStep, "world-started");
+        var says3 = saysField.GetValue(null);
+        Assert.True(says3 is not null, "the third hosted world did not get a music sender");
+        Assert.False(ReferenceEquals(says2, says3));
+        Assert.Equal(0, Told(says2!).Count);
+        Assert.False(MindAny());
+        Assert.Equal(0, HeardCount());
+        Assert.Equal(0, Clock(says3!));
+        kiln.Step(5);
+        Assert.True(Clock(says3!) > 0);
     }
 
     /// <summary>
@@ -319,6 +540,7 @@ public sealed class KitModTests(BuiltMod built) : IClassFixture<BuiltMod>
             ("horse", "/horse", "cmd/no-window"), ("horse", "/warhorse", "cmd/no-window"),
             ("horse call", "/horse call", "horse/not-ready"), ("horse home", "/horse home", "horse/not-ready"),
             ("horse follow", "/horse follow", "horse/not-ready"), ("horse stay", "/horse stay", "horse/not-ready"),
+            ("horse feed", "/horse feed", "care/no-mount-near"), ("horse mark", "/horse mark", "care/not-runaway"),
             ("horse give", "/horse give Ada purple", "admin/horse-words"), ("horse mount", "/horse mount", "admin/mount-words"), ("horse mount", "/horse mount horse", "horse/not-ready"), ("horse mount", "/horse mount all", "horse/not-ready"), ("horse list", "/horse list Ada", "admin/no-horse"),
             ("horse look", "/horse look", "horse/not-ready"), ("horse remove", "/horse remove Ada", "horse/not-ready"),
             ("horse herd", "/horse herd", "horse/not-ready"), ("horse find", "/horse find", "horse/not-ready"), ("horse find", "/horse find off", "admin/find-off"), ("horse find", "/horse find dragon", "admin/find-dragon"), ("horse lean", "/horse lean", "admin/lean-none"),

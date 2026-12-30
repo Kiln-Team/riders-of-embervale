@@ -45,6 +45,10 @@ internal sealed partial class OwnRide
     private double? _level;
     /// <summary>Her rider wants to get off; wants on; and she flies up only to land nearer to them.</summary>
     private bool _getsOff, _climbs, _nearer;
+    // Taken accepts the request before she lies down and enters Climbs.
+    internal bool CanLeaveAlone => Phase == OwnPhase.Waits && !_climbs && !Beside.IsFighting;
+    /// <summary>Calm on the ground and safe for rest/sleep/drink care poses: never while climbing on, fighting, returning from a fight, or flying.</summary>
+    internal bool CanRestAtHome => Phase == OwnPhase.Waits && !_climbs && !Beside.IsActive && !Carries && !IsAloft;
     private bool _offers, _called;
     /// <summary>So many times in a row there was no room about them.</summary>
     private int _noRoom;
@@ -52,6 +56,10 @@ internal sealed partial class OwnRide
     /// <summary>Where her rider looks from her back, and where her head is by now: -1 far to the left, 1 far to the right.</summary>
     private double _sees, _head;
     private readonly OwnNeck _neck = new(OwnNumbers.HeadQuick);
+    private readonly DragonLowDrink _lowDrink = new();
+    internal bool IsDrinkingLow => CanRestAtHome && _lowDrink.Phase == DragonLowDrinkPhase.Drinking;
+    internal bool DrinkingToward(double yaw) => IsDrinkingLow && _feet is { } feet &&
+        MathF.Abs(HuntWay.Off(feet.Yaw, (float)yaw)) <= OwnNumbers.StepsFrom;
 
     internal OwnFeet? Feet => _feet;
     private float _size = 1;
@@ -71,8 +79,8 @@ internal sealed partial class OwnRide
     }
     /// <summary>The point she turns about, from her feet.</summary>
     private Vector3 Turns => DragonNumbers.Turns * _size;
-    /// <summary>Metres along the ground from her to somebody, as long as she waits on her feet; null: she doesn't.</summary>
-    internal double? WaitsFrom(WorldPosition who) => Phase == OwnPhase.Waits && _feet is { Part: OwnPart.Ground } feet ? DragonPrey.Flat(Off(who) - feet.Feet) : null;
+    /// <summary>Metres from her to somebody, as long as she waits on her feet; null: she doesn't.</summary>
+    internal double? WaitsFrom(WorldPosition who) => Phase == OwnPhase.Waits && _feet is { Part: OwnPart.Ground } feet ? World(feet.Feet).DistanceTo(who) : null;
 
     /// <summary>Where her body was seen in the last step.</summary>
     private WorldPosition? _seenAt;
@@ -86,6 +94,7 @@ internal sealed partial class OwnRide
         if (_body.IsNone || Phase is OwnPhase.Over) return Phase == OwnPhase.Comes;
         if (Phase == OwnPhase.Waits)
         {
+            _lowDrink.Reset();
             StopBeside();
             StopBlow();
             _feet!.TakeOff();
@@ -173,12 +182,12 @@ internal sealed partial class OwnRide
         (_room, _looksAt) = (null, _clock + OwnNumbers.LooksAgain);
     }
 
-    /// <summary>Her owner has left the game, or is far off, for a while: she flies home.</summary>
+    /// <summary>Her owner has left the game, or a borrowed dragon was left far off, for a while: she flies home. Waiting owned dragons follow <see cref="HomeReturn"/> while their owner is in the game.</summary>
     /// <param name="owner">Where they are.</param>
     private bool IsForgotten(out Vector3 owner, out double far)
     {
-        (owner, far) = host.PlaceOf(Rider) is { } place && Off(place.At) is var there ? (there, DragonPrey.Flat(there - _feet!.Feet)) : (_lookedFrom, double.PositiveInfinity);
-        var gone = far > OwnNumbers.AloneFrom && (Phase == OwnPhase.Waits || double.IsPositiveInfinity(far));
+        (owner, far) = host.PlaceOf(Rider) is { } place && Off(place.At) is var there ? (there, World(_feet!.Feet).DistanceTo(place.At)) : (_lookedFrom, double.PositiveInfinity);
+        var gone = double.IsPositiveInfinity(far) || Borrowed && Phase == OwnPhase.Waits && far > OwnNumbers.AloneFrom;
         _alone = gone ? _alone + (_clock - _tickedAt) : 0;
         if (_alone < OwnNumbers.AloneFor) return false;
         Ends(OwnEnd.Alone);
@@ -200,6 +209,13 @@ internal sealed partial class OwnRide
         }
         else if (Beside.IsActive)
         {
+            if (WaitsForSolids)
+            {
+                (feet.Fights, feet.Lies, feet.Walks, feet.Hurries, feet.Faces) = (true, false, false, false, null);
+                Offers(true);
+                AtNeck(false);
+                return;
+            }
             var foeAt = Beside.IsFighting && host.PositionOf(Beside.Foe) is { } pos && !host.AtBase(pos) ? Off(pos) : (Vector3?)null;
             var foeKind = foeAt.HasValue ? host.TargetOf(Beside.Foe) : GuardTarget.Spared;
             _bystanders.Clear();
@@ -214,7 +230,6 @@ internal sealed partial class OwnRide
                 _besideClear ??= ClearBeside, _besideReady ??= BlowReady, _besideTry ??= TryBesideBlow,
                 _activeBlow, HasRings, _besideStop ??= StopBlow)))
             {
-                LooksAbout(feet);
                 Offers(true);
                 AtNeck(false);
                 return;
@@ -222,11 +237,29 @@ internal sealed partial class OwnRide
         }
         feet.Bystanders = [];
         (feet.Fights, feet.Walks, feet.Hurries) = (false, false, false);
-        // As near as that she lies down, so that they can get on; and stays down until they have gone some way.
-        feet.Lies = _climbs || far < (feet.Lies ? OwnNumbers.RisesFrom : OwnNumbers.LiesFor);
-        var to = HuntWay.YawOf(owner - feet.Feet);
-        var off = MathF.Abs(HuntWay.Off(feet.Yaw, to));
-        feet.Faces = !feet.Lies && (off > OwnNumbers.LooksAfterFrom || feet.Faces is not null && off > OwnNumbers.StepsFrom) ? to : null;
+        var (wantsDrink, drinkYaw) = CanRestAtHome ? host.LowDrinkOf(_body) : default;
+        if (!CanRestAtHome) _lowDrink.Reset();
+        if (wantsDrink || _lowDrink.IsActive)
+        {
+            // Stand on four feet facing open water for drink_low_in -> drink_low -> drink_low_out.
+            feet.Lies = false;
+            if (_lowDrink.IsActive) feet.Faces = null;
+            else if (drinkYaw is { } wy)
+            {
+                var waterOff = MathF.Abs(HuntWay.Off(feet.Yaw, (float)wy));
+                feet.Faces = waterOff > OwnNumbers.StepsFrom ? (float)wy : null;
+            }
+            else feet.Faces = null;
+        }
+        else
+        {
+            // As near as that she lies down, so that they can get on; and stays down until they have gone some way.
+            feet.Lies = _climbs || far < (feet.Lies ? OwnNumbers.RisesFrom : OwnNumbers.LiesFor)
+                || (Beside.Stays && CanRestAtHome && host.IsStayResting(_body));
+            var to = HuntWay.YawOf(owner - feet.Feet);
+            var off = MathF.Abs(HuntWay.Off(feet.Yaw, to));
+            feet.Faces = !feet.Lies && (off > OwnNumbers.LooksAfterFrom || feet.Faces is not null && off > OwnNumbers.StepsFrom) ? to : null;
+        }
         Offers(true);
         // As she begins to lie down: whoever walked up to her neck meanwhile had only the one at her middle for four seconds. What they press then waits until she lies.
         AtNeck(feet.GoesToLie);
@@ -294,6 +327,16 @@ internal sealed partial class OwnRide
 
     // ----------------------------------------------------------------------------------------------- with her rider on the ground
 
+    /// <summary>/dismount asks for the usual climb down, landing first if needed. Repeating it never cancels the request.</summary>
+    internal bool RequestDismount()
+    {
+        if (Phase == OwnPhase.GetsOff) return true;
+        if (Phase == OwnPhase.Stands && _in >= _climb.Sits && _feet is { Part: OwnPart.Ground } feet) feet.Stays();
+        else if (Phase is not (OwnPhase.Flies or OwnPhase.Lands)) return false;
+        _getsOff = true;
+        return true;
+    }
+
     private void Obeys(double passes)
     {
         var feet = _feet!;
@@ -327,7 +370,7 @@ internal sealed partial class OwnRide
             _getsOff = !_getsOff;
         }
         feet.Lies = _getsOff;
-        feet.Walks = !_getsOff && wish.Forward > 0.3;
+        feet.Walks = !_getsOff && !WaitsForSolids && wish.Forward > 0.3;
         feet.Hurries = wish.Sprint;
         feet.Faces = _getsOff ? null
             : feet.Walks ? (float?)wish.Yaw + MathF.Atan2((float)wish.Side, (float)wish.Forward) * 180 / MathF.PI
@@ -335,7 +378,7 @@ internal sealed partial class OwnRide
             : wish.Forward < -0.3 ? feet.IsWalking ? null : (float)wish.Yaw + 180
             // On the spot, for as long as they hold it.
             : Math.Abs(wish.Side) > 0.3 && Math.Abs(wish.Forward) <= 0.3 ? feet.Yaw + 90 * Math.Sign(wish.Side) : null;
-        if (_getsOff && feet.IsLying)
+        if (_getsOff && feet.IsLying && !WaitsForSolids)
         {
             Go(OwnPhase.GetsOff);
             _leads = host.ClimbsOff(_body, Rider, _seat.Id, at => feet.IsTaken(Off(at)));
@@ -347,7 +390,6 @@ internal sealed partial class OwnRide
             _noWayAgain = _clock + OwnNumbers.NoWayAgain;
             host.Answer(Rider, StableReply.No("own-dragon/no-way"));
         }
-        LooksAbout(feet);
     }
 
     /// <summary>Where they look, for her fire; nobody: nowhere.</summary>
@@ -446,18 +488,26 @@ internal sealed partial class OwnRide
     /// <summary>What stands where she has walked to: the look for a place to land goes only some way round that.</summary>
     private void LooksAbout(OwnFeet feet)
     {
-        if (!ReferenceEquals(feet, _about.Of)) _about = (feet, feet.Feet, null);
-        if (_about.Look is { } look)
-        {
-            if (look.Next() is { } all) (_solids, feet.Solids, _about.Look) = (all, all, null);
-        }
-        else if (DragonPrey.Flat(feet.Feet - _about.From) >= OwnNumbers.WalksAbout * _size)
-        {
-            Vector3 round = new(OwnNumbers.WalksRoundabout, 40, OwnNumbers.WalksRoundabout);
-            (_about.From, _about.Look) = (feet.Feet, ((IOwnLand)this).Around(feet.Feet - round, feet.Feet + round));
-        }
+        if (!ReferenceEquals(feet, _about.Of)) _about = (feet, feet.Feet, null, null);
+        if (_about.Look is null && (_about.Until is not null || DragonPrey.Flat(feet.Feet - _about.From) >= OwnNumbers.WalksAbout * _size))
+            (_about.From, _about.Look) = (feet.Feet, LooksRound(feet.Feet));
+        if (_about.Look is { } look && look.Next() is { } all)
+            (_solids, feet.Solids, _about.Look, _about.Until) = (all, all, null, null);
+        else if (_about.Until is { } until && _clock >= until)
+            _about.Until = null;
     }
-    private (OwnFeet? Of, Vector3 From, IHuntLook? Look) _about;
+
+    /// <summary>Standing without a landing search: obtain local solid objects on the spot before walking or climbing off.</summary>
+    private void NeedSolids(OwnFeet feet) => _about = (feet, feet.Feet, null, _clock + OwnNumbers.KnowsWithin);
+
+    private IHuntLook LooksRound(Vector3 at)
+    {
+        Vector3 round = new(OwnNumbers.WalksRoundabout, 40, OwnNumbers.WalksRoundabout);
+        return ((IOwnLand)this).Around(at - round, at + round);
+    }
+
+    private bool WaitsForSolids => _about.Until is not null;
+    private (OwnFeet? Of, Vector3 From, IHuntLook? Look, double? Until) _about;
     private double _noWay, _noWayAgain;
 
     /// <summary>One step of her head on its way to there.</summary>
@@ -583,6 +633,8 @@ internal sealed partial class OwnRide
     private void Gives(string? why)
     {
         if (_down is { } down && why is not null) host.Say(down.Tells(why));
+        // If this landing was refused or cancelled, a later one must leave them in the saddle.
+        if (_down is { Asked: true }) _getsOff = false;
         (_down, _room, _ways, _flown) = (null, null, [], 0);
     }
 
@@ -718,7 +770,7 @@ internal sealed partial class OwnRide
         var feet = _feet!;
         var keys = _reins.Read(host.Keys(Rider), passes, false, RollKey.None);
         // Whoever presses Sneak on the way down wants down. Where she has begun by herself it is a landing with Sneak from here on, and no look up ends it any more.
-        if (keys.Lands && _down is { Asked: false }) _down = new(true, keys.Wish, Math.Max(0, at.Y - Turns.Y - feet.Place.Y), _way!.Speed, false);
+        if ((keys.Lands || _getsOff) && _down is { Asked: false }) _down = new(true, keys.Wish, Math.Max(0, at.Y - Turns.Y - feet.Place.Y), _way!.Speed, false);
         var key = _reins.IsLate ? null : _down?.TakesBack(keys.Wish);
         if (key is null && _down is { Asked: false })
         {
@@ -733,7 +785,7 @@ internal sealed partial class OwnRide
         {
             host.Say($"she stands at {World(feet.Feet)} with her rider, {_in:0.0} s after that");
             // They sit already: nothing of climbing on.
-            (_down, _climb, _getsOff) = (null, default, false);
+            (_down, _climb) = (null, default);
             Go(OwnPhase.Stands);
         }
         else if (kills && feet.BreaksOff())
@@ -780,12 +832,13 @@ internal sealed partial class OwnRide
     private void ByHerself(double passes, double seconds, Vector3 at, in DragonBody body)
     {
         _tickedAt = _clock - passes;
+        if (_feet!.Part is OwnPart.Ground or OwnPart.Crouches) LooksAbout(_feet);
         switch (Phase)
         {
             case OwnPhase.Arrives: Arrives(at); break;
             case OwnPhase.Waits: Waits(passes); break;
             case OwnPhase.Climbs:
-                _feet!.Lies = true;
+                _feet!.Lies = _climb.Sits > 0;
                 Boards();
                 break;
             case OwnPhase.Stands: Obeys(passes); break;
@@ -811,6 +864,20 @@ internal sealed partial class OwnRide
         var held = alone ? (Beside.BreathHolds ? (double?)Beside.BreathHeld : null) : (_charge.Charges ? (double?)_charge.Held : null);
         var fires = alone ? Beside.BreathBurns : _charge.Fires;
         var shown = _looks.OnFeet(feet.IsStriking ? passes : seconds, feet.Clip, feet.Began, held, fires);
+        var wasLowDrinking = _lowDrink.IsActive;
+        var (wantsDrink, drinkYaw) = Phase == OwnPhase.Waits && CanRestAtHome ? host.LowDrinkOf(_body) : default;
+        var alignedToWater = drinkYaw is not { } wy || MathF.Abs(HuntWay.Off(feet.Yaw, (float)wy)) <= OwnNumbers.StepsFrom;
+        var canDriveLowDrink = Phase == OwnPhase.Waits && CanRestAtHome && feet.Part == OwnPart.Ground && feet.IsStanding && !feet.Lies && !feet.IsWalking && !feet.IsStriking && !_looks.Aims;
+        var (lowClipName, lowBegan) = _lowDrink.Step(passes, canDriveLowDrink, wantsDrink, alignedToWater, drinkYaw, HomeClipsWired);
+        if (lowClipName is not null)
+        {
+            var lowClip = DragonHome.ResolveClip(lowClipName, HomePosture.Drinking, HomeClipsWired);
+            shown = (lowClip, lowBegan && lowClip.Name == lowClipName);
+        }
+        else if (wasLowDrinking)
+        {
+            shown = (shown.Clip, true);
+        }
         Gathers(alone ? Beside.BreathHeld : null);
         // When her fire is out, what she has lit burns on.
         if (alone) BurnsBeside(seconds, at, order.Attitude);
@@ -841,7 +908,7 @@ internal sealed partial class OwnRide
             Sits((Phase == OwnPhase.GetsOff ? RidePose.GetsOff
                 // She gets up before the clip of their climb is over. What comes after it is said by then: it begins as that ends, with nothing in between.
                 : OwnGround.GetsUp(feet.Clip) && (_in < _climb.Ends || _pose is { Pose: RidePose.GetsUp }) ? RidePose.GetsUp
-                : Phase == OwnPhase.Climbs || Phase == OwnPhase.Stands && _in < _climb.Ends ? RidePose.ClimbsOn
+                : Phase == OwnPhase.Climbs && _climb.Ends > 0 || Phase == OwnPhase.Stands && _in < _climb.Ends ? RidePose.ClimbsOn
                 : feet.Seats, false));
         }
         _hint = Hints(null);
@@ -856,8 +923,9 @@ internal sealed partial class OwnRide
         // Fire lit in this very moment goes out from where her head is now, and not from where it was before she went down.
         _poses = (OwnHead.SideMost * _head, OwnHead.Rests);
         (_nearer, _last) = (false, null);
-        if (!_goesOn) (_down, _flownAt) = (null, Math.Max(_flownAt, _clock + OwnNumbers.FlownAgain));
+        if (!_goesOn) (_down, _getsOff, _flownAt) = (null, false, Math.Max(_flownAt, _clock + OwnNumbers.FlownAgain));
         _goesOn = false;
+        _about = default;
         if (Phase is OwnPhase.Arrives or OwnPhase.Waits)
         {
             Circles(order.Attitude);

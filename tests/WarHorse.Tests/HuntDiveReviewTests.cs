@@ -343,6 +343,27 @@ public sealed class HuntDiveReviewTests
         Assert.False(shelter.Any);
     }
 
+    [Fact]
+    public void ShelterStaysActiveWhileDirectLossProtectionStands()
+    {
+        var clock = 0.0;
+        var over = new[] { false };
+        List<string> said = [];
+        var shelter = new HuntShelter(() => clock, static (_, _) => throw new InvalidOperationException("no hits"), said.Add,
+            (_, _) => new Ends(over));
+        shelter.For([FakeHunt.Ada], 1.0);
+        Assert.True(shelter.Any);
+        Assert.False(shelter.Complete);
+        shelter.Step();
+        Assert.True(shelter.Any);
+        Assert.False(shelter.Complete);
+        Assert.False(over[0]);
+        clock = 1.01;
+        shelter.Step();
+        Assert.True(over[0]);
+        Assert.False(shelter.Any);
+    }
+
     private sealed class Refuses : IDisposable
     {
         public void Dispose() => throw new InvalidOperationException("could not unsubscribe");

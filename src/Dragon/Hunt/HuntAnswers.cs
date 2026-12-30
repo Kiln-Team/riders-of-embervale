@@ -771,7 +771,6 @@ internal sealed partial class HuntMind
         var stroke = HuntStroke.Of(blow);
         var how = throws ?? HuntStroke.ThrowAt(blow, off);
         var way = Vector3.Transform(HuntStroke.Thrown(blow, off), HuntWay.Level(yaw));
-        (how, way) = Flies(hunter.Now.At, how, way);
         Lands(new(hunter.Now.Entity, blow, stroke.Takes * HuntStroke.Part(blow, off) * part) { Throws = how, Way = way, Blocks = stroke.Blocks, Burns = HuntStroke.IsFire(blow), From = _way!.Feet });
     }
 
@@ -817,7 +816,6 @@ internal sealed partial class HuntMind
             _light[hit.Who] = _clock;
         }
         if (!hit.Lingers) before.Add((_clock, strength, lands.Share));
-        if (Knocks(lands)) return;
         if (gunner)
         {
             // The live damage handler also detaches before a shove. Suppress the reaction itself.
@@ -825,13 +823,17 @@ internal sealed partial class HuntMind
                 LeavesThrower(hit.Who, $"thrown off it by {hit.Blow}");
             else lands = lands with { Throws = HuntThrow.None };
         }
+        var intended = lands.Way;
+        if (lands.Throws is HuntThrow.Near or HuntThrow.Far && (meets ?? _mounts.GetValueOrDefault(hit.Who)) is { } target && Flies(target.Now.At, lands.Throws, intended, target.Now.Yaw) is var (throws, goes))
+            lands = lands with { Throws = throws, Way = goes };
+        if (Knocks(lands)) return;
         // For the log of the last act: one that struck together with a blow of hers that took more is no hit of its own.
         if (hit is { Blow: HuntBlow.Meteors, Lingers: false }) _rain.Hits++;
         if (meets is not null) lands = lands with { Throws = Drops(meets.Now, lands.Throws) };
         if (_stands.GetValueOrDefault(hit.Who, double.MinValue) + HuntThrows.Free > _clock && lands.Throws > HuntThrow.Shoves) lands = lands with { Throws = HuntThrow.Shoves };
         var guarded = HuntHarm.Behind(lands.Throws);
         // It lies nearer than the place that was looked at for the throw, and there may be something else.
-        lands = lands with { Guarded = guarded == HuntThrow.Near && _hunters.TryGetValue(hit.Who, out var who) && Flies(who.Now.At, guarded, lands.Way) is var (less, aside) ? (less == HuntThrow.Down ? HuntThrow.Shoves : less, aside) : (guarded, lands.Way) };
+        lands = lands with { Guarded = guarded == HuntThrow.Near && meets is not null && Flies(meets.Now.At, guarded, intended, meets.Now.Yaw) is var (less, aside) ? (less == HuntThrow.Down ? HuntThrow.Shoves : less, aside) : (guarded, lands.Way) };
         var (whom, up) = (hit.Who, HuntThrows.Up(lands.Throws));
         if (up > 0) _stands[whom] = _clock + up;
         if (up > 0 && meets is not null) meets.WasNear = DragonPrey.Flat(Local(meets.Now.At)) < HuntStroke.FanFrom + 2;
@@ -844,7 +846,7 @@ internal sealed partial class HuntMind
             if (HuntThrows.Up(became) is > 0 and var lies) _stands[whom] = _clock + lies;
             else _stands.Remove(whom);
             SparesToo(mount, whom);
-        });
+        }, (at, how, looks) => Flies(at, how, intended, looks));
         if (!hit.Lingers && _hunters.TryGetValue(hit.Who, out var got)) Means(got);
         if (!hit.Lingers) HasHit(hit.Who);
         // What only burns on is no blow.
@@ -852,21 +854,56 @@ internal sealed partial class HuntMind
     }
 
     /// <summary>Where a throw takes them: never into deadly Shroud, off a cliff or through something that stands there. Then less far, a little aside, or they go down where they are.</summary>
-    internal (HuntThrow How, Vector3 Way) Flies(Vector3 at, HuntThrow how, Vector3 way)
+    internal (HuntThrow How, Vector3 Way) Flies(Vector3 at, HuntThrow how, Vector3 way, float? looks = null)
     {
         if (how is not (HuntThrow.Near or HuntThrow.Far) || _floor is not { } floor) return (how, way);
         // Nobody knows what is there.
-        if (!floor.Known) return (HuntThrow.Down, way);
+        if (!floor.Known || looks is { } known && !float.IsFinite(known)) return (HuntThrow.Down, way);
+        var wanted = HuntWay.YawOf(way);
+        if (looks is { } facing)
+        {
+            // Only the eight ways round from how their body stands can actually be played: check those, closest first, no farther aside than 70 degrees.
+            var step = 360f / HuntThrows.Ways;
+            Span<(float Yaw, float Off)> ways = stackalloc (float, float)[HuntThrows.Ways];
+            var count = 0;
+            for (var i = 0; i < HuntThrows.Ways; i++)
+            {
+                var yaw = facing + i * step;
+                var off = HuntWay.Off(wanted, yaw);
+                if (MathF.Abs(off) <= 70.01f) ways[count++] = (yaw, off);
+            }
+            ways[..count].Sort(static (a, b) =>
+            {
+                var by = MathF.Abs(a.Off).CompareTo(MathF.Abs(b.Off));
+                return by != 0 ? by : b.Off.CompareTo(a.Off);
+            });
+            foreach (var strong in how == HuntThrow.Far ? (HuntThrow[])[HuntThrow.Far, HuntThrow.Near] : [HuntThrow.Near])
+                for (var i = 0; i < count; i++)
+                {
+                    var goes = Vector3.Transform(Vector3.UnitZ, HuntWay.Level(ways[i].Yaw));
+                    if (CanFly(goes, strong)) return (strong, goes);
+                }
+            return (HuntThrow.Down, way);
+        }
         foreach (var strong in how == HuntThrow.Far ? (HuntThrow[])[HuntThrow.Far, HuntThrow.Near] : [HuntThrow.Near])
             foreach (var turn in (int[])[0, 35, -35, 70, -70])
             {
                 var goes = Vector3.Transform(way, HuntWay.Level(turn));
-                var (far, high) = strong == HuntThrow.Far ? (HuntThrows.Far, HuntThrows.FarUp) : (HuntThrows.Near, HuntThrows.NearUp);
-                var to = at + goes * far;
-                // A little farther than they should come, too: they slide on, and there may be an edge.
-                if (Bears(to, high) is { } ground && Bears(to + 2.5f * goes, high) is not null && _host.Clear(at + 1.5f * Vector3.UnitY, to with { Y = ground + 1.5f }) != false) return (strong, goes);
+                if (CanFly(goes, strong)) return (strong, goes);
             }
         return (HuntThrow.Down, way);
+
+        bool CanFly(Vector3 goes, HuntThrow strong)
+        {
+            var (far, high) = strong == HuntThrow.Far ? (HuntThrows.Far, HuntThrows.FarUp) : (HuntThrows.Near, HuntThrows.NearUp);
+            var to = at + goes * far;
+            // A little farther than they should come, too: they slide on, and there may be an edge.
+            if (Bears(to, high) is not { } ground || Bears(to + 2.5f * goes, high) is null) return false;
+            if (!floor.IsDeadly(at))
+                for (var on = HuntFloor.Every; on < far; on += HuntFloor.Every)
+                    if (floor.IsDeadly(at + goes * on)) return false;
+            return _host.Clear(at + 1.5f * Vector3.UnitY, to with { Y = ground + 1.5f }) != false;
+        }
 
         float? Bears(Vector3 to, float high) => floor.Lives(to) is { } ground && ground - at.Y is var up && up < HuntNumbers.ThrownUp && high - up <= HuntThrows.FallsFree ? ground : null;
     }

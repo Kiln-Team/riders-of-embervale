@@ -33,6 +33,8 @@ internal interface IReachHost
     (Probe Found, WorldPosition At) Ground(WorldPosition from, double down);
     /// <summary>The other thing the game has for them at this moment, a chest or a plant; none: there is none.</summary>
     EntityId OtherThing(EntityId player);
+    /// <summary>Whether <paramref name="other"/> always gives way to <paramref name="animal"/> (e.g. a mount's bed or stall yields to the mount standing on it).</summary>
+    bool YieldsTo(EntityId other, EntityId animal) => false;
     /// <summary>What they have from now on. Null: the game's own choice stands.</summary>
     void Gives(EntityId player, Reached? what);
     void Failed(Exception error);
@@ -127,10 +129,20 @@ internal sealed class PromptReach(IReachHost host)
     private Reached For(EntityId who, One one, WorldPosition at, Vector3 looks, List<(EntityId Body, LitPrompt Prompt, EntityTransform? Is)> animals)
     {
         List<(double Far, EntityId Body, LitPrompt Prompt, EntityTransform Is)> near = [];
+        EntityId hide = default;
+        var hideFar = double.MaxValue;
         foreach (var (body, prompt, there) in animals)
         {
             var animal = there!.Value;
-            if (!Nearby(animal.Position, at) || !prompt.Reader.IsNone && prompt.Reader != who) continue;
+            if (!Nearby(animal.Position, at)) continue;
+            if (!prompt.Reader.IsNone && prompt.Reader != who)
+            {
+                // A non-mount prop (e.g. a dragon's neck prompt) is not recognized by DrawnLooks on the client,
+                // so send its id in Over when stripping it for non-owners.
+                if (prompt.Mount is null && Flat.Of(at).To(Flat.Of(animal.Position)) is var dist && dist <= Math.Max(prompt.Within, 2.5) && dist < hideFar)
+                    (hide, hideFar) = (body, dist);
+                continue;
+            }
             double far;
             if (prompt.Mount is { } mount)
             {
@@ -148,7 +160,7 @@ internal sealed class PromptReach(IReachHost host)
             if (offer == 0) continue;
             return new(body, offer, Hand.PartOf(prompt.Key), Before(who, one, body, prompt.Mount, animal, at, looks));
         }
-        return default;
+        return hide.IsNone ? default : new(EntityId.None, 0, PromptPart.Saddle, hide);
     }
 
     /// <summary>Nothing is between them, as far as the last look says.</summary>
@@ -181,10 +193,12 @@ internal sealed class PromptReach(IReachHost host)
         return flank != Probe.No ? flank : host.Clear(eyes, SaddleRoom.InWorld(animal, new Vector3(0, back + 0.2f, mount.Times.Seat.Position.Z) * size));
     }
 
-    /// <summary>A chest or a plant that lies there has its prompt as it always had, unless they plainly look at the animal.</summary>
+    /// <summary>A chest or a plant that lies there has its prompt as it always had, unless they plainly look at the animal or the prop yields to the animal.</summary>
     private EntityId Before(EntityId who, One one, EntityId body, Mount? mount, EntityTransform animal, WorldPosition at, Vector3 looks)
     {
-        if (host.OtherThing(who) is not { IsNone: false } other || new Vector2(looks.X, looks.Z).LengthSquared() < 0.01f || host.TransformOf(other) is not { } thing) return default;
+        if (host.OtherThing(who) is not { IsNone: false } other) return default;
+        if (host.YieldsTo(other, body)) return other;
+        if (new Vector2(looks.X, looks.Z).LengthSquared() < 0.01f || host.TransformOf(other) is not { } thing) return default;
         var view = Math.Atan2(looks.X, looks.Z) * 180 / Math.PI;
         var clearly = one.Has is { Before: true } has && has.Body == body && has.Over == other ? Clearly / 2 : Clearly;
         return Off(view, at, thing.Position) - ToAnimal() >= clearly ? other : default;

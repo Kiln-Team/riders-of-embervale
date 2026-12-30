@@ -1,5 +1,46 @@
 # Changelog
 
+## 1.0.0-beta.7
+
+Requires Kiln 0.2.0-dev.33.44 or newer, on the server and in the game of every player.
+
+### Riding: weight, hills and rough ground
+
+- **Every mount has weight:** the back rises and falls with the stride, a start pushes off and a stop sits back. At a canter or gallop, horses, foxes and snow leopards go light over a crest and come down softly. A fox springs away; a crocodile, scorpion or turtle takes its time to get going and rolls on longer when you let go. Top speeds, turning and how hard you can brake are as before.
+- **The view rides along:** it opens a little with your speed, moves with the stride and dips when you land. Choose Full, Soft or Off under **Ride feel** in your personal settings.
+- **Feet find the ground:** legs reach for the ground in front of them, bend over rises and stretch into hollows instead of sliding through short hills, stones and dunes. The fox has a new walk, trot, canter and gallop.
+- **Hills slow you down and speed you up:** riding uphill slows your mount down and costs more breath at a gallop; riding downhill builds extra speed that carries onto the flat, while very steep drops make your mount brace itself.
+- **Help on rough paths:** mounts hop small ledges on their own when there is room to land, ease gently past small obstacles at their shoulder, and slow down before walls and cliffs, both while you ride and while they follow you. You can turn this off with **Auto pathing** under **Riding** in the server settings.
+- **Snow and mud:** deep snow and mud slow a ridden mount down gently instead of cutting its speed in half. A snow leopard doesn't mind snow, and a crocodile and a turtle don't mind mud. Servers can change how much with **Slowed by snow and mud** under **Riding**.
+
+### Stables and care
+
+- **Six buildable pieces at the Workbench:** Straw Bed, Wide Straw Bed, Stall (with its own roof), Dragon Roost, Feed Trough (16-slot chest), and Water Trough. The recipes appear once you have your first mount or dragon. Place them inside any Flame Altar base. The Stall fits a horse, pegasus, fox or snow leopard; a crocodile, turtle or scorpion needs the Wide Straw Bed, a dragon the Dragon Roost.
+- **Give each mount a place:** interact with a bed, stall or roost, or open `F10` → **Places** to pick a place and click a mount portrait. While players are nearby, stabled mounts really stand at their place, walk to troughs to eat and drink, graze, nap, and sleep at night. A snow leopard turns round and kneads its bed first. By default they stand bare at home so lying poses never clip heavy armor, while their saved armor returns as soon as you call them.
+- **Get on right at home:** walk up to your mount in its stall, bed or roost and get on. It puts its armor on and you ride off.
+- **Wandering (your choice per mount):** switch a mount from **Stays in its place** to **Out and about** in `F10`, and by day it walks around near home, greets the others, plays, scratches and rests. Servers set how far.
+- **Three care needs (Food, Water, Rest):** needs slowly fall while you are in the game and your mount is out with you. Above 50% nothing changes; above 80% on all active needs grants a +5% stat bonus; below 50% stats drop smoothly down to 30% less at 0%. Feed by hand anywhere (`Sneak + Interact`, out or at home, or `/horse feed`), let mounts drink in or beside water, or let them rest on **Stay** or at home. Sent home without a place, mounts come back with at least 40% on every need.
+- **Mounts go home by themselves:** a mount left more than 150 meters behind for a minute returns home on its own without losing needs on the way.
+- **Optional runaway mounts (off by default):** servers that turn it on let neglected mounts kept at 0% too long gallop or fly off once unmounted and calm, returning their armor and waiting to be found and fed back. Use `F10` or `/horse mark` to mark their search area on your map.
+- **Stable window and riding HUD:** `F10` shows Food, Water and Rest bars and each mount's place, plus the new **Places** visual picker. While riding, small icons appear beside your mount's bars only below 50% and pulse below 20% (can be hidden in your personal settings).
+- **Fully configurable:** every need, timer, reach, bonus, auto-return distance, home body cap, armor-at-home behavior and runaway option lives in the new **Care** settings group. With care and life at home turned off, the mod plays as before.
+
+### Repairs
+
+- A rider who aims a staff holds it in one hand with its head toward the target. The arm looked broken before.
+- Only sprinting costs stamina on the ground. Very fast horses used to pay for a canter too.
+- On a snow leopard or a fox, the rider no longer sinks into its back at a run.
+- Crocodiles, scorpions and turtles lean more with a slope across, so their lower feet reach the ground.
+- Getting off waits for ground that is still loading, so you no longer drop out of the saddle in the air.
+- Friends who follow a snow leopard's trail with you see its tracks all the way to the end.
+- "Tame without quick keys" also works when you open the chat while you get on.
+- A turtle can stop and draw into its shell after walking backward, and a sword reaches enemies in front of a crocodile's nose.
+- Running out of Shroud time during the scene that finishes a wild dragon no longer kills you.
+- Calling a mount that has no room to come no longer sends your waiting dragon away, and with automatic return off a dragon waits where you left it.
+- `/dismount` in the air lands your dragon first, then you climb down. "Flight feel" also counts on your first dragon flight.
+- The music of the dragon fight plays again after you host a second world without closing the game.
+- Many smaller repairs to taming, armor, mounted fighting, the dragon and the stable's messages.
+
 ## 1.0.0-beta.6
 
 - New personal option "Tame without quick keys" in Kiln's menu (`Insert`), on the Settings page under Riders of Embervale; off by default. The

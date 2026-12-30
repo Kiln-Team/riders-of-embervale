@@ -155,9 +155,9 @@ internal sealed class LiveTraps : ITrapDeskHost, ITrapsHost
     public void Answer(EntityId player, StableReply line) => _world.Tell(player, line);
     public double Draw() => Random.Shared.NextDouble();
 
-    public ITrapBody Raise(HuntTrap trap, EntityId near, Action<EntityId> cut, Action<EntityId> takes) =>
+    public ITrapBody Raise(HuntTrap trap, EntityId near, Action<EntityId> cut, Action<EntityId> takes, bool fallen) =>
         // Out of the step of the game in which it was hit, or taken.
-        new Body(this, trap, near, _land.NewTrap(trap, near, who => _soon.Enqueue(() => cut(who))), who => _soon.Enqueue(() => takes(who)));
+        new Body(this, trap, near, _land.NewTrap(trap, near, who => _soon.Enqueue(() => cut(who)), fallen), who => _soon.Enqueue(() => takes(who)), fallen);
 
     public StableReply? Hunts(HuntTrap trap, ITrapBody body, EntityId by, Action<TrapEnd> ended) => _hunts.At(trap, _land.SceneAt(((Body)body).Pieces, trap, by), by, ended);
 
@@ -181,10 +181,10 @@ internal sealed class LiveTraps : ITrapDeskHost, ITrapsHost
         if (_said.Add(about)) _log.Warn(line);
     }
 
-    private sealed class Body(LiveTraps all, HuntTrap trap, EntityId near, TrapInTheWorld pieces, Action<EntityId> takes) : ITrapBody
+    private sealed class Body(LiveTraps all, HuntTrap trap, EntityId near, TrapInTheWorld pieces, Action<EntityId> takes, bool fell = false) : ITrapBody
     {
         private static readonly OfferOptions s_offer = new() { RangeMeters = TrapNumbers.TakenWithin };
-        private bool _fell;
+        private bool _fell = fell;
         internal TrapInTheWorld Pieces => pieces;
 
         public bool? Builds() => pieces.Builds();

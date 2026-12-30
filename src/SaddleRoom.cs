@@ -84,7 +84,8 @@ internal static class SaddleRoom
     /// <param name="horse">Where it stands.</param>
     /// <param name="stands">What is known already of what stands where: the world answers one such question in a step, so the search goes on over
     /// a few of them. For one place of the horse.</param>
-    /// <param name="late">There is no more time to ask: what isn't known is free.</param>
+    /// <param name="late">There is no more time to ask: what isn't known is free. Until then a piece of the world that Kiln still loads is waited for: taken for a place
+    /// without ground it had riders drop out of the saddle on open land, wherever nobody had asked for the ground before.</param>
     /// <param name="way">The way.</param>
     /// <param name="near">The side to look at first.</param>
     /// <param name="falls">A wild horse throws them off: they fall, on that side or else on the other. Without the room for it they get off as anybody does.</param>
@@ -99,7 +100,8 @@ internal static class SaddleRoom
         foreach (var (side, falling) in sides.Where(s => falls && s is not null).Select(s => (s, true)).Concat(sides.Select(s => (s, false))))
         {
             bool tar;
-            var room = side is not { } beside ? Behind(host, mount, horse, sits, out var down, out tar) : falling ? Falls(host, mount, horse, beside, out down, out tar) : Beside(host, mount, horse, beside, sits, out down, out tar);
+            var room = side is not { } beside ? Behind(host, mount, horse, sits, out var down, out tar, !late) : falling ? Falls(host, mount, horse, beside, out down, out tar, !late)
+                : Beside(host, mount, horse, beside, sits, out down, out tar, !late);
             if (room == Probe.Later) return Probe.Later;
             if (room == Probe.No) continue;
             if (tar)
@@ -215,20 +217,20 @@ internal static class SaddleRoom
     /// <summary>A saddled rider's hips over the horse's feet.</summary>
     internal static float Hips(Mount mount) => (float)(mount.Times.Seat.Position.Y + 0.74);
 
-    private static Probe Beside(ISaddleHost host, Mount mount, EntityTransform horse, MountSide side, Vector3 sits, out IWayDown? way, out bool tar)
+    private static Probe Beside(ISaddleHost host, Mount mount, EntityTransform horse, MountSide side, Vector3 sits, out IWayDown? way, out bool tar, bool waits = false)
     {
         (way, tar) = (null, false);
         var (land, after, hips) = (mount.Times.Land(side), mount.Times.StandsAfter(side), Hips(mount));
         if (ClearOf(mount, horse, after, Vector2.Normalize(after - land)) is not { } stands || !host.CanShow(mount.Rider.Full(MountTimes.DownClip(side)))) return Probe.No;
-        var (first, landY, landsIn) = GroundAt(host, horse, land);
+        var (first, landY, landsIn) = GroundAt(host, horse, land, waits);
         if (first != Probe.Yes) return first;
-        var (second, standY, standsIn) = GroundAt(host, horse, stands);
+        var (second, standY, standsIn) = GroundAt(host, horse, stands, waits);
         if (second != Probe.Yes) return second;
         tar = landsIn || standsIn;
         if (Math.Abs(standY - landY) > 0.4f) return Probe.No;
         // From the saddle out over the horse's side, down it, and back from it, with room for their back.
         var wall = stands + Vector2.Normalize(stands - land) * HalfAPerson;
-        var free = Free(host, InWorld(horse, new(0, hips, land.Y)), InWorld(horse, new(land.X, hips - 0.3f, land.Y)),
+        var free = Free(host, waits, InWorld(horse, new(0, hips, land.Y)), InWorld(horse, new(land.X, hips - 0.3f, land.Y)),
             Over(horse, new(land.X, landY, land.Y), Chest), Over(horse, new(wall.X, standY, wall.Y), Chest));
         if (free == Probe.Yes) way = new DownWay(mount, side, landY, standY, stands, Slope.Of(horse.Rotation), sits);
         return free;
@@ -237,41 +239,41 @@ internal static class SaddleRoom
     /// <summary>Metres out from where somebody who fell will stand, that they need to lie there.</summary>
     private const float Lying = 0.8f;
 
-    private static Probe Falls(ISaddleHost host, Mount mount, EntityTransform horse, MountSide side, out IWayDown? way, out bool tar)
+    private static Probe Falls(ISaddleHost host, Mount mount, EntityTransform horse, MountSide side, out IWayDown? way, out bool tar, bool waits = false)
     {
         (way, tar) = (null, false);
         var (away, hips) = (new Vector2(Sides.Out(side), 0), Hips(mount));
         if (!mount.Times.HasFall || !host.CanShow(mount.Rider.Full(MountTimes.FallClip(side))) || ClearOf(mount, horse, mount.Times.FallsTo(side), away) is not { } stands) return Probe.No;
-        (var found, var y, tar) = GroundAt(host, horse, stands);
+        (var found, var y, tar) = GroundAt(host, horse, stands, waits);
         if (found != Probe.Yes) return found;
         // They go over its side higher than they sat, and lie with the head away from it.
-        var (lies, headY, _) = GroundAt(host, horse, stands + away * Lying);
+        var (lies, headY, _) = GroundAt(host, horse, stands + away * Lying, waits);
         if (lies != Probe.Yes) return lies;
         if (Math.Abs(headY - y) > 0.35f) return Probe.No;
-        var free = Free(host, InWorld(horse, new(0, hips + 0.5f, stands.Y)), InWorld(horse, new(stands.X, hips, stands.Y)), Over(horse, new(stands.X, y, stands.Y), 0.5f),
+        var free = Free(host, waits, InWorld(horse, new(0, hips + 0.5f, stands.Y)), InWorld(horse, new(stands.X, hips, stands.Y)), Over(horse, new(stands.X, y, stands.Y), 0.5f),
             Over(horse, new(stands.X + away.X * Lying, headY, stands.Y), 0.5f));
         if (free == Probe.Yes) way = new FallWay(mount, side, y, stands, Slope.Of(horse.Rotation));
         return free;
     }
 
-    private static Probe Behind(ISaddleHost host, Mount mount, EntityTransform horse, Vector3 sits, out IWayDown? way, out bool tar)
+    private static Probe Behind(ISaddleHost host, Mount mount, EntityTransform horse, Vector3 sits, out IWayDown? way, out bool tar, bool waits = false)
     {
         (way, tar) = (null, false);
         if (!mount.Times.HasBehind || ClearOf(mount, horse, new(0, (float)mount.Times.BehindZ), new(0, -1)) is not { } stands || !host.CanShow(mount.Rider.Full(MountTimes.BehindClip))) return Probe.No;
-        (var found, var y, tar) = GroundAt(host, horse, stands);
+        (var found, var y, tar) = GroundAt(host, horse, stands, waits);
         if (found != Probe.Yes) return found;
         // They go over the cantle, higher than they sat.
         var hips = Hips(mount);
-        var free = Free(host, InWorld(horse, new(0, hips + 0.8f, 0)), InWorld(horse, new(0, hips + 0.6f, -0.8f)),
+        var free = Free(host, waits, InWorld(horse, new(0, hips + 0.8f, 0)), InWorld(horse, new(0, hips + 0.6f, -0.8f)),
             Over(horse, new(0, y, stands.Y), Chest), Over(horse, new(0, y, stands.Y - HalfAPerson), Chest));
         if (free == Probe.Yes) way = new BehindWay(mount, y, stands.Y, Slope.Of(horse.Rotation), sits);
         return free;
     }
 
-    private static Probe Free(ISaddleHost host, params ReadOnlySpan<WorldPosition> line)
+    private static Probe Free(ISaddleHost host, bool waits, params ReadOnlySpan<WorldPosition> line)
     {
         for (var i = 1; i < line.Length; i++)
-            if (host.Clear(line[i - 1], line[i]) is var free && free != Probe.Yes) return free;
+            if ((waits ? host.AwaitsClear(line[i - 1], line[i]) : host.Clear(line[i - 1], line[i])) is var free && free != Probe.Yes) return free;
         return Probe.Yes;
     }
 
@@ -293,10 +295,11 @@ internal static class SaddleRoom
     }
 
     /// <summary>How high the ground is at a place on the horse, over the horse's own feet, and whether it is tar.</summary>
-    private static (Probe Found, float Y, bool Tar) GroundAt(ISaddleHost host, EntityTransform horse, Vector2 at)
+    private static (Probe Found, float Y, bool Tar) GroundAt(ISaddleHost host, EntityTransform horse, Vector2 at, bool waits = false)
     {
         const float above = 1.3f;
-        var (found, ground) = host.Ground(Over(horse, new(at.X, 0, at.Y), above), above + DeepestStep);
+        var from = Over(horse, new(at.X, 0, at.Y), above);
+        var (found, ground) = waits ? host.Awaits(from, above + DeepestStep) : host.Ground(from, above + DeepestStep);
         if (found != Probe.Yes) return (found, 0, false);
         var y = OnHorse(horse, ground).Y;
         // Asked at once: what the look has just met is known without another one.

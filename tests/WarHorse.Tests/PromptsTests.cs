@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: MIT
 using System.Numerics;
 using Kiln;
+using Kiln.TestKit;
 using Xunit;
 
 namespace WarHorse.Tests;
@@ -21,6 +22,7 @@ public sealed class PromptsTests : IPromptHost
     private readonly List<string> _warned = [];
     private readonly HashSet<EntityId> _gone = [];
     private string? _refuses;
+    private bool _refusesAll;
     private int _asked;
     private readonly Prompts _prompts;
 
@@ -35,7 +37,7 @@ public sealed class PromptsTests : IPromptHost
     bool IPromptHost.TryAdd(EntityId horse, string? text, Action<OfferAccepted> accept, OfferOptions options, out string? reason)
     {
         _asked++;
-        reason = _leaves.ContainsKey(horse) ? "an earlier offer is still being taken off it: try again in a moment" : text is null ? null : _refuses;
+        reason = _leaves.ContainsKey(horse) ? "an earlier offer is still being taken off it: try again in a moment" : _refusesAll || text is not null ? _refuses : null;
         if (reason is null) (_on[horse], _put[horse]) = (text, (accept, options));
         return reason is null;
     }
@@ -277,5 +279,101 @@ public sealed class PromptsTests : IPromptHost
         Add(Horse, "Get on");
         _put[Horse].Accept(new OfferAccepted(Player, Horse));
         Assert.Equal((1, 0), (_pressed, _told.Count));
+    }
+
+    [Fact]
+    public void AWildAnimalFallsBackToTheGamesOwnWordWhenCustomTextIsRefused()
+    {
+        using var kiln = new KilnHarness();
+        var mod = Stand.Start(kiln);
+        var log = mod.Context.Log;
+        var world = new LiveWorld(null!, log);
+        var saddle = new LiveSaddle(null!, world, log) { PromptHost = this };
+        world.Herd = new Herd(world, saddle, saddle, world, world, world, world, log);
+        var wild = new LiveWild(world, saddle, log);
+        var body = kiln.Entities.Create(new WorldPosition(100, 20, 100));
+        kiln.Step();
+
+        var accepted = EntityId.None;
+        _refuses = "too many texts";
+        kiln.As(mod, () =>
+        {
+            wild.Track(body, Mounts.Default);
+            wild.Offer(body, "prompt/feed", Player, Prompts.Reach, false, who => accepted = who);
+        });
+
+        Assert.True(_on.TryGetValue(body, out var word));
+        Assert.Null(word);
+        Assert.Equal("prompt/feed", saddle.Prompts.Lit[body].Key);
+        Assert.Equal(Player, saddle.Prompts.Lit[body].Reader);
+        _put[body].Accept(new OfferAccepted(Player, body));
+        Assert.Equal(Player, accepted);
+        Assert.DoesNotContain("No prompt on the wild horse", kiln.DumpLogs());
+
+        // When even the game's own word is refused, nothing is lit and the warning is logged once.
+        var other = kiln.Entities.Create(new WorldPosition(105, 20, 100));
+        kiln.Step();
+        _refusesAll = true;
+        kiln.As(mod, () =>
+        {
+            wild.Track(other, Mounts.Default);
+            wild.Offer(other, "prompt/feed", Player, Prompts.Reach, false, static _ => { });
+            wild.Offer(other, "prompt/get-on", Player, Prompts.Reach, false, static _ => { });
+        });
+        Assert.False(_on.ContainsKey(other));
+        Assert.False(saddle.Prompts.Lit.ContainsKey(other));
+        var warn = $"No prompt on the wild horse {other}: too many texts";
+        var logs = kiln.DumpLogs();
+        var first = logs.IndexOf(warn, StringComparison.Ordinal);
+        Assert.True(first >= 0);
+        Assert.Equal(-1, logs.IndexOf(warn, first + warn.Length, StringComparison.Ordinal));
+    }
+
+    [Fact]
+    public void ARunawayFallsBackToTheGamesOwnWordWhenCustomTextIsRefused()
+    {
+        using var kiln = new KilnHarness();
+        var mod = Stand.Start(kiln);
+        var log = mod.Context.Log;
+        var world = new LiveWorld(null!, log);
+        var saddle = new LiveSaddle(null!, world, log) { PromptHost = this };
+        var runaways = new LiveRunaways(world, saddle, null!, null!, null!, null!, log);
+        var runawayBody = kiln.Entities.Create(new WorldPosition(100, 20, 100));
+        kiln.Step();
+
+        var fed = EntityId.None;
+        var mount = new TrackedMount(Guid.NewGuid(), CharacterKey.None, false, Mounts.Default, Liveries.Default, null, new CareRecord(), null, runawayBody, false, false, false, false, false, null, false, false);
+
+        _refuses = "too many texts";
+        var offered = false;
+        string? reason = null;
+        kiln.As(mod, () => offered = runaways.OfferWinBack(runawayBody, mount, feeder => fed = feeder, out reason));
+
+        Assert.True(offered, reason);
+        Assert.True(_on.TryGetValue(runawayBody, out var runawayWord));
+        Assert.Null(runawayWord);
+        Assert.Equal("prompt/feed", saddle.Prompts.Lit[runawayBody].Key);
+        _put[runawayBody].Accept(new OfferAccepted(Player, runawayBody));
+        Assert.Equal(Player, fed);
+    }
+
+    [Fact]
+    public void APlaceFallsBackToTheGamesOwnWordWhenCustomTextIsRefused()
+    {
+        using var kiln = new KilnHarness();
+        var mod = Stand.Start(kiln);
+        var log = mod.Context.Log;
+        var world = new LiveWorld(null!, log);
+        var saddle = new LiveSaddle(null!, world, log) { PromptHost = this };
+        var places = new LivePlaces(world, saddle.Prompts, log);
+        var bedEntity = kiln.Entities.Create(new WorldPosition(104, 20, 100));
+        kiln.Step();
+
+        var place = new PlaceEntry(new PlaceRecord(), StableBlocks.Of(StablePieceKind.StrawBed)) { LiveEntity = bedEntity };
+        _refuses = "too many texts";
+        kiln.As(mod, () => places.UpdatePlacePrompt(place));
+
+        Assert.True(_on.TryGetValue(bedEntity, out var bedWord));
+        Assert.Null(bedWord);
     }
 }

@@ -180,8 +180,7 @@ internal sealed partial class HuntMind
         foreach (var hunter in Reached)
         {
             if (!IsAtHer(hunter, RageCourse.Blast) || Through(hunter)) continue;
-            var (how, goes) = Flies(hunter.Now.At, HuntThrow.Near, From(_sprang, hunter.Now.At - _sprang));
-            Lands(new(hunter.Now.Entity, HuntBlow.Gust, RageCourse.BlastTakes) { Burns = true, Throws = how, Way = goes, Blocks = true, From = _sprang });
+            Lands(new(hunter.Now.Entity, HuntBlow.Gust, RageCourse.BlastTakes) { Burns = true, Throws = HuntThrow.Near, Way = From(_sprang, hunter.Now.At - _sprang), Blocks = true, From = _sprang });
         }
     }
 

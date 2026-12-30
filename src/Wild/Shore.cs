@@ -25,11 +25,12 @@ internal readonly record struct Wetness(Probe Found, WorldPosition At, double De
     }
 }
 
-/// <summary>Several looks side by side: the ground comes in pieces, so everything that is open is asked in every step (<see cref="ISpotHost.Top"/>).</summary>
+/// <summary>Several looks side by side: the ground comes in pieces, so everything that is open is asked in turn across steps (<see cref="ISpotHost.Top"/>).</summary>
 internal sealed class Looks(Flat[] at, double height, bool far, WildLife life)
 {
     private readonly Wetness[] _seen = [.. Enumerable.Repeat(default(Wetness) with { Found = Probe.Later }, at.Length)];
-    private int _silent;
+    private int _next, _silent;
+    private bool _heard;
 
     internal IReadOnlyList<Wetness> Seen => _seen;
     /// <summary>The ground there doesn't come at all.</summary>
@@ -39,17 +40,18 @@ internal sealed class Looks(Flat[] at, double height, bool far, WildLife life)
     /// <param name="left">How many questions to the ground there is time for.</param>
     internal bool Step(ISpotHost host, ref int left)
     {
-        var (open, heard) = (false, false);
-        for (var i = 0; i < _seen.Length; i++)
+        for (; _next < _seen.Length; _next++)
         {
-            if (_seen[i].Found != Probe.Later) continue;
+            if (_seen[_next].Found != Probe.Later) continue;
             if (left <= 0) return false;
             left--;
-            _seen[i] = Wetness.Of(host, at[i], height, far, life);
-            if (_seen[i].Found == Probe.Later) open = true;
-            else heard = true;
+            _seen[_next] = Wetness.Of(host, at[_next], height, far, life);
+            if (_seen[_next].Found != Probe.Later) _heard = true;
         }
-        if (open) _silent = heard ? 0 : _silent + 1;
+        _next = 0;
+        var open = Array.Exists(_seen, static one => one.Found == Probe.Later);
+        if (open) _silent = _heard ? 0 : _silent + 1;
+        _heard = false;
         return !open;
     }
 

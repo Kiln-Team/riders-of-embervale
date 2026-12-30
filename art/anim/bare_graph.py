@@ -5,7 +5,7 @@ assets/graphs.
 
 The sounds of leather and plates stand in the clips' own events, and an event sounds on every body. So a wild horse would jingle like one in armour. A graph can't leave a sound out, but
 it can name other clips. This graph is "warhorse-moves" to the last state and number, only that each clip with a tack sound (cues "tack-...", art/sound/cues.py) has a second id in it, and
-under that id the same events without them. The movement isn't there twice: assets.json names the clip's one file under both ids. Hooves, breath and voice stay.
+under that id the same events without them. The solver and its chains take their own ids from the cooked bare graph. The movement isn't there twice: assets.json names the clip's one file under both ids. Hooves, breath and voice stay.
 
 Kiln's cook has to know the graph's name, or no creature can have it. So blocks/bare.animations.json holds the block of "warhorse-moves" once more. After a change of blocks/animations.json
 or blocks/pegasus.animations.json, and before the cook:
@@ -29,6 +29,7 @@ FROM, BLOCKS = ROOT / "blocks" / "animations.json", ROOT / "blocks" / "bare.anim
 WINGED, WILD = "pegasus-moves", "pegasus-bare"
 WINGED_FROM, WILD_BLOCKS = ROOT / "blocks" / "pegasus.animations.json", ROOT / "blocks" / "pegasus-bare.animations.json"
 ALONE = ROOT / "models" / "pegasus-wild.json"  # what only a wild one can do in the air (art/pegasus/anim/fling.py)
+HORSE_ONLY = {"roll"}  # horse-only yard clips: never copied into pegasus-bare
 CLIPS = {BARE: ("warhorse.", "warhorse-bare."), WILD: ("pegasus.", "pegasus-bare.")}  # what the names of its clips begin with, and those of their second ids
 GRAPH_TYPE = "keen::anim_graph::runtime_graph::AnimationGraphResource2_0"
 EVENTS_TYPE, LIST_TYPE = "keen::SequenceResource", "keen::AnimationSequenceContainer"
@@ -56,11 +57,18 @@ def wild_block():
     horse, moves = json.loads(FROM.read_text(encoding="utf-8"))["animations"][LIKE]["states"], doc["animations"].pop(WINGED)
     ground = [n for n in moves["states"] if n in horse]
     assert list(moves["states"])[:len(ground)] == ground
-    states = {n: moves["states"][n] for n in ground} | {n: v for n, v in horse.items() if n not in moves["states"]} | {n: v for n, v in moves["states"].items() if n not in horse}
+    states = {n: moves["states"][n] for n in ground} | {n: v for n, v in horse.items() if n not in moves["states"] and n not in HORSE_ONLY} | {n: v for n, v in moves["states"].items() if n not in horse}
     states |= {n: {"clip": n, "loop": q["loop"], "blendIn": q["blendIn"]} for n, q in json.loads(ALONE.read_text(encoding="utf-8"))["states"].items()}
     doc["comment"] = ("The graph of a wild pegasus: that of pegasus.animations.json with the wild horse's day and bucking (blocks/animations.json), what it alone does in the air (models/pegasus-wild.json) and without the layer of its hind legs. A creature has room for four numbers of ours: "
                       "turn, climb and the two of the states on the clock, so none is left for legs_turn and legs_climb. After the cook art/anim/bare_graph.py takes the sounds of leather and plates out of it.")
-    doc["animations"][WILD] = {k: states if k == "states" else v for k, v in moves.items() if k != "layers"}
+    wild_entry = {k: states if k == "states" else copy.deepcopy(v) for k, v in moves.items() if k != "layers"}
+    if "feet" in wild_entry:
+        off = list(wild_entry["feet"].get("off", []))
+        for extra in ("rest", "buck_hop", "flings"):
+            if extra in states and extra not in off:
+                off.append(extra)
+        wild_entry["feet"]["off"] = off
+    doc["animations"][WILD] = wild_entry
     return json.dumps(doc, indent=2, ensure_ascii=False) + "\n"
 
 
@@ -107,9 +115,25 @@ class Undress:
             listed += [{**x, "guid": clip} for x in entries if x.get("guid") == e["guid"] and x is not e]
         return ids, files, listed
 
-    def graph(self, file, ids):
-        """The finished graph with the second ids in place of the first."""
+    def graph(self, file, ids, bare=None):
+        """Use the finished graph's state and input ids, even for the states with a second clip."""
         value, swapped = self.read(GRAPH_TYPE, file), 0
+        if bare:
+            # The creature asks for the solver of its own block. Keep the finished graph's
+            # inputs (including the off states), but link them to the bare solver and settings.
+            cooked = self.read(GRAPH_TYPE, bare)
+
+            def node(graph, key):
+                return next(n["value"] for n in graph["nodeDefinitions"] if n["value"]["id"] == graph[key])
+
+            solver, own = (node(graph, "genericFeetIkNodeId") for graph in (value, cooked))
+            result = node(value, "postProcessRootNode")
+            assert result["input"] == solver["id"] and solver["type"] == own["type"] == "GenericFeetIKSolver", bare
+            assert [(c["start"], c["effector"]) for c in value["ikChains"]] == [(c["start"], c["effector"]) for c in cooked["ikChains"]], bare
+            result["input"] = solver["id"] = own["id"]
+            solver["footIKEntries"] = own["footIKEntries"]
+            for key in ("genericFeetIkNodeId", "ikChains", "feetIKSettingsReference"):
+                value[key] = cooked[key]
 
         def walk(v):
             nonlocal swapped
@@ -155,10 +179,11 @@ def main():
         info, of = COOKED / f"{own}.graph.json", json.loads((FINISHED / f"{name}.graph.json").read_text(encoding="utf-8"))
         if not info.exists():
             sys.exit(f"The cook made no {info.name}.")
-        guid = json.loads(info.read_text(encoding="utf-8"))["guid"]
+        cooked = json.loads(info.read_text(encoding="utf-8"))
+        guid = cooked["guid"]
         assert guid == derive("graph", own) and any(e.get("guid") == guid and e["file"] == f"cooked/graph_{own}.bin" for e in entries), own
-        files[f"graph_{own}.bin"] = u.graph(like, ids)
-        files[info.name] = json.dumps({**copy.deepcopy(of), "guid": guid}, indent=1).encode()
+        files[f"graph_{own}.bin"] = u.graph(like, ids, COOKED / f"graph_{own}.bin")
+        files[info.name] = json.dumps({**of, "guid": guid, "feet": cooked["feet"]}, indent=1).encode()
     # In front: whoever looks an id up by the clip's file, as Kiln's own check of the manifest does, finds the last one, and that has to stay the clip's own.
     manifest["entries"] = listed + also + entries
     for name, data in files.items():

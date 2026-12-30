@@ -41,6 +41,24 @@ internal sealed record HorseHudMessage : INetMessage<HorseHudMessage>
     public bool Spent { get; init; }
     /// <summary>That part: in the air it is another one.</summary>
     public byte Back { get; init; } = Pack(HorseWind.BackAt);
+    /// <summary>Low-need warning bitmask while riding (0 while all needs >= 50% or care off): bits 0..2 warn (Food/Water/Rest), bits 3..5 pulse (&lt; 20%).</summary>
+    public byte NeedFlags { get; init; }
+
+    internal const byte WarnFood = 1 << 0, WarnWater = 1 << 1, WarnRest = 1 << 2, PulseFood = 1 << 3, PulseWater = 1 << 4, PulseRest = 1 << 5;
+
+    internal static byte PackNeeds(in CareSnapshot snap, in CareRules rules)
+    {
+        if (!rules.Enabled) return 0;
+        var needs = new CareNeeds(snap.Food, snap.Water, snap.Rest);
+        byte flags = 0;
+        if (needs.ShowsWarning(CareNeedKind.Food, rules)) flags |= WarnFood;
+        if (needs.ShowsWarning(CareNeedKind.Water, rules)) flags |= WarnWater;
+        if (needs.ShowsWarning(CareNeedKind.Rest, rules)) flags |= WarnRest;
+        if (needs.PulsesWarning(CareNeedKind.Food, rules)) flags |= PulseFood;
+        if (needs.PulsesWarning(CareNeedKind.Water, rules)) flags |= PulseWater;
+        if (needs.PulsesWarning(CareNeedKind.Rest, rules)) flags |= PulseRest;
+        return flags;
+    }
 
     /// <summary>A bar is only empty at nothing and only full when nothing is missing.</summary>
     internal static byte Pack(double share) =>
@@ -49,7 +67,7 @@ internal sealed record HorseHudMessage : INetMessage<HorseHudMessage>
     internal static double Unpack(byte share) => Math.Min(1, share / (double)Full);
 
     public void Encode(NetWriter w) =>
-        w.Byte((byte)Mode).Byte((byte)Doing).String(Name).String(Livery).Byte(Health).Bool(Tires).Byte(Wind).Bool(Spent).Byte(Back).Bool(Bare);
+        w.Byte((byte)Mode).Byte((byte)Doing).String(Name).String(Livery).Byte(Health).Bool(Tires).Byte(Wind).Bool(Spent).Byte(Back).Bool(Bare).Byte(NeedFlags);
 
     public static HorseHudMessage Decode(ref NetReader r) => new()
     {
@@ -63,5 +81,6 @@ internal sealed record HorseHudMessage : INetMessage<HorseHudMessage>
         Spent = r.Bool(),
         Back = r.Byte(),
         Bare = r.Bool(),
+        NeedFlags = r.Remaining > 0 ? r.Byte() : (byte)0,
     };
 }

@@ -125,6 +125,35 @@ class Tests(unittest.TestCase):
         # Her end has all its sounds itself.
         self.assertNotIn("slain", hers)
 
+    def test_the_roost_is_quiet_and_keeps_time_with_her(self):
+        home = json.loads((events.ROOT / "models" / "dragon-care.json").read_text(encoding="utf-8"))
+        hers = animals.dragons()
+
+        def strikes(clip, what):
+            name = "dragon-roost-" + what
+            return [round(e["at"] + animals.ROWS[name].lead, 3) for e in hers[clip] if e["comment"] == name]
+
+        for clip, m in home["moments"].items():
+            for e in hers[clip]:
+                self.assertTrue(e["comment"].startswith("dragon-roost-"))
+                row = animals.ROWS[e["comment"]]
+                self.assertEqual((5, 27), (row.near, row.far))
+            if "rightHandStrikes" in m:
+                self.assertEqual(m["rightHandStrikes"] + m["leftHandStrikes"], strikes(clip, "hand"))
+            if "heavesUp" in m:
+                self.assertEqual(m["heavesUp"], strikes(clip, "lift"))
+            if "swallows" in m:
+                self.assertEqual(m["swallows"], strikes(clip, "swallow"))
+        self.assertEqual([2.12], strikes("bed_down", "settle"))
+        self.assertEqual([.9], strikes("bed_drop", "yawn"))
+        self.assertEqual([1.6], strikes("bed_wake", "yawn"))
+        self.assertEqual([.4, 6.4], strikes("bed_sleep", "in"))
+        self.assertEqual([3.2, 9.2], strikes("bed_sleep", "out"))
+        self.assertEqual([1.8, 5, 8.3, 11.5], sorted(strikes("bed_rest", "nose") + strikes("bed_rest", "murmur")))
+        self.assertEqual([.75, 5.6], strikes("eat_trough", "bite"))
+        for clip in ("drink", "drink_low"):
+            self.assertEqual([.2, .82, 1.44, 2.06, 6.4, 7.02, 7.64], strikes(clip, "lap"))
+
     def test_every_sound_of_a_clip_is_on_a_clip_that_is_cooked_or_the_list_says_it_waits(self):
         steps = json.loads((events.ROOT / "assets" / "cook.json").read_text(encoding="utf-8"))["steps"]
         played = {e.get("comment") for s in steps if s.get("op") == "clips" for c in s["clips"].values() for e in c.get("events", [])}

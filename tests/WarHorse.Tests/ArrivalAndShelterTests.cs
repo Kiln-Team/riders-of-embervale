@@ -326,16 +326,38 @@ public sealed class ArrivalAndShelterTests : IDisposable
     [Fact]
     public async Task TwoCallersEachGetTheirOwnHorse()
     {
-        _world.Places[Player2] = new(5, 0, 0);
+        _world.Places[Player2] = new(15, 0, 0);
         await _arrival.Expect(Player, "bay", new(-30, 0, 0));
         await _arrival.Expect(Player2, "bay", new(40, 0, 0));
-        Assert.True(_arrival.Made(new EntityId(2050), "black", new(6, 0, 0)).IsNone);
+        Assert.True(_arrival.Made(new EntityId(2050), "black", new(16, 0, 0)).IsNone);
         Assert.Empty(_world.Moves);
-        Assert.Equal(Player2, _arrival.Made(Horse, "bay", new(7, 0, 0)));
+        Assert.Equal(Player2, _arrival.Made(Horse, "bay", new(17, 0, 0)));
         Assert.Equal(40, Assert.Single(_world.Moves).At.X);
         Assert.Equal(Player, _arrival.Made(new EntityId(2049), "bay", new(2, 0, 0)));
         Assert.Equal(-30, _world.Moves[1].At.X);
         // A new coat in place: it stands there and doesn't run.
+        Assert.Equal(0, _arrival.Running);
+        Assert.Equal(0, _arrival.Waiting);
+    }
+
+    [Fact]
+    public async Task NearbyCallersDoNotClaimEachOthersSpawn()
+    {
+        _world.Places[Player2] = new(5, 0, 0);
+        await _arrival.Expect(Player, "bay", new(-30, 0, 0));
+        await _arrival.Expect(Player2, "bay", new(40, 0, 0));
+        // Kiln creates Player's body three metres toward Player2, hence two metres from Player2.
+        Assert.True(_arrival.Made(Horse, "bay", new(3, 0, 0)).IsNone);
+        Assert.Empty(_world.Moves);
+        Assert.Equal(2, _arrival.Waiting);
+        var horse2 = new EntityId(2049);
+        Assert.True(_arrival.Made(horse2, "bay", new(7, 0, 0)).IsNone);
+        Assert.Empty(_world.Moves);
+        Assert.Equal(2, _arrival.Waiting);
+        // Once Kiln confirms ownership, each body moves to its own owner's place.
+        _arrival.Arrived(Player, Horse, "bay");
+        _arrival.Arrived(Player2, horse2, "bay");
+        Assert.Equal([(Horse, -30.0), (horse2, 40.0)], _world.Moves.Select(m => (m.Horse, m.At.X)));
         Assert.Equal(0, _arrival.Running);
         Assert.Equal(0, _arrival.Waiting);
     }

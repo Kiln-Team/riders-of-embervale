@@ -1,7 +1,14 @@
 {
   "comment": "The code's half of mounts/croc.json; the makers' half is croc.json beside it, and art/kit/game.py joins the two.",
   "order": 5,
+  "feet": {
+    "off": ["fall", "dead", "jump", "jump_air", "leap", "leap_air", "swim", "swim_fast", "tread", "dive", "low", "low_swim", "lie", "lie_in", "lie_out", "lie_walk", "meat", "meat_in", "meat_out", "roll", "roll_miss", "roll_slip", "roll_water", "roll_water_miss", "roll_water_slip", "buck_in", "buck_left", "buck_left_held", "buck_right", "buck_right_held", "buck_set", "buck_won", "bed_down", "bed_rest", "bed_drop", "bed_sleep", "bed_wake", "bed_up", "bed_up_quick", "drink_in", "drink", "drink_out", "drink_low_in", "drink_low", "drink_low_out", "eat_trough_in", "eat_trough", "eat_trough_out"],
+    "settings": {"computeSettings": {"blendInTime": 0.0, "blendOutTime": 0.0, "blendPlaneVelocity": 0.45, "reachTolerance": 0.01, "angleValidityThreshold": 45.0, "heightDifferenceSettings": {"maxFootHeightDifferenceAllowedStand": 0.75, "maxFootHeightDifferenceAllowedCrouch": 0.75}}, "raycastSettings": {"updateRate": 1, "startOffset": 0.65, "distanceThreshold": 0.01}}
+  },
   "handling": {
+    "momentum": {"first": 0.75, "drive": 0.58, "build": 28, "ease_in": 3.5, "outward": 3.8},
+    "run_out": 3.45,
+    "run_out_per_speed": 0.48,
     "water": {
       "brakes": [
         0.8,
@@ -36,7 +43,11 @@
       },
       "wake": {"half": 0.7, "chest": 1.3, "rump": 4.1, "push": -4.1}
     },
-    "breathes_at": 1.7
+    "breathes_at": 1.7,
+    "footing": {"shares": [0.8, 0.5], "rise_rate": 8, "tilt_rate": 5, "roll_rate": 4, "max_pitch_rate": 38, "max_pitch_accel": 190, "max_roll_rate": 14, "max_roll_accel": 75, "crest_float": 0.08, "look_ahead": 0.7},
+    "hills": {"up_30_loss": 0.3, "up_max_loss": 0.48, "up_push_loss": 0.35, "uphill_breath": 0.4, "down_gain": 0.14, "boost_build": 1.35, "boost_fade": 2.8, "brace_from": 30, "brace_loss": 0.35},
+    "ground": {"snow": 0.7, "mud": 1.0, "shroud_mud": 0.9, "in": 0.45, "out": 0.6},
+    "path": {"hop_max": 0.9}
   },
   "gaits": {
     "walk": {

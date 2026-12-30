@@ -21,6 +21,7 @@ internal sealed class StableWindow(NetChannel channel, KeyLearner keys, Action o
 
     private sealed record Said(string Line, bool Ok, long At);
     private sealed record Seen(HorseView View, long At);
+    private sealed record OpenPlaceRequest(Guid PlaceId);
 
     private readonly UiLetterBoard _board = new(NameBytes);
     private readonly UiKit _kit = new();
@@ -31,6 +32,7 @@ internal sealed class StableWindow(NetChannel channel, KeyLearner keys, Action o
     private KeyBinding? _key;
     private volatile Seen? _seen;
     private volatile Said? _said;
+    private volatile OpenPlaceRequest? _pendingPlace;
     private long _askedAt;
     /// <summary>The horse the player clicked; none until they do.</summary>
     private Guid _picked;
@@ -38,6 +40,10 @@ internal sealed class StableWindow(NetChannel channel, KeyLearner keys, Action o
     private Guid _naming;
     /// <summary>The horse whose armours to choose from are there.</summary>
     private Guid _dressing;
+    /// <summary>True while viewing the Places page.</summary>
+    private bool _onPlaces;
+    /// <summary>The selected place on the Places page.</summary>
+    private Guid _pickedPlace;
     /// <summary>They came or went in the last frame.</summary>
     private bool _refocus;
     private string _draft = "";
@@ -109,6 +115,7 @@ internal sealed class StableWindow(NetChannel channel, KeyLearner keys, Action o
         var now = Environment.TickCount64;
         _seen = new Seen(view, now);
         if (view.Ready && view.Line.Length > 0) _said = new Said(view.Line, view.LineOk, now);
+        if (view.Open && view.OpenPlaceId != Guid.Empty) _pendingPlace = new(view.OpenPlaceId);
         if (view.Open) _screen?.Open();
         if (view.Close || _mounting && WindowModel.Sits(view))
         {
@@ -123,6 +130,8 @@ internal sealed class StableWindow(NetChannel channel, KeyLearner keys, Action o
         opened();
         _askedAt = 0;
         _picked = _naming = _dressing = Guid.Empty;
+        _onPlaces = false;
+        _pickedPlace = Guid.Empty;
         _refocus = false;
         _typing = false;
         _mounting = false;
@@ -188,27 +197,48 @@ internal sealed class StableWindow(NetChannel channel, KeyLearner keys, Action o
     private void DrawStable(UiDraw ui, Seen seen, WindowModel model, double age, long now)
     {
         var view = seen.View;
+        if (_pendingPlace is { } pending)
+        {
+            _pendingPlace = null;
+            _onPlaces = true;
+            _pickedPlace = pending.PlaceId;
+            StopNaming();
+            _dressing = Guid.Empty;
+        }
+        if (!view.ShowPlaceLine && view.Places.Count == 0) _onPlaces = false;
+        // Pin even the initial selection. A refresh may remove this bed or reorder the list.
+        if (_onPlaces && _pickedPlace == Guid.Empty && view.Places.Count > 0) _pickedPlace = view.Places[0].Id;
         var area = _kit.ContentArea;
         var unit = _kit.Scale;
         var wings = view.Horses.Any(h => h.HasWings);
         // The dragon's card is one more, beside the stalls of the horses.
         var (cards, stalls) = (view.Horses.Count + view.Dragons, view.Stalls + view.Dragons);
         // The window as large as what is in it.
-        _size?.Wants(StableLayout.WindowFor(cards, stalls, wings, model.ShowLooks, _kit.TextGrow));
-        var at = new StableLayout(area.Width / unit, area.Height / unit, cards, stalls, wings, model.ShowLooks, _kit.TextGrow);
+        _size?.Wants(StableLayout.WindowFor(cards, stalls, wings, model.ShowLooks, _kit.TextGrow, view.AnyCareActive, view.ShowPlaceLine));
+        var at = new StableLayout(area.Width / unit, area.Height / unit, cards, stalls, wings, model.ShowLooks, _kit.TextGrow, view.AnyCareActive, view.ShowPlaceLine);
 
         var said = _said is { } s && now - s.At < LineMs ? s : null;
         var horse = model.Picked;
         if (_naming != horse) StopNaming();  // another card was picked
         if (_dressing != horse || !model.CanChangeArmor) _dressing = Guid.Empty;
-        var says = new StableSays(said?.Line ?? "", said?.Ok ?? true, model.Dragon is null ? Texts.Local("window/ride-help", RideKeyNames.Now(keys)) : Texts.Local("own-dragon/ride-help", RideKeyNames.Flying(keys)),
+        var says = new StableSays(said?.Line ?? "", said?.Ok ?? true, RideHelp(model, keys),
             horse != Guid.Empty && _freeing.Armed(horse, now), _naming != Guid.Empty, _first.Now(seen.At),
-            _dressing != Guid.Empty, _refocus);
+            _dressing != Guid.Empty, _refocus, _onPlaces, _pickedPlace);
         var clicked = _painter.Draw(_pen!.On(ui, area.X, area.Y), at, view, model, says, age);
         _refocus = false;
-        if (_naming != Guid.Empty) DrawName(ui, at.Buttons, area.X, area.Y);
+        if (!_onPlaces && _naming != Guid.Empty) DrawName(ui, at.Buttons, area.X, area.Y);
         Act(clicked, model, now);
     }
+
+    internal static string RideHelp(WindowModel model, KeyLearner keys) =>
+        RideHelp(model, RideKeyNames.Now(keys), RideKeyNames.Flying(keys), static (k, a) => Texts.Local(k, a));
+
+    internal static string RideHelp(WindowModel model, object[] riding, object[] flying, Func<string, object[], string> text) => model switch
+    {
+        { Dragon: not null } => text("own-dragon/ride-help", flying),
+        { Horse: { IsAway: false } horse } => RideKeyNames.Format(Mounts.Of(horse.Livery), riding, forWindow: true, text),
+        _ => "",
+    };
 
     private void Act(StableClicked clicked, WindowModel model, long now)
     {
@@ -219,6 +249,20 @@ internal sealed class StableWindow(NetChannel channel, KeyLearner keys, Action o
             case StableClick.Pick:
                 _picked = clicked.Horse;
                 _said = null;  // it was about the other one
+                break;
+            case StableClick.TabMounts:
+                _onPlaces = false;
+                _said = null;
+                break;
+            case StableClick.TabPlaces:
+                StopNaming();
+                _dressing = Guid.Empty;
+                _onPlaces = true;
+                _said = null;
+                break;
+            case StableClick.PickPlace:
+                _pickedPlace = clicked.Horse;
+                _said = null;
                 break;
             case StableClick.Call:
                 // getting on: the window gets out of the way once the player sits (Receive)

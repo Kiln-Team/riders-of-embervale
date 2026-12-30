@@ -12,10 +12,13 @@ internal sealed class HorseHudArt
 {
     internal UiGameArt? Panel, Bar, Notch, Line;
     private readonly Dictionary<string, (UiImage? Large, UiImage? Small)> _heads = [], _bare = [];
+    private readonly Dictionary<CareNeedKind, (UiImage? Large, UiImage? Small)> _needs = [];
 
     internal static HorseHudArt Load(Func<string, UiImage?> load)
     {
         var art = new HorseHudArt();
+        foreach (var need in Enum.GetValues<CareNeedKind>())
+            art._needs[need] = (load(StablePainter.IconOf(need, small: false)), load(StablePainter.IconOf(need, small: true)));
         foreach (var livery in Liveries.All)
         {
             art._heads[livery.Key] = (load($"icons/hud/{livery.Key}.png"), load($"icons/hud/{livery.Key}-small.png"));
@@ -32,6 +35,9 @@ internal sealed class HorseHudArt
         Notch = UiGameLook.ArtAt("hud.playerStatus.measuringScaleStepMinor");
         Line = UiGameLook.ArtAt("hud.playerStatus.measuringScaleStepMajor");
     }
+
+    internal UiImage? Need(CareNeedKind need, float pixels) =>
+        _needs.TryGetValue(need, out var one) ? pixels <= 28 ? one.Small ?? one.Large : one.Large ?? one.Small : null;
 
     /// <summary>A coat without a picture shows as its animal's first coat does, never as another animal.</summary>
     /// <param name="bare">It wears nothing (<see cref="HorseHudMessage.Bare"/>).</param>
@@ -64,7 +70,7 @@ internal sealed class HorseHudPainter(HorseHudArt art, Func<string, string> text
 
     /// <param name="x">Left edge of the panel in pixels, with <paramref name="y"/> its top.</param>
     /// <param name="k">Pixels to a unit.</param>
-    internal void Draw(UiDraw ui, HorseHudModel m, float x, float y, float k, double alpha = 1)
+    internal void Draw(UiDraw ui, HorseHudModel m, float x, float y, float k, double alpha = 1, bool showNeeds = false, double clock = 0)
     {
         (_ui, _x, _y, _k, _alpha) = (ui, x, y, k, alpha * m.Alpha);
         if (_alpha <= 0.004 || k <= 0) return;
@@ -107,6 +113,49 @@ internal sealed class HorseHudPainter(HorseHudArt art, Func<string, string> text
             }
         }
         Head(said.Livery, said.Bare, r, top + high / 2, r, said.Mode == HorseHudMode.Near && said.Doing == HorseDoing.Down);
+        if (showNeeds && said.Mode == HorseHudMode.Riding && said.NeedFlags != 0)
+            NeedBadges(said.NeedFlags, right + 4, top + (high - NeedBadgeSize) / 2, clock);
+    }
+
+    internal const float NeedBadgeSize = 24, NeedBadgeGap = 4;
+
+    internal static double PulseAlpha(bool pulsing, double clock) =>
+        pulsing ? 0.45 + 0.55 * (0.5 + 0.5 * Math.Sin(clock * 6.5)) : 1.0;
+
+    internal static Color NeedColor(CareNeedKind kind, bool pulsing) => pulsing
+        ? Color.FromRgba(0xf07264_ff)
+        : kind switch
+        {
+            CareNeedKind.Food => Color.FromRgba(0xf5c060_ff),
+            CareNeedKind.Water => Color.FromRgba(0x7fd0ff_ff),
+            _ => Color.FromRgba(0xc4b5f5_ff),
+        };
+
+    private void NeedBadges(byte flags, float x, float y, double clock)
+    {
+        ReadOnlySpan<(CareNeedKind Kind, byte Warn, byte Pulse)> list =
+        [
+            (CareNeedKind.Food, HorseHudMessage.WarnFood, HorseHudMessage.PulseFood),
+            (CareNeedKind.Water, HorseHudMessage.WarnWater, HorseHudMessage.PulseWater),
+            (CareNeedKind.Rest, HorseHudMessage.WarnRest, HorseHudMessage.PulseRest),
+        ];
+        foreach (var (kind, warn, pulse) in list)
+        {
+            if ((flags & warn) == 0) continue;
+            var pulsing = (flags & pulse) != 0;
+            var a = PulseAlpha(pulsing, clock);
+            var tint = NeedColor(kind, pulsing);
+            Rect(x, y, x + NeedBadgeSize, y + NeedBadgeSize, Dark, a, 4);
+            Rect(x, y, x + NeedBadgeSize, y + NeedBadgeSize, tint, a * 0.9, 4, 1.3f);
+            Need(kind, x + 3, y + 3, NeedBadgeSize - 6, tint, a);
+            x += NeedBadgeSize + NeedBadgeGap;
+        }
+    }
+
+    private void Need(CareNeedKind kind, float x, float y, float s, Color tint, double a)
+    {
+        if (art.Need(kind, s * _k) is { } picture)
+            _ = _ui.NineSliceImage(picture, X(x), Y(y), X(x + s), Y(y + s), new UiNineSliceOptions { Stretch = true }, Faded(tint, a), Layer);
     }
 
     private void Words(string name, string word, float from, float to, float y, float nameSize, float wordSize, float nameWide, float wordWide, HorseHudModel m)

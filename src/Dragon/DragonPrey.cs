@@ -11,6 +11,8 @@ internal readonly record struct DragonVisitor(EntityId Entity, string Character,
 {
     /// <summary>The way they look, up and down as well.</summary>
     internal Vector3 Looks { get; init; } = Vector3.UnitZ;
+    /// <summary>The way their body stands, in degrees. Null when unknown.</summary>
+    internal float? Yaw { get; init; }
     internal int Level { get; init; } = 25;
     /// <summary>Of their health, 0 to 1.</summary>
     internal double Health { get; init; } = 1;

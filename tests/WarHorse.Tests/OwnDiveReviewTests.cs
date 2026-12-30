@@ -30,6 +30,28 @@ public sealed class OwnDiveReviewTests
         return game;
     }
 
+    [Fact]
+    public void CareAtTheStartOfADiveCountsForItsStrikeSpeed()
+    {
+        var game = new FakeOwn();
+        game.Rule.MountsNeedCare = true;
+        game.Rule.CareMaxDropPercent = 60;
+        var ann = FakeOwn.Ann;
+        DragonHandover her = new(new(77), new RideSnapshot(new(1, new(77), 1, 900), ann, SaddlePolicy.ModId, RideStatus.Active, RideReason.None),
+            new(new(0, 0, 30), Quaternion.Identity, 0, 0), DragonClips.Glide, 1.2);
+        Assert.True(game.All.Takes(ann, DragonBook.Names[0], her, () => game.Receives(her, DragonNumbers.Turns + Vector3.UnitY * 100)));
+        var dragon = game.StallOf(ann)!.Chosen!;
+        var gifts = dragon.Gifts;
+        Assert.Equal(1.05, game.Ride.CareNow.Flight);
+        dragon.Care = new() { Rested = 0 };
+        game.Pitch = -80;
+        game.Hold(1).Run(15, () => game.Ride.ActiveDive is not null || game.Dragon.Touched > 0);
+        Assert.Null(game.Ride.ActiveDive);
+        Assert.True(game.Dragon.Touched > 0);
+        Assert.Empty(game.DiveDigs);
+        Assert.Equal(gifts, dragon.Gifts);
+    }
+
     [Theory]
     [InlineData("sneak")]
     [InlineData("fire")]

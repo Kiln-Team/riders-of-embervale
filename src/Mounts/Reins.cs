@@ -1,4 +1,6 @@
 // SPDX-License-Identifier: MIT
+using Kiln;
+
 namespace WarHorse;
 
 /// <summary>
@@ -46,6 +48,10 @@ internal sealed class Reins
     internal double EaseIn { get; }
     /// <summary>How fast a push or a pull builds up, in m/s² each second. No push begins with a kick.</summary>
     internal double Build { get; }
+    /// <summary>Only for riding forward on land. Without it, keep the original pace of the file.</summary>
+    internal GroundMomentum? Momentum { get; }
+    /// <summary>How deep snow and mud slow a ridden mount, and how long it takes to sink in and come out.</summary>
+    internal GroundGoing Ground { get; }
 
     // ---- let go: it runs out through its gaits. The faster it goes, the more it slows
     internal double RunOut { get; }
@@ -128,6 +134,8 @@ internal sealed class Reins
         Back = hand.Number("back");
         (SetOff, Push, SprintPush, SprintPushAtGallop) = (hand.Number("set_off"), hand.Number("push"), hand.Number("sprint_push"), hand.Number("sprint_push_at_gallop"));
         (EaseIn, Build) = (hand.Number("ease_in"), hand.Number("build"));
+        if (hand.Find("momentum") is { } momentum) Momentum = new(momentum);
+        Ground = new(hand["ground"]);
         (RunOut, RunOutPerSpeed, Settle, Stand) = (hand.Number("run_out"), hand.Number("run_out_per_speed"), hand.Number("settle"), hand.Number("stand"));
         (HardStopFrom, LongStopFrom, BackAfter, BackPush) = (hand.Number("hard_stop_from"), hand.Number("long_stop_from"), hand.Number("back_after"), hand.Number("back_push"));
         (LightRein, FullReinAfter, TurnCosts, TurnInAir) = (hand.Number("light_rein"), hand.Number("full_rein_after"), hand.Number("turn_costs"), hand.Number("turn_in_air"));
@@ -179,5 +187,98 @@ internal sealed class Reins
             return (from.Rate + (to.Rate - from.Rate) * t, from.Ease + (to.Ease - from.Ease) * t);
         }
         return (rows[^1].Rate, rows[^1].Ease);
+    }
+}
+
+/// <summary>The first step (m/s), multiplier on the walking and sprint pushes, how fast they build (m/s³)
+/// and ease into a gait (1/s), and the most the feet may trail a sharp turn (degrees).</summary>
+internal sealed class GroundMomentum
+{
+    internal double First { get; }
+    internal double Drive { get; }
+    internal double Build { get; }
+    internal double EaseIn { get; }
+    internal double Outward { get; }
+
+    internal GroundMomentum(MountPart part)
+    {
+        First = Positive("first");
+        Drive = Positive("drive");
+        Build = Positive("build");
+        EaseIn = Positive("ease_in");
+        Outward = part.Number("outward");
+        if (Outward is < 0 or > 4) throw part.Wrong("outward", "has to be from 0 to 4 degrees");
+
+        double Positive(string name) => part.Number(name) is > 0 and var v ? v : throw part.Wrong(name, "has to be above zero");
+    }
+}
+
+/// <summary>Heavy ground the game slows a body on (<c>TerrainDebuff</c>), mapped to the columns of <c>handling.ground</c>.</summary>
+[Flags]
+internal enum SoftGround
+{
+    None = 0,
+    Snow = 1,
+    Mud = 2,
+    ShroudMud = 4,
+}
+
+/// <summary>Share of speed a ridden mount keeps in deep snow, mud and shroud mud, and seconds to sink into it and come out (mounts/KEY.json, handling.ground).</summary>
+internal sealed class GroundGoing
+{
+    /// <summary>The game's <c>TerrainDebuff</c> buff ids whose slowdown this mod replaces for ridden mounts (all others, and every enemy <c>Debuff</c>, stay as the game has them).</summary>
+    internal const uint FrostSlowA = 0x02EF7AD5u, FrostSlowB = 0xCCD14769u, DeepMud = 0xE6845BF5u, ShroudMudId = 0xEFDD1B86u, Slimy = 0x9CF9C9CDu;
+    /// <summary>Never divide by less than this when taking back the game's slowdown.</summary>
+    internal const double MinGameShare = 0.2;
+    /// <summary>Lowest speed share allowed even at 200% server slowdown.</summary>
+    internal const double MinMountShare = 0.3;
+
+    internal double Snow { get; }
+    internal double Mud { get; }
+    internal double ShroudMud { get; }
+    internal double In { get; }
+    internal double Out { get; }
+
+    internal GroundGoing(MountPart part)
+    {
+        Snow = ShareValue("snow");
+        Mud = ShareValue("mud");
+        ShroudMud = ShareValue("shroud_mud");
+        In = Positive("in");
+        Out = Positive("out");
+
+        double ShareValue(string name) => part.Number(name) is >= MinMountShare and <= 1 and var v ? v : throw part.Wrong(name, $"has to be from {MinMountShare:0.0} to 1");
+        double Positive(string name) => part.Number(name) is > 0 and var v ? v : throw part.Wrong(name, "has to be above zero");
+    }
+
+    /// <summary>Which heavy ground a buff id in the game's <c>TerrainDebuff</c> slot names; <see cref="SoftGround.None"/> for everything else.</summary>
+    internal static SoftGround Of(uint buffId) => buffId switch
+    {
+        FrostSlowA or FrostSlowB => SoftGround.Snow,
+        DeepMud or Slimy => SoftGround.Mud,
+        ShroudMudId => SoftGround.ShroudMud,
+        _ => SoftGround.None,
+    };
+
+    /// <summary>All heavy-ground terrain effects currently on a body.</summary>
+    internal static SoftGround FromBuffs(IEnumerable<EntityBuff> buffs)
+    {
+        var ground = SoftGround.None;
+        foreach (var buff in buffs)
+            if (buff.IsIn(BuffSlots.TerrainDebuff)) ground |= Of(buff.Id);
+        return ground;
+    }
+
+    /// <summary>Share of speed kept on <paramref name="ground"/> under the server's percentage setting (0 = none, 100 = table, 200 = twice the loss, never below 0.3).</summary>
+    internal double Share(SoftGround ground, int percent = 100)
+    {
+        if (ground == SoftGround.None) return 1;
+        var table = 1.0;
+        if ((ground & SoftGround.Snow) != 0) table = Math.Min(table, Snow);
+        if ((ground & SoftGround.Mud) != 0) table = Math.Min(table, Mud);
+        if ((ground & SoftGround.ShroudMud) != 0) table = Math.Min(table, ShroudMud);
+        if (table >= 1) return 1;
+        var scale = Math.Clamp(percent, 0, 200) / 100.0;
+        return Math.Max(MinMountShare, 1 - (1 - table) * scale);
     }
 }

@@ -75,6 +75,7 @@ internal sealed partial class HunterMind(HunterLife life, WildMind mind, Func<Wi
     private double _clock, _t, _seen, _sinceWarn, _awayFor, _openIn, _unsure;
     private bool _warned, _follows, _open, _there, _later, _sees;
     private uint? _hurtBy;
+    private int _hurt;
     private Flat? _goal;
     private int _refusals;
     // The whirl, and the start back: round to its left.
@@ -111,14 +112,14 @@ internal sealed partial class HunterMind(HunterLife life, WildMind mind, Func<Wi
     internal void Begins(uint prey)
     {
         (Prey, Misses, Strikes, Blows, Gone, GoneToday) = (prey, 0, 0, 0, false, false);
-        (_seen, _sees, _sinceWarn, _warned, _follows, _awayFor, _openIn, _hurtBy) = (0, false, 0, false, false, 0, 0, null);
+        (_seen, _sees, _sinceWarn, _warned, _follows, _awayFor, _openIn, _hurtBy, _hurt) = (0, false, 0, false, false, 0, 0, null, 0);
         (_broke, _breaks) = (null, 0);
         _path.Clear();
         Now(Prowl.Creeps);
     }
 
     /// <summary>Somebody has hurt it. Only noted: asked in the middle of the game's work on the hit.</summary>
-    public void Hurt(uint by) => _hurtBy = by;
+    public void Hurt(uint by) => (_hurtBy, _hurt) = (by, _hurt + 1);
 
     /// <summary>It has had enough and sits: it waits for meat.</summary>
     public void Settles()
@@ -474,11 +475,12 @@ internal sealed partial class HunterMind(HunterLife life, WildMind mind, Func<Wi
     private void Angered(WorldPosition at, IReadOnlyList<WildVisitor> players)
     {
         if (_hurtBy is not { } by) return;
-        _hurtBy = null;
+        var blows = _hurt;
+        (_hurtBy, _hurt) = (null, 0);
         if (Does is Prowl.Startles or Prowl.Flees) return;
         if (Prey != by) _path.Clear();
         (Prey, Misses, Gone) = (by, 0, false);
-        Blows++;
+        Blows += blows;
         if (Blows < life.Blows) Now(Prowl.Hisses);
         else
         {

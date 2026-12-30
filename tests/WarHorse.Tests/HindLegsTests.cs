@@ -175,7 +175,9 @@ public sealed class HindLegsTests
     /// 12-23, a new sum: nobody changed the flight, the files the clips are cooked from became smaller (art/anim/smaller.py: turns in 16 bits, places in steps of 1/131072 m). At the worst moment a joint stands
     /// 4.3 mm from where it stood, the tip of a wing in flap_right; in the horse's own clips .8 mm at most. The cook itself is up to 6.8 mm off what the clips say, before and after.
     /// And once more on 12-23, 139 of the 144 clips: the knees of the forelegs went on closing until the hoof was inside the leg. They stop at 138 degrees now (art/pegasus/anim/knees.py), which turns only what hangs below the
-    /// knee; in the two crash clips the forelegs slide out in front instead of going round through the breastplate. Every other joint is within .06 mm of before.</summary>
+    /// knee; in the two crash clips the forelegs slide out in front instead of going round through the breastplate. Every other joint is within .06 mm of before.
+    /// And on 12-29: the pegasus's four legs were hung on each other with x along each bone for the foot solver (art/pegasus/leg_order.py). Compared across all 144 cooked flight clips against 37a87a3ac,
+    /// all 166 non-leg joints moved at most 0.009 mm, the .glb source differs by at most 0.139 mm, and the hung leg chains differ by up to 2.935 mm at r_hoof_R (flap_hard_right) from animcook's own rotation rounding (tolerance 0.0004).</summary>
     [Fact]
     public void NothingElseOfTheFlightHasMoved()
     {
@@ -189,6 +191,6 @@ public sealed class HindLegsTests
         using var sum = IncrementalHash.CreateHash(HashAlgorithmName.SHA256);
         foreach (var clip in StepOf("pegasus-air-clips.glb").EnumerateObject().Select(c => c.Name).Order(StringComparer.Ordinal))
             sum.AppendData(File.ReadAllBytes(Path.Combine(Root, "assets", "cooked", $"clip_{clip}.bin")));
-        Assert.Equal("B01540654EABFB974B57E77E2590D263A4B530E701F91732877EF2E68CC70E51", Convert.ToHexString(sum.GetHashAndReset()));
+        Assert.Equal("30A79CD79259102B92613061070BCFA78A80C1EE049C2AC34AE2ED0397AA5A98", Convert.ToHexString(sum.GetHashAndReset()));
     }
 }

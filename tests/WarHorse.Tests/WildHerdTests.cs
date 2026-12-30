@@ -170,7 +170,16 @@ public sealed class WildHerdTests
         Assert.Equal(plan.Size - (plan.Size > 1 ? 1 : 0), book.Horses(plan, Five).Count);
         Assert.False(book.IsAway(plan.Square) || book.IsAway(new(2, 2)));
         // Nothing new is written for what has nothing new.
-        Assert.DoesNotContain("Fled", JsonSerializer.Serialize(book.Record));
+        var json = JsonSerializer.Serialize(book.Record);
+        Assert.DoesNotContain("Fled", json);
+        Assert.DoesNotContain("Owed", json);
+
+        var owed = new OwedMealRecord { Id = Guid.NewGuid(), Owner = new CharacterKey(5, Guid.NewGuid()).Text, Item = 77, Count = 1 };
+        book.Record.Owed = [owed];
+        var withOwed = JsonSerializer.Deserialize<WildRecord>(JsonSerializer.Serialize(book.Record))!;
+        var restored = Assert.Single(withOwed.Owed!);
+        Assert.Equal((owed.Id, owed.Owner, owed.Item, owed.Count, true), (restored.Id, restored.Owner, restored.Item, restored.Count, restored.Sound));
+        book.Record.Owed = null;
 
         HerdSquare cat = new(3, 4, "leopard");
         book.Found(cat, new(5, 6, 7), 1, 1);

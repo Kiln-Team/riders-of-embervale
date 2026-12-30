@@ -182,4 +182,57 @@ public sealed class IslandHerdTests : IDisposable
         Assert.DoesNotContain(broken, _wild.Bodies);
         Assert.True(Raid.Gone);
     }
+
+    /// <summary>Somebody starts feeding it, then leaves before the plant leaves their hand while another character takes their slot: the meal stops and the food goes back.</summary>
+    [Fact]
+    public void AnotherCharacterInTheirPlaceDoesNotFinishTheMeal()
+    {
+        LiesThere();
+        Put(It.Along(_wild.World.Yaws[Turtle.Body], 3.8));
+        Assert.True(Until(() => Prompt == "prompt/feed", 20), $"nothing to feed: {Mind.Does}, {Prompt}");
+        _wild.Prompts[Turtle.Body].Accept(Ann);
+        Assert.True(Until(() => _wild.Hands.Count == 1, 12), $"nothing is held out: {Mind.Does}, {string.Join(", ", _wild.Lines)}");
+        Assert.Equal((Isle.Eats, 0.0), (Mind.Does, Mind.Eaten));
+        var who = _wild.Players[Ann];
+        _wild.Players[Ann] = who with { Id = who.Id + 1 };
+        Run(Dt);
+        Assert.Equal((Isle.Dozes, 0.0, 1, 0), (Mind.Does, Mind.Eaten, _wild.GivenBack, _wild.Held));
+        Run(Life.Meal.Lasts);
+        Assert.Equal((Isle.Dozes, 0.0, 1, 0), (Mind.Does, Mind.Eaten, _wild.GivenBack, _wild.Held));
+    }
+
+    /// <summary>Once the plant has left their hand, another character taking their slot drops the open hand at once without giving the food back.</summary>
+    [Fact]
+    public void AnotherCharacterInTheirPlaceDropsTheHandAfterTheBite()
+    {
+        LiesThere();
+        Put(It.Along(_wild.World.Yaws[Turtle.Body], 3.8));
+        Assert.True(Until(() => Prompt == "prompt/feed", 20), $"nothing to feed: {Mind.Does}, {Prompt}");
+        _wild.Prompts[Turtle.Body].Accept(Ann);
+        Assert.True(Until(() => Mind.Eaten > 0, 12), $"it never ate: {Mind.Does}, {string.Join(", ", _wild.Lines)}");
+        Assert.Equal(1, _wild.Held);
+        var who = _wild.Players[Ann];
+        _wild.Players[Ann] = who with { Id = who.Id + 1 };
+        Run(Dt);
+        Assert.Equal((1.0, 0, 0), (Mind.Eaten, _wild.GivenBack, _wild.Held));
+    }
+
+    /// <summary>Stepping before its head before the next herd look gets the prompt and accepts the press immediately.</summary>
+    [Fact]
+    public void AFreshFeedPromptBeforeTheNextHerdLookWorks()
+    {
+        LiesThere();
+        Put(It.Along(_wild.World.Yaws[Turtle.Body] + 180, 6));
+        Run(WildNumbers.ThinksEvery + Dt);
+        Assert.Null(Prompt);
+        Put(It.Along(_wild.World.Yaws[Turtle.Body], 3.8));
+        Run(Dt);
+        Assert.Equal("prompt/feed", Prompt);
+        var looks = 0;
+        _wild.OnVisitors = () => looks++;
+        _wild.Prompts[Turtle.Body].Accept(Ann);
+        _wild.OnVisitors = null;
+        Assert.Equal(1, looks);
+        Assert.Equal(Isle.Turns, Mind.Does);
+    }
 }

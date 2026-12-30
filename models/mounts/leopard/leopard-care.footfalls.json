@@ -1,0 +1,981 @@
+{
+ "comment": "Made by art/leopard/at_home.py. Seconds from the start of each clip at playback speed 1; divide by the state's speed in the graph. pos: where, in the game's axes from the entity's origin (x to the animal's right, y up, z forward), metres. strength 0 to 1.",
+ "clips": {
+  "bed_down": {
+   "seconds": 4.2,
+   "loop": false,
+   "lf": [
+    {
+     "at": 1.42,
+     "strength": 0.2,
+     "pos": [
+      -0.25,
+      0.0,
+      1.47
+     ]
+    }
+   ],
+   "rf": [
+    {
+     "at": 1.76,
+     "strength": 0.2,
+     "pos": [
+      0.22,
+      0.0,
+      1.4
+     ]
+    }
+   ],
+   "lh": [
+    {
+     "at": 1.12,
+     "strength": 0.2,
+     "pos": [
+      -0.335,
+      0.0,
+      -0.6
+     ]
+    }
+   ],
+   "rh": [
+    {
+     "at": 0.74,
+     "strength": 0.2,
+     "pos": [
+      0.335,
+      0.0,
+      -0.5
+     ]
+    }
+   ],
+   "moments": [
+    {
+     "kind": "exhale",
+     "at": 0.7,
+     "strength": 0.35,
+     "pos": [
+      -0.088,
+      0.946,
+      1.689
+     ]
+    },
+    {
+     "kind": "bodyfall",
+     "at": 2.6,
+     "strength": 0.25,
+     "pos": [
+      -0.0,
+      0.0,
+      -0.0
+     ]
+    },
+    {
+     "kind": "exhale",
+     "at": 3.5,
+     "strength": 0.5,
+     "pos": [
+      -0.0,
+      0.975,
+      1.666
+     ]
+    }
+   ]
+  },
+  "bed_drop": {
+   "seconds": 3.4,
+   "loop": false,
+   "lf": [],
+   "rf": [],
+   "lh": [],
+   "rh": [],
+   "moments": [
+    {
+     "kind": "exhale",
+     "at": 1.3,
+     "strength": 0.5,
+     "pos": [
+      -0.538,
+      0.961,
+      1.669
+     ]
+    },
+    {
+     "kind": "exhale",
+     "at": 2.9,
+     "strength": 0.4,
+     "pos": [
+      -1.059,
+      0.295,
+      0.938
+     ]
+    }
+   ]
+  },
+  "bed_knead": {
+   "seconds": 4.1,
+   "loop": true,
+   "lf": [
+    {
+     "at": 0.5,
+     "strength": 0.3,
+     "pos": [
+      -0.18,
+      0.0,
+      1.09
+     ]
+    },
+    {
+     "at": 1.7,
+     "strength": 0.34,
+     "pos": [
+      -0.18,
+      0.0,
+      1.09
+     ]
+    },
+    {
+     "at": 2.84,
+     "strength": 0.26,
+     "pos": [
+      -0.18,
+      0.0,
+      1.09
+     ]
+    }
+   ],
+   "rf": [
+    {
+     "at": 1.09,
+     "strength": 0.26,
+     "pos": [
+      0.18,
+      0.0,
+      1.05
+     ]
+    },
+    {
+     "at": 2.28,
+     "strength": 0.3,
+     "pos": [
+      0.18,
+      0.0,
+      1.05
+     ]
+    },
+    {
+     "at": 3.52,
+     "strength": 0.32,
+     "pos": [
+      0.18,
+      0.0,
+      1.05
+     ]
+    }
+   ],
+   "lh": [],
+   "rh": [],
+   "moments": [
+    {
+     "kind": "exhale",
+     "at": 1.0,
+     "strength": 0.4,
+     "pos": [
+      -0.054,
+      0.805,
+      1.581
+     ]
+    },
+    {
+     "kind": "exhale",
+     "at": 2.95,
+     "strength": 0.4,
+     "pos": [
+      -0.026,
+      0.769,
+      1.582
+     ]
+    }
+   ]
+  },
+  "bed_knead_down": {
+   "seconds": 3.6,
+   "loop": false,
+   "lf": [
+    {
+     "at": 0.92,
+     "strength": 0.2,
+     "pos": [
+      -0.25,
+      0.0,
+      1.47
+     ]
+    }
+   ],
+   "rf": [
+    {
+     "at": 1.2,
+     "strength": 0.2,
+     "pos": [
+      0.22,
+      0.0,
+      1.4
+     ]
+    }
+   ],
+   "lh": [
+    {
+     "at": 0.8,
+     "strength": 0.2,
+     "pos": [
+      -0.335,
+      0.0,
+      -0.6
+     ]
+    }
+   ],
+   "rh": [
+    {
+     "at": 0.5,
+     "strength": 0.2,
+     "pos": [
+      0.335,
+      0.0,
+      -0.5
+     ]
+    }
+   ],
+   "moments": [
+    {
+     "kind": "exhale",
+     "at": 0.4,
+     "strength": 0.4,
+     "pos": [
+      -0.0,
+      0.812,
+      1.607
+     ]
+    },
+    {
+     "kind": "bodyfall",
+     "at": 2.0,
+     "strength": 0.25,
+     "pos": [
+      -0.0,
+      0.0,
+      0.001
+     ]
+    },
+    {
+     "kind": "exhale",
+     "at": 2.9000000000000004,
+     "strength": 0.5,
+     "pos": [
+      -0.0,
+      0.974,
+      1.666
+     ]
+    }
+   ]
+  },
+  "bed_knead_low": {
+   "seconds": 3.6,
+   "loop": false,
+   "lf": [],
+   "rf": [],
+   "lh": [],
+   "rh": [],
+   "moments": [
+    {
+     "kind": "exhale",
+     "at": 1.6,
+     "strength": 0.35,
+     "pos": [
+      -0.021,
+      0.927,
+      1.655
+     ]
+    }
+   ]
+  },
+  "bed_rest": {
+   "seconds": 10.0,
+   "loop": true,
+   "lf": [],
+   "rf": [],
+   "lh": [],
+   "rh": [],
+   "moments": [
+    {
+     "kind": "exhale",
+     "at": 2.6,
+     "strength": 0.25,
+     "pos": [
+      -0.214,
+      0.994,
+      1.608
+     ]
+    },
+    {
+     "kind": "exhale",
+     "at": 7.6,
+     "strength": 0.25,
+     "pos": [
+      0.19,
+      0.992,
+      1.621
+     ]
+    }
+   ]
+  },
+  "bed_sleep": {
+   "seconds": 12.0,
+   "loop": true,
+   "lf": [],
+   "rf": [],
+   "lh": [],
+   "rh": [],
+   "moments": [
+    {
+     "kind": "exhale",
+     "at": 3.0,
+     "strength": 0.35,
+     "pos": [
+      -1.064,
+      0.308,
+      0.939
+     ]
+    },
+    {
+     "kind": "exhale",
+     "at": 9.0,
+     "strength": 0.35,
+     "pos": [
+      -1.064,
+      0.308,
+      0.939
+     ]
+    }
+   ]
+  },
+  "bed_spin": {
+   "seconds": 4.8,
+   "loop": false,
+   "lf": [
+    {
+     "at": 0.727,
+     "strength": 0.25,
+     "pos": [
+      -0.504,
+      0.0,
+      0.762
+     ]
+    },
+    {
+     "at": 1.307,
+     "strength": 0.25,
+     "pos": [
+      -1.063,
+      0.0,
+      0.364
+     ]
+    },
+    {
+     "at": 1.887,
+     "strength": 0.25,
+     "pos": [
+      -0.891,
+      0.0,
+      -0.536
+     ]
+    },
+    {
+     "at": 2.467,
+     "strength": 0.25,
+     "pos": [
+      0.025,
+      0.0,
+      -0.557
+     ]
+    },
+    {
+     "at": 3.047,
+     "strength": 0.25,
+     "pos": [
+      0.239,
+      0.0,
+      0.334
+     ]
+    },
+    {
+     "at": 3.627,
+     "strength": 0.25,
+     "pos": [
+      -0.153,
+      0.0,
+      1.084
+     ]
+    }
+   ],
+   "rf": [
+    {
+     "at": 1.017,
+     "strength": 0.25,
+     "pos": [
+      -0.491,
+      0.0,
+      1.165
+     ]
+    },
+    {
+     "at": 1.597,
+     "strength": 0.25,
+     "pos": [
+      -1.544,
+      0.0,
+      0.247
+     ]
+    },
+    {
+     "at": 2.177,
+     "strength": 0.25,
+     "pos": [
+      -0.877,
+      0.0,
+      -1.032
+     ]
+    },
+    {
+     "at": 2.757,
+     "strength": 0.25,
+     "pos": [
+      0.512,
+      0.0,
+      -0.648
+     ]
+    },
+    {
+     "at": 3.337,
+     "strength": 0.25,
+     "pos": [
+      0.529,
+      0.0,
+      0.73
+     ]
+    },
+    {
+     "at": 3.917,
+     "strength": 0.25,
+     "pos": [
+      0.183,
+      0.0,
+      1.048
+     ]
+    }
+   ],
+   "lh": [
+    {
+     "at": 1.157,
+     "strength": 0.25,
+     "pos": [
+      -0.233,
+      0.0,
+      -0.331
+     ]
+    },
+    {
+     "at": 1.737,
+     "strength": 0.25,
+     "pos": [
+      -0.038,
+      0.0,
+      0.126
+     ]
+    },
+    {
+     "at": 2.317,
+     "strength": 0.25,
+     "pos": [
+      -0.443,
+      0.0,
+      0.416
+     ]
+    },
+    {
+     "at": 2.897,
+     "strength": 0.25,
+     "pos": [
+      -0.812,
+      0.0,
+      0.08
+     ]
+    },
+    {
+     "at": 3.477,
+     "strength": 0.25,
+     "pos": [
+      -0.589,
+      0.0,
+      -0.344
+     ]
+    },
+    {
+     "at": 4.057,
+     "strength": 0.25,
+     "pos": [
+      -0.265,
+      0.0,
+      -0.78
+     ]
+    }
+   ],
+   "rh": [
+    {
+     "at": 0.867,
+     "strength": 0.25,
+     "pos": [
+      0.216,
+      0.0,
+      -0.789
+     ]
+    },
+    {
+     "at": 1.447,
+     "strength": 0.25,
+     "pos": [
+      0.52,
+      0.0,
+      0.146
+     ]
+    },
+    {
+     "at": 2.027,
+     "strength": 0.25,
+     "pos": [
+      -0.346,
+      0.0,
+      0.965
+     ]
+    },
+    {
+     "at": 2.607,
+     "strength": 0.25,
+     "pos": [
+      -1.329,
+      0.0,
+      0.29
+     ]
+    },
+    {
+     "at": 3.187,
+     "strength": 0.25,
+     "pos": [
+      -0.874,
+      0.0,
+      -0.812
+     ]
+    },
+    {
+     "at": 3.767,
+     "strength": 0.25,
+     "pos": [
+      0.256,
+      0.0,
+      -0.689
+     ]
+    }
+   ],
+   "moments": [
+    {
+     "kind": "exhale",
+     "at": 0.5,
+     "strength": 0.35,
+     "pos": [
+      -0.185,
+      0.829,
+      1.576
+     ]
+    },
+    {
+     "kind": "exhale",
+     "at": 2.6,
+     "strength": 0.3,
+     "pos": [
+      0.552,
+      0.727,
+      -0.668
+     ]
+    },
+    {
+     "kind": "exhale",
+     "at": 4.45,
+     "strength": 0.45,
+     "pos": [
+      0.049,
+      0.797,
+      1.579
+     ]
+    }
+   ]
+  },
+  "bed_up": {
+   "seconds": 3.0,
+   "loop": false,
+   "lf": [
+    {
+     "at": 1.66,
+     "strength": 0.25,
+     "pos": [
+      -0.23,
+      0.0,
+      0.93
+     ]
+    }
+   ],
+   "rf": [
+    {
+     "at": 2.0,
+     "strength": 0.25,
+     "pos": [
+      0.23,
+      0.0,
+      0.77
+     ]
+    }
+   ],
+   "lh": [
+    {
+     "at": 2.66,
+     "strength": 0.25,
+     "pos": [
+      -0.235,
+      0.0,
+      -0.92
+     ]
+    }
+   ],
+   "rh": [
+    {
+     "at": 2.32,
+     "strength": 0.25,
+     "pos": [
+      0.235,
+      0.0,
+      -0.74
+     ]
+    }
+   ],
+   "moments": [
+    {
+     "kind": "exhale",
+     "at": 0.6,
+     "strength": 0.4,
+     "pos": [
+      -0.0,
+      1.07,
+      1.7
+     ]
+    }
+   ]
+  },
+  "bed_up_quick": {
+   "seconds": 1.6,
+   "loop": false,
+   "lf": [
+    {
+     "at": 0.885,
+     "strength": 0.25,
+     "pos": [
+      -0.23,
+      0.0,
+      0.93
+     ]
+    }
+   ],
+   "rf": [
+    {
+     "at": 1.067,
+     "strength": 0.25,
+     "pos": [
+      0.23,
+      0.0,
+      0.77
+     ]
+    }
+   ],
+   "lh": [
+    {
+     "at": 1.419,
+     "strength": 0.25,
+     "pos": [
+      -0.235,
+      0.0,
+      -0.92
+     ]
+    }
+   ],
+   "rh": [
+    {
+     "at": 1.237,
+     "strength": 0.25,
+     "pos": [
+      0.235,
+      0.0,
+      -0.74
+     ]
+    }
+   ],
+   "moments": [
+    {
+     "kind": "exhale",
+     "at": 0.32,
+     "strength": 0.4,
+     "pos": [
+      -0.0,
+      1.068,
+      1.7
+     ]
+    }
+   ]
+  },
+  "bed_wake": {
+   "seconds": 2.0,
+   "loop": false,
+   "lf": [],
+   "rf": [],
+   "lh": [],
+   "rh": [],
+   "moments": [
+    {
+     "kind": "exhale",
+     "at": 0.5,
+     "strength": 0.4,
+     "pos": [
+      -1.009,
+      0.451,
+      1.245
+     ]
+    }
+   ]
+  },
+  "drink": {
+   "seconds": 9.0,
+   "loop": true,
+   "lf": [],
+   "rf": [],
+   "lh": [],
+   "rh": [],
+   "moments": [
+    {
+     "kind": "exhale",
+     "at": 6.3,
+     "strength": 0.35,
+     "pos": [
+      -0.0,
+      1.068,
+      1.698
+     ]
+    }
+   ]
+  },
+  "drink_in": {
+   "seconds": 1.9,
+   "loop": false,
+   "lf": [],
+   "rf": [],
+   "lh": [],
+   "rh": [],
+   "moments": [
+    {
+     "kind": "exhale",
+     "at": 1.33,
+     "strength": 0.3,
+     "pos": [
+      -0.007,
+      1.014,
+      1.67
+     ]
+    }
+   ]
+  },
+  "drink_low": {
+   "seconds": 9.0,
+   "loop": true,
+   "lf": [],
+   "rf": [],
+   "lh": [],
+   "rh": [],
+   "moments": [
+    {
+     "kind": "exhale",
+     "at": 6.3,
+     "strength": 0.35,
+     "pos": [
+      -0.0,
+      0.425,
+      1.618
+     ]
+    }
+   ]
+  },
+  "drink_low_in": {
+   "seconds": 1.9,
+   "loop": false,
+   "lf": [
+    {
+     "at": 0.56,
+     "strength": 0.2,
+     "pos": [
+      -0.23,
+      0.0,
+      1.03
+     ]
+    }
+   ],
+   "rf": [
+    {
+     "at": 0.98,
+     "strength": 0.2,
+     "pos": [
+      0.23,
+      0.0,
+      0.71
+     ]
+    }
+   ],
+   "lh": [],
+   "rh": [],
+   "moments": [
+    {
+     "kind": "exhale",
+     "at": 1.33,
+     "strength": 0.3,
+     "pos": [
+      -0.007,
+      0.428,
+      1.565
+     ]
+    }
+   ]
+  },
+  "drink_low_out": {
+   "seconds": 2.0,
+   "loop": false,
+   "lf": [
+    {
+     "at": 1.31,
+     "strength": 0.2,
+     "pos": [
+      -0.23,
+      0.0,
+      0.93
+     ]
+    }
+   ],
+   "rf": [
+    {
+     "at": 1.73,
+     "strength": 0.2,
+     "pos": [
+      0.23,
+      0.0,
+      0.77
+     ]
+    }
+   ],
+   "lh": [],
+   "rh": [],
+   "moments": [
+    {
+     "kind": "exhale",
+     "at": 1.4,
+     "strength": 0.3,
+     "pos": [
+      -0.029,
+      1.074,
+      1.772
+     ]
+    }
+   ]
+  },
+  "drink_out": {
+   "seconds": 2.0,
+   "loop": false,
+   "lf": [],
+   "rf": [],
+   "lh": [],
+   "rh": [],
+   "moments": [
+    {
+     "kind": "exhale",
+     "at": 1.4,
+     "strength": 0.3,
+     "pos": [
+      -0.029,
+      1.214,
+      1.768
+     ]
+    }
+   ]
+  },
+  "eat_trough": {
+   "seconds": 10.0,
+   "loop": true,
+   "lf": [],
+   "rf": [],
+   "lh": [],
+   "rh": [],
+   "moments": [
+    {
+     "kind": "exhale",
+     "at": 6.3,
+     "strength": 0.35,
+     "pos": [
+      -0.007,
+      1.091,
+      1.676
+     ]
+    }
+   ]
+  },
+  "eat_trough_in": {
+   "seconds": 1.9,
+   "loop": false,
+   "lf": [],
+   "rf": [],
+   "lh": [],
+   "rh": [],
+   "moments": [
+    {
+     "kind": "exhale",
+     "at": 1.33,
+     "strength": 0.3,
+     "pos": [
+      -0.007,
+      1.039,
+      1.673
+     ]
+    }
+   ]
+  },
+  "eat_trough_out": {
+   "seconds": 2.0,
+   "loop": false,
+   "lf": [],
+   "rf": [],
+   "lh": [],
+   "rh": [],
+   "moments": [
+    {
+     "kind": "exhale",
+     "at": 1.4,
+     "strength": 0.3,
+     "pos": [
+      -0.029,
+      1.22,
+      1.768
+     ]
+    }
+   ]
+  }
+ }
+}

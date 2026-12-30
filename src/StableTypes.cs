@@ -27,7 +27,12 @@ internal readonly record struct StableReply(bool Ok, string Key, object?[] Args)
 }
 
 /// <summary>A word inside a line that is a key of <see cref="Texts"/> itself ("Your horse"): each reader gets it in their language.</summary>
-internal sealed record TextKey(string Key);
+internal sealed record TextKey(string Key)
+{
+    /// <summary>Keep a given name verbatim. Otherwise let the reader's game language supply the name.</summary>
+    internal static object MountName(string? name, bool isDragon, Mount? mount = null) =>
+        name is { Length: > 0 } ? name : new TextKey(isDragon ? DragonArmor.HerName : mount?.Words["horse/yours"] ?? "horse/yours");
+}
 
 /// <summary>Where a player's horse is.</summary>
 internal enum HorseWhereabouts
@@ -90,6 +95,12 @@ internal sealed record HorseState
     public bool GoesHome { get; init; }
     /// <summary>It would go for its owner's foes, but not yet: it still lives in the body it had in the wild (HorseKeeper.Body.cs).</summary>
     public bool FightsLater { get; init; }
+    /// <summary>Current food, water and rest (0 to 1 each); full when care is off or untouched.</summary>
+    public CareSnapshot Care { get; init; } = CareSnapshot.Full;
+    /// <summary>Assigned place id, or null when it has none.</summary>
+    public Guid? HomePlace { get; init; }
+    /// <summary>True when this mount has run away and waits in the world to be won back.</summary>
+    public bool RanAway { get; init; }
 
     public bool HasHorse => Where != HorseWhereabouts.None;
     public bool IsOut => Where is HorseWhereabouts.Out or HorseWhereabouts.Ridden;

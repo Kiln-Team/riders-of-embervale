@@ -50,6 +50,7 @@ internal static class HorseEffects
 
     private static HorseEffectDirector? _director;
     private static ArmorMoments? _moments;
+    private static LiveEffects? _stage;
     private static ModContext? _context;
 
     /// <summary>Starts listening. Call from <see cref="Mod.OnLoad"/>.</summary>
@@ -58,8 +59,9 @@ internal static class HorseEffects
         ArgumentNullException.ThrowIfNull(mod);
         Detach();
         var context = _context = mod.Context;
+        var stage = _stage = new LiveEffects(context.Log);
         var moments = _moments = new ArmorMoments(new LiveMoments(context.Log, static horse => ArmorOn(horse)), ArmorRows.Told, ArmorRows.ToldSounds, ArmorRows.Instead, () => Amount());
-        var director = _director = new HorseEffectDirector(new LiveEffects(context.Log), () => Amount()) { Tells = moments.Happens };
+        var director = _director = new HorseEffectDirector(stage, () => Amount()) { Tells = moments.Happens };
         director.Listen();
         moments.Listen();
         HorseSounds.InsteadOf = moments.InsteadOf;
@@ -71,6 +73,15 @@ internal static class HorseEffects
         });
     }
 
+    /// <summary>Plays the usual small arrival puff at <paramref name="at"/> (used when a mount gears up right at its roost).</summary>
+    internal static void BurstAt(WorldPosition at, double yawDegrees)
+    {
+        var amount = Amount();
+        if (amount == EffectsAmount.Off || _stage is not { } stage) return;
+        var count = amount == EffectsAmount.Reduced ? HorseEffectDirector.ReducedCount : 1f;
+        _ = stage.PlayAt(HorseLooks.ArriveBurst, at, yawDegrees, count, TimeSpan.FromSeconds(HorseEffectDirector.Lasts[HorseLooks.ArriveBurst]));
+    }
+
     /// <summary>Stops listening and ends every effect that still runs.</summary>
     internal static void Detach()
     {
@@ -79,7 +90,7 @@ internal static class HorseEffects
         _moments?.Stop();
         HorseSounds.InsteadOf = static (_, _) => null;
         ArmorOn = static _ => null;
-        (_director, _moments, _context) = (null, null, null);
+        (_director, _moments, _stage, _context) = (null, null, null, null);
     }
 
     private static void OnTick(in TickInfo tick)

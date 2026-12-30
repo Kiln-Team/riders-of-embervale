@@ -65,6 +65,9 @@ internal sealed class HorseTurns(Logger log)
     internal static readonly uint Turn = PlayerAnimStates.IdOf(new Guid("7796b712-eb94-589c-8b75-4c3401114592"));
     /// <summary>The same for the metres per second that one brakes from as it comes down from a leap (<see cref="LeapBrake"/>): kiln-warhorse:input/lands.</summary>
     internal static readonly uint Lands = PlayerAnimStates.IdOf(new Guid("06f9c541-c58c-5f78-9523-c25975d74b01"));
+    // A ledge hop has no landing brake. Reserve a negative value in that same
+    // number while it is in progress, keeping the graph within its 16 inputs.
+    internal const float ShortHop = -1;
     private const double TriesAgain = 1;
 
     /// <summary>What a body is told: its turn, and for one that flies how steeply, and for one whose hind legs hang the same two for them. For one that leaps, what it brakes from. For one whose gaits lie in one state, which.</summary>
@@ -155,6 +158,7 @@ internal sealed class HorseTurns(Logger log)
         ref var numbers = ref e.WriteUnmarked<GraphNumbers>(Component);
         numbers.Set(Turn, float.IsNaN(turn) ? 0 : turn);
         if (told.Lands is { } lands) numbers.Set(Lands, lands);
+        else if (numbers.Get(Lands) == ShortHop) numbers.Set(Lands, 0);
         if (told.Gait is { } gait) numbers.Set(Goes.GaitId, gait);
         if (told.Climb is { } climb)
         {

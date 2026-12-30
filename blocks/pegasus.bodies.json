@@ -17,7 +17,11 @@
         "Generic02": "wing_hand_L",
         "Generic03": "wing_hand_R",
         "Generic04": "wing_primary08_tip_L",
-        "Generic05": "wing_primary08_tip_R"
+        "Generic05": "wing_primary08_tip_R",
+        "Generic06": "f_sole_L",
+        "Generic07": "f_sole_R",
+        "Generic08": "r_sole_L",
+        "Generic09": "r_sole_R"
       },
       "size": {
         "radius": 0.65,

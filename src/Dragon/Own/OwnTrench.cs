@@ -46,8 +46,9 @@ internal interface IOwnDigWorld
 internal sealed class OwnDigs(IOwnDigWorld world)
 {
     /// <param name="Of">Where the jet met what this blast is for.</param>
+    /// <param name="Way">Where the jet was going, for a wall.</param>
     /// <param name="Asked">Nobody knew then what stood there.</param>
-    private readonly record struct Due(WorldPosition At, double When, OwnStruck What, WorldPosition Of, bool Asked = false);
+    private readonly record struct Due(WorldPosition At, double When, OwnStruck What, WorldPosition Of, Vector3 Way = default, bool Asked = false);
 
     /// <summary>What one dragon's jet has been doing.</summary>
     private sealed class Jet
@@ -56,6 +57,8 @@ internal sealed class OwnDigs(IOwnDigWorld world)
         internal readonly List<Due> Waits = [];
         /// <summary>Where this breath has dug.</summary>
         internal readonly List<WorldPosition> Made = [];
+        /// <summary>Where this breath has met something standing.</summary>
+        internal readonly List<(WorldPosition At, Vector3 Way)> Tried = [];
         /// <summary>The last place of its way over the ground.</summary>
         internal WorldPosition? Last;
         internal double StruckAt = double.NegativeInfinity, Began;
@@ -68,6 +71,7 @@ internal sealed class OwnDigs(IOwnDigWorld world)
     private readonly Queue<(int, int)> _squares = [];
     /// <summary>Where something standing has been broken through, and the way of the jet there.</summary>
     private readonly List<(WorldPosition At, Vector3 Way)> _holes = [];
+    private FireDestroys _destroys = FireDestroys.AlsoBases;
     private double _now;
 
     private const double Square = 2;
@@ -77,7 +81,11 @@ internal sealed class OwnDigs(IOwnDigWorld world)
         if (!_jets.TryGetValue(dragon, out var jet)) jet = _jets[dragon] = new();
         jet.Rider = rider;
         var dark = _now - jet.StruckAt;
-        if (dark > OwnNumbers.BreathEnds) jet.Made.Clear();
+        if (dark > OwnNumbers.BreathEnds)
+        {
+            jet.Made.Clear();
+            jet.Tried.Clear();
+        }
         if (dark > OwnNumbers.WayBreaks) jet.Last = null;
         jet.StruckAt = _now;
         if (jet.Came == default) jet.Began = _now;
@@ -100,6 +108,8 @@ internal sealed class OwnDigs(IOwnDigWorld world)
     internal IReadOnlyList<(EntityId Rider, OwnBlast Blast)> Step(double seconds, FireDestroys destroys)
     {
         _now += seconds;
+        var opened = destroys > _destroys;
+        _destroys = destroys;
         var waiting = 0;
         foreach (var jet in _jets.Values)
         {
@@ -108,7 +118,18 @@ internal sealed class OwnDigs(IOwnDigWorld world)
                 world.Breathed(jet.Rider, jet.Came);
                 jet.Came = default;
             }
-            bool Late(Due due) => destroys == FireDestroys.Nothing || _now > due.When + OwnNumbers.BlastLate;
+            if (destroys == FireDestroys.Nothing)
+            {
+                while (jet.Waits.Count > 0)
+                {
+                    var due = jet.Waits[0];
+                    jet.Waits.RemoveAt(0);
+                    Forgets(jet, due);
+                }
+                continue;
+            }
+            if (opened) jet.Tried.RemoveAll(h => !jet.Waits.Exists(d => d.What == OwnStruck.Wall && d.Of == h.At));
+            bool Late(Due due) => _now > due.When + OwnNumbers.BlastLate;
             while (jet.Waits.FindIndex(d => d.Asked && Late(d)) is >= 0 and var i) jet.Came = jet.Came with { Unknown = jet.Came.Unknown + Forgets(jet, jet.Waits[i]) };
             jet.Came = jet.Came with { Late = jet.Came.Late + jet.Waits.RemoveAll(Late) };
             if (jet.Waits.Count > 0) waiting++;
@@ -149,6 +170,7 @@ internal sealed class OwnDigs(IOwnDigWorld world)
                     continue;
                 }
                 if (due.What == OwnStruck.Ground) Remembers(due.At);
+                else Remembers(due.Of, due.Way);
                 jet.Came = jet.Came with { Blasts = jet.Came.Blasts + 1, First = jet.Came.Blasts == 0 ? _now - jet.Began : jet.Came.First };
                 blasts.Add((jet.Rider, blast));
             }
@@ -164,6 +186,7 @@ internal sealed class OwnDigs(IOwnDigWorld world)
         _was.Clear();
         _squares.Clear();
         _holes.Clear();
+        _destroys = FireDestroys.AlsoBases;
     }
 
     // ---------------------------------------------------------------------------------------------------------- the way of it
@@ -171,19 +194,18 @@ internal sealed class OwnDigs(IOwnDigWorld world)
     private void Breaks(Jet jet, in OwnStrike strike)
     {
         jet.Last = null;
-        if (Holed(strike.At)) return;
-        _holes.Add((strike.At, strike.Way));
-        if (_holes.Count > OwnNumbers.HolesKept) _holes.RemoveAt(0);
+        if (Holed(_holes, strike.At) || Holed(jet.Tried, strike.At)) return;
+        jet.Tried.Add((strike.At, strike.Way));
         for (var i = 0; i < OwnNumbers.BlastsInto; i++)
         {
             var on = OwnNumbers.IntoFirst + i * OwnNumbers.IntoApart;
-            jet.Waits.Add(new(Along(strike.At, strike.Way, on), _now + i * OwnNumbers.IntoEvery, OwnStruck.Wall, strike.At));
+            jet.Waits.Add(new(Along(strike.At, strike.Way, on), _now + i * OwnNumbers.IntoEvery, OwnStruck.Wall, strike.At, strike.Way));
         }
     }
 
-    private bool Holed(WorldPosition at)
+    private static bool Holed(List<(WorldPosition At, Vector3 Way)> holes, WorldPosition at)
     {
-        foreach (var (from, way) in _holes)
+        foreach (var (from, way) in holes)
         {
             var off = Between(from, at);
             var on = Vector3.Dot(off, way);
@@ -226,11 +248,11 @@ internal sealed class OwnDigs(IOwnDigWorld world)
         jet.Waits.Add(new(at, _now, OwnStruck.Ground, at));
     }
 
-    /// <summary>Nothing was struck there, as nobody knew in time what stands there: a jet that stays on it or comes back finds it as if it had never been.</summary>
+    /// <summary>Nothing was struck there, as nobody knew in time what stands there or the setting spared it: a jet that stays on it or comes back finds it as if it had never been.</summary>
     /// <returns>How many blasts that were.</returns>
     private int Forgets(Jet jet, Due due)
     {
-        if (due.What == OwnStruck.Wall) _holes.RemoveAll(h => h.At == due.Of);
+        if (due.What == OwnStruck.Wall) jet.Tried.RemoveAll(h => h.At == due.Of);
         else
         {
             jet.Made.Remove(due.Of);
@@ -285,6 +307,13 @@ internal sealed class OwnDigs(IOwnDigWorld world)
         _was[square] = at;
         _squares.Enqueue(square);
         if (_squares.Count > OwnNumbers.SquaresKept) _was.Remove(_squares.Dequeue());
+    }
+
+    private void Remembers(WorldPosition at, Vector3 way)
+    {
+        if (_holes.Exists(h => h.At == at && h.Way == way)) return;
+        _holes.Add((at, way));
+        if (_holes.Count > OwnNumbers.HolesKept) _holes.RemoveAt(0);
     }
 
     private static (int, int) SquareOf(WorldPosition at) => ((int)Math.Floor(at.X / Square), (int)Math.Floor(at.Z / Square));

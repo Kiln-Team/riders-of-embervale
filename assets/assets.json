@@ -13883,6 +13883,14 @@
     },
     {
       "kind": "resource",
+      "guid": "692e0514-5b36-59bd-80b5-60c8bb8d4e1b",
+      "type": "keen::anim_graph::tool_graph::FeetIKSettings",
+      "part": 0,
+      "file": "cooked/feet_warhorse-moves.bin",
+      "mode": "new"
+    },
+    {
+      "kind": "resource",
       "guid": "043195a1-43b3-5026-baa2-2c74e68b41b1",
       "type": "keen::anim_graph::runtime_graph::AnimationGraphResource2_0",
       "part": 0,
@@ -13895,6 +13903,14 @@
       "type": "keen::anim_graph::runtime_graph::AnimationGraphResource2_0",
       "part": 0,
       "file": "cooked/graph_warhorse-bare.bin",
+      "mode": "new"
+    },
+    {
+      "kind": "resource",
+      "guid": "9d930d2f-1038-561f-89ec-e3b467d56416",
+      "type": "keen::anim_graph::tool_graph::FeetIKSettings",
+      "part": 0,
+      "file": "cooked/feet_warhorse-bare.bin",
       "mode": "new"
     },
     {
@@ -13919,6 +13935,14 @@
       "type": "keen::anim_graph::BoneMaskResource",
       "part": 0,
       "file": "cooked/mask_pegasus-moves.hind.bin",
+      "mode": "new"
+    },
+    {
+      "kind": "resource",
+      "guid": "e8e66b2a-3433-5954-965c-46d703c814d7",
+      "type": "keen::anim_graph::tool_graph::FeetIKSettings",
+      "part": 0,
+      "file": "cooked/feet_pegasus-moves.bin",
       "mode": "new"
     },
     {
@@ -19474,6 +19498,380 @@
     },
     {
       "kind": "blob",
+      "file": "cooked/sound/dragon.roost-bite-1.qoa",
+      "side": "client"
+    },
+    {
+      "kind": "resource",
+      "guid": "23d3f77b-e6cf-5b25-8bca-c76d50f5d85f",
+      "type": "keen::SoundResource",
+      "part": 0,
+      "file": "cooked/sound/dragon.roost-bite-1.sound.bin",
+      "mode": "new",
+      "side": "client",
+      "patch": [
+        {
+          "offset": 24,
+          "blob": "cooked/sound/dragon.roost-bite-1.qoa"
+        }
+      ]
+    },
+    {
+      "kind": "blob",
+      "file": "cooked/sound/dragon.roost-bite-2.qoa",
+      "side": "client"
+    },
+    {
+      "kind": "resource",
+      "guid": "c705d1aa-dc76-5966-a1c2-e3bcc9a1ca10",
+      "type": "keen::SoundResource",
+      "part": 0,
+      "file": "cooked/sound/dragon.roost-bite-2.sound.bin",
+      "mode": "new",
+      "side": "client",
+      "patch": [
+        {
+          "offset": 24,
+          "blob": "cooked/sound/dragon.roost-bite-2.qoa"
+        }
+      ]
+    },
+    {
+      "kind": "blob",
+      "file": "cooked/sound/dragon.roost-bite-3.qoa",
+      "side": "client"
+    },
+    {
+      "kind": "resource",
+      "guid": "3113b132-ed89-5555-a459-5449d3feefa9",
+      "type": "keen::SoundResource",
+      "part": 0,
+      "file": "cooked/sound/dragon.roost-bite-3.sound.bin",
+      "mode": "new",
+      "side": "client",
+      "patch": [
+        {
+          "offset": 24,
+          "blob": "cooked/sound/dragon.roost-bite-3.qoa"
+        }
+      ]
+    },
+    {
+      "kind": "resource",
+      "guid": "9da8b6b1-b079-5119-b004-ce3ebc6fb44c",
+      "type": "keen::SoundResource",
+      "part": 0,
+      "file": "cooked/sound/dragon.roost-hand-1.sound.bin",
+      "mode": "new",
+      "side": "client"
+    },
+    {
+      "kind": "resource",
+      "guid": "8138d1ab-2990-52fc-8be6-d00a12301970",
+      "type": "keen::SoundResource",
+      "part": 0,
+      "file": "cooked/sound/dragon.roost-hand-2.sound.bin",
+      "mode": "new",
+      "side": "client"
+    },
+    {
+      "kind": "blob",
+      "file": "cooked/sound/dragon.roost-in-1.qoa",
+      "side": "client"
+    },
+    {
+      "kind": "resource",
+      "guid": "6e5e3772-5da7-57ed-81e4-a7d3d92abe16",
+      "type": "keen::SoundResource",
+      "part": 0,
+      "file": "cooked/sound/dragon.roost-in-1.sound.bin",
+      "mode": "new",
+      "side": "client",
+      "patch": [
+        {
+          "offset": 24,
+          "blob": "cooked/sound/dragon.roost-in-1.qoa"
+        }
+      ]
+    },
+    {
+      "kind": "blob",
+      "file": "cooked/sound/dragon.roost-in-2.qoa",
+      "side": "client"
+    },
+    {
+      "kind": "resource",
+      "guid": "b880991c-a329-594a-b3ff-051bfec94ff1",
+      "type": "keen::SoundResource",
+      "part": 0,
+      "file": "cooked/sound/dragon.roost-in-2.sound.bin",
+      "mode": "new",
+      "side": "client",
+      "patch": [
+        {
+          "offset": 24,
+          "blob": "cooked/sound/dragon.roost-in-2.qoa"
+        }
+      ]
+    },
+    {
+      "kind": "blob",
+      "file": "cooked/sound/dragon.roost-in-3.qoa",
+      "side": "client"
+    },
+    {
+      "kind": "resource",
+      "guid": "9396bcc0-8972-5ef8-8998-122d7614638b",
+      "type": "keen::SoundResource",
+      "part": 0,
+      "file": "cooked/sound/dragon.roost-in-3.sound.bin",
+      "mode": "new",
+      "side": "client",
+      "patch": [
+        {
+          "offset": 24,
+          "blob": "cooked/sound/dragon.roost-in-3.qoa"
+        }
+      ]
+    },
+    {
+      "kind": "resource",
+      "guid": "581da43b-a292-530b-9b58-9372a4486bfe",
+      "type": "keen::SoundResource",
+      "part": 0,
+      "file": "cooked/sound/dragon.roost-lap-1.sound.bin",
+      "mode": "new",
+      "side": "client"
+    },
+    {
+      "kind": "resource",
+      "guid": "a01b5152-49b7-5d8a-b659-aede872169cc",
+      "type": "keen::SoundResource",
+      "part": 0,
+      "file": "cooked/sound/dragon.roost-lap-2.sound.bin",
+      "mode": "new",
+      "side": "client"
+    },
+    {
+      "kind": "resource",
+      "guid": "60c794d0-f3a7-56f7-a96d-d3888f010fac",
+      "type": "keen::SoundResource",
+      "part": 0,
+      "file": "cooked/sound/dragon.roost-lap-3.sound.bin",
+      "mode": "new",
+      "side": "client"
+    },
+    {
+      "kind": "blob",
+      "file": "cooked/sound/dragon.roost-lift.qoa",
+      "side": "client"
+    },
+    {
+      "kind": "resource",
+      "guid": "ccd80aae-e561-528f-b997-9f791ccecd57",
+      "type": "keen::SoundResource",
+      "part": 0,
+      "file": "cooked/sound/dragon.roost-lift.sound.bin",
+      "mode": "new",
+      "side": "client",
+      "patch": [
+        {
+          "offset": 24,
+          "blob": "cooked/sound/dragon.roost-lift.qoa"
+        }
+      ]
+    },
+    {
+      "kind": "blob",
+      "file": "cooked/sound/dragon.roost-nose-1.qoa",
+      "side": "client"
+    },
+    {
+      "kind": "resource",
+      "guid": "a21c25bd-5fed-5b3e-843d-fea70f580519",
+      "type": "keen::SoundResource",
+      "part": 0,
+      "file": "cooked/sound/dragon.roost-nose-1.sound.bin",
+      "mode": "new",
+      "side": "client",
+      "patch": [
+        {
+          "offset": 24,
+          "blob": "cooked/sound/dragon.roost-nose-1.qoa"
+        }
+      ]
+    },
+    {
+      "kind": "blob",
+      "file": "cooked/sound/dragon.roost-nose-2.qoa",
+      "side": "client"
+    },
+    {
+      "kind": "resource",
+      "guid": "06b55965-6e84-57a7-aff0-512832e56740",
+      "type": "keen::SoundResource",
+      "part": 0,
+      "file": "cooked/sound/dragon.roost-nose-2.sound.bin",
+      "mode": "new",
+      "side": "client",
+      "patch": [
+        {
+          "offset": 24,
+          "blob": "cooked/sound/dragon.roost-nose-2.qoa"
+        }
+      ]
+    },
+    {
+      "kind": "blob",
+      "file": "cooked/sound/dragon.roost-nose-3.qoa",
+      "side": "client"
+    },
+    {
+      "kind": "resource",
+      "guid": "fa470a08-8d4f-5218-b52e-c4d90a90e5fd",
+      "type": "keen::SoundResource",
+      "part": 0,
+      "file": "cooked/sound/dragon.roost-nose-3.sound.bin",
+      "mode": "new",
+      "side": "client",
+      "patch": [
+        {
+          "offset": 24,
+          "blob": "cooked/sound/dragon.roost-nose-3.qoa"
+        }
+      ]
+    },
+    {
+      "kind": "blob",
+      "file": "cooked/sound/dragon.roost-nose-4.qoa",
+      "side": "client"
+    },
+    {
+      "kind": "resource",
+      "guid": "0a3cc84e-74fb-59d2-8345-3d6f4685b402",
+      "type": "keen::SoundResource",
+      "part": 0,
+      "file": "cooked/sound/dragon.roost-nose-4.sound.bin",
+      "mode": "new",
+      "side": "client",
+      "patch": [
+        {
+          "offset": 24,
+          "blob": "cooked/sound/dragon.roost-nose-4.qoa"
+        }
+      ]
+    },
+    {
+      "kind": "blob",
+      "file": "cooked/sound/dragon.roost-out-1.qoa",
+      "side": "client"
+    },
+    {
+      "kind": "resource",
+      "guid": "cdc91b46-e2b8-5f21-84ec-78567e429d7c",
+      "type": "keen::SoundResource",
+      "part": 0,
+      "file": "cooked/sound/dragon.roost-out-1.sound.bin",
+      "mode": "new",
+      "side": "client",
+      "patch": [
+        {
+          "offset": 24,
+          "blob": "cooked/sound/dragon.roost-out-1.qoa"
+        }
+      ]
+    },
+    {
+      "kind": "blob",
+      "file": "cooked/sound/dragon.roost-out-2.qoa",
+      "side": "client"
+    },
+    {
+      "kind": "resource",
+      "guid": "c160e032-16e1-53ee-ab30-5b031e28fbb8",
+      "type": "keen::SoundResource",
+      "part": 0,
+      "file": "cooked/sound/dragon.roost-out-2.sound.bin",
+      "mode": "new",
+      "side": "client",
+      "patch": [
+        {
+          "offset": 24,
+          "blob": "cooked/sound/dragon.roost-out-2.qoa"
+        }
+      ]
+    },
+    {
+      "kind": "blob",
+      "file": "cooked/sound/dragon.roost-out-3.qoa",
+      "side": "client"
+    },
+    {
+      "kind": "resource",
+      "guid": "3d101b31-5385-5f40-8858-948669a8dc1f",
+      "type": "keen::SoundResource",
+      "part": 0,
+      "file": "cooked/sound/dragon.roost-out-3.sound.bin",
+      "mode": "new",
+      "side": "client",
+      "patch": [
+        {
+          "offset": 24,
+          "blob": "cooked/sound/dragon.roost-out-3.qoa"
+        }
+      ]
+    },
+    {
+      "kind": "blob",
+      "file": "cooked/sound/dragon.roost-settle.qoa",
+      "side": "client"
+    },
+    {
+      "kind": "resource",
+      "guid": "613d18f8-d3f6-5dc9-87f1-7410184ad327",
+      "type": "keen::SoundResource",
+      "part": 0,
+      "file": "cooked/sound/dragon.roost-settle.sound.bin",
+      "mode": "new",
+      "side": "client",
+      "patch": [
+        {
+          "offset": 24,
+          "blob": "cooked/sound/dragon.roost-settle.qoa"
+        }
+      ]
+    },
+    {
+      "kind": "resource",
+      "guid": "248d8d65-b60e-5fb2-a2c4-2ac253d544f7",
+      "type": "keen::SoundResource",
+      "part": 0,
+      "file": "cooked/sound/dragon.roost-swallow.sound.bin",
+      "mode": "new",
+      "side": "client"
+    },
+    {
+      "kind": "blob",
+      "file": "cooked/sound/dragon.roost-yawn.qoa",
+      "side": "client"
+    },
+    {
+      "kind": "resource",
+      "guid": "8c2ba187-da2b-50e7-9fce-f4a88cca139a",
+      "type": "keen::SoundResource",
+      "part": 0,
+      "file": "cooked/sound/dragon.roost-yawn.sound.bin",
+      "mode": "new",
+      "side": "client",
+      "patch": [
+        {
+          "offset": 24,
+          "blob": "cooked/sound/dragon.roost-yawn.qoa"
+        }
+      ]
+    },
+    {
+      "kind": "blob",
       "file": "cooked/sound/dragon.scrapes-1.qoa",
       "side": "client"
     },
@@ -21302,6 +21700,114 @@
       "type": "keen::SoundContainerResource",
       "part": 0,
       "file": "cooked/sound/dragon-sinks.cue.bin",
+      "mode": "new",
+      "side": "client"
+    },
+    {
+      "kind": "resource",
+      "guid": "9a79a585-30e4-5710-814f-2789abb630d6",
+      "type": "keen::SoundContainerResource",
+      "part": 0,
+      "file": "cooked/sound/dragon-roost-hand.cue.bin",
+      "mode": "new",
+      "side": "client"
+    },
+    {
+      "kind": "resource",
+      "guid": "b8164f25-ce91-593c-b38b-9dd6f716938c",
+      "type": "keen::SoundContainerResource",
+      "part": 0,
+      "file": "cooked/sound/dragon-roost-settle.cue.bin",
+      "mode": "new",
+      "side": "client"
+    },
+    {
+      "kind": "resource",
+      "guid": "e87dea01-c770-5382-aa17-a25c32e30c2b",
+      "type": "keen::SoundContainerResource",
+      "part": 0,
+      "file": "cooked/sound/dragon-roost-lift.cue.bin",
+      "mode": "new",
+      "side": "client"
+    },
+    {
+      "kind": "resource",
+      "guid": "8a5ae7cf-ad2f-5653-b8e6-f9738dcbf994",
+      "type": "keen::SoundContainerResource",
+      "part": 0,
+      "file": "cooked/sound/dragon-roost-chin.cue.bin",
+      "mode": "new",
+      "side": "client"
+    },
+    {
+      "kind": "resource",
+      "guid": "d39f39f5-1385-541d-b7f1-e91ab8d9273b",
+      "type": "keen::SoundContainerResource",
+      "part": 0,
+      "file": "cooked/sound/dragon-roost-in.cue.bin",
+      "mode": "new",
+      "side": "client"
+    },
+    {
+      "kind": "resource",
+      "guid": "a5894740-8905-5449-8767-27796ae07063",
+      "type": "keen::SoundContainerResource",
+      "part": 0,
+      "file": "cooked/sound/dragon-roost-out.cue.bin",
+      "mode": "new",
+      "side": "client"
+    },
+    {
+      "kind": "resource",
+      "guid": "30b87fd8-842d-58ba-9a32-e144ba3cd986",
+      "type": "keen::SoundContainerResource",
+      "part": 0,
+      "file": "cooked/sound/dragon-roost-nose.cue.bin",
+      "mode": "new",
+      "side": "client"
+    },
+    {
+      "kind": "resource",
+      "guid": "f323c1e9-ae7a-5a4a-a39e-83c9dad9e4a2",
+      "type": "keen::SoundContainerResource",
+      "part": 0,
+      "file": "cooked/sound/dragon-roost-murmur.cue.bin",
+      "mode": "new",
+      "side": "client"
+    },
+    {
+      "kind": "resource",
+      "guid": "2de78726-d791-5f7e-a6fa-f0eb297cc5f9",
+      "type": "keen::SoundContainerResource",
+      "part": 0,
+      "file": "cooked/sound/dragon-roost-yawn.cue.bin",
+      "mode": "new",
+      "side": "client"
+    },
+    {
+      "kind": "resource",
+      "guid": "494a3107-0d87-5e03-9d90-0879d6169374",
+      "type": "keen::SoundContainerResource",
+      "part": 0,
+      "file": "cooked/sound/dragon-roost-lap.cue.bin",
+      "mode": "new",
+      "side": "client"
+    },
+    {
+      "kind": "resource",
+      "guid": "d9b7bc66-5932-57b8-a039-815dc5279a24",
+      "type": "keen::SoundContainerResource",
+      "part": 0,
+      "file": "cooked/sound/dragon-roost-bite.cue.bin",
+      "mode": "new",
+      "side": "client"
+    },
+    {
+      "kind": "resource",
+      "guid": "899a9f49-c70f-531a-8c04-035a8bd2fb03",
+      "type": "keen::SoundContainerResource",
+      "part": 0,
+      "file": "cooked/sound/dragon-roost-swallow.cue.bin",
       "mode": "new",
       "side": "client"
     },
@@ -30420,6 +30926,14 @@
     },
     {
       "kind": "resource",
+      "guid": "96fd1e84-bf4f-5a30-9339-9a8d2e3ae02f",
+      "type": "keen::anim_graph::tool_graph::FeetIKSettings",
+      "part": 0,
+      "file": "cooked/feet_croc-moves.bin",
+      "mode": "new"
+    },
+    {
+      "kind": "resource",
       "guid": "ad2d3c65-7eaf-549e-b408-557d7214a9bb",
       "type": "keen::anim_graph::runtime_graph::AnimationGraphResource2_0",
       "part": 0,
@@ -30432,6 +30946,14 @@
       "type": "keen::anim_graph::runtime_graph::AnimationGraphResource2_0",
       "part": 0,
       "file": "cooked/graph_fox-moves.bin",
+      "mode": "new"
+    },
+    {
+      "kind": "resource",
+      "guid": "444d4b19-009b-581f-97a6-3a8a9ec8d18a",
+      "type": "keen::anim_graph::tool_graph::FeetIKSettings",
+      "part": 0,
+      "file": "cooked/feet_fox-moves.bin",
       "mode": "new"
     },
     {
@@ -30452,6 +30974,14 @@
     },
     {
       "kind": "resource",
+      "guid": "5c3de464-95ab-5998-9436-f3c7bd363087",
+      "type": "keen::anim_graph::tool_graph::FeetIKSettings",
+      "part": 0,
+      "file": "cooked/feet_leopard-moves.bin",
+      "mode": "new"
+    },
+    {
+      "kind": "resource",
       "guid": "3fcf2b07-de1c-54ea-a4e1-43f127edbbf5",
       "type": "keen::anim_graph::runtime_graph::AnimationGraphResource2_0",
       "part": 0,
@@ -30464,6 +30994,14 @@
       "type": "keen::anim_graph::runtime_graph::AnimationGraphResource2_0",
       "part": 0,
       "file": "cooked/graph_pegasus-bare.bin",
+      "mode": "new"
+    },
+    {
+      "kind": "resource",
+      "guid": "80a8f968-98ab-5871-b862-ae2ff8be5c61",
+      "type": "keen::anim_graph::tool_graph::FeetIKSettings",
+      "part": 0,
+      "file": "cooked/feet_pegasus-bare.bin",
       "mode": "new"
     },
     {
@@ -30496,6 +31034,14 @@
       "type": "keen::anim_graph::runtime_graph::AnimationGraphResource2_0",
       "part": 0,
       "file": "cooked/graph_turtle-moves.bin",
+      "mode": "new"
+    },
+    {
+      "kind": "resource",
+      "guid": "a7d3cdc5-35ea-5cf4-9aaf-2509b0255c83",
+      "type": "keen::anim_graph::tool_graph::FeetIKSettings",
+      "part": 0,
+      "file": "cooked/feet_turtle-moves.bin",
       "mode": "new"
     },
     {
@@ -34984,6 +35530,14 @@
       "type": "keen::anim_graph::BoneMaskResource",
       "part": 0,
       "file": "cooked/mask_scorpion-moves.guard_struck.bin",
+      "mode": "new"
+    },
+    {
+      "kind": "resource",
+      "guid": "76f679d2-4b4d-5208-8846-0a0290cabffa",
+      "type": "keen::anim_graph::tool_graph::FeetIKSettings",
+      "part": 0,
+      "file": "cooked/feet_scorpion-moves.bin",
       "mode": "new"
     },
     {
@@ -47386,6 +47940,132 @@
     },
     {
       "kind": "blob",
+      "file": "cooked/models_stable_water_trough.blob"
+    },
+    {
+      "kind": "resource",
+      "guid": "613fbaa5-b800-5638-b5b3-d6aa032d31fe",
+      "type": "keen::RenderModel",
+      "part": 0,
+      "file": "cooked/models_stable_water_trough.bin",
+      "mode": "new",
+      "patch": [
+        {
+          "offset": 272,
+          "blob": "cooked/models_stable_water_trough.blob"
+        }
+      ]
+    },
+    {
+      "kind": "blob",
+      "file": "cooked/models_stable_feed_trough.blob"
+    },
+    {
+      "kind": "resource",
+      "guid": "767309f1-6b8c-5c7f-850d-87042c64cced",
+      "type": "keen::RenderModel",
+      "part": 0,
+      "file": "cooked/models_stable_feed_trough.bin",
+      "mode": "new",
+      "patch": [
+        {
+          "offset": 272,
+          "blob": "cooked/models_stable_feed_trough.blob"
+        }
+      ]
+    },
+    {
+      "kind": "blob",
+      "file": "cooked/models_stable_feed_trough_fill.blob"
+    },
+    {
+      "kind": "resource",
+      "guid": "e5bd9586-3d4a-58db-81d9-9eaca643095a",
+      "type": "keen::RenderModel",
+      "part": 0,
+      "file": "cooked/models_stable_feed_trough_fill.bin",
+      "mode": "new",
+      "patch": [
+        {
+          "offset": 272,
+          "blob": "cooked/models_stable_feed_trough_fill.blob"
+        }
+      ]
+    },
+    {
+      "kind": "blob",
+      "file": "cooked/models_stable_stall.blob"
+    },
+    {
+      "kind": "resource",
+      "guid": "18060962-ec22-560c-813a-4372b1d44221",
+      "type": "keen::RenderModel",
+      "part": 0,
+      "file": "cooked/models_stable_stall.bin",
+      "mode": "new",
+      "patch": [
+        {
+          "offset": 272,
+          "blob": "cooked/models_stable_stall.blob"
+        }
+      ]
+    },
+    {
+      "kind": "blob",
+      "file": "cooked/models_stable_dragon_roost.blob"
+    },
+    {
+      "kind": "resource",
+      "guid": "667428f6-03ae-582a-b1be-a5cec83f80c2",
+      "type": "keen::RenderModel",
+      "part": 0,
+      "file": "cooked/models_stable_dragon_roost.bin",
+      "mode": "new",
+      "patch": [
+        {
+          "offset": 272,
+          "blob": "cooked/models_stable_dragon_roost.blob"
+        }
+      ]
+    },
+    {
+      "kind": "blob",
+      "file": "cooked/models_stable_straw_bed.blob"
+    },
+    {
+      "kind": "resource",
+      "guid": "ebff8763-9e9d-528c-8d09-c70222a2f29a",
+      "type": "keen::RenderModel",
+      "part": 0,
+      "file": "cooked/models_stable_straw_bed.bin",
+      "mode": "new",
+      "patch": [
+        {
+          "offset": 272,
+          "blob": "cooked/models_stable_straw_bed.blob"
+        }
+      ]
+    },
+    {
+      "kind": "blob",
+      "file": "cooked/models_stable_straw_bed_wide.blob"
+    },
+    {
+      "kind": "resource",
+      "guid": "70280450-33cd-55f5-b657-3d96751e3daa",
+      "type": "keen::RenderModel",
+      "part": 0,
+      "file": "cooked/models_stable_straw_bed_wide.bin",
+      "mode": "new",
+      "patch": [
+        {
+          "offset": 272,
+          "blob": "cooked/models_stable_straw_bed_wide.blob"
+        }
+      ]
+    },
+    {
+      "kind": "blob",
       "file": "cooked/models_trap_post_a.blob"
     },
     {
@@ -56586,10 +57266,1546 @@
     },
     {
       "kind": "resource",
-      "guid": "21b43652-eafa-5b35-bc36-2aa3c5ac827d",
-      "type": "keen::anim_graph::tool_graph::FeetIKSettings",
+      "guid": "cd699562-5155-5bf1-b492-22b5a4b413fb",
+      "type": "keen::JointAnimation",
       "part": 0,
-      "file": "graphs/feet_warhorse.bin",
+      "file": "cooked/clip_warhorse.bed_down.once.bin",
+      "mode": "new"
+    },
+    {
+      "kind": "resource",
+      "guid": "6631608c-9427-5e95-abb0-1fc4357e7e8a",
+      "type": "keen::JointAnimation",
+      "part": 0,
+      "file": "cooked/clip_warhorse.bed_drop.once.bin",
+      "mode": "new"
+    },
+    {
+      "kind": "resource",
+      "guid": "d1327c8e-9bf3-5e76-b95a-5317168afbe2",
+      "type": "keen::JointAnimation",
+      "part": 0,
+      "file": "cooked/clip_warhorse.bed_flat.bin",
+      "mode": "new"
+    },
+    {
+      "kind": "resource",
+      "guid": "20ef0d0f-ce0c-53fc-8ee5-5e079b146821",
+      "type": "keen::JointAnimation",
+      "part": 0,
+      "file": "cooked/clip_warhorse.bed_flat_in.once.bin",
+      "mode": "new"
+    },
+    {
+      "kind": "resource",
+      "guid": "3efb1188-64e7-58b6-8e5c-de317d3a92d6",
+      "type": "keen::JointAnimation",
+      "part": 0,
+      "file": "cooked/clip_warhorse.bed_flat_out.once.bin",
+      "mode": "new"
+    },
+    {
+      "kind": "resource",
+      "guid": "5ece10f2-cb1a-5f2c-b6a1-3cf357e50df7",
+      "type": "keen::JointAnimation",
+      "part": 0,
+      "file": "cooked/clip_warhorse.bed_rest.bin",
+      "mode": "new"
+    },
+    {
+      "kind": "resource",
+      "guid": "2f358fa0-c8d4-5485-9029-eaf6bf0c4092",
+      "type": "keen::JointAnimation",
+      "part": 0,
+      "file": "cooked/clip_warhorse.bed_sleep.bin",
+      "mode": "new"
+    },
+    {
+      "kind": "resource",
+      "guid": "3e2d85ae-aa14-50be-986c-f7ceccf7de58",
+      "type": "keen::JointAnimation",
+      "part": 0,
+      "file": "cooked/clip_warhorse.bed_up.once.bin",
+      "mode": "new"
+    },
+    {
+      "kind": "resource",
+      "guid": "1797ebdb-36d0-5610-997a-a2af97c1fe39",
+      "type": "keen::JointAnimation",
+      "part": 0,
+      "file": "cooked/clip_warhorse.bed_up_quick.once.bin",
+      "mode": "new"
+    },
+    {
+      "kind": "resource",
+      "guid": "cd5b6fa6-7abe-58a2-9c73-11d8e4ab6327",
+      "type": "keen::JointAnimation",
+      "part": 0,
+      "file": "cooked/clip_warhorse.bed_wake.once.bin",
+      "mode": "new"
+    },
+    {
+      "kind": "resource",
+      "guid": "40394373-9b10-57b7-b255-b391a7ebad3d",
+      "type": "keen::JointAnimation",
+      "part": 0,
+      "file": "cooked/clip_warhorse.drink.bin",
+      "mode": "new"
+    },
+    {
+      "kind": "resource",
+      "guid": "38980318-3fc6-59fa-b5c8-45980f077601",
+      "type": "keen::JointAnimation",
+      "part": 0,
+      "file": "cooked/clip_warhorse.drink_in.once.bin",
+      "mode": "new"
+    },
+    {
+      "kind": "resource",
+      "guid": "c9cbe0d4-8e39-56e2-b4b4-a7f65ac1a657",
+      "type": "keen::JointAnimation",
+      "part": 0,
+      "file": "cooked/clip_warhorse.drink_low.bin",
+      "mode": "new"
+    },
+    {
+      "kind": "resource",
+      "guid": "97393e0c-fed0-589a-b32e-c0c8df33f6b4",
+      "type": "keen::JointAnimation",
+      "part": 0,
+      "file": "cooked/clip_warhorse.drink_low_in.once.bin",
+      "mode": "new"
+    },
+    {
+      "kind": "resource",
+      "guid": "d95a553e-0e4e-5848-9b42-1337ef82a26f",
+      "type": "keen::JointAnimation",
+      "part": 0,
+      "file": "cooked/clip_warhorse.drink_low_out.once.bin",
+      "mode": "new"
+    },
+    {
+      "kind": "resource",
+      "guid": "01c9d136-48f8-58b8-8dce-974d5696397f",
+      "type": "keen::JointAnimation",
+      "part": 0,
+      "file": "cooked/clip_warhorse.drink_out.once.bin",
+      "mode": "new"
+    },
+    {
+      "kind": "resource",
+      "guid": "21af3c79-5304-509a-88e3-5a28cc0dfa0a",
+      "type": "keen::JointAnimation",
+      "part": 0,
+      "file": "cooked/clip_warhorse.eat_trough.bin",
+      "mode": "new"
+    },
+    {
+      "kind": "resource",
+      "guid": "8b0a9131-2e89-56d8-baa7-aae6118b31e9",
+      "type": "keen::JointAnimation",
+      "part": 0,
+      "file": "cooked/clip_warhorse.eat_trough_in.once.bin",
+      "mode": "new"
+    },
+    {
+      "kind": "resource",
+      "guid": "d450755d-6be4-5f1e-a6bf-c3b7d99aaaec",
+      "type": "keen::JointAnimation",
+      "part": 0,
+      "file": "cooked/clip_warhorse.eat_trough_out.once.bin",
+      "mode": "new"
+    },
+    {
+      "kind": "resource",
+      "guid": "5ea68a5b-0dfb-536f-bb4b-f5f0efc0daf5",
+      "type": "keen::JointAnimation",
+      "part": 0,
+      "file": "cooked/clip_warhorse.nap.bin",
+      "mode": "new"
+    },
+    {
+      "kind": "resource",
+      "guid": "f866a4ba-fb7f-54d0-8964-8cca1b3fc8c5",
+      "type": "keen::JointAnimation",
+      "part": 0,
+      "file": "cooked/clip_warhorse.nap_in.once.bin",
+      "mode": "new"
+    },
+    {
+      "kind": "resource",
+      "guid": "55add184-1f9c-5023-a8d2-3b9caba2da8d",
+      "type": "keen::JointAnimation",
+      "part": 0,
+      "file": "cooked/clip_warhorse.nap_out.once.bin",
+      "mode": "new"
+    },
+    {
+      "kind": "resource",
+      "guid": "48e3e005-18ae-56e4-9f2c-e19832d5e64a",
+      "type": "keen::JointAnimation",
+      "part": 0,
+      "file": "cooked/clip_pegasus.bed_down.once.bin",
+      "mode": "new"
+    },
+    {
+      "kind": "resource",
+      "guid": "08629014-6f2c-53df-8b58-05bc92c3c212",
+      "type": "keen::JointAnimation",
+      "part": 0,
+      "file": "cooked/clip_pegasus.bed_drop.once.bin",
+      "mode": "new"
+    },
+    {
+      "kind": "resource",
+      "guid": "28a1a69e-2fb5-556d-b173-0cf210c50654",
+      "type": "keen::JointAnimation",
+      "part": 0,
+      "file": "cooked/clip_pegasus.bed_flat.bin",
+      "mode": "new"
+    },
+    {
+      "kind": "resource",
+      "guid": "f9b7f277-c409-544c-9b57-ddcc9f6a340a",
+      "type": "keen::JointAnimation",
+      "part": 0,
+      "file": "cooked/clip_pegasus.bed_flat_in.once.bin",
+      "mode": "new"
+    },
+    {
+      "kind": "resource",
+      "guid": "31cc143c-e6d3-5cc4-8b14-3594d4f95d49",
+      "type": "keen::JointAnimation",
+      "part": 0,
+      "file": "cooked/clip_pegasus.bed_flat_out.once.bin",
+      "mode": "new"
+    },
+    {
+      "kind": "resource",
+      "guid": "f8cf2b35-a602-5c94-a03d-1957cc030b91",
+      "type": "keen::JointAnimation",
+      "part": 0,
+      "file": "cooked/clip_pegasus.bed_rest.bin",
+      "mode": "new"
+    },
+    {
+      "kind": "resource",
+      "guid": "77d42156-a757-50c0-9c9d-d4ef8f181584",
+      "type": "keen::JointAnimation",
+      "part": 0,
+      "file": "cooked/clip_pegasus.bed_sleep.bin",
+      "mode": "new"
+    },
+    {
+      "kind": "resource",
+      "guid": "c5e5b2b5-a9f0-57a2-9282-06e3538c17e2",
+      "type": "keen::JointAnimation",
+      "part": 0,
+      "file": "cooked/clip_pegasus.bed_up.once.bin",
+      "mode": "new"
+    },
+    {
+      "kind": "resource",
+      "guid": "66eeef66-afff-56f8-aac8-8e896668dcb7",
+      "type": "keen::JointAnimation",
+      "part": 0,
+      "file": "cooked/clip_pegasus.bed_up_quick.once.bin",
+      "mode": "new"
+    },
+    {
+      "kind": "resource",
+      "guid": "a37f7147-c604-5d1d-8c9c-ad7e866270aa",
+      "type": "keen::JointAnimation",
+      "part": 0,
+      "file": "cooked/clip_pegasus.bed_wake.once.bin",
+      "mode": "new"
+    },
+    {
+      "kind": "resource",
+      "guid": "998b78cb-6c64-56a2-bf52-799c90d422c6",
+      "type": "keen::JointAnimation",
+      "part": 0,
+      "file": "cooked/clip_pegasus.drink.bin",
+      "mode": "new"
+    },
+    {
+      "kind": "resource",
+      "guid": "216816b0-2277-5346-aa93-a2d56eb8bbc0",
+      "type": "keen::JointAnimation",
+      "part": 0,
+      "file": "cooked/clip_pegasus.drink_in.once.bin",
+      "mode": "new"
+    },
+    {
+      "kind": "resource",
+      "guid": "90cacf3e-cdf6-5cd7-8584-676851ccef32",
+      "type": "keen::JointAnimation",
+      "part": 0,
+      "file": "cooked/clip_pegasus.drink_low.bin",
+      "mode": "new"
+    },
+    {
+      "kind": "resource",
+      "guid": "f9286f50-b1b6-553e-bcc5-ae581c327976",
+      "type": "keen::JointAnimation",
+      "part": 0,
+      "file": "cooked/clip_pegasus.drink_low_in.once.bin",
+      "mode": "new"
+    },
+    {
+      "kind": "resource",
+      "guid": "c4293a80-9208-58d7-a12a-f32dd9248c05",
+      "type": "keen::JointAnimation",
+      "part": 0,
+      "file": "cooked/clip_pegasus.drink_low_out.once.bin",
+      "mode": "new"
+    },
+    {
+      "kind": "resource",
+      "guid": "45b57f67-a786-5921-9be2-2410307bdb3b",
+      "type": "keen::JointAnimation",
+      "part": 0,
+      "file": "cooked/clip_pegasus.drink_out.once.bin",
+      "mode": "new"
+    },
+    {
+      "kind": "resource",
+      "guid": "f64749b8-2a9d-53e4-80c9-46f8fb7a98f9",
+      "type": "keen::JointAnimation",
+      "part": 0,
+      "file": "cooked/clip_pegasus.eat_trough.bin",
+      "mode": "new"
+    },
+    {
+      "kind": "resource",
+      "guid": "0fdd754d-45d1-51d4-a0ec-92f31b5de2f8",
+      "type": "keen::JointAnimation",
+      "part": 0,
+      "file": "cooked/clip_pegasus.eat_trough_in.once.bin",
+      "mode": "new"
+    },
+    {
+      "kind": "resource",
+      "guid": "eb5ab73f-ca37-55b0-8815-71c4773c89e3",
+      "type": "keen::JointAnimation",
+      "part": 0,
+      "file": "cooked/clip_pegasus.eat_trough_out.once.bin",
+      "mode": "new"
+    },
+    {
+      "kind": "resource",
+      "guid": "ec5b407f-c050-5480-b165-7bf7231f0c6d",
+      "type": "keen::JointAnimation",
+      "part": 0,
+      "file": "cooked/clip_pegasus.nap.bin",
+      "mode": "new"
+    },
+    {
+      "kind": "resource",
+      "guid": "a7b9c7c9-4433-53d7-b579-ce58167c1c93",
+      "type": "keen::JointAnimation",
+      "part": 0,
+      "file": "cooked/clip_pegasus.nap_in.once.bin",
+      "mode": "new"
+    },
+    {
+      "kind": "resource",
+      "guid": "11968f0b-e5cd-52b6-85d3-4fa462c1de47",
+      "type": "keen::JointAnimation",
+      "part": 0,
+      "file": "cooked/clip_pegasus.nap_out.once.bin",
+      "mode": "new"
+    },
+    {
+      "kind": "resource",
+      "guid": "6b1df9c0-88f8-5ba5-989f-cd89602527ab",
+      "type": "keen::JointAnimation",
+      "part": 0,
+      "file": "cooked/clip_leopard.bed_down.once.bin",
+      "mode": "new"
+    },
+    {
+      "kind": "resource",
+      "guid": "40abf708-4913-536b-afee-2736c64784c0",
+      "type": "keen::JointAnimation",
+      "part": 0,
+      "file": "cooked/clip_leopard.bed_drop.once.bin",
+      "mode": "new"
+    },
+    {
+      "kind": "resource",
+      "guid": "69185b33-ba33-5752-a7cc-69dab81e9031",
+      "type": "keen::JointAnimation",
+      "part": 0,
+      "file": "cooked/clip_leopard.bed_rest.bin",
+      "mode": "new"
+    },
+    {
+      "kind": "resource",
+      "guid": "71fbeafa-df27-598c-90c2-6e78660bfb27",
+      "type": "keen::JointAnimation",
+      "part": 0,
+      "file": "cooked/clip_leopard.bed_sleep.bin",
+      "mode": "new"
+    },
+    {
+      "kind": "resource",
+      "guid": "b32418f4-cd86-550b-bbbe-ee20c99df5fe",
+      "type": "keen::JointAnimation",
+      "part": 0,
+      "file": "cooked/clip_leopard.bed_up.once.bin",
+      "mode": "new"
+    },
+    {
+      "kind": "resource",
+      "guid": "bbf34ed5-9c3a-5e1b-9ceb-4536ce67c1f2",
+      "type": "keen::JointAnimation",
+      "part": 0,
+      "file": "cooked/clip_leopard.bed_up_quick.once.bin",
+      "mode": "new"
+    },
+    {
+      "kind": "resource",
+      "guid": "2fc1ad05-70e3-5267-aedc-d80f3c0ee26d",
+      "type": "keen::JointAnimation",
+      "part": 0,
+      "file": "cooked/clip_leopard.bed_wake.once.bin",
+      "mode": "new"
+    },
+    {
+      "kind": "resource",
+      "guid": "313d8ea1-b094-59e1-a628-95d4f772e0be",
+      "type": "keen::JointAnimation",
+      "part": 0,
+      "file": "cooked/clip_leopard.drink.bin",
+      "mode": "new"
+    },
+    {
+      "kind": "resource",
+      "guid": "d115ceb0-0fc0-5ebc-bf0a-d8a8ddb7f95c",
+      "type": "keen::JointAnimation",
+      "part": 0,
+      "file": "cooked/clip_leopard.drink_in.once.bin",
+      "mode": "new"
+    },
+    {
+      "kind": "resource",
+      "guid": "2eed2276-ffdd-5e27-b43c-b464ed185a34",
+      "type": "keen::JointAnimation",
+      "part": 0,
+      "file": "cooked/clip_leopard.drink_low.bin",
+      "mode": "new"
+    },
+    {
+      "kind": "resource",
+      "guid": "eec8be47-e37b-5756-807a-e71243573e99",
+      "type": "keen::JointAnimation",
+      "part": 0,
+      "file": "cooked/clip_leopard.drink_low_in.once.bin",
+      "mode": "new"
+    },
+    {
+      "kind": "resource",
+      "guid": "b9328a2a-5c7e-5c54-ad33-03658fd2d000",
+      "type": "keen::JointAnimation",
+      "part": 0,
+      "file": "cooked/clip_leopard.drink_low_out.once.bin",
+      "mode": "new"
+    },
+    {
+      "kind": "resource",
+      "guid": "4501cc20-bc81-50b7-b7a6-05cdcb16de89",
+      "type": "keen::JointAnimation",
+      "part": 0,
+      "file": "cooked/clip_leopard.drink_out.once.bin",
+      "mode": "new"
+    },
+    {
+      "kind": "resource",
+      "guid": "751d2773-b326-5a45-a72a-b501c49c836d",
+      "type": "keen::JointAnimation",
+      "part": 0,
+      "file": "cooked/clip_leopard.eat_trough.bin",
+      "mode": "new"
+    },
+    {
+      "kind": "resource",
+      "guid": "8cfea8a4-b8a9-508e-ae5f-dab1284d1417",
+      "type": "keen::JointAnimation",
+      "part": 0,
+      "file": "cooked/clip_leopard.eat_trough_in.once.bin",
+      "mode": "new"
+    },
+    {
+      "kind": "resource",
+      "guid": "bcdb37ae-3fcb-5af4-9b8f-a9d6e5191b75",
+      "type": "keen::JointAnimation",
+      "part": 0,
+      "file": "cooked/clip_leopard.eat_trough_out.once.bin",
+      "mode": "new"
+    },
+    {
+      "kind": "resource",
+      "guid": "fcf282da-f93d-50dc-af76-d6f2d8ffa39d",
+      "type": "keen::JointAnimation",
+      "part": 0,
+      "file": "cooked/clip_fox.bed_down.once.bin",
+      "mode": "new"
+    },
+    {
+      "kind": "resource",
+      "guid": "e5bc4519-f70e-5c12-a456-5338e43b0c9a",
+      "type": "keen::JointAnimation",
+      "part": 0,
+      "file": "cooked/clip_fox.bed_drop.once.bin",
+      "mode": "new"
+    },
+    {
+      "kind": "resource",
+      "guid": "fdc1a041-99a2-5eda-95ff-18bd3c8e8971",
+      "type": "keen::JointAnimation",
+      "part": 0,
+      "file": "cooked/clip_fox.bed_rest.bin",
+      "mode": "new"
+    },
+    {
+      "kind": "resource",
+      "guid": "65191ca0-7604-5a60-b489-6d0229e3143a",
+      "type": "keen::JointAnimation",
+      "part": 0,
+      "file": "cooked/clip_fox.bed_sleep.bin",
+      "mode": "new"
+    },
+    {
+      "kind": "resource",
+      "guid": "25017fb7-295a-5aa3-a521-fa690ec76cab",
+      "type": "keen::JointAnimation",
+      "part": 0,
+      "file": "cooked/clip_fox.bed_up.once.bin",
+      "mode": "new"
+    },
+    {
+      "kind": "resource",
+      "guid": "ed27990b-1f34-5c22-afc9-c5ffc52705de",
+      "type": "keen::JointAnimation",
+      "part": 0,
+      "file": "cooked/clip_fox.bed_up_quick.once.bin",
+      "mode": "new"
+    },
+    {
+      "kind": "resource",
+      "guid": "0b329ef3-d971-597a-acdc-7b8f6ef106fc",
+      "type": "keen::JointAnimation",
+      "part": 0,
+      "file": "cooked/clip_fox.bed_wake.once.bin",
+      "mode": "new"
+    },
+    {
+      "kind": "resource",
+      "guid": "a69096e0-2df7-5cd3-8569-5f2fa94ee47c",
+      "type": "keen::JointAnimation",
+      "part": 0,
+      "file": "cooked/clip_fox.drink.bin",
+      "mode": "new"
+    },
+    {
+      "kind": "resource",
+      "guid": "cceac72c-ccf1-510f-91ac-60a82f43da50",
+      "type": "keen::JointAnimation",
+      "part": 0,
+      "file": "cooked/clip_fox.drink_in.once.bin",
+      "mode": "new"
+    },
+    {
+      "kind": "resource",
+      "guid": "bd7c9542-8efe-5037-a9d0-2a951e550e3e",
+      "type": "keen::JointAnimation",
+      "part": 0,
+      "file": "cooked/clip_fox.drink_low.bin",
+      "mode": "new"
+    },
+    {
+      "kind": "resource",
+      "guid": "57fe2a87-132b-571f-8df6-f2d8d3bf2074",
+      "type": "keen::JointAnimation",
+      "part": 0,
+      "file": "cooked/clip_fox.drink_low_in.once.bin",
+      "mode": "new"
+    },
+    {
+      "kind": "resource",
+      "guid": "1dd844f7-a0b0-5a3e-a299-83cf1062d87d",
+      "type": "keen::JointAnimation",
+      "part": 0,
+      "file": "cooked/clip_fox.drink_low_out.once.bin",
+      "mode": "new"
+    },
+    {
+      "kind": "resource",
+      "guid": "79cbe771-4c93-5645-9ba8-b2d37c9e69e4",
+      "type": "keen::JointAnimation",
+      "part": 0,
+      "file": "cooked/clip_fox.drink_out.once.bin",
+      "mode": "new"
+    },
+    {
+      "kind": "resource",
+      "guid": "b39921d0-d850-58be-8120-e095204dcb62",
+      "type": "keen::JointAnimation",
+      "part": 0,
+      "file": "cooked/clip_fox.eat_trough.bin",
+      "mode": "new"
+    },
+    {
+      "kind": "resource",
+      "guid": "7d93fdc8-a07d-5f40-b575-f9040f44ad40",
+      "type": "keen::JointAnimation",
+      "part": 0,
+      "file": "cooked/clip_fox.eat_trough_in.once.bin",
+      "mode": "new"
+    },
+    {
+      "kind": "resource",
+      "guid": "3d2edb76-290a-527e-812a-2fad146cc721",
+      "type": "keen::JointAnimation",
+      "part": 0,
+      "file": "cooked/clip_fox.eat_trough_out.once.bin",
+      "mode": "new"
+    },
+    {
+      "kind": "resource",
+      "guid": "ac84442f-5e91-5238-9495-260315450b07",
+      "type": "keen::JointAnimation",
+      "part": 0,
+      "file": "cooked/clip_croc.bed_down.once.bin",
+      "mode": "new"
+    },
+    {
+      "kind": "resource",
+      "guid": "e9c2eda9-1997-51d9-beee-04839e504a76",
+      "type": "keen::JointAnimation",
+      "part": 0,
+      "file": "cooked/clip_croc.bed_rest.bin",
+      "mode": "new"
+    },
+    {
+      "kind": "resource",
+      "guid": "2a2f542a-4d91-5736-8687-04705a78322d",
+      "type": "keen::JointAnimation",
+      "part": 0,
+      "file": "cooked/clip_croc.bed_drop.once.bin",
+      "mode": "new"
+    },
+    {
+      "kind": "resource",
+      "guid": "51a03dcd-90d3-5929-a7f0-ae22e2aeee4d",
+      "type": "keen::JointAnimation",
+      "part": 0,
+      "file": "cooked/clip_croc.bed_sleep.bin",
+      "mode": "new"
+    },
+    {
+      "kind": "resource",
+      "guid": "50553beb-f288-57c0-8acb-38d73410277c",
+      "type": "keen::JointAnimation",
+      "part": 0,
+      "file": "cooked/clip_croc.bed_wake.once.bin",
+      "mode": "new"
+    },
+    {
+      "kind": "resource",
+      "guid": "6addf186-3cbd-578c-814d-ce6ada502adc",
+      "type": "keen::JointAnimation",
+      "part": 0,
+      "file": "cooked/clip_croc.bed_up.once.bin",
+      "mode": "new"
+    },
+    {
+      "kind": "resource",
+      "guid": "55d25b9e-7294-5e10-b812-1646abdb1439",
+      "type": "keen::JointAnimation",
+      "part": 0,
+      "file": "cooked/clip_croc.bed_up_quick.once.bin",
+      "mode": "new"
+    },
+    {
+      "kind": "resource",
+      "guid": "015c274c-5a82-5420-8187-704d9e998005",
+      "type": "keen::JointAnimation",
+      "part": 0,
+      "file": "cooked/clip_croc.drink_in.once.bin",
+      "mode": "new"
+    },
+    {
+      "kind": "resource",
+      "guid": "f9def2ba-877a-5b45-8c8e-7124e6ac1986",
+      "type": "keen::JointAnimation",
+      "part": 0,
+      "file": "cooked/clip_croc.drink.bin",
+      "mode": "new"
+    },
+    {
+      "kind": "resource",
+      "guid": "dc4c7137-4f81-5695-8a7d-46e6cbd9ec14",
+      "type": "keen::JointAnimation",
+      "part": 0,
+      "file": "cooked/clip_croc.drink_out.once.bin",
+      "mode": "new"
+    },
+    {
+      "kind": "resource",
+      "guid": "44bbc04f-d1be-54bd-88c3-66b7539f5b60",
+      "type": "keen::JointAnimation",
+      "part": 0,
+      "file": "cooked/clip_croc.drink_low_in.once.bin",
+      "mode": "new"
+    },
+    {
+      "kind": "resource",
+      "guid": "74f7af6f-dbfa-59bc-8d4e-877a22493c3d",
+      "type": "keen::JointAnimation",
+      "part": 0,
+      "file": "cooked/clip_croc.drink_low.bin",
+      "mode": "new"
+    },
+    {
+      "kind": "resource",
+      "guid": "1edbd8cd-7e96-5655-85c2-a3d0cdb00a38",
+      "type": "keen::JointAnimation",
+      "part": 0,
+      "file": "cooked/clip_croc.drink_low_out.once.bin",
+      "mode": "new"
+    },
+    {
+      "kind": "resource",
+      "guid": "e04242de-9c90-557e-9ae6-24cfe9fe93c4",
+      "type": "keen::JointAnimation",
+      "part": 0,
+      "file": "cooked/clip_croc.eat_trough_in.once.bin",
+      "mode": "new"
+    },
+    {
+      "kind": "resource",
+      "guid": "dae29b88-6831-5c05-9ad5-58a8d4692be8",
+      "type": "keen::JointAnimation",
+      "part": 0,
+      "file": "cooked/clip_croc.eat_trough.bin",
+      "mode": "new"
+    },
+    {
+      "kind": "resource",
+      "guid": "9c999fc0-2a7b-52f2-8e51-23eb6d3294e1",
+      "type": "keen::JointAnimation",
+      "part": 0,
+      "file": "cooked/clip_croc.eat_trough_out.once.bin",
+      "mode": "new"
+    },
+    {
+      "kind": "resource",
+      "guid": "ba5f85f4-da8d-5ecf-9949-e946ee35638b",
+      "type": "keen::JointAnimation",
+      "part": 0,
+      "file": "cooked/clip_turtle.bed_down.once.bin",
+      "mode": "new"
+    },
+    {
+      "kind": "resource",
+      "guid": "a37052db-1a8a-56c4-963c-0f1d953b04d0",
+      "type": "keen::JointAnimation",
+      "part": 0,
+      "file": "cooked/clip_turtle.bed_rest.bin",
+      "mode": "new"
+    },
+    {
+      "kind": "resource",
+      "guid": "1d3dea1c-0db6-58ae-8a6d-d62952f84662",
+      "type": "keen::JointAnimation",
+      "part": 0,
+      "file": "cooked/clip_turtle.bed_drop.once.bin",
+      "mode": "new"
+    },
+    {
+      "kind": "resource",
+      "guid": "f77378c9-cb79-58de-baa9-8c96d6acb43c",
+      "type": "keen::JointAnimation",
+      "part": 0,
+      "file": "cooked/clip_turtle.bed_sleep.bin",
+      "mode": "new"
+    },
+    {
+      "kind": "resource",
+      "guid": "597ad51a-7eeb-5e19-9b0d-98f15228c606",
+      "type": "keen::JointAnimation",
+      "part": 0,
+      "file": "cooked/clip_turtle.bed_wake.once.bin",
+      "mode": "new"
+    },
+    {
+      "kind": "resource",
+      "guid": "57fb15e8-5d92-528a-ad94-69a70699e707",
+      "type": "keen::JointAnimation",
+      "part": 0,
+      "file": "cooked/clip_turtle.bed_up.once.bin",
+      "mode": "new"
+    },
+    {
+      "kind": "resource",
+      "guid": "d861f5de-1db6-5a1e-8f14-ee1eba7b1d20",
+      "type": "keen::JointAnimation",
+      "part": 0,
+      "file": "cooked/clip_turtle.bed_up_quick.once.bin",
+      "mode": "new"
+    },
+    {
+      "kind": "resource",
+      "guid": "3115eece-0972-5b62-a992-a5c5e0add60a",
+      "type": "keen::JointAnimation",
+      "part": 0,
+      "file": "cooked/clip_turtle.drink_in.once.bin",
+      "mode": "new"
+    },
+    {
+      "kind": "resource",
+      "guid": "8f2126a6-7560-51ef-842d-a461b546d8ce",
+      "type": "keen::JointAnimation",
+      "part": 0,
+      "file": "cooked/clip_turtle.drink.bin",
+      "mode": "new"
+    },
+    {
+      "kind": "resource",
+      "guid": "220c5fee-3137-5341-88b7-615d0caa6755",
+      "type": "keen::JointAnimation",
+      "part": 0,
+      "file": "cooked/clip_turtle.drink_out.once.bin",
+      "mode": "new"
+    },
+    {
+      "kind": "resource",
+      "guid": "38d5ff48-aaa5-57a9-b4a3-e7204cc77ffa",
+      "type": "keen::JointAnimation",
+      "part": 0,
+      "file": "cooked/clip_turtle.drink_low_in.once.bin",
+      "mode": "new"
+    },
+    {
+      "kind": "resource",
+      "guid": "fd3b957f-69ad-5bf7-841c-a3342434f88b",
+      "type": "keen::JointAnimation",
+      "part": 0,
+      "file": "cooked/clip_turtle.drink_low.bin",
+      "mode": "new"
+    },
+    {
+      "kind": "resource",
+      "guid": "6417648f-1ce9-524c-bdba-3d341c3991d4",
+      "type": "keen::JointAnimation",
+      "part": 0,
+      "file": "cooked/clip_turtle.drink_low_out.once.bin",
+      "mode": "new"
+    },
+    {
+      "kind": "resource",
+      "guid": "c5dcffc4-2b43-50ab-aa60-1bf598d5e58c",
+      "type": "keen::JointAnimation",
+      "part": 0,
+      "file": "cooked/clip_turtle.eat_trough_in.once.bin",
+      "mode": "new"
+    },
+    {
+      "kind": "resource",
+      "guid": "bfbfc4c3-20a4-567d-b9f7-396169c0cfc2",
+      "type": "keen::JointAnimation",
+      "part": 0,
+      "file": "cooked/clip_turtle.eat_trough.bin",
+      "mode": "new"
+    },
+    {
+      "kind": "resource",
+      "guid": "52bbc4b5-372c-5ad6-ba94-4a7e009d7349",
+      "type": "keen::JointAnimation",
+      "part": 0,
+      "file": "cooked/clip_turtle.eat_trough_out.once.bin",
+      "mode": "new"
+    },
+    {
+      "kind": "resource",
+      "guid": "2717906f-71c5-5530-a75e-ee805b079e8e",
+      "type": "keen::JointAnimation",
+      "part": 0,
+      "file": "cooked/clip_scorpion.drink_in.once.bin",
+      "mode": "new"
+    },
+    {
+      "kind": "resource",
+      "guid": "4421a472-b988-598a-8db0-4dd7851ba883",
+      "type": "keen::JointAnimation",
+      "part": 0,
+      "file": "cooked/clip_scorpion.drink.bin",
+      "mode": "new"
+    },
+    {
+      "kind": "resource",
+      "guid": "e3a1475b-8bee-5a12-803b-427e0e93e82f",
+      "type": "keen::JointAnimation",
+      "part": 0,
+      "file": "cooked/clip_scorpion.drink_out.once.bin",
+      "mode": "new"
+    },
+    {
+      "kind": "resource",
+      "guid": "b58f1b2b-1425-5a71-81a6-d524c632f0be",
+      "type": "keen::JointAnimation",
+      "part": 0,
+      "file": "cooked/clip_scorpion.drink_low_in.once.bin",
+      "mode": "new"
+    },
+    {
+      "kind": "resource",
+      "guid": "22d240c2-8eb6-5bd8-acf9-ca02c4cb43e9",
+      "type": "keen::JointAnimation",
+      "part": 0,
+      "file": "cooked/clip_scorpion.drink_low.bin",
+      "mode": "new"
+    },
+    {
+      "kind": "resource",
+      "guid": "2fb5001f-ae4e-5822-8db9-16732d1d895f",
+      "type": "keen::JointAnimation",
+      "part": 0,
+      "file": "cooked/clip_scorpion.drink_low_out.once.bin",
+      "mode": "new"
+    },
+    {
+      "kind": "resource",
+      "guid": "b50bc0df-d553-5baa-9bdf-b65db42dc420",
+      "type": "keen::JointAnimation",
+      "part": 0,
+      "file": "cooked/clip_scorpion.eat_trough_in.once.bin",
+      "mode": "new"
+    },
+    {
+      "kind": "resource",
+      "guid": "44f8a2b3-47f7-5ed4-a6a1-5a6a85729a2e",
+      "type": "keen::JointAnimation",
+      "part": 0,
+      "file": "cooked/clip_scorpion.eat_trough.bin",
+      "mode": "new"
+    },
+    {
+      "kind": "resource",
+      "guid": "2784dc85-21d2-50b4-a40b-5577bc293acf",
+      "type": "keen::JointAnimation",
+      "part": 0,
+      "file": "cooked/clip_scorpion.eat_trough_out.once.bin",
+      "mode": "new"
+    },
+    {
+      "kind": "resource",
+      "guid": "8d9b6ffa-cff2-5082-aac6-1d9aef8bbc51",
+      "type": "keen::JointAnimation",
+      "part": 0,
+      "file": "cooked/clip_warhorse.greet.once.bin",
+      "mode": "new"
+    },
+    {
+      "kind": "resource",
+      "guid": "eea6ac4c-cbe8-5c63-a829-b11f17050316",
+      "type": "keen::JointAnimation",
+      "part": 0,
+      "file": "cooked/clip_warhorse.groom_in.once.bin",
+      "mode": "new"
+    },
+    {
+      "kind": "resource",
+      "guid": "e995bfa7-c06d-5a02-a135-a1f380ee5cfd",
+      "type": "keen::JointAnimation",
+      "part": 0,
+      "file": "cooked/clip_warhorse.groom.bin",
+      "mode": "new"
+    },
+    {
+      "kind": "resource",
+      "guid": "1565a520-bc02-523d-abd6-004e230e7a15",
+      "type": "keen::JointAnimation",
+      "part": 0,
+      "file": "cooked/clip_warhorse.groom_out.once.bin",
+      "mode": "new"
+    },
+    {
+      "kind": "resource",
+      "guid": "dc1d7b74-860e-540f-86b5-3fa6906265c1",
+      "type": "keen::JointAnimation",
+      "part": 0,
+      "file": "cooked/clip_warhorse.play.once.bin",
+      "mode": "new"
+    },
+    {
+      "kind": "resource",
+      "guid": "1ad6018b-3683-5200-afdc-e26668e0ef31",
+      "type": "keen::JointAnimation",
+      "part": 0,
+      "file": "cooked/clip_warhorse.roll.once.bin",
+      "mode": "new"
+    },
+    {
+      "kind": "resource",
+      "guid": "b18b80cf-a681-57af-8ebe-78ecac0417a6",
+      "type": "keen::JointAnimation",
+      "part": 0,
+      "file": "cooked/clip_warhorse.yard_shake.once.bin",
+      "mode": "new"
+    },
+    {
+      "kind": "resource",
+      "guid": "80b4d137-baa0-54f8-b6e8-1097db845470",
+      "type": "keen::JointAnimation",
+      "part": 0,
+      "file": "cooked/clip_pegasus.greet.once.bin",
+      "mode": "new"
+    },
+    {
+      "kind": "resource",
+      "guid": "b4537cfb-4096-5e56-b989-097be7636e65",
+      "type": "keen::JointAnimation",
+      "part": 0,
+      "file": "cooked/clip_pegasus.groom_in.once.bin",
+      "mode": "new"
+    },
+    {
+      "kind": "resource",
+      "guid": "c477a141-f853-5e82-9e12-ccc8a720c0ed",
+      "type": "keen::JointAnimation",
+      "part": 0,
+      "file": "cooked/clip_pegasus.groom.bin",
+      "mode": "new"
+    },
+    {
+      "kind": "resource",
+      "guid": "61d657d1-da31-5c45-a295-50ef717d8196",
+      "type": "keen::JointAnimation",
+      "part": 0,
+      "file": "cooked/clip_pegasus.groom_out.once.bin",
+      "mode": "new"
+    },
+    {
+      "kind": "resource",
+      "guid": "87404477-cf39-593f-adc7-cdb5e955edfe",
+      "type": "keen::JointAnimation",
+      "part": 0,
+      "file": "cooked/clip_pegasus.play.once.bin",
+      "mode": "new"
+    },
+    {
+      "kind": "resource",
+      "guid": "8fd060ea-0db3-5481-b419-faaf3a804bd9",
+      "type": "keen::JointAnimation",
+      "part": 0,
+      "file": "cooked/clip_pegasus.yard_shake.once.bin",
+      "mode": "new"
+    },
+    {
+      "kind": "resource",
+      "guid": "95672e89-f434-5473-a95b-2963143def49",
+      "type": "keen::JointAnimation",
+      "part": 0,
+      "file": "cooked/clip_fox.greet.once.bin",
+      "mode": "new"
+    },
+    {
+      "kind": "resource",
+      "guid": "d7cf2640-fc95-5928-b8ce-c59bd532a2ed",
+      "type": "keen::JointAnimation",
+      "part": 0,
+      "file": "cooked/clip_fox.play_bow.once.bin",
+      "mode": "new"
+    },
+    {
+      "kind": "resource",
+      "guid": "5ffd2c55-15a7-531e-9f46-30c926980a9c",
+      "type": "keen::JointAnimation",
+      "part": 0,
+      "file": "cooked/clip_fox.play_pounce.once.bin",
+      "mode": "new"
+    },
+    {
+      "kind": "resource",
+      "guid": "0c4fe2eb-5ff2-586a-9afa-caef8a7a5cd7",
+      "type": "keen::JointAnimation",
+      "part": 0,
+      "file": "cooked/clip_fox.scratch.once.bin",
+      "mode": "new"
+    },
+    {
+      "kind": "resource",
+      "guid": "2734dd75-fa97-59f6-b683-9caefc84a01a",
+      "type": "keen::JointAnimation",
+      "part": 0,
+      "file": "cooked/clip_fox.stretch.once.bin",
+      "mode": "new"
+    },
+    {
+      "kind": "resource",
+      "guid": "477d8eac-2a8f-5f9c-90cc-ccf696f539ee",
+      "type": "keen::JointAnimation",
+      "part": 0,
+      "file": "cooked/clip_leopard.greet.once.bin",
+      "mode": "new"
+    },
+    {
+      "kind": "resource",
+      "guid": "ce8a0d33-1c77-5bea-b532-b425ba190bcd",
+      "type": "keen::JointAnimation",
+      "part": 0,
+      "file": "cooked/clip_leopard.play_swat.once.bin",
+      "mode": "new"
+    },
+    {
+      "kind": "resource",
+      "guid": "33522a84-6c4a-53ce-887b-fe45b4783276",
+      "type": "keen::JointAnimation",
+      "part": 0,
+      "file": "cooked/clip_leopard.roll.once.bin",
+      "mode": "new"
+    },
+    {
+      "kind": "resource",
+      "guid": "a060cfc7-fd30-50aa-9c28-75369e154bd6",
+      "type": "keen::JointAnimation",
+      "part": 0,
+      "file": "cooked/clip_leopard.stretch.once.bin",
+      "mode": "new"
+    },
+    {
+      "kind": "resource",
+      "guid": "083a9fcf-c2fe-5adc-a934-809b8223add0",
+      "type": "keen::JointAnimation",
+      "part": 0,
+      "file": "cooked/clip_croc.greet.once.bin",
+      "mode": "new"
+    },
+    {
+      "kind": "resource",
+      "guid": "cba0658b-21bc-5f52-ac8d-74886f9f4174",
+      "type": "keen::JointAnimation",
+      "part": 0,
+      "file": "cooked/clip_croc.bask_in.once.bin",
+      "mode": "new"
+    },
+    {
+      "kind": "resource",
+      "guid": "fe0d11ed-ea9a-511a-b820-5df94954e505",
+      "type": "keen::JointAnimation",
+      "part": 0,
+      "file": "cooked/clip_croc.bask.bin",
+      "mode": "new"
+    },
+    {
+      "kind": "resource",
+      "guid": "767c8389-f555-55f6-848f-b675f228bb7f",
+      "type": "keen::JointAnimation",
+      "part": 0,
+      "file": "cooked/clip_croc.bask_out.once.bin",
+      "mode": "new"
+    },
+    {
+      "kind": "resource",
+      "guid": "17fc798d-c8cd-5bb9-9d34-4623402d022d",
+      "type": "keen::JointAnimation",
+      "part": 0,
+      "file": "cooked/clip_turtle.greet.once.bin",
+      "mode": "new"
+    },
+    {
+      "kind": "resource",
+      "guid": "2a00e461-2171-5d77-bfbb-ef320f183ba7",
+      "type": "keen::JointAnimation",
+      "part": 0,
+      "file": "cooked/clip_turtle.bask_in.once.bin",
+      "mode": "new"
+    },
+    {
+      "kind": "resource",
+      "guid": "d08a5539-f779-5943-985d-a9bd1e27832e",
+      "type": "keen::JointAnimation",
+      "part": 0,
+      "file": "cooked/clip_turtle.bask.bin",
+      "mode": "new"
+    },
+    {
+      "kind": "resource",
+      "guid": "8c688eea-013d-5fd6-b0c6-9edee6ab8173",
+      "type": "keen::JointAnimation",
+      "part": 0,
+      "file": "cooked/clip_turtle.bask_out.once.bin",
+      "mode": "new"
+    },
+    {
+      "kind": "resource",
+      "guid": "b0d7ca2a-4458-5973-b91d-065036e3c9bd",
+      "type": "keen::JointAnimation",
+      "part": 0,
+      "file": "cooked/clip_scorpion.greet.once.bin",
+      "mode": "new"
+    },
+    {
+      "kind": "resource",
+      "guid": "fb90e35d-c7bd-5f0f-8992-6c0725351827",
+      "type": "keen::JointAnimation",
+      "part": 0,
+      "file": "cooked/clip_scorpion.clean.once.bin",
+      "mode": "new"
+    },
+    {
+      "kind": "resource",
+      "guid": "b7951024-aeca-56db-9eb4-5fcff484d90e",
+      "type": "keen::JointAnimation",
+      "part": 0,
+      "file": "cooked/clip_leopard.bed_spin.once.bin",
+      "mode": "new"
+    },
+    {
+      "kind": "resource",
+      "guid": "6cadbb72-a60a-5aa3-8bb9-90ca7cac766a",
+      "type": "keen::JointAnimation",
+      "part": 0,
+      "file": "cooked/clip_leopard.bed_knead.bin",
+      "mode": "new"
+    },
+    {
+      "kind": "resource",
+      "guid": "fe637c5b-ddfa-5dac-bae0-cefd8a054007",
+      "type": "keen::JointAnimation",
+      "part": 0,
+      "file": "cooked/clip_leopard.bed_knead_down.once.bin",
+      "mode": "new"
+    },
+    {
+      "kind": "resource",
+      "guid": "702436aa-f3c2-50ca-a2aa-5c682c2cf3a3",
+      "type": "keen::JointAnimation",
+      "part": 0,
+      "file": "cooked/clip_leopard.bed_knead_low.once.bin",
+      "mode": "new"
+    },
+    {
+      "kind": "resource",
+      "guid": "909c2065-6b20-5c60-9edd-16ffaa9bf2e1",
+      "type": "keen::JointAnimation",
+      "part": 0,
+      "file": "cooked/clip_scorpion.bed_down.once.bin",
+      "mode": "new"
+    },
+    {
+      "kind": "resource",
+      "guid": "1ad74d0f-02ed-5431-9179-b1218e926394",
+      "type": "keen::JointAnimation",
+      "part": 0,
+      "file": "cooked/clip_dragon.bed_down.once.bin",
+      "mode": "new"
+    },
+    {
+      "kind": "resource",
+      "guid": "39626289-34f6-5f74-8d57-ddd4cabdf98c",
+      "type": "keen::SequenceResource",
+      "part": 0,
+      "file": "cooked/clip_dragon.bed_down.once.events.bin",
+      "mode": "new"
+    },
+    {
+      "kind": "resource",
+      "guid": "1ad74d0f-02ed-5431-9179-b1218e926394",
+      "type": "keen::AnimationSequenceContainer",
+      "part": 0,
+      "file": "cooked/clip_dragon.bed_down.once.notify.bin",
+      "mode": "new"
+    },
+    {
+      "kind": "resource",
+      "guid": "3eb676b3-70ee-5394-8ec8-a005cc8c61c4",
+      "type": "keen::JointAnimation",
+      "part": 0,
+      "file": "cooked/clip_dragon.bed_drop.once.bin",
+      "mode": "new"
+    },
+    {
+      "kind": "resource",
+      "guid": "0c21fc7d-c84b-5e0a-86ed-0cb56c70b876",
+      "type": "keen::SequenceResource",
+      "part": 0,
+      "file": "cooked/clip_dragon.bed_drop.once.events.bin",
+      "mode": "new"
+    },
+    {
+      "kind": "resource",
+      "guid": "3eb676b3-70ee-5394-8ec8-a005cc8c61c4",
+      "type": "keen::AnimationSequenceContainer",
+      "part": 0,
+      "file": "cooked/clip_dragon.bed_drop.once.notify.bin",
+      "mode": "new"
+    },
+    {
+      "kind": "resource",
+      "guid": "64af5b8f-d18d-5a25-87e6-23b609b7b387",
+      "type": "keen::JointAnimation",
+      "part": 0,
+      "file": "cooked/clip_dragon.bed_rest.bin",
+      "mode": "new"
+    },
+    {
+      "kind": "resource",
+      "guid": "01613a59-6989-557d-a648-2519f2071c37",
+      "type": "keen::SequenceResource",
+      "part": 0,
+      "file": "cooked/clip_dragon.bed_rest.events.bin",
+      "mode": "new"
+    },
+    {
+      "kind": "resource",
+      "guid": "64af5b8f-d18d-5a25-87e6-23b609b7b387",
+      "type": "keen::AnimationSequenceContainer",
+      "part": 0,
+      "file": "cooked/clip_dragon.bed_rest.notify.bin",
+      "mode": "new"
+    },
+    {
+      "kind": "resource",
+      "guid": "ed14a80f-875d-50ae-a1cb-1812850d8b1d",
+      "type": "keen::JointAnimation",
+      "part": 0,
+      "file": "cooked/clip_dragon.bed_sleep.bin",
+      "mode": "new"
+    },
+    {
+      "kind": "resource",
+      "guid": "e201be47-a460-58af-936f-69558c8d56a1",
+      "type": "keen::SequenceResource",
+      "part": 0,
+      "file": "cooked/clip_dragon.bed_sleep.events.bin",
+      "mode": "new"
+    },
+    {
+      "kind": "resource",
+      "guid": "ed14a80f-875d-50ae-a1cb-1812850d8b1d",
+      "type": "keen::AnimationSequenceContainer",
+      "part": 0,
+      "file": "cooked/clip_dragon.bed_sleep.notify.bin",
+      "mode": "new"
+    },
+    {
+      "kind": "resource",
+      "guid": "b8433d36-7bb7-5819-ab42-fb25921a367e",
+      "type": "keen::JointAnimation",
+      "part": 0,
+      "file": "cooked/clip_dragon.bed_up.once.bin",
+      "mode": "new"
+    },
+    {
+      "kind": "resource",
+      "guid": "84dbd488-ef1f-59ac-9983-6e3b4c73e8f0",
+      "type": "keen::SequenceResource",
+      "part": 0,
+      "file": "cooked/clip_dragon.bed_up.once.events.bin",
+      "mode": "new"
+    },
+    {
+      "kind": "resource",
+      "guid": "b8433d36-7bb7-5819-ab42-fb25921a367e",
+      "type": "keen::AnimationSequenceContainer",
+      "part": 0,
+      "file": "cooked/clip_dragon.bed_up.once.notify.bin",
+      "mode": "new"
+    },
+    {
+      "kind": "resource",
+      "guid": "1b1121ad-9473-52c8-9a1e-a521316c95a7",
+      "type": "keen::JointAnimation",
+      "part": 0,
+      "file": "cooked/clip_dragon.bed_up_quick.once.bin",
+      "mode": "new"
+    },
+    {
+      "kind": "resource",
+      "guid": "66480a5e-c1fd-5924-b511-c6e89d9fda15",
+      "type": "keen::SequenceResource",
+      "part": 0,
+      "file": "cooked/clip_dragon.bed_up_quick.once.events.bin",
+      "mode": "new"
+    },
+    {
+      "kind": "resource",
+      "guid": "1b1121ad-9473-52c8-9a1e-a521316c95a7",
+      "type": "keen::AnimationSequenceContainer",
+      "part": 0,
+      "file": "cooked/clip_dragon.bed_up_quick.once.notify.bin",
+      "mode": "new"
+    },
+    {
+      "kind": "resource",
+      "guid": "f21d621f-6599-58fc-ab55-30d30be5b479",
+      "type": "keen::JointAnimation",
+      "part": 0,
+      "file": "cooked/clip_dragon.bed_wake.once.bin",
+      "mode": "new"
+    },
+    {
+      "kind": "resource",
+      "guid": "9b8797fe-4029-5c2b-bb21-6bfaf9073f4d",
+      "type": "keen::SequenceResource",
+      "part": 0,
+      "file": "cooked/clip_dragon.bed_wake.once.events.bin",
+      "mode": "new"
+    },
+    {
+      "kind": "resource",
+      "guid": "f21d621f-6599-58fc-ab55-30d30be5b479",
+      "type": "keen::AnimationSequenceContainer",
+      "part": 0,
+      "file": "cooked/clip_dragon.bed_wake.once.notify.bin",
+      "mode": "new"
+    },
+    {
+      "kind": "resource",
+      "guid": "98fd6341-1901-510a-966a-d81f0719881a",
+      "type": "keen::JointAnimation",
+      "part": 0,
+      "file": "cooked/clip_dragon.drink.bin",
+      "mode": "new"
+    },
+    {
+      "kind": "resource",
+      "guid": "24b208bd-b0b1-56aa-9893-06655cfafb1c",
+      "type": "keen::SequenceResource",
+      "part": 0,
+      "file": "cooked/clip_dragon.drink.events.bin",
+      "mode": "new"
+    },
+    {
+      "kind": "resource",
+      "guid": "98fd6341-1901-510a-966a-d81f0719881a",
+      "type": "keen::AnimationSequenceContainer",
+      "part": 0,
+      "file": "cooked/clip_dragon.drink.notify.bin",
+      "mode": "new"
+    },
+    {
+      "kind": "resource",
+      "guid": "bb06d462-7862-5862-a11a-27c59a5baac2",
+      "type": "keen::JointAnimation",
+      "part": 0,
+      "file": "cooked/clip_dragon.drink_in.once.bin",
+      "mode": "new"
+    },
+    {
+      "kind": "resource",
+      "guid": "04947eb2-c4c2-5d2d-802d-164ed2c50395",
+      "type": "keen::JointAnimation",
+      "part": 0,
+      "file": "cooked/clip_dragon.drink_low.bin",
+      "mode": "new"
+    },
+    {
+      "kind": "resource",
+      "guid": "adc98b52-6fd4-51ed-a448-3f83d6d18da3",
+      "type": "keen::SequenceResource",
+      "part": 0,
+      "file": "cooked/clip_dragon.drink_low.events.bin",
+      "mode": "new"
+    },
+    {
+      "kind": "resource",
+      "guid": "04947eb2-c4c2-5d2d-802d-164ed2c50395",
+      "type": "keen::AnimationSequenceContainer",
+      "part": 0,
+      "file": "cooked/clip_dragon.drink_low.notify.bin",
+      "mode": "new"
+    },
+    {
+      "kind": "resource",
+      "guid": "5ecd244a-1add-51fa-86e0-5150c84fdd3e",
+      "type": "keen::JointAnimation",
+      "part": 0,
+      "file": "cooked/clip_dragon.drink_low_in.once.bin",
+      "mode": "new"
+    },
+    {
+      "kind": "resource",
+      "guid": "3342ced1-977c-5cd5-ae4c-414ae6695e4b",
+      "type": "keen::JointAnimation",
+      "part": 0,
+      "file": "cooked/clip_dragon.drink_low_out.once.bin",
+      "mode": "new"
+    },
+    {
+      "kind": "resource",
+      "guid": "6c9b31d2-a33c-59aa-8649-424511a90ce0",
+      "type": "keen::JointAnimation",
+      "part": 0,
+      "file": "cooked/clip_dragon.drink_out.once.bin",
+      "mode": "new"
+    },
+    {
+      "kind": "resource",
+      "guid": "a5aa5bef-7588-5135-b3e7-095ff148bff0",
+      "type": "keen::JointAnimation",
+      "part": 0,
+      "file": "cooked/clip_dragon.eat_trough.bin",
+      "mode": "new"
+    },
+    {
+      "kind": "resource",
+      "guid": "587fc309-3a6d-56d3-a437-6b12f02b8aeb",
+      "type": "keen::SequenceResource",
+      "part": 0,
+      "file": "cooked/clip_dragon.eat_trough.events.bin",
+      "mode": "new"
+    },
+    {
+      "kind": "resource",
+      "guid": "a5aa5bef-7588-5135-b3e7-095ff148bff0",
+      "type": "keen::AnimationSequenceContainer",
+      "part": 0,
+      "file": "cooked/clip_dragon.eat_trough.notify.bin",
+      "mode": "new"
+    },
+    {
+      "kind": "resource",
+      "guid": "5bd5767f-20b1-5c90-9ba2-930f47ea65e1",
+      "type": "keen::JointAnimation",
+      "part": 0,
+      "file": "cooked/clip_dragon.eat_trough_in.once.bin",
+      "mode": "new"
+    },
+    {
+      "kind": "resource",
+      "guid": "35890772-7105-5a51-8a14-66c638330200",
+      "type": "keen::JointAnimation",
+      "part": 0,
+      "file": "cooked/clip_dragon.eat_trough_out.once.bin",
+      "mode": "new"
+    },
+    {
+      "kind": "resource",
+      "guid": "e6959c26-1ff9-5b80-aeea-1c29ae6a28e1",
+      "type": "keen::JointAnimation",
+      "part": 0,
+      "file": "cooked/clip_dragon.scratch.once.bin",
+      "mode": "new"
+    },
+    {
+      "kind": "resource",
+      "guid": "fe8bd512-6fbd-5490-befa-3c8852055530",
+      "type": "keen::JointAnimation",
+      "part": 0,
+      "file": "cooked/clip_dragon.sniff_low.once.bin",
+      "mode": "new"
+    },
+    {
+      "kind": "resource",
+      "guid": "a0500965-1fce-55ae-8216-be5393a14c10",
+      "type": "keen::JointAnimation",
+      "part": 0,
+      "file": "cooked/clip_dragon.stretch.once.bin",
       "mode": "new"
     },
     {

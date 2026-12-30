@@ -76,12 +76,33 @@ internal static class HuntThrows
     internal static double Up(HuntThrow how) => how switch { HuntThrow.Far => 3, HuntThrow.Near => 2.5, HuntThrow.Down => 1.7, _ => 0 };
     internal const double Free = 1.2;
 
+    /// <summary>The game's own thrown sequence: it has a half for whoever is in water, and pushes nobody there.</summary>
+    internal static readonly Guid InWater = new("b3f3da5f-eb83-4feb-816c-ac5b7d3187fa");
+
+    /// <summary>Which of the eight ways round from how they stand is nearest to the way they shall fly.</summary>
+    internal static int Way(float looks, float flies) => ((int)MathF.Round(HuntWay.Off(looks, flies) / (360f / Ways)) % Ways + Ways) % Ways;
+
+    /// <summary>The way they actually fly in the world when thrown from how they stand, in degrees.</summary>
+    internal static float Goes(float looks, float flies) => looks + Way(looks, flies) * (360f / Ways);
+
     /// <summary>The sequence for somebody who looks that way and shall fly this way, both in degrees; or go down where they stand.</summary>
     internal static Guid Of(HuntThrow how, float looks, float flies)
     {
-        var way = ((int)MathF.Round(HuntWay.Off(looks, flies) / (360f / Ways)) % Ways + Ways) % Ways;
+        var way = Way(looks, flies);
         // From behind they go forward, onto a knee; from everywhere else onto the seat.
         return s_all[how switch { HuntThrow.Far => Ways + way, HuntThrow.Near => way, _ => 2 * Ways + (way is 0 or 1 or Ways - 1 ? 1 : 0) }];
+    }
+
+    /// <summary>The sequence that actually plays for a throw, checked from how they stand now. Null: no flight is safe and nothing knocks them over here.</summary>
+    internal static (HuntThrow How, Guid Sequence)? Pick(HuntThrow how, Vector3 way, float looks, bool blocked, bool swims, bool grounded, Func<HuntThrow, (HuntThrow How, Vector3 Way)> flies)
+    {
+        if (swims) return (how, InWater);
+        if (how is HuntThrow.Near or HuntThrow.Far)
+        {
+            (how, way) = flies(how);
+            if (how < HuntThrow.Near) return blocked || !grounded || how != HuntThrow.Down ? null : (HuntThrow.Down, Of(HuntThrow.Down, looks, HuntWay.YawOf(way)));
+        }
+        return (how, Of(how, looks, HuntWay.YawOf(way)));
     }
 
     /// <summary>Takes the place of a throw that finds no ground, and is over at once: then the game lets them fall or swim.</summary>

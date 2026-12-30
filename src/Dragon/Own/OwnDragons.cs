@@ -38,6 +38,7 @@ internal sealed class OwnDragons(IOwnDragonsHost host)
     {
         internal EntityId Who => who;
         internal string Looks => looks;
+        internal Guid DragonId;
         internal bool Ready, Borrowed;
         internal double Waits;
         internal OwnRide? Ride;
@@ -56,6 +57,28 @@ internal sealed class OwnDragons(IOwnDragonsHost host)
         _borrowed.TryGetValue(player, out var limits) ? limits : _borrowed[player] = new();
 
     private double UtcSeconds() => (host.Now - DateTime.UnixEpoch).TotalSeconds;
+
+    /// <summary>A player set their tamed dragon free (her id is released from any roost).</summary>
+    internal event Action<EntityId, Guid>? Freed;
+    /// <summary>A player renamed their tamed dragon.</summary>
+    internal event Action<EntityId, TamedDragon>? Renamed;
+    /// <summary>Invoked right before a tamed dragon is summoned so any ambient roost body despawns first.</summary>
+    internal Action<EntityId, Guid>? BeforeCall { get; set; }
+    internal Func<EntityId, bool>? HorseCallPending { get; set; }
+
+    // A departing dragon stops serving immediately but keeps her body until she flies out of sight.
+    // The owner can disconnect or call her back during that interval.
+    internal bool AwayFromRoost(Guid id) => _out.Exists(one => one.DragonId == id && one.Ride is { Over: false });
+
+    /// <summary>Immediately removes an unmounted tamed dragon's out body when she runs away so no duplicate fleeing body exists.</summary>
+    internal bool DropForRunaway(EntityId player, Guid dragonId)
+    {
+        if (Of(player) is not { Borrowed: false, Ride: { } ride } one) return true;
+        if (one.DragonId != Guid.Empty && one.DragonId != dragonId) return false;
+        if (!ride.CanLeaveAlone) return false;
+        Drops(one);
+        return true;
+    }
 
     internal int Out => _out.Count;
     internal OwnRide? RideOf(EntityId player) => Of(player)?.Ride;
@@ -155,8 +178,10 @@ internal sealed class OwnDragons(IOwnDragonsHost host)
         if (Of(player) is { } old) Drops(old);
         var dragon = host.StallOf(player)?.Take(looks, DragonGifts.Deal(host.Seed()), host.Now);
         if (dragon is null) host.Say($"nobody knows whose dragon that is: {player} flies her, and she isn't kept");
-        _out.Add(new(player, looks) { Ready = true, Ride = OwnRide.GoesOn(host, player, looks, place.At, her,
-            diveLimits: dragon is null ? BorrowedBy(player) : dragon.Dives ??= new(), diveClock: UtcSeconds) });
+        _out.Add(new(player, looks) { DragonId = dragon?.Id ?? Guid.Empty, Ready = true, Ride = OwnRide.GoesOn(host, player, looks, place.At, her,
+            diveLimits: dragon is null ? BorrowedBy(player) : dragon.Dives ??= new(), diveClock: UtcSeconds,
+            care: dragon is null ? null : () => CareRecord.FactorsOf(dragon.Care, host.Rules.Care),
+            careSnap: dragon is null ? null : () => CareRecord.SnapshotOf(dragon.Care)) });
         host.SendsHorseHome(player);
         return true;
     }
@@ -169,6 +194,7 @@ internal sealed class OwnDragons(IOwnDragonsHost host)
         // First her armour: she would take it with her.
         if (dragon.Armor is { } armor && host.Returns(player, armor) is { } no) return no;
         stall.Free(dragon.Id);
+        Freed?.Invoke(player, dragon.Id);
         if (HersOf(player) is { Serves: true } ride) ride.Stop();
         return StableReply.Done("own-dragon/free");
     }
@@ -176,21 +202,36 @@ internal sealed class OwnDragons(IOwnDragonsHost host)
     // ------------------------------------------------------------------------------------------------------- in the stable window
 
     /// <summary>Their dragon as the stable window shows her; null: they have none this version knows. One that can't be read has a card that says so.</summary>
-    internal DragonCard? CardOf(EntityId player) => host.StallOf(player) is not { Chosen: { } dragon } stall ? host.StallOf(player) is { IsUnread: true } lost ? new() { Id = lost.UnreadId, Color = Unread.One, Where = HorseWhereabouts.Home } : null : new()
+    internal DragonCard? CardOf(EntityId player)
     {
-        Id = dragon.Id,
-        Color = dragon.Color,
-        Name = dragon.Name ?? "",
-        Armor = dragon.Armor ?? "",
-        Calls = stall.Calls,
-        Where = Carries(player) ? HorseWhereabouts.Ridden : HersOf(player) is { Serves: true } ? HorseWhereabouts.Out : HorseWhereabouts.Home,
-        Beside = IsBeside(player),
-        Distance = host.PlaceOf(player) is { } place && HersOf(player)?.FarFrom(place.At) is { } far ? (float)far : -1,
-    };
+        if (host.StallOf(player) is not { Chosen: { } dragon } stall)
+            return host.StallOf(player) is { IsUnread: true } lost ? new() { Id = lost.UnreadId, Color = Unread.One, Where = HorseWhereabouts.Home } : null;
+        var care = CareRecord.SnapshotOf(dragon.Care);
+        return new()
+        {
+            Id = dragon.Id,
+            Color = dragon.Color,
+            Name = dragon.Name ?? "",
+            Armor = dragon.Armor ?? "",
+            Calls = stall.Calls,
+            Where = Carries(player) ? HorseWhereabouts.Ridden : HersOf(player) is { Serves: true } ? HorseWhereabouts.Out : HorseWhereabouts.Home,
+            Beside = IsBeside(player),
+            Distance = host.PlaceOf(player) is { } place && HersOf(player)?.FarFrom(place.At) is { } far ? (float)far : -1,
+            Food = HorseHudMessage.Pack(care.Food),
+            Water = HorseHudMessage.Pack(care.Water),
+            Rest = HorseHudMessage.Pack(care.Rest),
+            HomePlace = dragon.HomePlace ?? Guid.Empty,
+            RanAway = dragon.Care?.HasRunAway == true,
+        };
+    }
+
+    private static StableReply RanAway(TamedDragon dragon) =>
+        StableReply.No("care/is-ran-away", TextKey.MountName(dragon.Name, isDragon: true));
 
     /// <summary>Why the first button on her page, "Call" or beside her "Get on", would do nothing now. Null: it does its thing.</summary>
     internal StableReply? WhyNot(EntityId player) =>
         host.StallOf(player) is { IsUnread: true } ? CantBeRead
+        : host.StallOf(player)?.Chosen is { Care.HasRunAway: true } ran ? RanAway(ran)
         : Carries(player) ? StableReply.No("own-dragon/get-off-first")
         : host.PlaceOf(player) is not { } place ? StableReply.No("horse/not-ready")
         : !IsBeside(player) ? StaysAway(player)
@@ -203,7 +244,7 @@ internal sealed class OwnDragons(IOwnDragonsHost host)
             KitAsk.DragonCall => Call(player),
             KitAsk.DragonMount => GetsOn(player),
             KitAsk.DragonHome => Home(player),
-            KitAsk.DragonName => Named(hers, text),
+            KitAsk.DragonName => Named(player, hers, text),
             KitAsk.DragonFree => Free(player),
             _ => default,
         };
@@ -221,9 +262,10 @@ internal sealed class OwnDragons(IOwnDragonsHost host)
     }
 
     /// <summary>By the same rules as a horse (<see cref="HorseKeeper.CleanName"/>).</summary>
-    private static StableReply Named(TamedDragon hers, string name)
+    private StableReply Named(EntityId player, TamedDragon hers, string name)
     {
         hers.Name = HorseKeeper.CleanName(name);
+        Renamed?.Invoke(player, hers);
         return hers.Name is { } given ? StableReply.Done("own-dragon/named", given) : StableReply.Done("own-dragon/unnamed");
     }
 
@@ -233,6 +275,7 @@ internal sealed class OwnDragons(IOwnDragonsHost host)
     internal Task<StableReply> Dress(EntityId player, Guid dragon, string? armor)
     {
         if (host.StallOf(player) is not { Chosen: { } hers } || hers.Id != dragon) return Task.FromResult(NoneIn(host.StallOf(player)));
+        if (hers.Care?.HasRunAway == true) return Task.FromResult(RanAway(hers));
         return Carries(player) ? Task.FromResult(StableReply.No("own-dragon/get-off-first")) : host.Dress(player, hers, armor);
     }
 
@@ -250,8 +293,10 @@ internal sealed class OwnDragons(IOwnDragonsHost host)
     /// <summary>The stable window or a command: she comes to where they stand.</summary>
     internal StableReply Call(EntityId player)
     {
+        if (HorseCallPending?.Invoke(player) == true) return StableReply.No("any:horse/busy");
         if (host.StallOf(player) is not { } stall) return StableReply.No("horse/not-ready");
         if (stall.Chosen is not { } dragon) return NoneIn(stall);
+        if (dragon.Care?.HasRunAway == true) return RanAway(dragon);
         if (Carries(player)) return StableReply.No("own-dragon/get-off-first");
         if (IsBeside(player)) return StableReply.Done("own-dragon/here");
         if (host.PlaceOf(player) is not { } place) return StableReply.No("horse/not-ready");
@@ -260,7 +305,11 @@ internal sealed class OwnDragons(IOwnDragonsHost host)
         if (Of(player) is not { Borrowed: false, Ride: { } ride } one || !ride.ComesAgain())
         {
             if (Of(player) is { } old) Drops(old);
-            _out.Add(one = new(player, dragon.Color) { Ride = new OwnRide(host, player, dragon.Color, place.At, place.Yaw, called: true, diveLimits: dragon.Dives ??= new(), diveClock: UtcSeconds) { Size = Size } });
+            BeforeCall?.Invoke(player, dragon.Id);
+            ApplyHomeNoPlace(dragon);
+            _out.Add(one = new(player, dragon.Color) { DragonId = dragon.Id, Ride = new OwnRide(host, player, dragon.Color, place.At, place.Yaw, called: true, diveLimits: dragon.Dives ??= new(), diveClock: UtcSeconds,
+                care: () => CareRecord.FactorsOf(dragon.Care, host.Rules.Care),
+                careSnap: () => CareRecord.SnapshotOf(dragon.Care)) { Size = Size } });
         }
         stall.Calls = true;
         host.SendsHorseHome(player);
@@ -269,11 +318,49 @@ internal sealed class OwnDragons(IOwnDragonsHost host)
         return StableReply.Done("own-dragon/coming");
     }
 
+    /// <summary>Early validation before waking a roost dragon to be mounted right at her nest; null when mounting is allowed.</summary>
+    internal StableReply? CanMountFromRoost(EntityId player, Guid dragonId, EntityId body)
+    {
+        if (HorseCallPending?.Invoke(player) == true) return StableReply.No("any:horse/busy");
+        if (host.StallOf(player) is not { } stall) return StableReply.No("horse/not-ready");
+        if (stall.Chosen is not { } dragon || dragon.Id != dragonId) return NoneIn(stall);
+        if (dragon.Care?.HasRunAway == true) return RanAway(dragon);
+        if (Carries(player)) return StableReply.No("own-dragon/get-off-first");
+        if (host.Refuses(player) is { } why) return why;
+        if (Of(player) is null && _out.Count >= OwnRules.MostOut) return StableReply.No("own-dragon/sky-full", OwnRules.MostOut);
+        if (!body.IsNone && !host.Reaches(body, player)) return StableReply.No("own-dragon/neck");
+        return null;
+    }
+
+    /// <summary>
+    /// Takes over a roost dragon's living body right where she stands without despawning or swapping it, puts her armor on,
+    /// sends any out horse home, and seats her owner straight on her back so she can walk or take off from the nest.
+    /// </summary>
+    internal StableReply MountFromRoost(EntityId player, Guid dragonId, EntityId body, WorldPosition at, double yaw, string? shownArmor, Func<bool> detachHome)
+    {
+        if (CanMountFromRoost(player, dragonId, body) is { } why) return why;
+        var stall = host.StallOf(player)!;
+        var dragon = stall.Chosen!;
+        if (!detachHome()) return StableReply.No("horse/not-ready");
+        if (Of(player) is { } old) Drops(old);
+        var ride = OwnRide.FromRoost(host, player, dragon.Color, body, at, yaw, Size, shownArmor,
+            diveLimits: dragon.Dives ??= new(), diveClock: UtcSeconds,
+            care: () => CareRecord.FactorsOf(dragon.Care, host.Rules.Care),
+            careSnap: () => CareRecord.SnapshotOf(dragon.Care));
+        var one = new One(player, dragon.Color) { DragonId = dragon.Id, Ride = ride };
+        _out.Add(one);
+        stall.Calls = true;
+        host.SendsHorseHome(player);
+        host.Tell(player, new OwnDragonView { Phase = OwnDragonShows.Asks });
+        return StableReply.Done("");
+    }
+
     /// <summary>Their horse is called: from now on the stable window opens on that again, and a dragon that waits flies home.</summary>
     internal void HorseCalled(EntityId player)
     {
+        if (Carries(player)) return;
         if (host.StallOf(player) is { Calls: true } stall) stall.Calls = false;
-        if (RideOf(player) is { Serves: true, Carries: false } ride) ride.Stop();
+        if (RideOf(player) is { Serves: true, Carries: false }) Home(player);
     }
 
     /// <summary>She flies home.</summary>
@@ -282,7 +369,16 @@ internal sealed class OwnDragons(IOwnDragonsHost host)
         if (RideOf(player) is not { Serves: true } ride) return StableReply.No("own-dragon/not-out");
         if (ride.Carries) return StableReply.No("own-dragon/get-off-first");
         ride.Stop();
+        if (HersOf(player) is not null && host.StallOf(player)?.Chosen is { } dragon) ApplyHomeNoPlace(dragon);
         return StableReply.Done("own-dragon/home");
+    }
+
+    private void ApplyHomeNoPlace(TamedDragon dragon)
+    {
+        if (dragon is not { HomePlace: null, Care: { HasRunAway: false } care } || !host.Rules.MountsNeedCare) return;
+        var needs = care.ToNeeds();
+        needs.ApplyHomeNoPlace(host.Rules.Care);
+        care.Apply(needs);
     }
 
     // ------------------------------------------------------------------------------------------------------------------- a step
@@ -308,13 +404,14 @@ internal sealed class OwnDragons(IOwnDragonsHost host)
         return StableReply.Done("own-dragon/leaves");
     }
 
-    /// <summary>Orders a waiting dragon to stay out of fights, or to follow/defend again. Null when no waiting dragon is out.</summary>
+    /// <summary>Orders a waiting dragon to stay out of fights or defend again. Null when no waiting dragon is out.</summary>
     internal StableReply? Order(EntityId player, bool stay)
     {
         if (RideOf(player) is not { Serves: true, Carries: false } ride) return null;
         ride.OrderBeside(stay);
-        var name = host.StallOf(player)?.Chosen?.Name is { Length: > 0 } given ? (object)given : new TextKey("horse/yours");
-        return StableReply.Done(stay ? "horse/stays" : "horse/follows", name);
+        var name = TextKey.MountName(host.StallOf(player)?.Chosen?.Name, isDragon: true);
+        if (stay) return StableReply.Done("horse/stays", name);
+        return StableReply.Done(host.Rules.HorseDefendsOwner && host.CombatReady ? "own-dragon/guards" : "own-dragon/guard-off", name);
     }
 
     /// <summary>One hit seen by the server: alerts any waiting dragon whose owner was hurt or struck a foe.</summary>

@@ -34,6 +34,26 @@ public sealed class RidingTests : IDisposable
 
     private FakeView View => _world.Views[^1];
 
+    [Fact]
+    public void TheViewGetsTheLegsOfThisStepAndJustOneLanding()
+    {
+        Go(3, 1, sprint: true);
+        Assert.True(View.Ground is { Pace: > 10, Stride: not null, Landed: false });
+        var landings = 0;
+        for (var i = 0; i < 120; i++)
+        {
+            Go(Dt, 1, press: i == 0 ? PlayerInputButtons.Jump : 0, sprint: true);
+            if (View.Shown[^1].Gait == HorseGait.Airborne) Assert.Null(View.Ground?.Stride);
+            if (View.Ground is not { Landed: true }) continue;
+            Assert.Equal(RiderAct.LandRunning, View.Shown[^1].Act);
+            landings++;
+        }
+        Assert.Equal(1, landings);
+        _world.Afloat.Add(Horse);
+        Go(0.25);
+        Assert.Null(View.Ground);
+    }
+
     private void Go(double seconds, float forward = 0, float side = 0, PlayerInputButtons press = 0, bool sprint = false)
     {
         for (var i = 0; i < (int)Math.Round(seconds / Dt); i++)
@@ -202,6 +222,49 @@ public sealed class RidingTests : IDisposable
         Go(1, 1, sprint: true);
         Assert.True(_world.HeldStill > 0);
         Assert.Equal(RidePhase.Leaving, _saddle.Rides.Single().Phase);
+    }
+
+    /// <summary>Kiln fetches a piece of the world with the first question about it and has no ground there until then. That is waited for, and they get down as ever.</summary>
+    [Theory]
+    [InlineData(1, true)]
+    [InlineData(6, true)]
+    [InlineData(60, false)]
+    public void WhereTheGroundIsStillLoadedTheyGetDownAStepOrTwoLater(int steps, bool down)
+    {
+        _world.CanMoveRiders = true;
+        Go(0.5);
+        _world.Loads = true;
+        Go(Dt, press: PlayerInputButtons.Sneak);
+        for (var i = 1; i < steps && _saddle.RideCount == 1; i++) Go(Dt);
+        Assert.Equal(down, _saddle.RideCount == 1);
+        _world.Loads = false;
+        if (!down) return;
+        Go(3 * Dt);
+        Assert.Equal(RidePhase.Leaving, _saddle.Rides.Single().Phase);
+    }
+
+    /// <summary>The rider wants to get off while backing up: it comes to a stand and lets them down normally instead of timing out.</summary>
+    [Theory]
+    [InlineData(0f)]
+    [InlineData(-1f)]
+    public void BackingUpItStopsBeforeItsRiderGetsOff(float forward)
+    {
+        _world.CanMoveRiders = true;
+        Go(1.5, -1);
+        Assert.True(_speeds[^1] > 1.2, $"{_speeds[^1]:0.0} m/s");
+        Go(Dt, forward, press: PlayerInputButtons.Sneak);
+        Assert.Equal(RidePhase.Stopping, _saddle.Rides.Single().Phase);
+        var waited = 0.0;
+        while (_saddle.RideCount == 1 && _saddle.Rides.Single().Phase == RidePhase.Stopping && waited < MountTimes.LongestStop)
+        {
+            Go(Dt, forward);
+            waited += Dt;
+        }
+        Assert.Equal(1, _saddle.RideCount);
+        Assert.Equal(RidePhase.Leaving, _saddle.Rides.Single().Phase);
+        Assert.True(waited < MountTimes.LongestStop - 0.1, $"took {waited:0.00} s to stop");
+        Assert.True(_world.HeldStill > 0);
+        Assert.True(_speeds[^1] < Ride.Stands, $"still going {_speeds[^1]:0.00} m/s");
     }
 
     /// <summary>The rider wants to get off in a turn: the horse leans on until it has slowed down, and its rider with it.</summary>

@@ -124,6 +124,8 @@ internal interface IOwnRideHost
 
     // ---- the world, and what her fire does in it
     HorseRules Rules { get; }
+    bool IsStayResting(EntityId body) => false;
+    (bool Wants, double? WaterYaw) LowDrinkOf(EntityId body) => default;
     double? Ground(WorldPosition place);
     bool? Clear(WorldPosition from, WorldPosition to);
     bool AtBase(WorldPosition place);
@@ -220,15 +222,21 @@ internal sealed partial class OwnRide : IOwnFireWorld, IOwnLand
     private readonly double yawDegrees;
     private readonly OwnClipSet? clips;
     private readonly bool called;
+    private readonly Func<CareFactors>? _care;
+    private readonly Func<CareSnapshot>? _careSnap;
 
-    internal OwnRide(IOwnRideHost host, EntityId rider, string looks, WorldPosition home, double yawDegrees, OwnClipSet? clips = null, bool called = false, OwnDiveLimits? diveLimits = null, Func<double>? diveClock = null)
+    internal OwnRide(IOwnRideHost host, EntityId rider, string looks, WorldPosition home, double yawDegrees, OwnClipSet? clips = null, bool called = false, OwnDiveLimits? diveLimits = null, Func<double>? diveClock = null, Func<CareFactors>? care = null, Func<CareSnapshot>? careSnap = null)
     {
         (this.host, this.rider, this.looks, this.home, this.yawDegrees, this.clips, this.called) = (host, rider, looks, home, yawDegrees, clips, called);
+        _care = care;
+        _careSnap = careSnap;
         _looks = new(clips);
         _diveLimits = diveLimits ?? new();
         _diveClock = diveClock ?? (() => _clock);
         Rider = rider;
     }
+
+    internal CareFactors CareNow => _care?.Invoke() ?? CareFactors.Neutral;
 
     /// <summary>Said again this often though nothing changed: the rider's game takes away what it hears nothing more about.</summary>
     internal const double AgainEvery = 1;
@@ -273,6 +281,8 @@ internal sealed partial class OwnRide : IOwnFireWorld, IOwnLand
     internal EntityId Rider { get; }
     /// <summary>An admin's, to try her out: nothing of the ride is saved.</summary>
     internal bool Borrowed { get; init; }
+    /// <summary>Optional override for wired home care clips (defaults to <see cref="DragonHome.Wired"/>).</summary>
+    internal IReadOnlySet<string>? HomeClipsWired { get; set; }
     internal EntityId Body => _body;
     internal OwnPhase Phase { get; private set; } = OwnPhase.Comes;
     internal OwnEnd End { get; private set; }
@@ -295,9 +305,9 @@ internal sealed partial class OwnRide : IOwnFireWorld, IOwnLand
     internal OwnBeside Beside { get; } = new();
 
     /// <summary>One that has just been tamed, with her rider on her back: from how she flies now they go on together.</summary>
-    internal static OwnRide GoesOn(IOwnRideHost host, EntityId rider, string looks, WorldPosition home, in DragonHandover her, OwnClipSet? clips = null, OwnDiveLimits? diveLimits = null, Func<double>? diveClock = null)
+    internal static OwnRide GoesOn(IOwnRideHost host, EntityId rider, string looks, WorldPosition home, in DragonHandover her, OwnClipSet? clips = null, OwnDiveLimits? diveLimits = null, Func<double>? diveClock = null, Func<CareFactors>? care = null, Func<CareSnapshot>? careSnap = null)
     {
-        OwnRide ride = new(host, rider, looks, home, 0, clips, diveLimits: diveLimits, diveClock: diveClock)
+        OwnRide ride = new(host, rider, looks, home, 0, clips, diveLimits: diveLimits, diveClock: diveClock, care: care, careSnap: careSnap)
         {
             _body = her.Body, _seat = her.Seat, _asked = true, _given = true, Phase = OwnPhase.Flies, _ordered = her.Order.Velocity, _attitude = her.Order.Attitude, _called = true,
             _way = new OwnWay(her.Order.Velocity, her.Order.Attitude, clips, her.Order.Bank),
@@ -306,6 +316,27 @@ internal sealed partial class OwnRide : IOwnFireWorld, IOwnLand
         ride._reins.Take(host.Keys(rider), host.Dodges(rider));
         host.Tames(her.Body);
         host.Steers(her.Body, her.Seat.Lease is { Value: not 0 } lease ? lease : null);
+        return ride;
+    }
+
+    /// <summary>Takes over a tamed dragon's living roost body right where she stands, puts her armor on, and seats her owner straight on her back (ready to walk or take off from the nest).</summary>
+    internal static OwnRide FromRoost(IOwnRideHost host, EntityId rider, string looks, EntityId body, WorldPosition feet, double yawDegrees, float size, string? shownArmor,
+        OwnClipSet? clips = null, OwnDiveLimits? diveLimits = null, Func<double>? diveClock = null, Func<CareFactors>? care = null, Func<CareSnapshot>? careSnap = null)
+    {
+        OwnRide ride = new(host, rider, looks, feet, yawDegrees, clips, called: true, diveLimits: diveLimits, diveClock: diveClock, care: care, careSnap: careSnap)
+        {
+            _body = body,
+            _called = true,
+            _size = size,
+            _drawn = shownArmor,
+            _armor = shownArmor,
+            _climb = DragonClimb.AtOnce,
+            Phase = OwnPhase.Climbs,
+        };
+        ride._feet = OwnFeet.Standing(ride, Vector3.Zero, (float)yawDegrees, size);
+        ride._feet.Lies = false;
+        ride.NeedSolids(ride._feet);
+        ride.Dresses(0);
         return ride;
     }
 
@@ -345,6 +376,7 @@ internal sealed partial class OwnRide : IOwnFireWorld, IOwnLand
     /// <summary>Sent away: she flies off without her rider. Again: she is gone at once.</summary>
     internal void Stop()
     {
+        _lowDrink.Reset();
         StopBeside();
         StopBlow();
         if (Serves) Ends(_asked || !Carries ? OwnEnd.Sent : OwnEnd.NeverSat);
@@ -432,16 +464,18 @@ internal sealed partial class OwnRide : IOwnFireWorld, IOwnLand
         var high = Phase == OwnPhase.Flies ? Under(body, at) : null;
         if (Phase == OwnPhase.Flies)
         {
+            _way.FlightFactor = CareNow.Flight;
             var input = host.Keys(Rider);
             var keys = _reins.Read(input, passes, host.Dodges(Rider), AirReins.KeysFor(host.Rules.BarrelRoll));
             if (keys.LetsGo) Ends(OwnEnd.LetGo);
             else
             {
                 // On the way down already it asks for the same once more, and never for the opposite: that is what Jump and Shift+W are for.
-                if (keys.Lands && _down is not { Asked: true }) WantsDown(keys.Wish, high);
+                var land = keys.Lands || _getsOff;
+                if (land && _down is not { Asked: true }) WantsDown(keys.Wish, high);
                 else if (_down is not { Asked: true } goes) IsFlownDown(keys.Wish, passes, at, high);
                 else if (!_reins.IsLate && goes.TakesBack(keys.Wish) is { } key) FliesOn(key);
-                if (WatchesDive(keys.Wish, input, keys.Lands, passes, at, high, body))
+                if (WatchesDive(keys.Wish, input, land, passes, at, high, body))
                 {
                     InTheDive(passes, seconds, at, body, readKeys: false);
                     return;
@@ -467,6 +501,7 @@ internal sealed partial class OwnRide : IOwnFireWorld, IOwnLand
         var theirs = Phase == OwnPhase.Flies && !_aiming.On && _down is not { Asked: true } && !AutoPullingOut;
         double? over = theirs ? null : OverGround(body, at, AutoPullingOut ? (_divePullHeight ?? high) : null);
         _way.Skims = theirs ? Skims(look, high, body, at) : null;
+        if (Phase != OwnPhase.Flies) _way.FlightFactor = 1;
         var order = _way.Step(seconds, wish, Phase == OwnPhase.Goes || !_wind.Spent, over, out var effort, Touches(body, seconds));
         (_ordered, _attitude) = (order.Velocity, order.Attitude);
         host.Fly(_body, order);
@@ -557,6 +592,8 @@ internal sealed partial class OwnRide : IOwnFireWorld, IOwnLand
     private WindRules Breathing(HorseRules rules)
     {
         var usual = WindRules.Of(rules);
+        var care = CareNow;
+        if (!care.IsNeutral) usual = usual with { Lasts = usual.Lasts * care.Stamina, Returns = usual.Returns / care.Recovery };
         return _starlit ? usual with { Returns = usual.Returns / DragonArmor.Quicker } : usual;
     }
 
@@ -607,6 +644,7 @@ internal sealed partial class OwnRide : IOwnFireWorld, IOwnLand
     /// <summary>Her rider is off, and she goes by herself.</summary>
     private void Ends(OwnEnd how)
     {
+        _lowDrink.Reset();
         StopBeside();
         StopBlow();
         var rescue = _dive is { Kind: OwnDiveKind.Crater, Struck: true } hole ? hole : null;
@@ -631,6 +669,7 @@ internal sealed partial class OwnRide : IOwnFireWorld, IOwnLand
     private void Finish()
     {
         if (Over) return;
+        _lowDrink.Reset();
         StopBeside();
         StopBlow();
         CancelDive();
@@ -782,7 +821,8 @@ internal sealed partial class OwnRide : IOwnFireWorld, IOwnLand
         if (_looks.Aims && _aiming.On) _poses = _aiming.Poses;
         var jet = Vector3.Normalize(Vector3.Transform(OwnHead.Way(_poses.Side, _poses.Height), attitude));
         if (_feet is not null && (_looks.Holds || _looks.Burns)) mouth = Before(at, attitude, mouth);
-        foreach (var burn in _fire!.Step(seconds, _looks.Burns, mouth, jet, foes, _aiming.Marked, _charge.Reaches, _charge.Hot)) host.Burn(Rider, burn);
+        var strength = CareNow.Strength;
+        foreach (var burn in _fire!.Step(seconds, _looks.Burns, mouth, jet, foes, _aiming.Marked, _charge.Reaches, _charge.Hot * strength)) host.Burn(Rider, burn);
         foreach (var lit in _fire.Lit) host.Lights(_body, World(lit.At), lit.Yaw);
         if (_fire.Lands is { } lands) host.Strikes(_body, Rider, new(World(lands), jet, (lands - mouth).Length(), _fire.Struck, seconds) { Spares = IsUnderHer(lands) });
         // While it gathers they see already whether it would get there: her neck may not reach round so far yet, or a hill may be before her mouth that isn't before their eyes.
@@ -817,8 +857,9 @@ internal sealed partial class OwnRide : IOwnFireWorld, IOwnLand
     private void Tell()
     {
         var shows = Phase switch { OwnPhase.Flies or OwnPhase.Lands or OwnPhase.Dives => OwnDragonShows.Flies, OwnPhase.Stands or OwnPhase.GetsOff => OwnDragonShows.Stands, _ => OwnDragonShows.Nothing };
+        var needs = shows != OwnDragonShows.Nothing && _careSnap is { } snap ? HorseHudMessage.PackNeeds(snap(), host.Rules.Care) : (byte)0;
         var view = shows == OwnDragonShows.Nothing ? OwnDragonView.Nothing
-            : new OwnDragonView { Phase = shows, Stamina = HorseHudMessage.Pack(_wind.Share), Spent = _wind.Spent, Burns = _looks.Burns, Charges = _looks.Holds, Mark = _mark, Landing = _hint, Learns = _learns ??= Borrowed || host.Learns(Rider), Moves = AvailableMoves };
+            : new OwnDragonView { Phase = shows, Stamina = HorseHudMessage.Pack(_wind.Share), Spent = _wind.Spent, Burns = _looks.Burns, Charges = _looks.Holds, Mark = _mark, Landing = _hint, Learns = _learns ??= Borrowed || host.Learns(Rider), Moves = AvailableMoves, NeedFlags = needs };
         // Their game waits since the command: once she goes it has to hear, one time, that it waits for nothing.
         var again = view.Shows ? _clock - _saidAt >= AgainEvery : Phase == OwnPhase.Goes && !_bye;
         if (Phase is OwnPhase.Comes or OwnPhase.Boards or OwnPhase.Climbs || view == _said && !again) return;

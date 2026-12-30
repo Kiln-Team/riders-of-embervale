@@ -101,14 +101,21 @@ public sealed partial class PoseAndCameraTests
             return EndAnswers.Count > 0 ? EndAnswers.Dequeue() : Task.FromResult(Yes(lease));
         }
         public FlightFeel Wants { get; set; } = FlightFeel.Off;
+        public RideFeel Riding { get; set; } = RideFeel.Full;
         public FlightFeel FlightFeelOf(EntityId rider) => Wants;
+        public RideFeel RideFeelOf(EntityId rider) => Riding;
         /// <summary>A profile of its own for each, as the live one makes it: farther away the more they want.</summary>
         public CameraProfile Follows(CameraProfile air, AirCamera? view) => view is null ? air : air with { Distance = air.Distance + (float)view.At(45).Back };
         public List<(double At, AirKick Kick)> Kicks { get; } = [];
         public void PushCamera(CameraLease lease, in AirKick kick) => Kicks.Add((Clock, kick));
         public bool Aiming { get; set; }
         public AimNow Aim { get; set; } = new(true, true, AimArms.Bow, 0, 0, 7, 100);
-        public AimNow AimOf(EntityId rider, EntityId horse) => Aiming ? Aim : new(false, false, AimArms.None, 0, 0, 0, 100);
+        public MountBody? AimBody { get; private set; }
+        public AimNow AimOf(EntityId rider, EntityId horse, in MountBody body)
+        {
+            AimBody = body;
+            return Aiming ? Aim : new(false, false, AimArms.None, 0, 0, 0, 100);
+        }
         public bool Room { get; set; } = true;
         public bool HasRoom(EntityId rider) => Room;
         public bool Swinging { get; set; }
@@ -1215,5 +1222,30 @@ public sealed partial class PoseAndCameraTests
         view.Stop();
         Assert.Equal(default, _host.Shown[^1]);
         Assert.Empty(_host.Said.Where(l => l.Contains("aim", StringComparison.Ordinal)));
+    }
+
+    /// <summary>Each mount passes its own body geometry to aiming and melee reach, including bareback mounts.</summary>
+    [Fact]
+    public void TheRiddenAnimalsOwnBodyGoesToAimingAndReach()
+    {
+        foreach (var mount in Mounts.All)
+        {
+            var chosen = Mounts.Of(mount.Coats[0].Key);
+            var view = View(on: chosen);
+            Tick(view);
+            Assert.Equal(MountBody.Of(mount), _host.AimBody);
+        }
+        var croc = Mounts.Find("croc")!;
+        Tick(View(on: Mounts.Of(croc.Coats[0].Key)));
+        Assert.NotEqual(MountBody.Horse, _host.AimBody);
+        Assert.Equal(croc.Times.Seat.Position.Y, _host.AimBody!.Value.SeatHeight, 3);
+        Assert.True(_host.AimBody.Value.Nose > 2.3);
+
+        var bare = new SaddlePresentation(new RideSnapshot(new RideSessionId(1, new EntityId(2048), 7, 100), Rider, SaddlePolicy.ModId, RideStatus.Active, RideReason.None), Flier, _host, bare: true);
+        Tick(bare);
+        Assert.Equal(MountBody.Of(Flier, bare: true), _host.AimBody);
+        bare.Unsaddled(false);
+        Tick(bare);
+        Assert.Equal(MountBody.Horse, _host.AimBody);
     }
 }

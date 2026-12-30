@@ -104,6 +104,8 @@ internal sealed class JumpWatch
     internal const double FallsFrom = -40, FallsTo = -12;
     /// <summary>Seconds of falling without a jump that are more than a bump in the ground: half a metre down.</summary>
     internal const double FallAfter = 0.2;
+    /// <summary>Maximum total seconds of brief crest float (from first loss of support) before a fall counts.</summary>
+    internal const double CrestFloatMax = 0.45;
     /// <summary>The ground catches it: this much, in m/s².</summary>
     internal const double Catches = 60;
     /// <summary>Steps that it doesn't fall any more, when nothing caught it hard: at the top of its jump on a wall, or in water.</summary>
@@ -123,7 +125,8 @@ internal sealed class JumpWatch
     /// <param name="seconds">Since the last step.</param>
     /// <param name="ordered">In the last step it was told to jump.</param>
     /// <param name="inAir">What the game itself says of its feet. Where it says nothing the heights have to do.</param>
-    internal Moment Observe(double y, double seconds, bool ordered, bool? inAir = null)
+    /// <param name="crestGrace">True while briefly floating over a convex crest with loaded ground within reach below; never suppresses an ordered jump or grants a second grace after exit.</param>
+    internal Moment Observe(double y, double seconds, bool ordered, bool? inAir = null, bool crestGrace = false)
     {
         if (ordered) _asked = 0;
         else _asked += seconds;
@@ -140,7 +143,8 @@ internal sealed class JumpWatch
         {
             _falls = falls ? _falls + seconds : 0;
             var leaps = _asked <= TakeOffSeconds && (inAir ?? rise >= LeapSpeed);
-            if (!leaps && _falls < FallAfter) return Moment.None;
+            var limit = crestGrace ? CrestFloatMax : FallAfter;
+            if (!leaps && _falls < limit) return Moment.None;
             (Airborne, _asked, _air, _still, _falls) = (true, double.PositiveInfinity, 0, 0, 0);
             return leaps ? Moment.TookOff : Moment.Fell;
         }

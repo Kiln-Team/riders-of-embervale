@@ -29,6 +29,8 @@ internal static class Kit
         var log = mod.Context.Log;
         Settings.Register();
 
+        // Kiln only connects equal versions. Keep beta.6's channel and message numbers.
+        // Care additions live after the complete v23 payload (HorseView, HorseHudMessage, OwnDragonView).
         var channel = Network.Channel(ChannelName, version: "23");
         _server = new KitServer(channel, log, own);
         _client = new KitClient(channel, mod.Context);
@@ -61,10 +63,11 @@ internal static class Kit
             .Register<FinishWord>((_, c) => { if (!c.Player.IsNone) hunts()?.Skips(c.Player); }, NetDirection.ToServer)
             .Register<WildHudTaste>((m, c) => { if (!c.Player.IsNone) _wild?.Wants(c.Player, m); }, NetDirection.ToServer);
         Events.On<AbilityCastedEvent>(e => { if (e.Cast.Ability.Id == TrapItem.Ability) traps()?.Cast(e.Cast.Caster); });
+        Events.On<ServerStoppingEvent>(_ => _client?.ForgetFeel());
 
         _server.Attach();
         new Horn(_server, log).Attach();
-        _tips = new RideTips(channel, log);
+        _tips = new RideTips(channel, log, horse => MountOf(herd(), horse));
         _tips.Attach();
         (_mod, _channel) = (mod, channel);
         var commands = Commands.RegisterAll(new KitCommands(_server, herd, wild, dragons, rides, hunts, own));
@@ -111,6 +114,9 @@ internal static class Kit
         _armorRecipe = new DragonArmorRecipe(armor);
         if (_horn is { } horn) horn.HasDragon = armor.HasDragon;
     }
+
+    /// <summary>Opens the F10 stable window directly on the Places page with <paramref name="placeId"/> chosen.</summary>
+    internal static void OpenPlaces(EntityId player, Guid placeId) => _server?.OpenPlace(player, placeId);
 
     /// <summary>To the game of whoever holds a trap.</summary>
     internal static void TellTrapper(EntityId player, TrapSays says)
@@ -184,6 +190,9 @@ internal static class Kit
         _hud?.Look(moment.Rider);
         if (moment.Owner != moment.Rider) _hud?.Look(moment.Owner);
     }
+
+    private static Mount? MountOf(Herd? herd, EntityId horse) =>
+        herd?.Keeper.MountOf(horse) ?? herd?.Saddle.Rides.FirstOrDefault(r => r.Horse.Horse == horse)?.Horse.Mount;
 
     internal static void Detach()
     {

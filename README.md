@@ -9,7 +9,7 @@ Bring down a dragon, climb on its back, and keep it.
 <a href="https://www.nexusmods.com/enshrouded/mods/580"><b>Get the mod</b></a> &nbsp;·&nbsp; <a href="https://frostdev.io/kiln/riders-of-embervale">Watch the films</a> &nbsp;·&nbsp; <a href="#install">Install</a> &nbsp;·&nbsp; <a href="docs/GUIDE.md">The whole guide</a> &nbsp;·&nbsp; <a href="https://discord.gg/7pjr8SMTfU">Discord</a>
 </p>
 
-> **This is the first public beta. The newest version is 1.0.0-beta.6.** It works well for us, but there is a lot nobody has tried yet. Back up your world first, and read [what we know and what we don't](#what-we-know-and-what-we-dont).
+> **This is the first public beta. The newest version is 1.0.0-beta.7.** It works well for us, but there is a lot nobody has tried yet. Back up your world first, and read [what we know and what we don't](#what-we-know-and-what-we-dont).
 
 ## Your first mount
 
@@ -34,11 +34,25 @@ No two are alike. Each is born with its own speed, stamina, jump, turning, healt
 
 **They fight beside you.** Get off, and when you hit an enemy or one hits you, your animal joins in. Horse and pegasus kick, the snow leopard and the fox leap, the scorpion stings, the crocodile rolls, and the turtle jumps on them. Your own dragon bites, sweeps its wings and breathes short bursts of fire. An animal you told to stay keeps its place. All of them keep out of the fight with a wild dragon.
 
+**You feel its weight.** Its back rises and falls with every stride. It pushes off when you start, sits back when you stop, goes light over a crest and comes down softly. Its feet look for the ground in front of them. Uphill it slows down, downhill it gains speed and carries it onto the flat. Deep snow and mud slow it down too, some animals more than others. It hops small ledges by itself and slows before a wall or a cliff. The view opens up with your speed, and you can turn that down (Ride feel).
+
 **Three tips**
 
 - If your mount doesn't come, go to open ground and call again.
 - Snow leopards and white foxes live where it is freezing cold: bring frost resistance.
 - In the tar of the Blackmire every mount sinks but the crocodile. Ride for the bank, and don't get off in the tar. A mount you call beside a tar pool may land in the shallow edge of it.
+
+## A home for your mounts
+
+Build your mounts a home in your base. Once you have your first mount or dragon, the Workbench makes six pieces: a straw bed, a wide straw bed, a stall with its own roof, a roost for your dragon, a feed trough and a water trough. Press the key at a bed, stall or roost, or go to Places in your stable, and choose who lives there. While you are near, your mounts really stand there. They walk to the troughs, eat and drink, look around, and sleep at night. The snow leopard turns round and kneads its bed first. Walk up to one and get on: it puts its armor on, and off you go.
+
+**Let them out.** In the stable you can set each mount to "Out and about". By day it then walks around near home, greets the others, plays, scratches and rests.
+
+**They need care.** While they are out with you they slowly get hungry, thirsty and tired, over two to three hours. Down to half, nothing changes. Below that they get weaker, by up to 30%. A mount that has plenty of everything is 5% better than usual. No mount is ever hurt or lost through this. Food, water and rest bring it back, and one without a place comes back from home at least 40% fed, watered and rested.
+
+**They find their way home.** Leave a mount more than 150 meters behind for a minute, and it goes home by itself.
+
+**Don't want any of this?** Whoever hosts can turn it off, all of it or piece by piece: open Kiln's menu with `Insert` and go to Settings, Riders of Embervale, Care. One more switch is there for those who want it harder. It is off unless you turn it on: a mount left at zero for too long runs away, and you have to find it and win it back with food.
 
 <img src="docs/media/banner-sky.webp" width="100%" alt="Take to the sky: a pegasus in armor climbs past an old tower">
 
@@ -122,13 +136,13 @@ For its fire, hold the right mouse button, then left click.
 
 **[Get the mod on Nexus Mods](https://www.nexusmods.com/enshrouded/mods/580)** or **[here on GitHub](https://github.com/Kiln-Team/riders-of-embervale/releases)**. It is the same mod. The file on GitHub is the `.kiln` itself, so there is nothing to unzip.
 
-It needs **Kiln 0.2.0-dev.33.36** or newer, on the server and for every player who joins. [Kiln is here](https://frostdev.io/kiln). Take 33.39 or newer if you can: it takes the download without unzipping, prepares the mod faster and needs far less memory. The mod speaks English, French and German. Only the settings are in English.
+It needs **Kiln 0.2.0-dev.33.44** or newer, on the server and for every player who joins. [Kiln is here](https://frostdev.io/kiln). The mod speaks English, French and German. Only the settings are in English.
 
 **Alone, or hosting for friends**
 
 1. Back up your world.
-2. Add the download to your profile in the Kiln Launcher, just as it is. **On Kiln 33.38 or older, unzip it first** and add the `.kiln` file from inside it. Those launchers refuse the zip and the unzipped folder with "Mod is too large".
-3. Wait until the launcher has prepared the mod's files. That takes some minutes the first time. Close the game meanwhile: it needs about 2 GB of free memory with Kiln 33.37 or newer, about 6 GB with 33.36. Then press **Play**.
+2. Add the download to your profile in the Kiln Launcher, just as it is.
+3. Wait until the launcher has prepared the mod's files. That takes some minutes the first time. Close the game meanwhile: it needs about 2 GB of free memory. Then press **Play**.
 
 Friends who join you do the same.
 
@@ -138,7 +152,7 @@ Friends who join you do the same.
 
 1. Stop the server and back up its world.
 2. Unzip the download from Nexus. Put the `.kiln` file into the server's `kiln/mods/` folder, by hand or with the launcher's server pages.
-3. Prepare the mod's files once. The `kiln` program is in the `sdk` folder of a Kiln release and needs Python 3.10 or newer. While it runs, it takes about 2 GB of free memory with Kiln 33.37 or newer, about 6 GB with 33.36. On Windows, set `KILN_PYTHON` to your `python.exe`:
+3. Prepare the mod's files once. The `kiln` program is in the `sdk` folder of a Kiln release and needs Python 3.10 or newer. While it runs, it takes about 2 GB of free memory. On Windows, set `KILN_PYTHON` to your `python.exe`:
 
    ```
    kiln cook <server folder>/kiln/mods/<the mod's file>.kiln --game <server folder>
@@ -175,11 +189,11 @@ Animals: horse, pegasus, fox, leopard, croc, scorpion, turtle.
 | | |
 |---|---|
 | **Played by one of us in the real game** | Riding, jumping, swimming and fighting on horse and pegasus, and flying the pegasus. Horse armor. Finding the animals in the wild, and taming every one of them, the pegasus too. Riding the fox, the snow leopard and the scorpion. The dragon trap, and the whole dragon fight with its harpoons, its music, its storm, its rage and the scene at the end. Taming the dragon in the air, flying it, breathing fire, and its armor, The Stolen Night. |
-| **New, and nobody has played this in the game yet** | The last repairs to the harpoons and to the finishing scene. In our last fight in the game the chains held, but the dragon's fire kept throwing us off the harpoons, the key to let go didn't always work, and the spear was missing at the finish. Your own dragon's attacks on the ground, and its dive into the ground. The animals and your own dragon fighting beside you. `/horse find`, with which an admin finds a wild animal's home. We know these only from our own tests. |
+| **New, and nobody has played this in the game yet** | The last repairs to the harpoons and to the finishing scene. In our last fight in the game the chains held, but the dragon's fire kept throwing us off the harpoons, the key to let go didn't always work, and the spear was missing at the finish. Care: how mounts get hungry, thirsty and tired over the hours, and what brings them back. Mounts that wander near home and meet each other. Your own dragon's attacks on the ground, and its dive into the ground. The animals and your own dragon fighting beside you. `/horse find`, with which an admin finds a wild animal's home. We know these only from our own tests. |
 | **Only played by bots on test servers** | A dragon fight with four at once, and climbing on while others stand beside it. A dedicated server set up as described under Install. How the newer animals swim. |
 | **Not tried by real people yet** | Two or more players together. A dedicated server with people on it. A controller. Windows (we play on Linux, through Proton). Any graphics card but an RTX 3080 Ti with 12 GB. A PC with 16 GB of memory or less. Taking the mod out of a world again. |
 
-**It is heavy.** The download is 1.2 GB, and the install needs about 5 GB of free space. The game starts more slowly and needs about 2 GB more memory. In our tests, the whole server process used at most about 2.8 GB of memory.
+**It is heavy.** The download is 1.3 GB, and the install needs about 5 GB of free space. The game starts more slowly and needs about 2 GB more memory. In our tests, the whole server process used at most about 2.8 GB of memory.
 
 **A dragon fight changes the land.** It tears up the ground, presses it flat and burns trees. The craters and the burnt ground stay until the server restarts. Then the land outside bases is whole again, also where your own dragon dived into it. Trees grow back as slowly as ones you fell yourself, and a small mark can stay right at the edge of a base. Buildings outside a base can break too, as far as the server's setting allows it. At the default setting nothing inside a base is touched. Only where the owner of a server allows the dragon's fire in bases, what it destroys there stays destroyed. Never set the trap near a base you like. A server setting turns all of this off.
 
@@ -187,7 +201,8 @@ Animals: horse, pegasus, fox, leopard, croc, scorpion, turtle.
 
 **Known flaws**
 
-- Friends should be able to join once the server, or whoever hosts, has Kiln 0.2.0-dev.33.42 or newer. Update that one first, then every player. It passed our tests, but no real group has confirmed it yet. Older versions of Kiln refuse friends on the way in.
+- Friends should be able to join. It passed our tests with Kiln 0.2.0-dev.33.44, but no real group has confirmed it yet. Update the server, or whoever hosts, first, then every player.
+- In German and French, the names of the stable pieces are still in English.
 - Most pictures on this page still show the dragon's old back legs. Since 1.0.0-beta.4 it has new ones, with longer claws.
 - If you make tamed dragons smaller than full size, their claws hang a little above the floor of their own crater.
 - The finishing scene sometimes doesn't come, mostly on steep hills or right beside a deep hole. Then the dragon dies at once and leaves the same things.

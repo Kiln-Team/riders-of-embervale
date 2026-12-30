@@ -12,17 +12,24 @@ internal readonly record struct Box(float X, float Y, float Width, float Height)
 /// <param name="Wings">One of the horses has wings: every card has room for that gift, and all stay of one size.</param>
 /// <param name="Looks">The looks are there to choose from.</param>
 /// <param name="Grow">How much larger the player has Kiln's text. Rows of text grow with it.</param>
-internal sealed record StableLayout(float Width, float Height, int Horses, int Stalls, bool Wings = false, bool Looks = false, float Grow = 1)
+/// <param name="Care">Care needs are on: each card gets three small bars under its gifts.</param>
+/// <param name="PlaceLine">Places are on: each card gets a line saying where it lives.</param>
+internal sealed record StableLayout(float Width, float Height, int Horses, int Stalls, bool Wings = false, bool Looks = false, float Grow = 1, bool Care = false, bool PlaceLine = false)
 {
-    internal const float CardGap = 14, Portrait = 98, Slot = 84, LookSide = 84, HeadHeight = 50;
+    internal const float CardGap = 14, Portrait = 98, Slot = 84, LookSide = 84, HeadHeight = 50, PlaceCardHeight = 148;
     /// <summary>What the frame of a window without a title row takes on each side.</summary>
     internal const float Frame = 24;
     private const float CardWidth = 288, NarrowestCard = 234, HeadGap = 14, Under = 16;
 
     /// <summary>One gift on a card, and the room between two.</summary>
-    internal const float GiftRow = 26, GiftGap = 12;
+    internal const float GiftRow = 26, GiftGap = 12, CareRowHeight = 18, CareRowGap = 8, PlaceRowHeight = 22, PlaceRowGap = 6;
 
-    internal float CardHeight => 14 + Portrait + 16 + GiftRows * (GiftRow + GiftGap) - GiftGap + 14;
+    private float GiftsBottom => 14 + Portrait + 16 + GiftRows * (GiftRow + GiftGap) - GiftGap;
+    internal float CareRowY => GiftsBottom + CareRowGap;
+    internal float PlaceRowY => Care ? CareRowY + CareRowHeight + PlaceRowGap : GiftsBottom + CareRowGap;
+    private float CardExtra => (Care ? CareRowGap + CareRowHeight : 0) + (PlaceLine ? (Care ? PlaceRowGap : CareRowGap) + PlaceRowHeight : 0);
+
+    internal float CardHeight => GiftsBottom + CardExtra + 14;
     internal int GiftRows => Wings ? 4 : 3;
 
     internal int Columns => Math.Clamp((int)((Width + CardGap) / (NarrowestCard + CardGap)), 1, 4);
@@ -91,13 +98,26 @@ internal sealed record StableLayout(float Width, float Height, int Horses, int S
         return new(i % GiftColumns * (width + 40), Words.Y + i / GiftColumns * (WordRow + 6), width, WordRow);
     }
 
+    /// <summary>One place card on the Places page, from the upper left corner of them all.</summary>
+    internal Box PlaceCard(int i)
+    {
+        var width = (Width - (Columns - 1) * CardGap) / Columns;
+        return new(i % Columns * (width + CardGap), i / Columns * (PlaceCardHeight + CardGap), width, PlaceCardHeight);
+    }
+
+    internal float PlacesHeight(int count)
+    {
+        var rows = Math.Max(1, (count + Columns - 1) / Columns);
+        return rows * PlaceCardHeight + (rows - 1) * CardGap;
+    }
+
     /// <summary>The window that shows all of it at once, frame and all.</summary>
-    internal static (float Width, float Height) WindowFor(int horses, int stalls, bool wings, bool looks, float grow)
+    internal static (float Width, float Height) WindowFor(int horses, int stalls, bool wings, bool looks, float grow, bool care = false, bool placeLine = false)
     {
         const float Inner = 4 * CardWidth + 3 * CardGap;
         // Two rows at most: eight horses, what a stable has. More of them scroll.
         var rows = Math.Min(2, (CellsOf(horses, stalls, 4) + 3) / 4);
-        var one = new StableLayout(Inner, 0, horses, stalls, wings, looks, grow);
+        var one = new StableLayout(Inner, 0, horses, stalls, wings, looks, grow, care, placeLine);
         return (Inner + 2 * Frame, HeadHeight + HeadGap + rows * one.CardHeight + (rows - 1) * CardGap + Under - one.Lower + 2 * Frame);
     }
 }

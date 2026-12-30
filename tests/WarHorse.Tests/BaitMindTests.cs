@@ -642,4 +642,27 @@ public sealed class BaitMindTests : IDisposable
         using var _ = WildCroc.Lives(herds => herds["baits"]!["snap"]!["leaves"] = 0);
         Assert.Contains("leaves", Assert.Single(Mounts.Faults));
     }
+
+    /// <summary>Accepts uses the current visitor handed to it, not a visitor remembered from an earlier prompt check.</summary>
+    [Fact]
+    public void AcceptsUsesTheCurrentVisitorRatherThanAnEarlierOffer()
+    {
+        _game.Meat = true;
+        Stands(0, 7.5);
+        Run(3);
+        Assert.Equal(("prompt/lay-meat", Ann), Offer);
+        // Moved out of range, or another character in that slot: the earlier offer must not stand in for who pressed now.
+        _croc.Accepts(_who with { At = new(0, 0, 12) });
+        _croc.Accepts(_who with { Id = 99, At = new(0, 0, 12) });
+        Assert.Equal(Bait.Watches, _croc.Does);
+        Assert.Null(_game.Feeding);
+        // And once it eats, stepping to its side accepts without needing another Offer to overwrite the lay-meat offer.
+        Lays();
+        Until(Bait.Eats);
+        var side = Flat.Of(_at).Along(_yaw + 90, 2);
+        Stands(side.X, side.Z);
+        _croc.Accepts(_who);
+        Assert.Equal(Bait.Ridden, _croc.Does);
+        Assert.Single(_game.GotOn);
+    }
 }

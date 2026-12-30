@@ -21,6 +21,8 @@ public class SleepyPets : DispatchProxy
     /// <summary>What a body has left of its health, where it isn't all.</summary>
     public Dictionary<EntityId, int> Health { get; } = [];
     public Action<EntityId>? Made { get; set; }
+    public Action<EntityId, CharacterKey>? MadeFor { get; set; }
+    public Action<EntityId, CharacterKey>? DecorMade { get; set; }
     /// <summary>No ground for a horse beside its owner.</summary>
     public bool NoGround { get; set; }
     /// <summary>So many searches for ground end without an answer: all mods together have so many looks at the ground in a step.</summary>
@@ -59,8 +61,11 @@ public class SleepyPets : DispatchProxy
             Bodies++;
             Health[IdOf(answer)] = (int)Math.Round(100 * (double)Get(args![0]!, "HealthFraction"));
             Made?.Invoke(IdOf(answer));
+            MadeFor?.Invoke(IdOf(answer), (CharacterKey)Get(args![0]!, "Owner"));
             if (LosesAll) _lost.Add(IdOf(answer));
         }
+        if (method.Name == "CreateDecor" && answer is not null)
+            DecorMade?.Invoke(IdOf(answer), (CharacterKey)Get(args![0]!, "Owner"));
         if (method.Name == "Classify" && answer is not null)
         {
             foreach (var what in (string[])["Exists", "Alive", "EnemyAi"]) Set(answer, what, true);
@@ -549,6 +554,7 @@ public sealed class FarHorseTests : IDisposable
     [Fact]
     public void WhoLeavesTheGameWhileTheirHorseIsAwayFindsItWhenTheyComeBack()
     {
+        _world.Rules.MountsGoHomeByThemselves = false;
         var bess = Bess();
         _world.Roof = true;
         Leave(bess, Far);
@@ -562,6 +568,86 @@ public sealed class FarHorseTests : IDisposable
         _world.Roof = false;
         Seconds(5);
         AssertItCame(bess);
+    }
+
+    /// <summary>With the rule that it goes home when it isn't with its owner (the default) it is at home, as healthy as it was, and never "fell".</summary>
+    private void AssertItIsAtHome(bool withItsHealth = true)
+    {
+        AssertItNeverFell();
+        Assert.Empty(_kiln.Pets.Bodies);
+        Assert.Equal((HorseWhereabouts.Home, "Bess", Liveries.Default), (State.Where, State.Name, State.Livery));
+        if (withItsHealth) Assert.InRange(State.Health, 39, 45);
+        // It stays there until somebody calls it, and nobody has to help it up.
+        Seconds(70);
+        Assert.Empty(_kiln.Pets.Bodies);
+        _world.UtcNow += TimeSpan.FromMinutes(1);
+        var called = Ask(_herd.Keeper.Call);
+        Assert.True(called.Ok, called.Key);
+        Assert.NotEqual("horse/rested", called.Key);
+        Seconds(1);
+        Assert.Equal((PetLife.Ready, HorseWhereabouts.Out), (TheHorse.Life, State.Where));
+        AssertItNeverFell();
+    }
+
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public void WhoLeavesTheGameWhileTheirHorseIsAwayFindsItAtHome(bool lost)
+    {
+        var bess = Bess();
+        _world.Roof = true;
+        if (lost) _pets.Lose(bess);
+        else Leave(bess, Far);
+        Seconds(5);
+        Assert.Empty(_kiln.Pets.Bodies);
+        _kiln.Pets.Leave(Ada);
+        _world.Characters.Remove(_ada);
+        Seconds(5);
+        _kiln.Pets.Join(Ada, Start);
+        _world.Characters[_ada] = Ada;
+        _world.Roof = false;
+        Seconds(5);
+        AssertItIsAtHome();
+    }
+
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public void WithoutAPlaceForItForAMinuteItGoesHomeAsItWas(bool lost)
+    {
+        var bess = Bess();
+        _world.Roof = true;
+        if (lost) _pets.Lose(bess);
+        else Leave(bess, Far);
+        Seconds(120);
+        Assert.Equal(["care/went-home"], _world.KeysTold(_ada));
+        _world.Roof = false;
+        AssertItIsAtHome();
+    }
+
+    [Fact]
+    public void AHorseThatKilnLosesAgainAndAgainGoesHomeAsItWas()
+    {
+        var bess = Bess();
+        _pets.LosesAll = true;
+        _pets.Lose(bess);
+        Seconds(180);
+        Assert.Contains("care/went-home", _world.KeysTold(_ada));
+        _pets.LosesAll = false;
+        // The kit's bodies are born whole and don't hear of the share they get (FakeWorld.Shares), so the next loss notes them as whole.
+        AssertItIsAtHome(withItsHealth: false);
+    }
+
+    [Fact]
+    public void OneThatWasLostAndWentHomeCanBeSentHomeAndStaysWell()
+    {
+        var bess = Bess();
+        _world.Roof = true;
+        _pets.Lose(bess);
+        Seconds(120);
+        Assert.Equal("horse/at-home", Ask(_herd.Keeper.SendHome).Key);
+        _world.Roof = false;
+        AssertItIsAtHome();
     }
 
     [Fact]
@@ -673,6 +759,7 @@ public sealed class FarHorseTests : IDisposable
     [Fact]
     public void WithoutAPlaceForItItIsTriedAgainMoreAndMoreSeldom()
     {
+        _world.Rules.MountsGoHomeByThemselves = false;
         var bess = Bess();
         _pets.NoGround = true;
         Leave(bess, Far);
@@ -691,6 +778,7 @@ public sealed class FarHorseTests : IDisposable
     [Fact]
     public void AHorseThatKilnLosesAgainAndAgainDoesNotFlicker()
     {
+        _world.Rules.MountsGoHomeByThemselves = false;
         var bess = Bess();
         _pets.LosesAll = true;
         _pets.Lose(bess);
@@ -718,6 +806,282 @@ public sealed class FarHorseTests : IDisposable
         AssertItNeverFell();
         _world.Air = OwnerAir.No;
         Seconds(10);
+        AssertItCame(bess);
+    }
+
+    /// <summary>Two players five metres apart both call a bay at once, and each body spawns nearer the other: neither gets the other's place, run or armour.</summary>
+    [Fact]
+    public void TwoNearbyCallersKeepTheirOwnArrivalPlaceRunAndLook()
+    {
+        var benKey = HarnessPets.Character(2);
+        var ben = _kiln.Pets.Join(benKey, new WorldPosition(5, 0, 0)).Entity.Id;
+        _world.Characters[ben] = benKey;
+        _world.Places[ben] = new(5, 0, 0);
+        _world.Yaws[_ada] = 0;
+        _world.Yaws[ben] = 180;
+
+        // Give each a bay with a distinct armour (Ada wears t4-crimson, Ben wears none) and keep both granted at home.
+        Assert.True(Ask(_herd.Keeper.Call).Ok);
+        _world.StableOf(Ada).Horses[0].Armor = "t4-crimson";
+        Assert.True(Ask(_herd.Keeper.SendHome).Ok);
+        var benFirst = _kiln.As(_mod, () => _herd.Keeper.Call(ben));
+        for (var i = 0; i < 600 && !benFirst.IsCompleted; i++) Tick();
+        Assert.True(benFirst.Result.Ok);
+        _world.StableOf(benKey).Horses[0].Armor = null;
+        var benHome = _kiln.As(_mod, () => _herd.Keeper.SendHome(ben));
+        for (var i = 0; i < 600 && !benHome.IsCompleted; i++) Tick();
+        Assert.True(benHome.Result.Ok);
+        _world.UtcNow += TimeSpan.FromMinutes(1);
+        _world.Moves.Clear();
+        _world.LooksOn.Clear();
+
+        var announced = new Dictionary<EntityId, WorldPosition>();
+        HorseEvents.Arriving += (owner, at, _) => announced[owner] = at;
+        var lookAtSpawn = new Dictionary<EntityId, Guid?>();
+        _pets.Made = null;
+        _pets.MadeFor = (body, owner) =>
+        {
+            // Spawn each body closer to the OTHER player: Ada's at (3,0,0) (2 m from Ben), Ben's at (2,0,0) (2 m from Ada).
+            var pos = owner == Ada ? new WorldPosition(3, 0, 0) : new WorldPosition(2, 0, 0);
+            _world.Places[body] = pos;
+            var matched = _herd.Arrival.Made(body, "bay", pos);
+            _herd.Keeper.Made(body, "bay", matched, pos);
+            if (_world.LooksOn.TryGetValue(body, out var worn)) lookAtSpawn[body] = worn;
+        };
+
+        var callAda = _kiln.As(_mod, () => _herd.Keeper.Call(_ada));
+        var callBen = _kiln.As(_mod, () => _herd.Keeper.Call(ben));
+        for (var i = 0; i < 600 && (!callAda.IsCompleted || !callBen.IsCompleted); i++) Tick();
+        Assert.True(callAda.Result.Ok, callAda.Result.Key);
+        Assert.True(callBen.Result.Ok, callBen.Result.Key);
+        Tick(3);
+
+        var bodyA = Assert.Single(_kiln.Pets.Of(Ada), p => p.Life != PetLife.Released).Body.Id;
+        var bodyB = Assert.Single(_kiln.Pets.Of(benKey), p => p.Life != PetLife.Released).Body.Id;
+        Assert.Equal(2, announced.Count);
+        Assert.True(announced[_ada].Z > 10 && announced[ben].Z < -10);
+
+        // Neither body was given the other's armour at spawn, and each ended up wearing its own.
+        Assert.False(lookAtSpawn.ContainsKey(bodyB), "Ben's unarmoured horse was dressed in Ada's armour at spawn");
+        Assert.Equal(HorseModels.IdOf("models/warhorse"), _world.LooksOn.GetValueOrDefault(bodyA));
+        Assert.Null(_world.LooksOn.GetValueOrDefault(bodyB));
+
+        // Each body moved to its own owner's announced place, not the other's.
+        var moveA = Assert.Single(_world.Moves, m => m.Horse == bodyA);
+        var moveB = Assert.Single(_world.Moves, m => m.Horse == bodyB);
+        Assert.Equal(announced[_ada], moveA.At);
+        Assert.Equal(announced[ben], moveB.At);
+        Assert.Equal(0, _herd.Arrival.Waiting);
+        Assert.True(_herd.Arrival.Comes(bodyA) && _herd.Arrival.Comes(bodyB));
+
+        // Arrival hurry is governed by each body's own owner's distance, not the nearby other player's.
+        _world.Places[_ada] = new(0, 0, 30);
+        _world.Places[bodyA] = new(5, 0, 1); // right beside Ben, ~29 m from Ada
+        _world.Places[bodyB] = new(5, 0, -1); // right beside Ben
+        Tick(3);
+        Assert.True(_herd.Arrival.Comes(bodyA), "Ada's horse stopped hurrying because it was near Ben");
+        Assert.False(_herd.Arrival.Comes(bodyB), "Ben's horse should stop hurrying near Ben");
+        _world.Places[bodyA] = new(0, 0, 28); // now near Ada
+        Tick(3);
+        Assert.False(_herd.Arrival.Comes(bodyA));
+    }
+
+    /// <summary>A nearby player's unannounced spawn (such as login return) does not consume another caller's pending arrival.</summary>
+    [Fact]
+    public void NearbyLoginReturnDoesNotStealACallersPendingArrival()
+    {
+        _world.Rules.MountsGoHomeByThemselves = false;
+        var benKey = HarnessPets.Character(2);
+        var ben = _kiln.Pets.Join(benKey, new WorldPosition(5, 0, 0)).Entity.Id;
+        _world.Characters[ben] = benKey;
+        _world.Places[ben] = new(5, 0, 0);
+
+        // Ben has a bay out and logs off so his rejoin will auto-summon without Expect.
+        var benCall = _kiln.As(_mod, () => _herd.Keeper.Call(ben));
+        for (var i = 0; i < 600 && !benCall.IsCompleted; i++) Tick();
+        Assert.True(benCall.Result.Ok);
+        _world.StableOf(benKey).Horses[0].Armor = null;
+        _kiln.Pets.Leave(benKey);
+        _world.Characters.Remove(ben);
+        Tick(5);
+
+        // Ada stands 5 m away with t4-crimson armour and expects her bay at (-30, 0, 0).
+        Assert.True(Ask(_herd.Keeper.Call).Ok);
+        _world.StableOf(Ada).Horses[0].Armor = "t4-crimson";
+        Assert.True(Ask(_herd.Keeper.SendHome).Ok);
+        _world.UtcNow += TimeSpan.FromMinutes(1);
+        _world.Moves.Clear();
+        _world.LooksOn.Clear();
+        Assert.True(_herd.Arrival.Expect(_ada, "bay", new(-30, 0, 0)).GetAwaiter().GetResult());
+
+        var benBody = EntityId.None;
+        _pets.Made = null;
+        _pets.MadeFor = (body, owner) =>
+        {
+            if (owner != benKey) return;
+            benBody = body;
+            var pos = new WorldPosition(3, 0, 0); // 3 m from Ada, 2 m from Ben
+            _world.Places[body] = pos;
+            var matched = _herd.Arrival.Made(body, "bay", pos);
+            _herd.Keeper.Made(body, "bay", matched, pos);
+        };
+
+        var benBack = _kiln.Pets.Join(benKey, new WorldPosition(5, 0, 0)).Entity.Id;
+        _world.Characters[benBack] = benKey;
+        _world.Places[benBack] = new(5, 0, 0);
+        for (var i = 0; i < 200 && benBody.IsNone; i++) Tick();
+        Tick(5);
+
+        Assert.False(benBody.IsNone);
+        Assert.Empty(_world.Moves);
+        Assert.Null(_world.LooksOn.GetValueOrDefault(benBody));
+        Assert.Equal(1, _herd.Arrival.Waiting);
+        _herd.Arrival.Forget(_ada);
+    }
+
+    /// <summary>A nearby player's falling mount creating its lying body does not consume another caller's pending arrival.</summary>
+    [Fact]
+    public void NearbyFallenBodyDoesNotStealACallersPendingArrival()
+    {
+        var benKey = HarnessPets.Character(2);
+        var ben = _kiln.Pets.Join(benKey, new WorldPosition(5, 0, 0)).Entity.Id;
+        _world.Characters[ben] = benKey;
+        _world.Places[ben] = new(5, 0, 0);
+
+        var benCall = _kiln.As(_mod, () => _herd.Keeper.Call(ben));
+        for (var i = 0; i < 600 && !benCall.IsCompleted; i++) Tick();
+        Assert.True(benCall.Result.Ok);
+        _world.StableOf(benKey).Horses[0].Armor = null;
+        var benPet = Assert.Single(_kiln.Pets.Of(benKey), p => p.Life != PetLife.Released);
+        _world.Places[benPet.Body.Id] = new(3, 0, 0);
+
+        Assert.True(Ask(_herd.Keeper.Call).Ok);
+        _world.StableOf(Ada).Horses[0].Armor = "t4-crimson";
+        Assert.True(Ask(_herd.Keeper.SendHome).Ok);
+        _world.UtcNow += TimeSpan.FromMinutes(1);
+        _world.Moves.Clear();
+        _world.LooksOn.Clear();
+        Assert.True(_herd.Arrival.Expect(_ada, "bay", new(-30, 0, 0)).GetAwaiter().GetResult());
+
+        var decorBody = EntityId.None;
+        _pets.Made = null;
+        _pets.DecorMade = (body, owner) =>
+        {
+            if (owner != benKey) return;
+            decorBody = body;
+            var pos = new WorldPosition(3, 0, 0);
+            _world.Places[body] = pos;
+            var matched = _herd.Arrival.Made(body, "bay", pos);
+            _herd.Keeper.Made(body, "bay", matched, pos);
+        };
+
+        _kiln.Pets.Down(benPet.Id);
+        Tick(10);
+
+        Assert.False(decorBody.IsNone);
+        Assert.Empty(_world.Moves);
+        Assert.Null(_world.LooksOn.GetValueOrDefault(decorBody));
+        Assert.Equal(1, _herd.Arrival.Waiting);
+        _herd.Arrival.Forget(_ada);
+    }
+
+    [Theory]
+    [InlineData("water", true)]
+    [InlineData("roof", true)]
+    [InlineData("water", false)]
+    [InlineData("roof", false)]
+    public void AStabledHorseDoesNotComeIfItsOwnerEntersWaterOrGoesIndoorsWhileWaiting(string what, bool announced)
+    {
+        Bess();
+        Assert.True(Ask(_herd.Keeper.SendHome).Ok);
+        _world.UtcNow += TimeSpan.FromMinutes(1);
+        var embers = 0;
+        HorseEvents.Arriving += (_, _, _) => embers++;
+        var freeGround = _world.GroundAt;
+        if (!announced)
+        {
+            var probes = 0;
+            _world.GroundAt = _ =>
+            {
+                if (++probes <= 2) return (Probe.Later, default);
+                if (what == "water") _world.OnFeet = false;
+                else _world.Roof = true;
+                return (Probe.No, default);
+            };
+        }
+
+        var call = _kiln.As(_mod, () => _herd.Keeper.Call(_ada));
+        if (announced)
+        {
+            for (var i = 0; i < 200 && embers == 0; i++) Tick();
+            Assert.Equal(1, embers);
+            Assert.False(call.IsCompleted);
+            if (what == "water") _world.OnFeet = false;
+            else _world.Roof = true;
+        }
+        for (var i = 0; i < 200 && !call.IsCompleted; i++) Tick();
+        Assert.True(call.IsCompleted);
+        Assert.Equal("horse/no-room", call.Result.Key);
+        Assert.Empty(_kiln.Pets.Bodies);
+        Assert.Equal((0, HorseWhereabouts.Home), (_herd.Arrival.Waiting, State.Where));
+        Assert.Equal(announced ? 1 : 0, embers);
+
+        // Once back on safe ground, a fresh call succeeds.
+        (_world.OnFeet, _world.Roof, _world.GroundAt) = (true, false, freeGround);
+        Assert.Equal("horse/coming", Ask(_herd.Keeper.Call).Key);
+        Assert.Equal(HorseWhereabouts.Out, State.Where);
+    }
+
+    [Theory]
+    [InlineData("call", "water")]
+    [InlineData("call", "roof")]
+    [InlineData("fetch", "water")]
+    [InlineData("fetch", "roof")]
+    [InlineData("fetch", "flies")]
+    public void ANoSafeGroundRetryStopsIfTheCallerLosesRoomOrEntersWater(string kind, string why)
+    {
+        var bess = Bess();
+        if (kind == "call") Assert.True(Ask(_herd.Keeper.SendHome).Ok);
+        else Leave(bess, Far);
+        _world.UtcNow += TimeSpan.FromMinutes(1);
+        _pets.NoAnswers = 1;
+        var before = _pets.LookedForGround;
+        _world.Step = () =>
+        {
+            if (_pets.NoAnswers == 0)
+            {
+                if (why == "water") _world.OnFeet = false;
+                else if (why == "roof") _world.Roof = true;
+                else _world.Air = OwnerAir.Flies;
+            }
+            return Task.CompletedTask;
+        };
+
+        Assert.Equal("horse/no-room", Ask(_herd.Keeper.Call).Key);
+        Assert.Equal(1, _pets.LookedForGround - before);
+        Assert.Empty(_kiln.Pets.Bodies);
+        Assert.Equal((0, HorseWhereabouts.Home), (_herd.Arrival.Waiting, State.Where));
+    }
+
+    [Fact]
+    public void AFetchStopsIfItsOwnerEntersWaterWhileTheOldBodyIsDismissed()
+    {
+        var bess = Bess();
+        Leave(bess, Far);
+        var left = 0;
+        HorseEvents.Leaving += _ =>
+        {
+            if (++left == 1) _world.OnFeet = false;
+        };
+        Assert.Equal("horse/no-room", Ask(_herd.Keeper.Call).Key);
+        Assert.Equal(1, left);
+        Assert.Empty(_kiln.Pets.Bodies);
+        Assert.Equal((0, HorseWhereabouts.Home), (_herd.Arrival.Waiting, State.Where));
+        Assert.True(_world.RecordOf(Ada).Comes);
+
+        _world.OnFeet = true;
+        Seconds(5);
+        _world.UtcNow += TimeSpan.FromMinutes(1);
         AssertItCame(bess);
     }
 }

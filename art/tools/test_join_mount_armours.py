@@ -77,6 +77,18 @@ class Joining(unittest.TestCase):
         self.assertIn('written: nothing', self.join())
         self.assertEqual(before, self.all_files())
 
+    def test_what_was_written_by_hand_about_them_stays(self):
+        self.deliver('t1')
+        self.join()
+        for name in ('mounts/fox.json', 'mounts/drafts/fox.code.json'):
+            file = self.mod / name
+            file.write_text(file.read_text(encoding='utf-8').replace('{"made": ["t1"]}', '{"made": ["t1"], "shallow": ["t1"], "deep_low_drink": []}'), encoding='utf-8')
+        self.assertIn('written: nothing', self.join())
+        self.deliver('t4')
+        self.join()
+        for name in ('mounts/fox.json', 'mounts/drafts/fox.code.json'):
+            self.assertEqual({'made': ['t1', 't4'], 'shallow': ['t1'], 'deep_low_drink': []}, self.read(name)['parts']['armour'])
+
     def test_what_is_taken_away_leaves_nothing_behind(self):
         self.join()
         before = self.all_files()

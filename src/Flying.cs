@@ -45,8 +45,17 @@ internal readonly record struct AirEffort(double Strains, double Rests, bool Wor
 /// <param name="own">This horse's own numbers; null for an average one.</param>
 internal sealed class Flying(Wings how, HorseNumbers? own = null)
 {
-    private readonly Wings _how = how.Of(own);
-    private readonly HorseNumbers _own = own ?? HorseNumbers.Average;
+    private Wings _how = how.Of(own);
+    private HorseNumbers _own = own ?? HorseNumbers.Average;
+    internal Wings How => _how;
+
+    /// <summary>Keep the flight in progress. Recompute limits from the original wings, never from last step's factors.</summary>
+    internal void Refresh(in HorseNumbers numbers)
+    {
+        if (_own.Air != numbers.Air) _how = how.Of(numbers, _how);
+        _own = numbers;
+    }
+
     private const double Most = 1 / 60.0;
     /// <summary>Seconds after which a beat is long over.</summary>
     private const double Over = 9;

@@ -90,6 +90,8 @@ internal partial interface IHuntHost
     /// <summary>A blow of hers lands on somebody: it hurts, and throws them.</summary>
     /// <param name="became">Told a few steps later, when the game has answered: what it did to their body. Nothing, if they sat in a saddle or it never reached them; less, if a guard held.</param>
     void Lands(in HuntHit hit, Action<HuntThrow> became);
+    /// <summary>The same, with a check of the throw at the moment it plays: in the steps before that the player may have turned or stepped aside.</summary>
+    void Lands(in HuntHit hit, Action<HuntThrow> became, Func<Vector3, HuntThrow, float, (HuntThrow How, Vector3 Way)> flies) => Lands(hit, became);
     /// <summary>The same blow for whoever makes it seen and felt.</summary>
     void Landed(in HuntHit hit, DragonDoes what) { }
     void Sounds(DragonCue cue);
@@ -870,6 +872,7 @@ internal sealed partial class HuntMind
             CloudBreaks();
             Burning(false);
         }
+        if (HuntStroke.IsFire(_blow) && _burns) _scars?.BreaksOff();
         Shows(DragonPhase.Over);
         // Off the ground she comes down where she leapt to all the same.
         if (_blow is HuntBlow.Lunge or HuntBlow.Leap || HuntStroke.IsSwipe(_blow) || HuntStroke.IsRage(_blow)) _way?.Halts();

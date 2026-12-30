@@ -38,6 +38,12 @@ internal sealed partial class FakeOwn : IOwnDragonsHost
         internal Vector3 Feet => At - Vector3.Transform(Turns, Attitude);
     }
 
+    internal EntityId RestingBody;
+    public bool IsStayResting(EntityId body) => !body.IsNone && body == RestingBody;
+    internal (EntityId Body, double? WaterYaw)? LowDrinkTarget;
+    public (bool Wants, double? WaterYaw) LowDrinkOf(EntityId body) =>
+        LowDrinkTarget is { } d && !body.IsNone && body == d.Body ? (true, d.WaterYaw) : default;
+
     internal readonly OwnDragons All;
     internal readonly Dictionary<EntityId, Body> Bodies = [];
     internal readonly List<string> Trace = [], Lines = [];
@@ -58,7 +64,7 @@ internal sealed partial class FakeOwn : IOwnDragonsHost
     internal double? BodyTakes = 0.5, SeatTakes = 0.4;
     internal bool Fails, TooFar, Answers = true, Refused;
     internal StableReply? Why;
-    internal HorseRules Rule = new();
+    internal HorseRules Rule = new() { MountsNeedCare = false };
     internal Func<double, double, double?> High = (_, _) => 200;
     internal bool Walled;
     /// <summary>When their view went over to her fire, and back; and what the fire struck in each step.</summary>
@@ -267,7 +273,12 @@ internal sealed partial class FakeOwn : IOwnDragonsHost
     public double WaterOver(WorldPosition place) => Waters.Over(place, at => WatersTests.Look(at, Home.Y + Lake));
     public (WorldPosition At, double Yaw)? PlaceOf(EntityId player) => TooFar ? null : (World(AnnAt), AnnLooks);
     public DragonStall? StallOf(EntityId player) => Stalls.TryGetValue(player, out var stall) ? stall : Stalls[player] = new();
-    public void SendsHorseHome(EntityId player) => HorsesHome++;
+    internal Action<EntityId>? OnSendsHorseHome;
+    public void SendsHorseHome(EntityId player)
+    {
+        HorsesHome++;
+        OnSendsHorseHome?.Invoke(player);
+    }
     /// <summary>Each time a body was drawn anew: which, and with what; and whether the game can do it just now.</summary>
     internal readonly List<(EntityId Body, string Looks, string? Armor)> Drawn = [];
     internal bool Draws = true;
@@ -953,14 +964,22 @@ public sealed class OwnRideTests
     [Fact]
     public void DodgeRollWithASideRollsTooIfTheServerSaysSo()
     {
-        foreach (var (rule, rolls) in new[] { (BarrelRoll.Both, 1), (BarrelRoll.DoubleTap, 0), (BarrelRoll.Off, 0) })
+        foreach (var (rule, dodgeRolls, tapRolls) in new[] { (BarrelRoll.Both, 1, 1), (BarrelRoll.DoubleTap, 0, 1), (BarrelRoll.DodgeRoll, 1, 0), (BarrelRoll.Off, 0, 0) })
         {
             var game = FakeOwn.Flying();
             game.Rule = new HorseRules { BarrelRoll = rule };
             game.Hold(1).Run(1);
             game.Dodging = true;
             game.Hold(1, 1).Run(0.1);
-            Assert.Equal(rolls, game.Ride.Way!.Rolls);
+            Assert.Equal(dodgeRolls, game.Ride.Way!.Rolls);
+
+            game = FakeOwn.Flying();
+            game.Rule = new HorseRules { BarrelRoll = rule };
+            game.Hold(1).Run(1);
+            game.Hold(1, 1).Run(0.08);
+            game.Hold(1, 0).Run(0.08);
+            game.Hold(1, 1).Run(0.08);
+            Assert.Equal(tapRolls, game.Ride.Way!.Rolls);
         }
     }
 
@@ -1031,5 +1050,49 @@ public sealed class OwnRideTests
         game.Run(5);
         // Nothing more once it is over.
         Assert.Equal((0, OwnDragonView.Nothing), (game.Views.Count - said, game.Views[^1]));
+    }
+
+    /// <summary>Mounting a dragon right at her roost takes over her live body, puts her armor on, sends any out horse home, and lets her take off straight from the nest.</summary>
+    [Fact]
+    public void MountingFromRoostTakesOverTheLiveBodyDressesArmorAndTakesOffStraightFromTheNest()
+    {
+        var game = new FakeOwn { SeatTakes = 0.05 };
+        Assert.True(game.All.Give(Ann, "b").Ok);
+        var stall = game.StallOf(Ann)!;
+        var dragon = stall.Chosen!;
+        dragon.Armor = DragonArmor.Key;
+        dragon.HomePlace = Guid.NewGuid();
+
+        var roostBody = new EntityId(777);
+        var roostPos = FakeOwn.Home;
+        game.Bodies[roostBody] = new()
+        {
+            Looks = dragon.Color,
+            At = Vector3.Transform(DragonNumbers.Turns, Quaternion.Identity),
+            Attitude = Quaternion.Identity,
+            Tame = true,
+        };
+
+        var detached = false;
+        var reply = game.All.MountFromRoost(Ann, dragon.Id, roostBody, roostPos, 0, shownArmor: null, () => detached = true);
+        Assert.True(reply.Ok);
+        Assert.True(detached);
+        Assert.True(stall.Calls);
+        Assert.Equal(1, game.HorsesHome);
+        Assert.Equal(roostBody, game.Ride.Body);
+        Assert.False(game.Bodies[roostBody].Gone);
+        Assert.Contains((roostBody, dragon.Color, DragonArmor.Key), game.Drawn);
+
+        // Boards directly into Stands without lying back down!
+        game.Run(1, () => game.Ride.Phase == OwnPhase.Stands);
+        Assert.Equal(OwnPhase.Stands, game.Ride.Phase);
+        Assert.False(game.Ride.Feet!.Lies);
+        Assert.Single(game.Bodies);
+
+        // Pressing Jump takes off straight from the nest into flight!
+        game.Hold(keys: PlayerInputButtons.Jump).Run(0.1);
+        game.Hold().Run(10, () => game.Ride.Phase == OwnPhase.Flies);
+        Assert.Equal(OwnPhase.Flies, game.Ride.Phase);
+        Assert.Equal(roostBody, game.Ride.Body);
     }
 }
