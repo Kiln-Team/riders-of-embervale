@@ -30,6 +30,10 @@ internal interface IOpenHand : IDisposable
 /// <summary>The game, for the horses in the wild.</summary>
 internal interface IWildHost : ISpotHost
 {
+    bool Dusk => false;
+    IDisposable? Mark(string key, WorldPosition at, Quaternion turn, double within, float brightness) => Lays(key, at, turn, within, [brightness]);
+    void Hiss(EntityId body, string cue, WorldPosition at, double volume) => Sound(body, cue);
+    Task<bool> Pour(EntityId player, CoolLife life) => Task.FromResult(false);
     HorseRules Rules { get; }
     /// <summary>What the world keeps of its herds; null as long as it isn't there, and where there can be no wild horses at all.</summary>
     HerdBook? Book { get; }
@@ -105,8 +109,7 @@ internal interface IWildHost : ISpotHost
     (Probe Found, WorldPosition At) FromAbove(WorldPosition from, double down) => Awaits(from, down);
     /// <summary>The same for what stands in its way up there.</summary>
     Probe ClearAbove(WorldPosition from, WorldPosition to) => AwaitsClear(from, to);
-    /// <summary>Whether this ground lies in the shroud. Later as long as the game loads it; no where nobody can tell.</summary>
-    Probe Shroud(WorldPosition ground);
+    Probe ISpotHost.Free(WorldPosition from, WorldPosition to) => ClearAbove(from, to);
     /// <summary>Whether the air at this very place is shroud in which nobody lives for more than seconds.</summary>
     Probe Deadly(WorldPosition at) => Probe.No;
 

@@ -351,7 +351,7 @@ internal sealed class LiveWind(Logger log) : IWindPlayer
 
     public SoundHandle Begin(string cue, float volume)
     {
-        try { return Sound.Available ? Sound.Play2D(SoundId.Named(HorseKinds.ModId, cue), volume, SoundScene.Ambience) : SoundHandle.None; }
+        try { return Sound.Available ? Sound.Play2D(SoundId.Named(Mounts.SoundOwner(cue), cue), volume, SoundScene.Ambience) : SoundHandle.None; }
         catch (Exception e) when (e is KilnUnavailableException or ArgumentException or InvalidOperationException)
         {
             if (!_said) log.Info($"The wind '{cue}' is not played: {e.Message}");

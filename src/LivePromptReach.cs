@@ -33,6 +33,8 @@ internal sealed class LivePromptReach(Logger log, LiveWorld world, Func<EntityId
     internal struct Targets
     {
         internal const int One = 136, Mine = 2 * One;
+        [FieldOffset(96)] internal uint CombatRoot;
+        [FieldOffset(100)] internal uint CombatEntity;
         [FieldOffset(Mine + 96)] internal uint Root;
         [FieldOffset(Mine + 100)] internal uint Entity;
         [FieldOffset(Mine + 104)] internal ulong Box;

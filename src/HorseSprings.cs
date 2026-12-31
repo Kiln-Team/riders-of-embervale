@@ -951,8 +951,9 @@ internal sealed class HorseSprings(Logger log)
             Has(mount.Footing);
         }
 
-        /// <summary>Whether that state of its graph is a look of its flight; of any animal's as long as nobody knows which it is.</summary>
-        internal bool FliesIn(uint state) => Known ? _air?.Shown(state) is not null || _flings == state : InFlight(state);
+        /// <summary>Whether that state of its graph is a look of its flight; of any animal's as long as nobody knows which it is.
+        /// One that is ridden over rock lies on it as its server says, just as one that flies lies in the air.</summary>
+        internal bool FliesIn(uint state) => Clings.Lies(state) || (Known ? _air?.Shown(state) is not null || _flings == state : InFlight(state));
 
         /// <summary>Whether that state is one of this mount's own great-leap or pounce air states where terrain suspension must stand back.</summary>
         internal bool CarriedIn(uint state) => Known && _mount.CarriedStates.Contains(state);
@@ -1135,8 +1136,34 @@ internal sealed class HorseSprings(Logger log)
         }
 #pragma warning restore KILNX039
 
-        /// <summary>The place the server has it, and the one it is drawn at instead.</summary>
+        // What is left of the difference as it went over from its own feet to lying on the rock, or back: metres up, and a turn in its own axes.
+        private double _gapUp;
+        private Quaternion _gapTurn = Quaternion.Identity;
+        private bool _lay;
+
+        /// <summary>The place the server has it, and the one it is drawn at instead. Where it goes over from its feet onto the rock and back, nobody sees that.</summary>
         internal Stance Draw(in Stance place, double now, Func<WorldPosition, double, GroundHeightReading?>? groundAt = null, EntityId? unridden = null, (double Fore, double Hind) support = default)
+        {
+            var (before, passed) = (_written, now - _at);
+            var drawn = Lies(place, now, groundAt, unridden, support);
+            var lies = Clings.Lies(Shows);
+            if (_lay != lies)
+            {
+                _lay = lies;
+                if (passed is >= 0 and < 0.25 && Off(drawn, before) < TeleportMeters)
+                    (_gapUp, _gapTurn) = ((before.Y - drawn.Y) / Stance.One, Quaternion.Normalize(Quaternion.Conjugate(drawn.Turn) * before.Turn));
+            }
+            else if (_gapUp == 0 && _gapTurn.IsIdentity) return drawn;
+            var left = passed is >= 0 and < 0.25 ? (float)Math.Exp(-Leaves * passed) : 0;
+            (_gapUp, _gapTurn) = (_gapUp * left, Quaternion.Slerp(Quaternion.Identity, _gapTurn, left));
+            // Half a millimetre and a tenth of a degree: from here on it is as it would be anyway.
+            if (Math.Abs(_gapUp) < 5e-4 && Math.Abs(_gapTurn.W) > 0.9999996f) (_gapUp, _gapTurn) = (0, Quaternion.Identity);
+            drawn.Y += (long)(_gapUp * Stance.One);
+            drawn.Turn = Quaternion.Normalize(drawn.Turn * _gapTurn);
+            return _written = drawn;
+        }
+
+        private Stance Lies(in Stance place, double now, Func<WorldPosition, double, GroundHeightReading?>? groundAt = null, EntityId? unridden = null, (double Fore, double Hind) support = default)
         {
             LastQueries = 0;
             // The game leaves a creature alone that has nowhere to go: then this is still ours.
@@ -1812,11 +1839,13 @@ internal sealed class HorseSprings(Logger log)
             if (_bodies.TryGetValue(e.Entity, out var body))
             {
                 body.Stepping = !body.Flies && (!body.Carried || state == HorseClips.IdOf(Legs.Leap) || state == HorseClips.IdOf(Legs.Hop))
-                    && e.Read<GraphNumbers>(RiderLeans.Input).Get(HorseTurns.Lands) == HorseTurns.ShortHop;
+                    && HorseTurns.Hops(e.Read<GraphNumbers>(RiderLeans.Input));
                 // In steady flight all 16 graph input slots may carry flight and hind-leg inputs;
                 // once any takeoff slope fade has reached 0, leave GraphNumbers untouched.
                 if (body.Flies && slope == 0 && e.Read<GraphNumbers>(RiderLeans.Input).Get(Slope) is null or 0f) return;
             }
+            // On a wall it is the server that says how the rock leans.
+            if (Clings.Shows(state)) return;
             // Unmarked: this screen's own. The server knows no such number, and what it sends is written over this again.
             e.WriteUnmarked<GraphNumbers>(RiderLeans.Input).Set(Slope, slope);
         }

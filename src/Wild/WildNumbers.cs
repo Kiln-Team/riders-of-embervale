@@ -15,8 +15,9 @@ internal static class WildNumbers
 
     // ---- the spot of a herd
     /// <summary>One more whenever a spot may suit now that didn't before. 0: up to 12-23, when the ground was looked for from a player's height only, and most of the map was struck off.
-    /// 1: only in labs, when no ground was known as earth and the high mountains were left out. 2: up to 12-24, when the tar pools were no home for a crocodile. 3: up to 12-25, when hardly any of the snow of the Albaneve Summits was level and soft enough for the animals that live only there.</summary>
-    internal const int SearchRules = 4;
+    /// 1: only in labs, when no ground was known as earth and the high mountains were left out. 2: up to 12-24, when the tar pools were no home for a crocodile. 3: up to 12-25, when hardly any of the snow of the Albaneve Summits was level and soft enough for the animals that live only there.
+    /// 4: up to 12-30, when a nest was looked for only to the west of a high point, and no mountain had one.</summary>
+    internal const int SearchRules = 5;
     /// <summary>Spots a square is looked through for, besides those that are known to be good.</summary>
     internal const int Spots = 12;
     /// <summary>The looks at the ground of a spot: so many each way, so far apart.</summary>
@@ -47,6 +48,21 @@ internal static class WildNumbers
     internal const double RestsInVain = 5;
     /// <summary>Seconds that somebody who asked for a herd waits at most for ground that isn't loaded yet.</summary>
     internal const double VisitWaits = 6;
+
+    // ---- the nest on a ledge (NestSearch)
+    /// <summary>It looks at the ground around each so many metres. So many metres further away are as bad as one metre less level.</summary>
+    internal const double NestStep = 4, NestFar = 20;
+    /// <summary>How far around somebody who asks for one (/horse herd): so far first, then further.</summary>
+    internal static readonly double[] NestVisits = [28, 56, 90];
+    /// <summary>At an edge it looks so far round for the way it falls, and goes along it to either side.</summary>
+    internal const double NestAbout = 2;
+    internal static readonly double[] NestAlong = [0, 2, -2];
+    /// <summary>It tries to take hold there so many times at the most.</summary>
+    internal const int NestTries = 3;
+    /// <summary>The way home has to be free from so far under its feet to so far over them.</summary>
+    internal const double NestUnder = 1, NestHigh = 2;
+    /// <summary>As often it may fail to get back there without its rider's doing. Then it brings them down.</summary>
+    internal const int NestFails = 2;
 
     // ---- the home of one that lives at the water (ShoreWalk)
     /// <summary>The ground is looked for from so far above what is known of it, so far down.</summary>

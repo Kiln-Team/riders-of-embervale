@@ -147,7 +147,7 @@ internal sealed class RiderPose(ISaddlePresentationHost host, EntityId rider, Mo
 
     /// <summary>One that this game doesn't have falls back to the straight one of the same look, then to that of the glide; on a dragon to that of sitting on her.</summary>
     private string InTheAir(string pose) =>
-        Unsaddled && RunPoses.Bare(pose) is var bare && IsLive(bare) ? bare : IsLive(pose) ? pose : pose.StartsWith(DragonPoses.Prefix, StringComparison.Ordinal) && IsLive(DragonPoses.Instead(pose)) ? DragonPoses.Instead(pose) : pose.LastIndexOf('_') is var end and > 0 && IsLive(pose[..end]) ? pose[..end] : IsLive(AirLooks.Seats + "glide") ? AirLooks.Seats + "glide" : Sit;
+        Unsaddled && _clips.Bareback(pose) is var bare && IsLive(bare) ? bare : IsLive(pose) ? pose : pose.StartsWith(DragonPoses.Prefix, StringComparison.Ordinal) && IsLive(DragonPoses.Instead(pose)) ? DragonPoses.Instead(pose) : pose.LastIndexOf('_') is var end and > 0 && IsLive(pose[..end]) ? pose[..end] : IsLive(AirLooks.Seats + "glide") ? AirLooks.Seats + "glide" : Sit;
 
     /// <summary>What only this animal does goes round a bend too, where its rider has a clip for that.</summary>
     private string InTurn(string own, RiderAct act) => act switch

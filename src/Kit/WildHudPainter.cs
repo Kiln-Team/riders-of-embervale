@@ -43,7 +43,7 @@ internal sealed class WildHudPainter(Func<string, string> text)
     internal const double Low = 0.4;
 
     /// <summary>A wild one wears nothing. One whose tamed kind has saddle and bridle always is shown by the head that kind has.</summary>
-    internal static string HeadOf(string coat) => Liveries.Known(coat) is var known && HorseModels.Made.IsBare(known, null) ? $"icons/hud/{known}-bare.png" : $"icons/hud/{known}.png";
+    internal static string HeadOf(string coat) => (Liveries.Find(coat)?.Portrait ?? Liveries.Default) is var known && HorseModels.Made.IsBare(known, null) ? $"icons/hud/{known}-bare.png" : $"icons/hud/{known}.png";
 
     internal static string ArrowOf(LeanSign sign) => sign switch
     {

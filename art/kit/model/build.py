@@ -176,7 +176,7 @@ def calmer(lab, pairs, area, rounds=6):
     return lab
 
 
-def opened(P, F, cuts=None):
+def opened(P, F, cuts=None, method="MINIMUM_STRETCH"):
     """uv of a mesh cut along `cuts` (pairs of corners); without cuts Blender finds its own."""
     ob = mesh("flat", P, F, np.zeros((len(F), 3, 2)))
     me = ob.data
@@ -195,7 +195,7 @@ def opened(P, F, cuts=None):
     if cuts is None:
         bpy.ops.uv.smart_project(angle_limit=1.31, island_margin=0.0, area_weight=.3, correct_aspect=False, scale_to_bounds=False)
     else:
-        bpy.ops.uv.unwrap(method="MINIMUM_STRETCH", margin=0.0, correct_aspect=False)
+        bpy.ops.uv.unwrap(method=method, margin=0.0, correct_aspect=False)
     bpy.ops.object.mode_set(mode="OBJECT")
     U = np.empty(len(me.loops) * 2, "f4")
     me.uv_layers[0].data.foreach_get("uv", U)
@@ -334,8 +334,21 @@ def low():
             _, _, pairs = islands(T, lambda f, g: np.zeros(len(f), bool))
             lab = calmer(lab, pairs, area)
             side = p["side"](X[T].mean(1), at) if "side" in p else np.zeros(len(T), int)
-            _, cuts, _ = islands(T, lambda f, g: (lab[f] != lab[g]) | (side[f] * side[g] < 0))
+            leaf, cuts, _ = islands(T, lambda f, g: (lab[f] != lab[g]) | (side[f] * side[g] < 0))
             uv = opened(X, T, cuts)
+
+            def drawn(u):                                             # how much of each leaf is drawn together: there it would have no picture
+                a = np.abs(turn(u)) / 2
+                even = (np.bincount(leaf, area) / np.maximum(np.bincount(leaf, a), 1e-14))[leaf]
+                return np.bincount(leaf, area * (np.sqrt(a * even / np.maximum(area, 1e-14)) < .5)) / np.bincount(leaf, area)
+            least = drawn(uv)
+            for method in ("ANGLE_BASED", "CONFORMAL"):               # now and then a large leaf falls in on itself: that one is laid flat in another way
+                if (least > .10).any():
+                    other = opened(X, T, cuts, method)
+                    new = drawn(other)
+                    for c in np.flatnonzero((least > .10) & (new < least)):
+                        say(k, f"a leaf of {area[leaf == c].sum() * 1e4:.0f} cm2 was drawn together over {100 * least[c]:.0f} % of it, laid flat {method} over {100 * new[c]:.0f} %")
+                        uv[leaf == c], least[c] = other[leaf == c], new[c]
         isl = joined(T, uv)
         ua = np.abs(turn(uv)) / 2
         dens = p.get("density", 1.0)

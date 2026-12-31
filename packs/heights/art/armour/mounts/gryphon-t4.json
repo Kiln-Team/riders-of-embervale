@@ -1,0 +1,49 @@
+{
+  "format": 1,
+  "armour": "t4",
+  "mount": "gryphon",
+  "about": "Steel Barding for the gryphon: it tore the dragon no knight could kill out of the sky. The dragon's steel hand still clutches its breast, its scales lie on the lion's croup, and out of the swords in its back and the cloaks between them the gryphon made itself an eagle's tail.",
+  "model": {
+    "gltf": "models/mounts/gryphon/armour/t4.glb",
+    "lods": [
+      "models/mounts/gryphon/armour/t4_lod1.glb",
+      "models/mounts/gryphon/armour/t4_lod2.glb",
+      "models/mounts/gryphon/armour/t4_lod3.glb"
+    ],
+    "pixelSizes": [
+      0,
+      0.012,
+      0.028,
+      0.065
+    ],
+    "coats": {
+      "gryphon-storm": {
+        "gltf": "models/mounts/gryphon/armour/t4-storm.glb",
+        "lods": [
+          "models/mounts/gryphon/armour/t4-storm_lod1.glb",
+          "models/mounts/gryphon/armour/t4-storm_lod2.glb",
+          "models/mounts/gryphon/armour/t4-storm_lod3.glb"
+        ]
+      }
+    }
+  },
+  "materials": {
+    "gryphon.armour.t4": {
+      "kind": "opaque",
+      "albedo": "models/textures/gryphon/armour_t4_albedo.png",
+      "normal": "models/textures/gryphon/armour_t4_normal.png",
+      "metallicRoughness": "models/textures/gryphon/armour_t4_orm.png",
+      "occlusion": "models/textures/gryphon/armour_t4_orm.png",
+      "doubleSided": true
+    },
+    "gryphon.armour.t4.soft": "salamander.armour.t4.soft"
+  },
+  "wears": {
+    "armour": "gryphon.armour.t4",
+    "armour_soft": "gryphon.armour.t4.soft"
+  },
+  "coats": [
+    "gryphon-gold",
+    "gryphon-storm"
+  ]
+}

@@ -28,6 +28,7 @@ internal sealed record HorseCard
     public bool Chosen { get; init; }
     public HorseWhereabouts Where { get; init; }
     public HorseOrder Order { get; init; }
+    public string NeedsPack { get; init; } = "";
     public string Name { get; init; } = "";
     public string Livery { get; init; } = Liveries.Default;
     /// <summary>What it wears (<see cref="HorseArmors"/>); empty for nothing.</summary>
@@ -64,7 +65,7 @@ internal sealed record HorseCard
     internal float Gift(HorseGift which) => (byte)(Gifts >> 8 * (int)which) / 255f;
 
     /// <summary>Only a later version of the mod knows it (<see cref="TamedHorse.IsAway"/>), or it can't be read.</summary>
-    internal bool IsAway => Liveries.Find(Livery) is null;
+    internal bool IsAway => NeedsPack.Length > 0 || Liveries.Find(Livery) is null;
 
     /// <summary>What is saved of it can't be read: all there is to show is that, and its name where that much could be read.</summary>
     internal bool IsUnread => Unread.Is(Livery);
@@ -86,6 +87,7 @@ internal sealed record HorseCard
         Chosen = s.Chosen,
         Where = s.Where,
         Order = s.Order,
+        NeedsPack = s.NeedsPack ?? "",
         Name = s.Name ?? "",
         Livery = s.Livery,
         Armor = s.Armor ?? "",
@@ -252,6 +254,7 @@ internal sealed record HorseView : INetMessage<HorseView>
     private const byte CareVersionV1 = 24;
     private const byte CareVersionV2 = 25;
     private const byte CareVersion = 26;
+    private const byte WithMissingPacks = 27;
     private const byte NeedFoodBit = 1 << 0, NeedWaterBit = 1 << 1, NeedRestBit = 1 << 2,
         AllNeedsBits = NeedFoodBit | NeedWaterBit | NeedRestBit;
 
@@ -329,8 +332,14 @@ internal sealed record HorseView : INetMessage<HorseView>
         w.Bool(Dragon is not null);
         Dragon?.Encode(w);
         // Old clients stop here. Keep their entire view intact, even with several horses and a dragon.
-        w.Byte(CareVersion);
-        foreach (var horse in Horses) horse.EncodeCare(w);
+        // Keep the existing wire format when no pack is missing, including for a full stable.
+        var missing = Horses.Any(h => h.NeedsPack.Length > 0);
+        w.Byte(missing ? WithMissingPacks : CareVersion);
+        foreach (var horse in Horses)
+        {
+            horse.EncodeCare(w);
+            if (missing) w.String(horse.NeedsPack);
+        }
         Dragon?.EncodeCare(w);
         var activeNeeds = (byte)((CareFood ? NeedFoodBit : 0) | (CareWater ? NeedWaterBit : 0) | (CareRest ? NeedRestBit : 0));
         w.Bool(CareEnabled).Byte(activeNeeds).Byte(LowPercent).Byte(UrgentPercent).Bool(ShowPlaceLine).Bool(CanWander).Guid(OpenPlaceId);
@@ -384,11 +393,15 @@ internal sealed record HorseView : INetMessage<HorseView>
         if (r.Remaining <= 3)
             return view with { Horses = horses, Armors = armors, Hits = hits, Dragon = dragon };
         var careVer = r.Byte();
-        if (careVer is not (CareVersionV1 or CareVersionV2 or CareVersion))
+        if (careVer is not (CareVersionV1 or CareVersionV2 or CareVersion or WithMissingPacks))
             return view with { Horses = horses, Armors = armors, Hits = hits, Dragon = dragon };
         var withWander = careVer >= CareVersionV2;
         var withNeedMask = careVer >= CareVersion;
-        for (var i = 0; i < horses.Length; i++) horses[i] = horses[i].WithCare(ref r, withWander);
+        for (var i = 0; i < horses.Length; i++)
+        {
+            horses[i] = horses[i].WithCare(ref r, withWander);
+            if (careVer >= WithMissingPacks) horses[i] = horses[i] with { NeedsPack = r.String(1024) };
+        }
         if (dragon is not null) dragon = dragon.WithCare(ref r, withWander);
         var careEnabled = r.Bool();
         var activeNeeds = withNeedMask ? r.Byte() : AllNeedsBits;

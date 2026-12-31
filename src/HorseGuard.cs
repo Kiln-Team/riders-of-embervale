@@ -98,6 +98,7 @@ internal sealed class HorseGuard(IHorseGuardHost host, IBlowHost blows, Logger l
         internal double Mending;
         internal double BlowsFactor = 1;
         internal double SinceLookMove;
+        internal KeyMove[] RearMoves { get; } = [.. body.Mount.KeyMoves.Where(move => move.Behind is not null)];
     }
 
     /// <summary>Lets an unmounted mount's blows hit its current target even if that target was a tamable animal that attacked the owner first, while still sparing all others.</summary>
@@ -446,6 +447,16 @@ internal sealed class HorseGuard(IHorseGuardHost host, IBlowHost blows, Logger l
         }
         charge.Blows.Tick(step);
 
+        // A foe in reach of the tail needs no turn. Keep facing away through the sweep.
+        if (!charge.Native && charge.Via is null && !swims && gait != HorseGait.Airborne)
+            foreach (var move in charge.RearMoves)
+                if (move.Behind is { } back && charge.Blows.Ready(move) && speed <= back.TopSpeed &&
+                    Math.Abs(step.At.Y - targetAt.Y) <= move.Height && Pouncing.Flat(HorseBlows.Ahead(step, back.Ahead), targetAt) <= back.Radius &&
+                    GuardRoad.Clear(host, step.At, targetAt) && charge.Blows.Tick(step with { Seconds = 0, Asks = move.Slot, Back = true }) is not null)
+                {
+                    Drive(charge, new(default, default, 0, false), 0);
+                    return;
+                }
         if ((!charge.Native || help) && !Approach(charge, step, charge.Via ?? targetAt, true)) return;
         if (charge.Via is not null || help) return;
 
@@ -530,6 +541,7 @@ internal sealed class HorseGuard(IHorseGuardHost host, IBlowHost blows, Logger l
 
     private bool Approach(Charge charge, in RideStep step, WorldPosition target, bool walk)
     {
+        if (charge.Blows.StrikesBehind) return Drive(charge, new(default, default, 0, false), 0);
         var to = new Vector2((float)(target.X - step.At.X), (float)(target.Z - step.At.Z));
         var flat = to.Length();
         var ahead = flat < 0.01f ? default : to / flat;

@@ -1,4 +1,28 @@
 {
+  "pack/update": {
+    "en": "Update Riders of Embervale to use {0}.",
+    "text": "Aktualisiere Riders of Embervale, um {0} zu verwenden."
+  },
+  "pack/install": {
+    "en": "Install {0} ({1}) version {2} to join this server.",
+    "text": "Installiere {0} ({1}) in Version {2}, um diesem Server beizutreten."
+  },
+  "pack/version": {
+    "en": "This server needs the content pack {0} {1}. You have {2}.",
+    "text": "Dieser Server braucht das Inhaltspaket {0} {1}. Du hast {2}."
+  },
+  "pack/remove": {
+    "en": "Disable {0} to join. This server doesn't use that mount pack.",
+    "text": "Deaktiviere {0}, um beizutreten. Dieser Server verwendet dieses Reittierpaket nicht."
+  },
+  "window/pack": {
+    "en": "Resting. Needs the content pack {0}.",
+    "text": "Ruht sich aus. Braucht das Inhaltspaket {0}."
+  },
+  "stable/pack": {
+    "en": "This mount is resting. Install {0} to call it again.",
+    "text": "Dieses Reittier ruht sich aus. Installiere {0}, um es wieder zu rufen."
+  },
   "cmd/players-only": {
     "en": "Only a player can do this.",
     "text": "Das kann nur ein Spieler."
@@ -2722,6 +2746,50 @@
   "move/roll": {
     "en": "Death roll",
     "text": "Todesrolle"
+  },
+  "hud/vent": {
+    "en": "Hot vent",
+    "text": "Heißer Schlot"
+  },
+  "ride/vent": {
+    "en": "Hot vent nearby. Stop or cling to send up warm air.",
+    "text": "Heißer Schlot in der Nähe. Halte an oder krall dich fest für Aufwind."
+  },
+  "ride/catch-lip": {
+    "en": "Brake at a ledge with {0} + {1}",
+    "text": "Bremse an einer Kante mit {0} + {1}"
+  },
+  "ride/catching": {
+    "en": "Catching the ledge",
+    "text": "Greift nach der Kante"
+  },
+  "ride/spring": {
+    "en": "{0} spring off  ·  {1} climb up  ·  {2} dismount",
+    "text": "{0} abspringen  ·  {1} hochklettern  ·  {2} absteigen"
+  },
+  "ride/pull-out": {
+    "en": "Release now to strike",
+    "text": "Jetzt loslassen und zuschlagen"
+  },
+  "ride/striking": {
+    "en": "Hold to dive. Release to pull up.",
+    "text": "Halte für den Sturzflug. Lass los zum Hochziehen."
+  },
+  "key/backwards": {
+    "en": "Back",
+    "text": "Zurück"
+  },
+  "key/forwards": {
+    "en": "Forward",
+    "text": "Vorwärts"
+  },
+  "ride/tip-wall": {
+    "en": "Ride at a cliff to climb it",
+    "text": "Reite auf eine Steilwand zu, um hochzuklettern"
+  },
+  "ride/tip-perch": {
+    "en": "Brake at a ledge to perch",
+    "text": "Bremse zum Festkrallen an einer Kante"
   },
   "move/held": {
     "en": "Hold: {0}",

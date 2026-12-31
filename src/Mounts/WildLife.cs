@@ -12,6 +12,7 @@ internal sealed class WildLife
 {
     private readonly Dictionary<Biome, double> _likes = [];
     private readonly Dictionary<string, Biome[]> _coats = new(StringComparer.Ordinal);
+    private readonly Dictionary<string, double> _often = new(StringComparer.Ordinal);
     private readonly WildNumbers.Kind[] _kinds;
 
     // ---- where
@@ -21,6 +22,8 @@ internal sealed class WildLife
     internal (int Least, int Most) Herd { get; }
     /// <summary>How many herds there are for one of the horses, where it likes it as much.</summary>
     internal double Chance { get; }
+    /// <summary>Of so many squares each way the same share has one everywhere: a rare animal then never lives twice in one corner of the map and nowhere else. 1: each square has its own luck.</summary>
+    internal int Spread { get; }
     /// <summary>The kinds of the game's named places a herd keeps away from (<see cref="Place.Category"/>). Regions are no such place: a wide valley has a name too.</summary>
     internal IReadOnlySet<string> Avoids { get; }
     /// <summary>What one digs out of the ground its herds stand on: the game has several kinds of ground, grown over or not, that give the same earth.</summary>
@@ -94,6 +97,8 @@ internal sealed class WildLife
     internal BaitLife? Baits { get; }
     /// <summary>It lies asleep in the water like an island, is fed until it wakes, and then defended.</summary>
     internal IslandLife? Islands { get; }
+    internal CoolLife? Cools { get; }
+    internal NestLife? Nests { get; }
     /// <summary>Its own way of throwing whoever gets on; null: it bucks on its place, as a horse does.</summary>
     internal IThrowRow? Throws => (IThrowRow?)Runs ?? (IThrowRow?)Stabs ?? Soars;
     /// <summary>It runs with whoever is on its back until it gives up.</summary>
@@ -111,12 +116,17 @@ internal sealed class WildLife
         var size = herds.Two("size");
         Herd = size is ( >= 1 and <= WildNumbers.BodiesAtOnce, <= WildNumbers.BodiesAtOnce) && size.Item1 <= size.Item2 ? ((int)size.Item1, (int)size.Item2) : throw herds.Wrong("size", $"has to go from 1 to {WildNumbers.BodiesAtOnce} at most");
         Chance = herds.Number("chance");
+        Spread = herds.Has("spread") ? herds.Whole("spread") : 1;
+        if (Spread is < 1 or > 8) throw herds.Wrong("spread", "has to be 1 to 8");
         var likes = herds["likes"];
         foreach (var name in likes.Names.Where(likes.Has))
             _likes[Enum.TryParse(name, out Biome biome) && Enum.IsDefined(biome) ? biome : throw likes.Wrong(name, $"is no part of the world: {string.Join(", ", Enum.GetNames<Biome>())}")] = likes.Number(name);
         if (herds.Find("coats") is { } coats)
             foreach (var coat in coats.Names.Where(coats.Has))
                 _coats[coat] = [.. coats.Words(coat).Select(name => Enum.TryParse(name, out Biome biome) && Enum.IsDefined(biome) ? biome : throw coats.Wrong(coat, $"names {name}, which is no part of the world"))];
+        if (herds.Find("often") is { } often)
+            foreach (var coat in often.Names.Where(often.Has))
+                _often[coat] = often.Number(coat) is > 0 and var times ? times : throw often.Wrong(coat, "has to be more than 0");
         Avoids = herds.Words("avoids").ToHashSet(StringComparer.Ordinal);
         Ground = herds.Numbers("ground").Select(item => (uint)item).ToHashSet();
         MakesDo = herds.Find("makes_do") is { } makesDo ? new(makesDo) : null;
@@ -153,8 +163,10 @@ internal sealed class WildLife
         Baits = herds.Find("baits") is { } baits ? new(baits, mount["made"]["seconds"]) : null;
         Duels = herds.Find("duels") is { } duels ? new(duels, mount["made"]["seconds"]) : null;
         Islands = herds.Find("islands") is { } islands ? new(islands, mount["made"]["seconds"]) : null;
-        IPlayLife[] games = [.. new IPlayLife?[] { Hunts, Steals, Baits, Duels, Islands }.OfType<IPlayLife>()];
-        if (games.Length > 1) throw herds.Wrong("hunts", "steals, baits, duels and islands are games, and an animal plays one");
+        Cools = herds.Find("cools") is { } cools ? new(cools, mount) : null;
+        Nests = herds.Find("nests") is { } nests ? new(nests, mount) : null;
+        IPlayLife[] games = [.. new IPlayLife?[] { Hunts, Steals, Baits, Duels, Islands, Cools, Nests }.OfType<IPlayLife>()];
+        if (games.Length > 1) throw herds.Wrong("hunts", "steals, baits, duels, islands, cools and nests are games, and an animal plays one");
         Plays = games.FirstOrDefault();
         if (Plays is not null && Herd != (1, 1)) throw herds.Wrong("size", "has to be 1 to 1 for one that has a game of its own: it is alone");
         Stabs = herds.Find("stabs") is { } stabs ? new(stabs, mount["made"]["seconds"]) : null;
@@ -168,6 +180,8 @@ internal sealed class WildLife
 
     /// <summary>How much it likes a part of the world, 0 to 1.</summary>
     internal double Likes(Biome? biome) => biome is { } known ? _likes.GetValueOrDefault(known) : 0;
+    /// <summary>How many times as often as another coat one turns up where several live: 1 for a coat without a number.</summary>
+    internal IReadOnlyDictionary<string, double> Often => _often;
     /// <summary>Which of these coats are at home in a part of the world: each lives where its line says, and one without a line anywhere.</summary>
     internal IReadOnlyList<string> CoatsIn(Biome? biome, IReadOnlyList<string> coats)
     {

@@ -15,11 +15,17 @@ internal interface ISpotHost
     /// Whoever asks from inside the ground hears <see cref="Probe.No"/> too, but with the place they asked from; where there is only air there is no place.</summary>
     /// <param name="makesDo">What this animal makes do with there counts as earth as well.</param>
     (Probe Found, WorldPosition At, bool Earth) Top(Flat at, double from, double down, WildLife life, MakesDo? makesDo = null);
+    /// <summary>On a voxel map verify the same grip as in flight before keeping a shelf.</summary>
+    WallSense? NestWall() => null;
     bool Water(WorldPosition at);
     /// <summary>Metres of water over the ground, 0 where it is dry. Null: nobody can say in this step.</summary>
     double? Depth(WorldPosition ground);
     /// <summary>Whether the ground that the last look met there is the tar that this animal is at home in.</summary>
     bool Tar(WorldPosition ground, WildLife life) => false;
+    /// <summary>Whether this ground lies in the shroud. Later as long as the game loads it; no where nobody can tell.</summary>
+    Probe Shroud(WorldPosition ground) => Probe.No;
+    /// <summary>Whether nothing solid lies between two places in the air. Later as long as the game loads it.</summary>
+    Probe Free(WorldPosition from, WorldPosition to) => Probe.Yes;
 }
 
 /// <summary>Looks for the spot of one herd, a few looks at the ground in each step. The cheap questions come first. The ground has to be asked often until it answers
@@ -54,10 +60,12 @@ internal sealed class SpotSearch(HerdPlan plan, double chance, int from = 0)
     private bool _begun, _heard;
     /// <summary>For one that lives at the water: it goes on from the first ground of the spot.</summary>
     private ShoreWalk? _shore;
+    private NestSearch? _nest;
+    private DenSurvey? _den;
 
     internal WildLife Life => plan.Life;
     /// <summary>It still finds out how high all its spots lie, which takes many looks (<see cref="HeightLook"/>).</summary>
-    internal bool Measures => _heights is not null;
+    internal bool Measures => _heights is not null || _nest is not null;
     /// <summary>The number of the spot it looks at now.</summary>
     internal int At => _left.Count > 0 ? _left[0] : HerdPlan.SpotsOf(plan.Square);
     private Flat Spot => _spots[At % _spots.Length];
@@ -105,6 +113,18 @@ internal sealed class SpotSearch(HerdPlan plan, double chance, int from = 0)
         InVain = false;
         while (taken < looks && Next(host) is { } spot)
         {
+            if (Life.Cools is { } cool)
+            {
+                var survey = _den ??= new(cool.At(spot)!, Life);
+                var left = Math.Min(looks - taken, WildNumbers.LooksPerStep / 2);
+                taken += left;
+                var result = survey.Step(host, ref left);
+                taken -= left;
+                if (result == Probe.Yes) (Found, Over) = (survey.Found!.Stone, true);
+                else if (result == Probe.No) Another();
+                else if (++_rounds >= WildNumbers.AsksInVain) Later();
+                return taken;
+            }
             if (_heights is { } heights)
             {
                 taken += heights.Step(host, plan.Life, looks - taken);
@@ -114,6 +134,17 @@ internal sealed class SpotSearch(HerdPlan plan, double chance, int from = 0)
                 _spots = [.. heights.Highest(plan.Life.Heights!.Over)];
                 _left.Clear();
                 _left.AddRange(Enumerable.Range(0, _spots.Length * plan.Life.SearchedTimes).Skip(from));
+                continue;
+            }
+            if (_nest is { } nest)
+            {
+                var left = looks - taken;
+                var result = nest.Step(host, ref left);
+                taken = looks - left;
+                if (result == Probe.Yes) (Found, Over) = (nest.Found!.Value.Home, true);
+                else if (nest.InVain) Later();
+                else if (result == Probe.No) Another();
+                if (result != Probe.No || InVain) return taken;
                 continue;
             }
             if (_shore is { } shore)
@@ -156,6 +187,7 @@ internal sealed class SpotSearch(HerdPlan plan, double chance, int from = 0)
                 // The highest ground counts, and what is over it has to be known for that.
                 var top = Array.Find(_sky, static piece => piece.Found != Probe.No);
                 if (top.Found == Probe.Yes && plan.Life.Waters is not null) _shore = new(top.At, plan.Life);
+                else if (top.Found == Probe.Yes && plan.Life.Nests is not null) _nest = new(top.At, plan.Life);
                 else if (top.Found == Probe.Yes && !Fits(host, Middle, top.At, top.Earth)) Another();
                 else if (_seen[Middle] is not null) _next = 0;
             }
@@ -226,9 +258,10 @@ internal sealed class SpotSearch(HerdPlan plan, double chance, int from = 0)
     private void Another()
     {
         _left.RemoveAt(0);
+        _den = null;
         Array.Fill(_sky, s_open);
         Array.Clear(_about);
         (_top, _next, _answers, _bare, _sloped, _rounds) = (WildNumbers.SkyTop, 0, 0, 0, 0, 0);
-        (_begun, _heard, _shore) = (false, false, null);
+        (_begun, _heard, _shore, _nest) = (false, false, null, null);
     }
 }

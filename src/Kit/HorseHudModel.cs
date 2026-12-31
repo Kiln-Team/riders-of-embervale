@@ -75,6 +75,7 @@ internal sealed class HorseHudModel
 
     internal HudMeter Health { get; } = new();
     internal HudMeter Wind { get; } = new(flows: true);
+    internal HudMeter Heat { get; } = new(flows: true);
 
     /// <summary>What is drawn: the last thing the server said that is worth drawing. It stays while the panel fades.</summary>
     internal HorseHudMessage Now { get; private set; } = HorseHudMessage.Nothing;
@@ -111,6 +112,7 @@ internal sealed class HorseHudModel
             {
                 Health.Aim(HorseHudMessage.Unpack(said.Health));
                 Wind.Aim(HorseHudMessage.Unpack(said.Wind));
+                Heat.Aim(HorseHudMessage.Unpack(said.Mountain.Heat));
             }
         }
         _up = wanted;
@@ -121,6 +123,7 @@ internal sealed class HorseHudModel
         _dull = Toward(_dull, Now.Spent ? 1 : 0, seconds / GrowsIn);
         Health.Step(seconds);
         Wind.Step(seconds);
+        Heat.Step(seconds);
 
         // One word goes before the next one comes.
         var (word, warns) = WordOf(Now);
@@ -143,6 +146,7 @@ internal sealed class HorseHudModel
     {
         Health.Jump(HorseHudMessage.Unpack(said.Health));
         Wind.Jump(HorseHudMessage.Unpack(said.Wind));
+        Heat.Jump(HorseHudMessage.Unpack(said.Mountain.Heat));
     }
 
     /// <summary>In the saddle always, else only while some of it is missing. Never where horses don't tire.</summary>
@@ -150,7 +154,7 @@ internal sealed class HorseHudModel
 
     /// <summary>The <see cref="Texts"/> key beside the name. A rider knows what their horse does; they only need to know why it won't gallop.</summary>
     internal static (string? Key, bool Warns) WordOf(HorseHudMessage said) => said.Mode != HorseHudMode.Near
-        ? (said.Spent ? "hud/spent" : null, true)
+        ? said.Spent ? ("hud/spent", true) : said.Mountain.NearVent ? ("hud/vent", false) : (null, true)
         : said.Doing switch
         {
             HorseDoing.Waits => ("hud/waits", false),

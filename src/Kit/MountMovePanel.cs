@@ -89,7 +89,7 @@ internal sealed class MountMovePanel(HorseHudPanel horse, Action<MountMoveWord> 
     private void Draw(UiDraw ui)
     {
         var now = Environment.TickCount64;
-        var moves = _model.Moves(now);
+        var moves = _model.Row(now);
         var extra = moves.Count == 0 ? _model.Extra(now) : [];
         var play = InPlay(now);
         for (var i = 0; i < KeyMove.Slots; i++)
@@ -99,14 +99,26 @@ internal sealed class MountMovePanel(HorseHudPanel horse, Action<MountMoveWord> 
         else if (extra.Count > 0) _picture.Does(() => ExtraRow(ui, extra, now));
     }
 
-    private void Row(UiDraw ui, IReadOnlyList<KeyMove> moves, long now)
+    private void Row(UiDraw ui, IReadOnlyList<MountMoveModel.RidingSlot> moves, long now)
     {
         // Over the bar, and gone when it is.
         if (horse.Stands is not { Height: > 0 } bar) return;
         var k = bar.Height / HorseHudPainter.Height;
         _pen.Alpha = 1;
-        Paint(_pen.On(ui, bar.X, bar.Y - (High + Gap) * k, k), [.. moves.OrderBy(move => move.Slot).Select(move =>
-            (_keys[move.Slot - 1] is { } key ? KeyBindings.HintKey(key) : null, move.Held is null ? Texts.Local($"move/{move.Name}") : Texts.Local("move/held", Texts.Local($"move/{move.Name}")), _model.Left(move.Slot, now)))]);
+        (string? Key, string Name, double Left)[] row = [.. moves.Select(move =>
+            (_keys[move.Slot - 1] is { } key ? KeyBindings.HintKey(key) : null, Label(move), _model.Left(move.Slot, now) is > 0 and var left ? left : move.Quiet ? -1 : 0))];
+        var pen = _pen.On(ui, bar.X, bar.Y - (High + Gap) * k, k);
+        var wide = Measure(pen, row) * k;
+        // Four moves and their costs can be wider than the bar, especially on a controller.
+        var scale = Math.Min(k, k * ui.Width / Math.Max(1, wide));
+        Paint(_pen.On(ui, Math.Clamp(bar.X, 0, Math.Max(0, ui.Width - wide)), bar.Y - (High + Gap) * scale, scale), row);
+    }
+
+    private static string Label(MountMoveModel.RidingSlot move)
+    {
+        var text = Texts.Local(move.Key);
+        if (move.Hold) return Texts.Local("move/held", text);
+        return move.Cost > 0 ? $"{text} {move.Cost * 100:0.#}%" : text;
     }
 
     internal static string? Legend(KeyChord keyboard, KeyChord pad, bool controller)
@@ -144,14 +156,14 @@ internal sealed class MountMovePanel(HorseHudPanel horse, Action<MountMoveWord> 
         return x;
     }
 
-    /// <summary>One entry after the other: the key as printed on it, the move's name, and the seconds it still waits.</summary>
+    /// <summary>One entry after the other: the key as printed on it, the move's name, and the seconds it still waits; less than 0: it can't be done just now.</summary>
     internal static void Paint(IWildPen pen, IReadOnlyList<(string? Key, string Name, double Left)> row)
     {
         float x = 0;
         foreach (var (key, name, left) in row)
         {
-            var waits = left > 0;
-            var words = waits ? $"{name} {Math.Ceiling(left):0}" : name;
+            var waits = left != 0;
+            var words = left > 0 ? $"{name} {Math.Ceiling(left):0}" : name;
             var cap = key is null ? 0 : KeyCap.WidthOf(pen, key, CapHigh);
             var wide = Pad + cap + (key is null ? 0 : Pad) + pen.WidthOf(words, Words, false) + Pad;
             pen.Torn(new(x, 0, wide, High));

@@ -20,6 +20,12 @@ from pathlib import Path
 MOUNTS = Path(__file__).resolve().parents[2] / "mounts"
 
 
+def needs_flight(parts):
+    """Kiln steers the body in three dimensions on walls and under water too."""
+    return any(value not in (None, False) for value in (
+        parts.get("flies"), parts.get("clings"), (parts.get("swims") or {}).get("dive")))
+
+
 def over(base, more):
     """`more` laid over `base`."""
     if not (isinstance(base, dict) and isinstance(more, dict)):
@@ -76,9 +82,25 @@ def load(key):
 BOUND = "model", "skeleton", "seat", "room", "step", "gaits", "paces", "turns", "hills", "water", "stand", "poses", "stop", "leap", "mounting", "clips", "missing", "places", "loose", "moments", "wanders"
 
 
+def use(pack):
+    """Select the working mod for a tool invocation, keeping the built-ins available for 'like'."""
+    global MOUNTS
+    MOUNTS = (pack.resolve() if pack else Path(__file__).resolve().parents[2]) / "mounts"
+    load.cache_clear()
+
+
+def root(key):
+    path = where(key).parent
+    return (path.parent if path.name == "drafts" else path).parent
+
+
 def where(key):
     """The description somebody writes: the draft where there is one. mounts/<key>.json beside it is then made out of it for the mod (game.py), and the kit can't read that one."""
-    return next(q for q in (MOUNTS / "drafts" / f"{key}.json", MOUNTS / f"{key}.json") if q.exists())
+    for folder in (MOUNTS, Path(__file__).resolve().parents[2] / "mounts"):
+        for path in (folder / "drafts" / f"{key}.json", folder / f"{key}.json"):
+            if path.exists():
+                return path
+    raise FileNotFoundError(f"{MOUNTS}: no description for {key}")
 
 
 def fingerprint(key):

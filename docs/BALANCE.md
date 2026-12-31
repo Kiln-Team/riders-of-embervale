@@ -58,6 +58,37 @@ Measured on the clips by the anim lane (`models/footfalls.json`, from the horse'
 
 Both blows reach a little past the hooves, because the game measures to the middle of a foe and a foe is about half a metre thick.
 
+## Gryphon and Fire Salamander
+
+These are the numbers in the two mount descriptions, before gifts, care and armour. Damage at level 20 uses the same 56 per
+strike as the horse. A player hitting once a second does 143.
+
+| Move | Key | Strength | Damage at 20 | Wait | Stamina | Reach |
+|---|---|---|---|---|---|---|
+| Diving Strike | 1 in flight | 0.60 to 1.70 | 34 to 95 | 9 s | 16 % | 1.85 m around the talons, 1.55 m ahead, up to 2.65 m below |
+| Talons | 1 on the ground | 1.05 | 59 | 4 s | 6 % | 1.65 m around a point 1.5 m ahead |
+| Beak | 2 | 0.72 | 40 | 3 s | 4 % | 1.1 m around a point 1.86 m ahead |
+| Bite or tail | 4, hold Back for the tail | 1.05 | 59 | 3.5 s shared | 6 % | 1.55 m around a point 2.75 m ahead or 2.8 m behind |
+| Gryphon trample | Canter or gallop | 0.28 to 0.62 | 16 to 35 | 1.4 s per foe | | 1.4 m around the chest, 1.2 m ahead |
+| Fire Salamander trample | Canter or gallop | 0.25 to 0.55 | 14 to 31 | 1.5 s per foe | | 1.45 m around the chest, 1.5 m ahead |
+
+Hold the first key while looking at an enemy within 70 m and 10 degrees of the crosshair. A combat lock takes priority.
+Release or pull back as the talons approach. They open after 0.12 s and rake for 0.34 s. Both feet make one hit on the target and each foe
+within 1.85 m of it. A light foe can be thrown, a heavy one can stagger. The hit holds the flight for 0.08 s before a
+0.62 s climb. Pull early and the claws miss. Leave it too late and the wings brake for 0.46 s and lose the speed.
+The wait and stamina are paid on the press, even on a miss. The rider can still use talons on landing.
+
+Damage rises with speed up to 36 m/s. The dive uses the ordinary drag and speed limit of the animal's own wings. It
+adds no thrust to compete with the pegasus. The reward is a way through a tight group and enough speed to climb away.
+Even a perfect pass every nine seconds averages under 11 damage a second per foe. The leopard's pounce does two
+strikes every four seconds and needs no height.
+
+At up to 3 m/s, the beak lands at 0.36 s, the bite and talons at 0.40 s and the tail at 0.42 s. Using both Gryphon attacks whenever ready gives at
+most 28 damage a second, about 20 % of a player's. The Salamander has three other keys for heat, so its tail and bite
+share the fourth and together give about 17 a second. The tail covers an attack from behind without turning first.
+Beside their owner both animals use these ground blows. Under a rider they can also trample, reaching full damage at
+12 and 10 m/s respectively. Both hit more lightly and less often than the horse on a run.
+
 ## What a horse is born with
 
 `HorseNumbers` in `src/HorseGifts.cs` is the one place that turns a gift (0 to 1) into a factor. At 0.5 each factor is exactly 1: that is the horse

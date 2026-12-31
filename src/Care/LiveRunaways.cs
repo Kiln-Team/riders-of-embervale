@@ -167,7 +167,7 @@ internal sealed class LiveRunaways(LiveWorld world, LiveSaddle saddle, LivePlace
         }
         if (!Capabilities.Is("kiln.creatures") || !Creatures.Available || !Spawn.Available) return EntityId.None;
         coat = Liveries.Known(coat);
-        if (Blocks.Find(WildKinds.CreatureOf(coat), HorseKinds.ModId) is not CreatureHandle handle) return EntityId.None;
+        if (Blocks.Find(WildKinds.CreatureOf(coat), Mounts.Of(coat).ModId) is not CreatureHandle handle) return EntityId.None;
         try
         {
             var body = await handle.Spawn(at, (float)yaw, new CreatureSpawnOptions { Tag = RunawayTag, Flags = SpawnFlags.Transient, DespawnOnUnload = true });

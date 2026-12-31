@@ -33,7 +33,6 @@ from pathlib import Path
 import numpy as np
 
 ROOT = Path(__file__).resolve().parents[2]
-FULL = ROOT / 'art' / 'full'
 MODEL = {'POSITION': 2. ** 16, 'NORMAL': 2. ** 12, 'TEXCOORD_0': 2. ** 16}
 WHOLE = '_glow.png', 't5_eye.png', 't6_feathers.png'
 FUR = re.compile(r'fur_\d+')
@@ -97,8 +96,8 @@ def pixels(path):
 
 def work(job):
     """(name, what was there, bytes before, bytes after). What was there: 'rounded', 'full' (smaller as it is), 'new' or 'changed' (after it was rounded)."""
-    name, do = job
-    here, full = ROOT / name, FULL / name
+    root, name, do = job
+    here, full = root / name, root / 'art' / 'full' / name
     is_model, old = name.endswith('.glb'), here.read_bytes()
 
     def rounded(path):
@@ -126,7 +125,7 @@ def work(job):
             png = io.BytesIO()
             Image.fromarray(out if (out[..., 3] < 255).any() else out[..., :3]).save(png, 'PNG', compress_level=1)
             here.write_bytes(png.getvalue())
-            pack_pictures.pack((name, True))
+            pack_pictures.pack((here, True))
             assert same(pixels(here), out), name
             if here.stat().st_size >= full.stat().st_size:
                 shutil.copyfile(full, here)
@@ -142,10 +141,12 @@ def main():
         a.add_argument(f'--{how}', dest='do', action='store_const', const=how, default='round')
     a.add_argument('--parts', type=int, default=max(1, (os.cpu_count() or 2) // 2 - 1))
     a.add_argument('files', nargs='*')
+    a.add_argument('--pack', type=Path, default=ROOT)
     a = a.parse_args()
+    root = a.pack.resolve()
     if a.do == 'take' and not a.files:
         sys.exit('--take needs the names of the files.')
-    every = [p for p in (ROOT / 'models').rglob('*') if p.suffix in ('.glb', '.png') and '-clips' not in p.name and not p.name.endswith(('-rider.glb', *WHOLE))]
+    every = [p for p in (root / 'models').rglob('*') if p.suffix in ('.glb', '.png') and '-clips' not in p.name and not p.name.endswith(('-rider.glb', *WHOLE))]
     files = sorted((Path(f).resolve() for f in a.files) if a.files else every, key=lambda p: -p.stat().st_size)
     if odd := [str(p) for p in files if p not in every]:
         sys.exit('Not a file this rounds: ' + ', '.join(odd))
@@ -153,7 +154,7 @@ def main():
     before = after = 0
     stands, bad = {}, []
     with ProcessPoolExecutor(a.parts) as pool:
-        for name, state, old, new in pool.map(work, [(p.relative_to(ROOT).as_posix(), a.do) for p in files]):
+        for name, state, old, new in pool.map(work, [(root, p.relative_to(root).as_posix(), a.do) for p in files]):
             before, after, stands[state] = before + old, after + new, stands.get(state, 0) + 1
             if state == 'changed' and a.do != 'take' or a.do == 'check' and state == 'new':
                 bad.append(f'{name}: ' + {'changed': 'changed after it was rounded, left alone (--off and once more, or --take)', 'new': 'not rounded'}[state])

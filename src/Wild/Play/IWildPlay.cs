@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: MIT
+using System.Numerics;
 using Kiln;
 
 namespace WarHorse;
@@ -16,6 +17,8 @@ internal interface IPlayLife
     bool Eats => true;
     /// <summary>From how far the prompts of its game are offered at most, in metres along the ground from its place; 0: it has none.</summary>
     double OffersWithin => 0;
+    /// <summary>The middle of its back where it lowers that for whoever its game lets on, in metres from its feet; null: they get on as it stands.</summary>
+    Vector3? Low => null;
 
     /// <summary>What it has in its mouth in its game; null: nothing.</summary>
     PlayHold? Held => null;
@@ -78,6 +81,7 @@ internal interface IWildPlay
 
     /// <summary>How far they have come with it, 0 to 1, for the bar on their screen. Null: there is no bar now.</summary>
     double? Trust(uint who) => null;
+    WildGuide? Guide(uint who) => null;
 
     /// <summary>The game is over, and it stays: from here on it is looked after like the others.</summary>
     void Settles() { }

@@ -47,6 +47,8 @@ public sealed class PlaceBookTests
         public void Tell(EntityId player, StableReply reply) => Told.Add((player, reply));
         public void NotifyChanged(CharacterKey owner) => ChangedOwners.Add(owner);
         public void Warn(string message) { }
+        public Func<CharacterKey, Guid, StableReply?> Away { get; set; } = static (_, _) => null;
+        public StableReply? WhyAway(CharacterKey owner, Guid mountId) => Away(owner, mountId);
     }
 
     private static (FakePlaceHost Host, PlaceBook Book, EntityId Alice, CharacterKey AliceKey, EntityId Bob, CharacterKey BobKey) MakeWorld()
@@ -94,6 +96,29 @@ public sealed class PlaceBookTests
         book.Tick(PlaceBook.TeardownVerifySeconds + 0.1);
         var lost = Assert.Single(host.Told, t => t.Reply.Key == "place/lost");
         Assert.Equal(new TextKey("own-dragon/name"), Assert.Single(lost.Reply.Args));
+    }
+
+    /// <summary>Its pack isn't there: the bed stays its own, its owner reads why, and of one without a name that it is a mount, not a horse.</summary>
+    [Fact]
+    public void TheBedOfARestingMountStaysItsOwnAndSaysWhy()
+    {
+        using var folders = new ContentPackTests(TestContext.Current.TestOutputHelper!);
+        var pack = folders.Make("dusk", 6);
+        var (host, book, alice, aliceKey, _, _) = MakeWorld();
+        var bed = book.OnPropJoined(new(501), StablePieceKind.WideStrawBed, new(10, 0, 10), 0)!;
+        var id = Guid.NewGuid();
+        using (Mounts.Install([pack], Assert.Fail))
+            Assert.True(book.Assign(alice, bed.Id, id, Mounts.Find("dusk"), false, null, "dusk-red", null).Ok);
+        host.Away = (owner, mount) => (owner, mount) == (aliceKey, id) ? StableReply.No("stable/pack", pack.Name) : null;
+        Assert.Equal("stable/pack", book.Unassign(alice, bed.Id).Key);
+        Assert.Equal("stable/pack", book.Assign(alice, bed.Id, Guid.NewGuid(), Mounts.Default, false, "Star", Mounts.Default.Coats[0].Key, null).Key);
+        Assert.Equal(id, bed.MountId);
+
+        host.Players.Add(bed.Position);
+        book.OnPropLeft(bed.LiveEntity);
+        book.Tick(PlaceBook.TeardownVerifySeconds + 0.1);
+        var lost = Assert.Single(host.Told, t => t.Reply.Key == "place/lost");
+        Assert.Equal(new TextKey("any:horse/yours"), Assert.Single(lost.Reply.Args));
     }
 
     [Fact]

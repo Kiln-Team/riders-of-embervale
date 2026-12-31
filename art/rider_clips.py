@@ -249,6 +249,7 @@ def swaps(a, out, default, parents, rest):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", help="default: models/rider-clips.glb, or models/mounts/KEY/KEY-rider.glb")
+    ap.add_argument("--pack", type=Path, default=base.ROOT)
     ap.add_argument("--animal", help="the rider of this one of mounts/, not the horse's")
     ap.add_argument("--poses", help="where its poses are")
     ap.add_argument("--also", help="the poses in this folder of art/poses, into a file of their own")
@@ -260,7 +261,7 @@ def main():
     if bool(a.animal) != bool(a.poses):
         sys.exit("--animal and --poses belong together: the poses in art/poses are the horse's.")
     own = base.ROOT / "models" / f"rider-clips-{a.also.replace('_', '-')}.glb" if a.also else OUT
-    out = Path(a.out) if a.out else base.ROOT / "models" / "mounts" / a.animal / f"{a.animal}-rider.glb" if a.animal else own
+    out = Path(a.out) if a.out else a.pack / "models" / "mounts" / a.animal / f"{a.animal}-rider.glb" if a.animal else own
     default, parents, _ = base.skeleton(os.environ.get("KILN_GAME_DIR") or sys.exit("Set KILN_GAME_DIR to the game's or the server's folder (it is only read)."))
     rest = body(turns(np.array(default[0], float))[None], np.array(default[1], float)[None], parents)
     if a.add:

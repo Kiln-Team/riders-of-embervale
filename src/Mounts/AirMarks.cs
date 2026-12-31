@@ -167,6 +167,8 @@ internal sealed class WindMarks
     internal double Full { get; }
     /// <summary>So much of what the tips are faster than the body counts for the bright one: each hard beat and a roll is a gust.</summary>
     internal double OfTips { get; }
+    /// <summary>How much each m/s up on open wings adds to the wind.</summary>
+    internal double OfRise { get; }
     /// <summary>Metres from the camera within which it is heard in full, and at which it is not heard any more.</summary>
     internal double Near { get; }
     internal double Far { get; }
@@ -176,10 +178,12 @@ internal sealed class WindMarks
         (Rush, Roar) = (wind.Has("rush") ? wind.Text("rush") : null, wind.Has("roar") ? wind.Text("roar") : null);
         (RushFrom, RoarFrom, Full) = (wind.Number("rush_from"), wind.Number("roar_from"), wind.Number("full"));
         (OfTips, Near, Far) = (wind.Number("of_tips"), wind.Number("near"), wind.Number("far"));
+        OfRise = wind.Number("of_rise", 0);
     }
 
-    internal WindLevels Of(double speed, double tips)
+    internal WindLevels Of(double speed, double tips, double rise = 0)
     {
+        if (OfRise > 0 && rise > 0) speed += OfRise * rise;
         var gusts = speed + OfTips * Math.Max(0, tips - speed);
         return new(Math.Pow(Math.Clamp((speed - RushFrom) / (Full - RushFrom), 0, 1), 0.9), Math.Pow(Math.Clamp((gusts - RoarFrom) / (Full - RoarFrom), 0, 1), 1.3));
     }

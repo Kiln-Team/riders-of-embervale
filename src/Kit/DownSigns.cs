@@ -19,12 +19,14 @@ internal readonly record struct DownSign(string Key, Color Ink, WorldPosition At
 /// <param name="Metres">Along the ground, from the player.</param>
 internal readonly record struct SignDrawn(DownSign Sign, Vector2 Tip, LeanSign Points, Box Plate, string Words, double Metres)
 {
-    internal Box Arrow => Points switch
+    internal Box Arrow => ArrowAt(Tip, Points);
+
+    internal static Box ArrowAt(Vector2 tip, LeanSign points) => points switch
     {
-        LeanSign.Left => new(Tip.X, Tip.Y - DownSigns.Arrow / 2, DownSigns.Arrow, DownSigns.Arrow),
-        LeanSign.Right => new(Tip.X - DownSigns.Arrow, Tip.Y - DownSigns.Arrow / 2, DownSigns.Arrow, DownSigns.Arrow),
-        LeanSign.Forward => new(Tip.X - DownSigns.Arrow / 2, Tip.Y, DownSigns.Arrow, DownSigns.Arrow),
-        _ => new(Tip.X - DownSigns.Arrow / 2, Tip.Y - DownSigns.Arrow, DownSigns.Arrow, DownSigns.Arrow),
+        LeanSign.Left => new(tip.X, tip.Y - DownSigns.Arrow / 2, DownSigns.Arrow, DownSigns.Arrow),
+        LeanSign.Right => new(tip.X - DownSigns.Arrow, tip.Y - DownSigns.Arrow / 2, DownSigns.Arrow, DownSigns.Arrow),
+        LeanSign.Forward => new(tip.X - DownSigns.Arrow / 2, tip.Y, DownSigns.Arrow, DownSigns.Arrow),
+        _ => new(tip.X - DownSigns.Arrow / 2, tip.Y - DownSigns.Arrow, DownSigns.Arrow, DownSigns.Arrow),
     };
 
     internal SignDrawn Moved(float x, float y) => this with { Tip = Tip + new Vector2(x, y), Plate = Plate with { X = Plate.X + x, Y = Plate.Y + y } };

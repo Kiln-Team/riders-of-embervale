@@ -3,14 +3,18 @@
 Tame a wild animal of Embervale, call it from your stable, and it comes to carry you. There are six to win, from the horse on open grass to the turtle that
 looks like an island, and a very rare pegasus. Above them all is the dragon. It is a Kiln mod, for playing alone and with friends.
 
+Two more, the Fire Salamander and the Gryphon, come in a download of their own: [Riders of Embervale: Heights](#heights-fire-salamander-and-gryphon).
+
 ## Install
 
 This is a beta. **Back up your world first.**
 
-Riders of Embervale needs **Kiln 0.2.0-dev.33.44** or newer, on the server **and** in the game of every player who joins.
+Riders of Embervale needs **Kiln 0.2.0-dev.33.46** or newer in the 0.2 series, or **Kiln 1.0.3-beta.1** or newer, on the server **and** in the game of every player who joins.
 
 Your mounts, with their names, armor and health, are saved with your character in this world. The mod speaks English, French and German, and every player
 reads their own game's language.
+
+The Kiln Launcher tells you when a newer version is out.
 
 ### Playing alone, or hosting for friends
 
@@ -20,22 +24,25 @@ Your own game is the server.
 2. Wait until the launcher has prepared the mod's files. That takes some minutes the first time.
 3. Press **Play**. Friends who join do the same.
 
+**With Heights:** add its file as well, in the same way. Everyone who plays together needs both files.
+
 ### A dedicated server
 
 1. Stop the server.
-2. Copy the mod's file into the server's `kiln/mods/` folder, by hand or with the launcher's server pages.
-3. Prepare the mod's files, once:
+2. Copy the mod's file into the server's `kiln/mods/` folder, by hand or with the launcher's server pages. With Heights, copy that file too.
+3. Start the server from the Kiln Launcher, or with Kiln's own tool for servers on Linux. It prepares the mod's files by itself before the game runs. The first time takes some minutes, and
+   it needs Python 3.10 or newer on that computer. After an update of the mod or the game it does this again.
 
-   ```
-   kiln cook <server folder>/kiln/mods/<the mod's file>.kiln --game <server folder>
-   ```
+**If you start the server's program yourself,** prepare the files by hand first, with the server stopped, and again after every update of the mod or of the game:
 
-   The `kiln` program (`kiln.exe` on Windows) is in the `sdk` folder of a Kiln release. It needs Python 3.10 or newer; on Windows, set `KILN_PYTHON` to
-   your `python.exe`.
-4. Start the server.
+```
+kiln cook <server folder>/kiln/mods/<the mod's file>.kiln --game <server folder> --force
+```
 
-Do step 3 again, with the server stopped, **after every update of the mod or of the game**. Without it the server turns away every player who has the mod.
-It can't be done on a rented server that only lets you copy files.
+Do this for each of the two files if you use Heights. The `kiln` program (`kiln.exe` on Windows) is in the `sdk` folder of a Kiln release. It needs Python 3.10
+or newer; on Windows, set `KILN_PYTHON` to your `python.exe`.
+
+A server without prepared files turns away every player who has the mod. On a rented server that only lets you copy files, none of this can be done.
 
 ### Coming from War Horse 1.0.0-beta.1
 
@@ -70,53 +77,91 @@ Summons and pets keep out of it: they leave these animals alone, and their hits 
 - **Lives** in small herds on open grass.
 - **Can** rear and strike with its front hooves, and kick with its hind legs.
 
+To win it:
+
+1. Sneak up to a herd. Don't sprint and don't swing a weapon.
+2. Feed one: grain, vegetables, fruit or sugar.
+3. Stay calmly beside it until the bar of its trust is full.
+4. Get on. An arrow shows each throw: lean that way.
+
 ### Fox
 
 - **Lives** in the Veilwater Basin, and a white one in the Albaneve Summits.
-- **To win it,** put your weapon away and stand still or sneak near it. It runs off with a boot, but nothing of yours is gone. Go after it. Once it hides,
-  don't sprint, and sneak the last steps. Tug its tail when you find it. The third time it brings the boot back: take it, and get on. Hit it, and it is gone until tomorrow.
 - **Can** gather for a long leap, and pounces where it lands.
+
+To win it:
+
+1. Put your weapon away and stand still near it.
+2. It runs off with a boot. That's only its game: nothing of yours is gone.
+3. Follow it. When it hides, sneak up and tug its tail.
+4. The third time it brings the boot back. Take it and get on.
+
+Hit it, and it is gone until tomorrow.
 
 ### Snow leopard
 
 - **Lives** in the Albaneve Summits.
-- **To win it,** follow its tracks on foot until it hunts you. Step aside when it leaps, three times. Then feed it raw meat, get on, and lean against its throws.
-  Strike it more than once, or let it catch you too often, and it is gone until tomorrow.
 - **Can** gather for a long leap too, pounce on an enemy, and land softly.
+
+To win it:
+
+1. Follow its tracks on foot until it hunts you.
+2. Don't get hit when it leaps, three times. Dodge, or get out of its way. A shield doesn't stop it.
+3. Feed it raw meat.
+4. Get on and lean against its throws.
+
+Hit it more than once, or let it catch you three times, and it is gone until tomorrow.
 
 ### Crocodile
 
 - **Lives** in the tar pools of the Blackmire.
-- **To win it,** lay down raw meat on firm ground beside the pool. Get on from the side while it eats, and lean before each roll, while your air lasts.
-  Don't jump off in the tar: it is deadly.
 - **Can** seize an enemy and roll with it, and lie low so that enemies notice you later. It is the only mount that dives, and the only one that swims in tar.
   You can get on it while it swims, too.
+
+To win it:
+
+1. Lay down raw meat on firm ground beside its tar pool.
+2. Get on from the side while it eats.
+3. Lean before each roll, while your air lasts. Don't jump off in the tar: it is deadly.
 
 ### Scorpion
 
 - **Lives** in the Kindlewastes.
-- **To win it,** face it on foot. Dodge its claws and its sting. When the sting misses you and sticks in the ground, run to its left side, jump on and hold on.
-  Weapons don't win it.
 - **Can** strike with its claws, sting, and hold its claws up as a guard.
+
+To win it:
+
+1. Face it on foot and dodge its claws and its sting. Weapons don't win it.
+2. When its sting is stuck in the ground, run to its left side and jump on.
+3. Hold on.
 
 ### Turtle
 
 - **Lives** in the water of the Veilwater Basin, and looks like a small island.
-- **To win it,** offer it water plants such as algae or raw taro. Then others come for it: defend it until they are beaten, and get on soon after. If you
-  fed it together, it goes with whoever fed it most.
 - **Can** draw into its shell, which keeps nearly all blows off you both. It is slow on land and fast in the water, and you can get on it there, too.
   When nobody rides it, it jumps and slams down on your enemies.
+
+To win it:
+
+1. Feed it water plants, such as algae or raw taro.
+2. Others come for it. Defend it until they are beaten.
+3. Get on soon after.
+
+If you fed it together, it goes with whoever fed it most.
 
 ### Pegasus
 
 - **Lives** alone on high, open ground, and it is very rare. Look up: you often see it circling in the air before you reach it.
-- **To win it,** keep still while it circles above you, and it comes down. Then sneak up and feed it until it trusts you. It wants more food than a horse, and
-  more patience. Scare it and it flies off to another height nearby: go after it.
-- **Get on,** and it takes you up into the sky and tries to throw you off there. Hold on as you do on a horse. The signs come quickly, and from rare on some
-  come in pairs: be ready for the second one. When it gives up, you have the reins: fly as long as you like, and press Sneak to land. Lose your grip and it
-  carries you down and shakes you off on the ground, so nobody falls.
 - **Can** do all that a horse does, and it flies. What it was born with counts in the air too (see [Flying a pegasus](#flying-a-pegasus)).
 - **Looks** as it did in the wild once it is yours: no saddle, no bridle, and you ride it bareback. Put an armor on it, and that brings a saddle of its own.
+
+To win it:
+
+1. Keep still while it circles above you, and it comes down.
+2. Sneak up and feed it until it trusts you. It needs more food than a horse. Scare it and it flies off to another height nearby: go after it.
+3. Get on. It flies up and tries to throw you off: lean as you do on a horse, only faster. From rare on, some signs come in pairs. Lose your grip and it
+   carries you down and shakes you off on the ground, so nobody falls.
+4. When it gives up, it is yours. Fly as long as you like, and press Sneak to land.
 
 Where mounts needn't be tamed you can also pick it in the stable.
 
@@ -133,6 +178,61 @@ it home, let it follow or wait, give it a name, dress it or set it free. A mount
 A mount takes hits for its rider, and it can fall. It is never lost: stand beside it and press **Help up**, or let it rest for a few minutes and call it again.
 Wounds close by themselves after a fight.
 
+## Heights: Fire Salamander and Gryphon
+
+They come in a download of their own, **Riders of Embervale: Heights**. It needs Riders of Embervale 1.0.0-beta.8 or newer, and it goes on the server and into the
+game of every player, next to the main file. If you take it out again, these mounts rest in your stable with their name and armor, and come back when it does.
+
+Both are new, and few people have ridden them yet. Please tell us how they feel.
+
+### Fire Salamander
+
+- **Lives** in dens at the foot of tall rock walls: the Fire Salamander in the Nomad Highlands, the Ash Salamander in Cinder's Cradle. Look for a hot vent and
+  glowing prints on the rock.
+- **Eats** raw meat once it is yours.
+
+To win it, bring a filled water pouch, a watering can or a pump.
+
+1. Pour water on the flat stone by its head, back away and wait for the steam to clear.
+2. Wait until its spots turn amber, then crouch and come from the side. If it flares up, stand still.
+3. When it lowers its belly, climb on. It climbs to a ledge and turns around.
+4. Steer to the damp seam and stop there until its spots dim. Then steer down to the pool. If it gets too hot, it carries you back for another try.
+
+**Riding it:**
+
+- **Climb:** ride at anything steep, a cliff or a building, and it goes up. The keys are the same as on the ground: forward goes where its head points, left and
+  right turn it, back slows it down and then backs up. Ride over an edge and it goes down headfirst. Let go of the keys and it stays where it is.
+- **Stamina:** climbing at an easy pace costs none. Hurrying does, and holding still on the wall gives it back.
+- **Jump** on the wall springs off.
+- **Look around** with the mouse at any time. The view stays level, and it comes closer when rock is in the way.
+- **Heat:** it stores heat while it moves, and faster beside a hot vent. Its moves spend it.
+
+| `G` | `T` | `Y` | `K` |
+|---|---|---|---|
+| Ember Trail: burning footprints, on and off | Heat Shield: a short time safe from fire, but not from lava | Updraft: a column of warm air, only beside a hot vent. Friends on gliders rise in it, and so does a Gryphon | Bite; hold back for a blow with the tail |
+
+### Gryphon
+
+- **Lives** in nests on high ledges in the Albaneve Summits. Look for feathers rising over a cliff. Now and then it is a Storm Gryphon.
+- **Eats** raw meat, and you win it with meat, too.
+
+To win it:
+
+1. Leave raw meat on the outer ledge, put your weapon away and back off inland until its wings fold.
+2. When it has eaten it lowers a shoulder. Climb on from its left.
+3. Bank with it over the valley, and steer into the rising feathers to climb.
+4. Glide to the nest and brake to catch the ledge. If you miss, it circles back for another try.
+
+**Riding it:**
+
+- **Fly** as with a pegasus (see [Flying a pegasus](#flying-a-pegasus)). Air rises along ridges, above hot vents and above its nests: circle in it to climb
+  without spending stamina.
+- **Perch:** brake near a ledge to catch it and rest. Jump springs off, forward climbs up onto the ledge.
+
+| `G` | `T` | `G` in the air |
+|---|---|---|
+| Talons | Beak | Diving Strike: hold to dive at an enemy, let go to pull up and rake it |
+
 ## Stables and care
 
 You can build a home for your mounts in any Flame Altar base, and look after them between rides. The numbers below are the defaults. You can adjust them in the **Care** settings.
@@ -144,7 +244,7 @@ The recipes appear once you have your first mount or dragon, like the War Horn's
 | Piece | What it does | Recipe |
 |---|---|---|
 | **Straw Bed** | A place for one mount up to the size of a horse, pegasus, fox or snow leopard. Place under any roof for full shelter. | 15 Plant Fiber, 8 Twigs, 4 Wood Logs |
-| **Wide Straw Bed** | A wider bed for a crocodile, scorpion or turtle (or any smaller mount). Place under any roof for full shelter. | 25 Plant Fiber, 12 Twigs, 8 Wood Logs |
+| **Wide Straw Bed** | A wider bed for a crocodile, scorpion, turtle, Fire Salamander or Gryphon (or any smaller mount). Place under any roof for full shelter. | 25 Plant Fiber, 12 Twigs, 8 Wood Logs |
 | **Stall** | A covered stall with straw, rails and its own roof. Fits a horse, pegasus, fox or snow leopard and counts as sheltered on its own. | 20 Wood Logs, 20 Plant Fiber, 15 Twigs, 10 Nails |
 | **Dragon Roost** | A wide ring of stone, bones and charcoal for your tamed dragon. Needs no roof. | 60 Stone, 16 Giant Bones, 20 Charcoal |
 | **Feed Trough** | A 16-slot chest for mount feed. Every mount with a place within reach (16 meters by default) eats from it what it likes. | 8 Wood Logs, 4 Nails, 6 Plant Fiber |
@@ -158,7 +258,7 @@ While players are nearby, your stabled mounts really stand at their place: they 
 
 | Need | What it feeds | Lasts while out | How it comes back |
 |---|---|---|---|
-| **Food** | Health and strength | 3 hours | A Feed Trough at home, or hand feeding anywhere (`Sneak + Interact` beside your mount, out or at home, or `/horse feed`). Sweet food fills more; dragons eat raw meat. |
+| **Food** | Health and strength | 3 hours | A Feed Trough at home, or hand feeding anywhere (`Sneak + Interact` beside your mount, out or at home, or `/horse feed`). Horses and pegasi eat what you tamed them with, and sweet food fills them more. A turtle eats water plants, a fox Raw Game. Snow leopards, crocodiles, scorpions, Fire Salamanders, Gryphons and dragons eat any raw meat. |
 | **Water** | Stamina and recovery | 2 hours | A Water Trough at home, wading or swimming in water, or waiting beside water. |
 | **Rest** | Speed, jump and flight speed | 2.5 hours (galloping counts double) | At home: full in 10 minutes under a roof (up to 70% under open sky). Ordered to **Stay** anywhere: rests after 1 minute up to 50%, lies down after 5 minutes, and sleeps at night. |
 
@@ -222,7 +322,7 @@ you hit. By itself it breaks no ground, no walls and no trees, and it holds its 
 
 ## Armor
 
-The Blacksmith makes all of it. Put it on in the stable: click the picture beside your mount's name. Armor never wears out, and it goes back into your bag when
+The Blacksmith makes all of it. To put it on, get off, open your stable with the War Horn or `F10` and click the picture beside your mount's name. Armor never wears out, and it goes back into your bag when
 you take it off.
 
 There are seven kinds, each better than the one before: Patched Hide, Copper, Bronze, Steel, Frostfang, Sunfeather and Emberflight. Four legendary ones
@@ -235,7 +335,7 @@ protect better than all of these, and each also helps whoever is in the saddle:
 | Hushblade | Enemies notice you later, until you strike. |
 | Shroudgrown | You can stay in the Shroud for 2 minutes longer. |
 
-Horse and pegasus can wear all eleven. Fox, snow leopard, crocodile, scorpion and turtle wear Patched Hide, Steel and Spellbound, made to fit each.
+Horse and pegasus can wear all eleven. Fox, snow leopard, crocodile, scorpion, turtle, Fire Salamander and Gryphon wear Patched Hide, Steel and Spellbound, made to fit each.
 
 **The Stolen Night** is for your dragon, and the Blacksmith makes it once you have one. It puts a whole night sky on its wings. At night its stamina comes back
 a quarter faster.
@@ -359,16 +459,16 @@ No two of them fly alike. Point at a bar in the stable to read what it does in t
 
 What kind of mount, in any order:
 
-- its coat: `bay`, `black`, `gray` (or `grey`), `chestnut`, `cream`, `pegasus`, `fox-red`, `fox-arctic`, `leopard-snow`, `croc-swamp`, `scorpion-desert` or `turtle-moss`
-  (`bay` if you don't say);
+- its coat: `bay`, `black`, `gray` (or `grey`), `chestnut`, `cream`, `pegasus`, `fox-red`, `fox-arctic`, `leopard-snow`, `croc-swamp`, `scorpion-desert` or `turtle-moss`,
+  and with Heights `salamander-ember`, `salamander-ash`, `gryphon-gold` or `gryphon-storm` (`bay` if you don't say);
 - how good it is: `common`, `uncommon`, `rare`, `epic`, `legendary` or `random`, or numbers from 0 to 100, where 50 is average: one for everything, or
-  six for speed, stamina, jump, turning, health and strength. A pegasus takes a seventh, for flight. If you don't say, it is an average one.
+  six for speed, stamina, jump, turning, health and strength. A pegasus or Gryphon takes a seventh, for flight. If you don't say, it is an average one.
 
 `/horse give Ada black legendary` · `/horse give Ada fox-red 90 50 50 50 60 50`
 
 ## Settings
 
-Change them in Kiln's Settings page. The server's rules are the same for everyone in the world, and a change works at once.
+Change them in Kiln's Settings page. The server's rules are the same for everyone in the world, and a change works at once. The group **Mountain** is only there with Heights.
 
 | Group | Setting | Default | What it does |
 |---|---|---|---|
@@ -389,6 +489,16 @@ Change them in Kiln's Settings page. The server's rules are the same for everyon
 | Riding | Crash harm | off | On: a pegasus that flies hard into the ground gets hurt, its rider doesn't. Off: it only needs a moment to get up. |
 | Riding | Auto pathing | on | On: your mount hops low ledges, nudges past small obstacles at its shoulder, and slows down before walls and cliffs, while you ride and while it follows you. Off: it goes straight where steered. |
 | Riding | Slowed by snow and mud | 100 (0 to 200) | How much deep snow and mud slow a ridden mount, in percent. 100: normal, and each animal takes it differently: a snow leopard runs through snow at full speed, a crocodile and a turtle through mud. 0: no slowdown. 200: twice the loss. |
+| Mountain | Wall climbing | on | A Fire Salamander climbs steep natural ground when you ride at it, and climbs down again over the edge. |
+| Mountain | Wall grip on buildings | on | It climbs walls that players built, too. |
+| Mountain | Stored heat | on | Moving, and resting near hot vents, builds up heat for its moves. |
+| Mountain | Ember trail | on | It can spend heat to leave burning footprints. |
+| Mountain | Heat shield | on | It can spend heat to protect itself and its rider from fire for a short time. Lava stays deadly. |
+| Mountain | Rising air enabled | on | A Gryphon soars in rising air along ridges and above hot vents. |
+| Mountain | Perching | on | A Gryphon that brakes near a ledge catches it and rests. |
+| Mountain | Diving strike | on | A Gryphon dives and rakes an enemy with its talons. |
+| Mountain | Wild dens | on | Wild Fire Salamanders live in dens, where you can tame them. |
+| Mountain | Wild nests | on | Wild Gryphons live at nests, where you can tame them. |
 | Fighting | Horse defends you | on | A mount or dragon nobody rides attacks what hurts you or what you hit. |
 | Fighting | Horse damage | 1 (0 to 5) | How hard it hits: 1 is normal, 2 is twice as hard, 0 is no damage. |
 | Dragons | Wild dragons | Rare (Off, Rare, Often) | How often a dragon comes to somebody near the Shroud. Rare: after 2 to 3 hours spent there. Often: after about one hour. |

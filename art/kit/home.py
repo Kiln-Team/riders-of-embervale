@@ -531,7 +531,7 @@ def write(key, rig, built, path, made_by, extra=None):
     from . import make, writer
     for n, c in built.items():
         c.name = n
-    model = str(make.ROOT / rig.animal["model"]["file"])
+    model = str(make.animal.root(key) / rig.animal["model"]["file"])
     writer.write(model, str(path), built, rig, made_by=made_by)
     writer.check(str(path), built, rig)
     Path(str(path)[:-10] + ".footfalls.json").write_text(json.dumps(writer.footfalls(built, rig, make.SAYS.replace("art/kit/make.py", made_by)), indent=1) + "\n", encoding="utf-8")

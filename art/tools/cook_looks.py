@@ -248,6 +248,7 @@ def kept(folder, n, known):
 
 def main(argv=None):
     ask = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ask.add_argument('--pack', type=Path)
     ask.add_argument('mod', nargs='?', default=Path(__file__).resolve().parents[2], type=Path)
     ask.add_argument('--kiln', required=True, type=Path, help="the tools folder of a Kiln checkout")
     ask.add_argument('--game', required=True, type=Path)
@@ -258,7 +259,7 @@ def main(argv=None):
     try:
         if given.parts is not None and given.parts < 1:
             raise Stop('--parts takes a number from 1 up')
-        cook = Cook(given.kiln.resolve(), given.mod.resolve() / 'assets' / 'cook.json', given.game, given.exe)
+        cook = Cook(given.kiln.resolve(), (given.pack or given.mod).resolve() / 'assets' / 'cook.json', given.game, given.exe)
         looks = cook.looks()
         parts, why = (given.parts, '--parts') if given.parts else fitting()
         parts = min(parts, len(looks))

@@ -52,7 +52,8 @@ internal sealed class RiderClips
 
     /// <summary>And those on a bare back, or off it (<see cref="WildPoses"/>).</summary>
     internal IReadOnlyList<string> Bare { get; }
-    /// <summary>Those of them that are seats in the air, for one that is won up there (rider.bare_air), each with the ways it leans in; empty for all others.</summary>
+    /// <summary>Those of them that are seats in the air, for one that is won up there (rider.bare_air), each with the ways it leans in; empty for all others. On a horse's back there is one for each under the saddle;
+    /// an animal with rider clips of its own has only those it names (<see cref="Bareback"/>).</summary>
     internal IReadOnlyDictionary<string, LeanWays> InTheAir { get; }
     /// <summary>Those of them they sit in for as long as it goes on so, as in a gait: under one that runs with them (<see cref="RunPoses"/>), or between two stabs (<see cref="StabRide"/>). The others are played once, on the server's clock, each in a state of its own.</summary>
     internal IReadOnlyList<string> BareGaits { get; }
@@ -68,6 +69,7 @@ internal sealed class RiderClips
     /// <summary>Seconds in which they go from one pose in the air into the next; 0 on an animal that doesn't fly.</summary>
     internal double AirBlendIn { get; }
     private readonly FrozenDictionary<string, double> _airFades;
+    private readonly FrozenDictionary<string, string> _bareback;
     /// <summary>The same into one of <see cref="InTheAir"/>: a seat for something that comes suddenly has a time of its own (rider.bare_air.fades_in).</summary>
     internal double AirFadeOf(string name) => _airFades.TryGetValue(name, out var fade) ? fade : AirBlendIn;
 
@@ -87,7 +89,17 @@ internal sealed class RiderClips
         _own = [.. own.Select(clip => Root + clip)];
         // On the spot, and the same blow out of a gait.
         _blows = mount.Find("parts") is { } parts && parts.Has("moves")
-            ? [.. parts.Each("moves").Where(move => move.Has("clip")).Select(move => Root + move.Text("clip")).SelectMany(clip => new[] { clip, clip + "_walk", clip + "_run" })] : [];
+            ? [.. parts.Each("moves").Where(move => move.Has("clip")).SelectMany(Blows)] : [];
+
+        static IEnumerable<string> Blows(MountPart move)
+        {
+            var clip = Root + move.Text("clip");
+            yield return clip;
+            yield return clip + "_walk";
+            yield return clip + "_run";
+            if (move.Find("behind") is { } back) yield return Root + back.Text("clip");
+        }
+
         var by = own.ToDictionary(StateOwn, clip => Root + clip);
         // What the animal does in more than one way and they sit through in the same one.
         if (rider.Find("through") is { } through)
@@ -149,11 +161,12 @@ internal sealed class RiderClips
             .ToFrozenDictionary(StringComparer.Ordinal);
         foreach (var (name, fade) in _airFades)
             if (!InTheAir.ContainsKey(name) || !(fade > 0)) throw rider.Wrong("bare_air", $"has {name[WildPoses.InTheAir.Length..]} in fades_in: it has to be one of its seats, in more than 0 seconds");
+        _bareback = (rider.Find("bare_air") is { } those && !Shared ? Instead(those) : []).ToFrozenDictionary(StringComparer.Ordinal);
         Bare = [.. rider.Has("bare") ? rider.Words("bare").Select(name => WildPoses.Prefix + name) : runs ? [] : WildPoses.On(bucks, times), .. InTheAir.Keys.Order(StringComparer.Ordinal)];
         var rounds = mount.Find("parts")?.Find("herds")?.Find("stabs") is { } stabs ? StabLife.GoesRound(stabs).Select(clip => WildPoses.Prefix + clip).ToArray() : [];
         BareGaits = Shared ? [] : runs ? [.. Bare.Where(name => !WildPoses.IsUp(name) && !WildPoses.IsOff(name))] : [.. Bare.Where(rounds.Contains)];
         Holds = Named("holds");
-        Once = Holds.Count == 0 ? [] : [.. Bare.Where(name => !WildPoses.IsUp(name) && !WildPoses.IsOff(name) && !Holds.Contains(name))];
+        Once = Holds.Count == 0 ? [] : [.. Bare.Where(name => !WildPoses.IsUp(name) && !WildPoses.IsOff(name) && !Holds.Contains(name) && !InTheAir.ContainsKey(name))];
         OnFoot = rider.Has("on_foot") ? rider.Words("on_foot") : [];
         AtOnce = rider.Has("at_once") ? rider.Words("at_once") : [];
         if (AtOnce.FirstOrDefault(name => !OnFoot.Contains(name)) is { } odd) throw rider.Wrong("at_once", $"has {odd}, which isn't among those on foot");
@@ -165,17 +178,44 @@ internal sealed class RiderClips
             .Where(pose => pose.Gait is not null).ToFrozenDictionary(pose => pose.Name, pose => pose.Gait!.Number("fade", 0.2), StringComparer.Ordinal);
         _strides = Ground.Where(pose => pose.Under is { } legs && clips.StrideOf(legs) is not null).ToFrozenDictionary(pose => pose.Name, pose => clips.StrideOf(pose.Under!.Value)!.Value, StringComparer.Ordinal);
 
-        // Every seat in the air has a twin on its bare back, and there may be more. The lists say what is mixed by the lean, by the names without their prefix.
+        // On a horse's back every seat in the air has a twin on its bare back, and there may be more. The lists say what is mixed by the lean, by the names without their prefix.
+        // Another back has only those of "also", each a twin too, and none that is mixed: they have a place each in the states they share (RiderRoom).
         Dictionary<string, LeanWays> Seats(MountPart part)
         {
             if (air is null) throw part.Wrong("also", "is for one that flies");
-            if (!Shared) throw part.Wrong("also", "is for clips on a horse's back: another back has a place for each in the states they share (RiderRoom)");
-            var of = air.RiderSeats.Select(RunPoses.Bare).Concat(part.Words("also").Select(name => WildPoses.InTheAir + name)).ToDictionary(name => name, _ => LeanWays.None, StringComparer.Ordinal);
+            var twins = air.RiderSeats.Concat(_own.Where(AirLooks.IsSeat)).Select(RunPoses.Bare);
+            var also = part.Words("also").Select(name => WildPoses.InTheAir + name);
+            if (!Shared)
+            {
+                if (part.Has("to_the_side") || part.Has("ahead_or_back")) throw part.Wrong("to_the_side", "and ahead_or_back are for clips on a horse's back");
+                if (also.Except(twins).FirstOrDefault() is { } odd) throw part.Wrong("also", $"has {odd[WildPoses.InTheAir.Length..]}, and there is no such seat under its saddle");
+                return also.ToDictionary(name => name, _ => LeanWays.None, StringComparer.Ordinal);
+            }
+            var of = twins.Concat(also).ToDictionary(name => name, _ => LeanWays.None, StringComparer.Ordinal);
             foreach (var (list, ways) in new[] { ("to_the_side", LeanWays.ToTheSide), ("ahead_or_back", LeanWays.AheadOrBack) })
                 foreach (var name in part.Words(list).Select(name => WildPoses.InTheAir + name))
                     of[name] = of.TryGetValue(name, out var before) ? before | ways : throw part.Wrong(list, $"has {name[WildPoses.InTheAir.Length..]}, and there is no such seat");
             return of;
         }
+
+        // Each seat under its saddle, and the one on its bare back in place of it. The back goes the same way in a lean and straight on, so one seat is enough for a look and its leans; "through" says which looks sit in that of another.
+        Dictionary<string, string> Instead(MountPart part)
+        {
+            Dictionary<string, string> of = new(StringComparer.Ordinal);
+            var others = part.Find("through");
+            foreach (var seat in air!.RiderSeats.Concat(_own.Where(AirLooks.IsSeat)))
+            {
+                var twin = RunPoses.Bare(seat);
+                if (!InTheAir.ContainsKey(twin) && LeanOf(twin) is { } lean) twin = twin[..^lean.Length];
+                if (InTheAir.ContainsKey(twin)) of[seat] = twin;
+                else if (others?.Text(twin[WildPoses.InTheAir.Length..], null) is { } like)
+                    of[seat] = InTheAir.ContainsKey(WildPoses.InTheAir + like) ? WildPoses.InTheAir + like : throw others.Wrong(twin[WildPoses.InTheAir.Length..], $"is {like}, which isn't among its seats");
+            }
+            if (others?.Names.FirstOrDefault(name => InTheAir.ContainsKey(WildPoses.InTheAir + name) || !of.ContainsKey(AirLooks.Seats + name)) is { } idle) throw others.Wrong(idle, "has a seat of its own, or there is none under its saddle");
+            return of;
+        }
+
+        static string? LeanOf(string seat) => new[] { RiderPose.ToTheLeft, RiderPose.ToTheRight, AirLooks.Up, AirLooks.Down }.FirstOrDefault(lean => seat.EndsWith(lean, StringComparison.Ordinal));
 
         // Some of its bare ones, by their names without the prefix.
         string[] Named(string key)
@@ -206,6 +246,10 @@ internal sealed class RiderClips
     internal IEnumerable<string> Aimed => _quiet.Keys.Select(Full);
 
     internal bool IsQuiet(string name) => name.StartsWith(AimSeat.Seats, StringComparison.Ordinal);
+
+    /// <summary>How they sit without a saddle where they would sit so under one, in the air. For what an animal with rider clips of its own has none for, it is the name of a twin that nobody has: then they sit as under
+    /// the saddle (<see cref="RiderPose"/>), for no other seat goes up and down with that back.</summary>
+    internal string Bareback(string seat) => _bareback.GetValueOrDefault(seat) ?? RunPoses.Bare(seat);
 
     private static string? GaitUnder(Legs? legs) => legs switch
     {

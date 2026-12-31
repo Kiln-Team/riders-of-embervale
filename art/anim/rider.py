@@ -416,6 +416,9 @@ def turned_over(n, u, over=KNEE_TURNS):
 FREE_HAND = np.array([.30, -.14, .27])                       # where a hand swings that has let go: from its shoulder, out, up, ahead, in the chest's own turn
 
 
+LAP = .50                                                    # how far down the thigh a resting hand lies; an animal whose rider's legs hang steeper sets less
+
+
 def free_hand(short, over=.02):
     """-> 0 .. 1 in every picture: how much a hand has let go that would be further than `over` metres off its place. It lets go a little before and takes hold a little after."""
     b = np.convolve(np.pad(np.array(short) > over, 6, mode="edge"), np.ones(13), "valid") > 0
@@ -552,7 +555,7 @@ def play(body, sc, report=None, bends=None, thighs=None):
             H, K = p.P[hip], p.P[kn]
             u = unit(K - H)
             up = unit(np.array([s * .30, 1, 0]) - u * np.dot([s * .30, 1, 0], u))
-            rest = H + (K - H) * .50 + up * .118 - u * .05
+            rest = H + (K - H) * LAP + up * .118 - u * .05
             T = sc.hand[s][k] * w + rest * (1 - w)
             ex = (Dg @ np.array([-s * .30, -.10, .95])) * w + unit(u + np.array([-s * .55, -.22, .12])) * (1 - w)
             ez = (Dg @ np.array([s * .80, .56, .16])) * w + unit(up + np.array([s * .22, 0, 0])) * (1 - w)
@@ -1064,6 +1067,8 @@ def others(clips):
         m = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(m)
         out |= m.clips(sys.modules[__name__], clips)
+        if hasattr(m, "over"):                              # over(this module, all clips): what this animal changes in every one of them, the hands where there are no reins for one
+            out = m.over(sys.modules[__name__], out)
     return out
 
 

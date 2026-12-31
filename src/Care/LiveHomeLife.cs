@@ -111,7 +111,7 @@ internal sealed class LiveHomeLife(LiveWorld world, LiveSaddle saddle, LivePlace
 
         if (!Capabilities.Is("kiln.creatures") || !Creatures.Available || !Spawn.Available) return EntityId.None;
         var coat = Liveries.Known(place.Record.MountCoat);
-        if (Blocks.Find(HorseKinds.CreatureOf(coat), HorseKinds.ModId) is not CreatureHandle handle) return EntityId.None;
+        if (Blocks.Find(HorseKinds.CreatureOf(coat), Mounts.Of(coat).ModId) is not CreatureHandle handle) return EntityId.None;
         try
         {
             var spawnAt = at with { Y = at.Y + 0.05 };

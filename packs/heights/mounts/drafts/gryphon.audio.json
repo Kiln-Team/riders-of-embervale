@@ -1,0 +1,1175 @@
+{
+  "comment": "The cues of the gryphon: steps for the pack's cook.json. Written by art/sound/heights.py; `src` is as seen from assets/.",
+  "guidNamespace": "29f27f96-2232-5f9a-99bf-db56aad135ef",
+  "steps": [
+    {
+      "tool": "soundcook",
+      "op": "sound",
+      "name": "gryphon.cry-1",
+      "src": "../audio/mounts/gryphon/cry-1.wav",
+      "channels": "mono"
+    },
+    {
+      "tool": "soundcook",
+      "op": "sound",
+      "name": "gryphon.cry-2",
+      "src": "../audio/mounts/gryphon/cry-2.wav",
+      "channels": "mono"
+    },
+    {
+      "tool": "soundcook",
+      "op": "sound",
+      "name": "gryphon.dies-1",
+      "src": "../audio/mounts/gryphon/dies-1.wav",
+      "channels": "mono"
+    },
+    {
+      "tool": "soundcook",
+      "op": "sound",
+      "name": "gryphon.flees-1",
+      "src": "../audio/mounts/gryphon/flees-1.wav",
+      "channels": "mono"
+    },
+    {
+      "tool": "soundcook",
+      "op": "sound",
+      "name": "gryphon.greets-1",
+      "src": "../audio/mounts/gryphon/greets-1.wav",
+      "channels": "mono"
+    },
+    {
+      "tool": "soundcook",
+      "op": "sound",
+      "name": "gryphon.greets-2",
+      "src": "../audio/mounts/gryphon/greets-2.wav",
+      "channels": "mono"
+    },
+    {
+      "tool": "soundcook",
+      "op": "sound",
+      "name": "gryphon.hurt-1",
+      "src": "../audio/mounts/gryphon/hurt-1.wav",
+      "channels": "mono"
+    },
+    {
+      "tool": "soundcook",
+      "op": "sound",
+      "name": "gryphon.hurt-2",
+      "src": "../audio/mounts/gryphon/hurt-2.wav",
+      "channels": "mono"
+    },
+    {
+      "tool": "soundcook",
+      "op": "sound",
+      "name": "gryphon.scolds-1",
+      "src": "../audio/mounts/gryphon/scolds-1.wav",
+      "channels": "mono"
+    },
+    {
+      "tool": "soundcook",
+      "op": "sound",
+      "name": "gryphon.trusts-1",
+      "src": "../audio/mounts/gryphon/trusts-1.wav",
+      "channels": "mono"
+    },
+    {
+      "tool": "soundcook",
+      "op": "sound",
+      "name": "gryphon.warns-1",
+      "src": "../audio/mounts/gryphon/warns-1.wav",
+      "channels": "mono"
+    },
+    {
+      "tool": "soundcook",
+      "op": "sound",
+      "name": "gryphon.warns-2",
+      "src": "../audio/mounts/gryphon/warns-2.wav",
+      "channels": "mono"
+    },
+    {
+      "tool": "soundcook",
+      "op": "cue",
+      "name": "gryphon-cry",
+      "sounds": [
+        "gryphon.cry-1",
+        "gryphon.cry-2"
+      ],
+      "scene": "Sfx",
+      "positional": {
+        "min": 10,
+        "max": 100
+      },
+      "volume": 0.46,
+      "volumeRandomness": 0.046,
+      "pitch": 1,
+      "pitchRandomness": 0.03,
+      "maxCount": 2,
+      "stealingMode": "Furthest"
+    },
+    {
+      "tool": "soundcook",
+      "op": "cue",
+      "name": "gryphon-flees",
+      "sounds": [
+        "gryphon.flees-1"
+      ],
+      "scene": "Sfx",
+      "positional": {
+        "min": 10,
+        "max": 100
+      },
+      "volume": 0.2,
+      "volumeRandomness": 0.02,
+      "pitch": 0.82,
+      "pitchRandomness": 0.03,
+      "maxCount": 2,
+      "stealingMode": "Furthest"
+    },
+    {
+      "tool": "soundcook",
+      "op": "cue",
+      "name": "gryphon-scolds",
+      "sounds": [
+        "gryphon.scolds-1"
+      ],
+      "scene": "Sfx",
+      "positional": {
+        "min": 6,
+        "max": 70
+      },
+      "volume": 0.14,
+      "volumeRandomness": 0.014,
+      "pitch": 0.92,
+      "pitchRandomness": 0.04,
+      "maxCount": 1,
+      "stealingMode": "Furthest"
+    },
+    {
+      "tool": "soundcook",
+      "op": "cue",
+      "name": "gryphon-greets",
+      "sounds": [
+        "gryphon.greets-1",
+        "gryphon.greets-2"
+      ],
+      "scene": "Sfx",
+      "positional": {
+        "min": 3,
+        "max": 30
+      },
+      "volume": 0.32,
+      "volumeRandomness": 0.032,
+      "pitch": 1,
+      "pitchRandomness": 0.04,
+      "maxCount": 2,
+      "stealingMode": "Furthest"
+    },
+    {
+      "tool": "soundcook",
+      "op": "cue",
+      "name": "gryphon-trusts",
+      "sounds": [
+        "gryphon.trusts-1"
+      ],
+      "scene": "Sfx",
+      "positional": {
+        "min": 3,
+        "max": 30
+      },
+      "volume": 0.34,
+      "volumeRandomness": 0.034,
+      "pitch": 1,
+      "pitchRandomness": 0.03,
+      "maxCount": 2,
+      "stealingMode": "Furthest"
+    },
+    {
+      "tool": "soundcook",
+      "op": "cue",
+      "name": "gryphon-warns",
+      "sounds": [
+        "gryphon.warns-1",
+        "gryphon.warns-2"
+      ],
+      "scene": "Sfx",
+      "positional": {
+        "min": 4,
+        "max": 45
+      },
+      "volume": 0.19,
+      "volumeRandomness": 0.019,
+      "pitch": 0.95,
+      "pitchRandomness": 0.04,
+      "maxCount": 2,
+      "stealingMode": "Furthest"
+    },
+    {
+      "tool": "soundcook",
+      "op": "cue",
+      "name": "gryphon-growl",
+      "sounds": [
+        "gryphon.warns-1",
+        "gryphon.warns-2"
+      ],
+      "scene": "Sfx",
+      "positional": {
+        "min": 3,
+        "max": 35
+      },
+      "volume": 0.12,
+      "volumeRandomness": 0.012,
+      "pitch": 0.9,
+      "pitchRandomness": 0.04,
+      "maxCount": 1,
+      "stealingMode": "Furthest"
+    },
+    {
+      "tool": "soundcook",
+      "op": "cue",
+      "name": "gryphon-click",
+      "comment": "the game's own: wildlife_crab_claw_attack_01, wildlife_crab_claw_attack_02, wildlife_crab_claw_attack_03",
+      "sounds": [
+        "7723f832-d2a4-4bbc-b0cc-cf1de3fbc371",
+        "ec770739-c980-4a48-bb61-87d700892d71",
+        "67ea72ec-b970-4989-8886-6485dded351b"
+      ],
+      "scene": "Sfx",
+      "positional": {
+        "min": 2,
+        "max": 22
+      },
+      "volume": 0.14,
+      "volumeRandomness": 0.014,
+      "pitch": 0.75,
+      "pitchRandomness": 0.08,
+      "maxCount": 2,
+      "stealingMode": "Furthest",
+      "avoidRepeatingLastX": 1
+    },
+    {
+      "tool": "soundcook",
+      "op": "cue",
+      "name": "gryphon-click-soft",
+      "comment": "the game's own: wildlife_crab_claw_attack_01, wildlife_crab_claw_attack_02, wildlife_crab_claw_attack_03",
+      "sounds": [
+        "7723f832-d2a4-4bbc-b0cc-cf1de3fbc371",
+        "ec770739-c980-4a48-bb61-87d700892d71",
+        "67ea72ec-b970-4989-8886-6485dded351b"
+      ],
+      "scene": "Sfx",
+      "positional": {
+        "min": 2,
+        "max": 22
+      },
+      "volume": 0.069,
+      "volumeRandomness": 0.007,
+      "pitch": 0.75,
+      "pitchRandomness": 0.08,
+      "maxCount": 2,
+      "stealingMode": "Furthest",
+      "avoidRepeatingLastX": 1
+    },
+    {
+      "tool": "soundcook",
+      "op": "cue",
+      "name": "gryphon-hurt",
+      "sounds": [
+        "gryphon.hurt-1",
+        "gryphon.hurt-2"
+      ],
+      "scene": "Sfx",
+      "positional": {
+        "min": 4,
+        "max": 45
+      },
+      "volume": 0.27,
+      "volumeRandomness": 0.027,
+      "pitch": 0.92,
+      "pitchRandomness": 0.05,
+      "maxCount": 2,
+      "stealingMode": "Furthest"
+    },
+    {
+      "tool": "soundcook",
+      "op": "cue",
+      "name": "gryphon-dies",
+      "sounds": [
+        "gryphon.dies-1"
+      ],
+      "scene": "Sfx",
+      "positional": {
+        "min": 4,
+        "max": 45
+      },
+      "volume": 0.22,
+      "volumeRandomness": 0.022,
+      "pitch": 1,
+      "pitchRandomness": 0.03,
+      "maxCount": 2,
+      "stealingMode": "Furthest"
+    },
+    {
+      "tool": "soundcook",
+      "op": "cue",
+      "name": "gryphon-breath",
+      "comment": "the game's own: enemy_vukamama_breath_01, enemy_vukamama_breath_02, enemy_vukamama_breath_03, enemy_vukamama_breath_06",
+      "sounds": [
+        "65e63488-f9db-4203-b360-ad87248d1230",
+        "d8279b7f-afdd-4ca1-9382-e3be2472a4b0",
+        "e5df3843-305a-48dd-a248-1428e4e11ff0",
+        "549894d8-93fb-4d7d-9c05-8385e456312f"
+      ],
+      "scene": "Sfx",
+      "positional": {
+        "min": 1,
+        "max": 12
+      },
+      "volume": 0.11,
+      "volumeRandomness": 0.011,
+      "pitch": 0.92,
+      "pitchRandomness": 0.05,
+      "maxCount": 2,
+      "stealingMode": "Furthest",
+      "avoidRepeatingLastX": 1
+    },
+    {
+      "tool": "soundcook",
+      "op": "cue",
+      "name": "gryphon-blow",
+      "comment": "the game's own: enemy_vukamama_breath_04, enemy_vukamama_breath_05, enemy_vukamama_breath_07, enemy_vukamama_breath_08",
+      "sounds": [
+        "f3d6025c-7348-4c10-93ba-d834c61a2bed",
+        "7a3faa03-0c46-4271-afdc-f5708f631bb1",
+        "1759a68e-f561-43fe-8d2f-700b5478229a",
+        "07dd58a3-b1df-4ebf-a612-c365d537ae0a"
+      ],
+      "scene": "Sfx",
+      "positional": {
+        "min": 2,
+        "max": 22
+      },
+      "volume": 0.16,
+      "volumeRandomness": 0.016,
+      "pitch": 0.95,
+      "pitchRandomness": 0.05,
+      "maxCount": 2,
+      "stealingMode": "Furthest",
+      "avoidRepeatingLastX": 1
+    },
+    {
+      "tool": "soundcook",
+      "op": "cue",
+      "name": "gryphon-hiss",
+      "comment": "the game's own: enemy_vukamama_breath_04, enemy_vukamama_breath_05, enemy_vukamama_breath_07, enemy_vukamama_breath_08",
+      "sounds": [
+        "f3d6025c-7348-4c10-93ba-d834c61a2bed",
+        "7a3faa03-0c46-4271-afdc-f5708f631bb1",
+        "1759a68e-f561-43fe-8d2f-700b5478229a",
+        "07dd58a3-b1df-4ebf-a612-c365d537ae0a"
+      ],
+      "scene": "Sfx",
+      "positional": {
+        "min": 2,
+        "max": 25
+      },
+      "volume": 0.18,
+      "volumeRandomness": 0.018,
+      "pitch": 1.2,
+      "pitchRandomness": 0.06,
+      "maxCount": 2,
+      "stealingMode": "Furthest",
+      "avoidRepeatingLastX": 1
+    },
+    {
+      "tool": "soundcook",
+      "op": "cue",
+      "name": "gryphon-talon",
+      "comment": "the game's own: enemy_rat_footstep_01, enemy_rat_footstep_02, enemy_rat_footstep_03, enemy_rat_footstep_04, enemy_rat_footstep_05, enemy_rat_footstep_06, enemy_rat_footstep_07, enemy_rat_footstep_08",
+      "sounds": [
+        "f1644223-c83c-4b7a-969b-62ad38e210ed",
+        "aae2721f-101e-4eea-9a3e-da8004608f0c",
+        "fe014a60-2a3a-4fac-98b8-a299677c1943",
+        "5c89adcb-5d12-4cb0-9501-6d5b69c08b04",
+        "f2414258-7c3e-4d24-a724-0bb86f991fb5",
+        "036a42f3-83f8-4935-b37e-93a60ff5491b",
+        "1cbbe09f-1a25-4d0d-b399-171e8c33b196",
+        "60a29784-928b-4551-9836-37e41b954412"
+      ],
+      "scene": "Sfx",
+      "positional": {
+        "min": 2,
+        "max": 24
+      },
+      "volume": 0.05,
+      "volumeRandomness": 0.005,
+      "pitch": 0.72,
+      "pitchRandomness": 0.08,
+      "maxCount": 6,
+      "stealingMode": "Furthest",
+      "avoidRepeatingLastX": 3
+    },
+    {
+      "tool": "soundcook",
+      "op": "cue",
+      "name": "gryphon-scrape",
+      "comment": "the game's own: wildlife_crab_footstep_01, wildlife_crab_footstep_02, wildlife_crab_footstep_03, wildlife_crab_footstep_04, wildlife_crab_footstep_05, wildlife_crab_footstep_06, wildlife_crab_footstep_07, wildlife_crab_footstep_08",
+      "sounds": [
+        "d533d129-0e09-459a-8d94-33f42986af99",
+        "b9ca283f-303c-4dc3-a1d1-4233e5cc73ae",
+        "b0131e63-3aa6-4597-ad04-c50bc8776ad1",
+        "5c0f1f9a-e174-4eab-b8c7-9c78facc910b",
+        "49920f21-0536-4189-aabd-3ce362b801e1",
+        "a931dba0-3f7a-49ba-a7ca-6c4bd3bf78f2",
+        "7d78c0a2-db64-4633-b62a-2ce0ee52a9e5",
+        "301a1142-d640-47f8-8854-f14b679b38b6"
+      ],
+      "scene": "Sfx",
+      "positional": {
+        "min": 1,
+        "max": 14
+      },
+      "volume": 0.12,
+      "volumeRandomness": 0.012,
+      "pitch": 0.7,
+      "pitchRandomness": 0.08,
+      "maxCount": 4,
+      "stealingMode": "Furthest",
+      "avoidRepeatingLastX": 3
+    },
+    {
+      "tool": "soundcook",
+      "op": "cue",
+      "name": "gryphon-paw",
+      "comment": "the game's own: enemy_steppescat_footsteps_01, enemy_steppescat_footsteps_02, enemy_steppescat_footsteps_03, enemy_steppescat_footsteps_04, enemy_steppescat_footsteps_05, enemy_steppescat_footsteps_06, enemy_steppescat_footsteps_07",
+      "sounds": [
+        "7dc9f28b-149e-4910-b785-7e080f05bccb",
+        "68eb21f8-2d86-442a-a95f-1b7a5ce2343c",
+        "56236162-4148-4763-bee8-f8a6ba16bdb2",
+        "668be978-0698-451d-aa17-102066c30c40",
+        "afacd6be-c444-4df2-95d5-08a217cc805f",
+        "fedeeb1c-99b8-4c98-a107-e2d95dd50447",
+        "48374e62-1fb9-42b3-b82f-e69a30ca808d"
+      ],
+      "scene": "Sfx",
+      "positional": {
+        "min": 2,
+        "max": 24
+      },
+      "volume": 0.068,
+      "volumeRandomness": 0.007,
+      "pitch": 0.88,
+      "pitchRandomness": 0.08,
+      "maxCount": 6,
+      "stealingMode": "Furthest",
+      "avoidRepeatingLastX": 3
+    },
+    {
+      "tool": "soundcook",
+      "op": "cue",
+      "name": "gryphon-talon-run",
+      "comment": "the game's own: enemy_rat_footstep_01, enemy_rat_footstep_02, enemy_rat_footstep_03, enemy_rat_footstep_04, enemy_rat_footstep_05, enemy_rat_footstep_06, enemy_rat_footstep_07, enemy_rat_footstep_08",
+      "sounds": [
+        "f1644223-c83c-4b7a-969b-62ad38e210ed",
+        "aae2721f-101e-4eea-9a3e-da8004608f0c",
+        "fe014a60-2a3a-4fac-98b8-a299677c1943",
+        "5c89adcb-5d12-4cb0-9501-6d5b69c08b04",
+        "f2414258-7c3e-4d24-a724-0bb86f991fb5",
+        "036a42f3-83f8-4935-b37e-93a60ff5491b",
+        "1cbbe09f-1a25-4d0d-b399-171e8c33b196",
+        "60a29784-928b-4551-9836-37e41b954412"
+      ],
+      "scene": "Sfx",
+      "positional": {
+        "min": 3,
+        "max": 40
+      },
+      "volume": 0.087,
+      "volumeRandomness": 0.009,
+      "pitch": 0.68,
+      "pitchRandomness": 0.08,
+      "maxCount": 6,
+      "stealingMode": "Furthest",
+      "avoidRepeatingLastX": 3
+    },
+    {
+      "tool": "soundcook",
+      "op": "cue",
+      "name": "gryphon-paw-run",
+      "comment": "the game's own: enemy_steppescat_footsteps_01, enemy_steppescat_footsteps_02, enemy_steppescat_footsteps_03, enemy_steppescat_footsteps_04, enemy_steppescat_footsteps_05, enemy_steppescat_footsteps_06, enemy_steppescat_footsteps_07",
+      "sounds": [
+        "7dc9f28b-149e-4910-b785-7e080f05bccb",
+        "68eb21f8-2d86-442a-a95f-1b7a5ce2343c",
+        "56236162-4148-4763-bee8-f8a6ba16bdb2",
+        "668be978-0698-451d-aa17-102066c30c40",
+        "afacd6be-c444-4df2-95d5-08a217cc805f",
+        "fedeeb1c-99b8-4c98-a107-e2d95dd50447",
+        "48374e62-1fb9-42b3-b82f-e69a30ca808d"
+      ],
+      "scene": "Sfx",
+      "positional": {
+        "min": 3,
+        "max": 48
+      },
+      "volume": 0.17,
+      "volumeRandomness": 0.017,
+      "pitch": 0.82,
+      "pitchRandomness": 0.08,
+      "maxCount": 6,
+      "stealingMode": "Furthest",
+      "avoidRepeatingLastX": 3
+    },
+    {
+      "tool": "soundcook",
+      "op": "cue",
+      "name": "gryphon-leap",
+      "comment": "the game's own: Enemy_vukah_elite_whoosh_01, Enemy_vukah_elite_whoosh_02, Enemy_vukah_elite_whoosh_03, Enemy_vukah_elite_whoosh_04",
+      "sounds": [
+        "4680ac97-60ce-4471-a2b0-55b886c6f5a2",
+        "b76dbe41-c047-4199-ad1f-c0afafbadb58",
+        "0e5d9d40-2a26-4928-91b8-78dff7acb8e9",
+        "d083f20f-ff67-46c5-a1f1-c1b85eed5e80"
+      ],
+      "scene": "Sfx",
+      "positional": {
+        "min": 3,
+        "max": 42
+      },
+      "volume": 0.17,
+      "volumeRandomness": 0.017,
+      "pitch": 0.78,
+      "pitchRandomness": 0.06,
+      "maxCount": 3,
+      "stealingMode": "Furthest",
+      "avoidRepeatingLastX": 1
+    },
+    {
+      "tool": "soundcook",
+      "op": "cue",
+      "name": "gryphon-land",
+      "comment": "the game's own: player_pet_yak_bodyfall_01, player_pet_yak_bodyfall_02, player_pet_yak_bodyfall_03",
+      "sounds": [
+        "ea9e0df5-e486-4b44-9367-4555611f603a",
+        "124eaac7-fe9f-4406-876c-319b6303be9c",
+        "faf09a49-ed96-4b85-949a-87d93d54e564"
+      ],
+      "scene": "Sfx",
+      "positional": {
+        "min": 3,
+        "max": 50
+      },
+      "volume": 0.23,
+      "volumeRandomness": 0.023,
+      "pitch": 0.85,
+      "pitchRandomness": 0.05,
+      "maxCount": 3,
+      "stealingMode": "Furthest",
+      "avoidRepeatingLastX": 1
+    },
+    {
+      "tool": "soundcook",
+      "op": "cue",
+      "name": "gryphon-settles",
+      "comment": "the game's own: player_pet_yak_bodyfall_01, player_pet_yak_bodyfall_02, player_pet_yak_bodyfall_03",
+      "sounds": [
+        "ea9e0df5-e486-4b44-9367-4555611f603a",
+        "124eaac7-fe9f-4406-876c-319b6303be9c",
+        "faf09a49-ed96-4b85-949a-87d93d54e564"
+      ],
+      "scene": "Sfx",
+      "positional": {
+        "min": 1,
+        "max": 14
+      },
+      "volume": 0.052,
+      "volumeRandomness": 0.005,
+      "pitch": 0.9,
+      "pitchRandomness": 0.05,
+      "maxCount": 2,
+      "stealingMode": "Furthest",
+      "avoidRepeatingLastX": 1
+    },
+    {
+      "tool": "soundcook",
+      "op": "cue",
+      "name": "gryphon-falls",
+      "comment": "the game's own: enemy_sabertooth_bodyfall_01, enemy_sabertooth_bodyfall_02, enemy_sabertooth_bodyfall_03, enemy_sabertooth_bodyfall_04",
+      "sounds": [
+        "0393fa3e-5a53-494b-90e3-f4b2e825ec99",
+        "3c70cec9-2614-4ff1-bf2a-07f35258cbcf",
+        "aa692414-e940-4d75-9302-b9c9b5bd05ec",
+        "4218d119-0da9-4864-b6a8-651a2c90eca1"
+      ],
+      "scene": "Sfx",
+      "positional": {
+        "min": 3,
+        "max": 52
+      },
+      "volume": 0.25,
+      "volumeRandomness": 0.025,
+      "pitch": 0.9,
+      "pitchRandomness": 0.05,
+      "maxCount": 3,
+      "stealingMode": "Furthest",
+      "avoidRepeatingLastX": 1
+    },
+    {
+      "tool": "soundcook",
+      "op": "cue",
+      "name": "gryphon-wing-beat",
+      "comment": "the game's own: enemy_fog_dragon_flap_01, enemy_fog_dragon_flap_02, enemy_fog_dragon_flap_03, enemy_fog_dragon_flap_04, enemy_fog_dragon_flap_05, enemy_fog_dragon_flap_06, enemy_fog_dragon_flap_07, enemy_fog_dragon_flap_08",
+      "sounds": [
+        "2439e2c3-df9e-4f39-9413-e0324de5648f",
+        "aa6f582e-be65-43e1-9afa-e579b55cca99",
+        "4b1e643f-8e24-44f6-a509-781aaa16f4f8",
+        "a7a3e84f-71b0-406c-a508-e73dea188a24",
+        "f1ddbab8-3c55-48ab-84ee-cdd73f38336b",
+        "35a5ae24-883c-4018-a416-7384b6572c36",
+        "40a2ed01-4e1e-40f9-99d9-3109a130ff0f",
+        "1774f5a5-e7b0-4280-af4a-d957bf286bf4"
+      ],
+      "scene": "Sfx",
+      "positional": {
+        "min": 4,
+        "max": 65
+      },
+      "volume": 0.22,
+      "volumeRandomness": 0.022,
+      "pitch": 0.88,
+      "pitchRandomness": 0.05,
+      "maxCount": 8,
+      "stealingMode": "Furthest",
+      "avoidRepeatingLastX": 3
+    },
+    {
+      "tool": "soundcook",
+      "op": "cue",
+      "name": "gryphon-wing-beat-feathers",
+      "comment": "the game's own: enemy_vulture_wing_01, enemy_vulture_wing_02, enemy_vulture_wing_03, enemy_vulture_wing_04, enemy_vulture_wing_05, enemy_vulture_wing_06, enemy_vulture_wing_07",
+      "sounds": [
+        "1fb57a9c-2247-4db7-b6cc-98f800372c3b",
+        "8351dc96-88d4-420f-a251-490cfd877dff",
+        "be8ab77a-a5fb-4298-8bfe-77113430a149",
+        "dc8feb77-1c2b-4910-9a94-9750d4b5e442",
+        "5a7af016-7ef5-49e4-9c28-3acb51ca1119",
+        "ffaf7a27-9b13-47a9-b94d-0e8dda9039bc",
+        "0715c004-1e3c-4e6a-931b-388af883796c"
+      ],
+      "scene": "Sfx",
+      "positional": {
+        "min": 4,
+        "max": 65
+      },
+      "volume": 0.13,
+      "volumeRandomness": 0.013,
+      "pitch": 0.68,
+      "pitchRandomness": 0.04,
+      "maxCount": 8,
+      "stealingMode": "Furthest",
+      "avoidRepeatingLastX": 3
+    },
+    {
+      "tool": "soundcook",
+      "op": "cue",
+      "name": "gryphon-wing-strong",
+      "comment": "the game's own: enemy_fog_dragon_flap_01, enemy_fog_dragon_flap_02, enemy_fog_dragon_flap_03, enemy_fog_dragon_flap_04, enemy_fog_dragon_flap_05, enemy_fog_dragon_flap_06, enemy_fog_dragon_flap_07, enemy_fog_dragon_flap_08",
+      "sounds": [
+        "2439e2c3-df9e-4f39-9413-e0324de5648f",
+        "aa6f582e-be65-43e1-9afa-e579b55cca99",
+        "4b1e643f-8e24-44f6-a509-781aaa16f4f8",
+        "a7a3e84f-71b0-406c-a508-e73dea188a24",
+        "f1ddbab8-3c55-48ab-84ee-cdd73f38336b",
+        "35a5ae24-883c-4018-a416-7384b6572c36",
+        "40a2ed01-4e1e-40f9-99d9-3109a130ff0f",
+        "1774f5a5-e7b0-4280-af4a-d957bf286bf4"
+      ],
+      "scene": "Sfx",
+      "positional": {
+        "min": 4,
+        "max": 65
+      },
+      "volume": 0.53,
+      "volumeRandomness": 0.053,
+      "pitch": 0.82,
+      "pitchRandomness": 0.05,
+      "maxCount": 4,
+      "stealingMode": "Furthest",
+      "avoidRepeatingLastX": 3
+    },
+    {
+      "tool": "soundcook",
+      "op": "cue",
+      "name": "gryphon-wing-strong-feathers",
+      "comment": "the game's own: enemy_vulture_wing_01, enemy_vulture_wing_02, enemy_vulture_wing_03, enemy_vulture_wing_04, enemy_vulture_wing_05, enemy_vulture_wing_06, enemy_vulture_wing_07",
+      "sounds": [
+        "1fb57a9c-2247-4db7-b6cc-98f800372c3b",
+        "8351dc96-88d4-420f-a251-490cfd877dff",
+        "be8ab77a-a5fb-4298-8bfe-77113430a149",
+        "dc8feb77-1c2b-4910-9a94-9750d4b5e442",
+        "5a7af016-7ef5-49e4-9c28-3acb51ca1119",
+        "ffaf7a27-9b13-47a9-b94d-0e8dda9039bc",
+        "0715c004-1e3c-4e6a-931b-388af883796c"
+      ],
+      "scene": "Sfx",
+      "positional": {
+        "min": 4,
+        "max": 65
+      },
+      "volume": 0.22,
+      "volumeRandomness": 0.022,
+      "pitch": 0.68,
+      "pitchRandomness": 0.04,
+      "maxCount": 4,
+      "stealingMode": "Furthest",
+      "avoidRepeatingLastX": 3
+    },
+    {
+      "tool": "soundcook",
+      "op": "cue",
+      "name": "gryphon-wing-hard",
+      "comment": "the game's own: enemy_fog_dragon_flap_01, enemy_fog_dragon_flap_02, enemy_fog_dragon_flap_03, enemy_fog_dragon_flap_04, enemy_fog_dragon_flap_05, enemy_fog_dragon_flap_06, enemy_fog_dragon_flap_07, enemy_fog_dragon_flap_08",
+      "sounds": [
+        "2439e2c3-df9e-4f39-9413-e0324de5648f",
+        "aa6f582e-be65-43e1-9afa-e579b55cca99",
+        "4b1e643f-8e24-44f6-a509-781aaa16f4f8",
+        "a7a3e84f-71b0-406c-a508-e73dea188a24",
+        "f1ddbab8-3c55-48ab-84ee-cdd73f38336b",
+        "35a5ae24-883c-4018-a416-7384b6572c36",
+        "40a2ed01-4e1e-40f9-99d9-3109a130ff0f",
+        "1774f5a5-e7b0-4280-af4a-d957bf286bf4"
+      ],
+      "scene": "Sfx",
+      "positional": {
+        "min": 4,
+        "max": 65
+      },
+      "volume": 0.46,
+      "volumeRandomness": 0.046,
+      "pitch": 0.82,
+      "pitchRandomness": 0.05,
+      "maxCount": 8,
+      "stealingMode": "Furthest",
+      "avoidRepeatingLastX": 3
+    },
+    {
+      "tool": "soundcook",
+      "op": "cue",
+      "name": "gryphon-wing-hard-feathers",
+      "comment": "the game's own: enemy_vulture_wing_01, enemy_vulture_wing_02, enemy_vulture_wing_03, enemy_vulture_wing_04, enemy_vulture_wing_05, enemy_vulture_wing_06, enemy_vulture_wing_07",
+      "sounds": [
+        "1fb57a9c-2247-4db7-b6cc-98f800372c3b",
+        "8351dc96-88d4-420f-a251-490cfd877dff",
+        "be8ab77a-a5fb-4298-8bfe-77113430a149",
+        "dc8feb77-1c2b-4910-9a94-9750d4b5e442",
+        "5a7af016-7ef5-49e4-9c28-3acb51ca1119",
+        "ffaf7a27-9b13-47a9-b94d-0e8dda9039bc",
+        "0715c004-1e3c-4e6a-931b-388af883796c"
+      ],
+      "scene": "Sfx",
+      "positional": {
+        "min": 4,
+        "max": 65
+      },
+      "volume": 0.17,
+      "volumeRandomness": 0.017,
+      "pitch": 0.68,
+      "pitchRandomness": 0.04,
+      "maxCount": 8,
+      "stealingMode": "Furthest",
+      "avoidRepeatingLastX": 3
+    },
+    {
+      "tool": "soundcook",
+      "op": "cue",
+      "name": "gryphon-wing-hover",
+      "comment": "the game's own: enemy_fog_dragon_flap_01, enemy_fog_dragon_flap_02, enemy_fog_dragon_flap_03, enemy_fog_dragon_flap_04, enemy_fog_dragon_flap_05, enemy_fog_dragon_flap_06, enemy_fog_dragon_flap_07, enemy_fog_dragon_flap_08",
+      "sounds": [
+        "2439e2c3-df9e-4f39-9413-e0324de5648f",
+        "aa6f582e-be65-43e1-9afa-e579b55cca99",
+        "4b1e643f-8e24-44f6-a509-781aaa16f4f8",
+        "a7a3e84f-71b0-406c-a508-e73dea188a24",
+        "f1ddbab8-3c55-48ab-84ee-cdd73f38336b",
+        "35a5ae24-883c-4018-a416-7384b6572c36",
+        "40a2ed01-4e1e-40f9-99d9-3109a130ff0f",
+        "1774f5a5-e7b0-4280-af4a-d957bf286bf4"
+      ],
+      "scene": "Sfx",
+      "positional": {
+        "min": 4,
+        "max": 65
+      },
+      "volume": 0.22,
+      "volumeRandomness": 0.022,
+      "pitch": 0.88,
+      "pitchRandomness": 0.05,
+      "maxCount": 8,
+      "stealingMode": "Furthest",
+      "avoidRepeatingLastX": 3
+    },
+    {
+      "tool": "soundcook",
+      "op": "cue",
+      "name": "gryphon-wing-hover-feathers",
+      "comment": "the game's own: enemy_vulture_wing_01, enemy_vulture_wing_02, enemy_vulture_wing_03, enemy_vulture_wing_04, enemy_vulture_wing_05, enemy_vulture_wing_06, enemy_vulture_wing_07",
+      "sounds": [
+        "1fb57a9c-2247-4db7-b6cc-98f800372c3b",
+        "8351dc96-88d4-420f-a251-490cfd877dff",
+        "be8ab77a-a5fb-4298-8bfe-77113430a149",
+        "dc8feb77-1c2b-4910-9a94-9750d4b5e442",
+        "5a7af016-7ef5-49e4-9c28-3acb51ca1119",
+        "ffaf7a27-9b13-47a9-b94d-0e8dda9039bc",
+        "0715c004-1e3c-4e6a-931b-388af883796c"
+      ],
+      "scene": "Sfx",
+      "positional": {
+        "min": 4,
+        "max": 65
+      },
+      "volume": 0.11,
+      "volumeRandomness": 0.011,
+      "pitch": 0.68,
+      "pitchRandomness": 0.04,
+      "maxCount": 8,
+      "stealingMode": "Furthest",
+      "avoidRepeatingLastX": 3
+    },
+    {
+      "tool": "soundcook",
+      "op": "cue",
+      "name": "gryphon-wing-glide",
+      "comment": "the game's own: enemy_fog_dragon_glide_01, enemy_fog_dragon_glide_02, enemy_fog_dragon_glide_03, enemy_fog_dragon_glide_04",
+      "sounds": [
+        "aac8f123-6fd9-416d-a0d8-f133feb39def",
+        "4bb065fe-2d90-41e4-a5ec-b8db2d32a07d",
+        "5d049ccb-ff7d-4ece-bd94-760382da5c15",
+        "2d96a84f-b025-4716-825c-aea6b360da05"
+      ],
+      "scene": "Sfx",
+      "positional": {
+        "min": 4,
+        "max": 65
+      },
+      "volume": 0.34,
+      "volumeRandomness": 0.034,
+      "pitch": 0.75,
+      "pitchRandomness": 0.05,
+      "maxCount": 4,
+      "stealingMode": "Furthest",
+      "avoidRepeatingLastX": 1
+    },
+    {
+      "tool": "soundcook",
+      "op": "cue",
+      "name": "gryphon-wing-fold",
+      "comment": "the game's own: tool_glider_unfold_01, tool_glider_unfold_02, tool_glider_unfold_03, tool_glider_unfold_04, tool_glider_unfold_05, tool_glider_unfold_06, tool_glider_unfold_07",
+      "sounds": [
+        "cec4cf10-366e-49f7-8856-c2c1acc578d8",
+        "cd6f57b5-a90d-457e-8900-ae780b130c36",
+        "338655ed-12c3-422c-87d1-db9f41c36730",
+        "64b2e401-31af-4410-9518-894688355c8a",
+        "96eea142-dae7-4311-b086-b5d84fee3d07",
+        "f60035e3-3a9f-40e5-8e0b-dd2a66c65cf3",
+        "a078d080-92a5-42dd-ae01-d8fad4ca410b"
+      ],
+      "scene": "Sfx",
+      "positional": {
+        "min": 3,
+        "max": 45
+      },
+      "volume": 0.21,
+      "volumeRandomness": 0.021,
+      "pitch": 0.8,
+      "pitchRandomness": 0.05,
+      "maxCount": 3,
+      "stealingMode": "Furthest",
+      "avoidRepeatingLastX": 3
+    },
+    {
+      "tool": "soundcook",
+      "op": "cue",
+      "name": "gryphon-air-rush",
+      "comment": "the game's own: tool_glider_glide_loop",
+      "sounds": [
+        "ae3ecefb-b150-45e8-bde1-9e6ecd13e482"
+      ],
+      "scene": "Sfx",
+      "playScene": "Ambience",
+      "loop": true,
+      "volume": 0.63,
+      "volumeRandomness": 0.0,
+      "pitch": 0.85,
+      "pitchRandomness": 0,
+      "maxCount": 2,
+      "stealingMode": "Furthest"
+    },
+    {
+      "tool": "soundcook",
+      "op": "cue",
+      "name": "gryphon-air-roar",
+      "comment": "the game's own: amb_loop_wind_strong_forest_night",
+      "sounds": [
+        "50158c03-d87e-4beb-9abd-ad7b0fb7c13b"
+      ],
+      "scene": "Sfx",
+      "playScene": "Ambience",
+      "loop": true,
+      "volume": 0.45,
+      "volumeRandomness": 0.0,
+      "pitch": 1.05,
+      "pitchRandomness": 0,
+      "maxCount": 2,
+      "stealingMode": "Furthest"
+    },
+    {
+      "tool": "soundcook",
+      "op": "cue",
+      "name": "gryphon-stoops",
+      "comment": "the game's own: enemy_fog_dragon_mighty_wings_flyby_01, enemy_fog_dragon_mighty_wings_flyby_02, enemy_fog_dragon_mighty_wings_flyby_03, enemy_fog_dragon_mighty_wings_flyby_04",
+      "sounds": [
+        "051a9d66-a840-4abe-999c-07d0d6b71374",
+        "61111c02-2074-4d0b-8a67-0e4eb357c80e",
+        "00bc8256-5d09-4c48-a319-ca1d1c804695",
+        "fced9c5c-b497-415e-a915-9659d5439546"
+      ],
+      "scene": "Sfx",
+      "positional": {
+        "min": 6,
+        "max": 80
+      },
+      "volume": 0.21,
+      "volumeRandomness": 0.021,
+      "pitch": 0.9,
+      "pitchRandomness": 0.04,
+      "maxCount": 2,
+      "stealingMode": "Furthest",
+      "avoidRepeatingLastX": 1
+    },
+    {
+      "tool": "soundcook",
+      "op": "cue",
+      "name": "gryphon-hits",
+      "comment": "the game's own: enemy_bat_scratch_01, enemy_bat_scratch_02, enemy_bat_scratch_03, enemy_bat_scratch_04",
+      "sounds": [
+        "0c6e2d78-41d4-4ba5-ab84-81b29505843f",
+        "be9567aa-4d77-4857-8dcb-2c933776479e",
+        "733019f5-1146-4438-82ad-52a3c5c3758a",
+        "18000fce-f418-4243-9789-248fc17c5ea3"
+      ],
+      "scene": "Sfx",
+      "positional": {
+        "min": 4,
+        "max": 55
+      },
+      "volume": 0.21,
+      "volumeRandomness": 0.021,
+      "pitch": 0.65,
+      "pitchRandomness": 0.05,
+      "maxCount": 3,
+      "stealingMode": "Furthest",
+      "avoidRepeatingLastX": 1
+    },
+    {
+      "tool": "soundcook",
+      "op": "cue",
+      "name": "gryphon-swing",
+      "comment": "the game's own: Enemy_vukah_elite_whoosh_01, Enemy_vukah_elite_whoosh_02, Enemy_vukah_elite_whoosh_03, Enemy_vukah_elite_whoosh_04",
+      "sounds": [
+        "4680ac97-60ce-4471-a2b0-55b886c6f5a2",
+        "b76dbe41-c047-4199-ad1f-c0afafbadb58",
+        "0e5d9d40-2a26-4928-91b8-78dff7acb8e9",
+        "d083f20f-ff67-46c5-a1f1-c1b85eed5e80"
+      ],
+      "scene": "Sfx",
+      "positional": {
+        "min": 3,
+        "max": 36
+      },
+      "volume": 0.19,
+      "volumeRandomness": 0.019,
+      "pitch": 1,
+      "pitchRandomness": 0.06,
+      "maxCount": 2,
+      "stealingMode": "Furthest",
+      "avoidRepeatingLastX": 1
+    },
+    {
+      "tool": "soundcook",
+      "op": "cue",
+      "name": "gryphon-ledge",
+      "comment": "the game's own: terrain_block_stone_single_teardown_01, terrain_block_stone_single_teardown_02, terrain_block_stone_single_teardown_03, terrain_block_stone_single_teardown_04",
+      "sounds": [
+        "e1210e20-afca-407d-a4ed-79c6b70ab038",
+        "1828d093-9298-4bd4-9297-9e56ad2d27f3",
+        "95b69be2-fe14-429e-935e-1e2c1bbfdcc1",
+        "d1221ef9-eb38-44a1-b243-b35e515eafe2"
+      ],
+      "scene": "Sfx",
+      "positional": {
+        "min": 4,
+        "max": 50
+      },
+      "volume": 0.14,
+      "volumeRandomness": 0.014,
+      "pitch": 0.8,
+      "pitchRandomness": 0.05,
+      "maxCount": 2,
+      "stealingMode": "Furthest",
+      "avoidRepeatingLastX": 1
+    },
+    {
+      "tool": "soundcook",
+      "op": "cue",
+      "name": "gryphon-grit",
+      "comment": "the game's own: terrain_stone_shovel_pileup01, terrain_stone_shovel_pileup02, terrain_stone_shovel_pileup03",
+      "sounds": [
+        "1b9937f7-7ac3-4e05-b77f-70ba1307929d",
+        "cc7669cf-aa77-4349-9ba7-9c10c5368d1a",
+        "fd938cc6-1533-4e49-9224-000c73793e3f"
+      ],
+      "scene": "Sfx",
+      "positional": {
+        "min": 3,
+        "max": 36
+      },
+      "volume": 0.13,
+      "volumeRandomness": 0.013,
+      "pitch": 0.95,
+      "pitchRandomness": 0.06,
+      "maxCount": 2,
+      "stealingMode": "Furthest",
+      "avoidRepeatingLastX": 1
+    },
+    {
+      "tool": "soundcook",
+      "op": "cue",
+      "name": "gryphon-shelters",
+      "comment": "the game's own: tool_glider_unfold_01, tool_glider_unfold_02, tool_glider_unfold_03, tool_glider_unfold_04, tool_glider_unfold_05, tool_glider_unfold_06, tool_glider_unfold_07",
+      "sounds": [
+        "cec4cf10-366e-49f7-8856-c2c1acc578d8",
+        "cd6f57b5-a90d-457e-8900-ae780b130c36",
+        "338655ed-12c3-422c-87d1-db9f41c36730",
+        "64b2e401-31af-4410-9518-894688355c8a",
+        "96eea142-dae7-4311-b086-b5d84fee3d07",
+        "f60035e3-3a9f-40e5-8e0b-dd2a66c65cf3",
+        "a078d080-92a5-42dd-ae01-d8fad4ca410b"
+      ],
+      "scene": "Sfx",
+      "positional": {
+        "min": 3,
+        "max": 35
+      },
+      "volume": 0.23,
+      "volumeRandomness": 0.023,
+      "pitch": 0.62,
+      "pitchRandomness": 0.04,
+      "maxCount": 2,
+      "stealingMode": "Furthest",
+      "avoidRepeatingLastX": 3
+    },
+    {
+      "tool": "soundcook",
+      "op": "cue",
+      "name": "gryphon-tears",
+      "comment": "the game's own: hit_bite_on_flesh_01, hit_bite_on_flesh_02, hit_bite_on_flesh_03, hit_bite_on_flesh_04, hit_bite_on_flesh_05",
+      "sounds": [
+        "44987452-d425-4a2f-bfd8-4b64eb2a34c7",
+        "cc01a267-f566-42a7-9df5-4caf94f6a233",
+        "617f69a7-2009-41dc-ae73-9cab34075802",
+        "091d0d59-270a-4b1e-94b8-f0b61aed2e3c",
+        "9e33e5cc-b6d6-4563-b203-a351109adbe2"
+      ],
+      "scene": "Sfx",
+      "positional": {
+        "min": 2,
+        "max": 22
+      },
+      "volume": 0.069,
+      "volumeRandomness": 0.007,
+      "pitch": 0.7,
+      "pitchRandomness": 0.06,
+      "maxCount": 2,
+      "stealingMode": "Furthest",
+      "avoidRepeatingLastX": 2
+    },
+    {
+      "tool": "soundcook",
+      "op": "cue",
+      "name": "gryphon-swallows",
+      "comment": "the game's own: player_pet_eat_01, player_pet_eat_04",
+      "sounds": [
+        "868b962f-355a-4ff8-8ac2-c00882080833",
+        "1a710846-bd34-4555-a5be-7e6833c99b77"
+      ],
+      "scene": "Sfx",
+      "positional": {
+        "min": 1,
+        "max": 12
+      },
+      "volume": 0.3,
+      "volumeRandomness": 0.03,
+      "pitch": 0.9,
+      "pitchRandomness": 0.05,
+      "maxCount": 1,
+      "stealingMode": "Furthest"
+    },
+    {
+      "tool": "soundcook",
+      "op": "cue",
+      "name": "gryphon-paddle",
+      "comment": "the game's own: player_water_swim_idle_01, player_water_swim_idle_02, player_water_swim_idle_03, player_water_swim_idle_04, player_water_swim_idle_05, player_water_swim_idle_06, player_water_swim_idle_07, player_water_swim_idle_08, player_water_swim_idle_09, player_water_swim_idle_10",
+      "sounds": [
+        "95992f8c-da42-420a-a705-8026e1170857",
+        "27189a12-5e51-4cdc-a879-e1d59df2d524",
+        "0e4c6084-e37e-4419-80ba-a50933c42b9b",
+        "fe6bbc2f-2bdb-4cba-a05f-ef49c6d319da",
+        "23dc85a5-6353-4fd4-baa5-d75a95b78746",
+        "6fcab237-cb4e-4104-896e-752ca87ccc93",
+        "4fbaaa44-9484-409a-bb94-bf3acc357aed",
+        "6e2acfe2-8e23-4541-85ef-abfa51cc20fd",
+        "3e8dc0e1-a5a9-44da-a3b0-43eec2627272",
+        "28e70bff-bddc-4ca2-90fb-ee94dfdd27e7"
+      ],
+      "scene": "Sfx",
+      "positional": {
+        "min": 2,
+        "max": 22
+      },
+      "volume": 0.11,
+      "volumeRandomness": 0.011,
+      "pitch": 0.85,
+      "pitchRandomness": 0.1,
+      "maxCount": 6,
+      "stealingMode": "Furthest",
+      "avoidRepeatingLastX": 3
+    },
+    {
+      "tool": "soundcook",
+      "op": "cue",
+      "name": "gryphon-tread",
+      "comment": "the game's own: player_water_swim_idle_01, player_water_swim_idle_02, player_water_swim_idle_03, player_water_swim_idle_04, player_water_swim_idle_05, player_water_swim_idle_06, player_water_swim_idle_07, player_water_swim_idle_08, player_water_swim_idle_09, player_water_swim_idle_10",
+      "sounds": [
+        "95992f8c-da42-420a-a705-8026e1170857",
+        "27189a12-5e51-4cdc-a879-e1d59df2d524",
+        "0e4c6084-e37e-4419-80ba-a50933c42b9b",
+        "fe6bbc2f-2bdb-4cba-a05f-ef49c6d319da",
+        "23dc85a5-6353-4fd4-baa5-d75a95b78746",
+        "6fcab237-cb4e-4104-896e-752ca87ccc93",
+        "4fbaaa44-9484-409a-bb94-bf3acc357aed",
+        "6e2acfe2-8e23-4541-85ef-abfa51cc20fd",
+        "3e8dc0e1-a5a9-44da-a3b0-43eec2627272",
+        "28e70bff-bddc-4ca2-90fb-ee94dfdd27e7"
+      ],
+      "scene": "Sfx",
+      "positional": {
+        "min": 1,
+        "max": 14
+      },
+      "volume": 0.057,
+      "volumeRandomness": 0.006,
+      "pitch": 0.75,
+      "pitchRandomness": 0.1,
+      "maxCount": 4,
+      "stealingMode": "Furthest",
+      "avoidRepeatingLastX": 3
+    }
+  ]
+}

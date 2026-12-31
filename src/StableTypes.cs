@@ -59,6 +59,7 @@ internal sealed record HorseState
 {
     /// <summary>No horse yet.</summary>
     internal static readonly HorseState None = new();
+    public string? NeedsPack { get; init; }
 
     /// <summary>Which one of its owner's horses it is (<see cref="TamedHorse.Id"/>).</summary>
     public Guid Id { get; init; }
@@ -120,6 +121,8 @@ internal sealed record Livery(string Key, string? Armor = null, bool InHerds = t
     internal string NameKey { get; } = "livery/" + Key;
     /// <summary>The same for the coat alone, whatever the horse wears.</summary>
     internal string CoatKey { get; } = "coat/" + Key;
+    /// <summary>Which set of pictures goes with the coat. A draft can borrow a body's pictures along with its model.</summary>
+    internal string Portrait { get; init; } = Key;
 }
 
 /// <summary>All coats of all animals.</summary>

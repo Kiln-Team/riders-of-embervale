@@ -382,6 +382,54 @@ internal sealed partial class LiveWorld(Mod mod, Logger log) : IStableHost, IArr
         }
     }
 
+    // Kiln keeps the speeds it finds as the body's own and gives those back later: only its real ones may stand there then.
+    public ITrot? Trot(HorseBody horse) =>
+        Creatures.Available && Capabilities.Is("kiln.creatures") && Capabilities.Is("anim.nonplayer_identity") && Saddle?.HasOwnSpeeds(horse) == true
+            ? new Trotting(horse.Horse, log) : null;
+
+    /// <summary>The trot of a follower: its run is no faster than this, and shows the gait in between. Its walk stays its own.</summary>
+    private sealed class Trotting : ITrot
+    {
+        private static bool _told;
+        private readonly EntityId _horse;
+        private readonly Logger _log;
+        private AnimationLease? _gait;
+
+        internal Trotting(EntityId horse, Logger log)
+        {
+            (_horse, _log) = (horse, log);
+            SaddleCoordinator.Quietly(() => _gait = ActorAnimations.OverrideLocomotionStates(horse, null, HorseClips.IdOf(Legs.Trot)).Lease);
+        }
+
+        public bool Goes(double speed)
+        {
+            if (_gait is null) return false;
+            try
+            {
+                Creatures.Of(_horse).TopSpeed = (float)speed;
+                return true;
+            }
+            catch (Exception e) when (e is InvalidOperationException or NotSupportedException or ArgumentException or KeyNotFoundException)
+            {
+                if (!_told) _log.Info($"Animals don't trot behind their owner here: {e.Message}");
+                _told = true;
+                return false;
+            }
+        }
+
+        public void Dispose()
+        {
+            try
+            {
+                if (Capabilities.Is("kiln.creatures") && World.Available && World.Exists(_horse)) Creatures.Of(_horse).TopSpeed = null;
+            }
+            // The body went in this very step, and its speeds with it.
+            catch (Exception e) when (e is InvalidOperationException or NotSupportedException or KeyNotFoundException) { }
+            if (_gait is { } gait) SaddleCoordinator.Quietly(() => ActorAnimations.Release(gait));
+            _gait = null;
+        }
+    }
+
     // ----------------------------------------------------------------------------------------------------- health, hits
 
     public bool TryGetHealth(EntityId entity, out Health health)

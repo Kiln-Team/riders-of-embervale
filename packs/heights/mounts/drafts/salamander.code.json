@@ -1,0 +1,303 @@
+{
+  "comment": "Code half for art/kit/game.py. Use the seat and bounds from the rig. Check care distances against the finished clips.",
+  "order": 8,
+  "words": false,
+  "coats": [{"key": "salamander-ember", "names": {"en": "Fire Salamander", "de": "Feuersalamander", "fr": "Salamandre de feu"}, "plate": ["#342725", "#ff9438"]},
+    {"key": "salamander-ash", "names": {"en": "Ash Salamander", "de": "Aschensalamander", "fr": "Salamandre de cendre"}, "plate": ["#1f3a42", "#cfc5ae"]}],
+  "tack": ["leather"],
+  "blocks": {"slots": {"Head": "head", "Pelvis": "spine_002", "Chest": "spine_005", "Generic19": "jaw"}, "gaps_like": "horse", "models": {"wild": "models/mounts/salamander/salamander_bare"}},
+  "creature": {"title": "Fire Salamander", "follows": 7, "runs": 10},
+  "rider": {"short": "6", "bare": ["climb", "climb_idle", "climb_in", "climb_over", "sit"], "holds": ["climb", "climb_idle", "sit"]},
+  "feet": {
+    "off": [
+      "fall", "dead", "jump", "jump_air", "leap", "leap_air", "swim", "tread", "bite", "tail", "climb", "climb_idle", "climb_turn_left", "climb_turn_right", "climb_in", "climb_in_air",
+      "climb_over", "climb_off", "climb_slip", "shield_in", "shield", "shield_out", "updraft_in", "updraft", "updraft_out", "cool_watch", "cool_in", "cool_rest", "cool_flare", "cool_low", "scurry", "crawl", "crawl_on", "crawl_idle", "crawl_turn_left", "crawl_turn_right", "crawl_back"
+    ]
+  },
+  "fights": {"front": false, "behind": false, "trample": {"ahead": 1.5, "radius": 1.45, "again": 1.5, "slow": 0.25, "fast": 0.55, "full_at": 8}},
+  "moves": {
+    "ground blows": {"states": {"bite": {"clip": "bite", "loop": false, "blendIn": 0.08}, "tail": {"clip": "tail", "loop": false, "blendIn": 0.08}}},
+    "on a wall, and what lies over it": {
+      "comment": "climb: an arc by the turn, its fastest by the number for the gait (src/Walls/WallRide.cs). The layer goes by the number for landings, which this animal has no other use for: over a gait the ember pose, on a wall that or the tail along the ground (src/Heat/HeatPoses.cs).",
+      "states": {
+        "climb": {
+          "blend": {
+            "input": "gait",
+            "circular": false,
+            "smoothing": -1,
+            "clips": {"0": {"blend": {"input": "turn", "circular": false, "smoothing": -1, "clips": {"-1": "climb_left", "0": "climb", "1": "climb_right"}}}, "1": "climb_fast"}
+          },
+          "loop": true,
+          "blendIn": 0.2
+        },
+        "climb_idle": {"clip": "climb_idle", "loop": true, "blendIn": 0.3},
+        "climb_turn_left": {"clip": "climb_turn_left", "loop": true, "blendIn": 0.25},
+        "climb_turn_right": {"clip": "climb_turn_right", "loop": true, "blendIn": 0.25},
+        "climb_in": {"clip": "climb_in", "loop": false, "blendIn": 0.12},
+        "climb_in_air": {"clip": "climb_in_air", "loop": false, "blendIn": 0.1},
+        "climb_over": {"clip": "climb_over", "loop": false, "blendIn": 0.12},
+        "climb_off": {"clip": "climb_off", "loop": false, "blendIn": 0.08},
+        "climb_slip": {"clip": "climb_slip", "loop": true, "blendIn": 0.15}
+      },
+      "layers": [
+        {
+          "name": "lies",
+          "mode": "additive",
+          "reference": "still",
+          "bones": [
+            "pelvis", "spine_001", "spine_002", "spine_003", "spine_004", "spine_005", "spine_006", "neck_001", "neck_002", "neck_003", "neck_004", "head", "jaw", "throat", "tail_001",
+            "tail_002", "tail_003", "tail_004", "tail_005", "tail_006", "tail_007", "tail_008", "tail_009", "tail_010", "tail_011", "tail_012", "tail_013", "tail_014", "tail_015",
+            "tail_016", "seat", "shoulder_L", "upper_arm_L", "forearm_L", "forefoot_L", "pelvis_hip_L", "thigh_L", "lower_leg_L", "hind_foot_L", "arm_root_L", "elbow_L", "hip_root_L",
+            "knee_L", "rib_L", "cloth_L", "eye_L", "lid_up_L", "lid_low_L", "lid_up_half_L", "lid_low_half_L", "shoulder_R", "upper_arm_R", "forearm_R", "forefoot_R", "pelvis_hip_R",
+            "thigh_R", "lower_leg_R", "hind_foot_R", "arm_root_R", "elbow_R", "hip_root_R", "knee_R", "rib_R", "cloth_R", "eye_R", "lid_up_R", "lid_low_R", "lid_up_half_R",
+            "lid_low_half_R"
+          ],
+          "states": {
+            "goes": {"blend": {"input": "lands", "circular": false, "smoothing": 0.15, "clips": {"-0.9": "trail", "0": "still", "0.204": "tail_down_10", "0.299": "tail_down_9", "0.367": "tail_down_8", "0.435": "tail_down_7", "0.516": "tail_down_6", "0.611": "tail_down_5", "0.701": "tail_down_4", "0.788": "tail_down_3", "0.87": "tail_down_2", "0.938": "tail_down_1", "1": "tail_down"}}, "loop": true, "blendIn": 0.2},
+            "idle": {"blend": {"input": "lands", "circular": false, "smoothing": 0.15, "clips": {"0": "still", "0.204": "tail_down_10", "0.299": "tail_down_9", "0.367": "tail_down_8", "0.435": "tail_down_7", "0.516": "tail_down_6", "0.611": "tail_down_5", "0.701": "tail_down_4", "0.788": "tail_down_3", "0.87": "tail_down_2", "0.938": "tail_down_1", "1": "tail_down"}}, "loop": true, "blendIn": 0.3},
+            "climb": {"blend": {"input": "lands", "circular": false, "smoothing": 0.08, "clips": {"-0.9": "trail", "0": "still", "0.204": {"blend": {"input": "slope", "circular": false, "smoothing": -1, "clips": {"0": "tail_along_10", "0.5": "tail_along_10_half", "1": "tail_along_10_lean"}}}, "0.299": {"blend": {"input": "slope", "circular": false, "smoothing": -1, "clips": {"0": "tail_along_9", "0.5": "tail_along_9_half", "1": "tail_along_9_lean"}}}, "0.367": {"blend": {"input": "slope", "circular": false, "smoothing": -1, "clips": {"0": "tail_along_8", "0.5": "tail_along_8_half", "1": "tail_along_8_lean"}}}, "0.435": {"blend": {"input": "slope", "circular": false, "smoothing": -1, "clips": {"0": "tail_along_7", "0.5": "tail_along_7_half", "1": "tail_along_7_lean"}}}, "0.516": {"blend": {"input": "slope", "circular": false, "smoothing": -1, "clips": {"0": "tail_along_6", "0.5": "tail_along_6_half", "1": "tail_along_6_lean"}}}, "0.611": {"blend": {"input": "slope", "circular": false, "smoothing": -1, "clips": {"0": "tail_along_5", "0.5": "tail_along_5_half", "1": "tail_along_5_lean"}}}, "0.701": {"blend": {"input": "slope", "circular": false, "smoothing": -1, "clips": {"0": "tail_along_4", "0.5": "tail_along_4_half", "1": "tail_along_4_lean"}}}, "0.788": {"blend": {"input": "slope", "circular": false, "smoothing": -1, "clips": {"0": "tail_along_3", "0.5": "tail_along_3_half", "1": "tail_along_3_lean"}}}, "0.87": {"blend": {"input": "slope", "circular": false, "smoothing": -1, "clips": {"0": "tail_along_2", "0.5": "tail_along_2_half", "1": "tail_along_2_lean"}}}, "0.938": {"blend": {"input": "slope", "circular": false, "smoothing": -1, "clips": {"0": "tail_along_1", "0.5": "tail_along_1_half", "1": "tail_along_1_lean"}}}, "1": {"blend": {"input": "slope", "circular": false, "smoothing": -1, "clips": {"0": "tail_along", "0.5": "tail_along_half", "1": "tail_along_lean"}}}}}, "loop": true, "blendIn": 0.2},
+            "climb_idle": {"blend": {"input": "lands", "circular": false, "smoothing": 0.08, "clips": {"-0.9": "trail", "0": "still", "0.204": {"blend": {"input": "slope", "circular": false, "smoothing": -1, "clips": {"0": "tail_along_10", "0.5": "tail_along_10_half", "1": "tail_along_10_lean"}}}, "0.299": {"blend": {"input": "slope", "circular": false, "smoothing": -1, "clips": {"0": "tail_along_9", "0.5": "tail_along_9_half", "1": "tail_along_9_lean"}}}, "0.367": {"blend": {"input": "slope", "circular": false, "smoothing": -1, "clips": {"0": "tail_along_8", "0.5": "tail_along_8_half", "1": "tail_along_8_lean"}}}, "0.435": {"blend": {"input": "slope", "circular": false, "smoothing": -1, "clips": {"0": "tail_along_7", "0.5": "tail_along_7_half", "1": "tail_along_7_lean"}}}, "0.516": {"blend": {"input": "slope", "circular": false, "smoothing": -1, "clips": {"0": "tail_along_6", "0.5": "tail_along_6_half", "1": "tail_along_6_lean"}}}, "0.611": {"blend": {"input": "slope", "circular": false, "smoothing": -1, "clips": {"0": "tail_along_5", "0.5": "tail_along_5_half", "1": "tail_along_5_lean"}}}, "0.701": {"blend": {"input": "slope", "circular": false, "smoothing": -1, "clips": {"0": "tail_along_4", "0.5": "tail_along_4_half", "1": "tail_along_4_lean"}}}, "0.788": {"blend": {"input": "slope", "circular": false, "smoothing": -1, "clips": {"0": "tail_along_3", "0.5": "tail_along_3_half", "1": "tail_along_3_lean"}}}, "0.87": {"blend": {"input": "slope", "circular": false, "smoothing": -1, "clips": {"0": "tail_along_2", "0.5": "tail_along_2_half", "1": "tail_along_2_lean"}}}, "0.938": {"blend": {"input": "slope", "circular": false, "smoothing": -1, "clips": {"0": "tail_along_1", "0.5": "tail_along_1_half", "1": "tail_along_1_lean"}}}, "1": {"blend": {"input": "slope", "circular": false, "smoothing": -1, "clips": {"0": "tail_along", "0.5": "tail_along_half", "1": "tail_along_lean"}}}}}, "loop": true, "blendIn": 0.3},
+            "climb_turn_left": {"blend": {"input": "lands", "circular": false, "smoothing": 0.08, "clips": {"-0.9": "trail", "0": "still", "0.204": {"blend": {"input": "slope", "circular": false, "smoothing": -1, "clips": {"0": "tail_along_10", "0.5": "tail_along_10_half", "1": "tail_along_10_lean"}}}, "0.299": {"blend": {"input": "slope", "circular": false, "smoothing": -1, "clips": {"0": "tail_along_9", "0.5": "tail_along_9_half", "1": "tail_along_9_lean"}}}, "0.367": {"blend": {"input": "slope", "circular": false, "smoothing": -1, "clips": {"0": "tail_along_8", "0.5": "tail_along_8_half", "1": "tail_along_8_lean"}}}, "0.435": {"blend": {"input": "slope", "circular": false, "smoothing": -1, "clips": {"0": "tail_along_7", "0.5": "tail_along_7_half", "1": "tail_along_7_lean"}}}, "0.516": {"blend": {"input": "slope", "circular": false, "smoothing": -1, "clips": {"0": "tail_along_6", "0.5": "tail_along_6_half", "1": "tail_along_6_lean"}}}, "0.611": {"blend": {"input": "slope", "circular": false, "smoothing": -1, "clips": {"0": "tail_along_5", "0.5": "tail_along_5_half", "1": "tail_along_5_lean"}}}, "0.701": {"blend": {"input": "slope", "circular": false, "smoothing": -1, "clips": {"0": "tail_along_4", "0.5": "tail_along_4_half", "1": "tail_along_4_lean"}}}, "0.788": {"blend": {"input": "slope", "circular": false, "smoothing": -1, "clips": {"0": "tail_along_3", "0.5": "tail_along_3_half", "1": "tail_along_3_lean"}}}, "0.87": {"blend": {"input": "slope", "circular": false, "smoothing": -1, "clips": {"0": "tail_along_2", "0.5": "tail_along_2_half", "1": "tail_along_2_lean"}}}, "0.938": {"blend": {"input": "slope", "circular": false, "smoothing": -1, "clips": {"0": "tail_along_1", "0.5": "tail_along_1_half", "1": "tail_along_1_lean"}}}, "1": {"blend": {"input": "slope", "circular": false, "smoothing": -1, "clips": {"0": "tail_along", "0.5": "tail_along_half", "1": "tail_along_lean"}}}}}, "loop": true, "blendIn": 0.25},
+            "climb_turn_right": {"blend": {"input": "lands", "circular": false, "smoothing": 0.08, "clips": {"-0.9": "trail", "0": "still", "0.204": {"blend": {"input": "slope", "circular": false, "smoothing": -1, "clips": {"0": "tail_along_10", "0.5": "tail_along_10_half", "1": "tail_along_10_lean"}}}, "0.299": {"blend": {"input": "slope", "circular": false, "smoothing": -1, "clips": {"0": "tail_along_9", "0.5": "tail_along_9_half", "1": "tail_along_9_lean"}}}, "0.367": {"blend": {"input": "slope", "circular": false, "smoothing": -1, "clips": {"0": "tail_along_8", "0.5": "tail_along_8_half", "1": "tail_along_8_lean"}}}, "0.435": {"blend": {"input": "slope", "circular": false, "smoothing": -1, "clips": {"0": "tail_along_7", "0.5": "tail_along_7_half", "1": "tail_along_7_lean"}}}, "0.516": {"blend": {"input": "slope", "circular": false, "smoothing": -1, "clips": {"0": "tail_along_6", "0.5": "tail_along_6_half", "1": "tail_along_6_lean"}}}, "0.611": {"blend": {"input": "slope", "circular": false, "smoothing": -1, "clips": {"0": "tail_along_5", "0.5": "tail_along_5_half", "1": "tail_along_5_lean"}}}, "0.701": {"blend": {"input": "slope", "circular": false, "smoothing": -1, "clips": {"0": "tail_along_4", "0.5": "tail_along_4_half", "1": "tail_along_4_lean"}}}, "0.788": {"blend": {"input": "slope", "circular": false, "smoothing": -1, "clips": {"0": "tail_along_3", "0.5": "tail_along_3_half", "1": "tail_along_3_lean"}}}, "0.87": {"blend": {"input": "slope", "circular": false, "smoothing": -1, "clips": {"0": "tail_along_2", "0.5": "tail_along_2_half", "1": "tail_along_2_lean"}}}, "0.938": {"blend": {"input": "slope", "circular": false, "smoothing": -1, "clips": {"0": "tail_along_1", "0.5": "tail_along_1_half", "1": "tail_along_1_lean"}}}, "1": {"blend": {"input": "slope", "circular": false, "smoothing": -1, "clips": {"0": "tail_along", "0.5": "tail_along_half", "1": "tail_along_lean"}}}}}, "loop": true, "blendIn": 0.25},
+            "climb_slip": {"blend": {"input": "lands", "circular": false, "smoothing": 0.08, "clips": {"-0.9": "trail", "0": "still", "0.204": {"blend": {"input": "slope", "circular": false, "smoothing": -1, "clips": {"0": "tail_along_10", "0.5": "tail_along_10_half", "1": "tail_along_10_lean"}}}, "0.299": {"blend": {"input": "slope", "circular": false, "smoothing": -1, "clips": {"0": "tail_along_9", "0.5": "tail_along_9_half", "1": "tail_along_9_lean"}}}, "0.367": {"blend": {"input": "slope", "circular": false, "smoothing": -1, "clips": {"0": "tail_along_8", "0.5": "tail_along_8_half", "1": "tail_along_8_lean"}}}, "0.435": {"blend": {"input": "slope", "circular": false, "smoothing": -1, "clips": {"0": "tail_along_7", "0.5": "tail_along_7_half", "1": "tail_along_7_lean"}}}, "0.516": {"blend": {"input": "slope", "circular": false, "smoothing": -1, "clips": {"0": "tail_along_6", "0.5": "tail_along_6_half", "1": "tail_along_6_lean"}}}, "0.611": {"blend": {"input": "slope", "circular": false, "smoothing": -1, "clips": {"0": "tail_along_5", "0.5": "tail_along_5_half", "1": "tail_along_5_lean"}}}, "0.701": {"blend": {"input": "slope", "circular": false, "smoothing": -1, "clips": {"0": "tail_along_4", "0.5": "tail_along_4_half", "1": "tail_along_4_lean"}}}, "0.788": {"blend": {"input": "slope", "circular": false, "smoothing": -1, "clips": {"0": "tail_along_3", "0.5": "tail_along_3_half", "1": "tail_along_3_lean"}}}, "0.87": {"blend": {"input": "slope", "circular": false, "smoothing": -1, "clips": {"0": "tail_along_2", "0.5": "tail_along_2_half", "1": "tail_along_2_lean"}}}, "0.938": {"blend": {"input": "slope", "circular": false, "smoothing": -1, "clips": {"0": "tail_along_1", "0.5": "tail_along_1_half", "1": "tail_along_1_lean"}}}, "1": {"blend": {"input": "slope", "circular": false, "smoothing": -1, "clips": {"0": "tail_along", "0.5": "tail_along_half", "1": "tail_along_lean"}}}}}, "loop": true, "blendIn": 0.15},
+            "climb_in_air": {"blend": {"input": "lands", "circular": false, "smoothing": 0.08, "clips": {"-0.9": "trail", "0": "still", "0.204": {"blend": {"input": "slope", "circular": false, "smoothing": -1, "clips": {"0": "tail_along_10", "0.5": "tail_along_10_half", "1": "tail_along_10_lean"}}}, "0.299": {"blend": {"input": "slope", "circular": false, "smoothing": -1, "clips": {"0": "tail_along_9", "0.5": "tail_along_9_half", "1": "tail_along_9_lean"}}}, "0.367": {"blend": {"input": "slope", "circular": false, "smoothing": -1, "clips": {"0": "tail_along_8", "0.5": "tail_along_8_half", "1": "tail_along_8_lean"}}}, "0.435": {"blend": {"input": "slope", "circular": false, "smoothing": -1, "clips": {"0": "tail_along_7", "0.5": "tail_along_7_half", "1": "tail_along_7_lean"}}}, "0.516": {"blend": {"input": "slope", "circular": false, "smoothing": -1, "clips": {"0": "tail_along_6", "0.5": "tail_along_6_half", "1": "tail_along_6_lean"}}}, "0.611": {"blend": {"input": "slope", "circular": false, "smoothing": -1, "clips": {"0": "tail_along_5", "0.5": "tail_along_5_half", "1": "tail_along_5_lean"}}}, "0.701": {"blend": {"input": "slope", "circular": false, "smoothing": -1, "clips": {"0": "tail_along_4", "0.5": "tail_along_4_half", "1": "tail_along_4_lean"}}}, "0.788": {"blend": {"input": "slope", "circular": false, "smoothing": -1, "clips": {"0": "tail_along_3", "0.5": "tail_along_3_half", "1": "tail_along_3_lean"}}}, "0.87": {"blend": {"input": "slope", "circular": false, "smoothing": -1, "clips": {"0": "tail_along_2", "0.5": "tail_along_2_half", "1": "tail_along_2_lean"}}}, "0.938": {"blend": {"input": "slope", "circular": false, "smoothing": -1, "clips": {"0": "tail_along_1", "0.5": "tail_along_1_half", "1": "tail_along_1_lean"}}}, "1": {"blend": {"input": "slope", "circular": false, "smoothing": -1, "clips": {"0": "tail_along", "0.5": "tail_along_half", "1": "tail_along_lean"}}}}}, "loop": true, "blendIn": 0.1},
+            "climb_over": {"blend": {"input": "lands", "circular": false, "smoothing": 0.08, "clips": {"-0.9": "trail", "0": "still", "0.204": {"blend": {"input": "slope", "circular": false, "smoothing": -1, "clips": {"0": "tail_along_10", "0.5": "tail_along_10_half", "1": "tail_along_10_lean"}}}, "0.299": {"blend": {"input": "slope", "circular": false, "smoothing": -1, "clips": {"0": "tail_along_9", "0.5": "tail_along_9_half", "1": "tail_along_9_lean"}}}, "0.367": {"blend": {"input": "slope", "circular": false, "smoothing": -1, "clips": {"0": "tail_along_8", "0.5": "tail_along_8_half", "1": "tail_along_8_lean"}}}, "0.435": {"blend": {"input": "slope", "circular": false, "smoothing": -1, "clips": {"0": "tail_along_7", "0.5": "tail_along_7_half", "1": "tail_along_7_lean"}}}, "0.516": {"blend": {"input": "slope", "circular": false, "smoothing": -1, "clips": {"0": "tail_along_6", "0.5": "tail_along_6_half", "1": "tail_along_6_lean"}}}, "0.611": {"blend": {"input": "slope", "circular": false, "smoothing": -1, "clips": {"0": "tail_along_5", "0.5": "tail_along_5_half", "1": "tail_along_5_lean"}}}, "0.701": {"blend": {"input": "slope", "circular": false, "smoothing": -1, "clips": {"0": "tail_along_4", "0.5": "tail_along_4_half", "1": "tail_along_4_lean"}}}, "0.788": {"blend": {"input": "slope", "circular": false, "smoothing": -1, "clips": {"0": "tail_along_3", "0.5": "tail_along_3_half", "1": "tail_along_3_lean"}}}, "0.87": {"blend": {"input": "slope", "circular": false, "smoothing": -1, "clips": {"0": "tail_along_2", "0.5": "tail_along_2_half", "1": "tail_along_2_lean"}}}, "0.938": {"blend": {"input": "slope", "circular": false, "smoothing": -1, "clips": {"0": "tail_along_1", "0.5": "tail_along_1_half", "1": "tail_along_1_lean"}}}, "1": {"blend": {"input": "slope", "circular": false, "smoothing": -1, "clips": {"0": "tail_along", "0.5": "tail_along_half", "1": "tail_along_lean"}}}}}, "loop": true, "blendIn": 0.12},
+            "climb_off": {"blend": {"input": "lands", "circular": false, "smoothing": 0.08, "clips": {"-0.9": "trail", "0": "still", "0.204": {"blend": {"input": "slope", "circular": false, "smoothing": -1, "clips": {"0": "tail_along_10", "0.5": "tail_along_10_half", "1": "tail_along_10_lean"}}}, "0.299": {"blend": {"input": "slope", "circular": false, "smoothing": -1, "clips": {"0": "tail_along_9", "0.5": "tail_along_9_half", "1": "tail_along_9_lean"}}}, "0.367": {"blend": {"input": "slope", "circular": false, "smoothing": -1, "clips": {"0": "tail_along_8", "0.5": "tail_along_8_half", "1": "tail_along_8_lean"}}}, "0.435": {"blend": {"input": "slope", "circular": false, "smoothing": -1, "clips": {"0": "tail_along_7", "0.5": "tail_along_7_half", "1": "tail_along_7_lean"}}}, "0.516": {"blend": {"input": "slope", "circular": false, "smoothing": -1, "clips": {"0": "tail_along_6", "0.5": "tail_along_6_half", "1": "tail_along_6_lean"}}}, "0.611": {"blend": {"input": "slope", "circular": false, "smoothing": -1, "clips": {"0": "tail_along_5", "0.5": "tail_along_5_half", "1": "tail_along_5_lean"}}}, "0.701": {"blend": {"input": "slope", "circular": false, "smoothing": -1, "clips": {"0": "tail_along_4", "0.5": "tail_along_4_half", "1": "tail_along_4_lean"}}}, "0.788": {"blend": {"input": "slope", "circular": false, "smoothing": -1, "clips": {"0": "tail_along_3", "0.5": "tail_along_3_half", "1": "tail_along_3_lean"}}}, "0.87": {"blend": {"input": "slope", "circular": false, "smoothing": -1, "clips": {"0": "tail_along_2", "0.5": "tail_along_2_half", "1": "tail_along_2_lean"}}}, "0.938": {"blend": {"input": "slope", "circular": false, "smoothing": -1, "clips": {"0": "tail_along_1", "0.5": "tail_along_1_half", "1": "tail_along_1_lean"}}}, "1": {"blend": {"input": "slope", "circular": false, "smoothing": -1, "clips": {"0": "tail_along", "0.5": "tail_along_half", "1": "tail_along_lean"}}}}}, "loop": true, "blendIn": 0.08},
+            "climb_in": {"blend": {"input": "slope", "circular": false, "smoothing": -1, "clips": {"0": "tail_in", "0.5": "tail_in_half", "1": "tail_in_lean"}}, "loop": false, "blendIn": 0.12}
+          }
+        },
+        {
+          "name": "calms",
+          "mode": "additive",
+          "reference": "still",
+          "bones": ["tail_001", "tail_002", "tail_003", "tail_004", "tail_005", "tail_006", "tail_007", "tail_008", "tail_009", "tail_010", "tail_011", "tail_012", "tail_013", "tail_014", "tail_015", "tail_016"],
+          "states": {
+            "climb": {"blend": {"input": "gait", "circular": false, "smoothing": -1, "clips": {"0": {"blend": {"input": "lands", "circular": false, "smoothing": 0.08, "clips": {"0": "tail_calm_0", "0.299": "tail_calm_0", "0.543": "tail_calm_3", "0.774": "tail_calm_2", "1": "tail_calm_1"}}}, "1": {"blend": {"input": "lands", "circular": false, "smoothing": 0.08, "clips": {"0": "tail_calm_fast_0", "0.299": "tail_calm_fast_0", "0.543": "tail_calm_fast_3", "0.774": "tail_calm_fast_2", "1": "tail_calm_fast_1"}}}}}, "loop": true, "blendIn": 0.2}
+          }
+        }
+      ]
+    },
+    "over rock, ridden": {
+      "comment": "src/Crawl/Ride.Crawl.cs. By \"slope\", here how much its toes hold it: 0, it goes as on the ground, to 1, it hangs on the rock. crawl and goes_on go on in the stride of the state before. The layers bend its back, its neck and its tail, each by a number the engine has no use for here, 1000 and so many degrees (src/Crawl/CrawlBends.cs); the engine's own never come near 900.",
+      "states": {
+        "goes_on": {"over": "goes", "loop": true, "sync": true, "blendIn": 0.05},
+        "crawl": {"blend": {"input": "slope", "circular": false, "smoothing": -1, "clips": {"0": {"over": "goes"}, "1": {"blend": {"input": "gait", "circular": false, "smoothing": 0.2, "clips": {"0": {"blend": {"input": "turn", "circular": false, "smoothing": -1, "clips": {"-1": "climb_left", "0": "climb", "1": "climb_right"}}}, "30": "climb_fast", "90": "scurry"}}}}}, "loop": true, "sync": true, "blendIn": 0.03},
+        "crawl_on": {"blend": {"input": "slope", "circular": false, "smoothing": -1, "clips": {"0": {"over": "goes"}, "1": {"blend": {"input": "gait", "circular": false, "smoothing": 0.2, "clips": {"0": {"blend": {"input": "turn", "circular": false, "smoothing": -1, "clips": {"-1": "climb_left", "0": "climb", "1": "climb_right"}}}, "30": "climb_fast", "90": "scurry"}}}}}, "loop": true, "blendIn": 0.25},
+        "crawl_idle": {"blend": {"input": "slope", "circular": false, "smoothing": -1, "clips": {"0": "idle", "1": "climb_idle"}}, "loop": true, "blendIn": 0.3},
+        "crawl_turn_left": {"blend": {"input": "slope", "circular": false, "smoothing": -1, "clips": {"0": "turn_left", "1": "climb_turn_left"}}, "loop": true, "blendIn": 0.25},
+        "crawl_turn_right": {"blend": {"input": "slope", "circular": false, "smoothing": -1, "clips": {"0": "turn_right", "1": "climb_turn_right"}}, "loop": true, "blendIn": 0.25},
+        "crawl_back": {"blend": {"input": "slope", "circular": false, "smoothing": -1, "clips": {"0": "walk_back", "1": "climb_back"}}, "loop": true, "blendIn": 0.25}
+      },
+      "layers": [
+        {"name": "lies", "mode": "additive", "reference": "still", "bones": [
+            "pelvis", "spine_001", "spine_002", "spine_003", "spine_004", "spine_005", "spine_006", "neck_001", "neck_002", "neck_003", "neck_004", "head", "jaw", "throat", "tail_001",
+            "tail_002", "tail_003", "tail_004", "tail_005", "tail_006", "tail_007", "tail_008", "tail_009", "tail_010", "tail_011", "tail_012", "tail_013", "tail_014", "tail_015",
+            "tail_016", "seat", "shoulder_L", "upper_arm_L", "forearm_L", "forefoot_L", "pelvis_hip_L", "thigh_L", "lower_leg_L", "hind_foot_L", "arm_root_L", "elbow_L", "hip_root_L",
+            "knee_L", "rib_L", "cloth_L", "eye_L", "lid_up_L", "lid_low_L", "lid_up_half_L", "lid_low_half_L", "shoulder_R", "upper_arm_R", "forearm_R", "forefoot_R", "pelvis_hip_R",
+            "thigh_R", "lower_leg_R", "hind_foot_R", "arm_root_R", "elbow_R", "hip_root_R", "knee_R", "rib_R", "cloth_R", "eye_R", "lid_up_R", "lid_low_R", "lid_up_half_R",
+            "lid_low_half_R"
+          ], "states": {
+          "goes_on": {"blend": {"input": "lands", "circular": false, "smoothing": 0.15, "clips": {"-0.9": "trail", "0": "still"}}, "loop": true, "blendIn": 0.05},
+          "crawl": {"blend": {"input": "lands", "circular": false, "smoothing": 0.15, "clips": {"-0.9": "trail", "0": "still"}}, "loop": true, "blendIn": 0.03},
+          "crawl_on": {"blend": {"input": "lands", "circular": false, "smoothing": 0.15, "clips": {"-0.9": "trail", "0": "still"}}, "loop": true, "blendIn": 0.25},
+          "crawl_idle": {"blend": {"input": "lands", "circular": false, "smoothing": 0.15, "clips": {"-0.9": "trail", "0": "still"}}, "loop": true, "blendIn": 0.3},
+          "crawl_turn_left": {"blend": {"input": "lands", "circular": false, "smoothing": 0.15, "clips": {"-0.9": "trail", "0": "still"}}, "loop": true, "blendIn": 0.25},
+          "crawl_turn_right": {"blend": {"input": "lands", "circular": false, "smoothing": 0.15, "clips": {"-0.9": "trail", "0": "still"}}, "loop": true, "blendIn": 0.25},
+          "crawl_back": {"blend": {"input": "lands", "circular": false, "smoothing": 0.15, "clips": {"-0.9": "trail", "0": "still"}}, "loop": true, "blendIn": 0.25}
+        }},
+        {"name": "bend_neck", "mode": "additive", "reference": "still", "bones": ["neck_001", "neck_002", "neck_003", "neck_004"], "loop": true,
+         "blend": {"input": "0x399D81A5", "circular": false, "smoothing": -1, "clips": {"0": "still", "900": "still", "950": "bend_neck_down", "1000": "still", "1050": "bend_neck_up"}}},
+        {"name": "bend_chest", "mode": "additive", "reference": "still", "bones": ["spine_005", "spine_006"], "loop": true,
+         "blend": {"input": "0xA6A829B0", "circular": false, "smoothing": -1, "clips": {"0": "still", "900": "still", "955": "bend_chest_down", "1000": "still", "1045": "bend_chest_up"}}},
+        {"name": "bend_loins", "mode": "additive", "reference": "still", "bones": ["spine_001", "spine_002"], "loop": true,
+         "blend": {"input": "0x6728F981", "circular": false, "smoothing": -1, "clips": {"0": "still", "900": "still", "955": "bend_loins_down", "1000": "still", "1045": "bend_loins_up"}}},
+        {"name": "bend_tail_1", "mode": "additive", "reference": "still", "bones": ["tail_002", "tail_004"], "loop": true,
+         "blend": {"input": "0x3C857884", "circular": false, "smoothing": -1, "clips": {"0": "still", "900": "still", "945": "bend_tail_1_down", "1000": "still", "1055": "bend_tail_1_up"}}},
+        {"name": "bend_tail_2", "mode": "additive", "reference": "still", "bones": ["tail_006", "tail_008"], "loop": true,
+         "blend": {"input": "0x8A0FF150", "circular": false, "smoothing": -1, "clips": {"0": "still", "900": "still", "945": "bend_tail_2_down", "1000": "still", "1055": "bend_tail_2_up"}}},
+        {"name": "bend_tail_3", "mode": "additive", "reference": "still", "bones": ["tail_010", "tail_012"], "loop": true,
+         "blend": {"input": "0xE8AAD2A8", "circular": false, "smoothing": -1, "clips": {"0": "still", "900": "still", "945": "bend_tail_3_down", "1000": "still", "1055": "bend_tail_3_up"}}},
+        {"name": "bend_tail_4", "mode": "additive", "reference": "still", "bones": ["tail_014", "tail_016"], "loop": true,
+         "blend": {"input": "0x198E319E", "circular": false, "smoothing": -1, "clips": {"0": "still", "900": "still", "945": "bend_tail_4_down", "1000": "still", "1055": "bend_tail_4_up"}}},
+        {"name": "bend_tail_side", "mode": "additive", "reference": "still", "bones": ["tail_001", "tail_003", "tail_005", "tail_007", "tail_009", "tail_011"], "loop": true,
+         "blend": {"input": "0x85218118", "circular": false, "smoothing": -1, "clips": {"0": "still", "900": "still", "915": "bend_tail_side_left", "1000": "still", "1085": "bend_tail_side_right"}}}
+      ]
+    },
+    "stored heat": {
+      "states": {
+        "shield_in": {"clip": "shield_in", "loop": false, "blendIn": 0.12},
+        "shield": {"clip": "shield", "loop": true, "blendIn": 0.12},
+        "shield_out": {"clip": "shield_out", "loop": false, "blendIn": 0.12},
+        "updraft_in": {"clip": "updraft_in", "loop": false, "blendIn": 0.2},
+        "updraft": {"clip": "updraft", "loop": true, "blendIn": 0.12},
+        "updraft_out": {"clip": "updraft_out", "loop": false, "blendIn": 0.12}
+      }
+    },
+    "at its den": {
+      "states": {
+        "cool_watch": {"clip": "cool_watch", "loop": true, "blendIn": 0.4},
+        "cool_in": {"clip": "cool_in", "loop": false, "blendIn": 0.3},
+        "cool_rest": {"clip": "cool_rest", "loop": true, "blendIn": 0.3},
+        "cool_flare": {"clip": "cool_flare", "loop": false, "blendIn": 0.15},
+        "cool_low": {"clip": "cool_low", "loop": false, "blendIn": 0.3},
+        "scurry": {"clip": "scurry", "loop": true, "blendIn": 0.15}
+      }
+    }
+  },
+  "idles": [{"clip": "idle_look"}],
+  "parts": {
+    "armour": {"made": ["t1", "t4", "l2"]},
+    "home": {
+      "wide_bed": true, "bed_back": 0.2, "drink_stand": 3.19, "eat_stand": 3.21, "drink_low_stand": 2.32,
+      "clips": {"bed_down": 3.0, "bed_drop": 3.0, "bed_rest": 10.0, "bed_sleep": 12.0, "bed_up": 2.4, "bed_up_quick": 1.2, "bed_wake": 2.0, "drink": 9.0, "drink_in": 3.0, "drink_low": 9.0, "drink_low_in": 2.0, "drink_low_out": 2.0, "drink_out": 3.0, "eat_trough": 10.0, "eat_trough_in": 3.0, "eat_trough_out": 3.0, "bed_flat_in": false, "bed_flat": false, "bed_flat_out": false, "nap_in": false, "nap": false, "nap_out": false},
+      "wired": ["bed_down", "bed_drop", "bed_rest", "bed_sleep", "bed_up", "bed_up_quick", "bed_wake", "drink", "drink_in", "drink_low", "drink_low_in", "drink_low_out", "drink_out", "eat_trough", "eat_trough_in", "eat_trough_out"]
+    },
+    "yard": {
+      "tags": ["basker", "ember"], "clips": {"bask": 12.0, "bask_in": 3.0, "bask_out": 2.4, "greet": 7.0, "groom_in": false, "groom": false, "groom_out": false, "play": false, "yard_shake": false, "roll": false}, "wired": ["bask", "bask_in", "bask_out", "greet"], "solo": [{"clip": "bask", "loop_seconds": 12.0, "weight": 1.4}],
+      "meetings": [
+        {"kind": "bask", "with": ["basker"], "ahead": 0.0, "side": 4.1, "angle": 0, "second_delay": 0.5, "in_clip": "bask_in", "loop_clip": "bask", "out_clip": "bask_out", "loop_seconds": 12.0, "weight": 1.4},
+        {"kind": "greet", "with": ["ember"], "ahead": 5.7, "angle": 180, "second_delay": 0.15, "clip": "greet", "weight": 0.8},
+        {"kind": "greet", "with": ["longjaw"], "ahead": 6.46, "angle": 180, "second_delay": 0.3, "clip": "greet", "weight": 0.8},
+        {"kind": "greet", "with": ["shelled"], "ahead": 5.73, "angle": 180, "second_delay": 0.3, "clip": "greet", "weight": 0.8}
+      ],
+      "can_greet_roost": true, "nest_greet_clip": "greet", "nest_greet_delay": 1.2, "nest_greet_min_size": 0, "nest_greet_exclude_armor": [], "nest_greet_distances": [[0.6, 7.02], [0.8, 8.22], [1.0, 9.41], [1.2, 10.47]]
+    },
+    "herds": {
+      "map": "salamander",
+      "size": [1, 1],
+      "chance": 2.0,
+      "coats": {"salamander-ember": ["Steppes"], "salamander-ash": ["AncientLand"]},
+      "likes": {"Grassland": false, "Steppes": 1, "Wetland": false, "Deepforest": false, "Desert": false, "ColdHeights": false, "AncientLand": 0.35},
+      "room": {"needs": 1.5, "reaches": 3.6, "apart": 6, "clear": 2.4, "clear_running": 2.4},
+      "tamed": {"food": [[1492892444, 1], [2512460235, 1.5], [2968802610, 1], [385885887, 1], [1460600097, 1], [2306767560, 1]], "offers_within": 5, "offers_at": [0.95, 0.64, 1.7]},
+      "acts": {
+        "graze": false,
+        "browse": false,
+        "rest": false,
+        "uneasy": false,
+        "aside": false,
+        "startle": false,
+        "shake": false,
+        "look": "idle_look",
+        "winded": "idle_winded",
+        "eat": {"clip": "idle_look", "takes": 0.56}
+      },
+      "bucks": false,
+      "avoids": ["village", "camp", "enemy-camp", "elixir-well", "shroud-lair"],
+      "ground": [3445636557, 2851443310],
+      "cools": {
+        "dens": {
+          "comment": "Wall foot x,y,z, outward yaw, hand, lip height and Kiln Place.NameTag: a place within region metres that is there wherever the den's land is loaded. Surveyed in 1326332. Each passes DenSurvey, and its whole ride was won on a live server (2026-12-30): things the game has placed there show in no other way. Young in the Steppes: Abandoned Watchtower, Obscura Catacombs, Ouroboros Temple. Old in the Ancient Land: Council Chamber, Cinder’s Ascent, Andromeda’s Eye, Construct Ruin.",
+          "young": [
+            [5620, 855.5, 2032, 90, -1, 9.5, 617972788],
+            [6223.5, 917.93, 4018, 90, 1, 10, 4054750259],
+            [7053.5, 868, 3030, 90, 1, 12.5, 1776934417]
+          ],
+          "old": [
+            [7766, 1001.19, 8012, -90, 1, 11.5, 3356527264],
+            [7100.5, 924, 8278, -90, -1, 10.5, 748437067],
+            [6046, 884, 8291.5, 0, -1, 10, 1044639671],
+            [8053, 945.93, 8358, 90, -1, 11.5, 3749715022]
+          ],
+          "lava": 34, "limestone": 3445636557, "basalt": 2851443310,
+          "rock": [3445636557, 2851443310, 631520303, 885155884, 1401630464],
+          "region": 980, "older": 0.17, "out": 3.5, "across": 3, "high": 8,
+          "room": 3.5, "bank": 1.5, "rough": 2, "even": 1.1, "rows": 6
+        },
+        "stone": {
+          "water": [3833797336, 2395034423, 1053852637],
+          "vent": 1.7, "back": 5, "reach": 2.5, "leaves": 24, "side": 0.57, "beside": 1.7,
+          "still": 0.24, "steam": 6, "flares": 3.5, "settles": 10, "low": 1.2, "settle_in": 1.6, "scurry": 4.4, "amber": 0.36, "dim": 0.1
+        },
+        "ride": {
+          "up": 1.8, "speed": 1.05, "clear": 1.46, "near": 1.25, "hold": 5.5,
+          "warm": 0.036, "retry": 3, "approach": 0.35, "stuck": 4, "sits_pose": "sit"
+        },
+        "signs": {
+          "interval": 7, "stride": 1.2, "side": 0.32, "within": 60,
+          "volume": 0.35, "faint": 0.22, "offset": 0.055, "drip": 0.7,
+          "print": "salamander-den-print", "douse": "salamander-douse", "vent": "salamander-vent",
+          "steam": "salamander-steam", "wet": "salamander-seep"
+        },
+        "clips": {
+          "watch": "cool_watch", "into": "cool_in", "rest": "cool_rest", "flare": "cool_flare", "low": "cool_low",
+          "climb": "climb", "cling": "climb_idle", "scurry": "scurry"
+        }
+      }
+    },
+    "clings": {
+      "speed": 1.8,
+      "sprint": 3.0,
+      "turn": 90,
+      "arc": 60,
+      "ease": 0.3,
+      "half_length": 1.01,
+      "half_width": 0.81,
+      "chest": 0.62,
+      "clearance": 0.035,
+      "reach": 2.65,
+      "cost": 0.85,
+      "push": 3.5,
+      "starts": {
+        "angle": 50, "edge_angle": 60, "height": 2.0, "room": 4.0, "drop": 3.0,
+        "pushes": [0.15, 0.05], "pushes_at": [1.8, 8], "enters": 5.5, "eases": 0.4
+      },
+      "air_in": [0.28, 0.30, 0.70],
+      "off": [0.16, 0.18, 0.62, 1.0],
+      "slip": 0.25,
+      "slips_for": 1.2,
+      "never": [34, 51],
+      "join": [
+        [0, 2.62, 0, 0], [0.2, 1.84, 0.08, 13], [0.4, 1.1, 0.38, 33],
+        [0.6, 0.55, 0.84, 56], [0.8, 0.17, 1.28, 77], [1, 0, 1.62, 90]
+      ],
+      "over": [
+        [0, -1, 0, 90], [0.2, -0.68, 0, 90], [0.45, -0.34, 0, 78], [0.7, -0.07, 0.22, 43],
+        [0.95, 0, 0.66, 11], [1.15, 0, 1.04, 1], [1.3, 0, 1.32, 0]
+      ],
+      "tail_ahead": 0.1, "tail_leans": 40, "tail_tips": [1.0, 1.26],
+      "tail_along": [[1.62, 1], [5.3, 0]],
+      "crawl": {
+        "comment": "Ridden (src/Crawl). The numbers above are those of the wild one at its den. body: metres ahead of its place and over its feet as it stands; the rest in metres, seconds, degrees, m/s.",
+        "body": {
+          "feet": [0.86, -1.1], "bends": [0.52, -0.7], "spine": 0.86, "belly": 0.26, "neck": [1.08, 0.84], "head": [2.35, 0.72],
+          "tail": [[-1.27, 0.76], [-1.95, 0.685], [-2.635, 0.55], [-3.32, 0.39], [-4.0, 0.22]],
+          "most": [50, 45, 45, 55], "shares": [0.8, 0.4], "swings": [85, 0.35], "swing_shares": [0.5, 0.3, 0.2, 0]
+        },
+        "ball": 0.35, "looks_ahead": 2.8, "looks_behind": 3.6, "fits": 2.3, "aside": 0.5,
+        "grips": [32, 62], "rock": [0.72, 0.65, 4.2, 8], "strides": [[0, 0.7333], [30, 0.5], [90, 0.3667]],
+        "starts": [42, 0.5], "ends": [36, 0.35], "sees": [0.9, 0.4], "rests": 1.2,
+        "leans_out": -0.8, "walks_on": 0.8, "brakes": 14, "drops": [60, 2.5, 5, 3], "assists": 70, "falls": 14, "jumps": [3.5, 5.5, 2.5], "most": 14,
+        "spring": 13, "damped": 0.85, "swings_most": [130, 42], "hastens": 2.5, "eases": [0.16, 0.12, 0.14, 0.16, 0.2, 0.25, 0.3],
+        "view": {
+          "distance": 9.4, "off_rock": 2.5, "high": -0.3, "behind": -0.6, "rider": [0.12, 1.75], "closer": [0.25, 1.5, 0.15],
+          "sees": 2.6, "places": 0.8, "early": 0.3, "stride": 0.9, "every": 0.17, "looks": 9, "ball": 0.7, "enough": 6.5, "middle": 17, "least": 1.8,
+          "comes": 0.7, "leaves": [0.6, 3], "waits": 0.3, "within": 0.35, "sooner": 0.55, "hand": [3, 0.45, 0.13, 1.3, 0.15, 4, 0.4], "careful": [1.25, 4], "closes": [5, 2, 0.35], "out": [1, 1.3, 0.9], "good": 5.6, "hurries": 75, "urgent": 1, "costs": [6, 2.5, 8, 0.005, 0.008], "spare": 0.08, "lags": 0.17, "lags_most": 0.45,
+          "down": 82, "turns": 28, "rests_for": 0.5
+        }
+      }
+    },
+    "heat": {
+      "moving": 0.015, "vent": 0.075, "water": 0.20, "depth": 0.15,
+      "near": 4, "lava": 34, "bank": 1.5,
+      "plants": {
+        "comment": "Until the kit replaces them from the clip footfalls. Seconds into the loop, metres right, metres forward.",
+        "walk": {"seconds": 0.8667, "feet": [[0, -0.84, -0.475], [0.0667, 0.78, 1.635], [0.4333, 0.84, -0.475], [0.5, -0.78, 1.635]]},
+        "walk_back": {"seconds": 0.8667, "feet": [[0, -0.84, -1.327], [0.0667, 0.78, 0.783], [0.4333, 0.84, -1.327], [0.5, -0.78, 0.783]]},
+        "trot": {"seconds": 0.6, "feet": [[0, -0.84, -0.47], [0.0167, 0.78, 1.64], [0.3, 0.84, -0.47], [0.3167, -0.78, 1.64]]},
+        "gallop": {"seconds": 0.5, "feet": [[0.1333, -1.06, -0.7], [0.1667, 1.06, -0.7], [0.35, -0.78, 1.75], [0.4, 0.78, 1.75]]},
+        "climb": {"seconds": 0.7333, "feet": [[0, -0.82, -0.54], [0, 0.80, 1.26], [0.3667, 0.82, -0.54], [0.3667, -0.80, 1.26]]}
+      },
+      "trail": {
+        "cost": 0.013, "seconds": 8, "limit": 40, "radius": 0.85, "strength": 0.32,
+        "mark": "salamander-print", "embers": "salamander-embers", "sound": "salamander-print"
+      },
+      "shield": {"cost": 0.40, "seconds": 4, "again": 10, "stops": 0.60, "effect": "salamander-shield"},
+      "updraft": {"cost": 0.65, "seconds": 8, "height": 30, "radius": 10, "strength": 7, "effect": "salamander-updraft"}
+    },
+    "moves": [
+      {"name": "bite", "slot": 4, "clip": "bite", "stand_in": "roll_miss", "hits_at": 0.4, "ahead": 2.75, "radius": 1.55, "height": 1.3, "strength": 1.05, "reaction": "Medium", "push": 30, "again": 3.5, "stamina": 0.06, "speed": 3,
+       "behind": {"clip": "tail", "stand_in": "roll_slip", "hits_at": 0.42, "ahead": -2.8}}
+    ]
+  }
+}

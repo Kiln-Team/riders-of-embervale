@@ -20,6 +20,14 @@ internal sealed class LiveHorseHud(LiveWorld world, NetChannel channel) : IHorse
         return EntityId.None;
     }
 
+    public MountainHud MountainOf(EntityId player)
+    {
+        foreach (var ride in world.Herd.Saddle.Rides)
+            if (ride.Rider == player && ride.Phase == RidePhase.Seated)
+                return MountainHud.Of(ride, Settings.Rules);
+        return Wild?.WonFlight(player) is { } flight ? MountainHud.JustWon(Settings.Rules, flight) : default;
+    }
+
     public HorseWind? WindOf(EntityId horse) => world.Herd.Winds.Of(horse);
     public bool Tires => Settings.Rules.HorsesTire;
     public CareRules CareRules => Settings.Rules.Care;

@@ -2790,6 +2790,75 @@ public sealed class HomeLifeTests
     }
 
     [Theory]
+    [InlineData("nothing", true)]
+    [InlineData("a wall ahead", false)]
+    [InlineData("a player ahead", false)]
+    [InlineData("a fence at its side", false)]
+    public void APounceWithOpenWingsNeedsRoomAheadAndAtBothSides(string inTheWay, bool plays)
+    {
+        using var both = TwoMounts.Load();
+        var (_, book, host, home, player, _) = MakeWorld();
+        host.FakeStates["play_pounce"] = 9842;
+        host.Players.Add(new(0, 0, 25));
+        var mount = Mounts.Find("gryphon")!;
+        var bed = book.OnPropJoined(new(1), StablePieceKind.WideStrawBed, default, 0)!;
+        Assert.True(book.Assign(player, bed.Id, Guid.NewGuid(), mount, false, null, mount.Coats[0].Key, null, wanders: true).Ok);
+        home.Tick(0.25);
+        var live = Assert.Single(home.Active);
+        live.WasWandering = true;
+        if (inTheWay == "a player ahead") host.Players.Add(new(0, 0, 8 + 3.5));
+        // Its own steps are short. Only the look ahead is this long.
+        host.ClearCheck = (_, _, distance, _) => inTheWay == "a wall ahead" && distance > 3 ? Probe.No : Probe.Yes;
+        var (checks, span) = (0, 0.0);
+        host.YardClearCheck = (_, _, distance, _, _, _) =>
+        {
+            if (checks++ > 0) return Probe.Later;
+            span = distance;
+            return inTheWay == "a fence at its side" && distance > 6 ? Probe.No : Probe.Yes;
+        };
+        for (var turn = 0; turn < 200 && live.Routine != HomeRoutine.YardSoloAct; turn++)
+        {
+            host.Bodies[live.Body] = (new(0, 0, 8), 0);
+            live.Routine = HomeRoutine.Standing;
+            live.Timer = 0;
+            checks = 0;
+            home.Tick(0.25);
+        }
+        Assert.Equal(plays, live.Routine == HomeRoutine.YardSoloAct);
+        if (!plays) return;
+        Assert.Equal("play_pounce", live.ActiveClip);
+        Assert.Equal(1, checks);
+        Assert.Equal(6.6, span, 2);
+    }
+
+    /// <summary>How far its skin reaches to a side, measured in gryphon-yard-clips.glb. Kiln's box is 0.2 m wider than what is asked for.
+    /// The pounce's wing tips go out to 3.67 m for a moment, higher than that box.</summary>
+    [Theory]
+    [InlineData("preen", 2.70)]
+    [InlineData("stretch", 2.98)]
+    [InlineData("play_pounce", 3.50)]
+    public void TheGryphonsWingsHaveTheRoomTheyTakeInTheYard(string clip, double reach)
+    {
+        using var both = TwoMounts.Load();
+        Assert.InRange(Mounts.Find("gryphon")!.Yard!.Solo.Single(s => s.Clip == clip).ClearSide + 0.2, reach - 0.001, reach + 0.1);
+    }
+
+    [Fact]
+    public void TheGryphonGreetsAndPlaysOnlyWithClipsBothHave()
+    {
+        using var both = TwoMounts.Load();
+        var yard = Mounts.Find("gryphon")!.Yard!;
+        Assert.Equal(["greet", "play_pounce", "preen", "stretch"], yard.Clips.Keys.Order());
+        Assert.Equal(yard.Clips.Keys.Order(), yard.Wired.Order());
+        foreach (var meeting in yard.Meetings)
+        {
+            var partners = Mounts.All.Where(m => m.Yard is { } own && own.MatchesAnyTag(meeting.WithTags)).ToArray();
+            Assert.NotEmpty(partners);
+            Assert.All(partners, m => Assert.NotNull(m.Yard!.WiredClipId(meeting.SecondClipName)));
+        }
+    }
+
+    [Theory]
     [InlineData(true)]
     [InlineData(false)]
     public void PlayChecksSpaceBehindBothActualPartnersWithOnePlacementPerFrame(bool blocked)

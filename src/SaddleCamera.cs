@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: MIT
+using System.Numerics;
 using Kiln;
 
 namespace WarHorse;
@@ -40,8 +41,16 @@ internal sealed class SaddleCamera
     private (FlightFeel For, CameraProfile Profile)? _follows;
     /// <summary>The view that goes along with the speed was refused: for the rest of this ride it is the one that doesn't.</summary>
     private bool _plain;
-    /// <summary>Which view the lease is asked for and which it shows. Two nulls mean the steady view.</summary>
-    private (FlightFeel? Air, RideFeel? Ride) _asks, _shows;
+    /// <summary>The numbers of the view of one that crawls over rock; null for any other animal. It has the same view everywhere, and <see cref="CrawlView"/> says how far back it is and how far down it looks.</summary>
+    private readonly CrawlNumbers? _crawls;
+    private readonly float _scale;
+    private CrawlView? _over;
+    private ViewTurns _turns;
+    private CrawlFrame? _frame;
+    /// <summary>That was refused: for the rest of this ride it is a plain one.</summary>
+    private bool _level;
+    private ((RideFeel? Ride, CrawlFrame Frame) For, CameraProfile Profile)? _rocks;
+    private (FlightFeel? Air, RideFeel? Ride, CrawlFrame? Crawl) _asks, _shows;
     /// <summary>When the lease's own way in is over: a change before that would cut it short.</summary>
     private double _settled, _comesIn;
 
@@ -49,8 +58,44 @@ internal sealed class SaddleCamera
     internal bool Flies { get; set; }
     /// <summary>What its player wants of it up there; they can change that while they fly.</summary>
     internal FlightFeel Wanted { get; set; }
-    private (FlightFeel? Air, RideFeel? Ride) Now => Flies ? (Wanted, null) : (null, _plainRide ? null : _riding);
-    internal CameraOverride View => _view with { Profile = Flies ? InTheAir(Wanted) : Now.Ride is { } feel ? OnLand(feel) : _ground };
+    private (FlightFeel? Air, RideFeel? Ride, CrawlFrame? Crawl) Now => Flies ? (Wanted, null, null) : (null, _plainRide ? null : _riding, _frame);
+
+    /// <summary>What it is like over rock now; null for the plain view.</summary>
+    internal CrawlFrame? Over => _frame;
+
+    /// <summary>Where one that crawls is in this step, and how it goes on (<see cref="CrawlView"/>).</summary>
+    internal void Crawls(in CrawlSeen seen, CrawlAhead way)
+    {
+        if (_crawls is null || _level || Flies) return;
+        // As long as the view isn't there yet, or is on its way there, it stays as it began.
+        if (Lease.Value == 0 || _ending || _stopped || _giving || _host.NowSeconds() < _settled) return;
+        if (_over is null)
+        {
+            _over = new(_crawls, way, _turns);
+            _over.Starts();
+        }
+        if (_host.ViewOf(_rider) is not { } view) return;
+        if (_over.Step(seen with { Yaw = view.Yaw, Pitch = view.Pitch, Menu = view.Menu })) _frame = _over.Frame;
+    }
+
+    /// <summary>The view of one that crawls: from a point over its back, which stands off the rock with it. What it is nearer or farther goes the way of what the speed adds, for Kiln eases that by itself and the mouse feels nothing of it.</summary>
+    internal CameraProfile OverRock(RideFeel? feel, CrawlFrame frame)
+    {
+        if (_rocks is { } made && made.For == (feel, frame)) return made.Profile;
+        var v = _crawls!.View;
+        var goes = feel is { } wanted ? _steps.Camera(wanted) : null;
+        var rows = goes?.BySpeed ?? [new(0, 0, 0), new(_crawls.Rock.From, 0, 0)];
+        // The middle comes a little after the animal, and the camera with it: that isn't to look like more room. With the camera near it is on its rider, and stays there.
+        var far = Math.Max(1 - frame.Close, 0.001f);
+        var camera = new AirCamera([.. rows.Select(r => r with { Back = r.Back - Math.Min(v.LagsMost, v.Lags * r.Speed) * far + frame.Distance - v.Distance })],
+            frame.Within > 0 ? frame.Within : v.Within, (-v.Lags * far, v.LagsMost * far, 0.25), default, default, default, default, default, default);
+        var (middle, rider) = (_ground.OffsetLocal + Vector3.UnitY * (frame.Out * _scale), new Vector3(0, v.Rider.Y + v.Closes.Over, v.Rider.X) * _scale);
+        var profile = _host.Follows(_ground with { OffsetLocal = Vector3.Lerp(middle, rider, frame.Close), OffsetWorldY = _ground.OffsetWorldY * (1 - frame.Close) }, camera);
+        if (frame.Down != 0 || frame.Rate != 0) profile = ViewHelp.Down(profile, frame.Down, frame.Rate, v.RestsFor, _turns);
+        _rocks = ((feel, frame), profile);
+        return profile;
+    }
+    internal CameraOverride View => _view with { Profile = Flies ? InTheAir(Wanted) : Now.Crawl is { } frame ? OverRock(Now.Ride, frame) : Now.Ride is { } feel ? OnLand(feel) : _ground };
     private CameraProfile OnLand(RideFeel feel)
     {
         if (_rides is not { } rides || rides.For != feel) _rides = rides = (feel, _host.Follows(_ground, _steps.Camera(feel)));
@@ -64,7 +109,7 @@ internal sealed class SaddleCamera
     }
     private readonly CameraOverride _view;
     /// <summary>The same view for a lease that already shows it: a renewal in the middle of a gallop starts nothing anew.</summary>
-    private CameraOverride Goes => View with { Blend = View.Blend! with { In = TimeSpan.Zero } };
+    private CameraOverride Goes => View with { Blend = View.Blend! with { In = TimeSpan.FromMilliseconds(Math.Round(1000 * (_over?.Glides ?? 0))) } };
     /// <summary>The view in the air may still be nearer or wider as the hooves touch: from the one to the other it goes, it doesn't jump.</summary>
     private CameraOverride Lands => View with { Blend = View.Blend! with { In = TimeSpan.FromSeconds(LandsIn) } };
     internal const double LandsIn = 0.6;
@@ -91,7 +136,9 @@ internal sealed class SaddleCamera
         (_host, _rider, _marks) = (host, ride.Rider, mount.Air?.Marks);
         _steps = new(mount);
         var scale = SaddlePolicy.ResolveBodyScale(host.BodyTransform(ride.Id.Body));
+        (_scale, _crawls) = (scale, mount.Clings?.Crawl);
         _ground = host.OutOfRock(SaddlePolicy.Steady(BodyFraming.Orbit(ride.Id.Body, mount.CameraBounds, scale, viewAngleDegrees: 55)));
+        if (_crawls is { View: var rock }) (_ground, _frame) = (SaddlePolicy.OverRock(_ground, rock, scale), new CrawlFrame(rock.Distance));
         _air = SaddlePolicy.InFlight(_ground, scale, mount.Air?.Looks.Pivot.Y ?? 0);
         _view = new CameraOverride(
             Profile: _ground,
@@ -106,7 +153,18 @@ internal sealed class SaddleCamera
             host.Info($"The rider's wider view isn't available for {ride.Id} yet: the player keeps their own camera.");
         }
         else if (blocked) _deferred = true;
-        else Submit(() => host.SetCamera(_rider, View), View);
+        else
+        {
+            Fresh();
+            Submit(() => host.SetCamera(_rider, View), View);
+        }
+    }
+
+    /// <summary>A lease of its own begins: Kiln starts it from no turn.</summary>
+    private void Fresh()
+    {
+        if (_crawls is null || _level) return;
+        (_turns, _over, _frame) = (_host.TurnsOf(_rider), null, new CrawlFrame(_crawls.View.Distance));
     }
 
     // Kiln takes whole milliseconds.
@@ -146,6 +204,7 @@ internal sealed class SaddleCamera
                 _retryAt = now + RetrySeconds;
                 return;
             }
+            Fresh();
             var view = _given ? Returns : View;
             (_deferred, _given, _retryAt) = (false, false, 0);
             Submit(() => _host.SetCamera(_rider, view), view);
@@ -273,6 +332,12 @@ internal sealed class SaddleCamera
             return false;
         }
         if (!_stopped && !result.MayHaveApplied && Retryable(result.ReasonCode) && Retry(now, result.ReasonCode.ToString())) return false;
+        if (!_stopped && !_level && !result.MayHaveApplied && Lease.Value != 0 && _asks.Crawl is not null)
+        {
+            (_level, _over, _frame) = (true, null, null);
+            _host.Info($"The view of {_rider} stays the plain one over rock: {result.ReasonCode} {result.Reason}");
+            return true;
+        }
         if (!_stopped && !_plainRide && !result.MayHaveApplied && Lease.Value != 0 && _asks.Ride is not null)
         {
             _plainRide = true;
@@ -306,7 +371,8 @@ internal sealed class SaddleCamera
     /// <param name="shows">What the lease shows once that is granted; null when it is given back.</param>
     private void Submit(Func<Task<CameraResult>> submit, CameraOverride? shows = null)
     {
-        if (shows is not null) (_asks, _comesIn) = (Now, shows.Blend!.In.TotalSeconds);
+        // The middle of the view on its way off the rock is no such way in: the next request goes on with it.
+        if (shows is not null) (_asks, _comesIn) = (Now, _over is null ? shows.Blend!.In.TotalSeconds : 0);
         try { _pending = submit(); }
         catch (Exception e) when (e is KilnUnavailableException or InvalidOperationException)
         {

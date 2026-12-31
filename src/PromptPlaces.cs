@@ -32,6 +32,7 @@ internal readonly record struct PromptSpots(Vector3 Left, Vector3 Right)
             PromptPart.Tail => Beside(new(0.15f, 1.4f, -1.2f)),
             // It is on its side, and its flank half as high as its back was.
             PromptPart.Lying => Beside(seat with { X = Aside, Y = Math.Max(0.6f, seat.Y / 2) }),
+            PromptPart.Low when mount.Wild?.Plays?.Low is { } low => new(low with { X = low.X - Aside }, low with { X = low.X + Aside }),
             _ => Beside(seat with { X = Aside }),
         };
     }

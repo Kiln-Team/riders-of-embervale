@@ -8,12 +8,15 @@ internal sealed class Air
     internal AirLooks Looks { get; }
     /// <summary>Speeds, turning, braking, crashes, what it costs (parts.flies.wings).</summary>
     internal Wings Wings { get; }
+    internal Soaring? Soaring { get; }
+    internal bool SoarsInAir => Soaring is not null;
     /// <summary>Wing tips, effects, sounds, dust, the rider's camera (parts.flies.marks).</summary>
     internal AirMarks Marks { get; }
 
     /// <remarks>The looks come first: the other two read their moments.</remarks>
     internal Air(MountPart flies)
     {
+        Soaring = flies.Find("soars_in_air") is { } air ? new(air) : null;
         Looks = new(flies["looks"]);
         Wings = new(flies["wings"], Looks);
         Marks = new(flies["marks"], Looks, Wings);

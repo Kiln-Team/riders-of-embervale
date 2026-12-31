@@ -7,7 +7,7 @@ namespace WarHorse;
 /// The running game as a flight sees it: Kiln's calls for flying on a creature, which it has from 0.2.0-dev.33.28 on. Nobody else in the mod names one of
 /// them, and this class is only made where Kiln says that players can fly: on an older one it is never looked at, and the pegasus stays on the ground.
 /// </summary>
-internal sealed class LiveFlight(HorseShow show, HorseTurns turns, Logger log) : IFlightHost, IDiveHost
+internal sealed partial class LiveFlight(HorseShow show, HorseTurns turns, Logger log) : IFlightHost, IDiveHost
 {
     private const string Ridden = "creature_control.flight.ridden", Landing = "creature_control.flight.landing";
     private static bool _saidNo;
@@ -114,12 +114,15 @@ internal sealed class LiveFlight(HorseShow show, HorseTurns turns, Logger log) :
         catch (Exception e) when (e is KilnUnavailableException or InvalidOperationException or ArgumentException) { log.Info($"War Horse {horse}: its air isn't filled up: {e.Message}."); }
     }
 
-    public bool Fly(RideSnapshot ride, in AirOrder order)
+    public bool Fly(RideSnapshot ride, in AirOrder order) =>
+        Drive(ride, new FlightVelocity(order.Velocity, order.Look) { Attitude = order.Attitude });
+
+    private bool Drive(RideSnapshot ride, in FlightVelocity order)
     {
         try
         {
             if (Lease(ride) is not { } lease) return Say("no lease to steer it by");
-            var answer = CreatureControl.DriveFlightVelocity(lease, new FlightVelocity(order.Velocity, order.Look) { Attitude = order.Attitude });
+            var answer = CreatureControl.DriveFlightVelocity(lease, order);
             // Not now is no answer: it is told again in the next step, for as long as it takes, and its rider can get off all the while.
             if (answer == FlightResult.NotReady)
             {
@@ -190,7 +193,7 @@ internal sealed class LiveFlight(HorseShow show, HorseTurns turns, Logger log) :
     public void Show(EntityId horse, in AirPicture picture)
     {
         show.Show(horse, picture.State);
-        turns.Tell(horse, PlainLooks ? 0 : picture.Turn, PlainLooks ? 0 : picture.Climb, picture.Hind);
+        turns.Tell(horse, PlainLooks ? 0 : picture.Turn, PlainLooks ? 0 : picture.Climb, picture.Hind, state: picture.State);
     }
 
     public void Stir(EntityId horse, in AirOverGround now) => _dust.Step(horse, now);

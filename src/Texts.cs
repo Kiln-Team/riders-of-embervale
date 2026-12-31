@@ -18,9 +18,24 @@ internal static class Texts
     /// <summary>The languages with a table of their own.</summary>
     internal static readonly string[] Translated = [Fr, De];
 
-    private static readonly Lazy<IReadOnlyDictionary<string, string>> English = new(() => Read<string>(En));
-    private static readonly Lazy<IReadOnlyDictionary<string, Entry>> French = new(() => Read<Entry>(Fr));
-    private static readonly Lazy<IReadOnlyDictionary<string, Entry>> German = new(() => Read<Entry>(De));
+    internal sealed record Book(IReadOnlyDictionary<string, string> English, IReadOnlyDictionary<string, Entry> French, IReadOnlyDictionary<string, Entry> German)
+    {
+        internal Book With(PackFiles files)
+        {
+            Dictionary<string, T> Add<T>(IReadOnlyDictionary<string, T> previous, string language)
+            {
+                var result = new Dictionary<string, T>(previous, StringComparer.Ordinal);
+                foreach (var (key, value) in files.Json<Dictionary<string, T>>($"i18n/{language}.json"))
+                    if (!result.TryAdd(key, value) && !Equals(previous[key], value))
+                        throw new MountFileException($"i18n/{language}.json would change the existing line {key}");
+                return result;
+            }
+            return new(Add(English, En), Add(French, Fr), Add(German, De));
+        }
+    }
+
+    internal static readonly Book BuiltIn = new(Read<string>(En), Read<Entry>(Fr), Read<Entry>(De));
+    internal static Book Lines = BuiltIn;
 
     /// <summary>A translation: the English it was made from and the text.</summary>
     internal sealed record Entry(string En, string Text);
@@ -46,23 +61,23 @@ internal static class Texts
     }
 
     /// <summary>The line <paramref name="key"/> in this game's own language: for what a player's game draws.</summary>
-    internal static string Local(string key, params object?[] args)
+    internal static string Local(string key, params object?[] args) => Get(LocalLanguage(), key, args);
+
+    internal static string LocalLanguage()
     {
-        string? game = null;
-        try { game = Game.Language; }
-        catch (Exception) { /* English */ }
-        return Get(LanguageFor(game), key, args);
+        try { return LanguageFor(Game.Language); }
+        catch (Exception) { return En; }
     }
 
     /// <summary>The line <paramref name="key"/> in every language, for the places Kiln picks the language itself.</summary>
     internal static UiText Ui(string key) => UiText.Of((En, Get(En, key)), (Fr, Get(Fr, key)), (De, Get(De, key)));
 
-    internal static IReadOnlyDictionary<string, string> EnglishLines => English.Value;
+    internal static IReadOnlyDictionary<string, string> EnglishLines => Lines.English;
 
     internal static IReadOnlyDictionary<string, Entry> Table(string language) => language switch
     {
-        Fr => French.Value,
-        De => German.Value,
+        Fr => Lines.French,
+        De => Lines.German,
         _ => throw new ArgumentOutOfRangeException(nameof(language), language, "no table for this language"),
     };
 

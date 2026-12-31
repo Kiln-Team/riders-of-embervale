@@ -121,6 +121,7 @@ internal sealed partial class WildHerds
             if (plan.Luck < chance * host.Likes(spot, plan.Life)) least = Math.Min(least ?? double.MaxValue, from.To(spot));
         // One that lives at the water goes from the spot to the nearest of it.
         const double goes = WildNumbers.ShoreSteps * WildNumbers.LookApart + WildNumbers.ShoreFar;
+        if (least is { } high && plan.Life.Nests is { } nest) return Math.Max(0, high - nest.Search);
         return least is { } near && plan.Life.Waters is not null ? Math.Max(0, near - goes) : least;
     }
 

@@ -82,6 +82,8 @@ internal sealed class HomeSpecs
 
     /// <summary>Metres behind a Straw Bed's middle along its axis where the animal's origin stands/lies so its sleeping muzzle stays on the bed.</summary>
     internal double BedBack { get; }
+    /// <summary>Folded wings or a long tail can also need the space of the wide bed.</summary>
+    internal bool WideBed { get; }
     /// <summary>Metres from a Water Trough's middle when drinking.</summary>
     internal double DrinkStand { get; }
     /// <summary>Metres from a Feed Trough's middle when eating.</summary>
@@ -102,6 +104,7 @@ internal sealed class HomeSpecs
 
     internal HomeSpecs(MountPart part)
     {
+        WideBed = part.Flag("wide_bed", false);
         BedBack = part.Number("bed_back", 0);
         if (BedBack < 0) throw part.Wrong("bed_back", "cannot be negative");
         DrinkStand = part.Number("drink_stand", HomeLife.TroughStandDistance);

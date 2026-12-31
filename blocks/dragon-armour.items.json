@@ -5,10 +5,10 @@
   "items": {
     "dragon-armor-night": {
       "name": "The Stolen Night",
-      "description": "Nobody born under the Shroud has ever seen a star. The last stargazers painted the whole sky on her wings, so that it is night again for a moment where she flies.",
+      "description": "Nobody born under the Shroud has ever seen a star. The last stargazers painted the whole sky on her wings, so that it is night again for a moment where she flies. To put it on, get off, open your stable with the War Horn or F10 and click the picture beside your dragon's name.",
       "texts": {
-        "de": { "name": "Die gestohlene Nacht", "description": "Niemand, der unter dem Miasma geboren wurde, hat je einen Stern gesehen. Die letzten Sternkundigen haben den ganzen Himmel auf ihre Schwingen gemalt, damit dort, wo sie fliegt, für einen Augenblick wieder Nacht ist." },
-        "fr": { "name": "La Nuit volée", "description": "Personne né sous la Brume n'a jamais vu d'étoile. Les derniers guetteurs d'étoiles ont peint tout le ciel sur ses ailes, pour que, là où elle vole, il fasse de nouveau nuit un instant." }
+        "de": { "name": "Die gestohlene Nacht", "description": "Niemand, der unter dem Miasma geboren wurde, hat je einen Stern gesehen. Die letzten Sternkundigen haben den ganzen Himmel auf ihre Schwingen gemalt, damit dort, wo sie fliegt, für einen Augenblick wieder Nacht ist. Zum Anlegen steig ab, öffne deinen Stall mit dem Kriegshorn oder F10 und klick auf das Bild neben dem Namen deines Drachen." },
+        "fr": { "name": "La Nuit volée", "description": "Personne né sous la Brume n'a jamais vu d'étoile. Les derniers guetteurs d'étoiles ont peint tout le ciel sur ses ailes, pour que, là où elle vole, il fasse de nouveau nuit un instant. Pour l'équiper, mettez pied à terre, ouvrez votre écurie avec le cor de guerre ou F10, puis cliquez sur l'image à côté du nom de votre dragon." }
       },
       "stack": 1,
       "rarity": "legendary",

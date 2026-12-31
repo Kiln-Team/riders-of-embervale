@@ -42,8 +42,16 @@ public sealed class WarHorseMod : Mod
     private ArmorEars? _ears;
     private TackSounds? _tack;
 
+    private IDisposable? _packs;
+
+    private IDisposable ReadPacks()
+    {
+        return Mounts.Install(Context.Dependents.Select(p => new PackFiles(p.Id, p.Name, p.Version, p.Files.Exists, p.Files.ReadAllBytes)), line => Log.Warn(line));
+    }
+
     public override void OnBoot(BootContext boot)
     {
+        using var packs = ReadPacks();
         RiderPose.Define(boot, Log);
         WildPoses.Define(boot, Log);
         RiderRoom.Define(boot, Log);
@@ -56,6 +64,8 @@ public sealed class WarHorseMod : Mod
 
     public override void OnLoad()
     {
+        _packs = ReadPacks();
+        PackJoin.Attach();
         // First: it reads the settings file, and everything below asks for the server's rules.
         Kit.Attach(this, () => _herd, () => _wild, () => _dragons, () => _rides, () => _hunts, () => _own, () => _laid);
         _springs = new HorseSprings(Log);
@@ -80,13 +90,13 @@ public sealed class WarHorseMod : Mod
         StableWindow.CantDraw = _looks.CantDraw;
         var (looks, show) = (_looks, _show = new ArmorShow(new LiveShow(Log, sight.Bearing), ArmorRows.Made, static () => Settings.Rules.EffectsAmount,
             once: ArmorRows.Heard, hum: new ArmorHum(new LiveWind(Log), ArmorRows.Loops, static () => HorseSounds.Volume())));
-        var ears = _ears = new ArmorEars(Log, cue => SoundId.Named(Context, cue), show, static () => LiveLooks.Can && Client.IsClient, static heard => LiveEars.Listen(heard));
+        var ears = _ears = new ArmorEars(Log, cue => SoundId.Named(Mounts.SoundOwner(cue), cue), show, static () => LiveLooks.Can && Client.IsClient, static heard => LiveEars.Listen(heard));
         looks.Changed += (horse, armor) =>
         {
             show.Wears(horse, looks.IsHorse(horse) ? armor : null, looks.HasWings(horse));
             ears.Wears(horse, armor);
         };
-        _tack = new TackSounds(cue => SoundId.Named(Context, cue), _looks.InTack, _looks.WearsNothing, static () => LiveLooks.Can && Client.IsClient, static heard => LiveEars.Listen(heard),
+        _tack = new TackSounds(cue => SoundId.Named(Mounts.SoundOwner(cue), cue), _looks.InTack, _looks.WearsNothing, static () => LiveLooks.Can && Client.IsClient, static heard => LiveEars.Listen(heard),
             (sound, horse) => TackSounds.PlayHere(sound, horse, Log), line => Log.Warn(line));
         HorseSounds.Volume = static () => Settings.Rules.SoundVolume / 100f;
         HorseSounds.Attach(this);
@@ -96,6 +106,7 @@ public sealed class WarHorseMod : Mod
         {
             HorseKinds.Define(Settings.Rules);
             WildKinds.Define(Log);
+            if (Mounts.Packs.Count != 0) Content.OnReady(_ => HorseKinds.PacksReady(Settings.Rules, Log));
             _rules = new HorseKinds.Watch(Settings.Rules, () => Settings.Rules, HorseKinds.Refresh);
         }
         catch (KilnUnavailableException e)
@@ -325,6 +336,7 @@ public sealed class WarHorseMod : Mod
             ("mount care", () => _care?.Reset()),
             ("stable places", () => _places?.Reset()),
             ("herd", () => _herd?.Reset()),
+            ("mount packs", () => _packs?.Dispose()),
             ("stable", Stable.Reset),
             ("horse events", HorseEvents.Reset));
 
@@ -578,7 +590,7 @@ public sealed class WarHorseMod : Mod
     }
 
     private static (string, Guid)? BodyOf(string creature) =>
-        Blocks.Find(creature, HorseKinds.ModId) is CreatureHandle horse ? (horse.Template, horse.Guid) : null;
+        Blocks.Find(creature, Mounts.CreatureOwner(creature)) is CreatureHandle horse ? (horse.Template, horse.Guid) : null;
 
     [Command("dismount", Description = "Get down from your mount.")]
     private void Dismount(CommandContext c)

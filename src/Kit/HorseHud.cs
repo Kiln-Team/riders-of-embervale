@@ -21,8 +21,8 @@ internal sealed class HorseHudArt
             art._needs[need] = (load(StablePainter.IconOf(need, small: false)), load(StablePainter.IconOf(need, small: true)));
         foreach (var livery in Liveries.All)
         {
-            art._heads[livery.Key] = (load($"icons/hud/{livery.Key}.png"), load($"icons/hud/{livery.Key}-small.png"));
-            if (HorseModels.Made.IsBare(livery.Key, null)) art._bare[livery.Key] = (load($"icons/hud/{livery.Key}-bare.png"), load($"icons/hud/{livery.Key}-bare-small.png"));
+            art._heads[livery.Key] = (load($"icons/hud/{livery.Portrait}.png"), load($"icons/hud/{livery.Portrait}-small.png"));
+            if (HorseModels.Made.IsBare(livery.Key, null)) art._bare[livery.Key] = (load($"icons/hud/{livery.Portrait}-bare.png"), load($"icons/hud/{livery.Portrait}-bare-small.png"));
         }
         return art;
     }
@@ -81,7 +81,9 @@ internal sealed class HorseHudPainter(HorseHudArt art, Func<string, string> text
 
         float healthY = Of(24, 24.5f), healthH = Of(9.5f, 13), windH = Of(6, 8.5f);
         var windY = healthY + healthH + Of(3.5f, 4.5f);
-        var high = healthY + healthH + Of(7, 7.5f) + wind * (windY + windH - healthY - healthH);
+        var heat = said.Mode == HorseHudMode.Riding && said.Mountain.Has(MountainMoves.Heat);
+        var row = heat ? 1 : wind;
+        var high = healthY + healthH + Of(7, 7.5f) + row * (windY + windH - healthY - healthH);
         var r = high / 2 + 3;
         float top = 3, left = r - 2, inner = 2 * r + 7;
 
@@ -103,7 +105,7 @@ internal sealed class HorseHudPainter(HorseHudArt art, Func<string, string> text
         {
             var c = HorseHudColors.Now.Wind;
             c = c with { Fill = HorseHudColors.Dulled(c.Fill, m.Dull), End = HorseHudColors.Dulled(c.End, m.Dull) };
-            float windWide = (right - edge - inner) * 0.875f, windTop = top + windY;
+            float windWide = heat ? right - edge - inner - SpotRoom : (right - edge - inner) * 0.875f, windTop = top + windY;
             Bar(inner, windTop, windWide, windH, m.Wind, c, wind, true);
             // From here on it can gallop again, or use its wings.
             if (m.Dull > 0.01)
@@ -112,9 +114,30 @@ internal sealed class HorseHudPainter(HorseHudArt art, Func<string, string> text
                 Rect(at - 0.8f, windTop - 2, at + 0.8f, windTop + windH + 2, Cap, m.Dull * wind);
             }
         }
+        if (heat) Spots(said.Tires ? right - edge - SpotRoom + 6 : inner, top + windY + windH / 2, m.Heat.Fill, said.Mountain, clock);
         Head(said.Livery, said.Bare, r, top + high / 2, r, said.Mode == HorseHudMode.Near && said.Doing == HorseDoing.Down);
         if (showNeeds && said.Mode == HorseHudMode.Riding && said.NeedFlags != 0)
             NeedBadges(said.NeedFlags, right + 4, top + (high - NeedBadgeSize) / 2, clock);
+    }
+
+    private const int SpotCount = 8;
+    private const float SpotRoom = 10 * SpotCount + 6;
+    internal static double Lit(double share, int spot) => Math.Clamp(share * SpotCount - spot, 0, 1);
+
+    private void Spots(float x, float y, double share, MountainHud mountain, double clock)
+    {
+        var flare = mountain.Has(MountainMoves.Burning) ? PulseAlpha(true, clock) : 1;
+        var rim = mountain.Has(MountainMoves.Protected) ? Cap : Quiet;
+        var ember = Color.FromRgba(0xff9028_ff);
+        for (var i = 0; i < SpotCount; i++, x += 10)
+        {
+            var light = Lit(share, i);
+            Rect(x, y - 4, x + 8, y + 4, Notches, 1, 4);
+            Rect(x, y - 4, x + 8, y + 4, rim, mountain.Has(MountainMoves.Protected) ? 1 : 0.55, 4, 1);
+            if (light <= 0) continue;
+            Rect(x, y - 4, x + 8, y + 4, ember, 0.25 + light * 0.75, 4);
+            Rect(x + 2, y - 2, x + 6, y + 2, Cap, light * flare * (0.25 + 0.75 * share), 2);
+        }
     }
 
     internal const float NeedBadgeSize = 24, NeedBadgeGap = 4;

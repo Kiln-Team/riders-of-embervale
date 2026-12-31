@@ -1,5 +1,42 @@
 # Changelog
 
+## 1.0.0-beta.8
+
+Requires Kiln 0.2.0-dev.33.46 or newer in the 0.2 series, or Kiln 1.0.3-beta.1 or newer, on the server and in the game of every player.
+
+### Mount packs
+
+- **New mounts now come as their own download:** Riders of Embervale stays the size it is, and you add only the mounts you want. A pack goes on the server and into the game of every player, next to Riders of Embervale.
+- **Clear words when something is missing:** if a server uses a pack you don't have, the message names the pack and the version you need.
+- **Nothing gets lost:** if you take a pack out, its mounts rest in your stable with their name, armor and needs, and come back when the pack does.
+
+### First pack: Riders of Embervale: Heights
+
+Two mounts for steep places, each with a second coat, three armors (Patched Hide, Steel, Spellbound), voices of their own and a first ride that teaches what they can do.
+
+- **Fire Salamander:** climbs cliffs and buildings just by riding at them, goes sideways along a wall, and comes down headfirst when you ride over an edge, all with the keys you ride with on the ground. It stores heat while it moves, faster beside a hot vent, and spends it on burning footprints, a short shield against fire, or a column of warm air that lifts gliders and Gryphons. Lava stays deadly.
+- **Gryphon:** soars in the air that rises along ridges, catches a ledge with its talons to rest, and springs off again. Dive at an enemy and pull up at the right moment to rake it with both talons.
+- **At home:** both sleep on the **Wide Straw Bed** and eat raw meat.
+- **Server settings:** every ability can be turned off under **Mountain** in the server settings. That includes climbing buildings.
+
+### Mounts that follow you
+
+- **They keep your pace:** a mount that follows you now trots along behind you while you jog, instead of running up and walking in turns. This goes for the horse, pegasus, fox, snow leopard and Gryphon.
+
+### Easier to find
+
+- **How to put armor on:** every armor now says it in its own description: get off, open your stable with the War Horn or F10 and click the picture beside your mount's name.
+- **Updates:** the launcher now tells you when a newer version of Riders is out. You need to get this one by hand once more.
+
+### Clearer guide
+
+- How to win each animal now stands in the guide in short steps. For the snow leopard it says what players asked: dodge its leaps, a shield doesn't stop them.
+- A dedicated server that you start from the Kiln Launcher, or with Kiln's own tool for servers on Linux, prepares the mod's files by itself. The guide says when you still have to do it by hand.
+
+### Fixed
+
+- A mount that is resting keeps its health and its food, water and rest when you call another one.
+
 ## 1.0.0-beta.7
 
 Requires Kiln 0.2.0-dev.33.44 or newer, on the server and in the game of every player.

@@ -158,7 +158,9 @@ internal sealed class PromptReach(IReachHost host)
             if (!Open(one, body, prompt, animal, at)) continue;
             if (!_offers.TryGetValue(body, out var offer)) _offers[body] = offer = host.OfferOn(body);
             if (offer == 0) continue;
-            return new(body, offer, Hand.PartOf(prompt.Key), Before(who, one, body, prompt.Mount, animal, at, looks));
+            var part = Hand.PartOf(prompt.Key);
+            if (part == PromptPart.Saddle && prompt is { Plays: true, Mount.Wild.Plays.Low: not null }) part = PromptPart.Low;
+            return new(body, offer, part, Before(who, one, body, prompt.Mount, animal, at, looks));
         }
         return hide.IsNone ? default : new(EntityId.None, 0, PromptPart.Saddle, hide);
     }

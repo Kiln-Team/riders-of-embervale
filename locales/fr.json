@@ -11,6 +11,49 @@
         "description": "Effet de la neige profonde et de la boue sur une monture montée. 0 % ne ralentit pas, 100 % est normal selon l’animal, 200 % ralentit deux fois plus."
       }
     },
+    "mountain": {
+      "name": "Montures des montagnes",
+      "wallClimbing": {
+        "name": "Adhérence",
+        "description": "Grimpe sur les pentes raides naturelles (roche, terre, sable, neige, glace) quand on avance vers elles, et redescend quand on passe le bord."
+      },
+      "wallGripOnBuildings": {
+        "name": "Escalade des murs",
+        "description": "Les montures peuvent aussi grimper sur les murs construits par les joueurs."
+      },
+      "storedHeat": {
+        "name": "Chaleur accumulée",
+        "description": "Les déplacements et les évents chauds fournissent de la chaleur pour les actions de la monture."
+      },
+      "emberTrail": {
+        "name": "Traînée de braises",
+        "description": "Dépensez de la chaleur pour laisser des empreintes brûlantes."
+      },
+      "heatShield": {
+        "name": "Bouclier thermique",
+        "description": "La chaleur protège brièvement la monture et son cavalier du feu. La lave reste mortelle."
+      },
+      "risingAirEnabled": {
+        "name": "Courants ascendants",
+        "description": "Prenez de la hauteur le long des crêtes et au-dessus des évents chauds."
+      },
+      "perching": {
+        "name": "Perchoir",
+        "description": "Freinez près d'un rebord pour vous y accrocher et vous reposer."
+      },
+      "divingStrike": {
+        "name": "Attaque en piqué",
+        "description": "Fondez sur un ennemi et frappez-le de vos serres."
+      },
+      "wildDens": {
+        "name": "Tanières sauvages",
+        "description": "Trouvez des montures sauvages dans les tanières et rafraîchissez-les pour les apprivoiser."
+      },
+      "wildNests": {
+        "name": "Nids sauvages",
+        "description": "Trouvez des montures sauvages dans les nids et gagnez leur confiance en vol."
+      }
+    },
     "care": {
       "name": "Soins",
       "mountsNeedCare": {

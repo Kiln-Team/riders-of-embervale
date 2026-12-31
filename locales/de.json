@@ -11,6 +11,49 @@
         "description": "Wie stark tiefer Schnee und Schlamm ein gerittenes Reittier verlangsamen. 0 % bremst gar nicht, 100 % ist normal je Tier, 200 % doppelt so stark."
       }
     },
+    "mountain": {
+      "name": "Reittiere der Berge",
+      "wallClimbing": {
+        "name": "Wandhaftung",
+        "description": "Klettert an steilem Naturboden (Fels, Erde, Sand, Schnee, Eis) hoch, wenn man darauf zureitet, und über die Kante wieder hinunter."
+      },
+      "wallGripOnBuildings": {
+        "name": "An Mauern klettern",
+        "description": "Die Wandhaftung funktioniert auch an selbst gebauten Mauern."
+      },
+      "storedHeat": {
+        "name": "Gespeicherte Wärme",
+        "description": "Bewegung und heiße Schlote liefern Wärme für Reittieraktionen."
+      },
+      "emberTrail": {
+        "name": "Glutspur",
+        "description": "Verbrauche Wärme, um brennende Spuren zu hinterlassen."
+      },
+      "heatShield": {
+        "name": "Hitzeschild",
+        "description": "Wärme schützt Reittier und Reiter kurz vor Feuer. Lava bleibt tödlich."
+      },
+      "risingAirEnabled": {
+        "name": "Aufwinde",
+        "description": "Nutze Aufwinde an Bergkämmen und über heißen Schloten."
+      },
+      "perching": {
+        "name": "Krallengriff",
+        "description": "Bremse an einer Felskante, um dich festzukrallen und auszuruhen."
+      },
+      "divingStrike": {
+        "name": "Sturzangriff",
+        "description": "Greife im Sturzflug mit den Krallen an."
+      },
+      "wildDens": {
+        "name": "Höhlen in der Wildnis",
+        "description": "Finde wilde Reittiere in Höhlen und kühle sie ab, um sie zu zähmen."
+      },
+      "wildNests": {
+        "name": "Nester in der Wildnis",
+        "description": "Finde wilde Reittiere an Nestern und gewinne im Flug ihr Vertrauen."
+      }
+    },
     "care": {
       "name": "Pflege",
       "mountsNeedCare": {

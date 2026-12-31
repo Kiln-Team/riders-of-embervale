@@ -16,7 +16,8 @@ internal readonly record struct AirPicture(AirLook Look, uint State, double Turn
 /// lean that goes with them. Nothing here ever jumps: a change of look changes only what is wanted. It never shows a look its animal hasn't got
 /// (<see cref="AirLooks.Shows"/>).
 /// </summary>
-/// <param name="wild">The body is a wild one's, also after it was tamed: its graph has no layer for the hind legs, and the two numbers for them would take the places of its bucking.</param>
+/// <param name="wild">The body is a wild one's, also after it was tamed: its graph has no layer for the hind legs, and the two numbers for them would take the places of its bucking. Where they are on loan in the air
+/// (<see cref="HindHang.Lent"/>) neither is so.</param>
 internal sealed class AirShow(AirLooks looks, bool wild = false)
 {
     private bool Surging => Look is AirLook.SurgeUp or AirLook.SurgeAgain;
@@ -43,7 +44,7 @@ internal sealed class AirShow(AirLooks looks, bool wild = false)
     /// <summary>The one that shows now.</summary>
     internal AirState? Shown { get; private set; }
     /// <summary>It may go over into that one: out of the glide at once, and out of a beat as it ends. No link leads there.</summary>
-    private bool Leaves => Look is AirLook.Glide || Look is AirLook.Flap or AirLook.Harder or AirLook.Easier && looks.Of(Look).MayLeave(Since) || Surging && Since >= looks.Of(Look).GoOverAt;
+    private bool Leaves => Look is AirLook.Glide or AirLook.Soar || Look is AirLook.Flap or AirLook.Harder or AirLook.Easier && looks.Of(Look).MayLeave(Since) || Surging && Since >= looks.Of(Look).GoOverAt;
 
     /// <summary>The share of its lean that it shows, of the nose and of the roll.</summary>
     internal (double Nose, double Roll) Keeps { get; set; } = (1, 1);
@@ -51,6 +52,8 @@ internal sealed class AirShow(AirLooks looks, bool wild = false)
     internal double DownMost { get; set; } = double.PositiveInfinity;
     /// <summary>It wants no beat any more, also not the rest of the one it is in: that fades into the glide at once.</summary>
     internal bool Calm { get; set; }
+    /// <summary>Rising air carries it: while it circles in that, it soars.</summary>
+    internal bool Carried { get; set; }
     /// <summary>In a moment its feet are in deep water: out of the hover it brakes first, from there the wings go gently into <see cref="AirLook.WaterIn"/>.</summary>
     internal bool Dips { get; set; }
     /// <summary>Seconds from now until the first stroke of a boost that begins now presses hardest: what is never cut off comes to its end first.</summary>
@@ -93,7 +96,14 @@ internal sealed class AirShow(AirLooks looks, bool wild = false)
     {
         look = looks.Shows(look);
         if (look == Look) return;
-        (Look, Since, _leanIn, Shown) = (look, 0, leanIn, null);
+        (Look, _leanIn, Shown) = (look, leanIn, null);
+        Anew();
+    }
+
+    /// <summary>Another clip was shown instead of its look; now that one begins. It leans on from where it is.</summary>
+    internal void Anew()
+    {
+        Since = 0;
         var to = Lean();
         _off = (_lean.Nose - to.Nose, _lean.Roll - to.Roll);
     }
@@ -103,9 +113,10 @@ internal sealed class AirShow(AirLooks looks, bool wild = false)
 
     /// <summary>One step in which the flight itself chooses the look.</summary>
     /// <param name="simple">Only the five looks themselves: no links between them.</param>
-    internal AirPicture Fly(double seconds, Flying body, AirWish wish, double sinks, bool simple)
+    /// <param name="rising">The wind under open wings. Show the rise without asking for a powered stroke.</param>
+    internal AirPicture Fly(double seconds, Flying body, AirWish wish, double sinks, bool simple, double rising = 0)
     {
-        var wanted = looks.Shows(Wanted(body, wish, sinks));
+        var wanted = looks.Shows(Wanted(body, wish, sinks, rising));
         // A beat that the rider asks for shows at once, out of anything.
         _due = (_due || body.BoostBegan) && body.Boosts && !AirLooks.Boosts(Look) && looks.Has(AirLook.FlapHard);
         var next = simple ? Plain(wanted, body.Beat) : body.RollBegan && looks.Has(AirLooks.Roll(body.RollSide)) ? AirLooks.Roll(body.RollSide)
@@ -131,6 +142,7 @@ internal sealed class AirShow(AirLooks looks, bool wild = false)
             var bank = Math.Max(5, looks.Of(Look).Bank);
             turn = Math.Atan(speed * Flying.Radians(body.TurnAsked) / 9.81) * 180 / Math.PI / bank;
             nose = body.Path + body.PathRate * looks.SpringLead + Math.Min(looks.LiftNoseMost, looks.LiftNose * body.Lift);
+            if (rising > 0) nose += Math.Min(looks.LiftNoseMost, looks.LiftNose * rising);
             nose = Math.Clamp(nose, -looks.NoseDown - looks.SteepestDown, looks.NoseUp + looks.SteepestUp);
         }
         return Picture(seconds, turn, Math.Max(nose, -DownMost));
@@ -164,7 +176,7 @@ internal sealed class AirShow(AirLooks looks, bool wild = false)
         var aside = _first || seconds <= 1e-6 ? Vector3.Zero : (place - _place) / (float)SaddleTick.Moved(seconds);
         (_place, _first) = (place, false);
         _seat = looks.Seat(Look, Turn, Climb, _seat, Since);
-        return new(Look, (Shown ?? looks.Of(Look)).Id, Turn, Climb, Of(turned), aside, _seat, wild ? null : looks.Hind);
+        return new(Look, (Shown ?? looks.Of(Look)).Id, Turn, Climb, Of(turned), aside, _seat, wild && looks.Hind?.Lent is null ? null : looks.Hind);
     }
 
     /// <summary>How high over its feet its middle is.</summary>
@@ -190,7 +202,7 @@ internal sealed class AirShow(AirLooks looks, bool wild = false)
 
     // ---------------------------------------------------------------------------------------------------------- the looks
 
-    private AirLook Wanted(Flying body, in AirWish wish, double sinks)
+    private AirLook Wanted(Flying body, in AirWish wish, double sinks, double rising)
     {
         if (body.Rolls) return AirLook.Glide;
         if (body.Hovers) return body.Speed > looks.HoverBrakesOver || Dips ? AirLook.Brake : AirLook.Hover;
@@ -201,13 +213,15 @@ internal sealed class AirShow(AirLooks looks, bool wild = false)
         // By where its way will be in a moment: it pulls out with open wings.
         var (dives, steep) = (Look is AirLook.Tuck or AirLook.Stoop, body.Path + Math.Max(0, body.PathRate) * looks.SpringLead);
         if (looks.Has(AirLook.Stoop) && body.Speed > (dives ? looks.StoopsStill : looks.StoopsAt) && steep < (dives ? looks.StoopsDownStill : looks.StoopsDown)) return AirLook.Stoop;
-        return body.Speed < looks.FlapsBelow && sinks <= 0 ? AirLook.Flap : AirLook.Glide;
+        if (body.Speed < looks.FlapsBelow && sinks <= 0 && rising <= 0) return AirLook.Flap;
+        // Out of the glide only, and as long as it leans into its circle.
+        return Carried && (Look == AirLook.Glide && Math.Abs(Turn) > AirLooks.Turns || Look == AirLook.Soar && Math.Abs(Turn) > AirLooks.TurnsStill) ? AirLook.Soar : AirLook.Glide;
     }
 
     private AirLook Plain(AirLook wanted, bool beat)
     {
         var state = looks.Of(Look);
-        if (wanted == AirLook.Stoop) wanted = AirLook.Glide;
+        if (wanted is AirLook.Stoop or AirLook.Soar) wanted = AirLook.Glide;
         return wanted == Look || wanted != AirLook.Brake && !(beat && Look == AirLook.Glide) && !_due && Since < state.Hold ? Look : wanted;
     }
 
@@ -242,8 +256,8 @@ internal sealed class AirShow(AirLooks looks, bool wild = false)
             (AirLook.Hover, AirLook.Flap or AirLook.FlapHard) => AirLook.HoverOff,
             (AirLook.Flap, AirLook.FlapHard) => AirLook.Harder,
             (AirLook.FlapHard, AirLook.Flap) => AirLook.Easier,
-            (AirLook.Glide, AirLook.Brake) => AirLook.ReinIn,
-            (AirLook.Glide, AirLook.Stoop) => AirLook.Tuck,
+            (AirLook.Glide or AirLook.Soar, AirLook.Brake) => AirLook.ReinIn,
+            (AirLook.Glide or AirLook.Soar, AirLook.Stoop) => AirLook.Tuck,
             (AirLook.Stoop, AirLook.Glide) => AirLook.Unfurl,
             _ => wanted,
         };

@@ -34,10 +34,12 @@ internal sealed record WildHudMessage : INetMessage<WildHudMessage>
     /// <summary>Goes one on with each throw that is decided, and whether they stood that one.</summary>
     public byte Decided { get; init; }
     public bool Well { get; init; }
+    internal WildGuide? Guide { get; init; }
 
     internal static WildHudMessage Of(WildSight sight) => new()
     {
         Shows = true,
+        Guide = sight.Guide,
         Coat = sight.Coat,
         Rarity = sight.Gifts.Rarity,
         Gifts = HorseCard.Pack(sight.Gifts),
@@ -63,7 +65,24 @@ internal sealed record WildHudMessage : INetMessage<WildHudMessage>
     /// <summary>Not the same horse as in the other one.</summary>
     internal bool IsAnother(WildHudMessage other) => Gifts != other.Gifts || Coat != other.Coat;
 
-    public void Encode(NetWriter w) => w.Bool(Shows).String(Coat).Byte((byte)Rarity).UInt64(Gifts).Byte(Trust).Bool(Bucks).Byte((byte)Sign).Byte(Grip).Byte(Done).Byte(Number).Byte(Decided).Bool(Well);
+    public void Encode(NetWriter w)
+    {
+        w.Bool(Shows).String(Coat).Byte((byte)Rarity).UInt64(Gifts).Byte(Trust).Bool(Bucks).Byte((byte)Sign).Byte(Grip).Byte(Done).Byte(Number).Byte(Decided).Bool(Well);
+        if (Guide is not { } guide) return;
+        w.Byte(1).String(guide.Line).Bool(guide.First is not null).Bool(guide.Second is not null);
+        if (guide.First is { } first) w.Position(first);
+        if (guide.Second is { } second) w.Position(second);
+    }
+
+    private static WildGuide? ReadGuide(ref NetReader r)
+    {
+        // Up to three zero bytes may follow an older message.
+        if (r.Remaining < 4 || r.Byte() != 1) return null;
+        var line = r.String(128);
+        var first = r.Bool();
+        var second = r.Bool();
+        return new(line, first ? r.Position3() : null, second ? r.Position3() : null);
+    }
 
     public static WildHudMessage Decode(ref NetReader r) => new()
     {
@@ -79,6 +98,7 @@ internal sealed record WildHudMessage : INetMessage<WildHudMessage>
         Number = r.Byte(),
         Decided = r.Byte(),
         Well = r.Bool(),
+        Guide = ReadGuide(ref r),
     };
 }
 

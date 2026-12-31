@@ -118,6 +118,8 @@ internal sealed class PlaceEntry(PlaceRecord record, StableBlocks.Spec spec)
     internal CharacterKey Owner => Record.Owner;
     internal Guid MountId => Record.MountId ?? Guid.Empty;
     internal bool IsDragon => Record.IsDragon;
-    internal object MountDisplayName => TextKey.MountName(Record.MountName, IsDragon, IsDragon ? null : Mounts.Of(Liveries.Known(Record.MountCoat)));
+    /// <summary>What its owner reads of whoever lives here. Of one whose kind isn't known here just now that is a mount, and no horse.</summary>
+    internal object MountDisplayName => Record is { MountName: not { Length: > 0 }, IsDragon: false, MountCoat: { Length: > 0 } coat } && Liveries.Find(coat) is null
+        ? new TextKey(Words.Any + "horse/yours") : TextKey.MountName(Record.MountName, IsDragon, IsDragon ? null : Mounts.Of(Liveries.Known(Record.MountCoat)));
     internal bool WandersAtHome => Record.WandersAtHome;
 }

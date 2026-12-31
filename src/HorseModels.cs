@@ -64,8 +64,11 @@ internal sealed partial class HorseModels(IReadOnlyList<HorseModels.Animal> join
     internal Guid? ModelOn(string body, string coat, string? armor)
     {
         var name = NameOf(coat, armor);
-        return name == NameOf(body, null) ? null : IdOf(name);
+        return name == NameOf(body, null) ? null : ModelId(coat, name);
     }
+
+    /// <summary>The same for a body that has another look of its own, as that of a wild one.</summary>
+    internal Guid IdOf(string coat, string? armor) => ModelId(coat, NameOf(coat, armor));
 
     /// <summary>The bare model of <paramref name="coat"/> (no saddle, bridle or armour), used at home when armour-at-home is off.</summary>
     internal string BareNameOf(string coat)
@@ -79,7 +82,7 @@ internal sealed partial class HorseModels(IReadOnlyList<HorseModels.Animal> join
     {
         var saddled = NameOf(coat, null);
         var bare = BareNameFor(coat, saddled);
-        return bare is null || bare == saddled ? null : IdOf(bare);
+        return bare is null || bare == saddled ? null : ModelId(coat, bare);
     }
 
     private static string? BareNameFor(string coat, string saddled)
@@ -90,6 +93,7 @@ internal sealed partial class HorseModels(IReadOnlyList<HorseModels.Animal> join
     }
 
     /// <summary>Kiln's rule for a model that the mod's cook made.</summary>
+    private static Guid ModelId(string coat, string name) => BlockIds.Derive(Mounts.Of(coat).ModId, "model", name);
     internal static Guid IdOf(string name) => BlockIds.Derive(HorseKinds.ModId, "model", name);
 
     /// <summary>What a horse of this coat can be drawn with: "black" with nothing on, "t1" on its own coat, or both, "black-t1".</summary>
@@ -103,7 +107,7 @@ internal sealed partial class HorseModels(IReadOnlyList<HorseModels.Animal> join
             if (name == key) return (key, null);
             if (name.StartsWith(key + "-", StringComparison.Ordinal) && animal.Shows(key, name[(key.Length + 1)..])) return (key, name[(key.Length + 1)..]);
         }
-        return null;
+        return AnimalNames.Exact(words) is { } named && animal.Coats.ContainsKey(named.Key) ? (named.Key, null) : null;
     }
 
     /// <summary>What an admin tried out before horses had to be tamed: a coat, and every horse wore the armour of its coat then.</summary>
@@ -114,7 +118,7 @@ internal sealed partial class HorseModels(IReadOnlyList<HorseModels.Animal> join
     private Dictionary<Guid, (string Coat, string Armor)> Looks()
     {
         var animals = Animals;
-        return _looks ??= animals.SelectMany(a => a.Coats.Keys.SelectMany(coat => ArmorsOn(coat).Select(armor => (coat, armor)))).ToDictionary(one => IdOf(NameOf(one.coat, one.armor)));
+        return _looks ??= animals.SelectMany(a => a.Coats.Keys.SelectMany(coat => ArmorsOn(coat).Select(armor => (coat, armor)))).ToDictionary(one => ModelId(one.coat, NameOf(one.coat, one.armor)));
     }
 
     /// <summary>The armour of one of these models; null when it is a horse without one, or no horse of ours.</summary>
@@ -148,7 +152,7 @@ internal sealed partial class HorseModels(IReadOnlyList<HorseModels.Animal> join
             HashSet<Guid> bare = [];
             foreach (var animal in animals)
                 foreach (var (coat, name) in animal.Coats)
-                    if (BareNameFor(coat, name) is { } bareName) bare.Add(IdOf(bareName));
+                    if (BareNameFor(coat, name) is { } bareName) bare.Add(ModelId(coat, bareName));
             _nothing = bare;
         }
         return _nothing.Contains(model);
@@ -170,8 +174,8 @@ internal sealed partial class HorseModels(IReadOnlyList<HorseModels.Animal> join
             foreach (var animal in animals)
                 foreach (var (coat, name) in animal.Coats)
                 {
-                    coats.TryAdd(IdOf(name), coat);
-                    if (BareNameFor(coat, name) is { } bareName) coats.TryAdd(IdOf(bareName), coat);
+                    coats.TryAdd(ModelId(coat, name), coat);
+                    if (BareNameFor(coat, name) is { } bareName) coats.TryAdd(ModelId(coat, bareName), coat);
                 }
             _bare = coats;
         }

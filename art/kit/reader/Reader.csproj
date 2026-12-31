@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <OutputType>Exe</OutputType>
+    <!-- Use the same internal surface as the unit tests, against the packaged DLL. -->
+    <AssemblyName>WarHorse.Tests</AssemblyName>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="$(MainFolder)/WarHorse.dll" />
+    <Reference Include="$(KilnLib)/../../lib/net10.0/Kiln.Api.dll" />
+    <Reference Include="$(KilnLib)/*.dll" />
+  </ItemGroup>
+</Project>

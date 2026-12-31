@@ -378,7 +378,7 @@ internal sealed partial class LiveWild(LiveWorld world, LiveSaddle saddle, Logge
         }
         if (!Capabilities.Is("world.places")) return true;
         if (!_places.TryGetValue(life, out var places)) _places[life] = places = [.. Places.All.Where(p => life.Avoids.Contains(p.Category))];
-        var known = life.Waters?.Knows(at) == true;
+        var known = life.Waters?.Knows(at) == true || life.Cools?.At(at) is not null;
         return places.Any(p => Flat.Of(p.Position).To(at) < Around(p.Radius, known));
     }
 
@@ -394,6 +394,7 @@ internal sealed partial class LiveWild(LiveWorld world, LiveSaddle saddle, Logge
         // Over the top of the world is nothing. What isn't loaded yet is looked at again, as what there was no time for.
         if (!answer.Ok) return (answer.Reason == "OutOfGrid" ? Probe.No : Probe.Later, default, false);
         if (answer.Hit is not { } hit) return (Probe.No, default, false);
+        if (life.Cools is { } cool && ((hit.Voxel & 255) == cool.Lava || (hit.Voxel & 255) >= 128)) return (Probe.No, default, false);
         world.Tar.Saw(hit);
         // A ray that starts inside rock ends where it starts.
         return hit.Distance > 0.01 ? (Probe.Yes, hit.Position, IsEarth(hit, life, makesDo)) : (Probe.No, new(at.X, from, at.Z), false);
@@ -435,7 +436,7 @@ internal sealed partial class LiveWild(LiveWorld world, LiveSaddle saddle, Logge
 
     public async Task<EntityId> Make(string coat, WorldPosition at, double yawDegrees)
     {
-        if (Blocks.Find(WildKinds.CreatureOf(coat), HorseKinds.ModId) is not CreatureHandle horse) return EntityId.None;
+        if (Blocks.Find(WildKinds.CreatureOf(coat), Mounts.Of(coat).ModId) is not CreatureHandle horse) return EntityId.None;
         try
         {
             // Never in a save: the book says which horses there are, and a server without the mod has none.
@@ -590,15 +591,18 @@ internal sealed partial class LiveWild(LiveWorld world, LiveSaddle saddle, Logge
 
     private static readonly string[] s_numbers = [.. Enumerable.Range(0, 8).Select(i => $"number{i}")];
 
-    public IDisposable? Lays(string effect, WorldPosition at, Quaternion turn, double within, IReadOnlyList<float>? numbers = null)
+    public IDisposable? Lays(string effect, WorldPosition at, Quaternion turn, double within, IReadOnlyList<float>? numbers = null) => Lay(effect, at, turn, within, 1, numbers);
+    public IDisposable? Mark(string key, WorldPosition at, Quaternion turn, double within, float brightness) => Lay(key, at, turn, within, brightness);
+
+    private IDisposable? Lay(string effect, WorldPosition at, Quaternion turn, double within, float brightness, IReadOnlyList<float>? numbers = null)
     {
         try
         {
             // A server can't ask the game whether it knows an effect; for a block of the mod's own it can.
-            if (!Vfx.Available || Blocks.Find(effect, HorseKinds.ModId) is null) return null;
-            VfxParams? told = null;
+            if (!Vfx.Available || Blocks.Find(effect, Mounts.EffectOwner(effect)) is null) return null;
+            VfxParams? told = brightness == 1 ? null : new VfxParams().Set("brightness", brightness);
             for (var i = 0; i < Math.Min(numbers?.Count ?? 0, s_numbers.Length); i++) told = (told ?? new VfxParams()).Set(s_numbers[i], numbers![i]);
-            var look = Vfx.PlayAt(VfxId.Named(HorseKinds.ModId, effect), at, turn, 1, told, Vfx.UntilStopped, (float)within + 10);
+            var look = Vfx.PlayAt(HorseLooks.Id(effect), at, turn, 1, told, Vfx.UntilStopped, (float)within + 10);
             return look.IsNone ? null : new Laid(look);
         }
         catch (Exception e) when (e is KilnUnavailableException or InvalidOperationException or ArgumentException)
@@ -678,8 +682,8 @@ internal sealed partial class LiveWild(LiveWorld world, LiveSaddle saddle, Logge
     {
         try
         {
-            if (!Vfx.Available || Blocks.Find(effect, HorseKinds.ModId) is null) return;
-            _ = Vfx.PlayAt(VfxId.Named(HorseKinds.ModId, effect), at, parameters: new VfxParams().Set("count", (float)much).Set("speed", (float)much));
+            if (!Vfx.Available || Blocks.Find(effect, Mounts.EffectOwner(effect)) is null) return;
+            _ = Vfx.PlayAt(HorseLooks.Id(effect), at, parameters: new VfxParams().Set("count", (float)much).Set("speed", (float)much));
         }
         catch (Exception e) when (e is KilnUnavailableException or InvalidOperationException or ArgumentException) { log.Debug($"{effect}: {e.Message}"); }
     }

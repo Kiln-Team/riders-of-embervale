@@ -13,7 +13,7 @@ public sealed partial class KitTextsTests
     private static partial Regex Placeholder();
 
     /// <summary>A text key written out in the code.</summary>
-    [GeneratedRegex("\"((?:admin|horse|cmd|window|ride|prompt|key|livery|hud|wild|stable|armor|gift|rarity|coat|air|dragon-ride|dragon-hunt|own-dragon|place|care)/[a-z0-9/-]*[a-z0-9])\"")]
+    [GeneratedRegex("\"((?:admin|horse|cmd|window|ride|prompt|key|livery|hud|wild|stable|armor|gift|rarity|coat|air|dragon-ride|dragon-hunt|own-dragon|place|care|cool|move)/[a-z0-9/-]*[a-z0-9])\"")]
     private static partial Regex KeyInCode();
 
     private static string Root()
@@ -30,6 +30,7 @@ public sealed partial class KitTextsTests
     [InlineData("de")]
     public void EveryLineIsTranslatedFromTheCurrentEnglishWithTheSamePlaceholders(string language)
     {
+        using var heights = TwoMounts.Load();
         var english = Texts.EnglishLines;
         var table = Texts.Table(language);
         Assert.NotEmpty(english);
@@ -46,6 +47,7 @@ public sealed partial class KitTextsTests
     [Fact]
     public void EveryLineFormats()
     {
+        using var heights = TwoMounts.Load();
         foreach (var language in new[] { "en", "fr", "de" })
             foreach (var key in Texts.EnglishLines.Keys)
             {
@@ -57,6 +59,7 @@ public sealed partial class KitTextsTests
     [Fact]
     public void EveryKeyTheModNamesExists()
     {
+        using var heights = TwoMounts.Load();
         var used = Directory.EnumerateFiles(Path.Combine(Root(), "src"), "*.cs", SearchOption.AllDirectories)
             .SelectMany(file => KeyInCode().Matches(File.ReadAllText(file)).Select(m => (Key: m.Groups[1].Value, File: Path.GetFileName(file))))
             .ToList();
@@ -123,6 +126,7 @@ public sealed partial class KitTextsTests
     {
         var code = string.Join("\n", Directory.EnumerateFiles(Path.Combine(Root(), "src"), "*.cs", SearchOption.AllDirectories).Select(File.ReadAllText));
         // The names of the coats go by the files in mounts/. "any:KEY" and "ANIMAL:KEY" stand in for KEY, which the code names (Words).
+        using var heights = TwoMounts.Load();
         var coats = Liveries.All.SelectMany(l => new[] { "livery/" + l.Key, "coat/" + l.Key }).ToHashSet();
         Assert.DoesNotContain(Texts.EnglishLines.Keys, key => !coats.Contains(key) && !code.Contains($"\"{key[(key.IndexOf(':') + 1)..]}\"", StringComparison.Ordinal));
     }
@@ -132,6 +136,7 @@ public sealed partial class KitTextsTests
     [Fact]
     public void EveryLineIsWrittenAsTheGameWritesItsOwn()
     {
+        using var heights = TwoMounts.Load();
         using var blocks = ItemBlocks();
         var horn = HornAbility(blocks).GetProperty("item");
         foreach (var language in new[] { "en", "fr", "de" })

@@ -57,7 +57,7 @@ internal sealed class Footing
     /// <summary>Slot index in <see cref="HorseSprings.Slotted"/> for the <paramref name="foot"/>'s animated sole (before the solver).</summary>
     internal int SoleSlot(int foot) => _soleSlots is { } slots ? slots[foot] : HorseSprings.SoleSlot(foot);
 
-    internal Footing(MountPart mount)
+    internal Footing(MountPart mount, string mod = HorseKinds.ModId)
     {
         var skeleton = mount["skeleton"];
         var legs = skeleton.Each("legs");
@@ -67,9 +67,9 @@ internal sealed class Footing
         if (skeleton.Flag("solver", false))
         {
             var graph = mount["names"].Text("graph");
-            Solver = NumberOf($"{SaddlePolicy.ModId}.{graph}.feet");
+            Solver = NumberOf($"{mod}.{graph}.feet");
             if (graph.EndsWith("-moves", StringComparison.Ordinal))
-                _bareSolver = NumberOf($"{SaddlePolicy.ModId}.{graph[..^"-moves".Length]}-bare.feet");
+                _bareSolver = NumberOf($"{mod}.{graph[..^"-moves".Length]}-bare.feet");
         }
         if (skeleton.Has("sole_slots"))
         {

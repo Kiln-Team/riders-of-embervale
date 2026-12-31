@@ -5,6 +5,7 @@
 
 The ride is the description's "film": `speed`, `turn`, `stop`, `leaps`, `seconds` (ride.py), and `side`: how far the camera stands off, how high, and how high it looks, metres. The rider is a plain figure of our own
 (figure.py)."""
+import argparse
 import math
 import sys
 from pathlib import Path
@@ -106,9 +107,14 @@ def log(x, z, head, far, rng, thick=.34, long=5.6):
 
 
 def main():
-    key, clay, ref, out = sys.argv[1:5]
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--pack", type=Path)
+    parser.add_argument("files", nargs=4)
+    args = parser.parse_args()
+    animal.use(args.pack)
+    key, clay, ref, out = args.files
     a = animal.load(key)
-    rig = body.Rig(str(animal.MOUNTS.parent / a["model"]["file"]), a)
+    rig = body.Rig(str(animal.root(key) / a["model"]["file"]), a)
     f = a["film"]
     names = [n for n in rig.names if n != a["skeleton"]["root"]]
     r = ride.Ride(rig, ride.Way(f["speed"], f["turn"], f["stop"], f.get("leaps", ())), f["seconds"], ride.Table(rig, standing.idle(rig), names))

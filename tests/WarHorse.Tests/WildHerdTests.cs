@@ -84,6 +84,11 @@ public sealed class WildHerdTests
         Assert.InRange(changed, 3000 * 2 / 7 - 150, 3000 * 2 / 7 + 150);
         Assert.All(Five, coat => Assert.InRange(Enumerable.Range(1, 3000).Count(s => HerdPlan.Coat((ulong)s, Five) == coat), 480, 720));
         Assert.Equal(Liveries.Default, HerdPlan.Coat(5, []));
+        // One with a number turns up so many times as often as one without. Nobody has one but who says so.
+        Dictionary<string, double> often = new() { [Five[1]] = 3 };
+        Assert.InRange(Enumerable.Range(1, 4000).Count(s => HerdPlan.Coat((ulong)s, Five[..2], often) == Five[0]), 900, 1100);
+        Assert.InRange(Enumerable.Range(1, 7000).Count(s => HerdPlan.Coat((ulong)s, Five, often) == Five[1]), 2850, 3150);
+        Assert.All(Mounts.All, mount => Assert.Empty(mount.Wild?.Often ?? new Dictionary<string, double>()));
     }
 
     // ------------------------------------------------------------------------------------------------------- what is kept

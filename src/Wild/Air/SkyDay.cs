@@ -120,6 +120,11 @@ internal sealed class SkyDay
 
     // ------------------------------------------------------------------------------------------------------------ on the ground
 
+    // A guardian comes back to its own nest even if somebody nearby has a weapon out. Keep
+    // the landing clear of people. Once down, it asks for empty hands before it eats.
+    private bool LandingBusy(Flat at, bool coming = false) => _horse.Mount.Wild?.Nests is { } nest
+        ? Nearest(at) < nest.Room : _sees.People.Any(who => who.Loud && (coming ? who.Flat.To(at) < _sky.ComesDownFor : who.Flat.To(at) <= _sky.ComesDownFor));
+
     private bool Stands(in FlightTick tick)
     {
         if (_drifts is { } way) return Drifted(tick, way);
@@ -178,7 +183,7 @@ internal sealed class SkyDay
             case Does.Flees:
                 Looks();
                 break;
-            case Does.Comes when Flight.Part == FlightPart.Flies && _sees.People.Any(who => who.Loud && who.Flat.To(Flat.Of(_down.Place ?? Spot)) < _sky.ComesDownFor):
+            case Does.Comes when Flight.Part == FlightPart.Flies && LandingBusy(Flat.Of(_down.Place ?? Spot), coming: true):
                 // Not into somebody who runs about there.
                 (_left, _looked) = (SkyNumbers.WaitsToLand, 0);
                 Now(Does.Circles);
@@ -236,8 +241,9 @@ internal sealed class SkyDay
         _high += Math.Clamp(high + _sky.High - _high, -goes / 3, goes / 3);
         if (_again > 0 || Flight.Part != FlightPart.Flies || _since < SkyNumbers.CirclesFirst) return;
         var waits = _sees.People.Any(who => who.Flat.To(home) <= _sky.ComesDownFor);
-        if (_left > 0 && !waits || _sees.People.Any(who => who.Loud && who.Flat.To(home) <= _sky.ComesDownFor)) return;
-        if (Grass() is not { } place) return;
+        if (_left > 0 && !waits || LandingBusy(home)) return;
+        // A shelf is too narrow for a meadow. Its lip and landing were measured together.
+        if ((_horse.Mount.Wild?.Nests is null ? Grass() : Home) is not { } place) return;
         _down.To(place);
         Now(Does.Comes);
         _says($"comes down to graze{(waits ? " for somebody" : "")}");

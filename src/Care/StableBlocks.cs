@@ -80,7 +80,7 @@ internal static class StableBlocks
     internal static double WidthOf(Mount mount) => mount.CameraBounds.Max.X - mount.CameraBounds.Min.X;
 
     /// <summary>Whether a mount needs a wide straw bed instead of a plain straw bed or stall.</summary>
-    internal static bool IsWide(Mount mount) => WidthOf(mount) > NarrowBedWidth;
+    internal static bool IsWide(Mount mount) => mount.Home?.WideBed == true || WidthOf(mount) > NarrowBedWidth;
 
     /// <summary>Whether this piece can hold the given mount (not a dragon).</summary>
     internal static bool Fits(StablePieceKind kind, Mount mount)

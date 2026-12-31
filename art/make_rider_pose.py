@@ -140,13 +140,16 @@ def main():
     ap.add_argument("--names")
     ap.add_argument("--animal", default="horse")
     ap.add_argument("--workers", type=int, default=3)
+    ap.add_argument("--pack", type=Path)
     a = ap.parse_args()
+    from kit import animal
+    animal.use(a.pack)
     game = os.environ.get("KILN_GAME_DIR") or sys.exit("Set KILN_GAME_DIR to the game's or the server's folder (it is only read).")
     if a.animal != "horse" and a.out == str(WHOLE):
         sys.exit("--out: the poses in art/poses are the horse's.")
     names = a.names.split(",") if a.names else sorts(a.animal)
     default, parents, key = skeleton(game)
-    with ProcessPoolExecutor(a.workers) as ex:
+    with ProcessPoolExecutor(a.workers, initializer=animal.use, initargs=(a.pack,)) as ex:
         jobs, bad = [(n, ex.submit(one, (n, a.out, default, parents, key, a.animal))) for n in names], []
         for n, j in jobs:                                         # one that fails doesn't keep the others
             try:

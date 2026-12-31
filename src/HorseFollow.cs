@@ -18,6 +18,8 @@ internal interface IFollowHost
     bool? InAir(EntityId horse);
     bool Swims(EntityId horse);
     IGuardSteer? Steer(HorseBody horse);
+    /// <summary>Lets one that Kiln.Pets lets run go slower than that, in its trot. Null when its speeds aren't its own right now, or can't be set here.</summary>
+    ITrot? Trot(HorseBody horse) => null;
 }
 
 /// <summary>

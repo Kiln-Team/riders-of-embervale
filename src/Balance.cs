@@ -49,6 +49,9 @@ internal static class Balance
 
     internal static int Damage(Blow blow, int level, double factor) => Whole(Strike(level) * blow.Strength * factor);
 
+    /// <summary>One second in burning prints, however many are underfoot.</summary>
+    internal static int Scorch(Heat.Prints prints, int level, double factor) => Whole(Strike(level) * prints.Strength * factor);
+
     /// <summary>What a poison does each second.</summary>
     internal static int Poison(Poisoning poison, int level, double factor) => Whole(Strike(level) * poison.Strength * factor / poison.Seconds);
 

@@ -163,10 +163,14 @@ internal sealed class FakeArmors(Func<EntityRef, bool>? isAlive = null) : IArmor
 
 /// <summary>The game as the parts of the herd see it: players, horses and foes in a flat empty world, a seat that seats at once, and a
 /// note of everything the mod asked for.</summary>
-internal sealed class FakeWorld : IStableHost, ISaddleHost, ISaddleCombatHost, IBlowHost, IHorseGuardHost, IShelterHost, IArrivalHost, IMannersHost
+internal sealed partial class FakeWorld : IStableHost, ISaddleHost, ISaddleCombatHost, IBlowHost, IHorseGuardHost, IShelterHost, IArrivalHost, IMannersHost
 {
     /// <summary>With a herd, riders and orders are the herd's own. Without one the test says who rides.</summary>
     public Herd? Herd { get; set; }
+    public IHeatHost? Fire { get; set; }
+    public Func<WorldPosition, double, GroundHeightReading?>? FloorUnder { get; set; }
+    public bool CanSenseGround => FloorUnder is not null;
+    public GroundHeightReading? GroundUnder(WorldPosition from, double down) => FloorUnder?.Invoke(from, down);
 
     /// <summary>A horse for the horn, as before horses had to be tamed or cared for: what most tests are about needs one, and not where it came from.</summary>
     public HorseRules Rules => _rules ??= new(Settings) { HorsesMustBeTamed = false, MountsNeedCare = false };
@@ -711,12 +715,19 @@ internal sealed class FakeWorld : IStableHost, ISaddleHost, ISaddleCombatHost, I
     public double? Goes { get; private set; }
     /// <summary>Off: its graph gets no numbers.</summary>
     public bool Mixes { get; set; } = true;
-    public void Bend(EntityId horse, double bend, double? brakes = null, double? gait = null)
+    /// <summary>And how far the rock that it climbs leans back.</summary>
+    public double? Leans { get; private set; }
+    public void Bend(EntityId horse, double bend, double? brakes = null, double? gait = null, double? slope = null)
     {
         Trips?.Invoke(horse);
         Bends.Add(bend);
-        (Brakes, Goes) = (brakes, gait);
+        (Brakes, Goes, Leans, _bent) = (brakes, gait, slope, true);
     }
+    /// <summary>Somebody bends it. As their hold on it ends its tail goes straight (<see cref="HorseTurns.Free"/>).</summary>
+    private bool _bent;
+    public void Straightens(EntityId horse, double tail) => (Brakes, _bent) = (tail, false);
+    public WallTails Tails => _tails ??= new(this);
+    private WallTails? _tails;
     /// <summary>What was heard of its body.</summary>
     public List<Call> Heards { get; } = [];
     public void Heard(Call call, EntityId horse) => Heards.Add(call);
@@ -896,6 +907,8 @@ internal sealed class FakeWorld : IStableHost, ISaddleHost, ISaddleCombatHost, I
     {
         Freed.Add(horse);
         Slowed.Remove(horse);
+        if (_bent && Brakes is > HorseTurns.ShortHop and <= 1) Brakes = 0;
+        _bent = false;
     }
     /// <summary>Horses that go no faster than they swim, with nobody on them.</summary>
     public HashSet<EntityId> Slowed { get; } = [];

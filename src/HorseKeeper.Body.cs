@@ -36,7 +36,7 @@ internal sealed partial class HorseKeeper
 
     /// <summary>The model for a body of ours; null when it has that one already.</summary>
     private Guid? LookFor(HorseBody body, string coat, string? armor) =>
-        body.WasWild ? HorseModels.IdOf(host.Looks.NameOf(coat, armor)) : host.Looks.ModelOn(body.Livery, coat, armor);
+        body.WasWild ? host.Looks.IdOf(coat, armor) : host.Looks.ModelOn(body.Livery, coat, armor);
 
     /// <summary>Early validation before waking or stepping a stabled mount out to be mounted right at home; null when mounting is allowed.</summary>
     internal StableReply? CanMountFromHome(EntityId player, Guid horseId)

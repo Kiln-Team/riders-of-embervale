@@ -38,6 +38,9 @@ internal sealed partial class WildHerds
         internal TaskCompletionSource<StableReply> Answer { get; } = new();
         /// <summary>The spot it looks at, and which look it is: first at the middle, then to the four sides.</summary>
         internal int Spot, Look;
+        internal NestSearch? Nest;
+        internal Queue<DenSite>? Candidates;
+        internal DenSurvey? Den;
         internal (WorldPosition At, bool Earth) Middle;
         /// <summary>A side of the spot is steeper than a herd would have it. One that hunts lives there too, where nothing is level.</summary>
         internal bool Rough;
@@ -88,7 +91,7 @@ internal sealed partial class WildHerds
         // Not where one of them lies already.
         var known = (life.Waters?.Known ?? []).Where(at => at.To(Flat.Of(here.At)) <= WildNumbers.ComeWithin && !_all.Any(herd => herd.Life == life && Flat.Of(herd.Home).To(at) < WildNumbers.ShoreApart));
         // Who stands still turns only the camera, and the body goes on looking where it went last: the tracks lay behind them then.
-        if (life.Hunts is not null && here.Looks is { } looks && looks.X * looks.X + looks.Z * looks.Z > 0.04) yaw = Math.Atan2(looks.X, looks.Z) * 180 / Math.PI;
+        if ((life.Hunts is not null || life.Cools is not null) && here.Looks is { } looks && looks.X * looks.X + looks.Z * looks.Z > 0.04) yaw = Math.Atan2(looks.X, looks.Z) * 180 / Math.PI;
         var asked = new Asked(player, here.At, yaw, kind, known.OrderBy(at => at.To(Flat.Of(here.At))));
         asked.GoesOn();
         _asked.Add(asked);
@@ -99,6 +102,12 @@ internal sealed partial class WildHerds
     /// <summary>Goes on looking for level dry ground in front of somebody, or else beside them: earth if there is any.</summary>
     private void Meadow(Asked asked, double seconds)
     {
+        if (asked.Life.Nests is not null)
+        {
+            VisitNest(asked, seconds);
+            return;
+        }
+        if (asked.Life.Cools is { } cool) { VisitDen(asked, cool, seconds); return; }
         if (asked.Tried is { } tried)
         {
             Follows(asked, tried, seconds);
@@ -225,11 +234,11 @@ internal sealed partial class WildHerds
         {
             _asked.Remove(asked);
             if (asked.Life.Hunts is not null) host.Info($"Tracks of a wild {asked.Life.Map}, asked for by a player: no place for them. {asked.Tries} lines were tried; of the other spots {asked.Unloaded} weren't loaded, {asked.Bare} were water or without ground, {asked.Uneven} uneven or no earth, {asked.Shrouded} in the shroud or with tracks that led into it.");
-            asked.Answer.SetResult(StableReply.No(asked.Shore is not null ? "admin/herd-no-water" : asked.Life.Hunts is not null ? "admin/herd-no-tracks" : "admin/herd-no-place").On(asked.Kind));
+            asked.Answer.SetResult(StableReply.No(asked.Life.Cools is not null ? "cool/no-place" : asked.Life.Nests is not null ? "admin/nest-no-place" : asked.Shore is not null ? "admin/herd-no-water" : asked.Life.Hunts is not null ? "admin/herd-no-tracks" : "admin/herd-no-place").On(asked.Kind));
             return;
         }
         var plan = new HerdPlan(HerdSquare.Of(Flat.Of(home), asked.Life.Map), HerdKind.Field, SeedOf(asked, Flat.Of(home)), 0, Math.Min(VisitorsAtOnce, asked.Life.Herd.Most));
-        var herd = new LiveHerd(plan, home, freed: true, visits: true);
+        var herd = new LiveHerd(plan, home, freed: true, visits: true) { Nest = asked.Nest, VisitSite = asked.Den?.Site };
         if (herd.Hunt is { } hunt)
         {
             var day = host.Book?.Record.Day ?? 0;
@@ -258,7 +267,9 @@ internal sealed partial class WildHerds
         _all.Add(herd);
         // From where they stand now: it took a moment.
         var from = Visitor(asked.Player)?.At ?? asked.From;
-        var answer = herd.Hunt is { } hunt && Begins(hunt, from) is { } stride
+        var answer = herd.VisitSite is not null || herd.Nest is not null
+            ? StableReply.Done(herd.Nest is null ? "cool/found" : "admin/nest", (int)Math.Round(Flat.Of(from).To(home)), new TextKey(TrapWords.Compass(herd.Home, from)))
+            : herd.Hunt is { } hunt && Begins(hunt, from) is { } stride
             ? StableReply.Done("admin/herd-tracks", (int)Math.Round(Flat.Of(from).To(Flat.Of(stride.At))), new TextKey(TrapWords.Compass(stride.At, from)))
             : StableReply.Done(asked.Shore is not null ? "admin/herd-water" : "admin/herd");
         asked.Answer.SetResult(answer.On(asked.Kind));

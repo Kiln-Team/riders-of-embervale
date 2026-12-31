@@ -35,7 +35,7 @@ internal readonly record struct AirLead(double Bank, double Nose, double MostBan
     /// </summary>
     internal static AirLead Of(AirLooks looks, AirLook look) => look switch
     {
-        AirLook.Glide or AirLook.Flap or AirLook.FlapHard or AirLook.Harder or AirLook.Easier or AirLook.Stoop or AirLook.Tuck or AirLook.Unfurl
+        AirLook.Glide or AirLook.Soar or AirLook.Flap or AirLook.FlapHard or AirLook.Harder or AirLook.Easier or AirLook.Stoop or AirLook.Tuck or AirLook.Unfurl
             or AirLook.SurgeUp or AirLook.SurgeAgain or AirLook.HitAir or AirLook.HitAirAgain => new(looks.LeadLimits.Bank, looks.LeadLimits.Nose, looks.Of(look).Bank, looks.LeadLimits),
         AirLook.Hover or AirLook.HoverOff or AirLook.Brake or AirLook.ReinIn => new(looks.LeadLimits.Bank, 0, looks.Of(look).Bank, looks.LeadLimits),
         _ => Off,

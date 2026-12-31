@@ -1,11 +1,13 @@
 # SPDX-License-Identifier: MIT
 """Pictures of the game's own files, as they are: model, paint, clips and rider, beside the film's animal in the same pose.
 
-  blender -b --factory-startup --python-exit-code 1 --python art/kit/model/look.py -- <key> <film.npz> <clay.npz> <work> <shots.json> <out> [--film] [--grey] [--glb FILE] [--pictures DIR] [--part 0/2]
+  blender -b --factory-startup --python-exit-code 1 --python art/kit/model/look.py -- <key> <film.npz> <clay.npz> <work> <shots.json> <out> [--film] [--grey] [--glb FILE] [--pictures DIR] [--part 0/2] [--glow 1] [--clips FILE [--filed]]
+                [--pack packs/heights]
 
 shots.json: [{"name", "clip", "at" (picture), "rider" (its clip, or none), "eye", "look", "angle", "size"}]; metres, y up, the nose along +z, x to the animal's left. The rider is ridden.py's: nothing of it
 comes from the game. --film: the film's animal instead. --grey: no paint. A shot with "frames": [from, to, step] is a run of pictures, NAME-00012-VIEW.jpg, one for each of its "views" ({"eye", "look",
-"angle"}); "speed": metres a second the ground goes by; "water": how high the water stands."""
+"angle"}); "speed": metres a second the ground goes by; "water": how high the water stands. "props": [[model.glb, [x, y, z], degrees round, [red, green, blue]]], what stands there besides.
+--clips: a file of clips, as the game gets it, where the animal's own scripts have none of that name (care, yard); --filed: every clip out of it."""
 import json
 import math
 import sys
@@ -22,14 +24,17 @@ import build as W  # noqa: E402  its scene, its painted animal, the animal's own
 import bpy  # noqa: E402
 import numpy as np  # noqa: E402
 
-from kit import clips, glb, make  # noqa: E402
+from kit import animal, clips, glb, make  # noqa: E402
+from kit.clipfile import File  # noqa: E402
 from kit.film import ridden  # noqa: E402
 
-ROOT = ART.parent
+ROOT = Path(flag("--pack", ART.parent)).resolve()                     # a content pack's folder: its animals, models and pictures
+if "--pack" in more:
+    animal.use(ROOT)
 REEL = '"frames"' in Path(shots).read_text()                          # a film: quick rather than fine
 sc = bpy.context.scene
 rig = make.rig_of(key)
-makers = clips.of(rig)
+makers = {} if "--filed" in more else clips.of(rig)
 turned = lambda P: np.stack([P[..., 0], -P[..., 2], P[..., 1]], -1)
 W.card()
 sc.cycles.samples, sc.cycles.use_denoising = 48, True
@@ -57,10 +62,17 @@ def painted(name, folder, both):
         n.image.colorspace_settings.name = "Non-Color" if plain_ else "sRGB"
         return n.outputs["Color"]
     s, k = t.nodes.new("ShaderNodeSeparateColor"), t.nodes.new("ShaderNodeNormalMap")
-    t.links.new(picture("albedo", False), b.inputs["Base Color"])
+    colour = picture("albedo", False)
+    t.links.new(colour, b.inputs["Base Color"])
+    if colour.node.image.depth == 32:                                 # cloth, fur, pages: holes where the picture has them
+        t.links.new(colour.node.outputs["Alpha"], b.inputs["Alpha"])
     t.links.new(picture("orm", True), s.inputs[0])
     t.links.new(s.outputs[1], b.inputs["Roughness"]), t.links.new(s.outputs[2], b.inputs["Metallic"])
     t.links.new(picture("normal", True), k.inputs["Color"]), t.links.new(k.outputs[0], b.inputs["Normal"])
+    if (Path(folder) / f"{name}_glow.png").exists():                  # what shines by itself, as hard as --glow says
+        t.links.new(picture("glow", False), b.inputs["Emission Color"])
+        b.inputs["Emission Strength"].default_value = float(flag("--glow", 1))
+        m.cycles.emission_sampling = "NONE"
     return m
 
 
@@ -108,6 +120,45 @@ class Film:
         X = skinned(self.c.P, self.c.J, self.c.W, self.c.names, moves)
         self.ob.data.vertices.foreach_set("co", turned(X).astype("f4").ravel())
         self.ob.data.update()
+
+
+class Filed:
+    """A clip out of a file, a picture at a time."""
+    loop = False
+    files = {}
+
+    def __init__(self, path, name):
+        f = self.f = self.files.setdefault(path, File(path, rig))
+        skin, self.name = f.doc["skins"][0], name
+        self.joints = [f.nodes[j]["name"] for j in skin["joints"]]
+        self.bind = glb.numbers(f.doc, f.blob, skin["inverseBindMatrices"]).reshape(-1, 4, 4).transpose(0, 2, 1).astype(float)
+        a = f.doc["animations"][f.names.index(name)]
+        self.last = round(max(f.doc["accessors"][q["input"]]["max"][0] for q in a["samplers"]) * 60)
+        self.frames = self
+
+    def __len__(self):
+        return self.last + 1
+
+    def __getitem__(self, i):
+        M = self.f.worlds(self.name, self.joints, only=[i])
+        return {n: M[n][0] @ B for n, B in zip(self.joints, self.bind)}
+
+
+def props(rows, of={}):
+    for obs in of.values():
+        for ob in obs:
+            ob.hide_render = True
+    for path, at, degrees, colour in rows:
+        if (path, *at, degrees) not in of:
+            doc, blob = glb.read(path)
+            a, new = math.radians(degrees), []
+            for p in doc["meshes"][0]["primitives"]:
+                P = glb.numbers(doc, blob, p["attributes"]["POSITION"]).astype(float) @ np.array([[math.cos(a), 0, -math.sin(a)], [0, 1, 0], [math.sin(a), 0, math.cos(a)]]) + at
+                new.append(W.mesh("prop", turned(P), glb.numbers(doc, blob, p["indices"]).reshape(-1, 3).astype("i4")))
+                new[-1].data.materials.append(plain("prop", colour, .85))
+            of[(path, *at, degrees)] = new
+        for ob in of[(path, *at, degrees)]:
+            ob.hide_render = False
 
 
 class Rider:
@@ -175,7 +226,10 @@ for q in json.loads(Path(shots).read_text()):
 if REEL:
     sc.cycles.samples, sc.cycles.use_denoising, sc.render.use_persistent_data, sc.cycles.max_bounces = 40, False, True, 3
 for q, at, end in todo[i::n]:
-    c = made.setdefault(q["clip"], makers[q["clip"]]() if q["clip"] else None)
+    if q["clip"] not in made:
+        made[q["clip"]] = None if not q["clip"] else makers[q["clip"]]() if q["clip"] in makers else Filed(flag("--clips"), q["clip"])
+    c = made[q["clip"]]
+    props(q.get("props", []))
     one.pose(c.frames[at % max(len(c.frames) - 1, 1) if c.loop else min(at, len(c.frames) - 1)] if c else {j: np.eye(4) for j in rig.names})
     Rider.pose(None if "--film" in more and not q.get("both") else q.get("rider"), at)
     ground.location, water.hide_render = (0, q.get("speed", 0) * at / 60 % 2, -9 if q.get("water") else 0), not q.get("water")

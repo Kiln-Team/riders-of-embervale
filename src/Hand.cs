@@ -14,6 +14,8 @@ internal enum PromptPart : byte
     Tail,
     /// <summary>It lies there and is to be helped up.</summary>
     Lying,
+    /// <summary>To get on while it holds its back down for that (<see cref="IPlayLife.Low"/>).</summary>
+    Low,
 }
 
 /// <summary>
@@ -34,7 +36,7 @@ internal static class Hand
 
     internal static PromptPart PartOf(string key) => key switch
     {
-        "prompt/feed" or "prompt/lay-meat" or "prompt/take-back" or "prompt/take-along" => PromptPart.Muzzle,
+        "cool/pour" or "prompt/feed" or "prompt/lay-meat" or "prompt/take-back" or "prompt/take-along" => PromptPart.Muzzle,
         "prompt/tug-tail" => PromptPart.Tail,
         "prompt/help-up" => PromptPart.Lying,
         _ => PromptPart.Saddle,

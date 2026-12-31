@@ -59,8 +59,9 @@ public sealed class PackageFilesTests
     private static HashSet<string> Named()
     {
         HashSet<string> named = new(StringComparer.Ordinal);
-        foreach (var folder in (string[])["blocks", "content", "quests"])
-            foreach (var file in Directory.EnumerateFiles(Path.Combine(Root, folder), "*.json")) named.UnionWith(Words(file));
+        // A pack's effect block can only name textures in that pack.
+        foreach (var file in Packed().Where(f => Regex.IsMatch(f, @"^(blocks|content|quests)/[^/]+\.json$")))
+            named.UnionWith(Words(Path.Combine(Root, file)));
         foreach (var file in (string[])["assets.json", "cook.json"])  // these name their files from where they lie
             named.UnionWith(Words(Path.Combine(Root, "assets", file)).Where(w => w.Contains('.') && !w.Contains(' '))
                 .Select(w => Path.GetRelativePath(Root, Path.GetFullPath(Path.Combine(Root, "assets", w))).Replace('\\', '/')));
@@ -78,6 +79,18 @@ public sealed class PackageFilesTests
         // The windows take the small one of any picture where it is drawn small (StableWindow, WildHudPanel).
         named.UnionWith(named.Where(n => n.StartsWith("icons/", StringComparison.Ordinal)).Select(n => n[..^4] + "-small.png").ToArray());
         return named;
+    }
+
+    [Theory, InlineData(false), InlineData(true)]
+    public void HeightsArtEffectsAndRecordingsStayInThePack(bool light)
+    {
+        var packed = Packed(light);
+        Assert.DoesNotContain("vfx/hot-track.png", packed);
+        foreach (var key in new[] { "salamander", "gryphon" })
+            Assert.DoesNotContain(packed, f => f == $"blocks/{key}.vfx.json" || f == $"shaders/build/{key}.spv" || f.StartsWith($"vfx/{key}/")
+                || f == $"blocks/{key}.materials.json" || f.StartsWith($"audio/mounts/{key}/")
+                || f.StartsWith($"models/mounts/{key}/") || f.StartsWith($"models/textures/{key}/")
+                || f.StartsWith($"icons/hud/{key}-") || f.StartsWith($"icons/portraits/{key}-"));
     }
 
     [Theory, InlineData(false), InlineData(true)]

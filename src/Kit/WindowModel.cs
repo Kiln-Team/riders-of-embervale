@@ -154,7 +154,7 @@ internal sealed record WindowModel
 
         var rest = Rest(horse, secondsSinceView);
         // An animal that nothing fits has no place for armour.
-        armorHere = armorHere && Mounts.Of(horse.Livery).Armour is not null;
+        armorHere = armorHere && horse.NeedsPack.Length == 0 && Mounts.Of(horse.Livery).Armour is not null;
         var body = horse.Distance >= 0;
         var downed = horse.Where == HorseWhereabouts.Downed;
         var out_ = horse.Where == HorseWhereabouts.Out;
@@ -169,7 +169,7 @@ internal sealed record WindowModel
         {
             Page = WindowPage.Stable,
             Horse = horse,
-            NoteKey = !known ? away : ranAway ? "window/ran-away-note" : !downed ? horse.FightsLater ? "window/fights-later" : horse.Armor.Length > 0 && cantDraw?.Invoke(horse.Livery, horse.Armor) == true ? "armor/not-drawn" : view.ShowPlaceLine && horse.HomePlace == Guid.Empty ? "place/no-stable-note" : "" : (body, rest > 0) switch
+            NoteKey = horse.NeedsPack.Length > 0 ? "window/pack" : !known ? away : ranAway ? "window/ran-away-note" : !downed ? horse.FightsLater ? "window/fights-later" : horse.Armor.Length > 0 && cantDraw?.Invoke(horse.Livery, horse.Armor) == true ? "armor/not-drawn" : view.ShowPlaceLine && horse.HomePlace == Guid.Empty ? "place/no-stable-note" : "" : (body, rest > 0) switch
             {
                 (true, true) => "window/downed-note",
                 (true, false) => "window/downed-rested-note",
@@ -177,7 +177,7 @@ internal sealed record WindowModel
                 (false, true) => horse.Chosen ? "window/resting-note" : "window/resting-other-note",
                 (false, false) => horse.Chosen ? "window/rested-note" : "window/rested-other-note",
             },
-            NoteArgs = !ranAway && downed && rest > 0 ? [Clock(rest)] : [],
+            NoteArgs = horse.NeedsPack.Length > 0 ? [horse.NeedsPack] : !ranAway && downed && rest > 0 ? [Clock(rest)] : [],
             Metres = !ranAway && body && (out_ || downed) ? (int)Math.Round(horse.Distance) : null,
             IsRanAway = ranAway,
             CanMarkArea = ranAway,
@@ -197,10 +197,10 @@ internal sealed record WindowModel
             ShowHelpUp = !ranAway && downed && horse.Chosen,
             CanHelpUp = !ranAway && downed && horse.Chosen && horse.Distance <= HorseKinds.ReviveRange,
             // the server keeps a name for one that it can read (HorseKeeper.Rename)
-            CanRename = !horse.IsUnread,
+            CanRename = !horse.IsUnread && horse.NeedsPack.Length == 0,
             // the server refuses it for a horse that lies, rests or is ridden (HorseKeeper.Free); a runaway mount can still be set free
             CanSetFree = known && (ranAway || horse.Where is HorseWhereabouts.Home or HorseWhereabouts.Out),
-            ShowLooks = !view.Tamed && horse.Chosen,
+            ShowLooks = horse.NeedsPack.Length == 0 && !view.Tamed && horse.Chosen,
             // the server refuses it for a horse that lies or is ridden (HorseKeeper.SetLivery)
             CanChangeLook = known && !ranAway && !view.Tamed && horse.Chosen && horse.Where is HorseWhereabouts.Home or HorseWhereabouts.Out,
             ShowArmor = armorHere,

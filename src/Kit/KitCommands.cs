@@ -67,7 +67,7 @@ internal sealed class KitCommands(KitServer server, Func<Herd?> herd, Func<WildH
         var player = Own(c);
         if (animal.Trim().Equals("all", StringComparison.OrdinalIgnoreCase))
         {
-            foreach (var one in Mounts.All.Where(one => Stable.HorsesOf(player).All(horse => Mounts.Of(horse.Livery) != one)).ToList())
+            foreach (var one in Mounts.All.Where(one => Stable.HorsesOf(player).All(horse => horse.NeedsPack is not null || Mounts.Of(horse.Livery) != one)).ToList())
                 c.Reply((await Stable.Give(player, one.Coats[0].Key)).For(player));
             return;
         }
@@ -267,6 +267,7 @@ internal sealed class KitCommands(KitServer server, Func<Herd?> herd, Func<WildH
     internal static string LineOf(int number, HorseState horse, EntityId owner, Func<string, object[], string> text)
     {
         var card = HorseCard.Of(horse, owner);
+        if (horse.NeedsPack is { } pack) return $"{number}. {StablePainter.NameOf(card, text)} — {text("window/pack", [pack])}";
         var status = CardStatus.Of(card, card.RestSeconds);
         var gifts = Enum.GetValues<HorseGift>().Where(g => g != HorseGift.Flight || card.HasWings)
             .Select(g => $"{text(StablePainter.GiftKeys[(int)g], [])} {Math.Round(card.Gift(g) * 100).ToString(CultureInfo.InvariantCulture)}");
@@ -299,19 +300,20 @@ internal readonly record struct HorseWish(string Coat, HorseGifts Gifts)
     /// </summary>
     internal static HorseWish? Read(string words, Func<ulong> seed)
     {
-        string? coat = null;
+        List<string> name = [];
         HorseGifts? gifts = null;
         List<double> numbers = [];
         foreach (var word in words.Split([' ', ',', ';'], StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries))
         {
             if (double.TryParse(word, NumberStyles.AllowDecimalPoint, CultureInfo.InvariantCulture, out var number) && number is >= 0 and <= 100) numbers.Add(number / 100);
-            else if (Liveries.Find(AsNamed(word)) is { } look && coat is null) coat = look.Key;
             else if (gifts is null && word.Equals("random", StringComparison.OrdinalIgnoreCase)) gifts = HorseGifts.Deal(seed(), flies: true);
             else if (gifts is null && char.IsLetter(word[0]) && Enum.TryParse<HorseRarity>(word, ignoreCase: true, out var rarity)) gifts = Dealt(rarity, seed);
-            else return null;
+            else name.Add(word);
         }
+        var coat = name.Count == 0 ? Liveries.Default : AnimalNames.Exact(AsNamed(string.Join(' ', name)))?.Key;
+        if (coat is null) return null;
         // One with wings has one gift more, and no other has it.
-        var flies = Liveries.Flies(coat ?? Liveries.Default);
+        var flies = Liveries.Flies(coat);
         if (!flies && gifts is not null) gifts = gifts with { Flight = 0 };
         if (numbers.Count > 0)
         {
@@ -320,7 +322,7 @@ internal readonly record struct HorseWish(string Coat, HorseGifts Gifts)
             if (numbers.Count is < 6 or > 7) return null;
             gifts = new(numbers[0], numbers[1], numbers[2], numbers[3], numbers[4], numbers[5], numbers.Count > 6 ? Math.Max(numbers[6], HorseGifts.LeastFlight) : 0);
         }
-        return new(coat ?? Liveries.Default, gifts ?? HorseGifts.Average);
+        return new(coat, gifts ?? HorseGifts.Average);
     }
 
     /// <summary>What somebody typed, as the coats and looks are named: "gray" is as good as "grey".</summary>

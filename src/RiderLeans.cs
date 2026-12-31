@@ -131,7 +131,7 @@ internal sealed class RiderLeans(Logger log, HorsesInSight? sight = null, Dragon
         .SelectMany(mount => mount.Air!.Looks.All.Select(look => (mount.Air.Looks.Of(look).Id, Look: look, Mount: mount))).DistinctBy(one => one.Id).ToFrozenDictionary(one => one.Id, one => (one.Look, one.Mount));
 
     /// <summary>The look in which an animal with this state of its graph is in the air; null on the ground.</summary>
-    internal static AirLook? Shown(Horse horse) => horse.Known ? horse.Mount.Air?.Looks.Shown(horse.State) : AnyFlyer.TryGetValue(horse.State, out var any) ? any.Look : null;
+    internal static AirLook? Shown(Horse horse) => horse.Known ? horse.Mount.Air?.Looks.Shown(horse.State) ?? horse.Mount.Strikes?.Shown(horse.State) : AnyFlyer.TryGetValue(horse.State, out var any) ? any.Look : null;
 
     /// <summary>The look in which an animal flies on this screen in this moment; null on the ground, and for anything that doesn't fly.</summary>
     internal AirLook? FlightLook(EntityId horse) => aloft?.Is(horse) != true && _horses.TryGetValue(horse, out var it) && Now - it.At < Forgets ? Shown(it) : null;

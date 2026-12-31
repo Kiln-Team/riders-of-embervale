@@ -7,7 +7,7 @@ namespace WarHorse.Tests;
 
 /// <summary>A flat meadow without end for the horses in the wild. Players, seats and keys are those of <see cref="FakeWorld"/>; a body goes where
 /// it is steered, and only in the step it is told to.</summary>
-internal sealed class FakeWild : IWildHost
+internal class FakeWild : IWildHost
 {
     internal FakeWorld World { get; } = new() { CanMoveRiders = true };
     internal HorseSettings Settings { get; } = new();
@@ -325,11 +325,12 @@ internal sealed class FakeWild : IWildHost
     /// <summary>Something that goes wrong as a print is laid.</summary>
     internal Action? PrintTrips { get; set; }
 
-    internal sealed class Laid(List<Laid> all, string effect, WorldPosition at, IReadOnlyList<float>? numbers, HashSet<uint> reached) : IDisposable
+    internal sealed class Laid(List<Laid> all, string effect, WorldPosition at, Quaternion turn, IReadOnlyList<float>? numbers, HashSet<uint> reached) : IDisposable
     {
         internal IReadOnlyList<float>? Numbers => numbers;
         internal string Effect => effect;
         internal WorldPosition At => at;
+        internal Quaternion Turn => turn;
         internal bool Reached(uint player) => reached.Contains(player);
         public void Dispose() => Assert.True(all.Remove(this), "it was taken up twice");
     }
@@ -339,7 +340,7 @@ internal sealed class FakeWild : IWildHost
         PrintTrips?.Invoke();
         if (!HasPrints) return null;
         HashSet<uint> reached = [.. Players.Values.Where(who => who.At.DistanceTo(at) <= within + 10).Select(who => who.Id)];
-        Prints.Add(new(Prints, effect, at, numbers, reached));
+        Prints.Add(new(Prints, effect, at, turn, numbers, reached));
         return Prints[^1];
     }
 

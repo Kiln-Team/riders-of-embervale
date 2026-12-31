@@ -17,9 +17,11 @@ internal sealed class HorseHudPanel
     internal const float MostLift = 160;
     private const long LookAroundMs = 1500;
 
-    private sealed record Heard(HorseHudMessage Said, long At);
+    private sealed record Heard(HorseHudMessage Said, long At, long Since = 0);
 
     private readonly HorseHudModel _model = new();
+    private readonly WildPen _hints = new();
+    internal KeyLearner Keys { get; init; } = new();
     private volatile Heard _heard = new(HorseHudMessage.Nothing, 0);
     private HorseHudPainter? _painter, _sample;
     private HudPanel? _panel;
@@ -33,7 +35,7 @@ internal sealed class HorseHudPanel
 
     internal void Attach()
     {
-        var art = HorseHudArt.Load(Ui.LoadImage);
+        var art = HorseHudArt.Load(Mounts.Picture);
         (_painter, _sample) = (new(art, k => Texts.Local(k)), new(art, k => Texts.Local(k)));
         _panel = Hud.Panel("horse", new HudPanelOptions
         {
@@ -59,7 +61,13 @@ internal sealed class HorseHudPanel
     }
 
     /// <summary>The server's word (main thread; <see cref="Draw"/> runs on the render thread).</summary>
-    internal void Receive(HorseHudMessage message) => _heard = new(message, Environment.TickCount64);
+    internal void Receive(HorseHudMessage message)
+    {
+        var now = Environment.TickCount64;
+        var last = _heard;
+        var same = last.Said.Livery == message.Livery && last.Said.Mountain.Cue == message.Mountain.Cue && now - last.At < SilenceMs;
+        _heard = new(message, now, same ? last.Since : now);
+    }
 
     /// <summary>The player sits on their own animal.</summary>
     internal bool Rides => _heard is { Said.Mode: HorseHudMode.Riding } heard && Environment.TickCount64 - heard.At < SilenceMs;
@@ -77,6 +85,9 @@ internal sealed class HorseHudPanel
         if (_panel is not { } panel || _painter is not { } painter) return;
         var heard = _heard;
         var on = Settings.Player.ShowHorseOnScreen && Environment.TickCount64 - heard.At < SilenceMs && !StepsAside(Ui.Screens.Current);
+        if (on && heard.Said is { Mode: HorseHudMode.Riding, Mountain: { Cue: not MountainCue.None } mountain } &&
+            MountainHints.Show(mountain.Cue, Settings.Player.ShowRidingTips, Environment.TickCount64 - heard.Since))
+            MountainHints.Draw(ui, _hints, MountainHints.Line(Keys, mountain.Cue), mountain.Lip);
         _model.Step(on ? heard.Said : HorseHudMessage.Nothing, ui.DeltaSeconds);
         panel.Visible = _model.Showing;
         if (!_model.Showing || !panel.IsVisible) return;

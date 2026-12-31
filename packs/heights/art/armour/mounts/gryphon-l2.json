@@ -1,0 +1,65 @@
+{
+  "format": 1,
+  "armour": "l2",
+  "mount": "gryphon",
+  "about": "Spellbound Barding for the gryphon: the arch-mage plucked it for his quills, and ever since, his book writes it back. Its pages fold themselves into feathers wherever the old blue armor is broken; what is not finished hangs over it in light. Nobody told the book where the eagle ends, so it writes feathers onto the lion as well.",
+  "model": {
+    "gltf": "models/mounts/gryphon/armour/l2.glb",
+    "lods": [
+      "models/mounts/gryphon/armour/l2_lod1.glb",
+      "models/mounts/gryphon/armour/l2_lod2.glb",
+      "models/mounts/gryphon/armour/l2_lod3.glb"
+    ],
+    "pixelSizes": [
+      0,
+      0.012,
+      0.028,
+      0.065
+    ],
+    "coats": {
+      "gryphon-storm": {
+        "gltf": "models/mounts/gryphon/armour/l2-storm.glb",
+        "lods": [
+          "models/mounts/gryphon/armour/l2-storm_lod1.glb",
+          "models/mounts/gryphon/armour/l2-storm_lod2.glb",
+          "models/mounts/gryphon/armour/l2-storm_lod3.glb"
+        ]
+      }
+    }
+  },
+  "materials": {
+    "gryphon.armour.l2": {
+      "kind": "opaque",
+      "albedo": "models/textures/gryphon/armour_l2_albedo.png",
+      "normal": "models/textures/gryphon/armour_l2_normal.png",
+      "metallicRoughness": "models/textures/gryphon/armour_l2_orm.png",
+      "occlusion": "models/textures/gryphon/armour_l2_orm.png",
+      "emissive": {
+        "map": "models/textures/gryphon/armour_l2_glow.png",
+        "strength": 1.7,
+        "exposure": 0.75
+      },
+      "doubleSided": true
+    },
+    "gryphon.armour.l2.soft": {
+      "kind": "dithered",
+      "albedo": "models/textures/gryphon/armour_l2_soft.png",
+      "roughness": 0.85,
+      "metallic": 0,
+      "emissive": {
+        "map": "models/textures/gryphon/armour_l2_soft_glow.png",
+        "strength": 1.4,
+        "exposure": 0.75
+      },
+      "doubleSided": true
+    }
+  },
+  "wears": {
+    "armour": "gryphon.armour.l2",
+    "armour_soft": "gryphon.armour.l2.soft"
+  },
+  "coats": [
+    "gryphon-gold",
+    "gryphon-storm"
+  ]
+}

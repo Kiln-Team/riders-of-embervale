@@ -27,6 +27,15 @@ BLOCKS = 'blocks/mounts-armour.materials.json'
 SAID = re.compile(r'"armour": (?:false|true|\{[^{}]*\})')
 
 
+def pictures(value):
+    """Include maps in nested fields such as emissive."""
+    if isinstance(value, dict):
+        for nested in value.values():
+            yield from pictures(nested)
+    elif isinstance(value, str) and value.endswith('.png'):
+        yield value
+
+
 def delivered(mod):
     """Every small file, by animal, in the order of the armours."""
     found = {}
@@ -37,7 +46,17 @@ def delivered(mod):
             raise Stop(f'{path.name}: format, mount or armour are not those of its name')
         if key not in J.KEYS:
             raise Stop(f'{path.name}: there is no armour {key}')
-        files = [doc['model']['gltf'], *doc['model']['lods'], *(v for block in doc['materials'].values() for v in block.values() if isinstance(v, str) and v.endswith('.png'))]
+        model = doc['model']
+        variants = model.get('coats', {})
+        if not isinstance(variants, dict):
+            raise Stop(f'{path.name}: model.coats must map coat names to models')
+        files = [model['gltf'], *model['lods'], *pictures(doc['materials'])]
+        for coat, variant in variants.items():
+            if (not isinstance(variant, dict) or set(variant) != {'gltf', 'lods'}
+                    or not isinstance(variant['lods'], list) or len(variant['lods']) != len(model['lods'])
+                    or not all(isinstance(f, str) and f for f in [variant['gltf'], *variant['lods']])):
+                raise Stop(f'{path.name}: {coat} needs its own gltf and the same number of lods')
+            files.extend([variant['gltf'], *variant['lods']])
         gone = [f for f in dict.fromkeys(files) if not (mod / f).is_file()]
         if gone:
             raise Stop(f'{path.name}: not there: {", ".join(gone)}')
@@ -52,7 +71,7 @@ def looks(mod, cook, mount, docs):
     coats = {coat['key']: steps[coat['model']] for coat in animal['coats'] if coat.get('model') in steps}
     if len(coats) != len(animal['coats']):
         raise Stop(f'{mount}: assets/cook.json has no model step of {", ".join(c["key"] for c in animal["coats"] if c["key"] not in coats)}')
-    joints = J.Model.of(mod / 'assets' / next(iter(coats.values()))['gltf']).joints
+    joints = {key: J.Model.of(mod / 'assets' / step['gltf']).joints for key, step in coats.items()}
     made = []
     for doc in docs:
         key, wears, model = doc['armour'], doc['wears'], doc['model']
@@ -61,29 +80,33 @@ def looks(mod, cook, mount, docs):
             raise Stop(f'{mount}-{key}: made for {", ".join(doc["coats"])}, but the animal has {", ".join(sorted(short))}. What isn\'t made for every coat fits none')
         if len(model['pixelSizes']) != 1 + len(model['lods']) or model['pixelSizes'] != sorted(model['pixelSizes']):
             raise Stop(f'{mount}-{key}: pixelSizes has to say one for the model and one for each level, from near to far')
-        files = [mod / f for f in (model['gltf'], *model['lods'])]
-        for file in files:
-            J.same_bones(f'{mount}-{key}', file, joints)
-        drawn = sorted({m for file in files for m in J.Model.of(file).materials})
-        if len(drawn) > J.MOST_MATERIALS:
-            raise Stop(f'{mount}-{key}: {len(drawn)} materials, the cook takes {J.MOST_MATERIALS}')
-        # A name nobody draws with is a slip of the pen: the piece would be there and look like something else.
-        if idle := sorted(set(wears) - set(drawn)):
-            raise Stop(f'{mount}-{key}: wears {", ".join(idle)}, but its model isn\'t drawn with that')
+        variants = model.get('coats', {})
+        if extra := sorted(variants.keys() - coats.keys()):
+            raise Stop(f'{mount}-{key}: unknown model coat {", ".join(extra)}')
         if set(wears.values()) != set(doc['materials']):
             raise Stop(f'{mount}-{key}: what it wears and its materials are not the same: {", ".join(sorted(set(wears.values()) ^ set(doc["materials"])))}')
+        wears = {key: doc['materials'][name] if isinstance(doc['materials'][name], str) else name for key, name in wears.items()}
         for coat, own in coats.items():
+            shape = variants.get(coat, model)
+            files = [mod / f for f in (shape['gltf'], *shape['lods'])]
+            for file in files:
+                J.same_bones(f'{mount}-{key} on {coat}', file, joints[coat])
+            drawn = sorted({m for file in files for m in J.Model.of(file).materials})
+            if len(drawn) > J.MOST_MATERIALS:
+                raise Stop(f'{mount}-{key} on {coat}: {len(drawn)} materials, the cook takes {J.MOST_MATERIALS}')
+            if idle := sorted(set(wears) - set(drawn)):
+                raise Stop(f'{mount}-{key} on {coat}: wears {", ".join(idle)}, but its model isn\'t drawn with that')
             materials = {**own['materialMap'], **wears}
             if nameless := [m for m in drawn if m not in materials]:
                 raise Stop(f'{mount}-{key} on {coat}: drawn with {", ".join(nameless)}, and nothing says what that is')
             name = f'{J.LOOKS}{coat}-{key}'
-            made.append({'tool': 'modelcook', 'op': 'model', 'gltf': '../' + model['gltf'], 'lods': ['../' + f for f in model['lods']], 'pixelSizes': model['pixelSizes'], 'skeleton': own['skeleton'],
+            made.append({'tool': 'modelcook', 'op': 'model', 'gltf': '../' + shape['gltf'], 'lods': ['../' + f for f in shape['lods']], 'pixelSizes': model['pixelSizes'], 'skeleton': own['skeleton'],
                          'materialMap': {m: materials[m] for m in drawn}, 'name': name, 'stem': name.replace('/', '_'), 'mode': 'new', 'comment': MADE_BY})
     return made
 
 
 def materials(mod, animals):
-    theirs, mine = {}, {}
+    theirs, mine, aliases = {}, {}, {}
     for file in sorted((mod / 'blocks').glob('*.json')):
         if file.name != Path(BLOCKS).name:
             theirs.update(J.read_json(file, comments=True).get('materials', {}))
@@ -94,7 +117,16 @@ def materials(mod, animals):
                     raise Stop(f'{mount}-{doc["armour"]}: its material {name} has to be called {mount}.armour.{doc["armour"]}, or that with one more word')
                 if name in theirs:
                     raise Stop(f'{mount}-{doc["armour"]}: another file has a material {name} already')
-                mine[name] = block
+                if isinstance(block, dict):
+                    mine[name] = block
+                elif isinstance(block, str):
+                    aliases[name] = block
+                else:
+                    raise Stop(f'{name}: expected a material block or the name of one')
+    # Modelcook resolves a raw GUID against the game archive, never against a dependency.
+    for name, target in aliases.items():
+        if target not in mine and target not in theirs:
+            raise Stop(f'{name}: no local material {target}')
     return mine
 
 
@@ -116,10 +148,11 @@ def says(mod, name, made):
 
 def main(argv=None):
     ask = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ask.add_argument('--pack', type=Path)
     ask.add_argument('mod', nargs='?', default=Path(__file__).resolve().parents[2], type=Path)
     ask.add_argument('--check', action='store_true', help='write nothing, say what would change')
     given = ask.parse_args(argv)
-    mod = given.mod.resolve()
+    mod = (given.pack or given.mod).resolve()
     J.Model._known.clear()
     try:
         cook, animals = J.read_json(mod / 'assets/cook.json'), delivered(mod)
@@ -133,6 +166,9 @@ def main(argv=None):
                  'assets/cook.json': J.as_json({**cook, 'steps': kept[:at] + steps + kept[at:]})}
         for path in sorted((mod / 'mounts/drafts').glob('*.code.json')):
             mount = path.name[:-len('.code.json')]
+            # A draft can be in progress before game.py has produced a mod animal.
+            if mount not in animals and not (mod / f'mounts/{mount}.json').exists():
+                continue
             made = [doc['armour'] for doc in animals.get(mount, [])]
             files.update({name: says(mod, name, made) for name in (f'mounts/drafts/{mount}.code.json', f'mounts/{mount}.json')})
         if unknown := [m for m in animals if f'mounts/{m}.json' not in files]:

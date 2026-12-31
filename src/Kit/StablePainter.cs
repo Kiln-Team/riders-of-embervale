@@ -87,7 +87,7 @@ internal sealed class StablePainter(Func<string, object[], string> text)
 
     private string T(string key, params object[] args) => text(key, args);
     /// <summary>A line about this one, in its animal's words.</summary>
-    private string T(HorseCard about, string key, params object[] args) => text(Mounts.Of(about.Livery).Words[key], args);
+    private string T(HorseCard about, string key, params object[] args) => text(about.NeedsPack.Length > 0 ? key : Mounts.Of(about.Livery).Words[key], args);
 
     /// <summary>The count of the stalls, in the words that all in them share; of more than one kind they are neutral ones.</summary>
     private static string CountKey(HorseView view)
@@ -95,6 +95,7 @@ internal sealed class StablePainter(Func<string, object[], string> text)
         string? key = null;
         foreach (var one in view.Horses)
         {
+            if (one.NeedsPack.Length > 0) return WarHorse.Words.Any + "stable/count";
             var its = Mounts.Of(one.Livery).Words["stable/count"];
             if (key is not null && its != key) return WarHorse.Words.Any + "stable/count";
             key = its;
@@ -114,13 +115,13 @@ internal sealed class StablePainter(Func<string, object[], string> text)
     /// <summary>What an unnamed horse is called: by its coat, which tells it from the others.</summary>
     internal static string NameOf(HorseCard horse, Func<string, object[], string> text) => horse.Name.Length > 0 ? horse.Name : text(CoatOf(horse), []);
 
-    private static string CoatOf(HorseCard horse) => horse.Livery == Unread.All ? "stable/yours" : Liveries.CoatKeyOf(horse.Livery);
+    private static string CoatOf(HorseCard horse) => horse.NeedsPack.Length > 0 ? "any:horse/kind" : horse.Livery == Unread.All ? "stable/yours" : Liveries.CoatKeyOf(horse.Livery);
 
     /// <summary>The horse in what it wears, where there is such a picture ("bay-t2", "bay-bare"), else the one of its coat: that shows it in the
     /// armour that horses of this coat wore before armour was a thing of its own.</summary>
     internal static string PortraitOf(HorseCard horse, Func<string, bool> has)
     {
-        var coat = Liveries.Known(horse.Livery);
+        var coat = Liveries.Find(horse.Livery)?.Portrait ?? Liveries.Default;
         var dressed = $"icons/portraits/{coat}-{(horse.Armor.Length > 0 ? horse.Armor : "bare")}.png";
         return has(dressed) ? dressed : PortraitOf(coat, has);
     }
@@ -128,7 +129,7 @@ internal sealed class StablePainter(Func<string, object[], string> text)
     /// <summary>The picture of a coat. One that has none shows as its animal's first coat does, where that one has a picture: never as another animal.</summary>
     private static string PortraitOf(string coat, Func<string, bool> has)
     {
-        var own = $"icons/portraits/{coat}.png";
+        var own = $"icons/portraits/{Liveries.Find(coat)?.Portrait ?? coat}.png";
         if (has(own)) return own;
         var first = $"icons/portraits/{Mounts.Of(coat).Coats[0].Key}.png";
         return has(first) ? first : own;
@@ -733,6 +734,7 @@ internal sealed class StablePainter(Func<string, object[], string> text)
         // One line for whatever matters most. It keeps its room, or everything under it would move beneath the pointer.
         var (line, ink) = says switch
         {
+            _ when horse.NeedsPack.Length > 0 => (T("window/pack", horse.NeedsPack), Quiet),
             { AsksToFree: true } => (T(horse, model.Worn is not null ? "stable/free-note-armor" : "stable/free-note"), Bad),
             _ when shown is { PowerKey: { } power } => (T(horse, power), Legendary),
             _ when wanderHover is not null => (T(wanderHover), Ink),

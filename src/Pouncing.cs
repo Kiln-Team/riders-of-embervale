@@ -19,7 +19,7 @@ internal sealed class Pouncing(Spring how)
     /// <summary>For the last of the way it keeps the speed it has.</summary>
     private const double Settled = 0.08;
     /// <summary>Metres a second that no enemy runs.</summary>
-    private const double Quickest = 15;
+    internal const double Quickest = 15;
     /// <summary>Metres an enemy may stand above or below it.</summary>
     internal const double Steepest = 2.5;
     /// <summary>The game says some steps after the blow what became of the enemy. Until then it stands still: both ends have the same pictures for so long.</summary>

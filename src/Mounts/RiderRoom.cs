@@ -29,6 +29,8 @@ internal static class RiderRoom
     /// Ours stay far below that: past 204 of all mods every pose lies one machine deeper, and every state costs a little memory for each player in view.
     /// </summary>
     internal const int Most = 260;
+    // Leave room for other mods. Built-ins keep the original budget above.
+    internal const int WithPacks = 12 * 34;
     /// <summary>Whose rider it is, by the digit of its file (<see cref="RiderClips.Whose"/>), and which of the ways up.</summary>
     internal const string Whose = "whose", Way = "way";
     /// <summary>The ways up onto the other animals, and onto the bare back of a wild horse; and what the others' riders do without a saddle: up, off, and on their feet.</summary>
@@ -110,7 +112,7 @@ internal static class RiderRoom
         static (int Whose, RiderClips On, string[] Names)[] Riders(IEnumerable<RiderClips> all, int more, Func<RiderClips, IEnumerable<string>> names) =>
             [.. all.GroupBy(rider => rider.Whose).Select(same => (Whose: same.Key == 0 || more == 0 ? same.Key : same.First().Digit + more, On: same.First(), Names: same.SelectMany(names).Distinct(StringComparer.Ordinal).ToArray())).Where(one => one.Names.Length > 0)];
         RiderClips[] others = [.. mounts.Select(mount => mount.Rider).Where(rider => !rider.Shared)];
-        (int Whose, RiderClips On, string[] Names)[] riders = [.. Riders(others, 0, rider => rider.Names), .. Riders(others, Unsaddled, rider => rider.BareGaits.Concat(rider.Holds))];
+        (int Whose, RiderClips On, string[] Names)[] riders = [.. Riders(others, 0, rider => rider.Names), .. Riders(others, Unsaddled, rider => rider.BareGaits.Concat(rider.Holds).Concat(rider.InTheAir.Keys))];
         var kinds = Fades.ToDictionary(fade => fade, _ => new List<List<Seat>>());
         void Put(double fade, int nth, Seat seat)
         {
@@ -165,12 +167,15 @@ internal static class RiderRoom
             }
 
         // Their gaits on its bare back have no place of their own: each goes to those that take nearest to its own time and have none of this animal on its bare back yet.
+        // In the air they go over from there into a seat of the saddle and back, where there is none on the bare back (RiderClips.Bareback): in one state with it the second would never begin.
         foreach (var (whose, rider, names) in riders.Where(one => IsBare(one.Whose)))
             foreach (var name in names)
             {
                 var fade = KindOf(rider, name);
                 var seat = Of(whose, rider, name);
-                if (Fades.Where(one => one <= Calm).OrderBy(one => Math.Abs(one - fade)).SelectMany(one => kinds[one]).FirstOrDefault(state => state.All(other => other.Whose != whose)) is { } free) free.Add(seat);
+                var flies = AirLooks.IsSeat(name);
+                if (Fades.Where(one => one <= Calm && (!flies || Math.Abs(one - fade) < 0.06)).OrderBy(one => Math.Abs(one - fade)).SelectMany(one => kinds[one])
+                    .FirstOrDefault(state => state.All(other => other.Whose != whose && !(flies && other.Animal == rider.Whose))) is { } free) free.Add(seat);
                 else kinds[fade].Add([seat]);
             }
 
@@ -204,6 +209,8 @@ internal static class RiderRoom
     // An animal's own body goes into a stroke in 0.45 s, looks up in 0.35 and turns on the spot in 0.25 (blocks/*.animations.json): the rider goes along.
     private static double KindOf(RiderClips rider, string name)
     {
+        // In the air it has a time of its own for all of them (flies.looks.rider_blend_in).
+        if (AirLooks.IsSeat(name)) return Nearest(rider.AirFadeOf(name), Fades);
         var what = rider.Rides(name).Split('_') is [_, .. var words] ? words : [];
         return what switch
         {

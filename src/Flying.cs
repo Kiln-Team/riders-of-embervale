@@ -134,6 +134,23 @@ internal sealed class Flying(Wings how, HorseNumbers? own = null)
         Velocity = Way();
     }
 
+    /// <summary>With the wings folded the animal sets its own course. Gravity, drag and the waits on the rider's other keys still count.</summary>
+    /// <param name="slows">It brakes to this speed; null: its speed is what the dive makes of it.</param>
+    internal void Sweep(double heading, double path, double dt, double? slows = null)
+    {
+        var (beat, roll, stroke, push) = (_beatWait, _rollWait, _strokeWait, _push);
+        Take(heading, slows ?? Speed, 0, 0);
+        (_beatWait, _rollWait, _strokeWait) = (Math.Max(0, beat - dt), Math.Max(0, roll - dt), Math.Max(0, stroke - dt));
+        Path = Wants = path;
+        if (slows is null)
+        {
+            _push = push;
+            SetSpeed(default, false, false, dt);
+            Fall = 0;
+        }
+        Velocity = Way();
+    }
+
     /// <summary>Another one that flies on from here just as this one would: whoever wants to know where that leads asks it.</summary>
     internal Flying Copy() => (Flying)MemberwiseClone();
 

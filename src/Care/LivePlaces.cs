@@ -63,6 +63,7 @@ internal sealed class LivePlaces(LiveWorld world, Prompts prompts, Logger log) :
         var owner = world.CharacterOf(player);
         if (owner.IsNone || owner.IsAccountOnly) return StableReply.No("horse/not-ready");
         if (world.StableOf(owner).Find(mountId) is not { } horse) return StableReply.No("stable/not-here");
+        if (HorseKeeper.Away(horse) is { } away) return away;
         return EnsureBook().Assign(player, placeId, horse.Id, Mounts.Of(horse.Coat), isDragon: false, horse.Name, horse.Coat, horse.Armor, horse.WandersAtHome);
     }
 
@@ -84,6 +85,7 @@ internal sealed class LivePlaces(LiveWorld world, Prompts prompts, Logger log) :
         var owner = world.CharacterOf(player);
         if (owner.IsNone || owner.IsAccountOnly) return StableReply.No("horse/not-ready");
         if (world.StableOf(owner).Find(mountId) is not { } horse) return StableReply.No("stable/not-here");
+        if (HorseKeeper.Away(horse) is { } away) return away;
         var mount = Mounts.Of(horse.Coat);
         var res = EnsureBook().SetWanders(player, horse.Id, isDragon: false, wanders, mount, horse.Name);
         if (res.Ok) horse.WandersAtHome = wanders;
@@ -198,6 +200,8 @@ internal sealed class LivePlaces(LiveWorld world, Prompts prompts, Logger log) :
     public CharacterKey CharacterOf(EntityId player) => world.CharacterOf(player);
     public EntityId PlayerOf(CharacterKey character) => world.PlayerOf(character);
 
+    public StableReply? WhyAway(CharacterKey owner, Guid mountId) => HorseKeeper.Away(world.StableOf(owner).Find(mountId));
+
     public void ClearHorsePlace(CharacterKey owner, Guid mountId, bool isDragon) => SetHorsePlace(owner, mountId, isDragon, null);
 
     public void SetHorsePlace(CharacterKey owner, Guid mountId, bool isDragon, Guid? placeId)
@@ -209,7 +213,7 @@ internal sealed class LivePlaces(LiveWorld world, Prompts prompts, Logger log) :
                 dragon.HomePlace = placeId;
             return;
         }
-        if (world.StableOf(owner).Find(mountId) is { } horse) horse.HomePlace = placeId;
+        if (world.StableOf(owner).Find(mountId) is { IsAway: false } horse) horse.HomePlace = placeId;
     }
 
     public void UpdatePlacePrompt(PlaceEntry place)

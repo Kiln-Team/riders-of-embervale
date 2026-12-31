@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: MIT
 """Which clips an animal has, all out of its description: {name: what makes it}. Nothing is made before it is asked for.
 
-An animal that has something of its own (art/<key>/clips.py with `clips(rig)` -> {name: maker}) puts it over these. The horse has made its clips by hand since before there was a kit (art/anim)."""
+An animal that has something of its own (art/<key>/clips.py with `clips(rig)` -> {name: maker}) puts it over these; its `over_all(rig, name, make)` -> clip, if it has one, gets every clip last. The horse has made its clips by hand since before there was a kit (art/anim)."""
 import functools
 import importlib.util
 from pathlib import Path
@@ -103,6 +103,8 @@ def of(rig):
         out |= m.clips(rig)
         for n, times in getattr(m, "BLINKS", {}).items():
             out[n] = functools.partial(lids.blinking, rig, out[n], m.LIDS, times)
+        if hasattr(m, "over_all"):
+            out = {n: functools.partial(m.over_all, rig, n, make) for n, make in out.items()}
     if lift := a.get("stand", {}).get("lift"):
         out = {n: functools.partial(raised, make, lift) for n, make in out.items()}
     return out

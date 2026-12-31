@@ -67,6 +67,12 @@ internal static class HorseSounds
     /// <summary>A player blew the War Horn (src/Kit/Horn.cs, tick thread).</summary>
     internal static void Blown(EntityId player) => _director?.Blown(player);
 
+    /// <summary>What isn't heard from an animal, but from a place: a vent, a print that burns, water on hot stone.</summary>
+    internal static void At(string cue, WorldPosition at, float volume = 1)
+    {
+        if (_context is { } context) Play(context, _calls, cue, EntityId.None, EntityId.None, at, volume);
+    }
+
     /// <summary>A horse in the wild calls: one of <see cref="Voice.Lasts"/>. Or an armour is heard (<see cref="ArmorMoments"/>).</summary>
     internal static void Say(EntityId horse, string cue)
     {
@@ -84,17 +90,18 @@ internal static class HorseSounds
         catch (KilnUnavailableException) { return null; }
     }
 
-    private static void Play(ModContext context, Dictionary<string, SoundId> ids, string cue, EntityId on, EntityId fallback)
+    private static void Play(ModContext context, Dictionary<string, SoundId> ids, string cue, EntityId on, EntityId fallback, WorldPosition? at = null, float gain = 1)
     {
-        var volume = Math.Clamp(Volume(), 0f, 1f);
+        var volume = Math.Clamp(Volume() * gain, 0f, 1f);
         if (volume <= 0f) return;
         try
         {
             // What was struck may be gone by now (a killed creature): then it sounds where the horse is.
             var source = !on.IsNone && World.Position(on) is not null ? on : fallback;
-            if (source.IsNone || World.Position(source) is null) return;
-            if (!ids.TryGetValue(cue, out var id)) ids[cue] = id = SoundId.Named(context, cue);
-            Sound.PlayOn(id, source, volume);
+            if (at is null && (source.IsNone || World.Position(source) is null)) return;
+            if (!ids.TryGetValue(cue, out var id)) ids[cue] = id = SoundId.Named(Mounts.SoundOwner(cue), cue);
+            if (at is { } place) Sound.PlayAt(id, place, volume);
+            else Sound.PlayOn(id, source, volume);
         }
         catch (Exception e) when (e is KilnUnavailableException or ArgumentException or InvalidOperationException)
         {

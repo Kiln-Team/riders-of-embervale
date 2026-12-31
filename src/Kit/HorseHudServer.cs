@@ -14,6 +14,7 @@ internal interface IHorseHudHost
     /// <summary>The owner of the horse this player sits on, or none on foot.</summary>
     EntityId MountOwnerOf(EntityId player);
     HorseWind? WindOf(EntityId horse);
+    MountainHud MountainOf(EntityId player) => default;
     bool Tires { get; }
     /// <summary>Current care rules, for packing low-need riding warnings.</summary>
     CareRules CareRules => CareRules.Off;
@@ -108,10 +109,10 @@ internal sealed class HorseHudServer(IHorseHudHost host)
     internal HorseHudMessage Of(EntityId player, bool shown = false)
     {
         if (host.JustWon(player) is { } won)
-            return Message(HorseHudMode.Riding, HorseDoing.Follows, "", won.Coat, null, won.Share, won.Wind);
+            return Message(HorseHudMode.Riding, HorseDoing.Follows, "", won.Coat, null, won.Share, won.Wind) with { Mountain = host.MountainOf(player) };
         if (host.MountOwnerOf(player) is { IsNone: false } mountOf &&
             host.StateOf(mountOf) is { Where: HorseWhereabouts.Ridden } mount && mount.Rider == player)
-            return Message(HorseHudMode.Riding, mount, HorseDoing.Follows);
+            return Message(HorseHudMode.Riding, mount, HorseDoing.Follows) with { Mountain = host.MountainOf(player) };
 
         // Also in the moment in which a friend's horse falls or goes home under them: that one is its owner's to look after.
         var state = host.StateOf(player);

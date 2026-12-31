@@ -1,0 +1,31 @@
+{
+  "pack": 1,
+  "mounts": ["salamander", "gryphon"],
+  "effects": [
+    "salamander-print",
+    "salamander-embers",
+    "salamander-shield",
+    "salamander-vent",
+    "salamander-steam",
+    "salamander-updraft",
+    "salamander-seep",
+    "salamander-den-print",
+    "nest-hollow",
+    "nest-feathers",
+    "rising-feathers",
+    "gryphon-dust",
+    "gryphon-strike"
+  ],
+  "sounds": [
+    "salamander-call", "salamander-flees", "salamander-greets", "salamander-trusts", "salamander-chirp", "salamander-hiss", "salamander-hurt", "salamander-dies",
+    "salamander-breath", "salamander-blow", "salamander-pad", "salamander-peel", "salamander-trot", "salamander-run", "salamander-leap", "salamander-land", "salamander-falls",
+    "salamander-grip", "salamander-grit", "salamander-slap", "salamander-slip", "salamander-print", "salamander-shield", "salamander-shield-out", "salamander-vent",
+    "salamander-douse", "salamander-updraft", "salamander-rises", "salamander-bite", "salamander-swing", "salamander-hits", "salamander-paddle", "salamander-tread",
+    "salamander-swims", "salamander-under", "salamander-dives", "salamander-surfaces", "gryphon-cry", "gryphon-flees", "gryphon-greets", "gryphon-trusts", "gryphon-warns",
+    "gryphon-growl", "gryphon-click", "gryphon-click-soft", "gryphon-scolds", "gryphon-hiss", "gryphon-settles", "gryphon-hurt", "gryphon-dies", "gryphon-breath", "gryphon-blow", "gryphon-talon", "gryphon-scrape", "gryphon-paw", "gryphon-talon-run",
+    "gryphon-paw-run", "gryphon-leap", "gryphon-land", "gryphon-falls", "gryphon-wing-beat", "gryphon-wing-beat-feathers", "gryphon-wing-strong", "gryphon-wing-strong-feathers",
+    "gryphon-wing-hard", "gryphon-wing-hard-feathers", "gryphon-wing-hover", "gryphon-wing-hover-feathers", "gryphon-wing-glide", "gryphon-wing-fold", "gryphon-air-rush",
+    "gryphon-air-roar", "gryphon-stoops", "gryphon-hits", "gryphon-swing", "gryphon-ledge", "gryphon-grit", "gryphon-shelters", "gryphon-tears", "gryphon-swallows",
+    "gryphon-paddle", "gryphon-tread"
+  ]
+}

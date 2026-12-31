@@ -82,10 +82,14 @@ internal readonly record struct FlightTick(double Seconds, PlayerInputSample Key
 /// The flights of one ridden pegasus. On the ground it only listens for Jump being held; in the air it reads the rider (<see cref="AirReins"/>), flies
 /// (<see cref="Flying"/>), shows it (<see cref="AirShow"/>) and brings it down again. What it does and why it doesn't is in the log, a line for each change.
 /// </summary>
-internal sealed class Flight(IFlightHost host, ISaddleHost world, HorseBody horse, HorseWind? wind)
+internal sealed partial class Flight(IFlightHost host, ISaddleHost world, HorseBody horse, HorseWind? wind)
 {
     /// <summary>Seconds the game may take until it agrees that the pegasus is in the air, or down.</summary>
     private const double Agrees = 0.6;
+
+    partial void CatchLip(RideSnapshot ride, in AirKeys keys, in AirNow now, AirMet? met, double dt, ref bool handled);
+    partial void TryStrike(RideSnapshot ride, in AirKeys keys, in AirNow now, AirMet? met, double dt, ref bool handled);
+    partial void Soar(in FlightTick tick, bool lands, ref Vector3 velocity);
     /// <summary>Seconds a touch-down may take until it flies on.</summary>
     internal const double SetsDownFor = 5;
 
@@ -171,6 +175,7 @@ internal sealed class Flight(IFlightHost host, ISaddleHost world, HorseBody hors
 
     /// <summary>It flies by itself: what it wants in a step, as if that were its rider's keys. Null: it does what its rider says.</summary>
     internal Func<double, AirKeys>? Own { get; private set; }
+    internal NestRide? Lesson { get; set; }
 
     /// <summary>It goes its own way from now on, or (null) its rider has the reins.</summary>
     /// <param name="keys">What they hold at that moment is no press.</param>
@@ -356,6 +361,7 @@ internal sealed class Flight(IFlightHost host, ISaddleHost world, HorseBody hors
 
     private void Begin(FlightPart part, in FlightTick tick, string how)
     {
+        (OffOnShelf, OffAsOnGround) = (false, false);
         _heading = tick.Body.YawDegrees;
         (_waits, _leaps, _refused, LetsGo, RunsOut) = (false, false, false, false, 0);
         (_time, _sink, _says, _off, _water, _waterIn, _skims, _asks, _airborne, _lost, _untold) = (0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
@@ -363,6 +369,8 @@ internal sealed class Flight(IFlightHost host, ISaddleHost world, HorseBody hors
         (_high, _settles, _carried, _clear, _hangs, _slips) = (false, false, double.PositiveInfinity, double.PositiveInfinity, 0, 0);
         _reins.Take(tick.Keys, tick.Dodge);
         _contact.Reset();
+        _soar = default;
+        _after = default;
         _was = null;
         (_show.Keeps, _gets, _rights, _hits, _touched, _askew, _offGround, _brushed) = ((1, 1), double.NaN, -1, 0, false, 0, 0, double.NegativeInfinity);
         // Whoever leaves the ground can use their wings, too tired to gallop or not: the wait for its breath ends here.
@@ -393,6 +401,16 @@ internal sealed class Flight(IFlightHost host, ISaddleHost world, HorseBody hors
         }
         var height = Over(now, tick.Body.Position, dt);
         var met = Feels(now, tick.Body.Position, dt);
+        var handled = false;
+        if (horse.Mount.Perches is not null && !Striking) CatchLip(ride, keys, now, met, dt, ref handled);
+        if (!handled && horse.Mount.Strikes is not null) TryStrike(ride, keys, now, met, dt, ref handled);
+        if (handled)
+        {
+            _soar = default;
+            return Up;
+        }
+        keys = keys with { Lands = keys.Lands || _after.Lands, LetsGo = keys.LetsGo || _after.LetsGo };
+        _after = default;
         Uprights(keys, dt);
         var before = Part;
         var goes = Part switch
@@ -402,7 +420,7 @@ internal sealed class Flight(IFlightHost host, ISaddleHost world, HorseBody hors
             FlightPart.TouchesDown => TouchesDown(ride, keys, now, met, height, dt),
             FlightPart.Crashes => Crashes(ride, now, met, dt),
             FlightPart.Dives => Dives(ride, now, met, height, dt),
-            _ => Flies(ride, keys, now, met, height, dt),
+            _ => Flies(ride, keys, now, met, height, dt, tick),
         };
         host.Stir(horse.Horse, new(dt, tick.Body, now.Height, Math.Max(_water, _shallow), _wings.Speed, _show.Look, _show.Since, horse.Mount.Air!.Marks));
         if (Part != before) _says = 0;
@@ -533,7 +551,7 @@ internal sealed class Flight(IFlightHost host, ISaddleHost world, HorseBody hors
         return _how.CanRoll ? wish : wish with { Rolls = 0 };
     }
 
-    private bool Flies(RideSnapshot ride, in AirKeys keys, in AirNow now, AirMet? met, double? height, double dt)
+    private bool Flies(RideSnapshot ride, in AirKeys keys, in AirNow now, AirMet? met, double? height, double dt, in FlightTick tick)
     {
         var wish = Hears(keys.Wish);
         // A landing that was broken off, and the game hasn't taken it yet.
@@ -576,7 +594,12 @@ internal sealed class Flight(IFlightHost host, ISaddleHost world, HorseBody hors
         lands = Part == FlightPart.ComesDown;
         Faces(dt);
         _show.Dips = _looks.Has(AirLook.Brake) && _water > 0 && !_wet && height is { } left && left < (_sink - _wings.Up) * _looks.Of(AirLook.Brake).BlendIn;
-        Order(ride, slips ?? _wings.Velocity + new Vector3(0, (float)(rises - _sink), 0), _show.Fly(dt, _wings, wish, _sink, host.PlainLooks), dt);
+        var velocity = slips ?? _wings.Velocity + new Vector3(0, (float)(rises - _sink), 0);
+        if (slips is null && horse.Mount.Air!.SoarsInAir) Soar(tick, lands, ref velocity);
+        else _soar = default;
+        if (Lesson is not null && !lands && slips is null && met is null) velocity = Lesson.Velocity(velocity, _soar.Rise, dt);
+        _show.Carried = _soar.Caught;
+        Order(ride, velocity, Circles(dt) ?? _show.Fly(dt, _wings, wish, _sink, host.PlainLooks, _soar.Rise), dt);
         return !lands || slips is not null || Sets(ride, now, height);
     }
 
@@ -741,6 +764,11 @@ internal sealed class Flight(IFlightHost host, ISaddleHost world, HorseBody hors
     internal bool Land(RideSnapshot ride)
     {
         if (Part is FlightPart.ComesDown or FlightPart.SetsDown or FlightPart.TouchesDown or FlightPart.Dives or FlightPart.Ground) return true;
+        if (Striking)
+        {
+            _after.Lands = true;
+            return true;
+        }
         var now = host.Read(ride);
         return Part == FlightPart.Flies && Land(now.Height - _water);
     }
@@ -1029,11 +1057,13 @@ internal sealed class Flight(IFlightHost host, ISaddleHost world, HorseBody hors
 
     private bool Down(RideSnapshot ride, string how, double speed)
     {
+        _perch = null;
         (LandedAt, _y, _rise) = (speed, double.NaN, 0);
         TellsLead(ride, steered: false);
         host.Landed(ride);
         Say($"on the ground after {_airborne:0.0} s: {how}, {speed:0.0} m/s, bar {Bar * 100:0} %");
         Part = FlightPart.Ground;
+        _strike = null;
         return false;
     }
 
@@ -1043,7 +1073,7 @@ internal sealed class Flight(IFlightHost host, ISaddleHost world, HorseBody hors
     /// </summary>
     internal bool Rights(RideSnapshot ride)
     {
-        if (!Up || _rights >= 2 || _rights < 0 && _show.Leans < TooFar) return false;
+        if (!Up || OffOnShelf || _rights >= 2 || _rights < 0 && _show.Leans < TooFar) return false;
         if (_rights < 0) Say($"its ride is ended from outside while it leans {_show.Leans:0} degrees: it stands up first");
         _rights = Math.Max(0, _rights);
         return Stands(ride);                                                   // an order that isn't taken is nothing to wait for
@@ -1069,7 +1099,11 @@ internal sealed class Flight(IFlightHost host, ISaddleHost world, HorseBody hors
     internal bool StandsUp => _rights >= 0;
 
     /// <summary>The seat never let go: it is flown on.</summary>
-    internal void FliesOn() => _rights = -1;
+    internal void FliesOn()
+    {
+        _rights = -1;
+        if (OffOnShelf) BackInSeat();
+    }
 
     /// <summary>The ride is over.</summary>
     internal void Ends(string why)
@@ -1094,7 +1128,7 @@ internal sealed class Flight(IFlightHost host, ISaddleHost world, HorseBody hors
     /// <summary>Tells it when it changes, and only then. What its rider doesn't steer isn't led.</summary>
     private void TellsLead(RideSnapshot ride, bool steered)
     {
-        var lead = Leads && steered && !_wings.Rolls && !_drops && _slips <= 0 && double.IsNaN(_gets) ? AirLead.Of(_looks, _show.Look) : AirLead.Off;
+        var lead = Leads && steered && !Catching && !_wings.Rolls && !_drops && _slips <= 0 && double.IsNaN(_gets) ? AirLead.Of(_looks, _show.Look) : AirLead.Off;
         if (lead == _lead) return;
         _lead = lead;
         if (host.Lead(ride, lead) is { } why) Say($"its lean on its rider's screen wasn't taken: {why}");

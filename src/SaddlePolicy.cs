@@ -40,6 +40,14 @@ internal static class SaddlePolicy
     internal static CameraProfile InFlight(CameraProfile steady, float scale, float middle) =>
         steady with { OffsetLocal = steady.OffsetLocal with { Y = middle * scale }, OffsetWorldY = steady.OffsetWorldY - middle * scale };
 
+    /// <summary>The view of one that crawls, on level ground too. Its middle is over the back along the animal's own up: on a face it stands off the rock with it.</summary>
+    internal static CameraProfile OverRock(CameraProfile view, CrawlSight how, float scale)
+    {
+        view = view with { Distance = how.Distance, OffsetLocal = new(0, how.OffRock * scale, -how.Behind * scale), OffsetWorldY = how.High * scale };
+        return view.Collision == CameraCollisionPolicy.None ? view
+            : view with { Closer = new CameraCloser { BallMetres = how.Closer.Ball, LeastMetres = how.Closer.Least, In = TimeSpan.FromMilliseconds(Math.Round(1000 * how.Closer.In)) } };
+    }
+
     /// <param name="body">The horse.</param>
     /// <param name="from">Where the rider is at first: where they stand, or in the saddle.</param>
     /// <param name="reach">From how far they get on (<see cref="MountTimes.Reach"/>).</param>

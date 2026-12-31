@@ -49,7 +49,7 @@ internal sealed class WildRide(ISaddleHost host, HorseBody horse, EntityId playe
     private Probe _room;
     private IWayDown? _off;
     private int _steps, _stuck, _looks, _looksFor = -1;
-    private bool _begun, _feetDown, _straight, _once, _together, _dropped;
+    private bool _begun, _lifted, _feetDown, _straight, _once, _together, _dropped;
     /// <summary>What it does under them by itself; null for one that bucks on its place.</summary>
     private readonly IUnderRider? _run = bucking.Own?.Under(host, horse, player, bucking);
     /// <summary>How long this player's line takes, where that matters (<see cref="IThrowRow.Hurries"/>); null: there is time enough, and nobody has to know.</summary>
@@ -74,6 +74,8 @@ internal sealed class WildRide(ISaddleHost host, HorseBody horse, EntityId playe
     internal bool TakesBack => _phase == Phase.Falls && _way is null && _run is { Rides: true, Brings: true };
     /// <summary>They have been told of that.</summary>
     internal bool TakesBackSaid { get; set; }
+    /// <summary>They have been told that it gets no further with them.</summary>
+    internal bool StoppedSaid { get; set; }
     /// <summary>The number of what is on their screen now, for their game to say back; 0: it needn't.</summary>
     internal byte Number { get; private set; }
     /// <summary>Their game: that one is there.</summary>
@@ -137,7 +139,8 @@ internal sealed class WildRide(ISaddleHost host, HorseBody horse, EntityId playe
                 break;
             // Up there it is theirs already, and the key is the one it lands by. Told otherwise it comes down by itself.
             case Phase.Calms when _run is { Up: true }:
-                if (LetsGo) GoesDown(Phase.GetsDown);
+                if (LetsGo && _run is SkyRide { Nest: not null, Flight: { } perched } && perched.OffPerch()) LetsGo = false;
+                else if (LetsGo) GoesDown(Phase.GetsDown);
                 break;
             case Phase.Calms:
                 if (letsGo || (_run is null ? _time >= Bucking.SecondsWon : _run.Rested || _run.Lost || _moved >= WildNumbers.RestsMost)) GoesDown(Phase.GetsDown);
@@ -177,8 +180,21 @@ internal sealed class WildRide(ISaddleHost host, HorseBody horse, EntityId playe
         _run.Shows(_way is null ? View : null);
         // No longer a step than the bucking counts (Holds): a server that hung for two seconds took a tenth of their air with that, and turned a runner right round.
         _run.Step(Math.Min(seconds, WildNumbers.LongestStep), _phase switch { Phase.Bucks => RunPart.Runs, Phase.Calms => RunPart.GivesUp, _ => TakesBack ? RunPart.Brings : RunPart.Stops });
+        // Winning at the nest leaves the rider in this seat. A narrow ledge may only have room for their boots.
+        if (_phase == Phase.Calms && _run is SkyRide { Nest: not null, Flight: { } flight })
+        {
+            var seat = Horse.Mount.Times.Seat;
+            if (!flight.StepOntoShelf(_seat, ref _place) && _place != seat && host.CanMoveRiders &&
+                host.MoveRider(_seat, seat) is MoveAnswer.There or MoveAnswer.Sent) _place = seat;
+            if (flight.OffOnShelf)
+            {
+                (_dropped, _phase) = (flight.Up, Phase.Ends);
+                return;
+            }
+        }
         if (_run.LetsGoNow && _way is null && _phase != Phase.Ends)
         {
+            if (_phase == Phase.Bucks && _run.Lost) End = WildRideEnd.Stopped;
             NoWayDown();
             return;
         }
@@ -252,6 +268,11 @@ internal sealed class WildRide(ISaddleHost host, HorseBody horse, EntityId playe
         var sent = _placeTime >= way.Seconds;
         var walk = (way as ClimbWay)?.Walk;
         for (; walk is not null && _steps < walk.Steps.Length && _time >= walk.Steps[_steps]; _steps++) HorseEvents.RaiseStepped(new HorseMoment(Horse.Horse, EntityId.None, Player), log);
+        if (!_lifted && _time >= (walk?.Seconds ?? 0) + Horse.Mount.Times.RiseFrom)
+        {
+            _lifted = true;
+            _run?.Lifts();
+        }
         // Still on their own feet: they stay there.
         if (letsGo && walk is not null && _time < walk.Seconds) _phase = Phase.Ends;
         else if (!Moves(out var there))
@@ -277,7 +298,7 @@ internal sealed class WildRide(ISaddleHost host, HorseBody horse, EntityId playe
         LetGo();
         View?.Stop();
         _request = new SaddleRequest(host, Player, Horse, character, seat, isCurrent, straight: true);
-        (_once, _straight, _begun, _steps, _stuck, _placeTime, _phase) = (false, true, false, 0, 0, 0, Phase.Asks);
+        (_once, _straight, _begun, _lifted, _steps, _stuck, _placeTime, _phase) = (false, true, false, false, 0, 0, 0, Phase.Asks);
         // It let go of everything, but it still waits for them.
         _run?.Climbs();
     }
@@ -294,7 +315,7 @@ internal sealed class WildRide(ISaddleHost host, HorseBody horse, EntityId playe
             _line.Step(seconds);
             Bucking.Line = _line.Seconds;
         }
-        Bucking.Tick(Math.Min(seconds, WildNumbers.LongestStep), keys);
+        if (_run is not SkyRide { Nest: not null }) Bucking.Tick(Math.Min(seconds, WildNumbers.LongestStep), keys, _run?.Arrived);
         // With each sign, and a few times before the first one: that one has to be in time too.
         if (_line is not null && (Bucking.Sign is not null ? !signed : Bucking.Phase == BuckPhase.In && _time - _asked >= WildNumbers.AsksLineEvery))
         {

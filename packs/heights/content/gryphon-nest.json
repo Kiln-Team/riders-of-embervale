@@ -1,0 +1,21 @@
+{
+  "format": 1,
+  "templates": {
+    "add": [
+      {
+        "guid": "41d893fb-f2f5-5e26-a0ed-8ac5e91db815",
+        "name": "kiln-warhorse-heights.gryphon-nest",
+        "base": "item:Prop_Decoration_T6_Fence_Bamboo_01",
+        "removeComponents": [
+          "AttachToSurface",
+          "AttachToSurfaceIsSleeping",
+          "StaticCollider",
+          "StaticClientCollider"
+        ],
+        "fields": {
+          "ModelResource.model": "8ddbbaaf-95a6-5208-9f94-30d964b3d6de"
+        }
+      }
+    ]
+  }
+}

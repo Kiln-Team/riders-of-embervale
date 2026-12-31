@@ -100,6 +100,10 @@ internal sealed partial class WildHerds
     internal (string Coat, double Share, HorseWind Wind)? FlownBy(EntityId player) =>
         RiddenBy(player) is { Body.IsNone: false, Ride.Run: SkyRide { WasTheirs: true } sky } horse ? (horse.Deal.Coat, host.ShareOf(horse.Body), sky.Wind) : null;
 
+    /// <summary>Between winning at the nest and leaving the bare seat, this is still the flight that holds the ledge.</summary>
+    internal Flight? WonFlight(EntityId player) =>
+        RiddenBy(player) is { Body.IsNone: false, Ride.Run: SkyRide { WasTheirs: true, Nest: not null } sky } ? sky.Flight : null;
+
     /// <summary>The ride is over. True: nobody has brought it down, and it is still up there. It flies on by itself then, unless it is somebody's.</summary>
     private bool IsLeftUpThere(LiveHerd herd, HerdHorse horse, WildRide ride)
     {

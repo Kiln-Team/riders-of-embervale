@@ -37,9 +37,9 @@
       "wears": { "AR_Main": "armour.t1.main", "AR_Soft": "armour.t1.soft" },
       "name": { "en": "Patched Hide Barding", "de": "Geflickter Rossharnisch", "fr": "Barde de peaux cousues" },
       "description": {
-        "en": "The hide, jaws and tusks of the beast that hunted your mount, sewn and lashed together by the fire. Now your mount looks out of its mouth.",
-        "de": "Fell, Kiefer und Hauer des Untiers, das dein Reittier jagte, am Feuer zusammengenäht und festgezurrt. Jetzt schaut dein Reittier aus seinem Maul.",
-        "fr": "La peau, les mâchoires et les défenses de la bête qui chassait votre monture, cousues et liées au coin du feu. À présent, c'est votre monture qui regarde par sa gueule."
+        "en": "The hide, jaws and tusks of the beast that hunted your mount, sewn and lashed together by the fire. Now your mount looks out of its mouth. To put it on, get off, open your stable with the War Horn or F10 and click the picture beside your mount's name.",
+        "de": "Fell, Kiefer und Hauer des Untiers, das dein Reittier jagte, am Feuer zusammengenäht und festgezurrt. Jetzt schaut dein Reittier aus seinem Maul. Zum Anlegen steig ab, öffne deinen Stall mit dem Kriegshorn oder F10 und klick auf das Bild neben dem Namen deines Reittiers.",
+        "fr": "La peau, les mâchoires et les défenses de la bête qui chassait votre monture, cousues et liées au coin du feu. À présent, c'est votre monture qui regarde par sa gueule. Pour l'équiper, mettez pied à terre, ouvrez votre écurie avec le cor de guerre ou F10, puis cliquez sur l'image à côté du nom de votre monture."
       },
       "hit": 1.18,
       "recipe": {

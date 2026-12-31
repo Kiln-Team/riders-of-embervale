@@ -459,6 +459,7 @@ internal sealed partial class HomeLife
             foreach (var entry in _places.PlacesNear(p, loadRadius))
             {
                 if (entry.LiveEntity.IsNone || !entry.Spec.IsPlace || !entry.IsAssigned || _spawnRetry.ContainsKey(entry.Id)) continue;
+                if (!entry.IsDragon && entry.Record.MountCoat is { Length: > 0 } coat && Liveries.Find(coat) is null) continue;
                 if (!entry.IsDragon && !StableBlocks.Fits(entry.Kind, Mounts.Of(Liveries.Known(entry.Record.MountCoat)))) continue;
                 if (entry.IsDragon && !StableBlocks.FitsRoost(entry.Kind)) continue;
                 if (_host.IsMountOut(entry.Owner, entry.MountId, entry.IsDragon)) continue;

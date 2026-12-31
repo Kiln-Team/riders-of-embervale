@@ -1,0 +1,51 @@
+{
+  "format": 1,
+  "armour": "t4",
+  "mount": "salamander",
+  "about": "Steel Barding for the fire salamander: the dragon went to sleep in the forge. Its scales ran round the bright spots and set in gold, its swords went soft, the knights' cloaks are its gills, and the smith's tongs still hold its tail.",
+  "model": {
+    "gltf": "models/mounts/salamander/armour/t4.glb",
+    "lods": [
+      "models/mounts/salamander/armour/t4_lod1.glb",
+      "models/mounts/salamander/armour/t4_lod2.glb",
+      "models/mounts/salamander/armour/t4_lod3.glb"
+    ],
+    "pixelSizes": [
+      0,
+      0.012,
+      0.028,
+      0.065
+    ]
+  },
+  "materials": {
+    "salamander.armour.t4": {
+      "kind": "opaque",
+      "albedo": "models/textures/salamander/armour_t4_albedo.png",
+      "normal": "models/textures/salamander/armour_t4_normal.png",
+      "metallicRoughness": "models/textures/salamander/armour_t4_orm.png",
+      "occlusion": "models/textures/salamander/armour_t4_orm.png",
+      "emissive": {
+        "map": "models/textures/salamander/armour_t4_glow.png",
+        "color": "#ffffff",
+        "strength": 4
+      },
+      "doubleSided": true
+    },
+    "salamander.armour.t4.soft": {
+      "kind": "dithered",
+      "albedo": "models/textures/salamander/t4_soft.png",
+      "normal": "models/textures/salamander/t4_soft_n.png",
+      "metallicRoughness": "models/textures/salamander/t4_soft_orm.png",
+      "occlusion": "models/textures/salamander/t4_soft_orm.png",
+      "doubleSided": true
+    }
+  },
+  "wears": {
+    "armour": "salamander.armour.t4",
+    "armour_soft": "salamander.armour.t4.soft"
+  },
+  "coats": [
+    "salamander-ember",
+    "salamander-ash"
+  ]
+}

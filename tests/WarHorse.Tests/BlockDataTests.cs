@@ -293,7 +293,7 @@ public sealed class BlockDataTests
     public void EveryHorsesWayThroughGapsWasMeasuredForTheBodyItHas()
     {
         var creatures = Everyones;
-        var profiles = File("pets", "clearance.json")["profiles"]!.AsArray();
+        var profiles = File("pets", "clearance.json")["profiles"]!.AsArray().Where(p => p!["creature"]!.ToString().StartsWith($"{HorseKinds.ModId}:", StringComparison.Ordinal)).ToArray();
         Assert.Equal(Liveries.All.Select(l => HorseKinds.CreatureOf(l.Key)).Order(), profiles.Select(p => p!["creature"]!.ToString().Replace($"{HorseKinds.ModId}:", "", StringComparison.Ordinal)).Order());
         Assert.Single(profiles.Select(p => (long)p!["game"]!).Distinct());
         foreach (var p in profiles)
@@ -307,6 +307,18 @@ public sealed class BlockDataTests
             Assert.Contains("control-w5-open", p["calibration"]!["passed"]!.AsArray().Select(x => x!.ToString()));
         }
         Assert.Contains("PreserveNewest", System.IO.File.ReadAllText(Path.Combine(AssetAndProjectTests.RepoRoot, "WarHorse.csproj")).Split("pets/**\" Copy")[1][..60], StringComparison.Ordinal);
+    }
+
+    /// <summary>Kiln.Pets looks for them in the folder of the mod whose pet it is, and that is this one for the animals of a pack as well. Without them it never walks:
+    /// in the lab a called one stood 16 m away until somebody came for it.</summary>
+    [Fact]
+    public void TheAnimalsOfAPackFindTheirWayTheSame()
+    {
+        var here = File("pets", "clearance.json")["profiles"]!.AsArray();
+        var packs = Directory.GetDirectories(Path.Combine(AssetAndProjectTests.RepoRoot, "packs")).Select(d => Path.Combine(d, "pets", "clearance.json")).Where(System.IO.File.Exists).ToArray();
+        Assert.NotEmpty(packs);
+        foreach (var row in packs.SelectMany(p => JsonNode.Parse(System.IO.File.ReadAllText(p))!["profiles"]!.AsArray()))
+            Assert.True(JsonNode.DeepEquals(row, here.SingleOrDefault(p => p!["creature"]!.ToString() == row!["creature"]!.ToString())), row!["creature"]!.ToString());
     }
 
     /// <summary>Kiln.Pets tells it whom to fight, but the game's AI takes up only a foe it sees: not one behind it, with a twig between, or

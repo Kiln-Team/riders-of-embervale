@@ -416,7 +416,7 @@ internal sealed class LiveHunts(LiveWorld world, LiveDragons sky, WildDragons dr
         try
         {
             var (blow, share, hurts) = (knock.Blow, knock.Share, Rules.Hurts);
-            var gone = world.Herd.Saddle.Struck(knock.Mount, dragon, through => HuntHarm.OnMount(share, hurts, through), knock.Way, !knock.Lingers);
+            var gone = world.Herd.Saddle.Struck(knock.Mount, dragon, through => HuntHarm.OnMount(share, hurts, through), knock.Way, !knock.Lingers, knock.Burns);
             if (!knock.Lingers) log.Info(string.Create(CultureInfo.InvariantCulture, $"The hunt: her {blow} hit the mount {knock.Mount}, {gone:0.00} of its health{(knock.Way == default || gone <= 0 ? "" : ", and shoves it as soon as nobody sits on it")}"));
         }
         catch (Exception e) when (e is KilnUnavailableException or InvalidOperationException) { Once("mounts", $"A dragon's blow does nothing to a mount here: {e.Message}"); }

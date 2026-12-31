@@ -184,7 +184,7 @@ def check_words(mount):
         raise Fault(f"mounts/{mount.key}.json: nothing reads {', '.join(slips)}")
 
 
-def describe(mount, mod, graphs):
+def describe(mount, mod, graphs, states_of=None):
     """What the files get of one animal: (files, tame creatures, wild creatures, body name, body, what each creature walks with)."""
     check_words(mount)
     m = mount
@@ -296,7 +296,7 @@ def describe(mount, mod, graphs):
         while name in missing and name not in seen:
             seen.add(name)
             name = missing[name]
-        return derive(mod, "state", name)
+        return derive(states_of or mod, "state", name)
 
     own_model = file[:-len(".glb")] if file.endswith(".glb") else file
     patterns = m.get("blocks.models") or {}
@@ -345,9 +345,9 @@ def describe(mount, mod, graphs):
     if attack:
         clip, name, hits_at, strength, reaction = attack
         damage = max(1, round((7 + LEVEL) * (1 + LEVEL / 100) ** 4 * strength))        # src/Balance.cs, Damage
-        behaviour = {"behaviour": {"attacks": [{"name": name, "plays": clip, "range": reach, "hitAt": hits_at, "cooldown": ALONE_AGAIN, "angle": ANGLE,
+        behaviour = {"behaviour": {"attacks": [{"name": name, "plays": f"{states_of}:{clip}" if states_of else clip, "range": reach, "hitAt": hits_at, "cooldown": ALONE_AGAIN, "angle": ANGLE,
                                                 "onHit": [{"damage": {"blunt": damage}, "knockback": KNOCKBACK[reaction.lower()]}]}]}}
-    flies = {"flight": dict(FLIGHT)} if (m.has("parts.flies") or m.has("parts.swims.dive")) and "flightRoles" in graphs.get(graph, {}) else {}      # Kiln refuses it for a graph that can't
+    flies = {"flight": dict(FLIGHT)} if m.animal.needs_flight(m.get("parts") or {}) and "flightRoles" in graphs.get(graph, {}) else {}
 
     # A wild one that hunts or steals leaps by Kiln's flight (src/Wild/Hunter, Thief), and one that waits for bait is flown under water by it (src/Wild/Bait). One with wings has them in the wild too.
     leaps = {"flight": dict(FLIGHT)} if flies or any(m.has(f"parts.herds.{game}") for game in ("hunts", "steals", "baits")) else {}
@@ -397,12 +397,26 @@ def new_file(path, section, keys):
     return {"format": 1, "comment": f"Made by art/kit/blocks.py from {who}: change it there and run it again.", section: {}}
 
 
+def base_clearance(base, mod, other, walks):
+    """An explicit gaps_like may name a built-in mount with the same walking body."""
+    profiles = base / "pets/clearance.json"
+    if not profiles.exists() or other not in {p.stem for p in (base / "mounts").glob("*.json")}:
+        return None
+    tame = load(base / f"mounts/{other}.json").get("creature", {}).get("tame")
+    return next((row for row in load(profiles)["profiles"]
+                 if row.get("creature") == f"{mod}:{tame}" and row.get("body") == walks), None)
+
+
 def build(root, folder):
     """-> ({path: text}, what differs that only a person can settle, what to know)"""
     sys.path.append(str(root / "art" / "kit"))
     import animal                                               # art/kit/animal.py: how `like` lays one description over another, and one leg over the next
 
     mod = next((found[1] for project in sorted(root.glob("*.csproj")) if (found := re.search(r"<KilnModId>(.+?)</KilnModId>", project.read_text(encoding="utf-8")))), None)
+    states_of = None
+    if (root / "riders.json").is_file():
+        mod = load(root / "kiln.mod.json", plain)["id"]
+        states_of = "kiln-warhorse"
     if not mod:
         raise Fault(f"{root}: no project there says its KilnModId")
     graphs = {}
@@ -411,7 +425,7 @@ def build(root, folder):
         graphs.update(doc.get("animations", {}))
 
     home = root / "mounts"
-    find = lambda key: next((p for p in (folder / f"{key}.json", home / f"{key}.json") if p.exists()), folder / f"{key}.json")
+    find = lambda key: next((p for p in (folder / f"{key}.json", home / f"{key}.json", Path(__file__).resolve().parents[2] / "mounts" / f"{key}.json") if p.exists()), folder / f"{key}.json")
     keys = lambda where: [p.stem for p in sorted(where.glob("*.json")) if "." not in p.stem]      # horse.made.json is no animal
     wanted = keys(folder)
     if not wanted:
@@ -420,7 +434,7 @@ def build(root, folder):
     for key in dict.fromkeys(wanted + keys(home)):              # the mod's own are read as well: their creatures' names are taken, and their gaps were measured
         try:
             mount = Mount(key, find if key in wanted else lambda k: home / f"{k}.json", animal)
-            made[key] = (mount.data.get("order", 10 ** 9), describe(mount, mod, graphs))
+            made[key] = (mount.data.get("order", 10 ** 9), describe(mount, mod, graphs, states_of))
         except Fault as e:
             if key in wanted:
                 faults.append(str(e))
@@ -476,6 +490,10 @@ def build(root, folder):
                 if there[0] == walks and there[1] in measured:
                     alike = there[1]
                     notes.append(f"{name}: {creature} goes through gaps as the {other} does; nobody has measured it for its own size (lab/clearance_lab.py)")
+            elif other and alike not in measured and states_of:
+                if source := base_clearance(Path(__file__).resolve().parents[2], states_of, other, walks):
+                    measured[alike] = source
+                    notes.append(f"{name}: {creature} uses the clearance of {source['creature']} until measured")
             at = next((i for i, row in enumerate(rows) if row.get("creature") == who), None)
             if alike in measured:
                 row = {**measured[alike], "creature": who, "body": walks}
@@ -496,13 +514,14 @@ def build(root, folder):
 def main(argv=None):
     ask = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ask.add_argument("--root", default=Path(__file__).resolve().parents[2], type=Path, help="the mod's folder")
+    ask.add_argument("--pack", type=Path, help="write this content pack instead of the main mod")
     ask.add_argument("--mounts", type=Path, help="descriptions from elsewhere than ROOT/mounts")
     ask.add_argument("--check", action="store_true", help="write nothing, show what differs")
     given = ask.parse_args(argv)
     sys.dont_write_bytecode = True
     for stream in (sys.stdout, sys.stderr):
         stream.reconfigure(errors="replace")                    # a Windows console has not every letter
-    root = given.root.resolve()
+    root = (given.pack or given.root).resolve()
     try:
         texts, differs, notes = build(root, (given.mounts or root / "mounts").resolve())
     except Fault as e:

@@ -8,9 +8,31 @@ internal static class Mounts
 {
     private const string Folder = "mounts/";
 
-    private sealed record Book(Mount[] All, Livery[] Coats, Dictionary<string, Mount> ByCoat, string[] Faults);
+    private sealed record Book(Mount[] All, Livery[] Coats, Dictionary<string, Mount> ByCoat, string[] Faults, MountPack[] Packs, string? NeedsUpdate = null);
 
     private static volatile Book s_book = Open(Files());
+
+    internal static string? NeedsUpdate => s_book.NeedsUpdate;
+    internal static IReadOnlyList<MountPack> Packs => s_book.Packs;
+
+    internal static string EffectOwner(string name) => Packs.FirstOrDefault(p => p.Effects.Contains(name))?.Source.Id ?? HorseKinds.ModId;
+    internal static string SoundOwner(string name) => Packs.FirstOrDefault(p => p.Sounds.Contains(name))?.Source.Id ?? HorseKinds.ModId;
+    internal static string CreatureOwner(string name)
+    {
+        foreach (var mount in All)
+            if (mount.Pack is not null)
+                foreach (var coat in mount.Coats)
+                    if (mount.Kinds.Tame(coat.Key) == name || mount.Kinds.Wild(coat.Key) == name) return mount.ModId;
+        return HorseKinds.ModId;
+    }
+
+    internal static UiImage? Picture(string path)
+    {
+        if (path.StartsWith("icons/portraits/", StringComparison.Ordinal) || path.StartsWith("icons/hud/", StringComparison.Ordinal))
+            foreach (var pack in Packs)
+                if (pack.Source.Has(path)) return Ui.LoadImage(pack.Source.Read(path));
+        return Ui.LoadImage(path);
+    }
 
     /// <summary>In their order.</summary>
     internal static IReadOnlyList<Mount> All => s_book.All;
@@ -72,14 +94,17 @@ internal static class Mounts
     }
 
     /// <summary>Reads them all. One with a fault in its file is left out, whatever the fault is: the others are somebody's already.</summary>
-    private static Book Open(Dictionary<string, string> files)
+    private static Book Open(Dictionary<string, string> files, Dictionary<string, MountPack>? owners = null, Texts.Book? lines = null)
     {
         List<Mount> all = [];
         List<string> faults = [];
         // horse.made.json is no animal: the tools write down there what they made for the horse.
         foreach (var key in files.Keys.Where(key => !key.Contains('.')).Order(StringComparer.Ordinal))
         {
-            try { all.Add(Mount.Read(key, files.GetValueOrDefault)); }
+            try
+            {
+                all.Add(new Mount(MountPart.File(key, files.GetValueOrDefault), owners?.GetValueOrDefault(key), lines?.English.Keys));
+            }
             catch (Exception e) { faults.Add(e is MountFileException ? e.Message : $"mounts/{key}.json: {e}"); }
         }
         Dictionary<string, Mount> coats = new(StringComparer.Ordinal);
@@ -113,7 +138,65 @@ internal static class Mounts
             foreach (var coat in mount.Coats) coats[coat.Key] = mount;
         }
         if (good.Count == 0) throw new MountFileException($"no animal could be read: {string.Join("; ", faults)}");
-        return new([.. good], [.. good.SelectMany(mount => mount.Coats)], coats, [.. faults]);
+        return new([.. good], [.. good.SelectMany(mount => mount.Coats)], coats, [.. faults], [.. good.Select(m => m.Pack).OfType<MountPack>().Distinct()]);
+    }
+
+    /// <summary>Take a complete pack or leave it out. A broken pack must never displace a saved animal.</summary>
+    internal static IDisposable Install(IEnumerable<PackFiles> sources, Action<string> warn)
+    {
+        var before = s_book;
+        var oldLines = Texts.Lines;
+        Texts.Lines = Texts.BuiltIn;
+        var files = Files();
+        var owners = new Dictionary<string, MountPack>(StringComparer.Ordinal);
+        var book = Open(files);
+        List<string> updates = [];
+        foreach (var source in sources.OrderBy(p => p.Id, StringComparer.Ordinal))
+        {
+            try
+            {
+                if (MountPack.Read(source) is not { } pack) continue;
+                if (book.Packs.Any(p => p.Source.Id == source.Id ||
+                    p.Effects.Intersect(pack.Effects).Any() || p.Sounds.Intersect(pack.Sounds).Any()))
+                    throw new MountFileException("another pack uses this id, effect or sound");
+                var next = new Dictionary<string, string>(files, StringComparer.Ordinal);
+                var who = new Dictionary<string, MountPack>(owners, StringComparer.Ordinal);
+                foreach (var key in pack.Mounts)
+                {
+                    if (!next.TryAdd(key, System.Text.Encoding.UTF8.GetString(source.Read($"mounts/{key}.json"))))
+                        throw new MountFileException($"mount key {key} is already in use");
+                    who.Add(key, pack);
+                }
+                var lines = Texts.Lines.With(source);
+                var joined = Open(next, who, lines);
+                if (joined.All.Length != book.All.Length + pack.Mounts.Length)
+                    throw new MountFileException(string.Join("; ", joined.Faults));
+                if (joined.All.Any(m => m.Pack == pack && m.Order <= book.All.Where(old => old.Pack is null).Max(old => old.Order)))
+                    throw new MountFileException("order must follow the main mod's animals");
+                // Both the pet registry and user-entered coat names are shared across the packs.
+                var coatNames = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+                var creatures = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+                foreach (var m in joined.All)
+                {
+                    if (m.Pack is not null && joined.All.Any(other => other != m &&
+                        (other.Kinds.PetPrefix.StartsWith(m.Kinds.PetPrefix, StringComparison.OrdinalIgnoreCase) ||
+                         m.Kinds.PetPrefix.StartsWith(other.Kinds.PetPrefix, StringComparison.OrdinalIgnoreCase))))
+                        throw new MountFileException($"ambiguous pet prefix {m.Kinds.PetPrefix}");
+                    foreach (var coat in m.Coats)
+                        if (!coatNames.Add(coat.Key) || !creatures.Add(m.Kinds.Tame(coat.Key)) || !creatures.Add(m.Kinds.Wild(coat.Key)))
+                            throw new MountFileException($"ambiguous coat or creature for {coat.Key}");
+                }
+                (files, owners, book, Texts.Lines) = (next, who, joined, lines);
+            }
+            catch (MountPack.NeedsUpdate e)
+            {
+                updates.Add(source.Name);
+                warn(e.Message);
+            }
+            catch (Exception e) { warn($"{source.Name} ({source.Id}) was left out: {e.Message}"); }
+        }
+        s_book = updates.Count == 0 ? book : book with { NeedsUpdate = string.Join(", ", updates) };
+        return new Until(() => (s_book, Texts.Lines) = (before, oldLines));
     }
 
     /// <summary>For tests: one animal more, or another one of that name, until the answer is disposed of. With a fault in its file it is left out, as in a game.</summary>

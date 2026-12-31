@@ -48,6 +48,7 @@ internal sealed class SkyRide : IUnderRider
     private bool _dodge;
     private ISaddleView? _view;
     private Does _does;
+    private bool _low;
     /// <summary>Seconds of this.</summary>
     private double _since;
     /// <summary>Where they got on, how high it wants to be, and which way round it goes: 1 is to its right.</summary>
@@ -93,6 +94,9 @@ internal sealed class SkyRide : IUnderRider
     /// <summary>What it costs them to fly it once it is theirs.</summary>
     internal HorseWind Wind { get; }
     internal Flight? Flight => _flight;
+    internal NestRide? Nest { get; set; }
+    public double? Done => Nest?.Done;
+    public bool LetGo => Nest is not null;
     /// <summary>It is in their stable, and what it goes into costs it something. As long as it isn't, nothing can take it from them.</summary>
     internal bool IsKept { get; set; }
     /// <summary>The ride ended while it was up there: the way it flew then, and how fast.</summary>
@@ -114,7 +118,7 @@ internal sealed class SkyRide : IUnderRider
     public double Speed => Up ? _flight!.Wings.Level : _pace;
     public HorseGait Gait => Up ? HorseGait.Airborne : _pace > 0 ? _legs.Gait : HorseGait.Standing;
     public BarePose? Pose { get; private set; }
-    public bool Lost => _does == Does.Stands && _tried >= SkyNumbers.TriesMost;
+    public bool Lost => _does == Does.Stands && _tried >= SkyNumbers.TriesMost || _does == Does.Throws && Nest is { Lost: true };
     public bool Rested => _does == Does.Down && _stood >= SkyNumbers.StandsFirst;
     public double Quiet => _stood;
     public bool Up => _flight is { Up: true } || LetsGoNow;
@@ -127,8 +131,22 @@ internal sealed class SkyRide : IUnderRider
     private BuckThrow Fallen => _bucking.Fallen is { } kind and not BuckThrow.Hop and not BuckThrow.Leap ? kind : BuckThrow.Left;
     private double Kick => WildNumbers.Ahead + Bucking.KicksAt(Fallen);
 
+    /// <summary>The nest: it holds its shoulder down until they are there, and comes up with them.</summary>
+    public void Climbs()
+    {
+        if (Nest is null) return;
+        _low = true;
+        _host.Show(_horse.Horse, Nest.Low.Id);
+    }
+
+    public void Lifts()
+    {
+        if (_low) _host.Show(_horse.Horse, Legs.Stand);
+    }
+
     public void Starts()
     {
+        Lifts();
         Rides = true;
         _falls = _host.HushFalls((who, _) => who == _horse.Horse || who == _rider);
         if (_host.TransformOf(_horse.Horse) is { } body) _from = body.Position;
@@ -142,6 +160,8 @@ internal sealed class SkyRide : IUnderRider
     /// <summary>It is nobody's to steer any more.</summary>
     public void Ends()
     {
+        if (_low && !Rides) _host.FreeReins(_horse.Horse);
+        _low = false;
         if (!Rides) return;
         Rides = false;
         if (_flight is { Up: true } flies) Left = (flies.Wings.Heading, flies.Wings.Speed);
@@ -183,7 +203,8 @@ internal sealed class SkyRide : IUnderRider
             {
                 (_from, _high, _tried) = (body.Position, body.Position.Y + _sky.RisesTo, 0);
                 Now(Does.Throws);
-                _host.Info($"The wild {_horse.Mount.Key} {_horse.Horse} goes up with {_rider}: {string.Join(", ", _bucking.Row.Skip(Math.Max(0, _bucking.At)).Select(static move => (move.Joined ? "at once " : "") + SkyLife.OfMove(move)))}.");
+                if (Nest is not null) _host.Info($"The wild {_horse.Mount.Key} {_horse.Horse} takes {_rider} out over the valley.");
+                else _host.Info($"The wild {_horse.Mount.Key} {_horse.Horse} goes up with {_rider}: {string.Join(", ", _bucking.Row.Skip(Math.Max(0, _bucking.At)).Select(static move => (move.Joined ? "at once " : "") + SkyLife.OfMove(move)))}.");
                 Pictures();
                 return;
             }
@@ -258,7 +279,7 @@ internal sealed class SkyRide : IUnderRider
         }
         // What comes on the heels of another is settled with that one.
         if (_bucking.Now is { Joined: true }) _settled = _bucking.At;
-        if (_does == Does.Throws) Settles(seconds);
+        if (_does == Does.Throws && Nest is null) Settles(seconds);
         var before = _figure;
         _figure = _bucking.Phase switch
         {
@@ -271,7 +292,10 @@ internal sealed class SkyRide : IUnderRider
         if (double.IsNegativeInfinity(_figure) && !double.IsNegativeInfinity(before)) _round = Handling.Off(flight.Wings.Heading, Flat.Of(_from).Toward(Flat.Of(_at))) >= 0 ? 1 : -1;
 
         flight.DownMost = _does is Does.Throws or Does.Calms ? SkyNumbers.NoseDownMost : double.PositiveInfinity;
+        flight.Lesson = _does == Does.Throws ? Nest : null;
         var flies = flight.Air(new FlightTick(seconds, _keys, _dodge, body), _seat);
+        if (flight.Lesson?.Won(flight.Perched, flight.CaughtLip) == true) _bucking.Wins();
+        else if (Lost) _host.Info($"The wild {_horse.Mount.Key} {_horse.Horse} can't get back to its ledge with {_rider}, so it brings them down.");
         if (flight.Touched) _host.Heard(Call.Lands, _horse.Horse);
         if (flight.Crash > 0) Crashes(flight.Crash);
         if (flight.Splash > _horse.Mount.Air!.Wings.CrashFrom) _view?.Jolt(flight.Splash / _horse.Mount.Air!.Wings.Fastest / 2, 0);
@@ -336,7 +360,7 @@ internal sealed class SkyRide : IUnderRider
         _view?.Fly(seat);
         // Two things it does to them have a seat of their own.
         var own = _drops ? WildPoses.Falls : _flight.Flung ? WildPoses.Flings : null;
-        Pose = new BarePose(own is not null && _host.CanShow(_horse.Mount.Rider.Full(own)) ? own : RunPoses.Bare(seat), 0, _does == Does.Throws ? _bucking.Lean : default);
+        Pose = new BarePose(own is not null && _host.CanShow(_horse.Mount.Rider.Full(own)) ? own : _horse.Mount.Rider.Bareback(seat), 0, _does == Does.Throws ? _bucking.Lean : default);
     }
 
     private void Crashes(double hits)
@@ -359,9 +383,13 @@ internal sealed class SkyRide : IUnderRider
         var now = new SkySight(_at, wings.Heading, wings.Speed, wings);
         // Whatever it does next: once they have lost it in a drop, they sit on its back again on the way down.
         (_drops, _flight.Calm) = (false, false);
+        if (_flight.Perched && _does != Does.Calms)
+            return Presses(new(0, 0, false, true, false, 0, now.Heading, Wings.LevelLook));
         if (_does == Does.Comes) return _down.Step(seconds, now, _flight.Part, hurries: true);
         if (_flight.Part != FlightPart.Flies) return Presses(new(0, 0, false, false, false, 0, now.Heading, Wings.LevelLook));
+        if (_does == Does.Calms && Nest is not null) return Presses(new(-1, 0, true, false, false, 0, now.Heading, Wings.LevelLook));
         if (_does == Does.Calms) return Presses(Glides(seconds, now, _heading, _level));
+        if (Nest is not null) return Presses(Nest.Steer(seconds, now, _keys, _bucking.Answered, _way, _flight.Catching));
         if (Plan is { } plan && SkyMoves.Of(plan, _figure - seconds, _figure, Says) is { } figure)
         {
             var drops = plan.First == SkyFigure.Drops;

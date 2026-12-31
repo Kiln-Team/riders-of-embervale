@@ -119,9 +119,9 @@
         "fr": "Barde d'Envoûtement"
       },
       "description": {
-        "en": "Crystal and silver that never quite touch your mount. The book turns its own pages.",
-        "de": "Kristall und Silber, die dein Reittier nie ganz berühren. Das Buch blättert von selbst um.",
-        "fr": "Du cristal et de l'argent qui ne touchent jamais tout à fait votre monture. Le livre tourne ses pages tout seul."
+        "en": "Crystal and silver that never quite touch your mount. The book turns its own pages. To put it on, get off, open your stable with the War Horn or F10 and click the picture beside your mount's name.",
+        "de": "Kristall und Silber, die dein Reittier nie ganz berühren. Das Buch blättert von selbst um. Zum Anlegen steig ab, öffne deinen Stall mit dem Kriegshorn oder F10 und klick auf das Bild neben dem Namen deines Reittiers.",
+        "fr": "Du cristal et de l'argent qui ne touchent jamais tout à fait votre monture. Le livre tourne ses pages tout seul. Pour l'équiper, mettez pied à terre, ouvrez votre écurie avec le cor de guerre ou F10, puis cliquez sur l'image à côté du nom de votre monture."
       },
       "rarity": "Legendary",
       "hit": 0.72

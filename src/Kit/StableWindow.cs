@@ -137,7 +137,7 @@ internal sealed class StableWindow(NetChannel channel, KeyLearner keys, Action o
         _mounting = false;
         _reached = false;
         _first.Opened(Environment.TickCount64);
-        _said = null;
+        _said = Mounts.NeedsUpdate is { } pack ? new Said(Texts.Local("pack/update", pack), false, Environment.TickCount64) : null;
         _freeing.Forget();
         _size?.Opened();
     }
@@ -406,7 +406,7 @@ internal sealed class StablePen(UiKit kit) : IStablePen
         _ui.ItemIconTrimmed(item, X(at.Right) - X(at.X));
     }
 
-    private UiImage? Load(string path) => _pictures.TryGetValue(path, out var known) ? known : _pictures[path] = Ui.LoadImage(path);
+    private UiImage? Load(string path) => _pictures.TryGetValue(path, out var known) ? known : _pictures[path] = Mounts.Picture(path);
 
     public void Say(string words, float x, float y, GameTextStyle style, float size, Color? ink = null, TextAlign align = TextAlign.Left)
     {

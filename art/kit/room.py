@@ -25,7 +25,7 @@ def flesh(rig, mesh=None, every=3):
         q = np.load(mesh)
         kinds = [k[:-2] for k in q.files if k.endswith(".J")]
         return np.vstack([q[k + ".P"][::every] for k in kinds]).astype(float), np.vstack([q[k + ".J"][::every] for k in kinds]).astype(int), np.vstack([q[k + ".W"][::every] for k in kinds]).astype(float), [str(n) for n in q["names"]]
-    doc, blob = glb.read(ROOT / rig.animal["model"]["file"])
+    doc, blob = glb.read(animal.root(rig.animal["key"]) / rig.animal["model"]["file"])
     P, J, W = [], [], []
     for m in doc.get("meshes", []):
         for p in m["primitives"]:
@@ -100,7 +100,9 @@ def main():
     ap.add_argument("--names", default="")
     ap.add_argument("--part", default="0/1")
     ap.add_argument("--mounting", action="store_true")
+    ap.add_argument("--pack", type=Path)
     a = ap.parse_args()
+    animal.use(a.pack)
     rig = make.rig_of(a.animal)
     if a.mounting:
         print(mounting(rig, posed(rig, flesh(rig, a.mesh), "idle")))

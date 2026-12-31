@@ -6,9 +6,9 @@
 
 Which of its materials are the saddle's stands in mounts/drafts/KEY.code.json as "tack": ["wood", "leather"]. Every other part keeps its bytes, so the two models can't differ anywhere else. For a saddle that lies over a whole back;
 an animal whose tack has cut into its hair needs hands (art/leopard/game.py bare). Run it again after every change of the model, the rounded one."""
+import argparse
 import json
 import struct
-import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[3]
@@ -74,9 +74,13 @@ def bare(data, tack):
 
 
 def main():
-    for key in sys.argv[1:]:
-        tack = json.loads((ROOT / "mounts" / "drafts" / f"{key}.code.json").read_text(encoding="utf-8"))["tack"]
-        home = ROOT / "models" / "mounts" / key
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument("--pack", type=Path, default=ROOT)
+    ap.add_argument("keys", nargs="+")
+    args = ap.parse_args()
+    for key in args.keys:
+        tack = json.loads((args.pack / "mounts" / "drafts" / f"{key}.code.json").read_text(encoding="utf-8"))["tack"]
+        home = args.pack / "models" / "mounts" / key
         for level in ("", "_lod1", "_lod2", "_lod3"):
             whole = home / f"{key}{level}.glb"
             if not whole.exists():

@@ -51,6 +51,8 @@ internal interface IUnderRider
 {
     /// <summary>It is this one that moves the body now.</summary>
     bool Rides { get; }
+    /// <summary>A ride won by reaching a goal. Null for an ordinary row of throws.</summary>
+    bool? Arrived => null;
     /// <summary>Metres a second. They get off once it is slower than <see cref="RunNumbers.GetsOffBelow"/>.</summary>
     double Speed { get; }
     HorseGait Gait { get; }
@@ -66,6 +68,8 @@ internal interface IUnderRider
     double Quiet => double.PositiveInfinity;
     /// <summary>Somebody is about to climb up on it: what it shows until they sit. <see cref="Ends"/> comes after it in any case.</summary>
     void Climbs() { }
+    /// <summary>And now their feet leave the ground for its back.</summary>
+    void Lifts() { }
     /// <summary>They sit on it.</summary>
     void Starts();
     void Step(double seconds, RunPart part);

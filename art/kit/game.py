@@ -6,7 +6,9 @@
 
 Reads     mounts/drafts/KEY.json                the makers' half: joints, seat, gaits, water, ways up (art/kit/check.py)
           mounts/drafts/KEY.code.json           the code's half: coats, names, handling, voice, special moves (below)
+          models/mounts/KEY/KEY-care-clips.glb and KEY-yard-clips.glb with their .footfalls.json, where they are: its clips at home and in the yard; each gets a state of its own and is cooked
           models/mounts/KEY/KEY.glb and its _lod1 to _lod3, KEY-clips.glb, KEY.footfalls.json, KEY.made.json, KEY-rider.glb and KEY.rider.json (art/rider_clips.py --animal KEY)
+          models/mounts/KEY/KEY-hang-clips.glb and KEY-hang.made.json, where they are: what its feet and its tail do in the air on top of its clips, and the layers that show it ("layers" as in blocks/animations.json)
           blocks/KEY.materials.json             a block for each material: KEY.PART.COAT where the coats differ, else KEY.PART; PART is the material's name in the .glb
 Writes    mounts/KEY.json                       both halves in one, and what the finished clips say of themselves ("made")
           blocks/KEY.animations.json            its graph: the horse's, with a clip of its own or the one that stands in ("missing") in each place, by its own speeds
@@ -24,7 +26,8 @@ KEY.code.json is laid over the draft as it stands, but for these words, which on
   "moves"   {name: {"states": {state: as in blocks/animations.json}, "lay": what its description gets, "blows": rows for parts.moves}}: a special move. One whose clips aren't there yet is left out, and that is said.
             A state {"turns": clip} is that clip with its _left and _right by the turn, where it has them. {"over": "walk", "gallop" or a state of the legs, as "turn_left"} shows what the body shows then: the legs go on, and what the
             move does lies on top, in "layers": as in blocks/animations.json, each with "states" only. Two moves may name the same layer: the states of both are in it then. Such a state's own clip, if
-            code asks for its length, is the one of the state's name."""
+            code asks for its length, is the one of the state's name.
+            "stand_ins" beside the states: {a clip that isn't made yet: the one that is shown for it until then}; each is said as the files are written."""
 import argparse
 import copy
 import json
@@ -38,7 +41,7 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.dont_write_bytecode = True
 sys.path[:0] = [str(ROOT / "art"), str(ROOT / "art" / "anim"), str(ROOT / "art" / "sound")]
 import animals as sounds  # noqa: E402
-from kit import animal, stirs  # noqa: E402
+from kit import animal, pack, stirs  # noqa: E402
 
 MOD = "kiln-warhorse"
 FX = uuid.UUID("6f6d2a44-53c1-5c52-9d51-0a3c6e1f2b77")      # Kiln's own rule for ids (art/anim/write_recipe.py)
@@ -79,9 +82,9 @@ class Fault(Exception):
     """Something isn't whole, and only its maker can put it right."""
 
 
-def look(name):
+def look(name, mod=MOD):
     """An effect's id, out of its name."""
-    return str(uuid.uuid5(FX, f"{MOD}:vfx:{name}"))
+    return str(uuid.uuid5(FX, f"{mod}:vfx:{name}"))
 
 
 def over(under, more):
@@ -95,7 +98,12 @@ def names(item):
 
 def laid(layers):
     """Every clip of these layers, and the pictures that adding ones are measured from."""
-    return [n for layer in layers for n in [*([layer["reference"]] if "reference" in layer else []), *(n for state in layer["states"].values() for n in names(state))]]
+    return [n for layer in layers for n in [*([layer["reference"]] if "reference" in layer else []), *(n for state in shown(layer) for n in names(state))]]
+
+
+def shown(layer):
+    """What a layer shows: something for each of its states, or the one thing it always shows."""
+    return list(layer["states"].values()) if "states" in layer else [{k: layer[k] for k in ("clip", "blend", "loop") if k in layer}]
 
 
 def mix(number, items, smoothing=-1):
@@ -111,29 +119,43 @@ class Animal:
         self.key, self.root, self.painted, self.notes = key, root, painted, []
         read = lambda p, what: json.loads((root / p).read_text(encoding="utf-8")) if (root / p).exists() else self.lacks(p, what)  # noqa: E731
         self.home = f"models/mounts/{key}/{key}"
+        self.pack = read("riders.json", "its pack index") if (root / "riders.json").is_file() else {}
+        self.owner = read("kiln.mod.json", "the pack manifest")["id"] if self.pack else MOD
         self.draft, self.code = read(f"mounts/drafts/{key}.json", "its makers' half"), read(f"mounts/drafts/{key}.code.json", "the code's half")
         self.made, foot = read(f"{self.home}.made.json", "what art/kit/make.py wrote"), read(f"{self.home}.footfalls.json", "what art/kit/make.py wrote")
+        if (heard := root / f"mounts/drafts/{key}.sounds.json").exists():         # what the sound tables say of its cues (art/sound/heights.py)
+            self.code = over(self.code, json.loads(heard.read_text(encoding="utf-8")))
         self.foot, self.has = foot["clips"], self.made["seconds"]
         # what is made for its taming, where that has a file of its own: more clips (KEY-wild-clips.glb), and where the body goes in those that take it somewhere
         wild = lambda end: json.loads((root / f"{self.home}-wild.{end}.json").read_text(encoding="utf-8")) if (root / f"{self.home}-wild.{end}.json").exists() else {}  # noqa: E731
         self.tames, tamed = wild("made"), wild("footfalls")
         self.foot, self.has = {**self.foot, **tamed.get("clips", {})}, {**self.has, **self.tames.get("seconds", {})}
+        # what lies on top of its flight, where that has a file of its own (KEY-hang-clips.glb): how feet and tail hang by the numbers of src/HindLegs.cs, and what they do within each look. The file beside it says the layers too
+        self.hangs = json.loads((root / f"{self.home}-hang.made.json").read_text(encoding="utf-8")) if (root / f"{self.home}-hang.made.json").exists() else {}
+        self.has = {**self.has, **self.hangs.get("seconds", {})}
+        # what it does at home and in the yard, each in a file of its own: {clip: (file, loops)}
+        self.life = {n: (f"-{which}-clips", c["loop"]) for which in ("care", "yard") if (root / f"{self.home}-{which}.footfalls.json").exists()
+                     for n, c in json.loads((root / f"{self.home}-{which}.footfalls.json").read_text(encoding="utf-8"))["clips"].items()}
         self.legs = [leg["key"] for leg in self.draft["skeleton"]["legs"]]
         if len(self.legs) > len(FEET):
             raise Fault(f"{key}: {len(self.legs)} legs, and there are slots for {len(FEET)}")
         self.horse = animal.load("horse")
         self.gaits = over(self.draft, {"gaits": self.code.get("gaits", {})})["gaits"]
         self.gaits = {g: q for g, q in self.gaits.items() if q}
-        self.moves, self.cuts = {}, {}
-        for name, move in copy.deepcopy(self.code.get("moves", {})).items():
+        self.moves, self.cuts, self.lent = {}, {}, {}
+        moves = {**self.code.get("moves", {}), **({"what hangs in the air": {"states": {}, "layers": self.hangs["layers"]}} if self.hangs else {})}
+        for name, move in copy.deepcopy(moves).items():
             if move.get("waits"):                                                                          # its clips are made, and the code that shows them isn't in this package
                 self.notes.append(f"{name} waits for {move['waits']}")
                 continue
             for new, cut in move.pop("cuts", {}).items():
                 self.cut(new, **cut)
+            for new, other in move.pop("stand_ins", {}).items():
+                self.lend(new, other)
             move["states"] = {state: self.turned(self.prefixed(item)) for state, item in move["states"].items()}
             for layer in move.get("layers", []):
-                layer["states"] = {state: self.turned(item) for state, item in layer["states"].items()}
+                if "states" in layer:
+                    layer["states"] = {state: self.turned(item) for state, item in layer["states"].items()}
             low = [c for g in AT if g in self.gaits for c in names(self.gathered(g, move["gathers"]))] if "gathers" in move else []
             gone = [c for c in [*low, *(c for state in move["states"].values() for c in names(state)), *laid(move.get("layers", []))] if c not in self.has]
             if gone:
@@ -150,6 +172,13 @@ class Animal:
         self.foot[new] = sounds.later(self.foot[of], start)
         if of in self.tames.get("seconds", {}):
             self.tames["seconds"][new] = self.has[new]
+
+    def lend(self, new, other):
+        """A clip that isn't made yet, out of one that is: {"stand_ins": {NEW: OTHER}} beside a move's states. As soon as its own is there, it has that."""
+        if new in self.has:
+            return
+        self.lent[new], self.has[new], self.foot[new] = other, self.has[other], self.foot[other]
+        self.notes.append(f"{self.key}: {other} stands in for {new}")
 
     def turned(self, item):
         clip = item.get("turns") if isinstance(item, dict) else None
@@ -267,7 +296,7 @@ class Animal:
 
     # ------------------------------------------------------------------------------------------------------------------------- the graph
     def graph(self):
-        horse = json.loads((self.root / "blocks" / "animations.json").read_text(encoding="utf-8"))["animations"][self.horse["names"]["graph"]]
+        horse = json.loads(((ROOT if self.pack else self.root) / "blocks" / "animations.json").read_text(encoding="utf-8"))["animations"][self.horse["names"]["graph"]]
         whole = lambda item: {"clip": item} if isinstance(item, str) else item  # noqa: E731
         out = {"clips": f"{self.home}-clips.glb", "skeleton": self.key, "retarget": {}}
         for f in FIELDS:
@@ -294,7 +323,6 @@ class Animal:
                     self.speeds(states[name], speeds)
             if name in states:
                 states[name] = {k: v for k, v in {**states[name], "loop": there.get("loop", False)}.items()}
-        there_yet = dict(states)
         if self.in_step():
             states[GOES] = {**self.goes(), "loop": True, "blendIn": out["walk"]["blendIn"]}
         for name, bridge in self.bridges().items():
@@ -304,18 +332,25 @@ class Animal:
             for name, state in move["states"].items():
                 if name in states:
                     raise Fault(f"{self.key}: a move has the state {name}, and there is one of that name")
-                states[name] = whole(state)
+                states[name] = self.filled(whole(state), {**out, **states})
                 if "over" in state:
-                    gait = {"walk": out["walk"], "canter": out["run"], "gallop": out["sprint"]}.get(state["over"]) or there_yet.get(state["over"]) or self.lacks(f"state {state['over']} to lay {name} over", "walk, gallop, or one of its legs' states")
+                    gait = {"walk": out["walk"], "canter": out["run"], "gallop": out["sprint"]}.get(state["over"]) or states.get(state["over"]) or self.lacks(f"state {state['over']} to lay {name} over", "walk, gallop, or one of its legs' states")
                     states[name] = {**{k: copy.deepcopy(v) for k, v in gait.items() if k in ("clip", "blend")}, **{k: v for k, v in state.items() if k != "over"}}
         if any("gathers" in move for move in self.moves.values()):
             states = {name: self.lands(state) if name != GOES else state for name, state in states.items()}
+        # Those that leave a loop, wherever it is, take longer to go over than those that go on from where another one ends.
+        states |= {name: {"clip": name, "loop": loop, "blendIn": .4 if name.endswith("_out") or name in ("bed_drop", "bed_wake", "bed_up", "bed_up_quick") else .25 if name == "greet" else .15} for name, (_, loop) in self.life.items()}
         out["states"], self.states = states, set(states)
         layers = {}
         for move in self.moves.values():
             for layer in move.get("layers", []):
+                if "states" not in layer:                                                                  # it is always on
+                    if layer["name"] in layers:
+                        raise Fault(f"{self.key}: two moves have a layer {layer['name']}")
+                    layers[layer["name"]] = whole(layer)
+                    continue
                 there = layers.setdefault(layer["name"], {**layer, "states": {}})
-                if {k: v for k, v in there.items() if k != "states"} != {k: v for k, v in layer.items() if k != "states"} or there["states"].keys() & layer["states"].keys():
+                if {k: v for k, v in there.items() if k != "states"} != {k: v for k, v in layer.items() if k != "states"} or "states" not in there or there["states"].keys() & layer["states"].keys():
                     raise Fault(f"{self.key}: two moves say something else of the layer {layer['name']}")
                 there["states"] = {**there["states"], **{name: whole(state) for name, state in layer["states"].items()}}
         if layers:
@@ -325,7 +360,7 @@ class Animal:
         parts = self.code.get("parts", {})
         # A wild one that hunts, or steals, leaps by Kiln's flight. Its mark comes with the clips of that, as `parts.herds` does.
         hunts = any((move.get("lay", {}).get("parts", {}).get("herds") or {}).get(game) for move in self.moves.values() for game in ("hunts", "steals"))
-        if (parts.get("swims") or {}).get("dive") or parts.get("flies") or hunts:
+        if animal.needs_flight(parts) or hunts:
             out["flightRoles"] = {"grounded": "Idle", "looks": "mod"}                                        # Kiln moves a body freely only for a graph that says so (src/Dives.cs)
         # Take the chains and any attached toes from the same rig as the slots.
         # The graph owns the ray settings and the states in which feet stay off.
@@ -335,6 +370,19 @@ class Animal:
             along = {joint: group[0] for leg in legs for group in leg["joints"] for joint in group[1:]}
             out["feet"] = {"legs": chains, **({"along": along} if along else {}), **self.code["feet"]}
         return out
+
+    def filled(self, item, there):
+        """{"over": a state} inside a blend: all that state shows, in this place."""
+        if not isinstance(item, dict) or "blend" not in item:
+            return item
+
+        def put(x):
+            if not isinstance(x, dict) or "over" not in x:
+                return self.filled(x, there)
+            shows = there.get(x["over"]) or self.lacks(f"state {x['over']} to mix with others", "one before this move")
+            shows = copy.deepcopy({k: v for k, v in shows.items() if k in ("clip", "blend")})
+            return shows["clip"] if "clip" in shows else shows
+        return {**item, "blend": {**item["blend"], "clips": {at: put(x) for at, x in item["blend"]["clips"].items()}}}
 
     @staticmethod
     def speeds(item, by):
@@ -346,13 +394,18 @@ class Animal:
                 Animal.speeds(x, by)
 
     # ------------------------------------------------------------------------------------------------------------------ what the cook does
+    def effect(self, name):
+        return look(name, self.owner if name in self.pack.get("effects", ()) else MOD)
+
     def events(self, clip, on_top=False):
         """What its feet stir up, what else flies (art/kit/stirs.py), and what is heard of it (art/sound/animals.py). One that lies on top of a gait says nothing of the feet: the gait does."""
+        if self.file(clip) == "-hang-clips":                                                                # what hangs makes no sound of its own
+            return []
         c = self.foot[clip]
         clip, _ = self.cuts.get(clip, (clip, 0))
         if on_top:
             c = {k: v for k, v in c.items() if k not in self.legs}
-        return sorted(self.dust(clip, c) + stirs.events(self.key, clip, c, look) + (sounds.events(self.key, clip, c) if self.key in sounds.HEARD else []), key=lambda e: e["at"])
+        return sorted(self.dust(clip, c) + stirs.events(self.key, clip, c, self.effect) + (sounds.events(self.key, clip, c) if sounds.heard(self.key) else []), key=lambda e: e["at"])
 
     def dust(self, clip, c):
         says, clip = over(NEUTRAL, self.code.get("steps", {})), sounds.plain(clip)
@@ -371,8 +424,12 @@ class Animal:
                     name = next((effect for least, effect in name["fore" if i < 2 else "hind"] if hard >= least), None)
                     name = says[name]["dust"] if name in says else name
                 if name:
-                    out.append({"at": t(foot["at"]), "vfx": look(name), "slot": slot, "attach": False, "comment": name})
+                    out.append({"at": t(foot["at"]), "vfx": self.effect(name), "slot": slot, "attach": False, "comment": name})
         return out
+
+    def file(self, clip):
+        """The end of the name of the file that a clip is in."""
+        return next((end for end, more in (("-wild-clips", self.tames), ("-hang-clips", self.hangs)) if clip in more.get("seconds", {})), "-clips")
 
     def steps(self, graph):
         note = f"Written by art/kit/game.py for {self.key}; don't edit by hand."
@@ -386,20 +443,24 @@ class Animal:
                 if on_top and full in clips:
                     continue
                 of, start = self.cuts.get(name, (None, 0))
-                what = {"from": f"{self.key}.{of}.once", "trim": [start, self.has[of]]} if of else {"animation": name}
+                what = {"from": f"{self.key}.{of}.once", "trim": [start, self.has[of]]} if of else {"animation": self.lent.get(name, name)}
                 clips[full] = {**what, "loop": loop} | ({"events": ev} if (ev := self.events(name, on_top)) else {})
         for f in FIELDS:
             add(graph[f], f in LOOPED)
-        for state in graph["states"].values():
-            add(state, False)
+        for name, state in graph["states"].items():
+            if name not in self.life:
+                add(state, False)
         for layer in graph.get("layers", []):
-            for state in layer["states"].values():
+            for state in shown(layer):
                 add(state, False, True)
             if "reference" in layer:
                 add(layer["reference"], False, True)
         out = [{"tool": "animcook", "op": "skeleton", "name": self.key, "gltf": f"../{self.home}.glb", "comment": note},
                *({"tool": "animcook", "op": "clips", "skeleton": self.key, "gltf": f"../{self.home}{which}.glb", "comment": note, "tolerance": {"rotation": 0.0004}, "clips": some}
-                 for which, mine in (("-clips", False), ("-wild-clips", True)) if (some := {n: c for n, c in sorted(clips.items()) if (n.removeprefix(f"{self.key}.").removesuffix(".once") in self.tames.get("seconds", {})) == mine}))]
+                 for which in ("-clips", "-wild-clips", "-hang-clips") if (some := {n: c for n, c in sorted(clips.items()) if self.file(n.removeprefix(f"{self.key}.").removesuffix(".once")) == which}))]
+        for which in sorted({file for file, _ in self.life.values()}):
+            out.append({"tool": "animcook", "op": "clips", "skeleton": self.key, "gltf": f"../{self.home}{which}.glb", "comment": note, "tolerance": {"rotation": 0.0004},
+                        "clips": {f"{self.key}.{n}" + ("" if loop else ".once"): {"animation": n, "loop": loop} for n, (file, loop) in sorted(self.life.items()) if file == which}})
         file, rider = self.root / f"models/mounts/{self.key}/{self.key}.rider.json", []
         if file.exists():
             step = json.loads(file.read_text(encoding="utf-8"))
@@ -421,13 +482,42 @@ class Animal:
         # Code finds them by the state the animal shows (RiderClips.Through): a clip that still waits for its move would only take a place on the player's graph (src/Mounts/RiderRoom.cs).
         shown = lambda name: name in self.states or name.removesuffix("_left").removesuffix("_right") in self.states  # noqa: E731
         own = sorted(name for name in there - known if (name in self.has or name in self.states) and shown(name) and not name.startswith(("up_", "down_")) and name not in LEGS - {"turn_left", "turn_right"} and name not in turned and name not in ("rear", "kick"))
-        without = sorted(f"saddle_{name}" for name in known - there)
+        # A pose whose clip isn't there is refused with the whole state it lies in, and the riders of other animals have theirs in it too (src/Mounts/RiderRoom.cs). What the draft names is left out until it is made.
+        asks, waits = self.code["rider"], []
+
+        def made(names, first):
+            waits.extend(first + name for name in names if first + name not in rider)
+            return [name for name in names if first + name in rider]
+
+        lists = {}
+        own = sorted({*own, *made(asks.get("own", []), "saddle_")})
+        if "through" in asks:
+            lists["through"] = {state: seat for state, seat in asks["through"].items() if seat in own}
+        if "bare" in asks:
+            lists["bare"] = made(asks["bare"], "bare_")
+        if "holds" in asks:
+            lists["holds"] = [name for name in asks["holds"] if name in lists["bare"]]
+        if air := asks.get("bare_air"):
+            # Each has a twin under the saddle.
+            twin = lambda name: f"air_{name}" in own or f"air_{name}" not in asks.get("own", [])  # noqa: E731
+            also = [name for name in made(air["also"], "bare_air_") if twin(name)]
+            lists["bare_air"] = {**air, "also": also, "through": {name: seat for name, seat in air.get("through", {}).items() if seat in also and twin(name)}} if also else False
+        if waits:
+            self.notes.append(f"{self.key}: its rider's clips {', '.join(sorted(waits))} aren't made yet, so they are left out")
+        without = sorted({*(f"saddle_{name}" for name in known - there), *asks.get("without", [])} - set(rider))
         if without:
             self.notes.append(f"{self.key}: its rider has no clip of their own for {', '.join(without)}")
         # One quiet seat beside each clip they ride with, for whoever aims (src/QuietSeat.cs). They go on in step, so only an animal whose gaits do has them.
         rides = {"aims"} | {f"aims_{name}" for name in (known & there) | set(own)}
         aims = sorted(f"saddle_{name}" for name in there & rides) if self.in_step() else []
-        return ({"own": own} if own else {}) | ({"without": without} if without else {}) | ({"aims": aims} if aims else {})
+        # description() overlays these on the draft. Even an empty list must replace one the draft supplied.
+        if own or "own" in asks:
+            lists["own"] = own
+        if without or "without" in asks:
+            lists["without"] = without
+        if aims:
+            lists["aims"] = aims
+        return lists
 
     def models(self, note):
         """One model for each coat: the same mesh, other materials. One that lives in the wild has another without tack, KEY_bare.glb."""
@@ -510,6 +600,19 @@ class Animal:
             listed += move.get("blows", [])
         if listed:
             out["parts"]["moves"] = listed
+        if heat := (out.get("parts") or {}).get("heat"):
+            # The server hears no footstep sounds. Give its burning prints the very same times and places, in the game's axes.
+            plants = heat["plants"]
+            clips = {g: q["clip"] for g, q in self.gaits.items()}
+            clips.update({g + "_off": q["other_lead"] for g, q in self.gaits.items() if q.get("other_lead")})
+            for name in ("walk_back", "wade", "climb"):
+                clips[name] = name
+            for name, clip in clips.items():
+                if not (step := self.foot.get(clip)):
+                    continue
+                feet = sorted([s["at"] % step["seconds"], s["pos"][0], s["pos"][2]] for leg in self.legs for s in step.get(leg, []))
+                if feet:
+                    plants[name] = {"seconds": step["seconds"], "feet": feet}
         return {"format": 1, "key": self.key, "like": "horse", "comment": f"Made by art/kit/game.py from mounts/drafts/{self.key}.json and {self.key}.code.json: change those and run it again.", **out}
 
     def mounting(self, m):
@@ -619,19 +722,55 @@ def written(value, indent=0, width=190):
     return a + "\n" + ",\n".join(pad + r for r in rows) + "\n" + " " * indent + z
 
 
+# Kiln resolves unqualified custom states and floats against the block owner. Riders
+# drives them from the main mod. Leave engine inputs and animation clip names alone.
+ENGINE_FLOATS = {"moveDirection", "hitDirection", "leanYaw", "leanPitch", "lookYaw", "lookPitch",
+                 "targetLookYaw", "targetLookPitch", "headYaw", "headPitch", "groundSpeed"}
+
+
+def pack_graph(graph):
+    custom = set(graph["states"])
+
+    def shared(value):
+        return f"{MOD}:{value}" if isinstance(value, str) and value in custom and ":" not in value else value
+
+    def visit(item, field=""):
+        if isinstance(item, list):
+            return [visit(value, field) for value in item]
+        if isinstance(item, dict):
+            return {(shared(key) if field in ("states", "transitions") else key): visit(value, key) for key, value in item.items()}
+        if field in ("then", "state", "from", "to", "entry", "grounded", "off"):
+            return shared(item)
+        if field == "input" and isinstance(item, str) and item not in ENGINE_FLOATS and ":" not in item and not item.startswith("0x"):
+            return f"{MOD}:{item}"
+        return item
+
+    return visit(graph)
+
+
+def pack_words(text, coats, gone, language):
+    rows = json.loads(text)
+    for table in ("livery", "coat"):
+        for key in gone:
+            rows.pop(f"{table}/{key}", None)
+        for key, names in coats.items():
+            rows[f"{table}/{key}"] = names["en"] if language == "en" else {"en": names["en"], "text": names[language]}
+    return json.dumps(rows, ensure_ascii=False, indent=2) + "\n"
+
+
 def recipe(doc, made, gone=()):
     """The steps of these animals in the place of their old ones, behind those of the horse and the pegasus; everybody else's stay as they are. The horses in armour come after all of them, where
     art/tools/join_armours.py puts them."""
     mine = re.compile(r"Written by art/kit/game\.py for (\S+);")
     steps = [s for s in doc["steps"] if not ((m := mine.match(s.get("comment", ""))) and (m[1] in made or m[1] in gone))]
-    at = 1 + max(i for i, s in enumerate(steps) if s.get("tool", doc["tool"]) == "animcook" and s.get("op") == "clips")
+    at = 1 + max((i for i, s in enumerate(steps) if s.get("tool", doc["tool"]) == "animcook" and s.get("op") == "clips"), default=-1)
     anims = [s for all_ in made.values() for s in all_ if s["tool"] == "animcook"]
     models = [s for all_ in made.values() for s in all_ if s["tool"] != "animcook"]
     def is_model(step):
         return step.get("tool", doc["tool"]) == "modelcook" and step.get("op") == "model" and step.get("skeleton")
     looks = [s for s in steps if is_model(s) and s["name"].startswith("models/looks/")]
     steps = [s for s in steps if not (is_model(s) and s["name"].startswith("models/looks/"))]
-    last = 1 + max(i for i, s in enumerate(steps) if is_model(s))
+    last = 1 + max((i for i, s in enumerate(steps) if is_model(s)), default=at - 1)
     return {**doc, "steps": steps[:at] + anims + steps[at:last] + models + looks + steps[last:]}
 
 
@@ -654,21 +793,27 @@ def main(argv=None):
     ask.add_argument("--check", action="store_true", help="write nothing, say what would change")
     ask.add_argument("--unpainted", action="store_true", help="without its model and materials")
     ask.add_argument("--remove", action="store_true", help="take these animals out of the mod")
+    ask.add_argument("--pack", type=Path)
     given = ask.parse_args(argv)
+    root = given.pack.resolve() if given.pack else ROOT
+    if given.pack:
+        index = json.loads((root / "riders.json").read_text(encoding="utf-8"))
+        if not set(given.animals) <= set(index["mounts"]):
+            ask.error("Every requested key must be in the pack's riders.json")
     texts, made, notes, faults, coats, gone = {}, {}, [], [], {}, set()
-    empty = (ROOT / "art/pack/light/models/pegasus.glb").read_bytes()
-    stands = lambda key: [ROOT / f"art/pack/light/models/mounts/{key}/{key}{end}.glb" for end in ("", "-clips")]  # noqa: E731
+    empty = b"" if given.pack else (root / "art/pack/light/models/pegasus.glb").read_bytes()
+    stands = lambda key: [] if given.pack else [root / f"art/pack/light/models/mounts/{key}/{key}{end}.glb" for end in ("", "-clips")]  # noqa: E731
     if given.remove:
-        files = [f for key in given.animals for f in (ROOT / f"mounts/{key}.json", *(ROOT / "blocks").glob(f"{key}.*.json"), *stands(key)) if f.exists() and not f.name.endswith((".materials.json", ".vfx.json"))]
-        gone = {c["key"] for key in given.animals if (f := ROOT / f"mounts/drafts/{key}.code.json").exists() for c in json.loads(f.read_text(encoding="utf-8"))["coats"]}
+        files = [f for key in given.animals for f in (root / f"mounts/{key}.json", *(root / "blocks").glob(f"{key}.*.json"), *stands(key)) if f.exists() and not f.name.endswith((".materials.json", ".vfx.json"))]
+        gone = {c["key"] for key in given.animals if (f := root / f"mounts/drafts/{key}.code.json").exists() for c in json.loads(f.read_text(encoding="utf-8"))["coats"]}
     for key in [] if given.remove else given.animals:
         try:
-            a = Animal(key, painted=not given.unpainted)
+            a = Animal(key, root=root, painted=not given.unpainted)
             graph = a.graph()
             steps, rider = a.steps(graph)
             texts[f"mounts/{key}.json"] = written(a.description(rider)) + "\n"
             texts[f"blocks/{key}.animations.json"] = written({"format": 1, "comment": f"Made by art/kit/game.py from mounts/drafts/{key}.json: change it there and run it again.",
-                                                              "animations": {f"{key}-moves": graph}}) + "\n"
+                                                              "animations": {f"{key}-moves": pack_graph(graph) if given.pack else graph}}) + "\n"
             made[key] = steps
             coats |= {c["key"]: c["names"] for c in a.code["coats"]}
             notes += a.notes + [f"{key}: {len(set(n for f in FIELDS for n in names(graph[f])) | set(n for s in graph['states'].values() for n in names(s)))} clips in {len(graph['states'])} states"]
@@ -677,25 +822,27 @@ def main(argv=None):
     if faults:
         print("\n".join(faults), file=sys.stderr)
         return 2
-    doc = json.loads((ROOT / "assets" / "cook.json").read_text(encoding="utf-8"))
+    doc = json.loads((root / "assets" / "cook.json").read_text(encoding="utf-8"))
+    if given.pack:
+        doc = pack.with_audio(root, doc, index)
     texts["assets/cook.json"] = json.dumps(recipe(doc, made, given.animals if given.remove else ()), indent=2, ensure_ascii=False) + "\n"
     for language in ("en", "de", "fr"):
-        texts[f"i18n/{language}.json"] = words((ROOT / f"i18n/{language}.json").read_text(encoding="utf-8"), coats, gone, language)
-    changed = [n for n, text in texts.items() if not (ROOT / n).exists() or (ROOT / n).read_text(encoding="utf-8") != text]
+        texts[f"i18n/{language}.json"] = (pack_words if given.pack else words)((root / f"i18n/{language}.json").read_text(encoding="utf-8"), coats, gone, language)
+    changed = [n for n, text in texts.items() if not (root / n).exists() or (root / n).read_text(encoding="utf-8") != text]
     for f in [f for key in made for f in stands(key) if not f.exists()]:
-        changed.append(str(f.relative_to(ROOT)))
+        changed.append(str(f.relative_to(root)))
     if notes:
         print("\n".join(notes))
     if given.check:
         print(f"differs: {', '.join(changed)}" if changed else "nothing differs")
         return 1 if changed else 0
     for n in changed:
-        (ROOT / n).parent.mkdir(parents=True, exist_ok=True)
-        (ROOT / n).write_bytes(texts[n].encode() if n in texts else empty)
+        (root / n).parent.mkdir(parents=True, exist_ok=True)
+        (root / n).write_bytes(texts[n].encode() if n in texts else empty)
     if given.remove:
         for f in files:
             f.unlink()
-        print(f"took out {', '.join(str(f.relative_to(ROOT)) for f in files) or 'nothing'}")
+        print(f"took out {', '.join(str(f.relative_to(root)) for f in files) or 'nothing'}")
     print(f"wrote {', '.join(changed) or 'nothing'}")
     return 0
 

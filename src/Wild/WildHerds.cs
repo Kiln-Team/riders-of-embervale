@@ -36,6 +36,8 @@ internal sealed class HerdHorse(WildHorseDeal deal, WildMind mind)
     internal bool Taken;
     /// <summary>Its day in the air (<see cref="SkyLife"/>), as long as nobody sits on it; and seconds until it calls from up there.</summary>
     internal SkyDay? Sky;
+    internal DenSurvey? Survey;
+    internal Den? Den;
     internal double CallsIn;
     /// <summary>It flies, with nobody on it.</summary>
     internal bool Aloft => Sky is { Aloft: true };
@@ -128,6 +130,8 @@ internal sealed class LiveHerd(HerdPlan plan, WorldPosition home, bool freed = f
     /// <summary>Of a herd of one that hunts: its tracks.</summary>
     /// <summary>What is around the place of one that lives at the water, from when its body came (<see cref="WildWaters"/>).</summary>
     internal Shore? Shore;
+    internal NestSearch? Nest;
+    internal DenSite? VisitSite;
     /// <summary>When it was last its turn to get a body into the world.</summary>
     internal long Turn;
     internal Prowler? Hunt { get; } = (!freed || visits) && plan.Life.Hunts is not null ? new() : null;
@@ -147,7 +151,9 @@ internal sealed class LiveHerd(HerdPlan plan, WorldPosition home, bool freed = f
 /// <param name="Number">Their game says it back once this is on their screen (<see cref="WildRide.Number"/>).</param>
 /// <param name="Decided">So many throws are decided, counted round and round (<see cref="Bucking.Decided"/>), and <paramref name="Well"/>: they stood the last of them.</param>
 internal readonly record struct WildSight(EntityId Body, string Coat, HorseGifts Gifts, double Trust, bool Theirs, bool Rides, Vector2? Sign, double Grip, double Done, byte Number = 0,
-    byte Decided = 0, bool Well = false);
+    byte Decided = 0, bool Well = false, WildGuide? Guide = null);
+
+internal readonly record struct WildGuide(string Line, WorldPosition? First = null, WorldPosition? Second = null);
 
 /// <summary>
 /// Every herd that is near somebody: where the world has them, their bodies, what they do, and what happens between a horse and the player who
@@ -229,6 +235,9 @@ internal sealed partial class WildHerds(IWildHost host, ISaddleHost saddle, Logg
     }
 
     // --------------------------------------------------------------------------------------------------------- each step
+
+    partial void NestGuide(HerdHorse seen, uint who, ref WildGuide? guide);
+    partial void CoolGuide(HerdHorse seen, uint who, ref WildGuide? guide);
 
     internal void Tick(SaddleTick tick)
     {
@@ -363,6 +372,7 @@ internal sealed partial class WildHerds(IWildHost host, ISaddleHost saddle, Logg
             if (_herds.ContainsKey(square)) continue;
             var plan = HerdPlan.Of(book.World, square);
             var chance = ChanceOf(plan.Life);
+            if (plan.Life.Cools is { } cool && (!host.Rules.WildDens || !cool.In(square).Any())) continue;
             if (book.LooksFrom(plan, chance) is { } from) _searches.TryAdd(square, new(new SpotSearch(plan, chance, from)));
             else if (book.Home(plan, chance) is { } home && Nearest(Flat.Of(home)) is <= WildNumbers.ComeWithin and var far) come.Add((null, plan, home, far));
         }
@@ -375,7 +385,7 @@ internal sealed partial class WildHerds(IWildHost host, ISaddleHost saddle, Logg
     }
 
     /// <summary>The share of squares with a herd of these, where they like it best. An animal with few places may say more than 1: then it has nearly all of them at the default setting already.</summary>
-    private double ChanceOf(WildLife life) => Math.Min(1, host.Rules.WildHerds * life.Chance);
+    private double ChanceOf(WildLife life) => life.Nests is not null && !host.Rules.WildNests ? 0 : Math.Min(1, host.Rules.WildHerds * life.Chance);
 
     private void Guard(EntityId arrived = default) =>
         host.Guard([.. _all.SelectMany(h => h.Horses).Where(h => !h.Body.IsNone).Select(h => h.Body)],
@@ -384,6 +394,7 @@ internal sealed partial class WildHerds(IWildHost host, ISaddleHost saddle, Logg
     private void Come(HerdBook book, HerdPlan plan, WorldPosition home)
     {
         var at = Flat.Of(home);
+        if (plan.Life.Cools is { } cool && _all.Any(h => h.Visits && h.Life == plan.Life && Flat.Of(h.Home).To(at) < cool.Back)) return;
         var shroud = host.Shroud(home);
         // A base was built here, or the shroud came: they go and look for another meadow.
         if (host.Taken(at, plan.Life) || _visitors.Any(v => v.InShroud && Flat.Of(v.At).To(at) <= WildNumbers.ShroudWithin) || shroud == Probe.Yes)
@@ -454,7 +465,7 @@ internal sealed partial class WildHerds(IWildHost host, ISaddleHost saddle, Logg
             if (i != 4 && book.Find(square with { X = square.X + i % 3 - 1, Z = square.Z + i / 3 - 1 }) is { } next && HerdBook.Stands(next)
                 && at.To(new(next.X, next.Z)) < WildNumbers.ShoreApart && Mounts.All.Any(m => m.Wild is { Waters: not null } life && life.Map == square.Map)) return true;
         foreach (var mount in Mounts.All)
-            if (mount.Wild is { } life && life.Map != square.Map && book.Find(square with { Map = life.Map }) is { } other && HerdBook.Stands(other)
+            if (mount.Wild is { } life && life.Cools is null && life.Map != square.Map && book.Find(square with { Map = life.Map }) is { } other && HerdBook.Stands(other)
                 && at.To(new(other.X, other.Z)) < 2 * (WildNumbers.HerdRoams + WildNumbers.HerdWide)) return true;
         return false;
     }
@@ -526,6 +537,12 @@ internal sealed partial class WildHerds(IWildHost host, ISaddleHost saddle, Logg
             herd.WaitsFor = WildNumbers.LooksOutEvery;
             return;
         }
+        if (herd.Life.Nests is not null)
+        {
+            OnLedge(herd, horse);
+            return;
+        }
+        if (herd.Life.Cools is { } cool) { AtDen(herd, horse, cool); return; }
         if (herd.Life.Waters is not null)
         {
             Surfaces(herd, horse);
@@ -1042,6 +1059,12 @@ internal sealed partial class WildHerds(IWildHost host, ISaddleHost saddle, Logg
                 ride.TakesBackSaid = true;
                 host.Tell(ride.Player, StableReply.No(horse.Life.Soars is null ? "wild/to-bank" : "wild/carries-down").On(horse.Mount));
             }
+            // One of these sets them down where it is, and that can take a while.
+            if (ride is { End: WildRideEnd.Stopped, StoppedSaid: false, Run.LetGo: true } && saddle.PlayerCharacterOf(ride.Player) == ride.Character)
+            {
+                ride.StoppedSaid = true;
+                host.Tell(ride.Player, StableReply.No("wild/no-way").On(horse.Mount));
+            }
             if (ride.Over) After(herd, horse, ride);
             // It may be in a stable by now.
             if (!herd.Horses.Contains(horse)) return;
@@ -1240,7 +1263,7 @@ internal sealed partial class WildHerds(IWildHost host, ISaddleHost saddle, Logg
             host.Tell(player, missing.On(horse.Mount));
             return false;
         }
-        if (!saddle.RidingAvailable(out _))
+        if (horse.Play is NestMind && saddle.Air is null || !saddle.RidingAvailable(out _))
         {
             host.Tell(player, StableReply.No("ride/off").On(horse.Mount));
             return false;
@@ -1267,7 +1290,11 @@ internal sealed partial class WildHerds(IWildHost host, ISaddleHost saddle, Logg
             : horse.Life.Soars is not null && saddle.Air is null ? new Bucking(seed, horse.Life.Of(horse.Deal.Rarity), host.Rules.WildHard, null)
             : new Bucking(seed, horse.Deal.Rarity, host.Rules.WildHard, horse.Life);
         horse.Ride = new WildRide(saddle, BodyOf(horse), player, character, parent, bucking, IsCurrent, log);
-        if (horse.Ride.Run is SkyRide up) (up.May, up.Deadly) = (at => MayStand(horse.Life, at), host.Deadly);
+        if (horse.Ride.Run is SkyRide up)
+        {
+            (up.May, up.Deadly) = (at => MayStand(horse.Life, at), host.Deadly);
+            if (horse.Play is NestMind nest) up.Nest = new(horse.Life.Nests!, nest.Ledge, saddle, host.Deadly);
+        }
         // In this very step: what it showed in its game went with the reins.
         horse.Ride.Run?.Climbs();
         RunsOverCliffs(horse);
@@ -1310,7 +1337,7 @@ internal sealed partial class WildHerds(IWildHost host, ISaddleHost saddle, Logg
             if (same) host.Tell(ride.Player, why.On(horse.Mount));
         }
         // It found no way to run with them. That is nobody's fault: they can try again at once.
-        else if (ride.End == WildRideEnd.Stopped && same) host.Tell(ride.Player, StableReply.No("ride/not-now").On(horse.Mount));
+        else if (ride is { End: WildRideEnd.Stopped, StoppedSaid: false } && same) host.Tell(ride.Player, StableReply.No("ride/not-now").On(horse.Mount));
     }
 
     /// <summary>It comes to whoever has won it, and shows them that it likes them, before it goes with them. One that has nothing of the kind goes at once.</summary>
@@ -1429,8 +1456,10 @@ internal sealed partial class WildHerds(IWildHost host, ISaddleHost saddle, Logg
             foreach (var herd in _all)
                 foreach (var horse in herd.Horses)
                 {
-                    if (horse.Body.IsNone || horse.Taken || horse.Kept is not null || horse.Aloft || horse.Plays && horse.Play!.Trust(there.Id) is null) continue;
-                    var far = Flat.Of(there.At).To(Flat.Of(horse.At));
+                    if (horse.Body.IsNone || horse.Taken || horse.Kept is not null || horse.Plays && horse.Play!.Trust(there.Id) is null) continue;
+                    if (horse.Aloft && horse.Play is not NestMind) continue;
+                    var at = horse.Aloft && horse.Play is NestMind nest ? nest.Ledge.Home : horse.At;
+                    var far = Flat.Of(there.At).To(Flat.Of(at));
                     if (far > (horse.Body == shown ? WildNumbers.BarsWithin + WildNumbers.BarsStay : WildNumbers.BarsWithin)) continue;
                     // The one they tame comes before all others.
                     if (horse.Bond.Friend == there.Id) far -= WildNumbers.BarsWithin;
@@ -1440,10 +1469,13 @@ internal sealed partial class WildHerds(IWildHost host, ISaddleHost saddle, Logg
         if (seen is null) return null;
         var id = who?.Id ?? 0;
         // On one with nothing to stay on, the bars of a ride have nothing to say.
-        var rides = seen.Ride is { Bucking.Row.Count: > 0 } ride && (ride.Bucks || ride.TakesBack) && ride.Player == player ? ride.Bucking : null;
+        var rides = seen.Ride is { } ride && (ride.Bucking.Row.Count > 0 || ride.Run?.Arrived is not null || ride.Run is SkyRide { Nest: not null }) && (ride.Bucks || ride.TakesBack) && ride.Player == player ? ride.Bucking : null;
+        var guide = seen.Play?.Guide(id);
+        if (seen.Life.Nests is not null) NestGuide(seen, id, ref guide);
+        if (seen.Life.Cools is not null) CoolGuide(seen, id, ref guide);
         return new(seen.Body, seen.Deal.Coat, seen.Deal.Gifts, seen.Plays ? seen.Play!.Trust(id) ?? 0 : id != 0 && seen.Bond.Friend == id ? seen.Bond.Trust : 0, id == 0 || !seen.Bond.MayTame(id),
             rides is not null, rides?.Sign, rides?.Grip ?? 1, rides is null ? 0 : seen.Ride!.Run?.Done ?? rides.Done, rides is null ? (byte)0 : seen.Ride!.Number,
-            unchecked((byte)(rides?.Decided ?? 0)), rides?.Well ?? false);
+            unchecked((byte)(rides?.Decided ?? 0)), rides?.Well ?? false, guide);
     }
 
     /// <summary>What had this number is on the screen of whoever sits on one of them.</summary>

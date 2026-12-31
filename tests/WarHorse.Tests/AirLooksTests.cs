@@ -412,7 +412,9 @@ public sealed class AirLooksTests
     [Fact]
     public void AFlyerWithOnlyWhatItMustHaveShowsNothingElse()
     {
-        Assert.All(Enum.GetValues<AirLook>(), look => Assert.Equal(look, Pegasus.Shows(look)));
+        // Only an animal that soars has a look of its own for that.
+        Assert.All(Enum.GetValues<AirLook>().Except([AirLook.Soar]), look => Assert.Equal(look, Pegasus.Shows(look)));
+        Assert.Equal(AirLook.Glide, Pegasus.Shows(AirLook.Soar));
         var mule = Rewritten(file =>
         {
             foreach (var name in OfTheOtherLooks) Assert.True(file.Remove(name), name);

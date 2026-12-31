@@ -477,8 +477,18 @@ def later(c, start):
     return {k: rows(v) if isinstance(v, list) else v for k, v in c.items()} | {"seconds": round(c["seconds"] - start, 4)}
 
 
+PACKED = ("salamander", "gryphon")                 # animals of a content pack: their sounds are in tables of their own (heights.py)
+
+
+def heard(key):
+    return key in HEARD or key in PACKED
+
+
 def events(key, clip, c):
     """The sounds of one clip of an animal; `c` is what its footfalls' file says of it."""
+    if key in PACKED:
+        import heights
+        return heights.events(key, clip, c)
     name = kin(clip)
     heard = HEARD[key].get(name) or HEARD[key].get(SAME.get(name))
     if heard is None:

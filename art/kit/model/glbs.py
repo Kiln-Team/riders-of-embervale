@@ -16,15 +16,17 @@ import numpy as np
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 from kit import animal, glb  # noqa: E402
 
-ROOT = Path(__file__).resolve().parents[3]
 MOST = 90000, 40000, 16000, 6000
 ap = argparse.ArgumentParser()
 ap.add_argument("key")
 ap.add_argument("work")
 ap.add_argument("--out")
+ap.add_argument("--pack", type=Path)
 o = ap.parse_args()
+animal.use(o.pack)
+root = animal.root(o.key)
 a = animal.load(o.key)
-work, out = Path(o.work), Path(o.out or ROOT / "models/mounts" / o.key)
+work, out = Path(o.work), Path(o.out or root / "models/mounts" / o.key)
 out.mkdir(parents=True, exist_ok=True)
 bad = []
 
@@ -38,7 +40,7 @@ def shares(w):
 
 
 for i, most in enumerate(MOST):
-    doc, blob = glb.armature_doc(ROOT / a["model"]["file"])
+    doc, blob = glb.armature_doc(root / a["model"]["file"])
     joints = {doc["nodes"][j]["name"]: n for n, j in enumerate(doc["skins"][0]["joints"])}
     blob = bytearray(blob)
 

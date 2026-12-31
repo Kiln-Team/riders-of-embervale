@@ -1,0 +1,51 @@
+{
+  "format": 1,
+  "armour": "t1",
+  "mount": "salamander",
+  "about": "Patched Hide Barding for the fire salamander: the beast swallowed it whole, all but the tail. It didn't stop walking, burnt itself a door at the other end, and now wears the beast back to front.",
+  "model": {
+    "gltf": "models/mounts/salamander/armour/t1.glb",
+    "lods": [
+      "models/mounts/salamander/armour/t1_lod1.glb",
+      "models/mounts/salamander/armour/t1_lod2.glb",
+      "models/mounts/salamander/armour/t1_lod3.glb"
+    ],
+    "pixelSizes": [
+      0,
+      0.012,
+      0.028,
+      0.065
+    ]
+  },
+  "materials": {
+    "salamander.armour.t1": {
+      "kind": "opaque",
+      "albedo": "models/textures/salamander/armour_t1_albedo.png",
+      "normal": "models/textures/salamander/armour_t1_normal.png",
+      "metallicRoughness": "models/textures/salamander/armour_t1_orm.png",
+      "occlusion": "models/textures/salamander/armour_t1_orm.png",
+      "emissive": {
+        "map": "models/textures/salamander/armour_t1_glow.png",
+        "color": "#ffffff",
+        "strength": 4
+      },
+      "doubleSided": true
+    },
+    "salamander.armour.t1.soft": {
+      "kind": "dithered",
+      "albedo": "models/textures/salamander/t1_soft.png",
+      "normal": "models/textures/salamander/t1_soft_n.png",
+      "metallicRoughness": "models/textures/salamander/t1_soft_orm.png",
+      "occlusion": "models/textures/salamander/t1_soft_orm.png",
+      "doubleSided": true
+    }
+  },
+  "wears": {
+    "armour": "salamander.armour.t1",
+    "armour_soft": "salamander.armour.t1.soft"
+  },
+  "coats": [
+    "salamander-ember",
+    "salamander-ash"
+  ]
+}

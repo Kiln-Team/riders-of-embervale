@@ -46,15 +46,16 @@ internal sealed partial class HorseKeeper
         foreach (var horse in stable.Horses)
             if (horse is { IsUnread: true, Saved: not null })
                 host.Warn($"{horse.Name ?? "An animal"} in the stable of {owner} can't be read. The save keeps it as it is, and nothing is written over it: {horse.Fault}");
-            else if (horse is { IsAway: true, IsUnread: false })
+            else if (horse is { IsAway: true, IsUnread: false, NeedsPack: null })
                 host.Warn($"{horse.Name ?? "An animal"} of {owner} (kind {horse.Animal ?? "not said"}, coat {horse.Coat}) isn't known here: a later version of the mod has it, or mounts/{horse.Animal ?? horse.Coat}.json is missing or has a fault. It stays in the save as it is and is back as soon as the mod knows it.");
     }
 
     /// <summary>What its owner reads of an animal that this version doesn't know, or that can't be read; null for any other.</summary>
-    private static StableReply? Away(TamedHorse? horse) => horse switch
+    internal static StableReply? Away(TamedHorse? horse) => horse switch
     {
         { Coat: Unread.One } => StableReply.No("stable/unread"),
         { Coat: Unread.All } => StableReply.No("stable/unread-all"),
+        { NeedsPack: { } pack } => StableReply.No("stable/pack", pack),
         { IsAway: true } => StableReply.No("stable/away", NameOf(horse.Name)),
         _ => null,
     };
@@ -120,6 +121,13 @@ internal sealed partial class HorseKeeper
 
     private HorseState InItsStall(TamedHorse horse)
     {
+        if (horse.NeedsPack is { } pack)
+            return new HorseState
+            {
+                Id = horse.Id, Name = horse.Name, NeedsPack = pack, Where = HorseWhereabouts.Home,
+                Livery = horse.ShownCoat, Armor = horse.Armor, Gifts = horse.Gifts,
+                Care = CareRecord.SnapshotOf(horse.Care), HomePlace = horse.HomePlace,
+            };
         var rests = horse.FellAt is not null;
         var (most, coat) = (horse.HealthMax ?? 0, horse.ShownCoat);
         var careHealth = CareFactorsOf(horse).Health;
@@ -220,6 +228,13 @@ internal sealed partial class HorseKeeper
         }
         record.Pet = Guid.Empty;
         var chosen = host.StableOf(pet.Owner).TheChosen;
+        // On a restart without the pack, the orphaned pet has no definition. Releasing
+        // its handle is safe, but its health and recovery state cannot update the stall.
+        if (chosen?.NeedsPack is not null)
+        {
+            chosen.Pet = Guid.Empty;
+            return null;
+        }
         chosen?.Read(record);
         ApplyHomeNoPlace(chosen);
         return null;
@@ -235,7 +250,7 @@ internal sealed partial class HorseKeeper
         var stable = host.StableOf(key);
         if (stable.Horses.Count == 0) return NoHorse;
         if (stable.Find(horse ?? stable.Chosen) is not { } mine) return StableReply.No("stable/not-here").On(Mounts.Of(record.Livery));
-        if (mine.IsUnread) return Away(mine)!.Value;
+        if (mine.IsUnread || mine.NeedsPack is not null) return Away(mine)!.Value;
         mine.Name = CleanName(name);
         if (mine.Id == stable.Chosen) record.Name = mine.Name;
         Places?.SyncMount(key, mine.Id, isDragon: false, mine.Name, mine.Coat, mine.Armor);

@@ -134,6 +134,9 @@ internal sealed class Handling(Reins reins, HorseNumbers? own = null, Hills? hil
         _lastJump = lastSample;
     }
 
+    /// <summary>It looks this way now, and goes on as it was: over rock its reins turned it about something else than the sky.</summary>
+    internal void Faces(double yaw) => (_heading, _knowsHeading) = (Off(yaw, 0), true);
+
     internal HandlingOrder Step(in HandlingStep step)
     {
         var dt = double.IsFinite(step.Seconds) ? Math.Clamp(step.Seconds, 0, 0.25) : 0;

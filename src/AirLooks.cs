@@ -30,6 +30,8 @@ internal enum AirLook
     Crash, CrashDown,
     /// <summary>Played once: out of deep water with the first strong beat, and into it with the feet first, as they touch it. After that one the animal swims.</summary>
     WaterOff, WaterIn,
+    /// <summary>Round and round in rising air, the wings as wide as they go: a glide of its own.</summary>
+    Soar,
 }
 
 /// <summary>One look: what is in its clips, in seconds and degrees.</summary>
@@ -114,6 +116,7 @@ internal sealed class AirLooks
         ("crash", null), ("crash_down", null),
         ("water_off", AirLook.LeapFly),     // it can't start from deep water
         ("water_in", AirLook.Brake),        // into the water as into the swim
+        ("soar", AirLook.Glide),
     ];
 
     /// <summary>Two names for one movement: where one is missing, the other one does.</summary>
@@ -273,7 +276,7 @@ internal sealed class AirLooks
         (StoopsAt, StoopsStill, StoopsDown, StoopsDownStill) = (When(stoops, "stoops_at"), When(stoops, "stoops_still"), When(stoops, "stoops_down"), When(stoops, "stoops_down_still"));
         var lead = looks["lead"];
         LeadLimits = new(lead.Number("bank"), lead.Number("nose"), lead.Number("view_for_all"), lead.Number("answers"), NoseUp + Beyond * SteepestUp, NoseDown + Beyond * SteepestDown, Pivot);
-        Hind = looks.Find("hind_legs") is { } hind ? HindHang.Read(hind) : null;
+        Hind = looks.Find("hind_legs") is { } hind ? HindHang.Read(hind) with { Lent = hind.Flag("lent", false) ? All.Where(Hanging).Select(look => Of(look).Id).ToHashSet() : null } : null;
     }
 
     /// <summary>The roles: each look it has, by its name. One that isn't there, or says <c>false</c>, it hasn't got.</summary>
@@ -313,6 +316,11 @@ internal sealed class AirLooks
         if (missing.Length > 0) throw roles.Wrong(missing[0], $"is missing, and nothing can stand in for it (without one of these it is no flyer: {string.Join(", ", missing)})");
         foreach (var look in All) Check(roles, look, Of(look));
     }
+
+    /// <summary>Whether its feet have nothing to do in it but hang: not as it leaves the ground, comes down or is in the water.</summary>
+    internal static bool Hanging(AirLook look) => look is AirLook.Glide or AirLook.Soar or AirLook.Flap or AirLook.FlapHard or AirLook.Hover or AirLook.Brake or AirLook.Stoop
+        or AirLook.HoverOff or AirLook.Harder or AirLook.Easier or AirLook.ReinIn or AirLook.Tuck or AirLook.Unfurl or AirLook.SurgeUp or AirLook.SurgeAgain
+        or AirLook.RollLeft or AirLook.RollRight or AirLook.HitAir or AirLook.HitAirAgain;
 
     /// <summary>What one of them needs of the others.</summary>
     private void Check(MountPart roles, AirLook look, AirState state)
@@ -388,7 +396,7 @@ internal sealed class AirLooks
     /// <summary>The next blow that shows, whatever is shown now. Not sooner than <see cref="HitAgainAfter"/> after the last one.</summary>
     internal static AirLook Hit(AirLook now) => now == AirLook.HitAir ? AirLook.HitAirAgain : AirLook.HitAir;
     /// <summary>Whether a blow may show now. With closed wings, in a roll, in a strong beat and near the ground something else matters more than it.</summary>
-    internal static bool ShowsHit(AirLook now) => now is AirLook.Glide or AirLook.Flap or AirLook.FlapHard or AirLook.Hover or AirLook.Brake or AirLook.HoverOff or AirLook.Harder or AirLook.Easier or AirLook.ReinIn or AirLook.HitAir or AirLook.HitAirAgain;
+    internal static bool ShowsHit(AirLook now) => now is AirLook.Glide or AirLook.Soar or AirLook.Flap or AirLook.FlapHard or AirLook.Hover or AirLook.Brake or AirLook.HoverOff or AirLook.Harder or AirLook.Easier or AirLook.ReinIn or AirLook.HitAir or AirLook.HitAirAgain;
 
     /// <summary>The crash for a body that comes down with these metres per second, over the ground and downward.</summary>
     internal AirLook CrashOf(double along, double down) => along >= CrashAlong && along >= 0.5 * down ? AirLook.Crash : AirLook.CrashDown;
@@ -423,11 +431,12 @@ internal sealed class AirLooks
     /// <summary>The rider's poses in the air begin with this.</summary>
     internal const string Seats = "saddle_air_";
     /// <summary>From which turn, climb and dive on they sit in the pose for it, and below which they leave it again.</summary>
-    private const double Turns = .4, TurnsStill = .25, Climbs = .5, ClimbsStill = .35, Dives = .35, DivesStill = .2;
+    internal const double Turns = .4, TurnsStill = .25;
+    private const double Climbs = .5, ClimbsStill = .35, Dives = .35, DivesStill = .2;
     /// <summary>Seconds after the beginning of a flapping loop in which the rider may go into another pose of it: both begin with the same beat.</summary>
     private const double InStep = .067;
 
-    /// <summary>The pose of each look that has one of its own, without <see cref="Seats"/> and in the order they are made in; a link has that of where it leads.</summary>
+    /// <summary>The pose of each look that has one of its own, without <see cref="Seats"/> and in the order they are made in; a link has that of where it leads, and all others that of the glide.</summary>
     private static readonly (AirLook Look, string Pose)[] Sits =
     [
         (AirLook.Glide, "glide"), (AirLook.Flap, "flap"), (AirLook.FlapHard, "hard"), (AirLook.Hover, "hover"), (AirLook.Brake, "brake"), (AirLook.Stoop, "stoop"),

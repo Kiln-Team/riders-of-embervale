@@ -146,6 +146,7 @@ internal sealed partial class HorseKeeper
         if (mine is not null) VacateHomeBody?.Invoke(pet.Owner, mine.Id, null);
         var body = new HorseBody(pet.Body.Id, pet.Owner, pet.Id, livery, mine?.Gifts, mine?.Id ?? Guid.Empty, mine is null ? null : new Worn(mine.Armor), _wild.Contains(pet.Body.Id),
             mine is null ? null : () => CareFactorsOf(mine));
+        if (mine is not null) body.Heat?.Keep(mine);
         _bodies[pet.Id] = body;
         var (coat, armor) = ShownAs(livery, mine);
         DressBody(body.Horse, LookFor(body, coat, armor));
@@ -275,6 +276,7 @@ internal sealed partial class HorseKeeper
         if (key.IsNone || key.IsAccountOnly) return HorseState.None;
         var record = RecordOf(key);
         var mine = host.StableOf(key).TheChosen;
+        if (mine?.NeedsPack is not null) return InItsStall(mine) with { Chosen = true };
         if (Current(key, record) is not { } pet)
         {
             if (mine is null) return HorseState.None with { Name = record.Name, Livery = record.Livery, CallReadyIn = CallReadyIn(key) };

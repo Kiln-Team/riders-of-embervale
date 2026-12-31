@@ -52,7 +52,7 @@ def description(a):
     """What is wrong with it, line by line."""
     out = [f'no "{k}"' for k in SECTIONS if k not in a]
     out += [f"null: {p[1:]}" for p in nulls(a)]
-    model = ROOT / a["model"]["file"]
+    model = animal.root(a["key"]) / a["model"]["file"]
     there = {n.get("name") for n in glb.read(model)[0]["nodes"]}
     out += [f"no joint {j} in {a['model']['file']}" for j in dict.fromkeys(joints(a["skeleton"])) if j not in there]
     out += [f"leg {leg['key']} has no sole" for leg in a["skeleton"]["legs"] if not leg.get("sole")]
@@ -124,7 +124,9 @@ def main():
     ap.add_argument("animals", nargs="+")
     ap.add_argument("--out", type=Path)
     ap.add_argument("--feet", action="store_true")
+    ap.add_argument("--pack", type=Path)
     o = ap.parse_args()
+    animal.use(o.pack)
     good = True
     for k in o.animals:
         rig = make.rig_of(k)

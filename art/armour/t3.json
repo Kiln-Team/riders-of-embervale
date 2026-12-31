@@ -60,9 +60,9 @@
       },
       "name": { "en": "Bronze Barding", "de": "Bronzener Rossharnisch", "fr": "Barde de bronze" },
       "description": {
-        "en": "A giant of bronze stood over the arena until they pulled him down. Your horse wears what was left: his face, his helmet and his hand. Rub the nose for luck.",
-        "de": "Ein Riese aus Bronze stand über der Arena, bis man ihn stürzte. Dein Pferd trägt, was übrig blieb: sein Gesicht, seinen Helm und seine Hand. Reib ihm die Nase, das bringt Glück.",
-        "fr": "Un géant de bronze dominait l'arène, jusqu'au jour où on l'abattit. Votre cheval porte ce qu'il en reste : son visage, son casque et sa main. Frottez-lui le nez, ça porte bonheur."
+        "en": "A giant of bronze stood over the arena until they pulled him down. Your horse wears what was left: his face, his helmet and his hand. Rub the nose for luck. To put it on, get off, open your stable with the War Horn or F10 and click the picture beside your mount's name.",
+        "de": "Ein Riese aus Bronze stand über der Arena, bis man ihn stürzte. Dein Pferd trägt, was übrig blieb: sein Gesicht, seinen Helm und seine Hand. Reib ihm die Nase, das bringt Glück. Zum Anlegen steig ab, öffne deinen Stall mit dem Kriegshorn oder F10 und klick auf das Bild neben dem Namen deines Reittiers.",
+        "fr": "Un géant de bronze dominait l'arène, jusqu'au jour où on l'abattit. Votre cheval porte ce qu'il en reste : son visage, son casque et sa main. Frottez-lui le nez, ça porte bonheur. Pour l'équiper, mettez pied à terre, ouvrez votre écurie avec le cor de guerre ou F10, puis cliquez sur l'image à côté du nom de votre monture."
       },
       "hit": 1.06,
       "recipe": {

@@ -3,6 +3,7 @@
 """Hangs a kit mount's leg chains directly in its models and clip files for Kiln's native foot solver ("feet"):
 
   python3 art/kit/leg_order.py leopard fox [...] [--check]
+  python3 art/kit/leg_order.py --pack packs/example dusk [--check]
   python3 art/kit/leg_order.py leopard models/mounts/leopard/leopard-yard-clips.glb [...]
 
 When explicit .glb file path(s) are given after one animal key (without --check), already-converted files are refused (exit non-zero, untouched).
@@ -112,9 +113,10 @@ def flip_side(name):
     raise ValueError(f"cannot mirror joint name {name!r}")
 
 
-def mount_legs(key):
-    """Return (leg_chains, along, soles) from mounts/<key>.json."""
-    doc = json.loads((ROOT / "mounts" / f"{key}.json").read_text(encoding="utf-8"))
+def mount_legs(key, pack=None):
+    """In a pack we order the legs before generating mounts/<key>.json."""
+    home = pack / "mounts/drafts" if pack else ROOT / "mounts"
+    doc = json.loads((home / f"{key}.json").read_text(encoding="utf-8"))
     raw = doc["skeleton"]["legs"]
     by_key = {l["key"]: l for l in raw}
     leg_chains, along, soles = [], {}, []
@@ -432,11 +434,18 @@ def convert_file(path, leg_chains, along, soles, check_only=False):
     return True
 
 
-def files_for(key):
-    base = ROOT / "models" / "mounts" / key
+def files_for(key, pack=None):
+    base = (pack or ROOT) / "models" / "mounts" / key
     out = []
+    # A nest or other static prop beside an animal has no leg chains.
+    recipe = (pack or ROOT) / "assets/cook.json"
+    props = set()
+    if recipe.is_file():
+        for step in json.loads(recipe.read_text(encoding="utf-8"))["steps"]:
+            if step.get("op") == "model" and not step.get("skeleton") and step.get("gltf"):
+                props.update((recipe.parent / path).resolve() for path in (step["gltf"], *step.get("lods", [])))
     for p in sorted(base.rglob("*.glb")):
-        if p.name.endswith("-rider.glb") or "den" in p.relative_to(base).parts:
+        if p.name.endswith("-rider.glb") or "den" in p.relative_to(base).parts or p.resolve() in props:
             continue
         out.append(p)
     return out
@@ -452,6 +461,7 @@ def label(p):
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--check", action="store_true")
+    ap.add_argument("--pack", type=Path, help="read the pack's draft and order its finished models and clips")
     ap.add_argument("items", nargs="+", help="animal key(s), or one animal key followed by explicit .glb path(s)")
     args = ap.parse_args()
     paths = [Path(x) for x in args.items if x.endswith(".glb") or "/" in x or "\\" in x]
@@ -462,8 +472,10 @@ def main():
         sys.exit("when passing explicit .glb paths, give exactly one animal key first")
     total_changed, total_files = 0, 0
     for key in animals:
-        leg_chains, along, soles = mount_legs(key)
-        files = paths if paths else files_for(key)
+        leg_chains, along, soles = mount_legs(key, args.pack)
+        files = paths if paths else files_for(key, args.pack)
+        if args.pack and not files:
+            sys.exit(f"{key}: no models or clips in {args.pack}")
         changed = 0
         for p in files:
             if not p.exists():

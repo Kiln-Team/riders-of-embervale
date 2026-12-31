@@ -449,7 +449,7 @@ WildNumbers.PauseMost 2.2
 WildNumbers.Push 3.5
 WildNumbers.RestsInVain 5
 WildNumbers.RunsOut 3
-WildNumbers.SearchRules 4
+WildNumbers.SearchRules 5
 WildNumbers.SearchWithin 300
 WildNumbers.Sees 7
 WildNumbers.SeesRunning 16

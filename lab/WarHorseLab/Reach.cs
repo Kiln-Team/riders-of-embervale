@@ -51,6 +51,10 @@ internal static class Reach
     /// <summary>What the horse's own description says, for the questions that ask how an animal lives.</summary>
     internal static object Horse => Get(Type("Mounts"), "Default")!;
 
+    /// <summary>The coat determines which mod cooked the model. The name alone assumes the main mod.</summary>
+    internal static (string Name, Guid Id) Look(object looks, string? coat, string? armor) =>
+        ((string)Call(looks, "NameOf", coat, armor)!, (Guid)Call(looks, "IdOf", coat, armor)!);
+
     /// <summary>A property or a field, also a captured constructor parameter ("&lt;host&gt;P").</summary>
     internal static object? Get(object on, string name)
     {

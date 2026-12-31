@@ -624,8 +624,14 @@ public sealed class MountMoveTests : IDisposable
     [Fact]
     public void EveryMoveAndEveryKeyHasItsWords()
     {
-        foreach (var language in new[] { "en", "de", "fr" })
-            foreach (var line in KeyMove.Lines) Assert.NotEqual(line, Texts.Get(language, line));
+        string[] languages = ["en", "de", "fr"];
+        bool Said(string language, string line) => Texts.Get(language, line) != line;
+        // The words for a move that only a pack's animals have come with that pack.
+        var own = Mounts.All.SelectMany(mount => mount.KeyMoves).Select(move => $"move/{move.Name}").ToHashSet();
+        foreach (var language in languages) Assert.All(own, line => Assert.True(Said(language, line), $"{language}: {line}"));
+        using var both = TwoMounts.Load();
+        foreach (var language in languages) Assert.All(KeyMove.Lines, line => Assert.True(Said(language, line), $"{language}: {line}"));
+        Assert.Equal(["Talons", "Fänge", "Serres"], languages.Select(language => Texts.Get(language, "move/talons")));
         Assert.Equal(KeyMove.Slots, MountMovePanel.DefaultKeys.Distinct().Count());
     }
 

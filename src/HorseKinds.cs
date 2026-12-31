@@ -54,8 +54,8 @@ internal static class HorseKinds
     private static PetDefinition Definition(string livery, Kinds kinds, HorseRules rules) => new()
     {
         Id = DefinitionOf(livery),
-        Creature = $"{ModId}:{CreatureOf(livery)}",
-        AlsoTakes = [.. TakesOver(livery).Select(wild => $"{ModId}:{wild}")],
+        Creature = $"{Mounts.Of(livery).ModId}:{CreatureOf(livery)}",
+        AlsoTakes = [.. TakesOver(livery).Select(wild => $"{Mounts.Of(livery).ModId}:{wild}")],
         Name = kinds.Title,
         // The horse grows with its owner: it takes the owner's level each time it comes out.
         Level = new PetLevelPolicy { Mode = PetLevelMode.OwnerAtSummon },
@@ -101,7 +101,7 @@ internal static class HorseKinds
     /// <summary>Makes a kind for each look. In <c>OnLoad</c>: naming the creature block here registers its body with Kiln.Pets.</summary>
     internal static void Define(HorseRules rules)
     {
-        foreach (var livery in Liveries.All) Blocks.Define(PetOf(livery.Key), Block(livery.Key, rules));
+        foreach (var livery in Liveries.All.Where(l => Mounts.Of(l.Key).Pack is null)) Blocks.Define(PetOf(livery.Key), Block(livery.Key, rules));
     }
 
     /// <summary><see cref="Definition"/> as a block. It names its creatures as they are called in blocks/, not by their ids: that way Kiln defines them
@@ -109,10 +109,11 @@ internal static class HorseKinds
     internal static PetBlock Block(string livery, HorseRules rules)
     {
         var d = Definition(livery, rules);
+        var pack = Mounts.Of(livery).Pack is not null;
         return new PetBlock
         {
-            Creature = CreatureOf(livery),
-            AlsoTakes = [.. TakesOver(livery).Select(wild => (PartRef<CreatureBlock>)wild)],
+            Creature = pack ? d.Creature : CreatureOf(livery),
+            AlsoTakes = [.. (pack ? d.AlsoTakes : TakesOver(livery)).Select(wild => (PartRef<CreatureBlock>)wild)],
             Name = d.Name,
             Level = d.Level,
             Movement = d.Movement,
@@ -142,6 +143,19 @@ internal static class HorseKinds
             if (!next.Equals(now)) all &= Pets.Define(next).Ok;
         }
         return all;
+    }
+
+    // A dependent's blocks exist only after the data pass. Keep pet ids and ownership here
+    // so that live changes to revive settings apply to all coats together.
+    internal static void PacksReady(HorseRules rules, Logger log)
+    {
+        foreach (var coat in Mounts.All.Where(m => m.Pack is not null).SelectMany(m => m.Coats))
+        {
+            if (Pets.Definition(DefinitionOf(coat.Key)) is not null) continue;
+            try { Blocks.Define(PetOf(coat.Key), Block(coat.Key, rules)); }
+            catch (Exception e) { log.Warn($"Cannot register {coat.Key} from {Mounts.Of(coat.Key).ModId}: {e.Message}"); }
+        }
+        WildKinds.Define(log, packs: true);
     }
 
     /// <summary>Hands settings that changed while the server runs to the kinds, as soon as each of them can take them.</summary>

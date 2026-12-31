@@ -1,0 +1,564 @@
+{
+ "tool": "animcook",
+ "op": "clips",
+ "comment": "Written by art/rider_clips.py; don't edit by hand.",
+ "skeleton": "@player_skeleton",
+ "gltf": "../models/mounts/gryphon/gryphon-rider.glb",
+ "tolerance": {
+  "rotation": 7e-05,
+  "position": 4e-05
+ },
+ "retarget": {
+  "map": {
+   "r1": "j1",
+   "r2": "j2",
+   "r3": "j3",
+   "r4": "j4",
+   "r5": "j5",
+   "r6": "j6",
+   "r7": "j7",
+   "r8": "j8",
+   "r9": "j9",
+   "r10": "j10",
+   "r11": "j11",
+   "r12": "j12",
+   "r13": "j13",
+   "r14": "j14",
+   "r15": "j15",
+   "r16": "j16",
+   "r17": "j17",
+   "r39": "j39",
+   "r40": "j40",
+   "r42": "j42",
+   "r43": "j43",
+   "r44": "j44",
+   "r46": "j46",
+   "r47": "j47",
+   "r49": "j49",
+   "r50": "j50",
+   "r51": "j51",
+   "r53": "j53",
+   "r54": "j54",
+   "r55": "j55",
+   "r57": "j57",
+   "r58": "j58",
+   "r59": "j59",
+   "r61": "j61",
+   "r62": "j62",
+   "r63": "j63",
+   "r69": "j69",
+   "r70": "j70",
+   "r72": "j72",
+   "r73": "j73",
+   "r74": "j74",
+   "r76": "j76",
+   "r77": "j77",
+   "r79": "j79",
+   "r80": "j80",
+   "r81": "j81",
+   "r83": "j83",
+   "r84": "j84",
+   "r85": "j85",
+   "r87": "j87",
+   "r88": "j88",
+   "r89": "j89",
+   "r91": "j91",
+   "r92": "j92",
+   "r93": "j93",
+   "r98": "j98",
+   "r99": "j99",
+   "r100": "j100",
+   "r101": "j101"
+  },
+  "translate": [
+   "r1",
+   "r98",
+   "r99",
+   "r100",
+   "r101"
+  ],
+  "scale": 1
+ },
+ "clips": {
+  "rider_bare_air_again": {
+   "guid": "ad570c4c-1bb2-5548-a6e2-6c074f8a072b",
+   "loop": false
+  },
+  "rider_bare_air_circle_back": {
+   "guid": "f6aea225-d0b6-547c-aedc-044bb1fac365",
+   "loop": false
+  },
+  "rider_bare_air_flap": {
+   "guid": "4e5d485e-d934-5daf-b119-da53b3e9b765",
+   "loop": true
+  },
+  "rider_bare_air_glide": {
+   "guid": "ac32f001-3797-557a-afd9-6a9d158caf90",
+   "loop": true
+  },
+  "rider_bare_air_hard": {
+   "guid": "5d311728-8fc2-5254-b5a2-05baa02494b6",
+   "loop": true
+  },
+  "rider_bare_air_hover": {
+   "guid": "2b17a9c1-6147-5166-b8a1-fa1954c49606",
+   "loop": true
+  },
+  "rider_bare_air_landing": {
+   "guid": "d3eae021-24e0-5f7b-8bd5-a4d64698463b",
+   "loop": false
+  },
+  "rider_bare_air_perch": {
+   "guid": "4ff5c364-c992-5a32-9ccb-8b18b0db45cd",
+   "loop": true
+  },
+  "rider_bare_air_perch_in": {
+   "guid": "a2995004-5219-5bc7-b6d4-389183cb1d95",
+   "loop": false
+  },
+  "rider_bare_air_perch_spring": {
+   "guid": "56545b85-7d9e-591b-9424-e06fc9790f72",
+   "loop": false
+  },
+  "rider_bare_air_surge": {
+   "guid": "4edfd6c7-bd95-513f-8d06-00d3d5caf7c5",
+   "loop": false
+  },
+  "rider_bare_air_takeoff": {
+   "guid": "4aec8870-2a1d-58f0-9028-d098fa5102fa",
+   "loop": false
+  },
+  "rider_saddle": {
+   "guid": "3e0a3b61-167f-51d9-b388-78bca0031df0",
+   "loop": true
+  },
+  "rider_saddle_air_again": {
+   "guid": "1b21bf4e-363c-5b12-809b-cf463a1bec15",
+   "loop": false
+  },
+  "rider_saddle_air_brake": {
+   "guid": "68fc9f4c-6a91-5a84-93bf-0df524029b1e",
+   "loop": true
+  },
+  "rider_saddle_air_brake_left": {
+   "guid": "5c9a66b0-eece-5f80-b7ea-8d8dd4f4d211",
+   "loop": true
+  },
+  "rider_saddle_air_brake_right": {
+   "guid": "82039420-b60a-56a4-b265-1539c51378dc",
+   "loop": true
+  },
+  "rider_saddle_air_circle_back": {
+   "guid": "c89b8896-cfdc-591e-a327-d591a3368ea4",
+   "loop": false
+  },
+  "rider_saddle_air_crash": {
+   "guid": "35fe1ed7-ddd7-5961-864b-0742ee16e2cd",
+   "loop": false
+  },
+  "rider_saddle_air_crash_down": {
+   "guid": "f24d11ab-c84e-5aa0-89df-df53c8fe55bd",
+   "loop": false
+  },
+  "rider_saddle_air_downrun": {
+   "guid": "fe4f8ac2-4a06-524e-a6ac-2ab473ea1508",
+   "loop": true
+  },
+  "rider_saddle_air_flap": {
+   "guid": "2f3e7220-bec4-5868-85c2-bbd212fb6c91",
+   "loop": true
+  },
+  "rider_saddle_air_flap_down": {
+   "guid": "674bca59-dbd7-5a7c-a685-4ebf596518dc",
+   "loop": true
+  },
+  "rider_saddle_air_flap_left": {
+   "guid": "dea4e04d-6c16-5de8-b17f-540886b802b9",
+   "loop": true
+  },
+  "rider_saddle_air_flap_right": {
+   "guid": "dd3d0401-4635-59b7-9d54-da52b3086228",
+   "loop": true
+  },
+  "rider_saddle_air_flap_up": {
+   "guid": "a388efd4-948d-55cb-8810-6ef1fa0e17c3",
+   "loop": true
+  },
+  "rider_saddle_air_glide": {
+   "guid": "2ffd463c-d6b6-5ac7-bec7-517a7478e9c1",
+   "loop": true
+  },
+  "rider_saddle_air_glide_down": {
+   "guid": "ab82776f-480a-5d43-ab92-f2f670525f28",
+   "loop": true
+  },
+  "rider_saddle_air_glide_left": {
+   "guid": "64dee4ed-a4a3-50eb-bfd1-072545456ff1",
+   "loop": true
+  },
+  "rider_saddle_air_glide_right": {
+   "guid": "089362bd-1d63-5278-9920-9213beb25062",
+   "loop": true
+  },
+  "rider_saddle_air_glide_up": {
+   "guid": "a6bf9f64-2835-509c-9169-d07567dd41b6",
+   "loop": true
+  },
+  "rider_saddle_air_hard": {
+   "guid": "b1f66b20-331a-5074-9df1-ce452adf9fdc",
+   "loop": true
+  },
+  "rider_saddle_air_hard_down": {
+   "guid": "12a996a7-5c8b-5855-99d3-be6f4f638ec6",
+   "loop": true
+  },
+  "rider_saddle_air_hard_left": {
+   "guid": "9d98c0e8-ded9-51b7-90d1-9421be4e64e1",
+   "loop": true
+  },
+  "rider_saddle_air_hard_right": {
+   "guid": "4b84a32f-3075-5acb-b6a9-b2a47bc6c55b",
+   "loop": true
+  },
+  "rider_saddle_air_hard_up": {
+   "guid": "3213eec4-461c-506f-b251-79718c4ee9c5",
+   "loop": true
+  },
+  "rider_saddle_air_hover": {
+   "guid": "70391412-2694-57ae-95f4-cfdab2c67174",
+   "loop": true
+  },
+  "rider_saddle_air_hover_down": {
+   "guid": "df7e7d26-7dc5-5a66-94d3-b4ceecc2381a",
+   "loop": true
+  },
+  "rider_saddle_air_hover_left": {
+   "guid": "da394958-9fa5-52ee-b621-11698b8523c4",
+   "loop": true
+  },
+  "rider_saddle_air_hover_right": {
+   "guid": "e4731505-d73b-57e3-aff2-5bda8a1e5054",
+   "loop": true
+  },
+  "rider_saddle_air_hover_up": {
+   "guid": "e4dd3ff7-fd38-53bc-94a2-ba14448fd949",
+   "loop": true
+  },
+  "rider_saddle_air_landing": {
+   "guid": "e604671e-5e82-5201-b775-16aa99aee5cd",
+   "loop": false
+  },
+  "rider_saddle_air_leap": {
+   "guid": "79b98749-63f4-5982-83b1-19c65d36e506",
+   "loop": false
+  },
+  "rider_saddle_air_offrun": {
+   "guid": "3e881200-e384-5faa-a34e-e24f52086a2c",
+   "loop": true
+  },
+  "rider_saddle_air_perch": {
+   "guid": "f19418c5-d7df-55c9-8d53-9cbc6496a9ef",
+   "loop": true
+  },
+  "rider_saddle_air_perch_in": {
+   "guid": "fc291cc5-c560-5538-ab0b-335bcb8cd2da",
+   "loop": false
+  },
+  "rider_saddle_air_perch_look": {
+   "guid": "65845b14-01ed-5ba6-b9bd-821dcff50bc2",
+   "loop": true
+  },
+  "rider_saddle_air_perch_over": {
+   "guid": "d966a621-2d2f-5178-a569-a31a6f2f688c",
+   "loop": false
+  },
+  "rider_saddle_air_perch_spring": {
+   "guid": "bd08fdd5-0d79-534e-88ab-7ba92de2ae20",
+   "loop": false
+  },
+  "rider_saddle_air_roll_left": {
+   "guid": "dc22f4d2-ff06-5ae4-805a-13d4b1e4cc11",
+   "loop": false
+  },
+  "rider_saddle_air_roll_right": {
+   "guid": "c6f7b7cb-d015-52af-be3e-9503a7439287",
+   "loop": false
+  },
+  "rider_saddle_air_stoop": {
+   "guid": "7ec01ab3-ecfb-5c98-8cd0-a7e5d0fcfe6f",
+   "loop": true
+  },
+  "rider_saddle_air_stoop_left": {
+   "guid": "49a8c64a-64d4-5738-8eaf-e4900ee52f52",
+   "loop": true
+  },
+  "rider_saddle_air_stoop_right": {
+   "guid": "976b453e-fe9b-548f-b226-0285f036c96c",
+   "loop": true
+  },
+  "rider_saddle_air_strike": {
+   "guid": "a95deeef-6ed2-5352-bcb9-87e8bf2134ea",
+   "loop": true
+  },
+  "rider_saddle_air_strike_hit": {
+   "guid": "5f06ba7a-e098-5f29-bb73-8911c0d686f7",
+   "loop": false
+  },
+  "rider_saddle_air_strike_in": {
+   "guid": "8120f59e-93fa-51d2-a2e1-4580390e5397",
+   "loop": false
+  },
+  "rider_saddle_air_strike_out": {
+   "guid": "8dd5b430-c56e-555a-b6ad-625bff2d0275",
+   "loop": false
+  },
+  "rider_saddle_air_struck": {
+   "guid": "5bf59d17-44e9-57f9-9215-291e11c3f498",
+   "loop": false
+  },
+  "rider_saddle_air_struck_again": {
+   "guid": "c50ae877-7ae1-596a-bfae-6914109c2ca3",
+   "loop": false
+  },
+  "rider_saddle_air_surge": {
+   "guid": "54714c7d-82ab-57c0-baeb-86411c81e6bd",
+   "loop": false
+  },
+  "rider_saddle_air_takeoff": {
+   "guid": "f6ede80f-24ee-5060-966f-e05669522b12",
+   "loop": false
+  },
+  "rider_saddle_air_waterin": {
+   "guid": "63e42b5e-ef06-50b2-8461-629e32e805fe",
+   "loop": false
+  },
+  "rider_saddle_air_wateroff": {
+   "guid": "a09a458b-1604-5acd-a38e-4da5d2119ccd",
+   "loop": false
+  },
+  "rider_saddle_beak": {
+   "guid": "94ae5bda-5577-5084-89f9-b3a103eb5361",
+   "loop": false
+  },
+  "rider_saddle_canter": {
+   "guid": "ae973ed6-f6d6-555d-92bc-3c7ed35a13af",
+   "loop": true
+  },
+  "rider_saddle_canter_left": {
+   "guid": "a53abe3f-1cb6-5809-80d7-c4f01ef2424e",
+   "loop": true
+  },
+  "rider_saddle_canter_right": {
+   "guid": "604a12ad-998c-5763-97b6-0984cb1023cd",
+   "loop": true
+  },
+  "rider_saddle_down_l": {
+   "guid": "2827d50e-7dd5-5c07-a6ae-71a50c38446f",
+   "loop": true
+  },
+  "rider_saddle_down_r": {
+   "guid": "916354d7-0f03-512a-a803-f1f27d27974a",
+   "loop": true
+  },
+  "rider_saddle_gallop": {
+   "guid": "1c598fc6-cd95-5e65-b770-6d8d15ed041e",
+   "loop": true
+  },
+  "rider_saddle_gallop_left": {
+   "guid": "d78c0b9b-97f1-533e-8d34-d2d4510a80be",
+   "loop": true
+  },
+  "rider_saddle_gallop_right": {
+   "guid": "f23d976e-20e5-53f3-9be4-ec83425f99ef",
+   "loop": true
+  },
+  "rider_saddle_jump": {
+   "guid": "4613efe9-6bdb-5a87-9781-70fe2ce061fc",
+   "loop": true
+  },
+  "rider_saddle_land": {
+   "guid": "2a99c782-c1b1-55c4-a022-6e4a0a16f6bd",
+   "loop": true
+  },
+  "rider_saddle_land_run": {
+   "guid": "31098018-a503-546f-b0b5-5b709a4bb797",
+   "loop": true
+  },
+  "rider_saddle_leap": {
+   "guid": "59a22118-cf92-5d52-b3f6-3daa75d23b1d",
+   "loop": true
+  },
+  "rider_saddle_stop": {
+   "guid": "d0644502-594c-5f1c-add3-395e7ef96236",
+   "loop": true
+  },
+  "rider_saddle_stop_short": {
+   "guid": "3c8527f4-9387-594f-8e1a-ae769423f663",
+   "loop": true
+  },
+  "rider_saddle_swim": {
+   "guid": "0019bcf5-c0c8-5090-9f07-137edf16c119",
+   "loop": true
+  },
+  "rider_saddle_swim_left": {
+   "guid": "df554140-28b3-573f-8b63-7f46c9115687",
+   "loop": true
+  },
+  "rider_saddle_swim_right": {
+   "guid": "d5909f77-62ab-5790-a050-bfb98c3a9b84",
+   "loop": true
+  },
+  "rider_saddle_talons": {
+   "guid": "28f368b8-d114-5039-9aaa-107384060e46",
+   "loop": false
+  },
+  "rider_saddle_tread": {
+   "guid": "bbae781b-585b-5dca-be94-e3b2f1b4b40d",
+   "loop": true
+  },
+  "rider_saddle_trot": {
+   "guid": "2dcb2538-98c4-58f0-a8fb-791bc510726b",
+   "loop": true
+  },
+  "rider_saddle_trot_left": {
+   "guid": "e7989faf-0f38-5b52-982b-269fa5e7e7f8",
+   "loop": true
+  },
+  "rider_saddle_trot_right": {
+   "guid": "ef546d4f-e6a7-5d7f-90b0-5464ffc7938e",
+   "loop": true
+  },
+  "rider_saddle_up_l0": {
+   "guid": "bc79111b-f565-54c2-9b3a-ea1b675b83bf",
+   "loop": true
+  },
+  "rider_saddle_up_l1": {
+   "guid": "af1a1821-bea6-5dce-adcb-0dafb86e7930",
+   "loop": true
+  },
+  "rider_saddle_up_l1b": {
+   "guid": "780b1740-3f23-5bf7-90b3-b9e31e529f0b",
+   "loop": true
+  },
+  "rider_saddle_up_l1h": {
+   "guid": "6c3a3af1-222d-5e20-b94c-f3125918c864",
+   "loop": true
+  },
+  "rider_saddle_up_l1s": {
+   "guid": "3429087f-4573-5053-9ceb-b82b252f5503",
+   "loop": true
+  },
+  "rider_saddle_up_l2": {
+   "guid": "4ad1091a-95b3-5a13-8dbf-4322b5b93166",
+   "loop": true
+  },
+  "rider_saddle_up_l2b": {
+   "guid": "509f56e8-2f33-5209-8c88-b5eec44571ef",
+   "loop": true
+  },
+  "rider_saddle_up_l2h": {
+   "guid": "e4e19a02-3722-5c15-b559-7ba710e0f9d8",
+   "loop": true
+  },
+  "rider_saddle_up_l2s": {
+   "guid": "b7058b67-c826-5469-96da-5cf8f05a6bbb",
+   "loop": true
+  },
+  "rider_saddle_up_l3": {
+   "guid": "fbc61871-658d-597d-ac13-d02d39bb1eb2",
+   "loop": true
+  },
+  "rider_saddle_up_l4": {
+   "guid": "4c52ca10-185d-5557-aec6-b05f86b34fbc",
+   "loop": true
+  },
+  "rider_saddle_up_l5": {
+   "guid": "e7d857af-cea3-5898-b0e6-1908644b5932",
+   "loop": true
+  },
+  "rider_saddle_up_l6": {
+   "guid": "db905aa1-7d0b-539e-aa7e-f34bd6587354",
+   "loop": true
+  },
+  "rider_saddle_up_l7": {
+   "guid": "cac4ab83-64bf-5954-b7c4-f90726f2a41b",
+   "loop": true
+  },
+  "rider_saddle_up_l8": {
+   "guid": "72908ed6-2bb3-59cb-8930-d5e9e3ba5f81",
+   "loop": true
+  },
+  "rider_saddle_up_r0": {
+   "guid": "0154b853-653d-5a29-9526-4dd5061e244f",
+   "loop": true
+  },
+  "rider_saddle_up_r1": {
+   "guid": "3e7e2979-f736-532a-8c83-af45597b6335",
+   "loop": true
+  },
+  "rider_saddle_up_r1b": {
+   "guid": "1e9d39df-d0bf-5bec-9398-5e12d62a6332",
+   "loop": true
+  },
+  "rider_saddle_up_r1h": {
+   "guid": "00cca87d-63b9-524f-9c1d-f643136019f6",
+   "loop": true
+  },
+  "rider_saddle_up_r1s": {
+   "guid": "4c7211bc-d381-575b-9a8c-e082a9ab123e",
+   "loop": true
+  },
+  "rider_saddle_up_r2": {
+   "guid": "edf2a572-d7c6-51ea-96f6-224397d13a09",
+   "loop": true
+  },
+  "rider_saddle_up_r2b": {
+   "guid": "34227892-b0df-542e-8e4b-4754a42a1d70",
+   "loop": true
+  },
+  "rider_saddle_up_r2h": {
+   "guid": "1b424b89-3298-58d2-afde-082a27ff2859",
+   "loop": true
+  },
+  "rider_saddle_up_r2s": {
+   "guid": "64354d57-d671-5973-af5a-f9f4e1dfc593",
+   "loop": true
+  },
+  "rider_saddle_up_r3": {
+   "guid": "f2085175-b4a0-521b-a9eb-f5eb5284a06d",
+   "loop": true
+  },
+  "rider_saddle_up_r4": {
+   "guid": "c1c6a02c-1382-5e50-a57b-b18da31f6d64",
+   "loop": true
+  },
+  "rider_saddle_up_r5": {
+   "guid": "40873d9a-d4d1-55da-81e0-2b7ddfb41cc2",
+   "loop": true
+  },
+  "rider_saddle_up_r6": {
+   "guid": "c12e3cb5-f1a6-53d8-a170-d485698be6db",
+   "loop": true
+  },
+  "rider_saddle_up_r7": {
+   "guid": "074b39da-e703-569e-b644-0d311c9848b1",
+   "loop": true
+  },
+  "rider_saddle_up_r8": {
+   "guid": "ab5ce14e-1296-51c2-aa9f-9dfd9b2cbcf0",
+   "loop": true
+  },
+  "rider_saddle_walk": {
+   "guid": "4dee2d1c-33f4-599b-95a4-617511e56eee",
+   "loop": true
+  },
+  "rider_saddle_walk_left": {
+   "guid": "6ea34fe4-2888-5ffe-ba2f-fc09fb4e5574",
+   "loop": true
+  },
+  "rider_saddle_walk_right": {
+   "guid": "464cf6b6-5f11-5b2a-bc6c-6bf5f0b34527",
+   "loop": true
+  }
+ }
+}

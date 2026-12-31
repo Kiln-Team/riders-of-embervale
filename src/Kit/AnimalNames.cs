@@ -13,7 +13,19 @@ internal static class AnimalNames
     /// <summary>A name as it is compared: only its letters, small ones.</summary>
     private readonly record struct Name(string Letters, Mount Mount, Livery Look);
 
-    private static readonly Lazy<Name[]> s_all = new(static () => [.. Mounts.All.SelectMany(NamesOf).Distinct()]);
+    private static readonly System.Runtime.CompilerServices.ConditionalWeakTable<IReadOnlyList<Mount>, Name[]> s_books = new();
+    private static Name[] All => s_books.GetValue(Mounts.All, static book => [.. book.SelectMany(NamesOf).Distinct()]);
+
+    /// <summary>Giving a mount or changing its appearance needs the exact name. A typo must never pick another animal.</summary>
+    internal static Livery? Exact(string typed)
+    {
+        if (Liveries.Find(typed) is { } coat) return coat;
+        if (typed.Any(c => !char.IsLetter(c) && !char.IsWhiteSpace(c) && c != '-')) return null;
+        var word = Letters(typed);
+        if (word.Length == 0) return null;
+        var matches = All.Where(name => name.Letters == word).Select(name => name.Look).Distinct().ToArray();
+        return matches.Length == 1 ? matches[0] : null;
+    }
 
     private static IEnumerable<Name> NamesOf(Mount mount)
     {
@@ -39,7 +51,7 @@ internal static class AnimalNames
         if (word.Length == 0) return null;
         // More than one of them: "foxes".
         var one = word.Length > 3 && word[^1] == 's' ? word[..^1] : word;
-        var fits = s_all.Value.Where(name => among is null || among(name.Mount))
+        var fits = All.Where(name => among is null || among(name.Mount))
             .Select(name => (Name: name, Off: Math.Min(Off(word, name.Letters), Off(one, name.Letters))))
             .Where(fit => fit.Off <= Most(Math.Min(one.Length, fit.Name.Letters.Length))).ToArray();
         if (fits.Length == 0) return null;

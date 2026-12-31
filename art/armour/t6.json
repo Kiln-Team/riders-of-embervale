@@ -74,9 +74,9 @@
         "fr": "Barde de Plume-soleil"
       },
       "description": {
-        "en": "A feathered serpent that is the day itself: night at its tail, sunrise in its hood. You always ride into the morning.",
-        "de": "Eine gefiederte Schlange, die der Tag selbst ist: am Schweif die Nacht, über dem Kopf der Sonnenaufgang. Du reitest immer in den Morgen.",
-        "fr": "Un serpent à plumes qui est le jour lui-même : la nuit à sa queue, l'aube à sa tête. Vous chevauchez toujours vers le matin."
+        "en": "A feathered serpent that is the day itself: night at its tail, sunrise in its hood. You always ride into the morning. To put it on, get off, open your stable with the War Horn or F10 and click the picture beside your mount's name.",
+        "de": "Eine gefiederte Schlange, die der Tag selbst ist: am Schweif die Nacht, über dem Kopf der Sonnenaufgang. Du reitest immer in den Morgen. Zum Anlegen steig ab, öffne deinen Stall mit dem Kriegshorn oder F10 und klick auf das Bild neben dem Namen deines Reittiers.",
+        "fr": "Un serpent à plumes qui est le jour lui-même : la nuit à sa queue, l'aube à sa tête. Vous chevauchez toujours vers le matin. Pour l'équiper, mettez pied à terre, ouvrez votre écurie avec le cor de guerre ou F10, puis cliquez sur l'image à côté du nom de votre monture."
       },
       "hit": 0.85,
       "recipe": {

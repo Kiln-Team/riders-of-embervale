@@ -236,6 +236,7 @@ internal sealed class HorseLegs(Mount mount, double wrongLeadFor = HorseLegs.Wro
     /// <summary>Seconds of the clip of its gait that go by. While the number glides from one gait to the next both are mixed, and go on by the mix of their lengths.</summary>
     private double Passes(double seconds)
     {
+        if (Mixed) seconds *= Tempo;
         if (!Mixed || Goes.At(Shows) is not { } to || seconds <= 0 || _between == to) return seconds;
         var before = _between;
         _between = to + (_between - to) * Math.Exp(-seconds / Goes.Glides);
@@ -341,6 +342,9 @@ internal sealed class HorseLegs(Mount mount, double wrongLeadFor = HorseLegs.Wro
     /// <summary>Seconds it has shown it.</summary>
     internal double Since => _since;
 
+    /// <summary>How fast its strides go by, against what its clips on level ground take: over rock its graph mixes others in.</summary>
+    internal double Tempo { get; set; } = 1;
+
     /// <summary>What it shows began in this step.</summary>
     internal bool Anew => _shown == 0;
 
@@ -379,6 +383,6 @@ internal sealed class HorseLegs(Mount mount, double wrongLeadFor = HorseLegs.Wro
     internal void Reset()
     {
         (Shows, Gait, _band, _since, _shown, _wrong, Off, Looks, _leaves, On) = (Legs.Stand, HorseGait.Standing, 0, double.PositiveInfinity, double.PositiveInfinity, 0, false, 0, false, false);
-        (_bridge, _before, _waits) = (null, Legs.Stand, 0);
+        (_bridge, _before, _waits, Tempo) = (null, Legs.Stand, 0, 1);
     }
 }

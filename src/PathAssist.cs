@@ -60,11 +60,14 @@ internal sealed class PathAssist
         return moment;
     }
 
+    /// <summary>What it surely slows by, of all it can.</summary>
+    internal static double Brakes(double brakeAccel) => 0.80 * Math.Max(4.0, brakeAccel);
+
     /// <summary>Stopping-distance speed cap before a loaded wall or cliff; null when no braking is needed.</summary>
     internal static double? BrakingCap(in GroundReading terrain, double pace, double brakeAccel, bool riderJumped, bool enabled)
     {
         if (!enabled || riderJumped || terrain.Hazard == GroundHazard.None) return null;
-        var a = 0.80 * Math.Max(4.0, brakeAccel);
+        var a = Brakes(brakeAccel);
         // Reserve stopping margin + PullBuild ramp & 1-step order latency so the body comes to rest smoothly before the edge.
         var dist = Math.Max(0, terrain.HazardDistance - 1.6 - Math.Abs(pace) * 0.14);
         return Math.Sqrt(Math.Max(0, 2 * a * dist));

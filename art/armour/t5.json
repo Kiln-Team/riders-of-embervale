@@ -76,9 +76,9 @@
       },
       "name": { "en": "Frostfang Barding", "de": "Frostfang-Rossharnisch", "fr": "Barde de Croc-de-givre" },
       "description": {
-        "en": "Something bigger than a wolf tore this armor open. Winter grew the missing half back, and left the claw in it.",
-        "de": "Etwas Größeres als ein Wolf hat diesen Harnisch aufgerissen. Der Winter ließ die fehlende Hälfte nachwachsen und die Kralle stecken.",
-        "fr": "Quelque chose de plus grand qu'un loup a déchiré cette armure. L'hiver a fait repousser la moitié manquante, et y a laissé la griffe."
+        "en": "Something bigger than a wolf tore this armor open. Winter grew the missing half back, and left the claw in it. To put it on, get off, open your stable with the War Horn or F10 and click the picture beside your mount's name.",
+        "de": "Etwas Größeres als ein Wolf hat diesen Harnisch aufgerissen. Der Winter ließ die fehlende Hälfte nachwachsen und die Kralle stecken. Zum Anlegen steig ab, öffne deinen Stall mit dem Kriegshorn oder F10 und klick auf das Bild neben dem Namen deines Reittiers.",
+        "fr": "Quelque chose de plus grand qu'un loup a déchiré cette armure. L'hiver a fait repousser la moitié manquante, et y a laissé la griffe. Pour l'équiper, mettez pied à terre, ouvrez votre écurie avec le cor de guerre ou F10, puis cliquez sur l'image à côté du nom de votre monture."
       },
       "hit": 0.92,
       "recipe": {

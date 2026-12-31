@@ -49,7 +49,7 @@ public sealed class RiderRoomTests(ITestOutputHelper said)
         }
     }
 
-    private static string[] Places(out string parts)
+    internal static string[] Places(out string parts)
     {
         string[] horses = [.. RiderPose.Clips.Select(c => RiderClips.StateFor(c.Name))];
         string[] wild = [.. WildPoses.All.Select(RiderClips.StateFor).Distinct().Except(RiderRoom.States.Select(s => s.Name))];

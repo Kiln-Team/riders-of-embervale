@@ -61,6 +61,16 @@ class Joining(unittest.TestCase):
     def all_files(self):
         return {p: p.read_bytes() for p in self.mod.rglob('*') if p.is_file()}
 
+    def test_a_pack_can_share_a_local_material_but_not_a_dependency_guid(self):
+        self.write('riders.json', {})
+        self.deliver('t1')
+        self.deliver('t4', materials={'fox.armour.t4': 'fox.armour.t1'})
+        self.join()
+        self.assertEqual({'fox.armour.t1'}, set(self.read(M.BLOCKS)['materials']))
+        self.assertEqual('fox.armour.t1', self.read('assets/cook.json')['steps'][-2]['materialMap']['armour'])
+        self.deliver('t4', materials={'fox.armour.t4': '838053b0-698b-59ab-a09f-efd6713feb23'})
+        self.assertIn('no local material', self.join(back=1))
+
     def test_each_coat_has_a_look_and_the_file_says_so(self):
         self.deliver('t4')
         self.deliver('t1')
@@ -76,6 +86,53 @@ class Joining(unittest.TestCase):
         before = self.all_files()
         self.assertIn('written: nothing', self.join())
         self.assertEqual(before, self.all_files())
+
+    def coloured(self):
+        self.deliver()
+        doc = self.read('art/armour/mounts/fox-t4.json')
+        variant = {'gltf': 'arctic.glb', 'lods': ['arctic_lod1.glb']}
+        for path in (variant['gltf'], *variant['lods']):
+            glb(self.mod / path, ['body', 'eyes', 'armour'], BONES)
+        doc['model']['coats'] = {'fox-arctic': variant}
+        self.write('art/armour/mounts/fox-t4.json', doc)
+        return doc
+
+    def test_a_coat_with_its_own_vertex_colours_uses_its_models_at_every_distance(self):
+        self.coloured()
+        self.join()
+        steps = {s['name']: s for s in self.read('assets/cook.json')['steps']}
+        red, white = (steps[f'models/looks/fox-{coat}-t4'] for coat in ('red', 'arctic'))
+        self.assertEqual('../models/mounts/fox/armour/t4.glb', red['gltf'])
+        self.assertEqual('../arctic.glb', white['gltf'])
+        self.assertEqual(['../arctic_lod1.glb'], white['lods'])
+        self.assertEqual(red['pixelSizes'], white['pixelSizes'])
+        self.assertEqual('fox.body.arctic', white['materialMap']['body'])
+        self.assertEqual(red['materialMap']['armour'], white['materialMap']['armour'])
+        self.assertIn('written: nothing', self.join())
+
+    def test_every_alternate_level_and_glow_map_is_checked_before_the_join(self):
+        for why in ('unknown model coat', 'same number of lods', 'not there: arctic_lod1.glb',
+                    'has another skeleton', 'nothing says what that is', 'not there: light.png'):
+            with self.subTest(why=why):
+                doc = self.coloured()
+                variants = doc['model']['coats']
+                last = self.mod / 'arctic_lod1.glb'
+                if why == 'unknown model coat':
+                    variants['wrong'] = variants.pop('fox-arctic')
+                elif why == 'same number of lods':
+                    variants['fox-arctic']['lods'].clear()
+                elif why == 'has another skeleton':
+                    glb(last, ['armour'], WINGS)
+                elif why == 'nothing says what that is':
+                    glb(last, ['armour', 'unknown'], BONES)
+                elif why.endswith('light.png'):
+                    doc['materials']['fox.armour.t4']['emissive'] = {'map': 'light.png'}
+                else:
+                    last.unlink()
+                self.write('art/armour/mounts/fox-t4.json', doc)
+                before = self.all_files()
+                self.assertIn(why, self.join(back=1))
+                self.assertEqual(before, self.all_files())
 
     def test_what_was_written_by_hand_about_them_stays(self):
         self.deliver('t1')

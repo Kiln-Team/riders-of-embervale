@@ -30,6 +30,7 @@ internal readonly record struct HuntKnock(EntityId Mount, HuntBlow Blow, double 
     internal Vector3 Way { get; init; }
     /// <summary>It goes on for a while, bit by bit: burning ground.</summary>
     internal bool Lingers { get; init; }
+    internal bool Burns { get; init; }
 }
 
 internal partial interface IHuntHost
@@ -134,7 +135,7 @@ internal sealed partial class HuntMind
     {
         if (!_mounts.TryGetValue(hit.Who, out var mount)) return false;
         var way = hit.Throws >= HuntThrow.Down && !mount.Now.Flies && hit.Way != default && Stands(mount.Now.At, hit.Way) ? hit.Way : default;
-        _host.Lands(new HuntKnock(hit.Who, hit.Blow, hit.Share * ((hit.Lingers || hit.Blow == HuntBlow.Meteors) && IsAlone(hit.Who) ? HuntHarm.Alone : 1)) { Way = way, Lingers = hit.Lingers });
+        _host.Lands(new HuntKnock(hit.Who, hit.Blow, hit.Share * ((hit.Lingers || hit.Blow == HuntBlow.Meteors) && IsAlone(hit.Who) ? HuntHarm.Alone : 1)) { Way = way, Lingers = hit.Lingers, Burns = hit.Burns });
         // One blow at a time, as for anybody: until they would stand on their feet again. If somebody sits on it they say so for both.
         if (HuntThrows.Up(hit.Throws) is > 0 and var up) _stands[hit.Who] = _clock + up;
         return true;

@@ -98,9 +98,15 @@ internal interface ISaddleHost
     /// <summary>What everybody near it hears of the animal's body now.</summary>
     void Heard(Call call, EntityId horse) { }
     /// <summary>How the ridden horse leans and bends into its turn: -1 as far to the left as it can at its speed, 1 to the right.</summary>
-    /// <param name="brakes">Metres per second that it brakes from out of its leaps, and whether it gathers itself for one (<see cref="Leaping.Lands"/>); null for one that does neither.</param>
+    /// <param name="brakes">Metres per second that it brakes from out of its leaps, and whether it gathers itself for one (<see cref="Leaping.Lands"/>); of one that stores heat, how the pose lies that is laid over
+    /// what it shows (<see cref="HeatPoses"/>); null for one that does none of it.</param>
     /// <param name="gait">The number for its gait (<see cref="Goes"/>); null for one without.</param>
-    void Bend(EntityId horse, double bend, double? brakes = null, double? gait = null);
+    void Bend(EntityId horse, double bend, double? brakes = null, double? gait = null, double? slope = null);
+    /// <summary>The same for one that crawls: how much its toes hold it, 0 to 1, and how its body lies on the rock.</summary>
+    void Crawls(EntityId horse, double bend, double lies, double? gait, double grip, in CrawlBends bends) => Bend(horse, bend, lies, gait, grip);
+    /// <summary>Nobody bends it any more: it stands straight, with its tail so far up the rock behind it (<see cref="WallTails"/>).</summary>
+    void Straightens(EntityId horse, double tail);
+    WallTails Tails { get; }
     /// <summary>Its graph gets the numbers it is told with <see cref="Bend"/>.</summary>
     bool Mixes { get; }
     /// <summary>Whether nothing carries the horse right now, as the game itself sees it. Null when it doesn't say.</summary>
@@ -165,6 +171,7 @@ internal interface ISaddleHost
     /// <summary>What reaches into that box and can be bumped into, each shape for itself, over some steps: trees, rocks and houses, which no look from one place to another sees.</summary>
     IHuntLook Around(WorldPosition min, WorldPosition max);
     IBlowHost Blows { get; }
+    IHeatHost? Fire => null;
     /// <summary>This share of its whole health is gone, in the tar, in a crash or by a dragon, and that is nobody's hit.</summary>
     void Loses(EntityId body, double share);
     /// <summary>Something great shoves a mount that nobody rides: it takes orders for that until it is thrown away. Null: not here.</summary>
@@ -208,6 +215,7 @@ internal sealed partial class SaddleCoordinator
     private readonly Dictionary<EntityId, MoveWaits> _waits = [];
     /// <summary>What mounts' moves left on enemies: held, poisoned.</summary>
     private Ails? _ails;
+    private EmberTrail? _embers;
     /// <summary>Seconds a rider who came off on a leap may still be falling.</summary>
     private const double FallsFor = 8;
     /// <summary>So long Kiln keeps the fall of a rider from hurting after their seat let go on the ground. While they sit it counts none for them.</summary>
@@ -217,9 +225,16 @@ internal sealed partial class SaddleCoordinator
     /// a soft landing far below that killed it. What a hard one costs it is said by <see cref="HorseRules.CrashHarm"/>.</summary>
     private bool Harmless(EntityId who, double metres)
     {
-        if (_horses.TryGetValue(who, out var body)) return body.Mount.Air is not null || body.Mount.Leaps?.Spares(metres) == true;
+        if (_horses.TryGetValue(who, out var body))
+        {
+            if (body.Mount.Air is not null || body.Mount.Leaps?.Spares(metres) == true) return true;
+            if (body.Mount.Clings is null) return false;
+        }
         foreach (var ride in _rides.Values)
-            if (ride.Rider == who) return ride.Horse.Mount.Leaps?.Spares(metres) == true;
+        {
+            if (ride.Rider == who) return ride.FromWall || ride.Horse.Mount.Leaps?.Spares(metres) == true;
+            if (ride.Horse.Horse == who) return ride.FromWall;
+        }
         return _dropped.Remove(who, out var drop) && _clock <= drop.Until && drop.Leaps?.Spares(metres) != false;
     }
 
@@ -280,7 +295,7 @@ internal sealed partial class SaddleCoordinator
             return false;
         }
         _horses[horse.Horse] = horse;
-        if (horse.Mount.Leaps is not null || horse.Mount.Air is not null) _falls ??= _host.HushFalls(Harmless);
+        if (horse.Mount.Leaps is not null || horse.Mount.Air is not null || horse.Mount.Clings is not null) _falls ??= _host.HushFalls(Harmless);
         if (horse.Mount.Reins.Swimmer?.Tar is { } bath && !_tars.ContainsKey(horse.Horse)) _tars[horse.Horse] = new(_host, horse, bath);
         Sinks(horse.Horse, horse.Mount);
         ShowPrompt(horse);
@@ -337,7 +352,9 @@ internal sealed partial class SaddleCoordinator
     internal void Withdraw(EntityId horse)
     {
         _waits.Remove(horse);
-        if (!_horses.Remove(horse)) return;
+        _dropped.Remove(horse);
+        if (!_horses.Remove(horse, out var gone)) return;
+        gone.Heat?.ClearGlow(horse, _host.Fire);
         if (_afloat.Remove(horse)) _host.FreeReins(horse);
         if (_tars.Remove(horse, out var tar)) tar.Ends();
         _prompts.Remove(horse);
@@ -426,8 +443,9 @@ internal sealed partial class SaddleCoordinator
                 Pull = _pulls.GetValueOrDefault(request.Horse.Horse),
                 Waits = WaitsOf(request.Horse.Horse),
                 Ails = _ails ??= new(_host.Blows),
+                Embers = request.Horse.Heat is not null && _host.Fire is { } fire ? _embers ??= new(_host.Blows, fire) : null,
             };
-            _combat.Track(result, request.IsCurrent, () => request.Horse.Toughness(_host.Rules), by => CoverFor(ride, by));
+            _combat.Track(result, request.IsCurrent, () => request.Horse.Toughness(_host.Rules), by => CoverFor(ride, by), ride.Heat);
         }
         return StableReply.Done("");
     }
@@ -470,7 +488,7 @@ internal sealed partial class SaddleCoordinator
         foreach (var ride in _rides.Values.ToArray())
         {
             if (ride.Rider != player || !ride.IsCurrent()) continue;
-            if (_host.CanMoveRiders && ride.Begun)
+            if (ride.Begun && (_host.CanMoveRiders || ride.Flight is { Catching: true }))
             {
                 ride.WantsDown();
                 return StableReply.Done("ride/down").On(ride.Horse.Mount);
@@ -556,9 +574,12 @@ internal sealed partial class SaddleCoordinator
         _clock += tick.DeltaSeconds;
         _ails?.Tick(tick.DeltaSeconds);
         _combat.Tick();
+        _embers?.Tick(tick.DeltaSeconds);
+        foreach (var horse in _horses.Values) horse.Heat?.Tick(_host, horse, tick.DeltaSeconds);
         AgeGuarded();
         if (tick.Step % FloatsEvery == 0) Float();
         Quietly(_host.Passes);
+        Quietly(_host.Tails.Step);
         Leave();
         Ask(tick);
         foreach (var ride in _rides.Values.ToArray())
@@ -768,7 +789,12 @@ internal sealed partial class SaddleCoordinator
         ride.LetsUp();
         var up = ride.Up;
         if (ride.Pull is { Depth: > 0 } pull) _fromUnder[ride.Rider] = (pull.Top.Y, _clock + SeesTo);
-        if (ride.MidLeap && ride.Horse.Mount.Leaps is { } leaps) _dropped[ride.Rider] = (leaps, _clock + FallsFor);
+        if (ride.FromWall)
+        {
+            _dropped[ride.Rider] = (null, _clock + KeptFor + FallsFor);
+            if (_horses.ContainsKey(ride.Horse.Horse)) _dropped[ride.Horse.Horse] = (null, _clock + FallsFor);
+        }
+        else if (ride.MidLeap && ride.Horse.Mount.Leaps is { } leaps) _dropped[ride.Rider] = (leaps, _clock + FallsFor);
         // One with wings comes down where nobody can stand. When it dies there or is taken from under them, they hang on the wall for as long as Kiln keeps them, and only then they fall.
         else if (ride.Begun && ride.Horse.Mount.Air is not null && (ride.Fallen || ride.EndsFor is not null || ride.Snapshot.Reason != RideReason.Voluntary)) _dropped[ride.Rider] = (null, _clock + KeptFor + FallsFor);
         ride.NotesItsEnd();
@@ -816,11 +842,15 @@ internal sealed partial class SaddleCoordinator
         _combat.Reset();
         if (_host.IsTickThread)
         {
+            foreach (var horse in _horses.Values) horse.Heat?.ClearGlow(horse.Horse, _host.Fire);
+            _embers?.Clear();
             foreach (var ride in _rides.Values.ToArray())
             {
+                // Once it has let go of the rock nothing says any more that nobody can get down there.
+                var inPlace = ride.InPlace;
                 ride.LetGo();
                 Quietly(() => ride.View?.Stop());
-                Quietly(() => _ = ride.InPlace ? _host.LetGo(ride.Id) : _host.EndRide(ride.Id));
+                Quietly(() => _ = inPlace ? _host.LetGo(ride.Id) : _host.EndRide(ride.Id));
             }
             foreach (var (id, inPlace) in _leaving) Quietly(() => _ = inPlace ? _host.LetGo(id) : _host.EndRide(id));
             foreach (var horse in _afloat.Keys) Quietly(() => _host.FreeReins(horse));
@@ -834,6 +864,7 @@ internal sealed partial class SaddleCoordinator
         _horses.Clear();
         _prompts.Clear();
         _afloat.Clear();
+        _host.Tails.Clear();
         _dropped.Clear();
         _waits.Clear();
         _shoves.Clear();
@@ -844,6 +875,7 @@ internal sealed partial class SaddleCoordinator
         _pulls.Clear();
         _fromUnder.Clear();
         _ails = null;
+        _embers = null;
         if (_falls is { } falls) Quietly(falls.Dispose);
         _falls = null;
         _saidWhy = false;

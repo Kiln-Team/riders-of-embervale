@@ -102,6 +102,9 @@ internal sealed class HorseReins(HorseHold hold, Logger log)
     internal static bool AreOwn(Reins reins, Vector3 speeds) =>
         Math.Abs(speeds.X - reins.Walk) <= 0.05 && Math.Abs(speeds.Y - reins.Canter) <= 0.05 && Math.Abs(speeds.Z - reins.Gallop) <= 0.05;
 
+    /// <summary>Nobody has changed its three speeds, here or elsewhere.</summary>
+    internal bool HasOwn(EntityId horse, Reins reins) => Looks() && Read(horse) is { } now && AreOwn(reins, now);
+
     /// <summary>Its own three, all times the same factor: somebody lets this one run faster or slower for a while, as when it is called (<see cref="HorseArrival"/>).
     /// They are not ours to keep then, and say nothing of the other horses.</summary>
     internal static bool IsHurried(Reins reins, Vector3 speeds)

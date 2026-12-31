@@ -17,7 +17,7 @@ internal sealed partial class WildHerds
     private readonly Dictionary<WildLife, int> _refused = [];
 
     /// <summary>The game and the herds, for one of them.</summary>
-    private sealed class Field(WildHerds herds, IWildHost game, HerdHorse horse, Shore? shore = null) : IPlayHost
+    private sealed partial class Field(WildHerds herds, IWildHost game, HerdHorse horse, Shore? shore = null) : IPlayHost
     {
         public (Probe Found, WorldPosition At) Ground(WorldPosition from, double down) => game.Ground(from, down);
         public (Probe Found, WorldPosition At) Awaits(WorldPosition from, double down) => game.Awaits(from, down);
@@ -87,6 +87,7 @@ internal sealed partial class WildHerds
     /// <summary>Whether its game can be played here at all.</summary>
     private bool MayPlay(WildLife life)
     {
+        if (life.Cools is not null && !host.Rules.WildDens || life.Nests is not null && !host.Rules.WildNests) return false;
         if (life.Plays is not { } plays) return true;
         if (_barred.Contains(life)) return false;
         if (!(plays.Leaps || plays.Dives) || host.CanLeap) return true;
@@ -147,7 +148,7 @@ internal sealed partial class WildHerds
 
     /// <summary>No fall hurts those who are spared just now, nor one that flies: it comes down as it likes.</summary>
     private void HushFalls() => _falls ??= saddle.HushFalls((who, _) =>
-        _spared.TryGetValue(who, out var spared) && saddle.PlayerCharacterOf(who) == spared.Who || Find(who) is { Life.Soars: not null });
+        _spared.TryGetValue(who, out var spared) && saddle.PlayerCharacterOf(who) == spared.Who || Find(who) is { Life.Soars: not null } or { Life.Cools: not null, Plays: true });
 
     private void Spared(double seconds)
     {
@@ -188,6 +189,7 @@ internal sealed partial class WildHerds
         if (!horse.Plays) Rises(horse);
         if (horse.Lost > 0) return true;
         horse.Mind.Fear = 0;
+        if (play is NestMind nest && NestFlies(herd, horse, nest, seconds)) return true;
         var step = play.Step(seconds, horse.At, horse.Yaw, Now(), host.IsExact(horse.Body));
         if (play.Refused is { } why)
         {
@@ -207,6 +209,7 @@ internal sealed partial class WildHerds
     private void Rises(HerdHorse horse)
     {
         LetGo(horse);
+        if (horse.Life.Cools is not null) HushFalls();
         // Its game says whose it is from here on.
         horse.Bond.LetsGo();
         (horse.Plays, horse.Mind.Tires, horse.Mind.Sits, horse.Purrs) = (true, false, false, 0);

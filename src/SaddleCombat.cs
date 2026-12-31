@@ -10,7 +10,7 @@ internal struct SaddleHurtContext
     public EntityId Attacker;
     public EntityId OwnerPlayer;
     public EntityId Source;
-    public int Amount;
+    public int Amount, Fire;
     public HitFlags Flags;
     public HitReaction Reaction;
     /// <summary>The game's number of the blow (one bite, swing or arrow), the same on everybody it meets; 0: it has none.</summary>
@@ -41,7 +41,7 @@ internal interface ISaddleCombatHost
 /// </summary>
 internal sealed class SaddleCombatEngine(ISaddleCombatHost host)
 {
-    private readonly record struct Pair(RideSessionId Ride, EntityId Rider, EntityId Horse, Func<bool> IsCurrent, Func<double>? Health, Func<EntityId, double>? Lets);
+    private readonly record struct Pair(RideSessionId Ride, EntityId Rider, EntityId Horse, Func<bool> IsCurrent, Func<double>? Health, Func<EntityId, double>? Lets, HeatStore? Heat);
 
     private readonly List<Pair> _pairs = [];
     /// <summary>Kiln hands over all hits of a step at once, before any of them counts: what they take of a horse's health together.</summary>
@@ -82,9 +82,9 @@ internal sealed class SaddleCombatEngine(ISaddleCombatHost host)
 
     /// <param name="health">The horse's own (<see cref="HorseBody.Toughness"/>).</param>
     /// <param name="lets">The share of a blow by this enemy that gets through to the two (<see cref="Covering"/>); null: all of it.</param>
-    internal void Track(RideSnapshot ride, Func<bool> isCurrent, Func<double>? health = null, Func<EntityId, double>? lets = null)
+    internal void Track(RideSnapshot ride, Func<bool> isCurrent, Func<double>? health = null, Func<EntityId, double>? lets = null, HeatStore? heat = null)
     {
-        _pairs.Add(new(ride.Id, ride.Rider, ride.Id.Body, isCurrent, health, lets));
+        _pairs.Add(new(ride.Id, ride.Rider, ride.Id.Body, isCurrent, health, lets, heat));
         Listen();
     }
 
@@ -110,6 +110,13 @@ internal sealed class SaddleCombatEngine(ISaddleCombatHost host)
         {
             if (hit.Target != pair.Horse && hit.Target != pair.Rider || !pair.IsCurrent()) continue;
             var status = host.InspectRide(pair.Ride);
+            // Only the fire in an attack. No protection from the ground itself, lava or other direct losses.
+            if (status == RideStatus.Active && hit.Fire > 0 && pair.Heat is { Stops: > 0 } shield && host.Rules.StoredHeat && host.Rules.HeatShield
+                && !hit.Attacker.IsNone && !hit.IsBy(pair.Rider) && !hit.IsBy(pair.Horse))
+            {
+                hit.Amount -= (int)Math.Round(Math.Min(hit.Amount, hit.Fire) * shield.Stops);
+                if (hit.Canceled = hit.Amount <= 0) return;
+            }
             // Claws or a shell stand between an enemy and both of them. What gets through goes on as any blow does.
             if (status == RideStatus.Active && !hit.Attacker.IsNone && !hit.IsBy(pair.Rider) && !hit.IsBy(pair.Horse) && pair.Lets is not null)
             {
@@ -217,6 +224,7 @@ internal sealed class SaddleCombatEngine(ISaddleCombatHost host)
             OwnerPlayer = e.OwnerPlayer,
             Source = e.Source,
             Amount = e.Amount,
+            Fire = e.DamageTypes == 1 << (int)DamageType.Fire ? e.Amount : (e.DamageTypes & 1 << (int)DamageType.Fire) != 0 ? e.DamageByType[DamageType.Fire] : 0,
             Flags = e.Flags,
             Reaction = e.Reaction,
             Blow = e.ImpactId,

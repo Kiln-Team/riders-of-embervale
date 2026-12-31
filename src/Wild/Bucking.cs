@@ -220,8 +220,13 @@ internal sealed class Bucking
     /// <summary>One step on.</summary>
     /// <param name="seconds">The step.</param>
     /// <param name="keys">The player's walk keys or stick: X to the right, Y ahead.</param>
-    internal void Tick(double seconds, Vector2 keys)
+    internal void Tick(double seconds, Vector2 keys, bool? arrived = null)
     {
+        if (arrived is { } there)
+        {
+            if (there) Phase = BuckPhase.Won;
+            return;
+        }
         if (Phase is BuckPhase.Won or BuckPhase.Fell) return;
         if (!float.IsFinite(keys.X) || !float.IsFinite(keys.Y)) keys = default;
         if (keys.Length() > 1) keys = Vector2.Normalize(keys);

@@ -39,7 +39,8 @@ def begin(key, middle, along, joint, mesh=None, on=None):
     on: which of its corners that skin is, where it isn't simply the largest piece."""
     global ZC, SPAN, JOINT, T, body, dip, foot, hand, near
     ZC, SPAN, JOINT = middle, along, joint
-    s = json.loads((ART.parent / f"mounts/drafts/{key}.json").read_text())["seat"]
+    drafts = [ART.parent / f"mounts/drafts/{key}.json", *sorted(ART.parent.glob(f"packs/*/mounts/drafts/{key}.json"))]          # an animal of a content pack has its own there
+    s = json.loads(next((d for d in drafts if d.is_file()), drafts[0]).read_text())["seat"]
     dip, foot, hand = (to_forge(np.array(s[k], float)) for k in ("dip", "foot", "hand"))
     bpy.ops.wm.read_factory_settings(use_empty=True)
     body = trunk(np.load(mesh or film), on)

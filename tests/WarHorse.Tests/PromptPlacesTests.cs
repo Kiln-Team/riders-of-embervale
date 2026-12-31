@@ -53,6 +53,34 @@ public sealed class PromptPlacesTests
         Assert.True(spots.For(Quaternion.Identity, Vector3.One, null, default).X < 0);
     }
 
+    /// <summary>Its back is 43 cm lower while it holds its shoulder down (nest clips, joint saddle), and that is where one gets on then.</summary>
+    [Fact]
+    public void WhereItHoldsItsShoulderDownThePromptGoesDownWithIt()
+    {
+        using var both = TwoMounts.Load();
+        var mount = Mounts.Find("gryphon")!;
+        EntityId ann = new(16), body = new(200);
+        var reach = new FakeReach
+        {
+            Places = { [body] = new(default, Quaternion.Identity, Vector3.One) }, People = { [ann] = (new(-1.7, 0, 0), default) },
+            Lit = { [body] = new(mount, "prompt/get-on", ann) { Plays = true } },
+        };
+        reach.Steps();
+        var part = reach.Picks.Of(ann)!.Value.Part;
+        var spots = PromptSpots.Of(mount, part);
+        foreach (var at in new[] { spots.Left, spots.Right })
+        {
+            Assert.Equal(0.77f, at.Y, 2);
+            Assert.InRange(Vector3.Distance(at, new(0.058f, 0.771f, 0.115f)), 0.2f, 0.5f);
+        }
+        Assert.True(spots.Left.X < 0 && spots.Right.X > 0);
+        // Nobody else's get-on goes down: a tame one stands.
+        reach.Lit[body] = new(mount, "prompt/ride", default);
+        reach.Steps(PromptReach.LooksEvery + 1);
+        Assert.Equal(PromptPart.Saddle, reach.Picks.Of(ann)!.Value.Part);
+        foreach (var other in Mounts.All.Where(one => one != mount)) Assert.Equal(PromptSpots.Of(other), PromptSpots.Of(other, PromptPart.Low));
+    }
+
     private sealed class Near : IEqualityComparer<(float, float)>
     {
         public bool Equals((float, float) a, (float, float) b) => Math.Abs(a.Item1 - b.Item1) < 0.001f && Math.Abs(a.Item2 - b.Item2) < 0.001f;

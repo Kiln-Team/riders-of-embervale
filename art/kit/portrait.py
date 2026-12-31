@@ -6,6 +6,7 @@
 
 PICTURE is the head with nothing behind it (transparent, square, 512 pixels or more), from the side and a little from the front, looking to the picture's right or left as the others do.
 The plate's cloth and metal are the coat's "plate" in mounts/drafts/KEY.code.json: ["#5a3a2a", "#c9a45c"]. Writes icons/portraits/COAT.png and -small.png, icons/hud/COAT.png and -small.png."""
+import argparse
 import json
 import runpy
 import sys
@@ -27,8 +28,8 @@ def script(file, *argv):
         sys.argv = before
 
 
-def main(key, coat, picture):
-    code = json.loads((ROOT / f"mounts/drafts/{key}.code.json").read_text(encoding="utf-8"))
+def main(key, coat, picture, pack=ROOT):
+    code = json.loads((pack / f"mounts/drafts/{key}.code.json").read_text(encoding="utf-8"))
     cloth, metal = next(c for c in code["coats"] if c["key"] == coat)["plate"]
     head = Image.open(picture)
     if head.mode != "RGBA" or head.width != head.height or head.width < 512 or head.getchannel("A").getextrema()[0] != 0:
@@ -42,15 +43,18 @@ def main(key, coat, picture):
         script(ROOT / "art/portraits/hud.py", at)
         small = Image.open(ROOT / "icons/portraits/pegasus-small.png").size
         for folder in ("portraits", "hud"):
-            (ROOT / "icons" / folder).mkdir(parents=True, exist_ok=True)
-        whole.save(ROOT / f"icons/portraits/{coat}.png", optimize=True)
-        whole.resize(small, Image.LANCZOS, reducing_gap=3).save(ROOT / f"icons/portraits/{coat}-small.png", optimize=True)
+            (pack / "icons" / folder).mkdir(parents=True, exist_ok=True)
+        whole.save(pack / f"icons/portraits/{coat}.png", optimize=True)
+        whole.resize(small, Image.LANCZOS, reducing_gap=3).save(pack / f"icons/portraits/{coat}-small.png", optimize=True)
         for name in (f"{coat}.png", f"{coat}-small.png"):
-            Image.open(Path(at) / "icons" / "hud" / name).save(ROOT / "icons" / "hud" / name, optimize=True)
+            Image.open(Path(at) / "icons" / "hud" / name).save(pack / "icons" / "hud" / name, optimize=True)
     print(f"{coat}: icons/portraits and icons/hud, two pictures each")
 
 
 if __name__ == "__main__":
-    if len(sys.argv) != 4:
-        sys.exit(__doc__)
-    main(*sys.argv[1:])
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("key")
+    parser.add_argument("coat")
+    parser.add_argument("picture")
+    parser.add_argument("--pack", type=Path, default=ROOT)
+    main(**vars(parser.parse_args()))

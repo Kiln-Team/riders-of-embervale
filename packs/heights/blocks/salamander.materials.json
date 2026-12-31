@@ -1,0 +1,64 @@
+{
+  "format": 1,
+  "comment": "The fire salamander's materials: art/salamander/paint.py and paint_tack.py, put here by art/salamander/files.sh. The glow is the skin between the plates, the spots and the eyes; how much of it is seen (0 to 1) the code says for each animal by itself (HeatStore.Glow), so the strength here is that of a full store.",
+  "materials": {
+    "salamander.hide.ember": {
+      "albedo": "models/textures/salamander/hide_albedo.png",
+      "normal": "models/textures/salamander/hide_normal.png",
+      "metallicRoughness": "models/textures/salamander/hide_orm.png",
+      "occlusion": "models/textures/salamander/hide_orm.png",
+      "emissive": {
+        "map": "models/textures/salamander/hide_glow.png",
+        "color": "#ffffff",
+        "strength": 4
+      }
+    },
+    "salamander.head.ember": {
+      "albedo": "models/textures/salamander/head_albedo.png",
+      "normal": "models/textures/salamander/head_normal.png",
+      "metallicRoughness": "models/textures/salamander/head_orm.png",
+      "occlusion": "models/textures/salamander/head_orm.png",
+      "emissive": {
+        "map": "models/textures/salamander/head_glow.png",
+        "color": "#ffffff",
+        "strength": 4
+      }
+    },
+    "salamander.leather.ember": {
+      "albedo": "models/textures/salamander/leather_albedo.png",
+      "doubleSided": true,
+      "normal": "models/textures/salamander/leather_normal.png",
+      "metallicRoughness": "models/textures/salamander/leather_orm.png",
+      "occlusion": "models/textures/salamander/leather_orm.png"
+    },
+    "salamander.hide.ash": {
+      "albedo": "models/textures/salamander/ash/hide_albedo.png",
+      "normal": "models/textures/salamander/ash/hide_normal.png",
+      "metallicRoughness": "models/textures/salamander/ash/hide_orm.png",
+      "occlusion": "models/textures/salamander/ash/hide_orm.png",
+      "emissive": {
+        "map": "models/textures/salamander/ash/hide_glow.png",
+        "color": "#ffffff",
+        "strength": 4
+      }
+    },
+    "salamander.head.ash": {
+      "albedo": "models/textures/salamander/ash/head_albedo.png",
+      "normal": "models/textures/salamander/ash/head_normal.png",
+      "metallicRoughness": "models/textures/salamander/ash/head_orm.png",
+      "occlusion": "models/textures/salamander/ash/head_orm.png",
+      "emissive": {
+        "map": "models/textures/salamander/ash/head_glow.png",
+        "color": "#ffffff",
+        "strength": 4
+      }
+    },
+    "salamander.leather.ash": {
+      "albedo": "models/textures/salamander/ash/leather_albedo.png",
+      "doubleSided": true,
+      "normal": "models/textures/salamander/leather_normal.png",
+      "metallicRoughness": "models/textures/salamander/leather_orm.png",
+      "occlusion": "models/textures/salamander/leather_orm.png"
+    }
+  }
+}

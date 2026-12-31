@@ -50,7 +50,7 @@ internal readonly record struct RideStep(double Seconds, WorldPosition At, doubl
 /// <param name="strength">The horse's own (<see cref="HorseNumbers.Strength"/>).</param>
 /// <param name="waits">The waits of its key moves, which outlive the ride; null: they end with it.</param>
 /// <param name="ails">What its moves leave on enemies, which outlives the ride too.</param>
-internal sealed class HorseBlows(IBlowHost host, Mount mount, HorseMoment who, Logger log, double strength = 1, MoveWaits? waits = null, Ails? ails = null)
+internal sealed partial class HorseBlows(IBlowHost host, Mount mount, HorseMoment who, Logger log, double strength = 1, MoveWaits? waits = null, Ails? ails = null)
 {
     internal double Strength { get; set; } = strength;
 
@@ -93,6 +93,7 @@ internal sealed class HorseBlows(IBlowHost host, Mount mount, HorseMoment who, L
     internal double? Most => _move is not null && _blow is { TopSpeed: < double.PositiveInfinity } blow ? blow.TopSpeed : null;
     /// <summary>A move of its rider's keys runs.</summary>
     internal bool Moves => _move is not null;
+    internal bool StrikesBehind => _move?.Behind is { } back && back == _blow;
     /// <summary>Where a leap at an enemy or a snap at one takes it in this step, whatever its rider's keys say; null: they have the reins.</summary>
     internal HandlingOrder? Goes => _pounce?.Order ?? _grab?.Order;
     /// <summary>The state its body shows in place of the gait's while it strikes out of a gait (<see cref="Move.Over"/>); 0: it doesn't.</summary>
@@ -102,7 +103,7 @@ internal sealed class HorseBlows(IBlowHost host, Mount mount, HorseMoment who, L
     internal bool Ready(KeyMove move) => !Striking && move.Held is null && Waits.Left(move) <= 0;
     /// <summary>Whom an animal fighting beside its owner prefers to pounce on or grab when it is in reach; none when ridden.</summary>
     internal EntityId PreferredPrey { get; set; }
-    private MoveWaits Waits => _waits ??= new(() => _now);
+    internal MoveWaits Waits => _waits ??= new(() => _now);
 
     /// <returns>The key move that began in this step, if one did.</returns>
     internal KeyMove? Tick(in RideStep step)
@@ -166,7 +167,7 @@ internal sealed class HorseBlows(IBlowHost host, Mount mount, HorseMoment who, L
         var asked = step.Asks;
         var move = mount.KeyMoves.FirstOrDefault(m => m.Slot == asked);
         if (move is null or { Held: not null } || Waits.Left(move) > 0 || move.Stamina > step.Breath
-            || !(move.Springs is { } springs ? Springs(springs, step, move) : move.Grabs is { } grabs ? Grabs(grabs, step, move) : Begin(move.From(step.Gait), step, move))) return null;
+            || !(move.Springs is { } springs ? Springs(springs, step, move) : move.Grabs is { } grabs ? Grabs(grabs, step, move) : Begin(step.Back && move.Behind is { } back ? back : move.From(step.Gait), step, move))) return null;
         Waits.Starts(move);
         return move;
     }

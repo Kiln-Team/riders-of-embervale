@@ -1,0 +1,132 @@
+{
+  "format": 1,
+  "comment": "Pictures: art/gryphon/game.py, atlas.py and tack.py. gold is the first coat, storm the second: the same shapes, its own models (the feathers' colours) and colour pictures. plume and feather: the colours of the small feathers stand in the model's corners. nest: art/gryphon/nest_model.py.",
+  "materials": {
+    "gryphon.coat.gold": {
+      "albedo": "models/textures/gryphon/coat_albedo.png",
+      "normal": "models/textures/gryphon/coat_normal.png",
+      "metallicRoughness": "models/textures/gryphon/coat_orm.png",
+      "occlusion": "models/textures/gryphon/coat_orm.png"
+    },
+    "gryphon.skin.gold": {
+      "albedo": "models/textures/gryphon/skin_albedo.png",
+      "normal": "models/textures/gryphon/skin_normal.png",
+      "metallicRoughness": "models/textures/gryphon/skin_orm.png",
+      "occlusion": "models/textures/gryphon/skin_orm.png"
+    },
+    "gryphon.plume.gold": {
+      "kind": "dithered",
+      "albedo": "models/textures/gryphon/plume_albedo.png",
+      "normal": "models/textures/gryphon/plume_normal.png",
+      "vertexColor": true,
+      "doubleSided": true,
+      "roughness": 0.78,
+      "metallic": 0
+    },
+    "gryphon.feather.gold": {
+      "kind": "dithered",
+      "albedo": "models/textures/gryphon/feather_albedo.png",
+      "normal": "models/textures/gryphon/feather_normal.png",
+      "vertexColor": true,
+      "doubleSided": true,
+      "metallicRoughness": "models/textures/gryphon/feather_orm.png",
+      "occlusion": "models/textures/gryphon/feather_orm.png"
+    },
+    "gryphon.small.gold": {
+      "albedo": "models/textures/gryphon/small_albedo.png",
+      "normal": "models/textures/gryphon/small_normal.png",
+      "metallicRoughness": "models/textures/gryphon/small_orm.png",
+      "occlusion": "models/textures/gryphon/small_orm.png"
+    },
+    "gryphon.leather": {
+      "albedo": "models/textures/gryphon/leather_albedo.png",
+      "doubleSided": true,
+      "normal": "models/textures/gryphon/leather_normal.png",
+      "metallicRoughness": "models/textures/gryphon/leather_orm.png",
+      "occlusion": "models/textures/gryphon/leather_orm.png"
+    },
+    "gryphon.cloth": {
+      "kind": "cloth",
+      "albedo": "models/textures/gryphon/cloth_albedo.png",
+      "doubleSided": true,
+      "normal": "models/textures/gryphon/cloth_normal.png",
+      "metallicRoughness": "models/textures/gryphon/cloth_orm.png",
+      "occlusion": "models/textures/gryphon/cloth_orm.png"
+    },
+    "gryphon.metal": {
+      "kind": "metal",
+      "albedo": "models/textures/gryphon/metal_albedo.png",
+      "doubleSided": true,
+      "tint": "#ebdfaa",
+      "normal": "models/textures/gryphon/metal_normal.png",
+      "metallicRoughness": "models/textures/gryphon/metal_orm.png",
+      "occlusion": "models/textures/gryphon/metal_orm.png"
+    },
+    "gryphon.nest": {
+      "albedo": "models/textures/gryphon/nest_albedo.png",
+      "normal": "models/textures/gryphon/nest_normal.png",
+      "roughness": 0.92,
+      "metallic": 0
+    },
+    "gryphon.coat.storm": {
+      "albedo": "models/textures/gryphon/storm_coat_albedo.png",
+      "normal": "models/textures/gryphon/coat_normal.png",
+      "metallicRoughness": "models/textures/gryphon/coat_orm.png",
+      "occlusion": "models/textures/gryphon/coat_orm.png"
+    },
+    "gryphon.skin.storm": {
+      "albedo": "models/textures/gryphon/storm_skin_albedo.png",
+      "normal": "models/textures/gryphon/skin_normal.png",
+      "metallicRoughness": "models/textures/gryphon/skin_orm.png",
+      "occlusion": "models/textures/gryphon/skin_orm.png"
+    },
+    "gryphon.plume.storm": {
+      "kind": "dithered",
+      "albedo": "models/textures/gryphon/plume_albedo.png",
+      "normal": "models/textures/gryphon/plume_normal.png",
+      "vertexColor": true,
+      "doubleSided": true,
+      "roughness": 0.78,
+      "metallic": 0
+    },
+    "gryphon.feather.storm": {
+      "kind": "dithered",
+      "albedo": "models/textures/gryphon/storm_feather_albedo.png",
+      "normal": "models/textures/gryphon/feather_normal.png",
+      "vertexColor": true,
+      "doubleSided": true,
+      "metallicRoughness": "models/textures/gryphon/feather_orm.png",
+      "occlusion": "models/textures/gryphon/feather_orm.png"
+    },
+    "gryphon.small.storm": {
+      "albedo": "models/textures/gryphon/storm_small_albedo.png",
+      "normal": "models/textures/gryphon/small_normal.png",
+      "metallicRoughness": "models/textures/gryphon/small_orm.png",
+      "occlusion": "models/textures/gryphon/small_orm.png"
+    },
+    "gryphon.leather.storm": {
+      "albedo": "models/textures/gryphon/storm_leather_albedo.png",
+      "doubleSided": true,
+      "normal": "models/textures/gryphon/leather_normal.png",
+      "metallicRoughness": "models/textures/gryphon/leather_orm.png",
+      "occlusion": "models/textures/gryphon/leather_orm.png"
+    },
+    "gryphon.cloth.storm": {
+      "kind": "cloth",
+      "albedo": "models/textures/gryphon/storm_cloth_albedo.png",
+      "doubleSided": true,
+      "normal": "models/textures/gryphon/cloth_normal.png",
+      "metallicRoughness": "models/textures/gryphon/cloth_orm.png",
+      "occlusion": "models/textures/gryphon/cloth_orm.png"
+    },
+    "gryphon.metal.storm": {
+      "kind": "metal",
+      "albedo": "models/textures/gryphon/storm_metal_albedo.png",
+      "doubleSided": true,
+      "tint": "#e4e8ea",
+      "normal": "models/textures/gryphon/metal_normal.png",
+      "metallicRoughness": "models/textures/gryphon/metal_orm.png",
+      "occlusion": "models/textures/gryphon/metal_orm.png"
+    }
+  }
+}

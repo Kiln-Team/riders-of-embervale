@@ -89,8 +89,10 @@ def main():
     ap.add_argument("clay")
     ap.add_argument("out")
     ap.add_argument("--cell", type=float, default=.03)
+    ap.add_argument("--pack", type=Path)
     a = ap.parse_args()
-    print(a.out, model(ROOT / animal.load(a.animal)["model"]["file"], a.clay, a.out, a.cell), "triangles")
+    animal.use(a.pack)
+    print(a.out, model(animal.root(a.animal) / animal.load(a.animal)["model"]["file"], a.clay, a.out, a.cell), "triangles")
 
 
 if __name__ == "__main__":

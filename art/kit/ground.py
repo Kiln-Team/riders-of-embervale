@@ -146,10 +146,12 @@ def main():
     a.add_argument("--gait", action="append")
     a.add_argument("--all", action="store_true", help="turns, hills, backing up, sideways and turning on the spot too")
     a.add_argument("--between", type=int, default=3)
+    a.add_argument("--pack", type=Path)
     o = a.parse_args()
+    animal.use(o.pack)
     for key in o.animals:
         d = animal.load(key)
-        rig = body.Rig(ROOT / d["model"]["file"], d)
+        rig = body.Rig(animal.root(key) / d["model"]["file"], d)
         for name in o.gait or [*d["gaits"], *(d.get("paces", {}) if o.all else {})]:
             for clip, g in (ways(rig, name) if o.all else gaits.speeds(rig, name)).items():
                 report(rig, clip, g, o.between)

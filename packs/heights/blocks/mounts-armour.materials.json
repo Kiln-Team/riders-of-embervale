@@ -1,0 +1,114 @@
+{
+  "format": 1,
+  "comment": "Made by art/tools/join_mount_armours.py from art/armour/mounts/*.json: change it there.",
+  "materials": {
+    "gryphon.armour.t1": {
+      "kind": "opaque",
+      "albedo": "models/textures/gryphon/armour_t1_albedo.png",
+      "normal": "models/textures/gryphon/armour_t1_normal.png",
+      "metallicRoughness": "models/textures/gryphon/armour_t1_orm.png",
+      "occlusion": "models/textures/gryphon/armour_t1_orm.png",
+      "doubleSided": true
+    },
+    "gryphon.armour.t4": {
+      "kind": "opaque",
+      "albedo": "models/textures/gryphon/armour_t4_albedo.png",
+      "normal": "models/textures/gryphon/armour_t4_normal.png",
+      "metallicRoughness": "models/textures/gryphon/armour_t4_orm.png",
+      "occlusion": "models/textures/gryphon/armour_t4_orm.png",
+      "doubleSided": true
+    },
+    "gryphon.armour.l2": {
+      "kind": "opaque",
+      "albedo": "models/textures/gryphon/armour_l2_albedo.png",
+      "normal": "models/textures/gryphon/armour_l2_normal.png",
+      "metallicRoughness": "models/textures/gryphon/armour_l2_orm.png",
+      "occlusion": "models/textures/gryphon/armour_l2_orm.png",
+      "emissive": {
+        "map": "models/textures/gryphon/armour_l2_glow.png",
+        "strength": 1.7,
+        "exposure": 0.75
+      },
+      "doubleSided": true
+    },
+    "gryphon.armour.l2.soft": {
+      "kind": "dithered",
+      "albedo": "models/textures/gryphon/armour_l2_soft.png",
+      "roughness": 0.85,
+      "metallic": 0,
+      "emissive": {
+        "map": "models/textures/gryphon/armour_l2_soft_glow.png",
+        "strength": 1.4,
+        "exposure": 0.75
+      },
+      "doubleSided": true
+    },
+    "salamander.armour.t1": {
+      "kind": "opaque",
+      "albedo": "models/textures/salamander/armour_t1_albedo.png",
+      "normal": "models/textures/salamander/armour_t1_normal.png",
+      "metallicRoughness": "models/textures/salamander/armour_t1_orm.png",
+      "occlusion": "models/textures/salamander/armour_t1_orm.png",
+      "emissive": {
+        "map": "models/textures/salamander/armour_t1_glow.png",
+        "color": "#ffffff",
+        "strength": 4
+      },
+      "doubleSided": true
+    },
+    "salamander.armour.t1.soft": {
+      "kind": "dithered",
+      "albedo": "models/textures/salamander/t1_soft.png",
+      "normal": "models/textures/salamander/t1_soft_n.png",
+      "metallicRoughness": "models/textures/salamander/t1_soft_orm.png",
+      "occlusion": "models/textures/salamander/t1_soft_orm.png",
+      "doubleSided": true
+    },
+    "salamander.armour.t4": {
+      "kind": "opaque",
+      "albedo": "models/textures/salamander/armour_t4_albedo.png",
+      "normal": "models/textures/salamander/armour_t4_normal.png",
+      "metallicRoughness": "models/textures/salamander/armour_t4_orm.png",
+      "occlusion": "models/textures/salamander/armour_t4_orm.png",
+      "emissive": {
+        "map": "models/textures/salamander/armour_t4_glow.png",
+        "color": "#ffffff",
+        "strength": 4
+      },
+      "doubleSided": true
+    },
+    "salamander.armour.t4.soft": {
+      "kind": "dithered",
+      "albedo": "models/textures/salamander/t4_soft.png",
+      "normal": "models/textures/salamander/t4_soft_n.png",
+      "metallicRoughness": "models/textures/salamander/t4_soft_orm.png",
+      "occlusion": "models/textures/salamander/t4_soft_orm.png",
+      "doubleSided": true
+    },
+    "salamander.armour.l2": {
+      "kind": "opaque",
+      "albedo": "models/textures/salamander/armour_l2_albedo.png",
+      "normal": "models/textures/salamander/armour_l2_normal.png",
+      "metallicRoughness": "models/textures/salamander/armour_l2_orm.png",
+      "occlusion": "models/textures/salamander/armour_l2_orm.png",
+      "emissive": {
+        "map": "models/textures/salamander/armour_l2_glow.png",
+        "strength": 1.7,
+        "exposure": 0.75
+      },
+      "doubleSided": true
+    },
+    "salamander.armour.l2.soft": {
+      "kind": "dithered",
+      "albedo": "models/textures/salamander/l2_soft.png",
+      "roughness": 0.85,
+      "metallic": 0,
+      "emissive": {
+        "map": "models/textures/salamander/l2_soft_glow.png",
+        "strength": 1.4,
+        "exposure": 0.75
+      },
+      "doubleSided": true
+    }
+  }
+}

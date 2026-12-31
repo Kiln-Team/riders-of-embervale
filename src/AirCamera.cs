@@ -38,8 +38,8 @@ internal readonly record struct AirKick(double Up, double Back, double Rises, do
     }
 }
 
-/// <summary>What pushes the view in the air for a moment. The four after the landing only a dragon has: her wings slam open out of a dive, she is over the top of a climb, she throws herself back to stop,
-/// and the view stays over her back out of a dive until she has come round. The very last: a wild one falls away from under whoever sits on it.</summary>
+/// <summary>What pushes the view for a moment. Wings open into rising air or out of a dive. A dragon can also top a climb,
+/// throw herself back to stop and hold the view over her back. A wild one can fall away from its rider.</summary>
 internal enum AirPush { None, TakesOff, Beats, Boosts, Hits, Lands, Opens, Tops, Brakes, Stays, Falls }
 
 /// <summary>How she flies, for where the view hangs (<see cref="AirHang"/>).</summary>
@@ -84,7 +84,7 @@ internal readonly record struct AirHang(double Every, double Bank, (double Up, d
 internal sealed record AirCamera(AirView[] BySpeed, double Eases, (double Seconds, double Most, double Ease) Leads,
     (double Degrees, double Most, double Ease) Tilts, AirKick Beat, AirKick Boost, AirKick TakeOff, AirKick Hit, AirKick Landing)
 {
-    /// <summary>As her wings slam open out of a dive; as she is over the top of a climb; as she throws herself back; and where it hangs meanwhile. No animal's file has them.</summary>
+    /// <summary>When the wings take the weight as they open into lift or out of a dive.</summary>
     internal AirKick Opening { get; init; }
     internal AirKick Top { get; init; }
     internal AirKick Brake { get; init; }
@@ -124,7 +124,7 @@ internal sealed record AirCamera(AirView[] BySpeed, double Eases, (double Second
         var leads = view.Numbers("leads", 3);
         var tilts = view.Has("tilts") ? view.Numbers("tilts", 3) : [0, 0, 0];
         return new(by, view.Number("eases"), (leads[0], leads[1], leads[2]), (tilts[0], tilts[1], tilts[2]),
-            Kick(view, "beat"), Kick(view, "boost"), Kick(view, "takeoff"), Kick(view, "hit"), Kick(view, "landing")) { Fall = Kick(view, "falls") };
+            Kick(view, "beat"), Kick(view, "boost"), Kick(view, "takeoff"), Kick(view, "hit"), Kick(view, "landing")) { Fall = Kick(view, "falls"), Opening = Kick(view, "soar") };
 
         static AirView Stands(double speed, double[] rest) => new(speed, rest[0], rest[1], rest[2]);
     }

@@ -1,0 +1,294 @@
+{
+  "wild/nest-meat": {
+    "en": "Leave raw meat on the outer ledge.",
+    "text": "Posez de la viande crue au bord de la corniche."
+  },
+  "wild/nest-wait": {
+    "en": "Stand clear of the nest. Let it land.",
+    "text": "Éloignez-vous du nid. Laissez-le se poser."
+  },
+  "wild/nest-lay": {
+    "en": "Stay close as you set down the meat.",
+    "text": "Restez près de lui pour poser la viande."
+  },
+  "wild/nest-away": {
+    "en": "Put your weapon away.",
+    "text": "Rangez votre arme."
+  },
+  "wild/nest-back": {
+    "en": "Back away inland until the wings fold.",
+    "text": "Éloignez-vous du bord jusqu'à ce qu'il replie les ailes."
+  },
+  "wild/nest-eat": {
+    "en": "Give it room to eat.",
+    "text": "Laissez-lui la place de manger."
+  },
+  "wild/nest-turn": {
+    "en": "Wait for it to lower a shoulder.",
+    "text": "Attendez qu'il baisse une épaule."
+  },
+  "wild/nest-side": {
+    "en": "Climb on at the low left shoulder.",
+    "text": "Montez du côté de son épaule gauche abaissée."
+  },
+  "wild/nest-out": {
+    "en": "Let it lead you over the valley.",
+    "text": "Laissez-le vous porter au-dessus de la vallée."
+  },
+  "wild/nest-bank-left": {
+    "en": "Bank with it. Hold left.",
+    "text": "Suivez son virage. Maintenez la gauche."
+  },
+  "wild/nest-bank-right": {
+    "en": "Bank with it. Hold right.",
+    "text": "Suivez son virage. Maintenez la droite."
+  },
+  "wild/nest-round": {
+    "en": "Let it turn back toward the feathers.",
+    "text": "Laissez-le revenir vers les plumes."
+  },
+  "wild/nest-right": {
+    "en": "Steer right into the rising feathers.",
+    "text": "Virez à droite vers les plumes qui montent."
+  },
+  "wild/nest-left": {
+    "en": "Steer left into the rising feathers.",
+    "text": "Virez à gauche vers les plumes qui montent."
+  },
+  "wild/nest-straight": {
+    "en": "Glide straight into the feathers.",
+    "text": "Planez tout droit vers les plumes."
+  },
+  "wild/nest-rise": {
+    "en": "Stay in the feathers to climb.",
+    "text": "Restez dans les plumes pour monter."
+  },
+  "wild/nest-home": {
+    "en": "Glide toward the nest ledge.",
+    "text": "Planez vers la corniche du nid."
+  },
+  "wild/nest-flare": {
+    "en": "Hold {0} + {1} to catch the ledge.",
+    "text": "Maintenez {0} + {1} pour saisir le rebord."
+  },
+  "wild/nest-catch": {
+    "en": "Let the talons take hold.",
+    "text": "Laissez ses serres s'accrocher."
+  },
+  "wild/nest-again": {
+    "en": "Missed it. Let it circle back.",
+    "text": "Raté. Laissez-le faire un autre tour."
+  },
+  "wild/no-way": {
+    "en": "It can't get through here, so it sets you down. You can try again.",
+    "text": "Il ne peut pas passer ici et vous dépose. Vous pouvez réessayer."
+  },
+  "cool/no-place": {
+    "en": "Face a tall rock wall with flat ground and a ledge, then try again.",
+    "text": "Regardez une haute paroi avec un sol plat et une corniche, puis réessayez."
+  },
+  "cool/found": {
+    "en": "A vent lies {0} m {1} of you.",
+    "text": "Un évent se trouve à {0} m {1} de vous."
+  },
+  "cool/pour": {
+    "en": "Pour water on the stone",
+    "text": "Verser de l'eau sur la pierre"
+  },
+  "cool/splash": {
+    "en": "Splash the animal",
+    "text": "Asperger l'animal"
+  },
+  "cool/empty": {
+    "en": "Fill a water pouch, watering can, or pump first.",
+    "text": "Remplissez une outre, un arrosoir ou une pompe."
+  },
+  "cool/stone": {
+    "en": "Pour water on the stone by its head.",
+    "text": "Versez de l'eau sur la pierre près de sa tête."
+  },
+  "cool/pouring": {
+    "en": "Let the water soak in.",
+    "text": "Laissez l'eau pénétrer."
+  },
+  "cool/steam": {
+    "en": "Wait for the steam to clear.",
+    "text": "Attendez que la vapeur se dissipe."
+  },
+  "cool/back": {
+    "en": "Back away from the stone.",
+    "text": "Éloignez-vous de la pierre."
+  },
+  "cool/settle": {
+    "en": "Wait for the spots to turn amber.",
+    "text": "Attendez que les taches deviennent ambrées."
+  },
+  "cool/side": {
+    "en": "Crouch and approach from the side.",
+    "text": "Accroupissez-vous et approchez par le côté."
+  },
+  "cool/still": {
+    "en": "It flares up! Stand still.",
+    "text": "Il s'embrase ! Ne bougez plus."
+  },
+  "cool/belly": {
+    "en": "Wait for its belly to drop.",
+    "text": "Attendez que son ventre s'abaisse."
+  },
+  "cool/up": {
+    "en": "Climb on from the side.",
+    "text": "Montez par le côté."
+  },
+  "cool/climb": {
+    "en": "Hold on as it climbs to the ledge.",
+    "text": "Accrochez-vous jusqu'à la corniche."
+  },
+  "cool/down": {
+    "en": "Steer down to the damp seam.",
+    "text": "Descendez vers la fissure humide."
+  },
+  "cool/right": {
+    "en": "Steer right to the damp seam.",
+    "text": "Allez à droite vers la fissure humide."
+  },
+  "cool/left": {
+    "en": "Steer left to the damp seam.",
+    "text": "Allez à gauche vers la fissure humide."
+  },
+  "cool/higher": {
+    "en": "Climb back up to the damp seam.",
+    "text": "Remontez vers la fissure humide."
+  },
+  "cool/stop": {
+    "en": "Stop on the seam until the spots dim.",
+    "text": "Restez sur la fissure jusqu'à ce que les taches ternissent."
+  },
+  "cool/pool-right": {
+    "en": "Steer right toward the pool.",
+    "text": "Allez à droite vers le bassin."
+  },
+  "cool/pool-left": {
+    "en": "Steer left toward the pool.",
+    "text": "Allez à gauche vers le bassin."
+  },
+  "cool/pool": {
+    "en": "Steer down to the pool.",
+    "text": "Descendez jusqu'au bassin."
+  },
+  "cool/return": {
+    "en": "Too hot! Hold on for another try.",
+    "text": "Trop chaud ! Accrochez-vous pour réessayer."
+  },
+  "cool/land": {
+    "en": "Hold on until you reach the ground.",
+    "text": "Accrochez-vous jusqu'au sol."
+  },
+  "cool/safe": {
+    "en": "Hold on while it finds its footing.",
+    "text": "Accrochez-vous pendant qu'il cherche un appui."
+  },
+  "livery/salamander-ember": {
+    "en": "Fire Salamander",
+    "text": "Salamandre de feu"
+  },
+  "livery/gryphon-gold": {
+    "en": "Gryphon",
+    "text": "Griffon"
+  },
+  "coat/salamander-ember": {
+    "en": "Fire Salamander",
+    "text": "Salamandre de feu"
+  },
+  "coat/gryphon-gold": {
+    "en": "Gryphon",
+    "text": "Griffon"
+  },
+  "admin/nest": {
+    "en": "Its nest lies {0} m {1} of you. Bring raw meat.",
+    "text": "Son nid se trouve à {0} m {1} de vous. Apportez de la viande crue."
+  },
+  "admin/nest-no-place": {
+    "en": "There is no ledge for a nest near you. Stand at the edge of a cliff and try again.",
+    "text": "Aucune corniche ne convient à un nid près de vous. Placez-vous au bord d'une falaise et réessayez."
+  },
+  "move/talons": {
+    "en": "Talons",
+    "text": "Serres"
+  },
+  "move/beak": {
+    "en": "Beak",
+    "text": "Bec"
+  },
+  "move/bite": {
+    "en": "Bite (Back for tail)",
+    "text": "Morsure (Reculer : coup de queue)"
+  },
+  "move/trail": {
+    "en": "Ember Trail",
+    "text": "Traînée de braises"
+  },
+  "move/end-trail": {
+    "en": "End trail",
+    "text": "Arrêter la traînée"
+  },
+  "move/shield": {
+    "en": "Heat Shield",
+    "text": "Bouclier thermique"
+  },
+  "move/updraft": {
+    "en": "Updraft",
+    "text": "Courant ascendant"
+  },
+  "move/strike": {
+    "en": "Diving Strike",
+    "text": "Attaque en piqué"
+  },
+  "salamander:horse/kind": {
+    "en": "Fire Salamander",
+    "text": "Salamandre de feu"
+  },
+  "gryphon:horse/kind": {
+    "en": "Gryphon",
+    "text": "Griffon"
+  },
+  "salamander:wild/horse": {
+    "en": "Wild Fire Salamander",
+    "text": "Salamandre de feu sauvage"
+  },
+  "gryphon:wild/horse": {
+    "en": "Wild Gryphon",
+    "text": "Griffon sauvage"
+  },
+  "salamander:wild/no-food": {
+    "en": "It eats raw meat. You have none with you.",
+    "text": "Elle mange de la viande crue. Vous n'en avez pas sur vous."
+  },
+  "gryphon:wild/no-food": {
+    "en": "It eats raw meat. You have none with you.",
+    "text": "Il mange de la viande crue. Vous n'en avez pas sur vous."
+  },
+  "gryphon:admin/also-called": {
+    "en": "griffin, griffon",
+    "text": "griffon, griffin"
+  },
+  "salamander:admin/also-called": {
+    "en": "fire salamander",
+    "text": "salamandre"
+  },
+  "livery/salamander-ash": {
+    "en": "Ash Salamander",
+    "text": "Salamandre de cendre"
+  },
+  "livery/gryphon-storm": {
+    "en": "Storm Gryphon",
+    "text": "Griffon des tempêtes"
+  },
+  "coat/salamander-ash": {
+    "en": "Ash Salamander",
+    "text": "Salamandre de cendre"
+  },
+  "coat/gryphon-storm": {
+    "en": "Storm Gryphon",
+    "text": "Griffon des tempêtes"
+  }
+}

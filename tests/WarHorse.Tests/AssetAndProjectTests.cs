@@ -73,11 +73,14 @@ public sealed class AssetAndProjectTests
         // Must never hardwire a machine-specific or dead Kiln worktree path as a default.
         Assert.DoesNotContain("/mnt/", text, StringComparison.OrdinalIgnoreCase);
         Assert.DoesNotContain("KilnCandidateRoot", text, StringComparison.OrdinalIgnoreCase);
-        // Project, package feed and tests name one Kiln release. What a player needs is that one or a newer one: their own game cooks the models, and only a newer cook may take them.
+        // Local test builds use the matching local feed. The player requirement starts at the corresponding release.
         var sdk = doc.Root!.Attribute("Sdk")!.Value.Split('/')[1];
-        var needs = doc.Descendants("KilnDependency").Single().Attribute("Version")!.Value.Replace(">=", "", StringComparison.Ordinal);
-        Assert.True(Numbers(needs).AsSpan().SequenceCompareTo(Numbers(sdk)) >= 0, $"built with Kiln {sdk}, but it is content with {needs}");
-        Assert.Contains($"/{sdk}/sdk/feed/", File.ReadAllText(Path.Combine(RepoRoot, "nuget.config")), StringComparison.Ordinal);
+        var release = sdk.Split(".local.", StringSplitOptions.None)[0];
+        var needs = KilnRange(doc).Split(' ')[0][2..];
+        Assert.True(Numbers(needs).AsSpan().SequenceCompareTo(Numbers(release)) >= 0, $"built with Kiln {sdk}, but it is content with {needs}");
+        var feed = XDocument.Load(Path.Combine(RepoRoot, "nuget.config")).Descendants("add").Single(e => e.Attribute("key")?.Value == "kiln").Attribute("value")!.Value;
+        if (sdk == release) Assert.Contains($"/{sdk}/sdk/feed/", feed, StringComparison.Ordinal);
+        else Assert.Equal("kiln-feed", feed);
         Assert.Contains($"Include=\"Kiln.TestKit\" Version=\"{sdk}\"",
             File.ReadAllText(Path.Combine(RepoRoot, "tests", "WarHorse.Tests", "WarHorse.Tests.csproj")), StringComparison.Ordinal);
 
@@ -89,15 +92,51 @@ public sealed class AssetAndProjectTests
 
     private static int[] Numbers(string version) => [.. Regex.Matches(version, "[0-9]+").Select(m => int.Parse(m.Value, CultureInfo.InvariantCulture))];
 
+    private static string KilnRange(XDocument project) =>
+        project.Descendants("KilnDependency").Single(e => e.Attribute("Include")?.Value == "kiln").Attribute("Version")!.Value;
+
+    [Fact]
+    public void RidersAndHeightsRequireKilnWithDependentsOnBothReleaseLines()
+    {
+        const string supported = ">=0.2.0-dev.33.46 <1.0.0-beta.1 || >=1.0.3-beta.1";
+        Assert.Equal(supported, KilnRange(XDocument.Load(Path.Combine(RepoRoot, "WarHorse.csproj"))));
+        using var pack = JsonDocument.Parse(File.ReadAllText(Path.Combine(RepoRoot, "packs", "heights", "kiln.mod.json")));
+        Assert.Equal(supported, pack.RootElement.GetProperty("dependencies").GetProperty("kiln").GetString());
+    }
+
+    /// <summary>Whoever had an older one was never told of a newer: nothing said where Kiln would find it. What is asked is what the build wrote, not the project.</summary>
+    [Fact]
+    public void TheLauncherIsToldWhereNewerVersionsAre()
+    {
+        Updates(File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "WarHorse.kiln.mod.json")), "v1.0.0-beta.7", "kiln-warhorse-{version}.kiln");
+        Updates(File.ReadAllText(Path.Combine(RepoRoot, "packs", "heights", "kiln.mod.json")), "heights-v1.0.0", "kiln-warhorse-heights-{version}.kiln");
+
+        static void Updates(string manifest, string tag, string asset)
+        {
+            using var mod = JsonDocument.Parse(manifest);
+            var updates = mod.RootElement.GetProperty("updates");
+            string? Of(string name) => updates.TryGetProperty(name, out var value) ? value.GetString() : null;
+            Assert.Equal("github", Of("provider"));
+            Assert.Equal("Kiln-Team/riders-of-embervale", Of("repository"));
+            // Ours are all marked pre-release on GitHub, and those don't count on the usual channel.
+            Assert.Equal("prerelease", Of("channel"));
+            Assert.Equal(asset, Of("asset"));
+            // Two mods in one repository: neither may take the other's releases for its own.
+            var pattern = (Of("tagPattern") ?? "v{version}").Split("{version}");
+            Assert.True(tag.StartsWith(pattern[0], StringComparison.Ordinal) && char.IsAsciiDigit(tag[pattern[0].Length]));
+        }
+    }
+
     /// <summary>The changelog still named a Kiln from two releases before.</summary>
     [Theory]
     [InlineData("README.md"), InlineData("CHANGELOG.md")]
     public void WhatPlayersReadNamesTheKilnTheModAsksFor(string file)
     {
-        var needs = XDocument.Load(Path.Combine(RepoRoot, "WarHorse.csproj")).Descendants("KilnDependency").Single().Attribute("Version")!.Value.Replace(">=", "", StringComparison.Ordinal);
-        var named = Regex.Match(File.ReadAllText(Path.Combine(RepoRoot, file)), "(?:needs|Requires) \\**Kiln ([0-9][0-9a-z.-]*[0-9])");
-        Assert.True(named.Success, $"{file} doesn't say which Kiln the mod needs");
-        Assert.Equal(needs, named.Groups[1].Value);
+        var needs = KilnRange(XDocument.Load(Path.Combine(RepoRoot, "WarHorse.csproj"))).Split(" || ")
+            .Select(range => range.Split(' ')[0][2..]).ToArray();
+        var line = File.ReadLines(Path.Combine(RepoRoot, file)).First(l => l.Contains("needs **Kiln ") || l.StartsWith("Requires Kiln ", StringComparison.Ordinal));
+        var named = Regex.Matches(line, "Kiln ([0-9][0-9a-z.-]*[0-9])").Select(m => m.Groups[1].Value).ToArray();
+        Assert.Equal(needs, named);
     }
 
     [Fact]

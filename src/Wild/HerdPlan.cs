@@ -91,17 +91,36 @@ internal sealed record HerdPlan(HerdSquare Square, HerdKind Kind, ulong Seed, do
 
     internal static HerdPlan Of(ulong world, HerdSquare square)
     {
-        // The horses' herds stand where they stood before there were others.
-        var seed = square.Map.Length == 0 ? WildDice.Mix(world, (ulong)(uint)square.X, (ulong)(uint)square.Z, (ulong)HerdKind.Field)
-            : WildDice.Mix(world, (ulong)(uint)square.X, (ulong)(uint)square.Z, (ulong)HerdKind.Field, WildDice.Of(square.Map));
+        var (seed, life) = (SeedOf(world, square), LifeOf(square));
         var dice = new WildDice(seed);
-        return new(square, HerdKind.Field, seed, dice.Share(), dice.Whole(LifeOf(square).Herd.Least, LifeOf(square).Herd.Most));
+        var luck = dice.Share();
+        return new(square, HerdKind.Field, seed, life.Spread > 1 ? Among(world, square, life.Spread, luck) : luck, dice.Whole(life.Herd.Least, life.Herd.Most));
+    }
+
+    // The horses' herds stand where they stood before there were others.
+    private static ulong SeedOf(ulong world, HerdSquare square) => square.Map.Length == 0
+        ? WildDice.Mix(world, (ulong)(uint)square.X, (ulong)(uint)square.Z, (ulong)HerdKind.Field)
+        : WildDice.Mix(world, (ulong)(uint)square.X, (ulong)(uint)square.Z, (ulong)HerdKind.Field, WildDice.Of(square.Map));
+
+    /// <summary>The luck of a square among those around it (<see cref="WildLife.Spread"/>): of 16 squares one has less than a sixteenth, the next less than two, and so on. Over the whole map it is as even as ever.</summary>
+    private static double Among(ulong world, HerdSquare square, int spread, double luck)
+    {
+        var (x, z) = (Math.DivRem(square.X, spread).Quotient * spread, Math.DivRem(square.Z, spread).Quotient * spread);
+        var less = 0;
+        for (var i = 0; i < spread * spread; i++)
+            if (new WildDice(SeedOf(world, square with { X = x + i % spread, Z = z + i / spread })).Share() < luck) less++;
+        return (less + new WildDice(WildDice.Mix(SeedOf(world, square), 3)).Share()) / (spread * spread);
     }
 
     /// <summary>The spots the herd may stand on, in the order they are looked at: first the places in this square that are known to be good (<see cref="WildWaters.Known"/>).
     /// None of the others is so near the edge that two herds meet.</summary>
     internal IEnumerable<Flat> Spots()
     {
+        if (Life.Cools is { } cool)
+        {
+            foreach (var site in cool.In(Square)) yield return cool.Home(site);
+            yield break;
+        }
         foreach (var known in KnownIn(Square, Life)) yield return known;
         var dice = new WildDice(WildDice.Mix(Seed, 1));
         const double edge = WildNumbers.HerdRoams + WildNumbers.HerdWide;
@@ -117,6 +136,7 @@ internal sealed record HerdPlan(HerdSquare Square, HerdKind Kind, ulong Seed, do
     internal static int SpotsOf(HerdSquare square)
     {
         var life = LifeOf(square);
+        if (life.Cools is { } cool) return cool.In(square).Count();
         return (life.Spots + KnownIn(square, life).Count()) * life.SearchedTimes;
     }
 
@@ -125,11 +145,21 @@ internal sealed record HerdPlan(HerdSquare Square, HerdKind Kind, ulong Seed, do
     internal WildHorseDeal Horse(int place, int turn, IReadOnlyList<string> coats)
     {
         var seed = WildDice.Mix(Seed, 2, (ulong)place, (ulong)turn);
-        var coat = Coat(seed, coats);
-        return new(place, turn, seed, HorseGifts.Deal(seed, place == 0 ? Life.LeadBetter : 0, Liveries.Flies(coat)), coat);
+        // Whoever comes to a nest after another one has its coat: one nest, one coat, for good.
+        var coat = Coat(Life.Nests is null ? seed : Seed, coats, Life.Often);
+        var better = place == 0 ? Life.LeadBetter : 0;
+        if (Life.Cools is { } cool && cool.In(Square).FirstOrDefault() is { Old: true }) better += cool.Better;
+        return new(place, turn, seed, HorseGifts.Deal(seed, better, Liveries.Flies(coat)), coat);
     }
 
     /// <summary>Each coat draws a number for this horse, and the highest wins. When coats are added only the horses change that get a new one.</summary>
-    internal static string Coat(ulong seed, IReadOnlyList<string> coats) =>
-        coats.Count == 0 ? Liveries.Default : coats.MaxBy(coat => WildDice.Mix(seed, WildDice.Of(coat)))!;
+    /// <param name="often">How many times as often as another one a coat wins (<see cref="WildLife.Often"/>). Without any all win equally often.</param>
+    internal static string Coat(ulong seed, IReadOnlyList<string> coats, IReadOnlyDictionary<string, double>? often = null)
+    {
+        if (coats.Count == 0) return Liveries.Default;
+        ulong Draws(string coat) => WildDice.Mix(seed, WildDice.Of(coat));
+        if (often is not { Count: > 0 }) return coats.MaxBy(Draws)!;
+        // The number as a share between 0 and 1, to the power of 1 / often: so one with 3 wins three times out of four against one with 1.
+        return coats.MaxBy(coat => Math.Log(((Draws(coat) >> 11) + 0.5) / (1UL << 53)) / often.GetValueOrDefault(coat, 1))!;
+    }
 }

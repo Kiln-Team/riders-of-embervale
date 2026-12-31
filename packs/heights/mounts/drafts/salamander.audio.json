@@ -1,0 +1,1007 @@
+{
+  "comment": "The cues of the salamander: steps for the pack's cook.json. Written by art/sound/heights.py; `src` is as seen from assets/.",
+  "guidNamespace": "29f27f96-2232-5f9a-99bf-db56aad135ef",
+  "steps": [
+    {
+      "tool": "soundcook",
+      "op": "sound",
+      "name": "salamander.call-1",
+      "src": "../audio/mounts/salamander/call-1.wav",
+      "channels": "mono"
+    },
+    {
+      "tool": "soundcook",
+      "op": "sound",
+      "name": "salamander.call-2",
+      "src": "../audio/mounts/salamander/call-2.wav",
+      "channels": "mono"
+    },
+    {
+      "tool": "soundcook",
+      "op": "sound",
+      "name": "salamander.chirp-1",
+      "src": "../audio/mounts/salamander/chirp-1.wav",
+      "channels": "mono"
+    },
+    {
+      "tool": "soundcook",
+      "op": "sound",
+      "name": "salamander.chirp-2",
+      "src": "../audio/mounts/salamander/chirp-2.wav",
+      "channels": "mono"
+    },
+    {
+      "tool": "soundcook",
+      "op": "sound",
+      "name": "salamander.dies-1",
+      "src": "../audio/mounts/salamander/dies-1.wav",
+      "channels": "mono"
+    },
+    {
+      "tool": "soundcook",
+      "op": "sound",
+      "name": "salamander.dies-2",
+      "src": "../audio/mounts/salamander/dies-2.wav",
+      "channels": "mono"
+    },
+    {
+      "tool": "soundcook",
+      "op": "sound",
+      "name": "salamander.flees-1",
+      "src": "../audio/mounts/salamander/flees-1.wav",
+      "channels": "mono"
+    },
+    {
+      "tool": "soundcook",
+      "op": "sound",
+      "name": "salamander.flees-2",
+      "src": "../audio/mounts/salamander/flees-2.wav",
+      "channels": "mono"
+    },
+    {
+      "tool": "soundcook",
+      "op": "sound",
+      "name": "salamander.greets-1",
+      "src": "../audio/mounts/salamander/greets-1.wav",
+      "channels": "mono"
+    },
+    {
+      "tool": "soundcook",
+      "op": "sound",
+      "name": "salamander.greets-2",
+      "src": "../audio/mounts/salamander/greets-2.wav",
+      "channels": "mono"
+    },
+    {
+      "tool": "soundcook",
+      "op": "sound",
+      "name": "salamander.hiss-1",
+      "src": "../audio/mounts/salamander/hiss-1.wav",
+      "channels": "mono"
+    },
+    {
+      "tool": "soundcook",
+      "op": "sound",
+      "name": "salamander.hiss-2",
+      "src": "../audio/mounts/salamander/hiss-2.wav",
+      "channels": "mono"
+    },
+    {
+      "tool": "soundcook",
+      "op": "sound",
+      "name": "salamander.hurt-1",
+      "src": "../audio/mounts/salamander/hurt-1.wav",
+      "channels": "mono"
+    },
+    {
+      "tool": "soundcook",
+      "op": "sound",
+      "name": "salamander.hurt-2",
+      "src": "../audio/mounts/salamander/hurt-2.wav",
+      "channels": "mono"
+    },
+    {
+      "tool": "soundcook",
+      "op": "sound",
+      "name": "salamander.trusts-1",
+      "src": "../audio/mounts/salamander/trusts-1.wav",
+      "channels": "mono"
+    },
+    {
+      "tool": "soundcook",
+      "op": "cue",
+      "name": "salamander-call",
+      "sounds": [
+        "salamander.call-1",
+        "salamander.call-2"
+      ],
+      "scene": "Sfx",
+      "positional": {
+        "min": 8,
+        "max": 90
+      },
+      "volume": 0.47,
+      "volumeRandomness": 0.047,
+      "pitch": 1,
+      "pitchRandomness": 0.03,
+      "maxCount": 2,
+      "stealingMode": "Furthest"
+    },
+    {
+      "tool": "soundcook",
+      "op": "cue",
+      "name": "salamander-flees",
+      "sounds": [
+        "salamander.flees-1",
+        "salamander.flees-2"
+      ],
+      "scene": "Sfx",
+      "positional": {
+        "min": 8,
+        "max": 90
+      },
+      "volume": 0.36,
+      "volumeRandomness": 0.036,
+      "pitch": 1,
+      "pitchRandomness": 0.03,
+      "maxCount": 2,
+      "stealingMode": "Furthest"
+    },
+    {
+      "tool": "soundcook",
+      "op": "cue",
+      "name": "salamander-greets",
+      "sounds": [
+        "salamander.greets-1",
+        "salamander.greets-2"
+      ],
+      "scene": "Sfx",
+      "positional": {
+        "min": 3,
+        "max": 35
+      },
+      "volume": 0.19,
+      "volumeRandomness": 0.019,
+      "pitch": 1,
+      "pitchRandomness": 0.04,
+      "maxCount": 2,
+      "stealingMode": "Furthest"
+    },
+    {
+      "tool": "soundcook",
+      "op": "cue",
+      "name": "salamander-trusts",
+      "sounds": [
+        "salamander.trusts-1"
+      ],
+      "scene": "Sfx",
+      "positional": {
+        "min": 3,
+        "max": 32
+      },
+      "volume": 0.25,
+      "volumeRandomness": 0.025,
+      "pitch": 1,
+      "pitchRandomness": 0.03,
+      "maxCount": 2,
+      "stealingMode": "Furthest"
+    },
+    {
+      "tool": "soundcook",
+      "op": "cue",
+      "name": "salamander-chirp",
+      "sounds": [
+        "salamander.chirp-1",
+        "salamander.chirp-2"
+      ],
+      "scene": "Sfx",
+      "positional": {
+        "min": 2,
+        "max": 20
+      },
+      "volume": 0.12,
+      "volumeRandomness": 0.012,
+      "pitch": 1,
+      "pitchRandomness": 0.05,
+      "maxCount": 2,
+      "stealingMode": "Furthest"
+    },
+    {
+      "tool": "soundcook",
+      "op": "cue",
+      "name": "salamander-hiss",
+      "sounds": [
+        "salamander.hiss-1",
+        "salamander.hiss-2"
+      ],
+      "scene": "Sfx",
+      "positional": {
+        "min": 4,
+        "max": 45
+      },
+      "volume": 0.17,
+      "volumeRandomness": 0.017,
+      "pitch": 0.8,
+      "pitchRandomness": 0.04,
+      "maxCount": 2,
+      "stealingMode": "Furthest"
+    },
+    {
+      "tool": "soundcook",
+      "op": "cue",
+      "name": "salamander-hurt",
+      "sounds": [
+        "salamander.hurt-1",
+        "salamander.hurt-2"
+      ],
+      "scene": "Sfx",
+      "positional": {
+        "min": 4,
+        "max": 45
+      },
+      "volume": 0.28,
+      "volumeRandomness": 0.028,
+      "pitch": 0.95,
+      "pitchRandomness": 0.08,
+      "maxCount": 2,
+      "stealingMode": "Furthest"
+    },
+    {
+      "tool": "soundcook",
+      "op": "cue",
+      "name": "salamander-dies",
+      "sounds": [
+        "salamander.dies-1",
+        "salamander.dies-2"
+      ],
+      "scene": "Sfx",
+      "positional": {
+        "min": 4,
+        "max": 45
+      },
+      "volume": 0.22,
+      "volumeRandomness": 0.022,
+      "pitch": 0.95,
+      "pitchRandomness": 0.03,
+      "maxCount": 2,
+      "stealingMode": "Furthest"
+    },
+    {
+      "tool": "soundcook",
+      "op": "cue",
+      "name": "salamander-breath",
+      "comment": "the game's own: enemy_vukamama_breath_01, enemy_vukamama_breath_02, enemy_vukamama_breath_03, enemy_vukamama_breath_06",
+      "sounds": [
+        "65e63488-f9db-4203-b360-ad87248d1230",
+        "d8279b7f-afdd-4ca1-9382-e3be2472a4b0",
+        "e5df3843-305a-48dd-a248-1428e4e11ff0",
+        "549894d8-93fb-4d7d-9c05-8385e456312f"
+      ],
+      "scene": "Sfx",
+      "positional": {
+        "min": 1,
+        "max": 12
+      },
+      "volume": 0.1,
+      "volumeRandomness": 0.01,
+      "pitch": 0.82,
+      "pitchRandomness": 0.05,
+      "maxCount": 2,
+      "stealingMode": "Furthest",
+      "avoidRepeatingLastX": 1
+    },
+    {
+      "tool": "soundcook",
+      "op": "cue",
+      "name": "salamander-blow",
+      "comment": "the game's own: enemy_vukamama_breath_04, enemy_vukamama_breath_05, enemy_vukamama_breath_07, enemy_vukamama_breath_08",
+      "sounds": [
+        "f3d6025c-7348-4c10-93ba-d834c61a2bed",
+        "7a3faa03-0c46-4271-afdc-f5708f631bb1",
+        "1759a68e-f561-43fe-8d2f-700b5478229a",
+        "07dd58a3-b1df-4ebf-a612-c365d537ae0a"
+      ],
+      "scene": "Sfx",
+      "positional": {
+        "min": 2,
+        "max": 22
+      },
+      "volume": 0.16,
+      "volumeRandomness": 0.016,
+      "pitch": 0.88,
+      "pitchRandomness": 0.05,
+      "maxCount": 2,
+      "stealingMode": "Furthest",
+      "avoidRepeatingLastX": 1
+    },
+    {
+      "tool": "soundcook",
+      "op": "cue",
+      "name": "salamander-pad",
+      "comment": "the game's own: enemy_mushroom_footstep_walk_02, enemy_mushroom_footstep_walk_03, enemy_mushroom_footstep_walk_04, enemy_mushroom_footstep_walk_05, enemy_mushroom_footstep_walk_06, enemy_mushroom_footstep_walk_07",
+      "sounds": [
+        "e5a5df4c-2347-46ba-993e-12ec8f957c99",
+        "4a2e3fc1-615d-46d5-859f-0d0558013211",
+        "4dc75bf0-49b0-4d34-93bf-7dde489bd9bd",
+        "ccf4bde8-a673-4e4a-98fd-50d5f673c112",
+        "22f10934-275f-4f89-82f0-c88fe207a400",
+        "6bdc9169-ee00-4da7-8b06-33a966b83647"
+      ],
+      "scene": "Sfx",
+      "positional": {
+        "min": 2,
+        "max": 24
+      },
+      "volume": 0.093,
+      "volumeRandomness": 0.009,
+      "pitch": 0.82,
+      "pitchRandomness": 0.1,
+      "maxCount": 8,
+      "stealingMode": "Furthest",
+      "avoidRepeatingLastX": 3
+    },
+    {
+      "tool": "soundcook",
+      "op": "cue",
+      "name": "salamander-peel",
+      "comment": "the game's own: player_footstep_wet_walk_01, player_footstep_wet_walk_02, player_footstep_wet_walk_03, player_footstep_wet_walk_04, player_footstep_wet_walk_05, player_footstep_wet_walk_06, player_footstep_wet_walk_07, player_footstep_wet_walk_08, player_footstep_wet_walk_09, player_footstep_wet_walk_10",
+      "sounds": [
+        "88afc28e-b7e4-419f-a41d-4109ea13ce4b",
+        "fcdc399a-9f1f-4794-95b0-5ecb8df68c64",
+        "af5bd748-9707-4589-aafc-e35eeb541583",
+        "a49ac974-a8d6-4255-aa35-82ce38190b86",
+        "14434ad1-da45-487b-bc32-f26b3ae8d137",
+        "cfba3530-9a75-4b9f-a600-c1f8508ccc3a",
+        "81a391e7-b626-4aa0-91c4-b69302af352a",
+        "f8216e64-714e-4e58-95cf-e22df113cdcc",
+        "9b4d127f-8a35-45ab-8ffa-fca3762760c4",
+        "4583ccc1-d17a-4fc0-bfda-9c7d3b42d788"
+      ],
+      "scene": "Sfx",
+      "positional": {
+        "min": 1,
+        "max": 14
+      },
+      "volume": 0.069,
+      "volumeRandomness": 0.007,
+      "pitch": 0.78,
+      "pitchRandomness": 0.08,
+      "maxCount": 8,
+      "stealingMode": "Furthest",
+      "avoidRepeatingLastX": 3
+    },
+    {
+      "tool": "soundcook",
+      "op": "cue",
+      "name": "salamander-trot",
+      "comment": "the game's own: enemy_mushroom_footstep_walk_02, enemy_mushroom_footstep_walk_03, enemy_mushroom_footstep_walk_04, enemy_mushroom_footstep_walk_05, enemy_mushroom_footstep_walk_06, enemy_mushroom_footstep_walk_07",
+      "sounds": [
+        "e5a5df4c-2347-46ba-993e-12ec8f957c99",
+        "4a2e3fc1-615d-46d5-859f-0d0558013211",
+        "4dc75bf0-49b0-4d34-93bf-7dde489bd9bd",
+        "ccf4bde8-a673-4e4a-98fd-50d5f673c112",
+        "22f10934-275f-4f89-82f0-c88fe207a400",
+        "6bdc9169-ee00-4da7-8b06-33a966b83647"
+      ],
+      "scene": "Sfx",
+      "positional": {
+        "min": 2,
+        "max": 30
+      },
+      "volume": 0.12,
+      "volumeRandomness": 0.012,
+      "pitch": 0.8,
+      "pitchRandomness": 0.1,
+      "maxCount": 8,
+      "stealingMode": "Furthest",
+      "avoidRepeatingLastX": 3
+    },
+    {
+      "tool": "soundcook",
+      "op": "cue",
+      "name": "salamander-run",
+      "comment": "the game's own: enemy_mushroom_footstep_walk_02, enemy_mushroom_footstep_walk_03, enemy_mushroom_footstep_walk_04, enemy_mushroom_footstep_walk_05, enemy_mushroom_footstep_walk_06, enemy_mushroom_footstep_walk_07",
+      "sounds": [
+        "e5a5df4c-2347-46ba-993e-12ec8f957c99",
+        "4a2e3fc1-615d-46d5-859f-0d0558013211",
+        "4dc75bf0-49b0-4d34-93bf-7dde489bd9bd",
+        "ccf4bde8-a673-4e4a-98fd-50d5f673c112",
+        "22f10934-275f-4f89-82f0-c88fe207a400",
+        "6bdc9169-ee00-4da7-8b06-33a966b83647"
+      ],
+      "scene": "Sfx",
+      "positional": {
+        "min": 3,
+        "max": 45
+      },
+      "volume": 0.22,
+      "volumeRandomness": 0.022,
+      "pitch": 0.75,
+      "pitchRandomness": 0.1,
+      "maxCount": 8,
+      "stealingMode": "Furthest",
+      "avoidRepeatingLastX": 3
+    },
+    {
+      "tool": "soundcook",
+      "op": "cue",
+      "name": "salamander-leap",
+      "comment": "the game's own: Enemy_vukah_elite_whoosh_01, Enemy_vukah_elite_whoosh_02, Enemy_vukah_elite_whoosh_03, Enemy_vukah_elite_whoosh_04",
+      "sounds": [
+        "4680ac97-60ce-4471-a2b0-55b886c6f5a2",
+        "b76dbe41-c047-4199-ad1f-c0afafbadb58",
+        "0e5d9d40-2a26-4928-91b8-78dff7acb8e9",
+        "d083f20f-ff67-46c5-a1f1-c1b85eed5e80"
+      ],
+      "scene": "Sfx",
+      "positional": {
+        "min": 3,
+        "max": 40
+      },
+      "volume": 0.15,
+      "volumeRandomness": 0.015,
+      "pitch": 0.78,
+      "pitchRandomness": 0.06,
+      "maxCount": 3,
+      "stealingMode": "Furthest",
+      "avoidRepeatingLastX": 1
+    },
+    {
+      "tool": "soundcook",
+      "op": "cue",
+      "name": "salamander-land",
+      "comment": "the game's own: player_pet_yak_bodyfall_01, player_pet_yak_bodyfall_02, player_pet_yak_bodyfall_03",
+      "sounds": [
+        "ea9e0df5-e486-4b44-9367-4555611f603a",
+        "124eaac7-fe9f-4406-876c-319b6303be9c",
+        "faf09a49-ed96-4b85-949a-87d93d54e564"
+      ],
+      "scene": "Sfx",
+      "positional": {
+        "min": 3,
+        "max": 45
+      },
+      "volume": 0.18,
+      "volumeRandomness": 0.018,
+      "pitch": 0.95,
+      "pitchRandomness": 0.05,
+      "maxCount": 3,
+      "stealingMode": "Furthest",
+      "avoidRepeatingLastX": 1
+    },
+    {
+      "tool": "soundcook",
+      "op": "cue",
+      "name": "salamander-falls",
+      "comment": "the game's own: enemy_lizard_melee_bodyfall_01, enemy_lizard_melee_bodyfall_02, enemy_lizard_melee_bodyfall_03, enemy_lizard_melee_bodyfall_04",
+      "sounds": [
+        "88dcb067-a909-4285-9d42-5a6a65e231a5",
+        "2106ca97-6c48-4869-80b9-f27ae20f61be",
+        "302798ef-90f5-4b81-b309-8443996c7e18",
+        "6528c78e-0d98-4354-9cc3-86b7899c2063"
+      ],
+      "scene": "Sfx",
+      "positional": {
+        "min": 3,
+        "max": 48
+      },
+      "volume": 0.3,
+      "volumeRandomness": 0.03,
+      "pitch": 0.9,
+      "pitchRandomness": 0.05,
+      "maxCount": 3,
+      "stealingMode": "Furthest",
+      "avoidRepeatingLastX": 1
+    },
+    {
+      "tool": "soundcook",
+      "op": "cue",
+      "name": "salamander-grip",
+      "comment": "the game's own: player_footstep_bedrock_01, player_footstep_bedrock_02, player_footstep_bedrock_03, player_footstep_bedrock_04, player_footstep_bedrock_05, player_footstep_bedrock_06",
+      "sounds": [
+        "01175107-2027-4f20-bffc-4b1b560519c2",
+        "ca68130e-3a30-42e1-b623-322e5090b66c",
+        "7802a8c3-a2d3-4a67-a468-8fda8ca529f0",
+        "211fedfe-cb5b-472e-bc80-6177e2430506",
+        "0819e81f-811f-42ee-9f19-07d4ee8ca06c",
+        "7645335f-52f0-4c3a-99a6-ea7537afdf62"
+      ],
+      "scene": "Sfx",
+      "positional": {
+        "min": 2,
+        "max": 28
+      },
+      "volume": 0.058,
+      "volumeRandomness": 0.006,
+      "pitch": 0.82,
+      "pitchRandomness": 0.08,
+      "maxCount": 8,
+      "stealingMode": "Furthest",
+      "avoidRepeatingLastX": 3
+    },
+    {
+      "tool": "soundcook",
+      "op": "cue",
+      "name": "salamander-grit",
+      "comment": "the game's own: FS_pebbles_flipflops_walk_01, FS_pebbles_flipflops_walk_02, FS_pebbles_flipflops_walk_03, FS_pebbles_flipflops_walk_04, FS_pebbles_flipflops_walk_05, FS_pebbles_flipflops_walk_06, FS_pebbles_flipflops_walk_07, FS_pebbles_flipflops_walk_08",
+      "sounds": [
+        "9138721b-1646-479a-a225-b18753d82526",
+        "0e80ac27-cfde-43a8-a174-a4ea6bd4b840",
+        "b226dfab-e86b-4cc9-9230-fe6731ce1b93",
+        "be591ef9-6229-42a7-a727-e8c157d26a6a",
+        "f05fb4ce-5cd8-435c-a759-c1e0c8c37731",
+        "bbfa7c09-fe12-4f97-a813-a06469947860",
+        "91d96543-ea91-4c6a-af3d-9cd4c8b1d5b9",
+        "95d006ed-b84c-4fbb-9a2b-9abb0d93bf1e"
+      ],
+      "scene": "Sfx",
+      "positional": {
+        "min": 1,
+        "max": 16
+      },
+      "volume": 0.054,
+      "volumeRandomness": 0.005,
+      "pitch": 0.9,
+      "pitchRandomness": 0.1,
+      "maxCount": 6,
+      "stealingMode": "Furthest",
+      "avoidRepeatingLastX": 3
+    },
+    {
+      "tool": "soundcook",
+      "op": "cue",
+      "name": "salamander-slap",
+      "comment": "the game's own: player_footstep_bedrock_01, player_footstep_bedrock_02, player_footstep_bedrock_03, player_footstep_bedrock_04, player_footstep_bedrock_05, player_footstep_bedrock_06",
+      "sounds": [
+        "01175107-2027-4f20-bffc-4b1b560519c2",
+        "ca68130e-3a30-42e1-b623-322e5090b66c",
+        "7802a8c3-a2d3-4a67-a468-8fda8ca529f0",
+        "211fedfe-cb5b-472e-bc80-6177e2430506",
+        "0819e81f-811f-42ee-9f19-07d4ee8ca06c",
+        "7645335f-52f0-4c3a-99a6-ea7537afdf62"
+      ],
+      "scene": "Sfx",
+      "positional": {
+        "min": 3,
+        "max": 40
+      },
+      "volume": 0.15,
+      "volumeRandomness": 0.015,
+      "pitch": 0.7,
+      "pitchRandomness": 0.06,
+      "maxCount": 4,
+      "stealingMode": "Furthest",
+      "avoidRepeatingLastX": 3
+    },
+    {
+      "tool": "soundcook",
+      "op": "cue",
+      "name": "salamander-slip",
+      "comment": "the game's own: terrain_rake_flatten_stone_01, terrain_rake_flatten_stone_02, terrain_rake_flatten_stone_03, terrain_rake_flatten_stone_04, terrain_rake_flatten_stone_05",
+      "sounds": [
+        "e357fc76-1bbc-4650-b2c2-a5328b70e3de",
+        "39d6f68e-a4fc-4062-8ae4-67461aa26d92",
+        "262eded9-f1b3-4755-96ab-05518a991f54",
+        "d64078e3-cf5d-40cc-a0f1-0e1c7e21bfed",
+        "4beed8be-f6e8-48a2-a6fd-b194c458c11c"
+      ],
+      "scene": "Sfx",
+      "positional": {
+        "min": 3,
+        "max": 40
+      },
+      "volume": 0.12,
+      "volumeRandomness": 0.012,
+      "pitch": 0.85,
+      "pitchRandomness": 0.06,
+      "maxCount": 2,
+      "stealingMode": "Furthest",
+      "avoidRepeatingLastX": 2
+    },
+    {
+      "tool": "soundcook",
+      "op": "cue",
+      "name": "salamander-print",
+      "comment": "the game's own: fire_extinguish_torch_small_01, fire_extinguish_torch_small_02, fire_extinguish_torch_small_03, fire_extinguish_torch_small_04, fire_extinguish_torch_small_05, fire_extinguish_torch_small_06",
+      "sounds": [
+        "7dfce337-d3a6-49fc-9383-bc09c92a2461",
+        "45cc7634-853e-4aad-8420-cacd2fdc83b7",
+        "8a16128b-67f3-40d9-897c-56fe0e4531b5",
+        "660645f1-5cdb-4ec7-bb22-3a73c039f928",
+        "f4945de4-ac2c-40c7-96fd-c61cb11f7d47",
+        "016545ff-168f-4b7c-99df-c3533d905988"
+      ],
+      "scene": "Sfx",
+      "positional": {
+        "min": 2,
+        "max": 26
+      },
+      "volume": 0.07,
+      "volumeRandomness": 0.007,
+      "pitch": 0.85,
+      "pitchRandomness": 0.08,
+      "maxCount": 4,
+      "stealingMode": "Furthest",
+      "avoidRepeatingLastX": 3
+    },
+    {
+      "tool": "soundcook",
+      "op": "cue",
+      "name": "salamander-shield",
+      "comment": "the game's own: player_respawn_fire_02, player_respawn_fire_03, player_respawn_fire_04",
+      "sounds": [
+        "a5dea9a2-75e9-4004-98c1-5db19f420866",
+        "15c14f13-cb0b-427d-9b55-2e3b5ce5993e",
+        "69d382ae-90c3-4d60-be98-4e1aa1e80239"
+      ],
+      "scene": "Sfx",
+      "positional": {
+        "min": 4,
+        "max": 45
+      },
+      "volume": 0.41,
+      "volumeRandomness": 0.041,
+      "pitch": 0.85,
+      "pitchRandomness": 0.03,
+      "maxCount": 2,
+      "stealingMode": "Furthest",
+      "avoidRepeatingLastX": 1
+    },
+    {
+      "tool": "soundcook",
+      "op": "cue",
+      "name": "salamander-shield-out",
+      "comment": "the game's own: fire_extinguish_torch_medium_01, fire_extinguish_torch_medium_02, fire_extinguish_torch_medium_03, fire_extinguish_torch_medium_04, fire_extinguish_torch_medium_05, fire_extinguish_torch_medium_06",
+      "sounds": [
+        "cbe92a2d-2568-4f97-94a1-513d7da12391",
+        "fd269ff9-080b-4331-95be-8adae855376e",
+        "9ba67c3e-e5a7-47d4-a5ba-983ae29e2ba7",
+        "d54558bf-8030-4156-aa60-eb55a8277c58",
+        "1184b708-8515-459e-b5e8-97a8bbdd3c1f",
+        "de83c08a-8075-4606-92fe-7b10dedc2072"
+      ],
+      "scene": "Sfx",
+      "positional": {
+        "min": 3,
+        "max": 40
+      },
+      "volume": 0.13,
+      "volumeRandomness": 0.013,
+      "pitch": 0.72,
+      "pitchRandomness": 0.05,
+      "maxCount": 2,
+      "stealingMode": "Furthest",
+      "avoidRepeatingLastX": 3
+    },
+    {
+      "tool": "soundcook",
+      "op": "cue",
+      "name": "salamander-vent",
+      "comment": "the game's own: lava_ambience_sizzle_cave_oneshot_01, lava_ambience_sizzle_cave_oneshot_02, lava_ambience_sizzle_cave_oneshot_03, lava_ambience_sizzle_cave_oneshot_04, lava_ambience_sizzle_cave_oneshot_05",
+      "sounds": [
+        "325906f0-2474-4a11-9708-28a940d0a95e",
+        "ef8c77f0-5f6d-4e32-8fb2-85fa20409e9b",
+        "63d1a1d0-e9d1-47c2-a245-755ce0185889",
+        "93257884-f54f-485d-b785-9ba717162169",
+        "997bf8e8-d39a-4b6c-88e1-3108df91bf87"
+      ],
+      "scene": "Sfx",
+      "positional": {
+        "min": 5,
+        "max": 60
+      },
+      "volume": 0.84,
+      "volumeRandomness": 0.084,
+      "pitch": 0.85,
+      "pitchRandomness": 0.06,
+      "maxCount": 2,
+      "stealingMode": "Furthest",
+      "avoidRepeatingLastX": 2
+    },
+    {
+      "tool": "soundcook",
+      "op": "cue",
+      "name": "salamander-douse",
+      "comment": "the game's own: fire_extinguish_torch_large_01, fire_extinguish_torch_large_02, fire_extinguish_torch_large_03, fire_extinguish_torch_large_04, fire_extinguish_torch_large_05",
+      "sounds": [
+        "63357cfa-e9fd-4031-b010-7b730454caa4",
+        "e879b190-51b8-4981-a1a1-ad95ff671e71",
+        "15c17e73-6b95-4d20-a74c-01ef670c763a",
+        "ea6bb2b0-0c39-4971-be8f-b31c2006fb38",
+        "38a80c71-e62e-449d-8f8b-b83140184ef9"
+      ],
+      "scene": "Sfx",
+      "positional": {
+        "min": 4,
+        "max": 45
+      },
+      "volume": 0.39,
+      "volumeRandomness": 0.039,
+      "pitch": 0.8,
+      "pitchRandomness": 0.05,
+      "maxCount": 2,
+      "stealingMode": "Furthest",
+      "avoidRepeatingLastX": 2
+    },
+    {
+      "tool": "soundcook",
+      "op": "cue",
+      "name": "salamander-updraft",
+      "comment": "the game's own: ancient_construct_steam_01, ancient_construct_steam_02, ancient_construct_steam_03, ancient_construct_steam_04",
+      "sounds": [
+        "2cc5cdb1-713c-4618-bbd8-0198f0067ddc",
+        "e5134f57-5d1f-4462-9904-1a6d0e500796",
+        "f7657d8b-581f-4505-bc73-1ee48ef13d49",
+        "03b158e0-b096-4698-9dad-3ee36aae376a"
+      ],
+      "scene": "Sfx",
+      "positional": {
+        "min": 4,
+        "max": 55
+      },
+      "volume": 0.17,
+      "volumeRandomness": 0.017,
+      "pitch": 0.75,
+      "pitchRandomness": 0.05,
+      "maxCount": 2,
+      "stealingMode": "Furthest",
+      "avoidRepeatingLastX": 1
+    },
+    {
+      "tool": "soundcook",
+      "op": "cue",
+      "name": "salamander-rises",
+      "comment": "the game's own: enemy_fog_dragon_glide_01, enemy_fog_dragon_glide_02, enemy_fog_dragon_glide_03, enemy_fog_dragon_glide_04",
+      "sounds": [
+        "aac8f123-6fd9-416d-a0d8-f133feb39def",
+        "4bb065fe-2d90-41e4-a5ec-b8db2d32a07d",
+        "5d049ccb-ff7d-4ece-bd94-760382da5c15",
+        "2d96a84f-b025-4716-825c-aea6b360da05"
+      ],
+      "scene": "Sfx",
+      "positional": {
+        "min": 3,
+        "max": 45
+      },
+      "volume": 0.14,
+      "volumeRandomness": 0.014,
+      "pitch": 0.9,
+      "pitchRandomness": 0.05,
+      "maxCount": 2,
+      "stealingMode": "Furthest",
+      "avoidRepeatingLastX": 1
+    },
+    {
+      "tool": "soundcook",
+      "op": "cue",
+      "name": "salamander-bite",
+      "comment": "the game's own: hit_bite_on_flesh_01, hit_bite_on_flesh_02, hit_bite_on_flesh_03, hit_bite_on_flesh_04, hit_bite_on_flesh_05",
+      "sounds": [
+        "44987452-d425-4a2f-bfd8-4b64eb2a34c7",
+        "cc01a267-f566-42a7-9df5-4caf94f6a233",
+        "617f69a7-2009-41dc-ae73-9cab34075802",
+        "091d0d59-270a-4b1e-94b8-f0b61aed2e3c",
+        "9e33e5cc-b6d6-4563-b203-a351109adbe2"
+      ],
+      "scene": "Sfx",
+      "positional": {
+        "min": 3,
+        "max": 35
+      },
+      "volume": 0.098,
+      "volumeRandomness": 0.01,
+      "pitch": 0.7,
+      "pitchRandomness": 0.05,
+      "maxCount": 2,
+      "stealingMode": "Furthest",
+      "avoidRepeatingLastX": 2
+    },
+    {
+      "tool": "soundcook",
+      "op": "cue",
+      "name": "salamander-swing",
+      "comment": "the game's own: Enemy_vukah_elite_whoosh_01, Enemy_vukah_elite_whoosh_02, Enemy_vukah_elite_whoosh_03, Enemy_vukah_elite_whoosh_04",
+      "sounds": [
+        "4680ac97-60ce-4471-a2b0-55b886c6f5a2",
+        "b76dbe41-c047-4199-ad1f-c0afafbadb58",
+        "0e5d9d40-2a26-4928-91b8-78dff7acb8e9",
+        "d083f20f-ff67-46c5-a1f1-c1b85eed5e80"
+      ],
+      "scene": "Sfx",
+      "positional": {
+        "min": 3,
+        "max": 40
+      },
+      "volume": 0.16,
+      "volumeRandomness": 0.016,
+      "pitch": 0.9,
+      "pitchRandomness": 0.05,
+      "maxCount": 2,
+      "stealingMode": "Furthest",
+      "avoidRepeatingLastX": 1
+    },
+    {
+      "tool": "soundcook",
+      "op": "cue",
+      "name": "salamander-hits",
+      "comment": "the game's own: weapon_blunt_hit_on_armor_flesh_01, weapon_blunt_hit_on_armor_flesh_02, weapon_blunt_hit_on_armor_flesh_03, weapon_blunt_hit_on_armor_flesh_04, weapon_blunt_hit_on_armor_flesh_05, weapon_blunt_hit_on_armor_flesh_06, weapon_blunt_hit_on_armor_flesh_07",
+      "sounds": [
+        "3de0534b-99d7-4db6-a967-84eaeffd6ae1",
+        "df487e17-4c73-4ffa-9133-fcd3209fc35f",
+        "678a2f42-7cbc-4cca-bf43-2b940ebf7422",
+        "e9bfbd48-4536-409b-9b98-8fbea185983e",
+        "34411814-4d05-4f25-bff1-0b63bec48c25",
+        "b36f1468-9605-4dfa-b536-9716b08c3883",
+        "b40fd86d-3a5d-44c8-aed9-1e09244dbb93"
+      ],
+      "scene": "Sfx",
+      "positional": {
+        "min": 4,
+        "max": 50
+      },
+      "volume": 0.23,
+      "volumeRandomness": 0.023,
+      "pitch": 0.8,
+      "pitchRandomness": 0.05,
+      "maxCount": 3,
+      "stealingMode": "Furthest",
+      "avoidRepeatingLastX": 3
+    },
+    {
+      "tool": "soundcook",
+      "op": "cue",
+      "name": "salamander-paddle",
+      "comment": "the game's own: player_water_swim_idle_01, player_water_swim_idle_02, player_water_swim_idle_03, player_water_swim_idle_04, player_water_swim_idle_05, player_water_swim_idle_06, player_water_swim_idle_07, player_water_swim_idle_08, player_water_swim_idle_09, player_water_swim_idle_10",
+      "sounds": [
+        "95992f8c-da42-420a-a705-8026e1170857",
+        "27189a12-5e51-4cdc-a879-e1d59df2d524",
+        "0e4c6084-e37e-4419-80ba-a50933c42b9b",
+        "fe6bbc2f-2bdb-4cba-a05f-ef49c6d319da",
+        "23dc85a5-6353-4fd4-baa5-d75a95b78746",
+        "6fcab237-cb4e-4104-896e-752ca87ccc93",
+        "4fbaaa44-9484-409a-bb94-bf3acc357aed",
+        "6e2acfe2-8e23-4541-85ef-abfa51cc20fd",
+        "3e8dc0e1-a5a9-44da-a3b0-43eec2627272",
+        "28e70bff-bddc-4ca2-90fb-ee94dfdd27e7"
+      ],
+      "scene": "Sfx",
+      "positional": {
+        "min": 2,
+        "max": 22
+      },
+      "volume": 0.11,
+      "volumeRandomness": 0.011,
+      "pitch": 0.85,
+      "pitchRandomness": 0.1,
+      "maxCount": 6,
+      "stealingMode": "Furthest",
+      "avoidRepeatingLastX": 3
+    },
+    {
+      "tool": "soundcook",
+      "op": "cue",
+      "name": "salamander-tread",
+      "comment": "the game's own: player_water_swim_idle_01, player_water_swim_idle_02, player_water_swim_idle_03, player_water_swim_idle_04, player_water_swim_idle_05, player_water_swim_idle_06, player_water_swim_idle_07, player_water_swim_idle_08, player_water_swim_idle_09, player_water_swim_idle_10",
+      "sounds": [
+        "95992f8c-da42-420a-a705-8026e1170857",
+        "27189a12-5e51-4cdc-a879-e1d59df2d524",
+        "0e4c6084-e37e-4419-80ba-a50933c42b9b",
+        "fe6bbc2f-2bdb-4cba-a05f-ef49c6d319da",
+        "23dc85a5-6353-4fd4-baa5-d75a95b78746",
+        "6fcab237-cb4e-4104-896e-752ca87ccc93",
+        "4fbaaa44-9484-409a-bb94-bf3acc357aed",
+        "6e2acfe2-8e23-4541-85ef-abfa51cc20fd",
+        "3e8dc0e1-a5a9-44da-a3b0-43eec2627272",
+        "28e70bff-bddc-4ca2-90fb-ee94dfdd27e7"
+      ],
+      "scene": "Sfx",
+      "positional": {
+        "min": 1,
+        "max": 14
+      },
+      "volume": 0.057,
+      "volumeRandomness": 0.006,
+      "pitch": 0.75,
+      "pitchRandomness": 0.1,
+      "maxCount": 4,
+      "stealingMode": "Furthest",
+      "avoidRepeatingLastX": 3
+    },
+    {
+      "tool": "soundcook",
+      "op": "cue",
+      "name": "salamander-swims",
+      "comment": "the game's own: player_water_swim_dash_01, player_water_swim_dash_02, player_water_swim_dash_03",
+      "sounds": [
+        "7417f5af-cdc7-4b91-97ec-54634f48b607",
+        "9b6ac11b-5b59-4823-bf32-9656323eaab2",
+        "80ab17b5-a96f-4b06-9b6b-a84f92fb5bd5"
+      ],
+      "scene": "Sfx",
+      "positional": {
+        "min": 4,
+        "max": 45
+      },
+      "volume": 0.053,
+      "volumeRandomness": 0.005,
+      "pitch": 0.85,
+      "pitchRandomness": 0.06,
+      "maxCount": 6,
+      "stealingMode": "Furthest",
+      "avoidRepeatingLastX": 1
+    },
+    {
+      "tool": "soundcook",
+      "op": "cue",
+      "name": "salamander-under",
+      "comment": "the game's own: croc_underwater_sprint_01, croc_underwater_sprint_02, croc_underwater_sprint_03, croc_underwater_sprint_04, croc_underwater_sprint_05, croc_underwater_sprint_06",
+      "sounds": [
+        "048eccfe-71be-4c06-8061-737f8c093ff7",
+        "f58ff99b-7f0a-421f-8bf3-250443d192a8",
+        "6b970f41-cede-44e8-888c-138a2e4b9883",
+        "d19f6d30-5b40-410c-a04b-3aaa6bd12443",
+        "320645fd-fba1-4a66-b4ae-864853740034",
+        "906bda72-2f5e-40b0-ab3b-0727d9a13a54"
+      ],
+      "scene": "Sfx",
+      "positional": {
+        "min": 4,
+        "max": 40
+      },
+      "volume": 0.18,
+      "volumeRandomness": 0.018,
+      "pitch": 0.92,
+      "pitchRandomness": 0.06,
+      "maxCount": 4,
+      "stealingMode": "Furthest",
+      "avoidRepeatingLastX": 3
+    },
+    {
+      "tool": "soundcook",
+      "op": "cue",
+      "name": "salamander-dives",
+      "comment": "the game's own: enemy_crocodile_big dive_attack_plash_01, enemy_crocodile_big dive_attack_plash_02, enemy_crocodile_big dive_attack_plash_03",
+      "sounds": [
+        "b0f517ad-8d5f-4b3f-a8ea-c2acd43611ca",
+        "82366aa3-398c-4ac1-a083-dd7e5551e6f5",
+        "b95ab232-2a65-4d15-af47-118097771157"
+      ],
+      "scene": "Sfx",
+      "positional": {
+        "min": 5,
+        "max": 60
+      },
+      "volume": 0.32,
+      "volumeRandomness": 0.032,
+      "pitch": 0.95,
+      "pitchRandomness": 0.04,
+      "maxCount": 2,
+      "stealingMode": "Furthest",
+      "avoidRepeatingLastX": 1
+    },
+    {
+      "tool": "soundcook",
+      "op": "cue",
+      "name": "salamander-surfaces",
+      "comment": "the game's own: player_water_jump_out_01, player_water_jump_out_02, player_water_jump_out_03, player_water_jump_out_04",
+      "sounds": [
+        "bc822686-7f2b-4b0a-bcf2-9229c5683f73",
+        "513bcf40-14e3-4cb2-a3d9-951c699a52c8",
+        "1564be7e-15ad-424d-8d78-5da6aae9e13d",
+        "654498c2-d4c5-4442-9af4-4816f5d0a58e"
+      ],
+      "scene": "Sfx",
+      "positional": {
+        "min": 5,
+        "max": 50
+      },
+      "volume": 0.28,
+      "volumeRandomness": 0.028,
+      "pitch": 0.82,
+      "pitchRandomness": 0.05,
+      "maxCount": 2,
+      "stealingMode": "Furthest",
+      "avoidRepeatingLastX": 1
+    }
+  ]
+}

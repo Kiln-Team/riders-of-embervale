@@ -8,7 +8,7 @@ using Kiln;
 namespace WarHorse;
 
 /// <summary>The server's rules, as they are saved (kiln/config/kiln-warhorse-server.json).</summary>
-public sealed class HorseSettings
+public class CommonSettings
 {
     public TamingSettings Taming { get; set; } = new();
     public RidingSettings Riding { get; set; } = new();
@@ -19,6 +19,12 @@ public sealed class HorseSettings
     public HornSettings Horn { get; set; } = new();
     public SoundSettings Sound { get; set; } = new();
     public EffectSettings Effects { get; set; } = new();
+}
+
+/// <summary>Register the mountain section only when the installed animals use it.</summary>
+public sealed class HorseSettings : CommonSettings
+{
+    public MountainSettings Mountain { get; set; } = new();
 }
 
 public sealed class TamingSettings
@@ -44,6 +50,40 @@ public sealed class TamingSettings
 public enum WildHerdsAmount { None, Few, Some, Many }
 /// <summary>Saved by name.</summary>
 public enum WildDifficulty { Easy, Normal, Hard }
+
+public sealed class MountainSettings
+{
+    [Comment("Climb steep natural ground (rock, earth, sand, snow, ice) by riding at it, and down again by riding over the edge."), Synced]
+    public bool WallClimbing { get; set; } = true;
+
+    // It had another name once and was off: whoever never touched it has it on now.
+    [Comment("Wall Grip also works on walls that players build."), Synced]
+    public bool WallGripOnBuildings { get; set; } = true;
+
+    [Comment("Moving and resting near vents build up heat for mount moves."), Synced]
+    public bool StoredHeat { get; set; } = true;
+
+    [Comment("Spend heat to leave burning footprints."), Synced]
+    public bool EmberTrail { get; set; } = true;
+
+    [Comment("Spend heat to protect mount and rider from fire for a short time. Lava stays deadly."), Synced]
+    public bool HeatShield { get; set; } = true;
+
+    [Comment("Soar in rising air along ridges and above hot vents."), Synced]
+    public bool RisingAirEnabled { get; set; } = true;
+
+    [Comment("Brake near a ledge to catch it and rest."), Synced]
+    public bool Perching { get; set; } = true;
+
+    [Comment("Dive and rake a foe with your talons."), Synced]
+    public bool DivingStrike { get; set; } = true;
+
+    [Comment("Find wild mounts in dens and cool them down to tame them."), Synced]
+    public bool WildDens { get; set; } = true;
+
+    [Comment("Find wild mounts at nests and earn their trust in flight."), Synced]
+    public bool WildNests { get; set; } = true;
+}
 
 public sealed class RidingSettings
 {
@@ -369,13 +409,13 @@ public sealed class PlayerSettings
 /// change needs no restart. Setting a value changes the file's object (tests, and nothing else).</summary>
 internal sealed class HorseRules
 {
-    private readonly Func<HorseSettings> _values;
+    private readonly Func<CommonSettings> _values;
 
     public HorseRules() : this(new HorseSettings()) { }
 
     public HorseRules(HorseSettings values) : this(() => values) { }
 
-    public HorseRules(Func<HorseSettings> values) => _values = values;
+    public HorseRules(Func<CommonSettings> values) => _values = values;
 
     public bool HorsesMustBeTamed { get => _values().Taming.HorsesMustBeTamed; set => _values().Taming.HorsesMustBeTamed = value; }
     public int HorsesPerPlayer { get => _values().Taming.HorsesPerPlayer; set => _values().Taming.HorsesPerPlayer = value; }
@@ -431,6 +471,21 @@ internal sealed class HorseRules
     public int SoundVolume { get => _values().Sound.HorseCallsAndHornVolume; set => _values().Sound.HorseCallsAndHornVolume = value; }
     public EffectsAmount EffectsAmount { get => _values().Effects.HorseEffects; set => _values().Effects.HorseEffects = value; }
 
+    internal RisingAir RisingAir { get; } = new();
+    internal Vents Vents { get; } = new();
+    private readonly MountainSettings _unused = new();
+    private MountainSettings Mountain => _values() is HorseSettings all ? all.Mountain ??= new() : _unused;
+    public bool WallClimbing { get => Mountain.WallClimbing; set => Mountain.WallClimbing = value; }
+    public bool ClimbBuiltWalls { get => Mountain.WallGripOnBuildings; set => Mountain.WallGripOnBuildings = value; }
+    public bool StoredHeat { get => Mountain.StoredHeat; set => Mountain.StoredHeat = value; }
+    public bool EmberTrail { get => Mountain.EmberTrail; set => Mountain.EmberTrail = value; }
+    public bool HeatShield { get => Mountain.HeatShield; set => Mountain.HeatShield = value; }
+    public bool RisingAirEnabled { get => Mountain.RisingAirEnabled; set => Mountain.RisingAirEnabled = value; }
+    public bool Perching { get => Mountain.Perching; set => Mountain.Perching = value; }
+    public bool DivingStrike { get => Mountain.DivingStrike; set => Mountain.DivingStrike = value; }
+    public bool WildDens { get => Mountain.WildDens; set => Mountain.WildDens = value; }
+    public bool WildNests { get => Mountain.WildNests; set => Mountain.WildNests = value; }
+
     internal CareSettings CareSection => _values().Care ??= new();
     public bool MountsNeedCare { get => CareSection.MountsNeedCare; set => CareSection.MountsNeedCare = value; }
     public bool MountsNeedFood { get => CareSection.MountsNeedFood; set => CareSection.MountsNeedFood = value; }
@@ -479,14 +534,23 @@ internal static class Settings
     /// <summary>Makes both config files. Tick thread, from the mod's load.</summary>
     internal static void Register()
     {
-        var server = Config.Register<HorseSettings>(ConfigKind.Server);
+        if (HasMountainSettings) RegisterRules<HorseSettings>();
+        else RegisterRules<CommonSettings>();
+        var player = Config.Register<PlayerSettings>(ConfigKind.Client);
+        var mine = player.Value;
+        _player = () => mine;
+    }
+
+    internal static bool HasMountainSettings => Mounts.All.Any(m => m.Clings != null || m.Heat != null ||
+        m.Perches != null || m.Strikes != null || m.Air?.Soaring != null || m.Wild?.Cools != null || m.Wild?.Nests != null);
+
+    private static void RegisterRules<T>() where T : CommonSettings, new()
+    {
+        var server = Config.Register<T>(ConfigKind.Server);
         // Kiln changes both objects where they are, and wants to be asked for them on this thread. What draws reads them on others: it has them from here.
         var live = server.Value;
         Rules = new HorseRules(() => live);
         _keepsDragonSize = percent => server.Set($"{nameof(HorseSettings.Dragons)}.{nameof(DragonSettings.TamedDragonSize)}", percent);
-        var player = Config.Register<PlayerSettings>(ConfigKind.Client);
-        var mine = player.Value;
-        _player = () => mine;
     }
 
     internal static void Reset()

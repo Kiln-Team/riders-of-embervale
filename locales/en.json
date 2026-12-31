@@ -11,6 +11,49 @@
         "description": "How much deep snow and mud slow a ridden mount. 0% means no slowdown, 100% is normal for each animal, 200% is twice as heavy."
       }
     },
+    "mountain": {
+      "name": "Mountain mounts",
+      "wallClimbing": {
+        "name": "Wall Grip",
+        "description": "Climb steep natural ground (rock, earth, sand, snow, ice) by riding at it, and down again by riding over the edge."
+      },
+      "wallGripOnBuildings": {
+        "name": "Climb built walls",
+        "description": "Wall Grip also works on walls that players build."
+      },
+      "storedHeat": {
+        "name": "Stored heat",
+        "description": "Moving and resting near vents build up heat for mount moves."
+      },
+      "emberTrail": {
+        "name": "Ember Trail",
+        "description": "Spend heat to leave burning footprints."
+      },
+      "heatShield": {
+        "name": "Heat Shield",
+        "description": "Spend heat to protect mount and rider from fire for a short time. Lava stays deadly."
+      },
+      "risingAirEnabled": {
+        "name": "Rising air",
+        "description": "Soar in rising air along ridges and above hot vents."
+      },
+      "perching": {
+        "name": "Talon Perch",
+        "description": "Brake near a ledge to catch it and rest."
+      },
+      "divingStrike": {
+        "name": "Diving Strike",
+        "description": "Dive and rake a foe with your talons."
+      },
+      "wildDens": {
+        "name": "Wild dens",
+        "description": "Find wild mounts in dens and cool them down to tame them."
+      },
+      "wildNests": {
+        "name": "Wild nests",
+        "description": "Find wild mounts at nests and earn their trust in flight."
+      }
+    },
     "care": {
       "name": "Care",
       "mountsNeedCare": {

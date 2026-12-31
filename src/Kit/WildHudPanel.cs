@@ -139,6 +139,8 @@ internal sealed class WildHudPanel(HorseHudPanel own, KeyLearner keys, Action<Wi
             _painter.Horse(_pen.On(ui, panel.Rect.X, Math.Max(Math.Min(0, panel.Rect.Y), panel.Rect.Y - more - Lift(ui, panel.Rect, more)), panel.Scale), _model);
         }
         if (_model.Bucking && arrows.IsVisible) Bucking(_pen.On(ui, arrows.Rect.X, arrows.Rect.Y, arrows.Scale), _model);
+        if (on && heard.Said is { Shows: true, Guide: { } guide })
+            MountainHints.Draw(ui, _pen, MountainHints.Guide(keys, guide.Line), guide.First, guide.Second);
         // Also where a player has hidden the panel: they go by the animal alone, and their line takes as long.
         if (on && _model.Bucking) _drawn = heard.Said.Number;
     }
@@ -226,7 +228,7 @@ internal sealed class WildPen : IWildPen
             _ = _ui.NineSliceImage(picture, X(at.X), Y(at.Y), X(at.Right), Y(at.Bottom), Stretched, Faded(tint ?? Color.White), Layer);
     }
 
-    private UiImage? Load(string path) => _pictures.TryGetValue(path, out var known) ? known : _pictures[path] = Ui.LoadImage(path);
+    private UiImage? Load(string path) => _pictures.TryGetValue(path, out var known) ? known : _pictures[path] = Mounts.Picture(path);
 
     private static GameTextStyle Style(bool bold) => bold ? GameTextStyle.UiListName : GameTextStyle.UiControl;
 

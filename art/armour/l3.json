@@ -106,9 +106,9 @@
         "fr": "Barde de Lame-muette"
       },
       "description": {
-        "en": "A king's mantle, worn inside out, and other people's things. Nobody heard this horse.",
-        "de": "Ein Königsmantel, auf links getragen, und Dinge, die anderen gehörten. Dieses Pferd hat niemand gehört.",
-        "fr": "Un manteau de roi porté à l'envers et les affaires des autres. Personne n'a entendu ce cheval."
+        "en": "A king's mantle, worn inside out, and other people's things. Nobody heard this horse. To put it on, get off, open your stable with the War Horn or F10 and click the picture beside your mount's name.",
+        "de": "Ein Königsmantel, auf links getragen, und Dinge, die anderen gehörten. Dieses Pferd hat niemand gehört. Zum Anlegen steig ab, öffne deinen Stall mit dem Kriegshorn oder F10 und klick auf das Bild neben dem Namen deines Reittiers.",
+        "fr": "Un manteau de roi porté à l'envers et les affaires des autres. Personne n'a entendu ce cheval. Pour l'équiper, mettez pied à terre, ouvrez votre écurie avec le cor de guerre ou F10, puis cliquez sur l'image à côté du nom de votre monture."
       },
       "rarity": "Legendary",
       "hit": 0.72

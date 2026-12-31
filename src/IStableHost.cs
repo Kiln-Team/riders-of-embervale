@@ -97,6 +97,7 @@ internal readonly record struct HorseBody(EntityId Horse, CharacterKey Owner, Pe
 {
     /// <summary>Which animal it is: its coat says so.</summary>
     internal Mount Mount { get; } = Mounts.Of(Livery);
+    internal HeatStore? Heat { get; } = Mounts.Of(Livery).Heat is null ? null : new();
     internal HorseNumbers Numbers
     {
         get

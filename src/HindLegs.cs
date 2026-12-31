@@ -6,6 +6,7 @@ namespace WarHorse;
 /// <summary>
 /// The hind legs of a flyer that hang from its croup in the air: they go into a turn or a climb a moment after the body and swing a little past it. The graph lays clips of their own over the looks
 /// (art/pegasus/anim/hind.py) and picks them by two numbers of their own, which are the body's, but late. How late is the animal's own (<see cref="HindHang"/>).
+/// An animal's graph may hang more on them, each part a little later than the last: all four feet, and a tail from its root to its end (art/gryphon/hang.py).
 /// </summary>
 internal sealed class HindLegs(HindHang own)
 {
@@ -21,18 +22,30 @@ internal sealed class HindLegs(HindHang own)
     internal readonly record struct LetDown(double Spring, double Damping, double Over);
     /// <summary>After a pause this long they begin where the body is.</summary>
     internal const double Pause = 0.25;
+    /// <summary>Where they have places on loan (<see cref="HindHang.Lent"/>): seconds in the air after which no pose of the ground can still be fading, and those in which what hangs then comes, and goes again.</summary>
+    internal const double Waits = 1, Comes = 0.6, Goes = 0.2;
 
     private Late _turn, _climb;
     private bool _hangs;
+    private double _aloft, _share = own.Lent is null ? 1 : 0;
 
-    internal float Turn => (float)_turn.At;
-    internal float Climb => (float)_climb.At;
+    internal float Turn => (float)(_turn.At * Share);
+    internal float Climb => (float)(_climb.At * Share);
+    private double Share => _share * _share * (3 - 2 * _share);
+    /// <summary>Their numbers may be told now.</summary>
+    internal bool May => own.Lent is null || _aloft >= Waits;
 
     /// <param name="turn">The body's, -1 to 1.</param>
     /// <param name="climb">The body's, -1 to 1.</param>
     /// <param name="dt">Seconds since the last step.</param>
-    internal void Step(double turn, double climb, double dt)
+    /// <param name="state">What the graph shows: they hang only in some of its states where they have places on loan.</param>
+    internal void Step(double turn, double climb, double dt, uint state = 0)
     {
+        if (own.Lent is { } lent && dt is >= 0 and <= Pause)
+        {
+            _aloft += dt;
+            _share = Math.Clamp(_share + (May && lent.Contains(state) ? dt / Comes : -dt / Goes), 0, 1);
+        }
         if (!_hangs || dt is not (>= 0 and <= Pause))
         {
             (_turn, _climb, _hangs) = (new(turn), new(climb), true);
@@ -76,6 +89,12 @@ internal sealed class HindLegs(HindHang own)
 /// </summary>
 internal sealed record HindHang(HindLegs.Hang OnTurn, HindLegs.Hang OnClimb, HindLegs.LetDown Up, double Far)
 {
+    /// <summary>
+    /// <c>"lent": true</c>, for one whose gaits lie in one state (<see cref="Goes"/>): its graph has no two places left, so in the air these stand in those of the gait and the slope, which only the ground reads.
+    /// These are the states of its flight in which something hangs (<see cref="AirLooks.Hanging"/>); in any other, a landing or a blow, the numbers go to 0 first. Null: they have places of their own.
+    /// </summary>
+    internal IReadOnlySet<uint>? Lent { get; init; }
+
     internal static HindHang Read(MountPart part)
     {
         var up = part["up"];

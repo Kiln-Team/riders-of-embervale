@@ -12,15 +12,16 @@ internal static class WildKinds
     internal const string Tag = "kiln-warhorse.wild";
 
     /// <summary>What an animal has in its mouth in its game (<see cref="IPlayLife.Held"/>). In <c>OnLoad</c>; blocks/ knows nothing of the kind.</summary>
-    internal static void Define(Logger log)
+    internal static void Define(Logger log, bool packs = false)
     {
         foreach (var mount in Mounts.All)
         {
-            if (mount.Wild?.Plays?.Held is not { } held) continue;
+            if ((mount.Pack is not null) != packs || mount.Wild?.Plays?.Held is not { } held) continue;
+            if (packs && Blocks.Find(held.Look, HorseKinds.ModId) is not null) continue;
             try
             {
                 // All coats of an animal go by one graph.
-                if (Blocks.Find(mount.Kinds.Wild(mount.Coats[0].Key), HorseKinds.ModId) is CreatureHandle kind)
+                if (Blocks.Find(mount.Kinds.Wild(mount.Coats[0].Key), mount.ModId) is CreatureHandle kind)
                     Blocks.Define(held.Look, new CreatureVisualBlock { Model = held.Model, Point = held.Point, BodyPoints = kind.AttachmentPoints, Offset = held.At, Rotation = held.Turned });
             }
             catch (Exception e) when (e is KilnUnavailableException or BlockError or ArgumentException or InvalidOperationException) { log.Warn($"What a wild {mount.Key} has in its mouth is not to be seen: {e.Message}"); }

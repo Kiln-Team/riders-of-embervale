@@ -1,0 +1,1091 @@
+{
+  "format": 1,
+  "comment": "Made by art/kit/game.py from mounts/drafts/salamander.json: change it there and run it again.",
+  "animations": {
+    "salamander-moves": {
+      "clips": "models/mounts/salamander/salamander-clips.glb",
+      "skeleton": "salamander",
+      "retarget": {},
+      "idle": {"clip": "idle", "blendIn": 0.35},
+      "idleCombat": {"clip": "alert", "blendIn": 0.35},
+      "fall": {"clip": "fall", "loop": true, "blendIn": 0.2},
+      "dead": {"clip": "death", "blendIn": 0.1},
+      "hit": "hit",
+      "stagger": {"clip": "hit", "blendIn": 0.06},
+      "walk": {
+        "blend": {
+          "input": "moveDirection",
+          "clips": {
+            "-180": "walk_back",
+            "-135": "strafe_back_right",
+            "-90": "strafe_right",
+            "-45": "strafe_fore_right",
+            "-22": {
+              "blend": {
+                "input": "kiln-warhorse:turn",
+                "circular": false,
+                "smoothing": -1,
+                "clips": {
+                  "-1": "walk_left",
+                  "0": {"blend": {"input": "kiln-warhorse:slope", "circular": false, "smoothing": -1, "clips": {"-1": "walk_down", "0": "walk", "1": "walk_up"}}},
+                  "1": "walk_right"
+                }
+              }
+            },
+            "22": {
+              "blend": {
+                "input": "kiln-warhorse:turn",
+                "circular": false,
+                "smoothing": -1,
+                "clips": {
+                  "-1": "walk_left",
+                  "0": {"blend": {"input": "kiln-warhorse:slope", "circular": false, "smoothing": -1, "clips": {"-1": "walk_down", "0": "walk", "1": "walk_up"}}},
+                  "1": "walk_right"
+                }
+              }
+            },
+            "45": "strafe_fore_left",
+            "90": "strafe_left",
+            "135": "strafe_back_left",
+            "180": "walk_back"
+          },
+          "circular": true
+        },
+        "blendIn": 0.35
+      },
+      "run": {
+        "blend": {
+          "input": "kiln-warhorse:turn",
+          "circular": false,
+          "smoothing": -1,
+          "clips": {
+            "-1": {"blend": {"input": "0x251ea4f4", "circular": false, "smoothing": -1, "clips": {"3.1": "trot_slow_left", "5.2": "trot_fast_left"}}},
+            "0": {
+              "blend": {
+                "input": "kiln-warhorse:slope",
+                "circular": false,
+                "smoothing": -1,
+                "clips": {
+                  "-1": {"blend": {"input": "0x251ea4f4", "circular": false, "smoothing": -1, "clips": {"3.1": "trot_slow_down", "5.2": "trot_fast_down"}}},
+                  "0": {"blend": {"input": "0x251ea4f4", "circular": false, "smoothing": -1, "clips": {"3.1": "trot_slow", "4.2": "trot", "5.2": "trot_fast"}}},
+                  "1": {"blend": {"input": "0x251ea4f4", "circular": false, "smoothing": -1, "clips": {"3.1": "trot_slow_up", "5.2": "trot_fast_up"}}}
+                }
+              }
+            },
+            "1": {"blend": {"input": "0x251ea4f4", "circular": false, "smoothing": -1, "clips": {"3.1": "trot_slow_right", "5.2": "trot_fast_right"}}}
+          }
+        },
+        "blendIn": 0.25
+      },
+      "sprint": {
+        "blend": {
+          "input": "kiln-warhorse:turn",
+          "circular": false,
+          "smoothing": -1,
+          "clips": {
+            "-1": {"blend": {"input": "0x251ea4f4", "circular": false, "smoothing": -1, "clips": {"6.2": "gallop_slow_left", "8": "gallop_left", "9.6": "gallop_fast_left"}}},
+            "0": {
+              "blend": {
+                "input": "kiln-warhorse:slope",
+                "circular": false,
+                "smoothing": -1,
+                "clips": {
+                  "-1": {"blend": {"input": "0x251ea4f4", "circular": false, "smoothing": -1, "clips": {"6.2": "gallop_slow_down", "8": "gallop_down", "9.6": "gallop_fast_down"}}},
+                  "0": {"blend": {"input": "0x251ea4f4", "circular": false, "smoothing": -1, "clips": {"6.2": "gallop_slow", "8": "gallop", "9.6": "gallop_fast"}}},
+                  "1": {"blend": {"input": "0x251ea4f4", "circular": false, "smoothing": -1, "clips": {"6.2": "gallop_slow_up", "8": "gallop_up", "9.6": "gallop_fast_up"}}}
+                }
+              }
+            },
+            "1": {"blend": {"input": "0x251ea4f4", "circular": false, "smoothing": -1, "clips": {"6.2": "gallop_slow_right", "8": "gallop_right", "9.6": "gallop_fast_right"}}}
+          }
+        },
+        "blendIn": 0.3
+      },
+      "states": {
+        "kiln-warhorse:trot": {
+          "blend": {
+            "input": "kiln-warhorse:turn",
+            "circular": false,
+            "smoothing": -1,
+            "clips": {
+              "-1": {"blend": {"input": "0x251ea4f4", "circular": false, "smoothing": -1, "clips": {"3.1": "trot_slow_left", "5.2": "trot_fast_left"}}},
+              "0": {
+                "blend": {
+                  "input": "kiln-warhorse:slope",
+                  "circular": false,
+                  "smoothing": -1,
+                  "clips": {
+                    "-1": {"blend": {"input": "0x251ea4f4", "circular": false, "smoothing": -1, "clips": {"3.1": "trot_slow_down", "5.2": "trot_fast_down"}}},
+                    "0": {"blend": {"input": "0x251ea4f4", "circular": false, "smoothing": -1, "clips": {"3.1": "trot_slow", "4.2": "trot", "5.2": "trot_fast"}}},
+                    "1": {"blend": {"input": "0x251ea4f4", "circular": false, "smoothing": -1, "clips": {"3.1": "trot_slow_up", "5.2": "trot_fast_up"}}}
+                  }
+                }
+              },
+              "1": {"blend": {"input": "0x251ea4f4", "circular": false, "smoothing": -1, "clips": {"3.1": "trot_slow_right", "5.2": "trot_fast_right"}}}
+            }
+          },
+          "loop": true,
+          "blendIn": 0.25
+        },
+        "kiln-warhorse:canter_off": {
+          "blend": {
+            "input": "kiln-warhorse:turn",
+            "circular": false,
+            "smoothing": -1,
+            "clips": {
+              "-1": {"blend": {"input": "0x251ea4f4", "circular": false, "smoothing": -1, "clips": {"3.1": "trot_slow_left", "5.2": "trot_fast_left"}}},
+              "0": {
+                "blend": {
+                  "input": "kiln-warhorse:slope",
+                  "circular": false,
+                  "smoothing": -1,
+                  "clips": {
+                    "-1": {"blend": {"input": "0x251ea4f4", "circular": false, "smoothing": -1, "clips": {"3.1": "trot_slow_down", "5.2": "trot_fast_down"}}},
+                    "0": {"blend": {"input": "0x251ea4f4", "circular": false, "smoothing": -1, "clips": {"3.1": "trot_slow", "4.2": "trot", "5.2": "trot_fast"}}},
+                    "1": {"blend": {"input": "0x251ea4f4", "circular": false, "smoothing": -1, "clips": {"3.1": "trot_slow_up", "5.2": "trot_fast_up"}}}
+                  }
+                }
+              },
+              "1": {"blend": {"input": "0x251ea4f4", "circular": false, "smoothing": -1, "clips": {"3.1": "trot_slow_right", "5.2": "trot_fast_right"}}}
+            }
+          },
+          "loop": true,
+          "blendIn": 0.25
+        },
+        "kiln-warhorse:gallop_off": {
+          "blend": {
+            "input": "kiln-warhorse:turn",
+            "circular": false,
+            "smoothing": -1,
+            "clips": {
+              "-1": {"blend": {"input": "0x251ea4f4", "circular": false, "smoothing": -1, "clips": {"6.2": "gallop_slow_left", "8": "gallop_left", "9.6": "gallop_fast_left"}}},
+              "0": {
+                "blend": {
+                  "input": "kiln-warhorse:slope",
+                  "circular": false,
+                  "smoothing": -1,
+                  "clips": {
+                    "-1": {"blend": {"input": "0x251ea4f4", "circular": false, "smoothing": -1, "clips": {"6.2": "gallop_slow_down", "8": "gallop_down", "9.6": "gallop_fast_down"}}},
+                    "0": {"blend": {"input": "0x251ea4f4", "circular": false, "smoothing": -1, "clips": {"6.2": "gallop_slow", "8": "gallop", "9.6": "gallop_fast"}}},
+                    "1": {"blend": {"input": "0x251ea4f4", "circular": false, "smoothing": -1, "clips": {"6.2": "gallop_slow_up", "8": "gallop_up", "9.6": "gallop_fast_up"}}}
+                  }
+                }
+              },
+              "1": {"blend": {"input": "0x251ea4f4", "circular": false, "smoothing": -1, "clips": {"6.2": "gallop_slow_right", "8": "gallop_right", "9.6": "gallop_fast_right"}}}
+            }
+          },
+          "loop": true,
+          "blendIn": 0.3
+        },
+        "kiln-warhorse:turn_left": {"blend": {"input": "kiln-warhorse:turn", "clips": {"-1": "turn_left", "-0.2": "turn_left_slow"}, "circular": false}, "loop": true, "blendIn": 0.25},
+        "kiln-warhorse:turn_right": {"blend": {"input": "kiln-warhorse:turn", "clips": {"0.2": "turn_right_slow", "1": "turn_right"}, "circular": false}, "loop": true, "blendIn": 0.25},
+        "kiln-warhorse:jump": {"clip": "jump", "loop": false, "blendIn": 0.12, "then": "kiln-warhorse:jump_air"},
+        "kiln-warhorse:jump_air": {"clip": "fall", "loop": true, "blendIn": 0.2},
+        "kiln-warhorse:land": {"clip": "land", "loop": false, "blendIn": 0.08},
+        "kiln-warhorse:leap": {
+          "blend": {"input": "kiln-warhorse:turn", "clips": {"-1": "leap_left", "0": "leap", "1": "leap_right"}, "circular": false},
+          "loop": false,
+          "blendIn": 0.12,
+          "then": "kiln-warhorse:leap_air"
+        },
+        "kiln-warhorse:leap_air": {"clip": "fall", "loop": true, "blendIn": 0.2},
+        "kiln-warhorse:land_run": {
+          "blend": {
+            "input": "kiln-warhorse:turn",
+            "circular": false,
+            "smoothing": -1,
+            "clips": {
+              "-1": "land_run_left",
+              "0": {"blend": {"input": "0x251ea4f4", "clips": {"3.1": "land_run_slow", "4.2": "land_run", "8": "land_run_fast"}, "circular": false, "smoothing": -1}},
+              "1": "land_run_right"
+            }
+          },
+          "loop": false,
+          "blendIn": 0.1
+        },
+        "kiln-warhorse:land_run_off": {"loop": false, "blendIn": 0.1, "clip": "land_run"},
+        "kiln-warhorse:stop": {"clip": "stop", "loop": false, "blendIn": 0.14},
+        "kiln-warhorse:stop_short": {"clip": "stop", "loop": false, "blendIn": 0.14},
+        "kiln-warhorse:alert": {"clip": "alert", "loop": true, "blendIn": 0.35},
+        "kiln-warhorse:idle_winded": {"clip": "idle_winded", "loop": true, "blendIn": 0.4},
+        "kiln-warhorse:idle_look": {"clip": "idle_look", "loop": false, "blendIn": 0.3},
+        "kiln-warhorse:wade": {"loop": true, "blendIn": 0.6, "clip": "walk"},
+        "kiln-warhorse:swim": {"blend": {"input": "kiln-warhorse:turn", "clips": {"-1": "swim_left", "0": "swim", "1": "swim_right"}, "circular": false}, "loop": true, "blendIn": 0.45},
+        "kiln-warhorse:tread": {"clip": "tread", "loop": true, "blendIn": 0.45},
+        "kiln-warhorse:rest": {"clip": "idle", "loop": true, "blendIn": 0.8, "blendCurve": "SmoothStep"},
+        "kiln-warhorse:goes": {
+          "blend": {
+            "input": "kiln-warhorse:gait",
+            "circular": false,
+            "smoothing": 0.2,
+            "clips": {
+              "0": {
+                "blend": {
+                  "input": "kiln-warhorse:turn",
+                  "circular": false,
+                  "smoothing": -1,
+                  "clips": {
+                    "-1": "walk_left",
+                    "0": {"blend": {"input": "kiln-warhorse:slope", "circular": false, "smoothing": -1, "clips": {"-1": "walk_down", "0": "walk", "1": "walk_up"}}},
+                    "1": "walk_right"
+                  }
+                }
+              },
+              "30": {
+                "blend": {
+                  "input": "kiln-warhorse:turn",
+                  "circular": false,
+                  "smoothing": -1,
+                  "clips": {
+                    "-1": {"blend": {"input": "0x251ea4f4", "circular": false, "smoothing": -1, "clips": {"3.1": "trot_slow_left", "5.2": "trot_fast_left"}}},
+                    "0": {
+                      "blend": {
+                        "input": "kiln-warhorse:slope",
+                        "circular": false,
+                        "smoothing": -1,
+                        "clips": {
+                          "-1": {"blend": {"input": "0x251ea4f4", "circular": false, "smoothing": -1, "clips": {"3.1": "trot_slow_down", "5.2": "trot_fast_down"}}},
+                          "0": {"blend": {"input": "0x251ea4f4", "circular": false, "smoothing": -1, "clips": {"3.1": "trot_slow", "4.2": "trot", "5.2": "trot_fast"}}},
+                          "1": {"blend": {"input": "0x251ea4f4", "circular": false, "smoothing": -1, "clips": {"3.1": "trot_slow_up", "5.2": "trot_fast_up"}}}
+                        }
+                      }
+                    },
+                    "1": {"blend": {"input": "0x251ea4f4", "circular": false, "smoothing": -1, "clips": {"3.1": "trot_slow_right", "5.2": "trot_fast_right"}}}
+                  }
+                }
+              },
+              "90": {
+                "blend": {
+                  "input": "kiln-warhorse:turn",
+                  "circular": false,
+                  "smoothing": -1,
+                  "clips": {
+                    "-1": {"blend": {"input": "0x251ea4f4", "circular": false, "smoothing": -1, "clips": {"6.2": "gallop_slow_left", "8": "gallop_left", "9.6": "gallop_fast_left"}}},
+                    "0": {
+                      "blend": {
+                        "input": "kiln-warhorse:slope",
+                        "circular": false,
+                        "smoothing": -1,
+                        "clips": {
+                          "-1": {"blend": {"input": "0x251ea4f4", "circular": false, "smoothing": -1, "clips": {"6.2": "gallop_slow_down", "8": "gallop_down", "9.6": "gallop_fast_down"}}},
+                          "0": {"blend": {"input": "0x251ea4f4", "circular": false, "smoothing": -1, "clips": {"6.2": "gallop_slow", "8": "gallop", "9.6": "gallop_fast"}}},
+                          "1": {"blend": {"input": "0x251ea4f4", "circular": false, "smoothing": -1, "clips": {"6.2": "gallop_slow_up", "8": "gallop_up", "9.6": "gallop_fast_up"}}}
+                        }
+                      }
+                    },
+                    "1": {"blend": {"input": "0x251ea4f4", "circular": false, "smoothing": -1, "clips": {"6.2": "gallop_slow_right", "8": "gallop_right", "9.6": "gallop_fast_right"}}}
+                  }
+                }
+              }
+            }
+          },
+          "loop": true,
+          "blendIn": 0.35
+        },
+        "kiln-warhorse:bite": {"clip": "bite", "loop": false, "blendIn": 0.08},
+        "kiln-warhorse:tail": {"clip": "tail", "loop": false, "blendIn": 0.08},
+        "kiln-warhorse:climb": {
+          "blend": {
+            "input": "kiln-warhorse:gait",
+            "circular": false,
+            "smoothing": -1,
+            "clips": {"0": {"blend": {"input": "kiln-warhorse:turn", "circular": false, "smoothing": -1, "clips": {"-1": "climb_left", "0": "climb", "1": "climb_right"}}}, "1": "climb_fast"}
+          },
+          "loop": true,
+          "blendIn": 0.2
+        },
+        "kiln-warhorse:climb_idle": {"clip": "climb_idle", "loop": true, "blendIn": 0.3},
+        "kiln-warhorse:climb_turn_left": {"clip": "climb_turn_left", "loop": true, "blendIn": 0.25},
+        "kiln-warhorse:climb_turn_right": {"clip": "climb_turn_right", "loop": true, "blendIn": 0.25},
+        "kiln-warhorse:climb_in": {"clip": "climb_in", "loop": false, "blendIn": 0.12},
+        "kiln-warhorse:climb_in_air": {"clip": "climb_in_air", "loop": false, "blendIn": 0.1},
+        "kiln-warhorse:climb_over": {"clip": "climb_over", "loop": false, "blendIn": 0.12},
+        "kiln-warhorse:climb_off": {"clip": "climb_off", "loop": false, "blendIn": 0.08},
+        "kiln-warhorse:climb_slip": {"clip": "climb_slip", "loop": true, "blendIn": 0.15},
+        "kiln-warhorse:goes_on": {
+          "blend": {
+            "input": "kiln-warhorse:gait",
+            "circular": false,
+            "smoothing": 0.2,
+            "clips": {
+              "0": {
+                "blend": {
+                  "input": "kiln-warhorse:turn",
+                  "circular": false,
+                  "smoothing": -1,
+                  "clips": {
+                    "-1": "walk_left",
+                    "0": {"blend": {"input": "kiln-warhorse:slope", "circular": false, "smoothing": -1, "clips": {"-1": "walk_down", "0": "walk", "1": "walk_up"}}},
+                    "1": "walk_right"
+                  }
+                }
+              },
+              "30": {
+                "blend": {
+                  "input": "kiln-warhorse:turn",
+                  "circular": false,
+                  "smoothing": -1,
+                  "clips": {
+                    "-1": {"blend": {"input": "0x251ea4f4", "circular": false, "smoothing": -1, "clips": {"3.1": "trot_slow_left", "5.2": "trot_fast_left"}}},
+                    "0": {
+                      "blend": {
+                        "input": "kiln-warhorse:slope",
+                        "circular": false,
+                        "smoothing": -1,
+                        "clips": {
+                          "-1": {"blend": {"input": "0x251ea4f4", "circular": false, "smoothing": -1, "clips": {"3.1": "trot_slow_down", "5.2": "trot_fast_down"}}},
+                          "0": {"blend": {"input": "0x251ea4f4", "circular": false, "smoothing": -1, "clips": {"3.1": "trot_slow", "4.2": "trot", "5.2": "trot_fast"}}},
+                          "1": {"blend": {"input": "0x251ea4f4", "circular": false, "smoothing": -1, "clips": {"3.1": "trot_slow_up", "5.2": "trot_fast_up"}}}
+                        }
+                      }
+                    },
+                    "1": {"blend": {"input": "0x251ea4f4", "circular": false, "smoothing": -1, "clips": {"3.1": "trot_slow_right", "5.2": "trot_fast_right"}}}
+                  }
+                }
+              },
+              "90": {
+                "blend": {
+                  "input": "kiln-warhorse:turn",
+                  "circular": false,
+                  "smoothing": -1,
+                  "clips": {
+                    "-1": {"blend": {"input": "0x251ea4f4", "circular": false, "smoothing": -1, "clips": {"6.2": "gallop_slow_left", "8": "gallop_left", "9.6": "gallop_fast_left"}}},
+                    "0": {
+                      "blend": {
+                        "input": "kiln-warhorse:slope",
+                        "circular": false,
+                        "smoothing": -1,
+                        "clips": {
+                          "-1": {"blend": {"input": "0x251ea4f4", "circular": false, "smoothing": -1, "clips": {"6.2": "gallop_slow_down", "8": "gallop_down", "9.6": "gallop_fast_down"}}},
+                          "0": {"blend": {"input": "0x251ea4f4", "circular": false, "smoothing": -1, "clips": {"6.2": "gallop_slow", "8": "gallop", "9.6": "gallop_fast"}}},
+                          "1": {"blend": {"input": "0x251ea4f4", "circular": false, "smoothing": -1, "clips": {"6.2": "gallop_slow_up", "8": "gallop_up", "9.6": "gallop_fast_up"}}}
+                        }
+                      }
+                    },
+                    "1": {"blend": {"input": "0x251ea4f4", "circular": false, "smoothing": -1, "clips": {"6.2": "gallop_slow_right", "8": "gallop_right", "9.6": "gallop_fast_right"}}}
+                  }
+                }
+              }
+            }
+          },
+          "loop": true,
+          "sync": true,
+          "blendIn": 0.05
+        },
+        "kiln-warhorse:crawl": {
+          "blend": {
+            "input": "kiln-warhorse:slope",
+            "circular": false,
+            "smoothing": -1,
+            "clips": {
+              "0": {
+                "blend": {
+                  "input": "kiln-warhorse:gait",
+                  "circular": false,
+                  "smoothing": 0.2,
+                  "clips": {
+                    "0": {
+                      "blend": {
+                        "input": "kiln-warhorse:turn",
+                        "circular": false,
+                        "smoothing": -1,
+                        "clips": {
+                          "-1": "walk_left",
+                          "0": {"blend": {"input": "kiln-warhorse:slope", "circular": false, "smoothing": -1, "clips": {"-1": "walk_down", "0": "walk", "1": "walk_up"}}},
+                          "1": "walk_right"
+                        }
+                      }
+                    },
+                    "30": {
+                      "blend": {
+                        "input": "kiln-warhorse:turn",
+                        "circular": false,
+                        "smoothing": -1,
+                        "clips": {
+                          "-1": {"blend": {"input": "0x251ea4f4", "circular": false, "smoothing": -1, "clips": {"3.1": "trot_slow_left", "5.2": "trot_fast_left"}}},
+                          "0": {
+                            "blend": {
+                              "input": "kiln-warhorse:slope",
+                              "circular": false,
+                              "smoothing": -1,
+                              "clips": {
+                                "-1": {"blend": {"input": "0x251ea4f4", "circular": false, "smoothing": -1, "clips": {"3.1": "trot_slow_down", "5.2": "trot_fast_down"}}},
+                                "0": {"blend": {"input": "0x251ea4f4", "circular": false, "smoothing": -1, "clips": {"3.1": "trot_slow", "4.2": "trot", "5.2": "trot_fast"}}},
+                                "1": {"blend": {"input": "0x251ea4f4", "circular": false, "smoothing": -1, "clips": {"3.1": "trot_slow_up", "5.2": "trot_fast_up"}}}
+                              }
+                            }
+                          },
+                          "1": {"blend": {"input": "0x251ea4f4", "circular": false, "smoothing": -1, "clips": {"3.1": "trot_slow_right", "5.2": "trot_fast_right"}}}
+                        }
+                      }
+                    },
+                    "90": {
+                      "blend": {
+                        "input": "kiln-warhorse:turn",
+                        "circular": false,
+                        "smoothing": -1,
+                        "clips": {
+                          "-1": {"blend": {"input": "0x251ea4f4", "circular": false, "smoothing": -1, "clips": {"6.2": "gallop_slow_left", "8": "gallop_left", "9.6": "gallop_fast_left"}}},
+                          "0": {
+                            "blend": {
+                              "input": "kiln-warhorse:slope",
+                              "circular": false,
+                              "smoothing": -1,
+                              "clips": {
+                                "-1": {"blend": {"input": "0x251ea4f4", "circular": false, "smoothing": -1, "clips": {"6.2": "gallop_slow_down", "8": "gallop_down", "9.6": "gallop_fast_down"}}},
+                                "0": {"blend": {"input": "0x251ea4f4", "circular": false, "smoothing": -1, "clips": {"6.2": "gallop_slow", "8": "gallop", "9.6": "gallop_fast"}}},
+                                "1": {"blend": {"input": "0x251ea4f4", "circular": false, "smoothing": -1, "clips": {"6.2": "gallop_slow_up", "8": "gallop_up", "9.6": "gallop_fast_up"}}}
+                              }
+                            }
+                          },
+                          "1": {"blend": {"input": "0x251ea4f4", "circular": false, "smoothing": -1, "clips": {"6.2": "gallop_slow_right", "8": "gallop_right", "9.6": "gallop_fast_right"}}}
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "1": {
+                "blend": {
+                  "input": "kiln-warhorse:gait",
+                  "circular": false,
+                  "smoothing": 0.2,
+                  "clips": {
+                    "0": {"blend": {"input": "kiln-warhorse:turn", "circular": false, "smoothing": -1, "clips": {"-1": "climb_left", "0": "climb", "1": "climb_right"}}},
+                    "30": "climb_fast",
+                    "90": "scurry"
+                  }
+                }
+              }
+            }
+          },
+          "loop": true,
+          "sync": true,
+          "blendIn": 0.03
+        },
+        "kiln-warhorse:crawl_on": {
+          "blend": {
+            "input": "kiln-warhorse:slope",
+            "circular": false,
+            "smoothing": -1,
+            "clips": {
+              "0": {
+                "blend": {
+                  "input": "kiln-warhorse:gait",
+                  "circular": false,
+                  "smoothing": 0.2,
+                  "clips": {
+                    "0": {
+                      "blend": {
+                        "input": "kiln-warhorse:turn",
+                        "circular": false,
+                        "smoothing": -1,
+                        "clips": {
+                          "-1": "walk_left",
+                          "0": {"blend": {"input": "kiln-warhorse:slope", "circular": false, "smoothing": -1, "clips": {"-1": "walk_down", "0": "walk", "1": "walk_up"}}},
+                          "1": "walk_right"
+                        }
+                      }
+                    },
+                    "30": {
+                      "blend": {
+                        "input": "kiln-warhorse:turn",
+                        "circular": false,
+                        "smoothing": -1,
+                        "clips": {
+                          "-1": {"blend": {"input": "0x251ea4f4", "circular": false, "smoothing": -1, "clips": {"3.1": "trot_slow_left", "5.2": "trot_fast_left"}}},
+                          "0": {
+                            "blend": {
+                              "input": "kiln-warhorse:slope",
+                              "circular": false,
+                              "smoothing": -1,
+                              "clips": {
+                                "-1": {"blend": {"input": "0x251ea4f4", "circular": false, "smoothing": -1, "clips": {"3.1": "trot_slow_down", "5.2": "trot_fast_down"}}},
+                                "0": {"blend": {"input": "0x251ea4f4", "circular": false, "smoothing": -1, "clips": {"3.1": "trot_slow", "4.2": "trot", "5.2": "trot_fast"}}},
+                                "1": {"blend": {"input": "0x251ea4f4", "circular": false, "smoothing": -1, "clips": {"3.1": "trot_slow_up", "5.2": "trot_fast_up"}}}
+                              }
+                            }
+                          },
+                          "1": {"blend": {"input": "0x251ea4f4", "circular": false, "smoothing": -1, "clips": {"3.1": "trot_slow_right", "5.2": "trot_fast_right"}}}
+                        }
+                      }
+                    },
+                    "90": {
+                      "blend": {
+                        "input": "kiln-warhorse:turn",
+                        "circular": false,
+                        "smoothing": -1,
+                        "clips": {
+                          "-1": {"blend": {"input": "0x251ea4f4", "circular": false, "smoothing": -1, "clips": {"6.2": "gallop_slow_left", "8": "gallop_left", "9.6": "gallop_fast_left"}}},
+                          "0": {
+                            "blend": {
+                              "input": "kiln-warhorse:slope",
+                              "circular": false,
+                              "smoothing": -1,
+                              "clips": {
+                                "-1": {"blend": {"input": "0x251ea4f4", "circular": false, "smoothing": -1, "clips": {"6.2": "gallop_slow_down", "8": "gallop_down", "9.6": "gallop_fast_down"}}},
+                                "0": {"blend": {"input": "0x251ea4f4", "circular": false, "smoothing": -1, "clips": {"6.2": "gallop_slow", "8": "gallop", "9.6": "gallop_fast"}}},
+                                "1": {"blend": {"input": "0x251ea4f4", "circular": false, "smoothing": -1, "clips": {"6.2": "gallop_slow_up", "8": "gallop_up", "9.6": "gallop_fast_up"}}}
+                              }
+                            }
+                          },
+                          "1": {"blend": {"input": "0x251ea4f4", "circular": false, "smoothing": -1, "clips": {"6.2": "gallop_slow_right", "8": "gallop_right", "9.6": "gallop_fast_right"}}}
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "1": {
+                "blend": {
+                  "input": "kiln-warhorse:gait",
+                  "circular": false,
+                  "smoothing": 0.2,
+                  "clips": {
+                    "0": {"blend": {"input": "kiln-warhorse:turn", "circular": false, "smoothing": -1, "clips": {"-1": "climb_left", "0": "climb", "1": "climb_right"}}},
+                    "30": "climb_fast",
+                    "90": "scurry"
+                  }
+                }
+              }
+            }
+          },
+          "loop": true,
+          "blendIn": 0.25
+        },
+        "kiln-warhorse:crawl_idle": {"blend": {"input": "kiln-warhorse:slope", "circular": false, "smoothing": -1, "clips": {"0": "idle", "1": "climb_idle"}}, "loop": true, "blendIn": 0.3},
+        "kiln-warhorse:crawl_turn_left": {"blend": {"input": "kiln-warhorse:slope", "circular": false, "smoothing": -1, "clips": {"0": "turn_left", "1": "climb_turn_left"}}, "loop": true, "blendIn": 0.25},
+        "kiln-warhorse:crawl_turn_right": {"blend": {"input": "kiln-warhorse:slope", "circular": false, "smoothing": -1, "clips": {"0": "turn_right", "1": "climb_turn_right"}}, "loop": true, "blendIn": 0.25},
+        "kiln-warhorse:crawl_back": {"blend": {"input": "kiln-warhorse:slope", "circular": false, "smoothing": -1, "clips": {"0": "walk_back", "1": "climb_back"}}, "loop": true, "blendIn": 0.25},
+        "kiln-warhorse:shield_in": {"clip": "shield_in", "loop": false, "blendIn": 0.12},
+        "kiln-warhorse:shield": {"clip": "shield", "loop": true, "blendIn": 0.12},
+        "kiln-warhorse:shield_out": {"clip": "shield_out", "loop": false, "blendIn": 0.12},
+        "kiln-warhorse:updraft_in": {"clip": "updraft_in", "loop": false, "blendIn": 0.2},
+        "kiln-warhorse:updraft": {"clip": "updraft", "loop": true, "blendIn": 0.12},
+        "kiln-warhorse:updraft_out": {"clip": "updraft_out", "loop": false, "blendIn": 0.12},
+        "kiln-warhorse:cool_watch": {"clip": "cool_watch", "loop": true, "blendIn": 0.4},
+        "kiln-warhorse:cool_in": {"clip": "cool_in", "loop": false, "blendIn": 0.3},
+        "kiln-warhorse:cool_rest": {"clip": "cool_rest", "loop": true, "blendIn": 0.3},
+        "kiln-warhorse:cool_flare": {"clip": "cool_flare", "loop": false, "blendIn": 0.15},
+        "kiln-warhorse:cool_low": {"clip": "cool_low", "loop": false, "blendIn": 0.3},
+        "kiln-warhorse:scurry": {"clip": "scurry", "loop": true, "blendIn": 0.15},
+        "kiln-warhorse:bed_down": {"clip": "bed_down", "loop": false, "blendIn": 0.15},
+        "kiln-warhorse:bed_drop": {"clip": "bed_drop", "loop": false, "blendIn": 0.4},
+        "kiln-warhorse:bed_rest": {"clip": "bed_rest", "loop": true, "blendIn": 0.15},
+        "kiln-warhorse:bed_sleep": {"clip": "bed_sleep", "loop": true, "blendIn": 0.15},
+        "kiln-warhorse:bed_up": {"clip": "bed_up", "loop": false, "blendIn": 0.4},
+        "kiln-warhorse:bed_up_quick": {"clip": "bed_up_quick", "loop": false, "blendIn": 0.4},
+        "kiln-warhorse:bed_wake": {"clip": "bed_wake", "loop": false, "blendIn": 0.4},
+        "kiln-warhorse:drink": {"clip": "drink", "loop": true, "blendIn": 0.15},
+        "kiln-warhorse:drink_in": {"clip": "drink_in", "loop": false, "blendIn": 0.15},
+        "kiln-warhorse:drink_low": {"clip": "drink_low", "loop": true, "blendIn": 0.15},
+        "kiln-warhorse:drink_low_in": {"clip": "drink_low_in", "loop": false, "blendIn": 0.15},
+        "kiln-warhorse:drink_low_out": {"clip": "drink_low_out", "loop": false, "blendIn": 0.4},
+        "kiln-warhorse:drink_out": {"clip": "drink_out", "loop": false, "blendIn": 0.4},
+        "kiln-warhorse:eat_trough": {"clip": "eat_trough", "loop": true, "blendIn": 0.15},
+        "kiln-warhorse:eat_trough_in": {"clip": "eat_trough_in", "loop": false, "blendIn": 0.15},
+        "kiln-warhorse:eat_trough_out": {"clip": "eat_trough_out", "loop": false, "blendIn": 0.4},
+        "kiln-warhorse:bask": {"clip": "bask", "loop": true, "blendIn": 0.15},
+        "kiln-warhorse:bask_in": {"clip": "bask_in", "loop": false, "blendIn": 0.15},
+        "kiln-warhorse:bask_out": {"clip": "bask_out", "loop": false, "blendIn": 0.4},
+        "kiln-warhorse:greet": {"clip": "greet", "loop": false, "blendIn": 0.25}
+      },
+      "layers": [
+        {
+          "name": "lies",
+          "mode": "additive",
+          "reference": "still",
+          "bones": [
+            "pelvis",
+            "spine_001",
+            "spine_002",
+            "spine_003",
+            "spine_004",
+            "spine_005",
+            "spine_006",
+            "neck_001",
+            "neck_002",
+            "neck_003",
+            "neck_004",
+            "head",
+            "jaw",
+            "throat",
+            "tail_001",
+            "tail_002",
+            "tail_003",
+            "tail_004",
+            "tail_005",
+            "tail_006",
+            "tail_007",
+            "tail_008",
+            "tail_009",
+            "tail_010",
+            "tail_011",
+            "tail_012",
+            "tail_013",
+            "tail_014",
+            "tail_015",
+            "tail_016",
+            "seat",
+            "shoulder_L",
+            "upper_arm_L",
+            "forearm_L",
+            "forefoot_L",
+            "pelvis_hip_L",
+            "thigh_L",
+            "lower_leg_L",
+            "hind_foot_L",
+            "arm_root_L",
+            "elbow_L",
+            "hip_root_L",
+            "knee_L",
+            "rib_L",
+            "cloth_L",
+            "eye_L",
+            "lid_up_L",
+            "lid_low_L",
+            "lid_up_half_L",
+            "lid_low_half_L",
+            "shoulder_R",
+            "upper_arm_R",
+            "forearm_R",
+            "forefoot_R",
+            "pelvis_hip_R",
+            "thigh_R",
+            "lower_leg_R",
+            "hind_foot_R",
+            "arm_root_R",
+            "elbow_R",
+            "hip_root_R",
+            "knee_R",
+            "rib_R",
+            "cloth_R",
+            "eye_R",
+            "lid_up_R",
+            "lid_low_R",
+            "lid_up_half_R",
+            "lid_low_half_R"
+          ],
+          "states": {
+            "kiln-warhorse:goes": {
+              "blend": {
+                "input": "kiln-warhorse:lands",
+                "circular": false,
+                "smoothing": 0.15,
+                "clips": {
+                  "-0.9": "trail",
+                  "0": "still",
+                  "0.204": "tail_down_10",
+                  "0.299": "tail_down_9",
+                  "0.367": "tail_down_8",
+                  "0.435": "tail_down_7",
+                  "0.516": "tail_down_6",
+                  "0.611": "tail_down_5",
+                  "0.701": "tail_down_4",
+                  "0.788": "tail_down_3",
+                  "0.87": "tail_down_2",
+                  "0.938": "tail_down_1",
+                  "1": "tail_down"
+                }
+              },
+              "loop": true,
+              "blendIn": 0.2
+            },
+            "idle": {
+              "blend": {
+                "input": "kiln-warhorse:lands",
+                "circular": false,
+                "smoothing": 0.15,
+                "clips": {
+                  "0": "still",
+                  "0.204": "tail_down_10",
+                  "0.299": "tail_down_9",
+                  "0.367": "tail_down_8",
+                  "0.435": "tail_down_7",
+                  "0.516": "tail_down_6",
+                  "0.611": "tail_down_5",
+                  "0.701": "tail_down_4",
+                  "0.788": "tail_down_3",
+                  "0.87": "tail_down_2",
+                  "0.938": "tail_down_1",
+                  "1": "tail_down"
+                }
+              },
+              "loop": true,
+              "blendIn": 0.3
+            },
+            "kiln-warhorse:climb": {
+              "blend": {
+                "input": "kiln-warhorse:lands",
+                "circular": false,
+                "smoothing": 0.08,
+                "clips": {
+                  "-0.9": "trail",
+                  "0": "still",
+                  "0.204": {"blend": {"input": "kiln-warhorse:slope", "circular": false, "smoothing": -1, "clips": {"0": "tail_along_10", "0.5": "tail_along_10_half", "1": "tail_along_10_lean"}}},
+                  "0.299": {"blend": {"input": "kiln-warhorse:slope", "circular": false, "smoothing": -1, "clips": {"0": "tail_along_9", "0.5": "tail_along_9_half", "1": "tail_along_9_lean"}}},
+                  "0.367": {"blend": {"input": "kiln-warhorse:slope", "circular": false, "smoothing": -1, "clips": {"0": "tail_along_8", "0.5": "tail_along_8_half", "1": "tail_along_8_lean"}}},
+                  "0.435": {"blend": {"input": "kiln-warhorse:slope", "circular": false, "smoothing": -1, "clips": {"0": "tail_along_7", "0.5": "tail_along_7_half", "1": "tail_along_7_lean"}}},
+                  "0.516": {"blend": {"input": "kiln-warhorse:slope", "circular": false, "smoothing": -1, "clips": {"0": "tail_along_6", "0.5": "tail_along_6_half", "1": "tail_along_6_lean"}}},
+                  "0.611": {"blend": {"input": "kiln-warhorse:slope", "circular": false, "smoothing": -1, "clips": {"0": "tail_along_5", "0.5": "tail_along_5_half", "1": "tail_along_5_lean"}}},
+                  "0.701": {"blend": {"input": "kiln-warhorse:slope", "circular": false, "smoothing": -1, "clips": {"0": "tail_along_4", "0.5": "tail_along_4_half", "1": "tail_along_4_lean"}}},
+                  "0.788": {"blend": {"input": "kiln-warhorse:slope", "circular": false, "smoothing": -1, "clips": {"0": "tail_along_3", "0.5": "tail_along_3_half", "1": "tail_along_3_lean"}}},
+                  "0.87": {"blend": {"input": "kiln-warhorse:slope", "circular": false, "smoothing": -1, "clips": {"0": "tail_along_2", "0.5": "tail_along_2_half", "1": "tail_along_2_lean"}}},
+                  "0.938": {"blend": {"input": "kiln-warhorse:slope", "circular": false, "smoothing": -1, "clips": {"0": "tail_along_1", "0.5": "tail_along_1_half", "1": "tail_along_1_lean"}}},
+                  "1": {"blend": {"input": "kiln-warhorse:slope", "circular": false, "smoothing": -1, "clips": {"0": "tail_along", "0.5": "tail_along_half", "1": "tail_along_lean"}}}
+                }
+              },
+              "loop": true,
+              "blendIn": 0.2
+            },
+            "kiln-warhorse:climb_idle": {
+              "blend": {
+                "input": "kiln-warhorse:lands",
+                "circular": false,
+                "smoothing": 0.08,
+                "clips": {
+                  "-0.9": "trail",
+                  "0": "still",
+                  "0.204": {"blend": {"input": "kiln-warhorse:slope", "circular": false, "smoothing": -1, "clips": {"0": "tail_along_10", "0.5": "tail_along_10_half", "1": "tail_along_10_lean"}}},
+                  "0.299": {"blend": {"input": "kiln-warhorse:slope", "circular": false, "smoothing": -1, "clips": {"0": "tail_along_9", "0.5": "tail_along_9_half", "1": "tail_along_9_lean"}}},
+                  "0.367": {"blend": {"input": "kiln-warhorse:slope", "circular": false, "smoothing": -1, "clips": {"0": "tail_along_8", "0.5": "tail_along_8_half", "1": "tail_along_8_lean"}}},
+                  "0.435": {"blend": {"input": "kiln-warhorse:slope", "circular": false, "smoothing": -1, "clips": {"0": "tail_along_7", "0.5": "tail_along_7_half", "1": "tail_along_7_lean"}}},
+                  "0.516": {"blend": {"input": "kiln-warhorse:slope", "circular": false, "smoothing": -1, "clips": {"0": "tail_along_6", "0.5": "tail_along_6_half", "1": "tail_along_6_lean"}}},
+                  "0.611": {"blend": {"input": "kiln-warhorse:slope", "circular": false, "smoothing": -1, "clips": {"0": "tail_along_5", "0.5": "tail_along_5_half", "1": "tail_along_5_lean"}}},
+                  "0.701": {"blend": {"input": "kiln-warhorse:slope", "circular": false, "smoothing": -1, "clips": {"0": "tail_along_4", "0.5": "tail_along_4_half", "1": "tail_along_4_lean"}}},
+                  "0.788": {"blend": {"input": "kiln-warhorse:slope", "circular": false, "smoothing": -1, "clips": {"0": "tail_along_3", "0.5": "tail_along_3_half", "1": "tail_along_3_lean"}}},
+                  "0.87": {"blend": {"input": "kiln-warhorse:slope", "circular": false, "smoothing": -1, "clips": {"0": "tail_along_2", "0.5": "tail_along_2_half", "1": "tail_along_2_lean"}}},
+                  "0.938": {"blend": {"input": "kiln-warhorse:slope", "circular": false, "smoothing": -1, "clips": {"0": "tail_along_1", "0.5": "tail_along_1_half", "1": "tail_along_1_lean"}}},
+                  "1": {"blend": {"input": "kiln-warhorse:slope", "circular": false, "smoothing": -1, "clips": {"0": "tail_along", "0.5": "tail_along_half", "1": "tail_along_lean"}}}
+                }
+              },
+              "loop": true,
+              "blendIn": 0.3
+            },
+            "kiln-warhorse:climb_turn_left": {
+              "blend": {
+                "input": "kiln-warhorse:lands",
+                "circular": false,
+                "smoothing": 0.08,
+                "clips": {
+                  "-0.9": "trail",
+                  "0": "still",
+                  "0.204": {"blend": {"input": "kiln-warhorse:slope", "circular": false, "smoothing": -1, "clips": {"0": "tail_along_10", "0.5": "tail_along_10_half", "1": "tail_along_10_lean"}}},
+                  "0.299": {"blend": {"input": "kiln-warhorse:slope", "circular": false, "smoothing": -1, "clips": {"0": "tail_along_9", "0.5": "tail_along_9_half", "1": "tail_along_9_lean"}}},
+                  "0.367": {"blend": {"input": "kiln-warhorse:slope", "circular": false, "smoothing": -1, "clips": {"0": "tail_along_8", "0.5": "tail_along_8_half", "1": "tail_along_8_lean"}}},
+                  "0.435": {"blend": {"input": "kiln-warhorse:slope", "circular": false, "smoothing": -1, "clips": {"0": "tail_along_7", "0.5": "tail_along_7_half", "1": "tail_along_7_lean"}}},
+                  "0.516": {"blend": {"input": "kiln-warhorse:slope", "circular": false, "smoothing": -1, "clips": {"0": "tail_along_6", "0.5": "tail_along_6_half", "1": "tail_along_6_lean"}}},
+                  "0.611": {"blend": {"input": "kiln-warhorse:slope", "circular": false, "smoothing": -1, "clips": {"0": "tail_along_5", "0.5": "tail_along_5_half", "1": "tail_along_5_lean"}}},
+                  "0.701": {"blend": {"input": "kiln-warhorse:slope", "circular": false, "smoothing": -1, "clips": {"0": "tail_along_4", "0.5": "tail_along_4_half", "1": "tail_along_4_lean"}}},
+                  "0.788": {"blend": {"input": "kiln-warhorse:slope", "circular": false, "smoothing": -1, "clips": {"0": "tail_along_3", "0.5": "tail_along_3_half", "1": "tail_along_3_lean"}}},
+                  "0.87": {"blend": {"input": "kiln-warhorse:slope", "circular": false, "smoothing": -1, "clips": {"0": "tail_along_2", "0.5": "tail_along_2_half", "1": "tail_along_2_lean"}}},
+                  "0.938": {"blend": {"input": "kiln-warhorse:slope", "circular": false, "smoothing": -1, "clips": {"0": "tail_along_1", "0.5": "tail_along_1_half", "1": "tail_along_1_lean"}}},
+                  "1": {"blend": {"input": "kiln-warhorse:slope", "circular": false, "smoothing": -1, "clips": {"0": "tail_along", "0.5": "tail_along_half", "1": "tail_along_lean"}}}
+                }
+              },
+              "loop": true,
+              "blendIn": 0.25
+            },
+            "kiln-warhorse:climb_turn_right": {
+              "blend": {
+                "input": "kiln-warhorse:lands",
+                "circular": false,
+                "smoothing": 0.08,
+                "clips": {
+                  "-0.9": "trail",
+                  "0": "still",
+                  "0.204": {"blend": {"input": "kiln-warhorse:slope", "circular": false, "smoothing": -1, "clips": {"0": "tail_along_10", "0.5": "tail_along_10_half", "1": "tail_along_10_lean"}}},
+                  "0.299": {"blend": {"input": "kiln-warhorse:slope", "circular": false, "smoothing": -1, "clips": {"0": "tail_along_9", "0.5": "tail_along_9_half", "1": "tail_along_9_lean"}}},
+                  "0.367": {"blend": {"input": "kiln-warhorse:slope", "circular": false, "smoothing": -1, "clips": {"0": "tail_along_8", "0.5": "tail_along_8_half", "1": "tail_along_8_lean"}}},
+                  "0.435": {"blend": {"input": "kiln-warhorse:slope", "circular": false, "smoothing": -1, "clips": {"0": "tail_along_7", "0.5": "tail_along_7_half", "1": "tail_along_7_lean"}}},
+                  "0.516": {"blend": {"input": "kiln-warhorse:slope", "circular": false, "smoothing": -1, "clips": {"0": "tail_along_6", "0.5": "tail_along_6_half", "1": "tail_along_6_lean"}}},
+                  "0.611": {"blend": {"input": "kiln-warhorse:slope", "circular": false, "smoothing": -1, "clips": {"0": "tail_along_5", "0.5": "tail_along_5_half", "1": "tail_along_5_lean"}}},
+                  "0.701": {"blend": {"input": "kiln-warhorse:slope", "circular": false, "smoothing": -1, "clips": {"0": "tail_along_4", "0.5": "tail_along_4_half", "1": "tail_along_4_lean"}}},
+                  "0.788": {"blend": {"input": "kiln-warhorse:slope", "circular": false, "smoothing": -1, "clips": {"0": "tail_along_3", "0.5": "tail_along_3_half", "1": "tail_along_3_lean"}}},
+                  "0.87": {"blend": {"input": "kiln-warhorse:slope", "circular": false, "smoothing": -1, "clips": {"0": "tail_along_2", "0.5": "tail_along_2_half", "1": "tail_along_2_lean"}}},
+                  "0.938": {"blend": {"input": "kiln-warhorse:slope", "circular": false, "smoothing": -1, "clips": {"0": "tail_along_1", "0.5": "tail_along_1_half", "1": "tail_along_1_lean"}}},
+                  "1": {"blend": {"input": "kiln-warhorse:slope", "circular": false, "smoothing": -1, "clips": {"0": "tail_along", "0.5": "tail_along_half", "1": "tail_along_lean"}}}
+                }
+              },
+              "loop": true,
+              "blendIn": 0.25
+            },
+            "kiln-warhorse:climb_slip": {
+              "blend": {
+                "input": "kiln-warhorse:lands",
+                "circular": false,
+                "smoothing": 0.08,
+                "clips": {
+                  "-0.9": "trail",
+                  "0": "still",
+                  "0.204": {"blend": {"input": "kiln-warhorse:slope", "circular": false, "smoothing": -1, "clips": {"0": "tail_along_10", "0.5": "tail_along_10_half", "1": "tail_along_10_lean"}}},
+                  "0.299": {"blend": {"input": "kiln-warhorse:slope", "circular": false, "smoothing": -1, "clips": {"0": "tail_along_9", "0.5": "tail_along_9_half", "1": "tail_along_9_lean"}}},
+                  "0.367": {"blend": {"input": "kiln-warhorse:slope", "circular": false, "smoothing": -1, "clips": {"0": "tail_along_8", "0.5": "tail_along_8_half", "1": "tail_along_8_lean"}}},
+                  "0.435": {"blend": {"input": "kiln-warhorse:slope", "circular": false, "smoothing": -1, "clips": {"0": "tail_along_7", "0.5": "tail_along_7_half", "1": "tail_along_7_lean"}}},
+                  "0.516": {"blend": {"input": "kiln-warhorse:slope", "circular": false, "smoothing": -1, "clips": {"0": "tail_along_6", "0.5": "tail_along_6_half", "1": "tail_along_6_lean"}}},
+                  "0.611": {"blend": {"input": "kiln-warhorse:slope", "circular": false, "smoothing": -1, "clips": {"0": "tail_along_5", "0.5": "tail_along_5_half", "1": "tail_along_5_lean"}}},
+                  "0.701": {"blend": {"input": "kiln-warhorse:slope", "circular": false, "smoothing": -1, "clips": {"0": "tail_along_4", "0.5": "tail_along_4_half", "1": "tail_along_4_lean"}}},
+                  "0.788": {"blend": {"input": "kiln-warhorse:slope", "circular": false, "smoothing": -1, "clips": {"0": "tail_along_3", "0.5": "tail_along_3_half", "1": "tail_along_3_lean"}}},
+                  "0.87": {"blend": {"input": "kiln-warhorse:slope", "circular": false, "smoothing": -1, "clips": {"0": "tail_along_2", "0.5": "tail_along_2_half", "1": "tail_along_2_lean"}}},
+                  "0.938": {"blend": {"input": "kiln-warhorse:slope", "circular": false, "smoothing": -1, "clips": {"0": "tail_along_1", "0.5": "tail_along_1_half", "1": "tail_along_1_lean"}}},
+                  "1": {"blend": {"input": "kiln-warhorse:slope", "circular": false, "smoothing": -1, "clips": {"0": "tail_along", "0.5": "tail_along_half", "1": "tail_along_lean"}}}
+                }
+              },
+              "loop": true,
+              "blendIn": 0.15
+            },
+            "kiln-warhorse:climb_in_air": {
+              "blend": {
+                "input": "kiln-warhorse:lands",
+                "circular": false,
+                "smoothing": 0.08,
+                "clips": {
+                  "-0.9": "trail",
+                  "0": "still",
+                  "0.204": {"blend": {"input": "kiln-warhorse:slope", "circular": false, "smoothing": -1, "clips": {"0": "tail_along_10", "0.5": "tail_along_10_half", "1": "tail_along_10_lean"}}},
+                  "0.299": {"blend": {"input": "kiln-warhorse:slope", "circular": false, "smoothing": -1, "clips": {"0": "tail_along_9", "0.5": "tail_along_9_half", "1": "tail_along_9_lean"}}},
+                  "0.367": {"blend": {"input": "kiln-warhorse:slope", "circular": false, "smoothing": -1, "clips": {"0": "tail_along_8", "0.5": "tail_along_8_half", "1": "tail_along_8_lean"}}},
+                  "0.435": {"blend": {"input": "kiln-warhorse:slope", "circular": false, "smoothing": -1, "clips": {"0": "tail_along_7", "0.5": "tail_along_7_half", "1": "tail_along_7_lean"}}},
+                  "0.516": {"blend": {"input": "kiln-warhorse:slope", "circular": false, "smoothing": -1, "clips": {"0": "tail_along_6", "0.5": "tail_along_6_half", "1": "tail_along_6_lean"}}},
+                  "0.611": {"blend": {"input": "kiln-warhorse:slope", "circular": false, "smoothing": -1, "clips": {"0": "tail_along_5", "0.5": "tail_along_5_half", "1": "tail_along_5_lean"}}},
+                  "0.701": {"blend": {"input": "kiln-warhorse:slope", "circular": false, "smoothing": -1, "clips": {"0": "tail_along_4", "0.5": "tail_along_4_half", "1": "tail_along_4_lean"}}},
+                  "0.788": {"blend": {"input": "kiln-warhorse:slope", "circular": false, "smoothing": -1, "clips": {"0": "tail_along_3", "0.5": "tail_along_3_half", "1": "tail_along_3_lean"}}},
+                  "0.87": {"blend": {"input": "kiln-warhorse:slope", "circular": false, "smoothing": -1, "clips": {"0": "tail_along_2", "0.5": "tail_along_2_half", "1": "tail_along_2_lean"}}},
+                  "0.938": {"blend": {"input": "kiln-warhorse:slope", "circular": false, "smoothing": -1, "clips": {"0": "tail_along_1", "0.5": "tail_along_1_half", "1": "tail_along_1_lean"}}},
+                  "1": {"blend": {"input": "kiln-warhorse:slope", "circular": false, "smoothing": -1, "clips": {"0": "tail_along", "0.5": "tail_along_half", "1": "tail_along_lean"}}}
+                }
+              },
+              "loop": true,
+              "blendIn": 0.1
+            },
+            "kiln-warhorse:climb_over": {
+              "blend": {
+                "input": "kiln-warhorse:lands",
+                "circular": false,
+                "smoothing": 0.08,
+                "clips": {
+                  "-0.9": "trail",
+                  "0": "still",
+                  "0.204": {"blend": {"input": "kiln-warhorse:slope", "circular": false, "smoothing": -1, "clips": {"0": "tail_along_10", "0.5": "tail_along_10_half", "1": "tail_along_10_lean"}}},
+                  "0.299": {"blend": {"input": "kiln-warhorse:slope", "circular": false, "smoothing": -1, "clips": {"0": "tail_along_9", "0.5": "tail_along_9_half", "1": "tail_along_9_lean"}}},
+                  "0.367": {"blend": {"input": "kiln-warhorse:slope", "circular": false, "smoothing": -1, "clips": {"0": "tail_along_8", "0.5": "tail_along_8_half", "1": "tail_along_8_lean"}}},
+                  "0.435": {"blend": {"input": "kiln-warhorse:slope", "circular": false, "smoothing": -1, "clips": {"0": "tail_along_7", "0.5": "tail_along_7_half", "1": "tail_along_7_lean"}}},
+                  "0.516": {"blend": {"input": "kiln-warhorse:slope", "circular": false, "smoothing": -1, "clips": {"0": "tail_along_6", "0.5": "tail_along_6_half", "1": "tail_along_6_lean"}}},
+                  "0.611": {"blend": {"input": "kiln-warhorse:slope", "circular": false, "smoothing": -1, "clips": {"0": "tail_along_5", "0.5": "tail_along_5_half", "1": "tail_along_5_lean"}}},
+                  "0.701": {"blend": {"input": "kiln-warhorse:slope", "circular": false, "smoothing": -1, "clips": {"0": "tail_along_4", "0.5": "tail_along_4_half", "1": "tail_along_4_lean"}}},
+                  "0.788": {"blend": {"input": "kiln-warhorse:slope", "circular": false, "smoothing": -1, "clips": {"0": "tail_along_3", "0.5": "tail_along_3_half", "1": "tail_along_3_lean"}}},
+                  "0.87": {"blend": {"input": "kiln-warhorse:slope", "circular": false, "smoothing": -1, "clips": {"0": "tail_along_2", "0.5": "tail_along_2_half", "1": "tail_along_2_lean"}}},
+                  "0.938": {"blend": {"input": "kiln-warhorse:slope", "circular": false, "smoothing": -1, "clips": {"0": "tail_along_1", "0.5": "tail_along_1_half", "1": "tail_along_1_lean"}}},
+                  "1": {"blend": {"input": "kiln-warhorse:slope", "circular": false, "smoothing": -1, "clips": {"0": "tail_along", "0.5": "tail_along_half", "1": "tail_along_lean"}}}
+                }
+              },
+              "loop": true,
+              "blendIn": 0.12
+            },
+            "kiln-warhorse:climb_off": {
+              "blend": {
+                "input": "kiln-warhorse:lands",
+                "circular": false,
+                "smoothing": 0.08,
+                "clips": {
+                  "-0.9": "trail",
+                  "0": "still",
+                  "0.204": {"blend": {"input": "kiln-warhorse:slope", "circular": false, "smoothing": -1, "clips": {"0": "tail_along_10", "0.5": "tail_along_10_half", "1": "tail_along_10_lean"}}},
+                  "0.299": {"blend": {"input": "kiln-warhorse:slope", "circular": false, "smoothing": -1, "clips": {"0": "tail_along_9", "0.5": "tail_along_9_half", "1": "tail_along_9_lean"}}},
+                  "0.367": {"blend": {"input": "kiln-warhorse:slope", "circular": false, "smoothing": -1, "clips": {"0": "tail_along_8", "0.5": "tail_along_8_half", "1": "tail_along_8_lean"}}},
+                  "0.435": {"blend": {"input": "kiln-warhorse:slope", "circular": false, "smoothing": -1, "clips": {"0": "tail_along_7", "0.5": "tail_along_7_half", "1": "tail_along_7_lean"}}},
+                  "0.516": {"blend": {"input": "kiln-warhorse:slope", "circular": false, "smoothing": -1, "clips": {"0": "tail_along_6", "0.5": "tail_along_6_half", "1": "tail_along_6_lean"}}},
+                  "0.611": {"blend": {"input": "kiln-warhorse:slope", "circular": false, "smoothing": -1, "clips": {"0": "tail_along_5", "0.5": "tail_along_5_half", "1": "tail_along_5_lean"}}},
+                  "0.701": {"blend": {"input": "kiln-warhorse:slope", "circular": false, "smoothing": -1, "clips": {"0": "tail_along_4", "0.5": "tail_along_4_half", "1": "tail_along_4_lean"}}},
+                  "0.788": {"blend": {"input": "kiln-warhorse:slope", "circular": false, "smoothing": -1, "clips": {"0": "tail_along_3", "0.5": "tail_along_3_half", "1": "tail_along_3_lean"}}},
+                  "0.87": {"blend": {"input": "kiln-warhorse:slope", "circular": false, "smoothing": -1, "clips": {"0": "tail_along_2", "0.5": "tail_along_2_half", "1": "tail_along_2_lean"}}},
+                  "0.938": {"blend": {"input": "kiln-warhorse:slope", "circular": false, "smoothing": -1, "clips": {"0": "tail_along_1", "0.5": "tail_along_1_half", "1": "tail_along_1_lean"}}},
+                  "1": {"blend": {"input": "kiln-warhorse:slope", "circular": false, "smoothing": -1, "clips": {"0": "tail_along", "0.5": "tail_along_half", "1": "tail_along_lean"}}}
+                }
+              },
+              "loop": true,
+              "blendIn": 0.08
+            },
+            "kiln-warhorse:climb_in": {
+              "blend": {"input": "kiln-warhorse:slope", "circular": false, "smoothing": -1, "clips": {"0": "tail_in", "0.5": "tail_in_half", "1": "tail_in_lean"}},
+              "loop": false,
+              "blendIn": 0.12
+            },
+            "kiln-warhorse:goes_on": {"blend": {"input": "kiln-warhorse:lands", "circular": false, "smoothing": 0.15, "clips": {"-0.9": "trail", "0": "still"}}, "loop": true, "blendIn": 0.05},
+            "kiln-warhorse:crawl": {"blend": {"input": "kiln-warhorse:lands", "circular": false, "smoothing": 0.15, "clips": {"-0.9": "trail", "0": "still"}}, "loop": true, "blendIn": 0.03},
+            "kiln-warhorse:crawl_on": {"blend": {"input": "kiln-warhorse:lands", "circular": false, "smoothing": 0.15, "clips": {"-0.9": "trail", "0": "still"}}, "loop": true, "blendIn": 0.25},
+            "kiln-warhorse:crawl_idle": {"blend": {"input": "kiln-warhorse:lands", "circular": false, "smoothing": 0.15, "clips": {"-0.9": "trail", "0": "still"}}, "loop": true, "blendIn": 0.3},
+            "kiln-warhorse:crawl_turn_left": {"blend": {"input": "kiln-warhorse:lands", "circular": false, "smoothing": 0.15, "clips": {"-0.9": "trail", "0": "still"}}, "loop": true, "blendIn": 0.25},
+            "kiln-warhorse:crawl_turn_right": {"blend": {"input": "kiln-warhorse:lands", "circular": false, "smoothing": 0.15, "clips": {"-0.9": "trail", "0": "still"}}, "loop": true, "blendIn": 0.25},
+            "kiln-warhorse:crawl_back": {"blend": {"input": "kiln-warhorse:lands", "circular": false, "smoothing": 0.15, "clips": {"-0.9": "trail", "0": "still"}}, "loop": true, "blendIn": 0.25}
+          }
+        },
+        {
+          "name": "calms",
+          "mode": "additive",
+          "reference": "still",
+          "bones": [
+            "tail_001",
+            "tail_002",
+            "tail_003",
+            "tail_004",
+            "tail_005",
+            "tail_006",
+            "tail_007",
+            "tail_008",
+            "tail_009",
+            "tail_010",
+            "tail_011",
+            "tail_012",
+            "tail_013",
+            "tail_014",
+            "tail_015",
+            "tail_016"
+          ],
+          "states": {
+            "kiln-warhorse:climb": {
+              "blend": {
+                "input": "kiln-warhorse:gait",
+                "circular": false,
+                "smoothing": -1,
+                "clips": {
+                  "0": {
+                    "blend": {
+                      "input": "kiln-warhorse:lands",
+                      "circular": false,
+                      "smoothing": 0.08,
+                      "clips": {"0": "tail_calm_0", "0.299": "tail_calm_0", "0.543": "tail_calm_3", "0.774": "tail_calm_2", "1": "tail_calm_1"}
+                    }
+                  },
+                  "1": {
+                    "blend": {
+                      "input": "kiln-warhorse:lands",
+                      "circular": false,
+                      "smoothing": 0.08,
+                      "clips": {"0": "tail_calm_fast_0", "0.299": "tail_calm_fast_0", "0.543": "tail_calm_fast_3", "0.774": "tail_calm_fast_2", "1": "tail_calm_fast_1"}
+                    }
+                  }
+                }
+              },
+              "loop": true,
+              "blendIn": 0.2
+            }
+          }
+        },
+        {
+          "name": "bend_neck",
+          "mode": "additive",
+          "reference": "still",
+          "bones": ["neck_001", "neck_002", "neck_003", "neck_004"],
+          "loop": true,
+          "blend": {"input": "0x399D81A5", "circular": false, "smoothing": -1, "clips": {"0": "still", "900": "still", "950": "bend_neck_down", "1000": "still", "1050": "bend_neck_up"}}
+        },
+        {
+          "name": "bend_chest",
+          "mode": "additive",
+          "reference": "still",
+          "bones": ["spine_005", "spine_006"],
+          "loop": true,
+          "blend": {"input": "0xA6A829B0", "circular": false, "smoothing": -1, "clips": {"0": "still", "900": "still", "955": "bend_chest_down", "1000": "still", "1045": "bend_chest_up"}}
+        },
+        {
+          "name": "bend_loins",
+          "mode": "additive",
+          "reference": "still",
+          "bones": ["spine_001", "spine_002"],
+          "loop": true,
+          "blend": {"input": "0x6728F981", "circular": false, "smoothing": -1, "clips": {"0": "still", "900": "still", "955": "bend_loins_down", "1000": "still", "1045": "bend_loins_up"}}
+        },
+        {
+          "name": "bend_tail_1",
+          "mode": "additive",
+          "reference": "still",
+          "bones": ["tail_002", "tail_004"],
+          "loop": true,
+          "blend": {"input": "0x3C857884", "circular": false, "smoothing": -1, "clips": {"0": "still", "900": "still", "945": "bend_tail_1_down", "1000": "still", "1055": "bend_tail_1_up"}}
+        },
+        {
+          "name": "bend_tail_2",
+          "mode": "additive",
+          "reference": "still",
+          "bones": ["tail_006", "tail_008"],
+          "loop": true,
+          "blend": {"input": "0x8A0FF150", "circular": false, "smoothing": -1, "clips": {"0": "still", "900": "still", "945": "bend_tail_2_down", "1000": "still", "1055": "bend_tail_2_up"}}
+        },
+        {
+          "name": "bend_tail_3",
+          "mode": "additive",
+          "reference": "still",
+          "bones": ["tail_010", "tail_012"],
+          "loop": true,
+          "blend": {"input": "0xE8AAD2A8", "circular": false, "smoothing": -1, "clips": {"0": "still", "900": "still", "945": "bend_tail_3_down", "1000": "still", "1055": "bend_tail_3_up"}}
+        },
+        {
+          "name": "bend_tail_4",
+          "mode": "additive",
+          "reference": "still",
+          "bones": ["tail_014", "tail_016"],
+          "loop": true,
+          "blend": {"input": "0x198E319E", "circular": false, "smoothing": -1, "clips": {"0": "still", "900": "still", "945": "bend_tail_4_down", "1000": "still", "1055": "bend_tail_4_up"}}
+        },
+        {
+          "name": "bend_tail_side",
+          "mode": "additive",
+          "reference": "still",
+          "bones": ["tail_001", "tail_003", "tail_005", "tail_007", "tail_009", "tail_011"],
+          "loop": true,
+          "blend": {"input": "0x85218118", "circular": false, "smoothing": -1, "clips": {"0": "still", "900": "still", "915": "bend_tail_side_left", "1000": "still", "1085": "bend_tail_side_right"}}
+        }
+      ],
+      "gaits": [{"state": "Walk", "enterAt": 0.35, "leaveBelow": 0.2}, {"state": "kiln-warhorse:trot", "enterAt": 3.0, "leaveBelow": 2.3}, {"state": "Sprint", "enterAt": 6.3, "leaveBelow": 5.5}],
+      "flightRoles": {"grounded": "Idle", "looks": "mod"},
+      "feet": {
+        "legs": [
+          ["upper_arm_L", "forearm_L", "forefoot_L", "f_toe_L"],
+          ["upper_arm_R", "forearm_R", "forefoot_R", "f_toe_R"],
+          ["thigh_L", "lower_leg_L", "hind_foot_L", "r_toe_L"],
+          ["thigh_R", "lower_leg_R", "hind_foot_R", "r_toe_R"]
+        ],
+        "off": [
+          "fall",
+          "dead",
+          "kiln-warhorse:jump",
+          "kiln-warhorse:jump_air",
+          "kiln-warhorse:leap",
+          "kiln-warhorse:leap_air",
+          "kiln-warhorse:swim",
+          "kiln-warhorse:tread",
+          "kiln-warhorse:bite",
+          "kiln-warhorse:tail",
+          "kiln-warhorse:climb",
+          "kiln-warhorse:climb_idle",
+          "kiln-warhorse:climb_turn_left",
+          "kiln-warhorse:climb_turn_right",
+          "kiln-warhorse:climb_in",
+          "kiln-warhorse:climb_in_air",
+          "kiln-warhorse:climb_over",
+          "kiln-warhorse:climb_off",
+          "kiln-warhorse:climb_slip",
+          "kiln-warhorse:shield_in",
+          "kiln-warhorse:shield",
+          "kiln-warhorse:shield_out",
+          "kiln-warhorse:updraft_in",
+          "kiln-warhorse:updraft",
+          "kiln-warhorse:updraft_out",
+          "kiln-warhorse:cool_watch",
+          "kiln-warhorse:cool_in",
+          "kiln-warhorse:cool_rest",
+          "kiln-warhorse:cool_flare",
+          "kiln-warhorse:cool_low",
+          "kiln-warhorse:scurry",
+          "kiln-warhorse:crawl",
+          "kiln-warhorse:crawl_on",
+          "kiln-warhorse:crawl_idle",
+          "kiln-warhorse:crawl_turn_left",
+          "kiln-warhorse:crawl_turn_right",
+          "kiln-warhorse:crawl_back"
+        ]
+      }
+    }
+  }
+}

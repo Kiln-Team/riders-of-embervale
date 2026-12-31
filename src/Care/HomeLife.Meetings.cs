@@ -240,6 +240,13 @@ internal sealed partial class HomeLife
         // Check the whole span from left to right in one box.
         if (solo.ClearSide > 0)
         {
+            // What needs room ahead or behind as well: rays look there, as the sides take the one placement.
+            if (solo.ClearAhead + solo.ClearBehind is > 0 and var reach)
+            {
+                var start = Flat.Of(live.At).Along(live.Yaw, -solo.ClearBehind);
+                if (!YardPathFree(live, start, start.Along(live.Yaw, reach), players, null) || !TakeYardCheck() ||
+                    _host.StepClear(new(start.X, live.At.Y, start.Z), live.Yaw, reach, live.Mount) != Probe.Yes) return false;
+            }
             var left = Flat.Of(live.At).Along(live.Yaw - 90, solo.ClearSide);
             if (!IsSpotClearOfOthers(live, new(left.X, live.At.Y, left.Z), players, AnimalSeparation * 0.85)) return false;
             return ProbeYardStep(live, WrapYaw(live.Yaw + 90), solo.ClearSide, radius, true, players, null,

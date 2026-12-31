@@ -13,7 +13,7 @@ textures, the icons and the portraits are our own work, made by the scripts in `
 ## The other animals, the dragon and the armor
 
 The fox, the snow leopard, the crocodile, the scorpion, the turtle, the dragon, the harpoons with their
-chains and all armor are our own work, with no third-party files.
+chains and all armor are our own work, with no third-party files. So are the Fire Salamander and the Gryphon of the pack Heights, in `packs/heights/`.
 <!-- end of the other animals -->
 
 <!-- sounds: written by art/sound/cues.py -->
@@ -29,7 +29,7 @@ The cracked bell is made by `art/sound/bell.py`, from no recording at all.
 
 The sounds of the dragon and of the harpoons, in `audio/dragon/`, were made for this mod with ElevenLabs' model for sound effects, then cut and mixed.
 
-The turtle's voice, the wild leopard's hiss and friendly snort, the fox's chuckle and the scorpion's warnings (the rattle before its tail, the two hisses), in `audio/mounts/`, were made the same way.
+The turtle's voice, the wild leopard's hiss and friendly snort, the fox's chuckle and the scorpion's warnings (the rattle before its tail, the two hisses), in `audio/mounts/`, were made the same way. So were the voices of the Fire Salamander and the Gryphon, in `packs/heights/audio/`.
 
 The blow of the dragon's dive, in `audio/dive/`, is that of Orbital Strike in our own mod More Spells. Those sounds are made from recordings of real things, all in the public domain:
 
@@ -45,7 +45,7 @@ All other sounds are Enshrouded's own, played from the player's game. None of it
 
 <!-- end of sounds -->
 
-The sounds in `audio/dragon/` and `audio/mounts/` and the music in `audio/music/` are part of the mod's package only. They are not under the MIT license and are not in the public repository.
+The sounds in `audio/dragon/`, `audio/mounts/` and `packs/heights/audio/` and the music in `audio/music/` are part of the mod's packages only. They are not under the MIT license and are not in the public repository.
 
 ## Effects
 

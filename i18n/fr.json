@@ -1,4 +1,28 @@
 {
+  "pack/update": {
+    "en": "Update Riders of Embervale to use {0}.",
+    "text": "Mettez Riders of Embervale à jour pour utiliser {0}."
+  },
+  "pack/install": {
+    "en": "Install {0} ({1}) version {2} to join this server.",
+    "text": "Installez {0} ({1}) en version {2} pour rejoindre ce serveur."
+  },
+  "pack/version": {
+    "en": "This server needs the content pack {0} {1}. You have {2}.",
+    "text": "Ce serveur nécessite le pack de contenu {0} {1}. Vous avez la version {2}."
+  },
+  "pack/remove": {
+    "en": "Disable {0} to join. This server doesn't use that mount pack.",
+    "text": "Désactivez {0} pour rejoindre ce serveur. Il n'utilise pas ce pack de montures."
+  },
+  "window/pack": {
+    "en": "Resting. Needs the content pack {0}.",
+    "text": "Au repos. Il faut le pack de contenu {0}."
+  },
+  "stable/pack": {
+    "en": "This mount is resting. Install {0} to call it again.",
+    "text": "Cette monture se repose. Installez {0} pour la rappeler."
+  },
   "cmd/players-only": {
     "en": "Only a player can do this.",
     "text": "Seul un joueur peut faire cela."
@@ -1157,7 +1181,7 @@
   },
   "admin/find-kindlewastes": {
     "en": "It is in the Kindlewastes, {0} m up.",
-    "text": "Il est dans les Regs exaltés, à {0} m d'altitude."
+    "text": "Il est dans les Friches attisées, à {0} m d'altitude."
   },
   "admin/find-summits": {
     "en": "It is in the Albaneve Summits, {0} m up.",
@@ -1165,7 +1189,7 @@
   },
   "admin/find-veilwater": {
     "en": "It is in the Veilwater Basin, {0} m up.",
-    "text": "Il est dans le Bassin des eaux du Voile, à {0} m d'altitude."
+    "text": "Il est dans le Bassin des eaux voilées, à {0} m d'altitude."
   },
   "admin/find-blackmire": {
     "en": "It is in the Blackmire, {0} m up.",
@@ -2722,6 +2746,50 @@
   "move/roll": {
     "en": "Death roll",
     "text": "Roulade mortelle"
+  },
+  "hud/vent": {
+    "en": "Hot vent",
+    "text": "Évent chaud"
+  },
+  "ride/vent": {
+    "en": "Hot vent nearby. Stop or cling to send up warm air.",
+    "text": "Évent chaud à proximité. Arrêtez-vous ou accrochez-vous pour créer un courant ascendant."
+  },
+  "ride/catch-lip": {
+    "en": "Brake at a ledge with {0} + {1}",
+    "text": "Freinez au bord avec {0} + {1}"
+  },
+  "ride/catching": {
+    "en": "Catching the ledge",
+    "text": "Saisit le rebord"
+  },
+  "ride/spring": {
+    "en": "{0} spring off  ·  {1} climb up  ·  {2} dismount",
+    "text": "{0} bondir  ·  {1} monter  ·  {2} descendre"
+  },
+  "ride/pull-out": {
+    "en": "Release now to strike",
+    "text": "Relâchez maintenant pour frapper"
+  },
+  "ride/striking": {
+    "en": "Hold to dive. Release to pull up.",
+    "text": "Maintenez pour plonger. Relâchez pour remonter."
+  },
+  "key/backwards": {
+    "en": "Back",
+    "text": "Reculer"
+  },
+  "key/forwards": {
+    "en": "Forward",
+    "text": "Avancer"
+  },
+  "ride/tip-wall": {
+    "en": "Ride at a cliff to climb it",
+    "text": "Avancez vers une falaise pour l'escalader"
+  },
+  "ride/tip-perch": {
+    "en": "Brake at a ledge to perch",
+    "text": "Freinez près d'un rebord pour vous percher"
   },
   "move/held": {
     "en": "Hold: {0}",

@@ -17,6 +17,11 @@ internal sealed class TamedHorse
     /// <summary>Which animal it is (<see cref="Mount.Key"/>), or one that only a later version knows; null in a save from before this was written down.</summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public string? Animal { get; set; }
+    // Keep the permanent id and the last display name. Neither requires the pack to be installed.
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string? Pack { get; set; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string? PackName { get; set; }
     public HorseGifts Gifts { get; set; } = HorseGifts.Average;
     /// <summary>The same as it flies with them and as its owner reads them: a save can have one with wings and no number for them.</summary>
     internal HorseGifts ShownGifts => IsAway ? Gifts : Gifts.For(Coat);
@@ -30,6 +35,9 @@ internal sealed class TamedHorse
     /// <summary>When it came to its owner (UTC).</summary>
     public DateTime TamedAt { get; set; }
 
+    /// <summary>Stored heat, 0 to 1. Only an animal that stores it writes this.</summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public double? Heat { get; set; }
     // As in the HorseRecord.
     public double? Share { get; set; }
     public int? HealthMax { get; set; }
@@ -64,7 +72,9 @@ internal sealed class TamedHorse
 
     /// <summary>This version doesn't know its kind or its coat: a later version has it, or the file of its animal is gone or has a fault. It stays in the save as it is, with all it has, until a version
     /// comes that knows it. Nobody makes a horse of it, and nobody gives it another coat of its own kind either.</summary>
-    internal bool IsAway => Liveries.Find(Coat) is null || Animal is not null && Mounts.Find(Animal) is null;
+    internal bool IsAway => Liveries.Find(Coat) is null || Animal is not null && Mounts.Find(Animal) is null ||
+        Pack is not null && (Mounts.Of(Coat).ModId != Pack || Mounts.Of(Coat).Key != Animal);
+    internal string? NeedsPack => Pack is not null && IsAway ? PackName ?? Pack : null;
 
     /// <summary>What the save has of one that can't be read (<see cref="Unreadable"/>), to be written back as it is; null for any other.</summary>
     internal JsonElement? Saved { get; private init; }
@@ -95,8 +105,15 @@ internal sealed class TamedHorse
     internal string ShownCoat => Liveries.Find(Coat) is not { } known ? Coat : IsAway ? $"{Animal}-{Coat}" : known.Key;
 
     /// <summary>In a save from before this was written down it isn't said which animal it is. The coat says it, also where a hand in the save has changed only that.</summary>
-    internal bool IsUnsaid => !IsAway && Animal != Mounts.Of(Liveries.Known(Coat)).Key;
-    internal void Say() => Animal = IsUnsaid ? Mounts.Of(Liveries.Known(Coat)).Key : Animal;
+    internal bool IsUnsaid => !IsAway && (Animal != Mounts.Of(Liveries.Known(Coat)).Key || Pack != Mounts.Of(Coat).Pack?.Source.Id);
+    internal void Say()
+    {
+        if (IsAway) return;
+        var mount = Mounts.Of(Liveries.Known(Coat));
+        Animal = mount.Key;
+        Pack = mount.Pack?.Source.Id;
+        PackName = mount.Pack?.Source.Name;
+    }
 
     internal void Read(HorseRecord from)
     {
@@ -108,6 +125,7 @@ internal sealed class TamedHorse
             // Nothing on is the look of one whose kind came without armour, as those with wings did.
             if (Liveries.Find(Coat) is { } old && Armor == old.Armor) Armor = Liveries.Find(from.Livery)?.Armor;
             Gifts = Gifts.For(from.Livery);
+            Pack = PackName = null;
             Animal = null;  // the coat says it, and it can be a horse no more
         }
         (Pet, Coat, Name, Share, HealthMax, HomeSince, FellAt, Comes) =
@@ -218,7 +236,7 @@ internal sealed class StableRecord
         }
         if (Horses!.Count == 0) return;
         if (TheChosen is not { } mine) Chosen = (mine = Next).Id;
-        if (mine.IsUnread) return;
+        if (mine.IsUnread || mine.NeedsPack is not null) return;
         NoteIsOld = record.IsUnread;
         if (!record.HasHorse)
         {

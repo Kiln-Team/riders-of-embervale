@@ -167,7 +167,7 @@ public sealed class KitSettingsTests
                 Assert.InRange(Convert.ToDouble(property.GetValue(values)), range!.Min, range.Max);
             }
         }
-        Assert.Equal(73, seen);
+        Assert.Equal(83, seen);
         Assert.All(typeof(PlayerSettings).GetProperties(), mine =>
         {
             Assert.NotNull(mine.GetCustomAttribute<PersonalAttribute>());
@@ -189,6 +189,9 @@ public sealed class KitSettingsTests
         Assert.False(string.IsNullOrWhiteSpace(riding.GetProperty("name").GetString()));
         HasText(riding.GetProperty("autoPathing"));
         HasText(riding.GetProperty("slowedBySnowAndMud"));
+        var mountain = config.GetProperty("mountain");
+        foreach (var property in typeof(MountainSettings).GetProperties())
+            HasText(mountain.GetProperty(System.Text.Json.JsonNamingPolicy.CamelCase.ConvertName(property.Name)));
         var care = config.GetProperty("care");
         Assert.False(string.IsNullOrWhiteSpace(care.GetProperty("name").GetString()));
         foreach (var property in typeof(CareSettings).GetProperties())

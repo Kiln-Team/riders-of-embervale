@@ -44,9 +44,9 @@
         "fr": "Barde d'acier"
       },
       "description": {
-        "en": "The dragon no knight could kill. It wears their swords and flies on their cloaks.",
-        "de": "Der Drache, den kein Ritter bezwang. Er trägt ihre Schwerter und fliegt auf ihren Umhängen.",
-        "fr": "Le dragon qu'aucun chevalier n'a pu tuer. Il porte leurs épées et vole sur leurs capes."
+        "en": "The dragon no knight could kill. It wears their swords and flies on their cloaks. To put it on, get off, open your stable with the War Horn or F10 and click the picture beside your mount's name.",
+        "de": "Der Drache, den kein Ritter bezwang. Er trägt ihre Schwerter und fliegt auf ihren Umhängen. Zum Anlegen steig ab, öffne deinen Stall mit dem Kriegshorn oder F10 und klick auf das Bild neben dem Namen deines Reittiers.",
+        "fr": "Le dragon qu'aucun chevalier n'a pu tuer. Il porte leurs épées et vole sur leurs capes. Pour l'équiper, mettez pied à terre, ouvrez votre écurie avec le cor de guerre ou F10, puis cliquez sur l'image à côté du nom de votre monture."
       },
       "hit": 1.0,
       "recipe": {

@@ -1,0 +1,55 @@
+{
+  "format": 1,
+  "armour": "l2",
+  "mount": "salamander",
+  "about": "Spellbound Barding for the fire salamander: it ran through the arch-mage's library. The splinters hang over its spots like stars, lines of light join them into constellations, a long star chart winds round its tail, and a stump of the mage's candle stands in its wax beside the roll.",
+  "model": {
+    "gltf": "models/mounts/salamander/armour/l2.glb",
+    "lods": [
+      "models/mounts/salamander/armour/l2_lod1.glb",
+      "models/mounts/salamander/armour/l2_lod2.glb",
+      "models/mounts/salamander/armour/l2_lod3.glb"
+    ],
+    "pixelSizes": [
+      0,
+      0.012,
+      0.028,
+      0.065
+    ]
+  },
+  "materials": {
+    "salamander.armour.l2": {
+      "kind": "opaque",
+      "albedo": "models/textures/salamander/armour_l2_albedo.png",
+      "normal": "models/textures/salamander/armour_l2_normal.png",
+      "metallicRoughness": "models/textures/salamander/armour_l2_orm.png",
+      "occlusion": "models/textures/salamander/armour_l2_orm.png",
+      "emissive": {
+        "map": "models/textures/salamander/armour_l2_glow.png",
+        "strength": 1.7,
+        "exposure": 0.75
+      },
+      "doubleSided": true
+    },
+    "salamander.armour.l2.soft": {
+      "kind": "dithered",
+      "albedo": "models/textures/salamander/l2_soft.png",
+      "roughness": 0.85,
+      "metallic": 0,
+      "emissive": {
+        "map": "models/textures/salamander/l2_soft_glow.png",
+        "strength": 1.4,
+        "exposure": 0.75
+      },
+      "doubleSided": true
+    }
+  },
+  "wears": {
+    "armour": "salamander.armour.l2",
+    "armour_soft": "salamander.armour.l2.soft"
+  },
+  "coats": [
+    "salamander-ember",
+    "salamander-ash"
+  ]
+}

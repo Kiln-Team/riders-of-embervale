@@ -60,12 +60,14 @@ internal static class RideKeyNames
         var gallop = mount.Gaits.Has(HorseGait.Gallop);
         var rear = mount.Fights.Front is not null;
         var kick = mount.Fights.Behind is not null;
-        if (gallop && rear && kick) return text(forWindow ? "window/ride-help" : "ride/tips", args);
+        if (gallop && rear && kick && mount.Clings is null && mount.Perches is null) return text(forWindow ? "window/ride-help" : "ride/tips", args);
 
         List<string> parts = new(5);
         if (gallop) parts.Add(text("ride/tip-gallop", [args[0]]));
         else if (mount.Reins.Swimmer is { } swim && swim.Sprint > mount.Reins.Swim) parts.Add(text("ride/tip-swim-fast", [args[0]]));
         parts.Add(text("ride/tip-jump", [args[1]]));
+        if (mount.Clings is not null) parts.Add(text("ride/tip-wall", []));
+        if (mount.Perches is not null) parts.Add(text("ride/tip-perch", []));
         if (rear) parts.Add(text("ride/tip-rear", [args[2]]));
         if (kick) parts.Add(text("ride/tip-kick", [args[3]]));
         parts.Add(text("ride/tip-off", [args[4]]));
@@ -232,7 +234,7 @@ internal sealed class KitClient
         if (!Ui.Available) return;  // a dedicated server: nothing to draw
         _window = new StableWindow(_channel, _keys, () => { _own?.LostClick(); _moves?.WindowOpened(); });
         _window.Attach();
-        _horse = new HorseHudPanel();
+        _horse = new HorseHudPanel { Keys = _keys };
         _horse.Attach();
         _own = new OwnDragonPanel(word => _channel.SendToServer(word), _keys);
         _own.Attach();

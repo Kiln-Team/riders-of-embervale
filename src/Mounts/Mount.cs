@@ -15,6 +15,8 @@ internal sealed class Mount
     private static readonly string[] Ours = ["order", "words", "coats", "creature", "gifts", "parts", "handling", "fights", "idles", "rider", "sounds", "made", "missing"];
 
     internal string Key { get; }
+    internal MountPack? Pack { get; }
+    internal string ModId => Pack?.Source.Id ?? HorseKinds.ModId;
     /// <summary>Where it stands among the others, wherever all are shown.</summary>
     internal int Order { get; }
     /// <summary>Which lines the mod says about it.</summary>
@@ -53,6 +55,10 @@ internal sealed class Mount
     internal Voice Voice { get; }
     /// <summary>How it flies; null for one that doesn't.</summary>
     internal Air? Air { get; }
+    internal Clings? Clings { get; }
+    internal Heat? Heat { get; }
+    internal Perches? Perches { get; }
+    internal DivingStrike? Strikes { get; }
     /// <summary>It has wings, and a rider can take it up.</summary>
     internal bool Flies => Air is not null;
     /// <summary>Its great leap; null for one that only jumps.</summary>
@@ -71,15 +77,19 @@ internal sealed class Mount
     /// <summary>With this much air above its feet it fits, metres.</summary>
     internal double Headroom { get; }
 
-    internal Mount(MountPart file)
+    internal Mount(MountPart file, MountPack? pack = null, IEnumerable<string>? lines = null)
     {
+        Pack = pack;
         Key = file.Text("key");
         Order = file.Whole("order");
-        Words = new(file, Key);
+        Words = new(file, Key, lines);
         var parts = file.Find("parts");
         Gaits = new(file);
         Wild = parts?.Find("herds") is { } herds ? new(file, herds, Gaits) : null;
-        Coats = [.. file.Each("coats").Select(coat => new Livery(coat.Text("key"), coat.Text("armor", null), Wild is not null, coat.Text("model", null), coat.Text("bare", null)))];
+        Coats = [.. file.Each("coats").Select(coat => new Livery(coat.Text("key"), coat.Text("armor", null), Wild is not null, coat.Text("model", null), coat.Text("bare", null))
+        {
+            Portrait = coat.Text("portrait", null) ?? coat.Text("key"),
+        })];
         if (Coats.Count == 0) throw file.Wrong("coats", "is empty");
         WildCoats = Wild is not null ? [.. Coats.Select(coat => coat.Key)] : [];
         (Kinds, Gifts) = (new(file, Coats[0].Key), new(file));
@@ -90,13 +100,17 @@ internal sealed class Mount
         Lean = new(file, Gaits, Reins);
         Clips = new(file, Gaits);
         Times = new(file);
-        Footing = new(file);
+        Footing = new(file, ModId);
         Hills = new(file);
         Path = new(file);
         var moves = new Moves(file);
         (Fights, Habits, Moves) = (new(file, moves), new(file, moves), moves.All);
         Voice = new(file);
         Air = parts?.Find("flies") is { } flies ? new(flies) : null;
+        Clings = parts?.Find("clings") is { } clings ? new(clings, file) : null;
+        Heat = parts?.Find("heat") is { } heat ? new(heat, file) : null;
+        Perches = parts?.Find("perches") is { } perches ? new(perches) : null;
+        Strikes = parts?.Find("strikes") is { } strikes ? new(strikes, file) : null;
         if (Wild?.Soars is not null && Air is null) throw parts!.Wrong("herds", "has soars, and that needs flies");
         Leaps = parts?.Find("leaps") is { } leaps ? Air is null ? new(leaps, file) : throw parts.Wrong("leaps", "can't go with flies: Jump does both") : null;
         Rider = new(file, Clips, Fights, Times, Air?.Looks, Wild is { Bucks: true });

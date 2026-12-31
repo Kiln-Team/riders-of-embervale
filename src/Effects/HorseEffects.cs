@@ -33,7 +33,7 @@ internal static class HorseLooks
     /// <summary>Those of the armours (blocks/armor.vfx.json), also each player's own game's: <see cref="ArmorShow"/>, by the rows in art/armour/*.effects.json.</summary>
     internal static readonly string[] OnArmors = ["armor-mist", "armor-glow-near", "armor-glow-wide", "armor-embers", "armor-embers-croup", "armor-feathers"];
 
-    internal static VfxId Id(string look) => VfxId.Named(HorseKinds.ModId, look);
+    internal static VfxId Id(string look) => VfxId.Named(Mounts.EffectOwner(look), look);
 }
 
 /// <summary>

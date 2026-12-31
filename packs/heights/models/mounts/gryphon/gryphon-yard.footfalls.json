@@ -1,0 +1,466 @@
+{
+ "comment": "Made by art/gryphon/yard.py. Seconds from the start of each clip at playback speed 1; divide by the state's speed in the graph. pos: where, in the game's axes from the entity's origin (x to the animal's right, y up, z forward), metres. strength 0 to 1.",
+ "clips": {
+  "greet": {
+   "seconds": 4.8,
+   "loop": false,
+   "lf": [
+    {
+     "at": 1.18,
+     "strength": 0.3,
+     "pos": [
+      -0.3,
+      0.0,
+      1.35
+     ]
+    },
+    {
+     "at": 3.88,
+     "strength": 0.3,
+     "pos": [
+      -0.3,
+      0.0,
+      1.09
+     ]
+    }
+   ],
+   "rf": [],
+   "lh": [],
+   "rh": [
+    {
+     "at": 1.36,
+     "strength": 0.2,
+     "pos": [
+      0.285,
+      0.0,
+      -0.715
+     ]
+    },
+    {
+     "at": 4.18,
+     "strength": 0.2,
+     "pos": [
+      0.285,
+      0.0,
+      -0.835
+     ]
+    }
+   ],
+   "moments": [
+    {
+     "kind": "open",
+     "at": 0.42,
+     "strength": 0.35,
+     "pos": [
+      -0.0,
+      1.128,
+      0.176
+     ]
+    },
+    {
+     "kind": "click",
+     "at": 0.68,
+     "strength": 0.5,
+     "pos": [
+      -0.0,
+      1.066,
+      0.119
+     ]
+    },
+    {
+     "kind": "exhale",
+     "at": 1.4,
+     "strength": 0.3,
+     "pos": [
+      0.015,
+      1.259,
+      1.867
+     ]
+    },
+    {
+     "kind": "preen",
+     "at": 1.95,
+     "strength": 0.4,
+     "pos": [
+      -0.0,
+      1.004,
+      0.27
+     ]
+    },
+    {
+     "kind": "preen",
+     "at": 2.65,
+     "strength": 0.4,
+     "pos": [
+      -0.0,
+      1.007,
+      0.27
+     ]
+    }
+   ]
+  },
+  "play_pounce": {
+   "seconds": 5.6,
+   "loop": false,
+   "lf": [
+    {
+     "at": 1.72,
+     "strength": 1.0,
+     "pos": [
+      -0.24,
+      0.0,
+      1.5
+     ]
+    },
+    {
+     "at": 4.68,
+     "strength": 0.3,
+     "pos": [
+      -0.3,
+      0.0,
+      1.09
+     ]
+    }
+   ],
+   "rf": [
+    {
+     "at": 1.75,
+     "strength": 1.0,
+     "pos": [
+      0.24,
+      0.0,
+      1.6
+     ]
+    },
+    {
+     "at": 4.32,
+     "strength": 0.3,
+     "pos": [
+      0.3,
+      0.0,
+      1.07
+     ]
+    },
+    {
+     "at": 5.12,
+     "strength": 0.25,
+     "pos": [
+      0.3,
+      0.0,
+      0.97
+     ]
+    }
+   ],
+   "lh": [
+    {
+     "at": 5.02,
+     "strength": 0.2,
+     "pos": [
+      -0.285,
+      0.0,
+      -0.995
+     ]
+    }
+   ],
+   "rh": [
+    {
+     "at": 4.72,
+     "strength": 0.2,
+     "pos": [
+      0.285,
+      0.0,
+      -0.835
+     ]
+    }
+   ],
+   "moments": [
+    {
+     "kind": "open",
+     "at": 1.24,
+     "strength": 0.8,
+     "pos": [
+      -0.0,
+      1.256,
+      0.285
+     ]
+    },
+    {
+     "kind": "bite",
+     "at": 1.76,
+     "strength": 0.6,
+     "pos": [
+      -0.0,
+      0.989,
+      0.465
+     ]
+    },
+    {
+     "kind": "call",
+     "at": 2.36,
+     "strength": 0.5,
+     "pos": [
+      -0.0,
+      1.021,
+      0.445
+     ]
+    },
+    {
+     "kind": "call",
+     "at": 2.92,
+     "strength": 0.5,
+     "pos": [
+      -0.0,
+      1.02,
+      0.445
+     ]
+    },
+    {
+     "kind": "exhale",
+     "at": 3.75,
+     "strength": 0.4,
+     "pos": [
+      0.119,
+      1.03,
+      2.202
+     ]
+    },
+    {
+     "kind": "close",
+     "at": 4.2,
+     "strength": 0.5,
+     "pos": [
+      0.0,
+      1.015,
+      0.397
+     ]
+    }
+   ]
+  },
+  "preen": {
+   "seconds": 8.4,
+   "loop": false,
+   "lf": [],
+   "rf": [],
+   "lh": [],
+   "rh": [],
+   "moments": [
+    {
+     "kind": "open",
+     "at": 0.75,
+     "strength": 0.3,
+     "pos": [
+      0.005,
+      1.14,
+      0.185
+     ]
+    },
+    {
+     "kind": "preen",
+     "at": 1.35,
+     "strength": 0.4,
+     "pos": [
+      0.011,
+      1.11,
+      0.169
+     ]
+    },
+    {
+     "kind": "preen",
+     "at": 2.1,
+     "strength": 0.4,
+     "pos": [
+      0.011,
+      1.108,
+      0.169
+     ]
+    },
+    {
+     "kind": "preen",
+     "at": 3.1,
+     "strength": 0.7,
+     "pos": [
+      0.011,
+      1.112,
+      0.169
+     ]
+    },
+    {
+     "kind": "preen",
+     "at": 4.4,
+     "strength": 0.7,
+     "pos": [
+      0.011,
+      1.109,
+      0.169
+     ]
+    },
+    {
+     "kind": "shake",
+     "at": 6.1,
+     "strength": 0.8,
+     "pos": [
+      0.0,
+      1.14,
+      0.194
+     ]
+    },
+    {
+     "kind": "close",
+     "at": 7.6,
+     "strength": 0.4,
+     "pos": [
+      0.0,
+      1.158,
+      0.199
+     ]
+    },
+    {
+     "kind": "exhale",
+     "at": 7.7,
+     "strength": 0.4,
+     "pos": [
+      -0.008,
+      2.168,
+      1.928
+     ]
+    }
+   ]
+  },
+  "stretch": {
+   "seconds": 7.4,
+   "loop": false,
+   "lf": [
+    {
+     "at": 0.54,
+     "strength": 0.4,
+     "pos": [
+      -0.33,
+      0.0,
+      1.61
+     ]
+    },
+    {
+     "at": 3.14,
+     "strength": 0.35,
+     "pos": [
+      -0.3,
+      0.0,
+      1.21
+     ]
+    },
+    {
+     "at": 6.04,
+     "strength": 0.25,
+     "pos": [
+      -0.3,
+      0.0,
+      1.09
+     ]
+    }
+   ],
+   "rf": [
+    {
+     "at": 0.88,
+     "strength": 0.4,
+     "pos": [
+      0.33,
+      0.0,
+      1.63
+     ]
+    },
+    {
+     "at": 2.8,
+     "strength": 0.35,
+     "pos": [
+      0.3,
+      0.0,
+      1.07
+     ]
+    },
+    {
+     "at": 6.38,
+     "strength": 0.25,
+     "pos": [
+      0.3,
+      0.0,
+      0.97
+     ]
+    }
+   ],
+   "lh": [
+    {
+     "at": 5.6,
+     "strength": 0.25,
+     "pos": [
+      -0.285,
+      0.0,
+      -0.995
+     ]
+    }
+   ],
+   "rh": [],
+   "moments": [
+    {
+     "kind": "open",
+     "at": 0.95,
+     "strength": 0.6,
+     "pos": [
+      0.0,
+      0.845,
+      -0.079
+     ]
+    },
+    {
+     "kind": "exhale",
+     "at": 2.1,
+     "strength": 0.8,
+     "pos": [
+      -0.002,
+      1.882,
+      1.707
+     ]
+    },
+    {
+     "kind": "close",
+     "at": 2.75,
+     "strength": 0.5,
+     "pos": [
+      0.029,
+      0.898,
+      0.049
+     ]
+    },
+    {
+     "kind": "open",
+     "at": 4.0,
+     "strength": 0.35,
+     "pos": [
+      0.088,
+      1.062,
+      0.39
+     ]
+    },
+    {
+     "kind": "exhale",
+     "at": 5.0,
+     "strength": 0.4,
+     "pos": [
+      -0.465,
+      2.076,
+      2.143
+     ]
+    },
+    {
+     "kind": "close",
+     "at": 5.8,
+     "strength": 0.4,
+     "pos": [
+      0.041,
+      1.126,
+      0.283
+     ]
+    }
+   ]
+  }
+ }
+}

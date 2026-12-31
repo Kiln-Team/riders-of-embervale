@@ -229,7 +229,7 @@ internal sealed class LiveBursts(Logger log) : IBurstPlayer, IOwnBursts
         try
         {
             if (!Sound.Available) return;
-            foreach (var cue in cues) _ = Sound.PlayOn(SoundId.Named(HorseKinds.ModId, cue), animal, volume);
+            foreach (var cue in cues) _ = Sound.PlayOn(SoundId.Named(Mounts.SoundOwner(cue), cue), animal, volume);
         }
         catch (Exception e) when (e is KilnUnavailableException or ArgumentException or InvalidOperationException)
         {

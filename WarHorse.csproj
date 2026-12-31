@@ -1,4 +1,4 @@
-<Project Sdk="Kiln.Sdk/0.2.0-dev.33.43">
+<Project Sdk="Kiln.Sdk/0.2.0-dev.33.46">
   <!-- War Horse: an armoured destrier of its own model, skeleton and clips (models/), a pet (blocks/creatures.json) its owner
        calls out of a stable, rides and fights beside.
          dotnet build -m:2 -nodeReuse:false
@@ -9,7 +9,7 @@
   <PropertyGroup>
     <KilnModId>kiln-warhorse</KilnModId>
     <KilnModName>Riders of Embervale</KilnModName>
-    <Version>1.0.0-beta.7</Version>
+    <Version>1.0.0-beta.8</Version>
     <Description>Tame a wild animal of Embervale and ride it: horse, fox, snow leopard, crocodile, scorpion or turtle, and with luck a very rare pegasus that flies. Each is won in its own way, and each can do something the others can't. Blow your War Horn to open your stable, call your mount, and it comes to carry you, with the name you gave it and the armor you put on it. And when you want more, trap a dragon, wear her down, climb on her back and win her over high up in the sky. This is a public beta: back up your world first.</Description>
     <Authors>Frostdev</Authors>
     <AssemblyName>WarHorse</AssemblyName>
@@ -17,6 +17,10 @@
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
     <KilnSide>both</KilnSide>
     <KilnClients>mod</KilnClients>
+    <!-- Where the launcher looks for a newer version. Without it nobody hears of one. Our releases are marked pre-release, which it leaves out unless told. -->
+    <KilnUpdatesRepository>Kiln-Team/riders-of-embervale</KilnUpdatesRepository>
+    <KilnUpdatesAsset>kiln-warhorse-{version}.kiln</KilnUpdatesAsset>
+    <KilnUpdatesChannel>prerelease</KilnUpdatesChannel>
     <!-- The rider's poses are staged at boot (Mod.OnBoot). -->
     <KilnBoot>true</KilnBoot>
     <KilnServices>Blocks;Abilities;Pets;Combat;Creatures;Visuals;CreatureControl;Chat;World;Gameplay;Players;Queries;Saves;Spawn;PlayerAnim;Camera;Items;Network;Client;Ui;Audio;Vfx;Systems;Quests;Terrain;Build;Content;Time;Markers;Rules</KilnServices>
@@ -30,7 +34,7 @@
     <!-- Models, clips, sounds' takes and pictures ship as they are, our own art and motion, nothing of the game's: the player's PC cooks them
          from assets/cook.json before the first start (the launcher does it when the mod is installed). -->
     <!-- The dragon's pictures go along at half their size (models/textures/dragon/half), the big ones they were made from don't. -->
-    <KilnPackExclude>art/**;tests/**;docs/**;lab/**;kiln-feed/**;models/textures/dragon/*</KilnPackExclude>
+    <KilnPackExclude>packs/**;art/**;tests/**;docs/**;lab/**;kiln-feed/**;models/textures/dragon/*</KilnPackExclude>
     <!-- The dragon is cooked in the size she has in the game (models/sized, made by art/dragon/size.py); the ones the artists work on stay here. -->
     <KilnPackExclude>$(KilnPackExclude);models/dragon.glb;models/dragon_*.glb;models/mounts/dragon/**;models/dragon-clips.glb;models/dragon-ground-clips.glb;models/dragon-ride-clips.glb;models/dragon-aim-clips.glb;models/dragon-stand-fire-clips.glb;models/dragon-fight-clips.glb;models/dragon-stalk-clips.glb;models/dragon-storm-clips.glb;models/dragon-feel-clips.glb;models/dragon-net-clips.glb;models/dragon-finish-clips.glb;models/dragon-rage-clips.glb;models/dragon-chain-clips.glb;models/dragon-tug-clips.glb;models/dragon-care-clips.glb;models/dragon-yard-clips.glb</KilnPackExclude>
     <!-- What nothing reads in the game or in a cook, only our own scripts and tests: the numbers beside the clips, the pictures the portraits were made from, the feathers the effects were
@@ -44,8 +48,8 @@
     <KilnPackExclude Condition="'$(HorsePack)' == 'light'">$(KilnPackExclude);models/**/*.glb;audio/**</KilnPackExclude>
   </PropertyGroup>
   <ItemGroup>
-    <Compile Remove="art/**;dist/**;docs/**;kiln-feed/**;lab/**;tests/**" />
-    <None Remove="art/**;dist/**;docs/**;kiln-feed/**;lab/**;tests/**;i18n/**;mounts/**;pets/**;models/textures/dragon/*" />
+    <Compile Remove="packs/**;art/**;dist/**;docs/**;kiln-feed/**;lab/**;tests/**" />
+    <None Remove="packs/**;art/**;dist/**;docs/**;kiln-feed/**;lab/**;tests/**;i18n/**;mounts/**;pets/**;models/textures/dragon/*" />
     <!-- The mod's lines in English, French and German (src/Texts.cs). -->
     <EmbeddedResource Include="i18n/*.json" LogicalName="i18n/%(Filename)%(Extension)" />
     <!-- What the animator says about the dragon's clips (src/Dragon/DragonTables.cs). -->
@@ -62,8 +66,8 @@
     <!-- How wide and high a way the horse needs to follow its owner (Kiln.Pets). -->
     <None Include="pets/**" CopyToOutputDirectory="PreserveNewest" />
     <InternalsVisibleTo Include="WarHorse.Tests" />
-    <!-- 33.43 plans where the feet go; from 33.44 on they no longer take the rider for ground. -->
-    <KilnDependency Include="kiln" Version="&gt;=0.2.0-dev.33.44" />
+    <!-- 33.45 exposes dependent mod files and shares named animation states with packs. 33.46 turns the view further than the player looks. -->
+    <KilnDependency Include="kiln" Version="&gt;=0.2.0-dev.33.46 &lt;1.0.0-beta.1 || &gt;=1.0.3-beta.1" />
   </ItemGroup>
   <!-- Kiln refuses a block whose model or clip file isn't there, though it reads nothing from it: an empty one stands in for each of them. -->
   <Target Name="HorsePackLight" AfterTargets="_KilnModFiles" Condition="'$(HorsePack)' == 'light'">

@@ -5,7 +5,7 @@ using Kiln;
 namespace WarHorse;
 
 /// <summary>The running game, for riding and for the blows of a ridden horse.</summary>
-internal sealed class LiveSaddle(Mod mod, LiveWorld world, Logger log) : ISaddleHost, ISaddleCombatHost, IBlowHost, IPromptHost
+internal sealed partial class LiveSaddle(Mod mod, LiveWorld world, Logger log) : ISaddleHost, ISaddleCombatHost, IBlowHost, IPromptHost
 {
     private readonly LiveSaddlePresentationHost _presentation = new(log);
     private readonly RiderMover _mover = new(mod, log);
@@ -14,11 +14,13 @@ internal sealed class LiveSaddle(Mod mod, LiveWorld world, Logger log) : ISaddle
     private Prompts? _prompts;
     private readonly HorseShow _show = new(log);
     private readonly HorseTurns _turns = new(log);
+    private WallTails? _tails;
     private bool _saidNoHold;
 
     public bool IsTickThread => Game.IsTickThread;
     public HorseRules Rules => Settings.Rules;
     public IBlowHost Blows => this;
+    public IHeatHost Fire { get; } = new LiveHeat(world, log);
 
     public bool RidingAvailable(out string why)
     {
@@ -154,7 +156,7 @@ internal sealed class LiveSaddle(Mod mod, LiveWorld world, Logger log) : ISaddle
 
     public IGaitDriverHandle? StartGaits(RideSnapshot ride, string creature)
     {
-        if (Blocks.Find(creature, HorseKinds.ModId) is not CreatureHandle horse) return null;
+        if (Blocks.Find(creature, Mounts.CreatureOwner(creature)) is not CreatureHandle horse) return null;
         try
         {
             // Null: the animation declares no gaits by speed, and the game's own locomotion goes on.
@@ -205,7 +207,10 @@ internal sealed class LiveSaddle(Mod mod, LiveWorld world, Logger log) : ISaddle
             return null;
         }
     }
-    public void Bend(EntityId horse, double bend, double? brakes = null, double? gait = null) => _turns.Tell(horse, bend, brakes: brakes, gait: gait);
+    public void Bend(EntityId horse, double bend, double? brakes = null, double? gait = null, double? slope = null) => _turns.Tell(horse, bend, brakes: brakes, gait: gait, slope: slope);
+    public void Crawls(EntityId horse, double bend, double lies, double? gait, double grip, in CrawlBends bends) => _turns.Tell(horse, bend, brakes: lies, gait: gait, slope: grip, bends: bends);
+    public void Straightens(EntityId horse, double tail) => _turns.Free(horse, (float)tail);
+    public WallTails Tails => _tails ??= new(this);
     public bool Mixes => _turns.Works;
     public void Heard(Call call, EntityId horse) => HorseSounds.Heard(call, horse);
     public void TellWait(EntityId rider, int slot, double seconds) => Kit.TellWait(rider, new((byte)slot, (float)seconds));
@@ -253,6 +258,7 @@ internal sealed class LiveSaddle(Mod mod, LiveWorld world, Logger log) : ISaddle
 
     // A horse that nobody rides goes by the same reins, and shows its own states (LiveWild).
     internal bool GoesAtAnySpeed(EntityId horse, Mount mount) => (_reins ??= new HorseReins(_hold, log)).Knows(horse, mount.Reins);
+    internal bool HasOwnSpeeds(HorseBody horse) => (_reins ??= new HorseReins(_hold, log)).HasOwn(horse.Horse, horse.Mount.Reins);
     internal bool Drive(EntityId horse, Mount mount, ControlLeaseSnapshot authority, in HandlingOrder order)
     {
         // A wild one may have been in the middle of a fight too.

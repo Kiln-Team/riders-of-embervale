@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: MIT
 using System.Diagnostics;
+using System.Numerics;
 using Kiln;
 
 namespace WarHorse;
@@ -16,6 +17,8 @@ internal interface ISaddleView
     void Move(string? clip);
     /// <summary>The rider's pose while the horse flies; null on the ground.</summary>
     void Fly(string? pose);
+    /// <summary>Where one that crawls over rock is in this step, on its feet too: how far back the view is and how far down it looks goes by that (<see cref="CrawlView"/>).</summary>
+    void Crawls(in CrawlSeen seen, CrawlAhead way) { }
     /// <summary>What only this animal does has a pose of its own (<see cref="RiderPose.Own"/>); null: it goes as any other.</summary>
     void Through(string? pose);
     /// <summary>Whether there is a saddle under them (<see cref="RiderPose.Unsaddled"/>).</summary>
@@ -51,6 +54,10 @@ internal interface ISaddlePresentationHost
     bool CanManageCamera();
     /// <summary>This view as the game can show it: it comes nearer where the ground, rock or a building is in its way. Whoever looks up from the saddle would have it in the ground.</summary>
     CameraProfile OutOfRock(CameraProfile view);
+    /// <summary>How this player's game turns a view further than they look.</summary>
+    ViewTurns TurnsOf(EntityId rider) => default;
+    /// <summary>Where they look by themselves, in degrees round and down, and whether a menu fills their screen; null: nobody knows.</summary>
+    (double Yaw, double Pitch, bool Menu)? ViewOf(EntityId rider) => null;
     Task<CameraResult> SetCamera(EntityId rider, CameraOverride view);
     Task<CameraResult> UpdateCamera(CameraLease lease, CameraOverride view);
     Task<CameraResult> EndCamera(CameraLease lease);
@@ -161,6 +168,7 @@ internal sealed class SaddlePresentation : ISaddleView
     // Whoever aims is in the seat for that, which was made in a saddle.
     public bool OnBareBack => _shown.Seat is null && WildPoses.Is(_pose.Current);
     public void Beats(Beat beat) => _pose.Beat = beat;
+    public void Crawls(in CrawlSeen seen, CrawlAhead way) => _camera.Crawls(seen, way);
     public void Fly(string? pose) => (_pose.Air, _camera.Flies) = (pose, pose is not null);
     public void Sway(BarePose? pose) => _pose.Bare = pose;
     public void Jolt(double hard, double after) => _camera.Jolt(hard, after);
@@ -218,6 +226,16 @@ internal sealed class LiveSaddlePresentationHost(Logger log) : ISaddlePresentati
         RemoteCamera && Kiln.Camera.GetCapabilities(CameraEndpoint.Remote, rider).HasFlag(CameraCapability.LocalProfile);
 
     public bool CanManageCamera() => Capabilities.Is("camera.service");
+
+    public ViewTurns TurnsOf(EntityId rider) => RemoteCamera ? ViewHelp.Of(Kiln.Camera.GetCapabilities(CameraEndpoint.Remote, rider)) : default;
+
+    public (double Yaw, double Pitch, bool Menu)? ViewOf(EntityId rider)
+    {
+        if (!PlayerStates.Available || PlayerStates.InputSessionOf(rider) is not { } session ||
+            PlayerStates.InputOf(session) is not { Status: PlayerInputStatus.Fresh } keys || !(keys.Look.LengthSquared() > 0.5f)) return null;
+        var look = Vector3.Normalize(keys.Look);
+        return (Math.Atan2(look.X, look.Z) * 180 / Math.PI, -Math.Asin(Math.Clamp(look.Y, -1, 1)) * 180 / Math.PI, PlayerStates.Read(rider) is { } now && now.Is(PlayerStateId.InFullScreenUi));
+    }
 
     // An older Kiln takes no request that asks for it.
     public CameraProfile OutOfRock(CameraProfile view) => Enum.IsDefined(CameraCollisionPolicy.Closer) ? view with { Collision = CameraCollisionPolicy.Closer } : view;

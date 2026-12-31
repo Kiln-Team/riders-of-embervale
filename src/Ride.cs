@@ -19,7 +19,7 @@ internal enum RidePhase
 
 /// <summary>One player on one horse, from the first step to the stirrup to both feet on the ground. Without a <paramref name="climb"/> the
 /// rider sits at once, and gets off where they sit.</summary>
-internal sealed class Ride(ISaddleHost host, HorseBody horse, CharacterKey character, RideSnapshot start, IPlaceWay? climb, Func<bool> isCurrent,
+internal sealed partial class Ride(ISaddleHost host, HorseBody horse, CharacterKey character, RideSnapshot start, IPlaceWay? climb, Func<bool> isCurrent,
     Logger log)
 {
     /// <summary>"Back" on the stick or key, further than this.</summary>
@@ -113,8 +113,12 @@ internal sealed class Ride(ISaddleHost host, HorseBody horse, CharacterKey chara
     /// <summary>The climb didn't work: once this ride is over the player gets straight into the saddle.</summary>
     internal bool OnceMore { get; private set; }
     /// <summary>In the air on a flight.</summary>
-    internal bool Up => _flight is { Up: true } || _dive is { Under: true };
+    internal bool Up => Crawls || _flight is { Up: true } || _dive is { Under: true };
     internal Flight? Flight => _flight;
+    internal HeatStore? Heat => Horse.Heat;
+    partial void WarmUp(SaddleTick tick, PlayerInputSample sample, EntityTransform body);
+    partial void AskStrike(SaddleTick tick, PlayerInputSample sample, EntityTransform body);
+    partial void EndHeat();
     /// <summary>One that leaps is in the air, or on its way there: its rider stays on until it is down.</summary>
     internal bool MidLeap => _leaping is { } leaping && (leaping.Leaps || _jump.Airborne);
     internal HorseMoment Moment => new(Horse.Horse, host.PlayerOf(Horse.Owner), Rider);
@@ -152,6 +156,7 @@ internal sealed class Ride(ISaddleHost host, HorseBody horse, CharacterKey chara
         View?.Move(null);
         if (first) HorseEvents.RaiseMounted(Moment, log);
         // Somebody who got off and on again is told what still waits.
+        if (first && Heat is not null) TellHeatWaits();
         if (first && Waits is { } waits)
             foreach (var move in Horse.Mount.KeyMoves)
                 if (waits.Left(move) is > 0 and var left) host.TellWait(Rider, move.Slot, left);
@@ -179,7 +184,10 @@ internal sealed class Ride(ISaddleHost host, HorseBody horse, CharacterKey chara
     }
 
     /// <summary>The rider wants to get off: by the crouch key or by command.</summary>
-    internal void WantsDown() => _downAfter = true;
+    internal void WantsDown()
+    {
+        if (_flight?.OffPerch() != true) _downAfter = true;
+    }
 
     /// <summary>One step of the ride. True when it should end now.</summary>
     internal bool Tick(SaddleTick tick, bool cameraBlocked)
@@ -187,8 +195,8 @@ internal sealed class Ride(ISaddleHost host, HorseBody horse, CharacterKey chara
         (_asked, _key) = (_key, 0);
         if ((_holdsFor -= tick.DeltaSeconds) <= 0) _holds = 0;
         var sample = _input?.Read() ?? default;
-        // Up in the air the same key lands (AirReins).
-        if (SaddlePolicy.PressedCrouch(tick.Step, _activeStep, ref _lastCrouch, sample) && !Up && !GoesUnder()) _downAfter = true;
+        // Up in the air the same key lands (AirReins). On a wall it climbs down first (Descends).
+        if (SaddlePolicy.PressedCrouch(tick.Step, _activeStep, ref _lastCrouch, sample) && (!Up || Crawls) && !GoesUnder()) _downAfter = true;
         if (_dive?.Tapped(sample, tick.DeltaSeconds) == true) _downAfter = true;
         if (_noMore || EndsFor is not null)
         {
@@ -201,11 +209,12 @@ internal sealed class Ride(ISaddleHost host, HorseBody horse, CharacterKey chara
             RidePhase.Climbing => Climbs(),
             RidePhase.Leaving => GetsDown(),
             RidePhase.Stopping => Stops(),
-            _ => _downAfter && (Up ? LandsFirst() : !MidLeap && StartsDown()),
+            // Nor off its back on the way down from a wall.
+            _ => _downAfter && (Up ? LandsFirst() : !MidLeap && !FromWall && StartsDown()),
         };
         if (over) return Asks(tick);
         Carries(tick, sample, cameraBlocked);
-        return _flight is { LetsGo: true, Up: true } && Asks(tick);
+        return _flight is ({ LetsGo: true, Up: true } or { OffOnShelf: true }) && Asks(tick);
     }
 
     /// <summary>Crouch afloat on one that goes under: held it dives, and only a tap gets off (<see cref="Dives.Tapped"/>).</summary>
@@ -234,6 +243,7 @@ internal sealed class Ride(ISaddleHost host, HorseBody horse, CharacterKey chara
     /// <summary>Told to get off up in the air: it comes down, and then they get off as always.</summary>
     private bool LandsFirst()
     {
+        if (Crawls) return false; // Descends sees _downAfter and brings it down first.
         if (_dive is { Under: true }) _dive.ComesUp();
         else if (!_flight!.Land(Snapshot)) _downAfter = false;
         return false;
@@ -392,7 +402,15 @@ internal sealed class Ride(ISaddleHost host, HorseBody horse, CharacterKey chara
         }
         var gait = _shown;
         RideMotion? ground = null;
-        if (_dive is { Busy: true } && host.TransformOf(Horse.Horse) is { } deep && Dives(tick, sample, deep)) gait = HorseGait.Swimming;
+        var crawls = false;
+        if (Phase == RidePhase.Seated && (Horse.Mount.Clings is not null || Heat is not null || Horse.Mount.Strikes is not null) && host.TransformOf(Horse.Horse) is { } here)
+        {
+            if (Horse.Mount.Clings is not null && CrawlsOn(tick, sample, here, out var goes, out var motion)) (crawls, gait, ground) = (true, goes, motion);
+            if (Heat is not null) WarmUp(tick, sample, here);
+            if (Horse.Mount.Strikes is not null) AskStrike(tick, sample, here);
+        }
+        if (crawls) _dive?.Diving.Breathe(tick.DeltaSeconds);
+        else if (_dive is { Busy: true } && host.TransformOf(Horse.Horse) is { } deep && Dives(tick, sample, deep)) gait = HorseGait.Swimming;
         else if (host.TransformOf(Horse.Horse) is { } body && Up) gait = Flies(tick, sample, body);
         else if (host.TransformOf(Horse.Horse) is { } stands)
         {
@@ -407,12 +425,13 @@ internal sealed class Ride(ISaddleHost host, HorseBody horse, CharacterKey chara
             if (_swims) (air, _toJump) = (JumpWatch.Moment.None, false);
             if (air == JumpWatch.Moment.TookOff) HorseEvents.RaiseJumped(Moment, log);
             if (air == JumpWatch.Moment.Landed) HorseEvents.RaiseLanded(Moment, log);
-            if (Phase == RidePhase.Seated) Strikes(tick, sample, body);
+            if (Phase == RidePhase.Seated) Strikes(tick, sample, body, _gait.Speed ?? 0, _swims || Pull is { Sticks: true } ? HorseGait.Swimming : _jump.Airborne ? HorseGait.Airborne : _shown);
             if (TakesOff(tick, ref sample, body)) gait = Flies(tick, sample, body);
             else
             {
                 Steers(tick, sample, body, air == JumpWatch.Moment.TookOff);
                 gait = _flight is { RunsOut: > 0 } ? RunsOut(tick) : Shows(tick, seen, air, out ground);
+                if (_prints is not null) GroundPrints(tick.DeltaSeconds, body, ground);
             }
         }
         TellsCharge();
@@ -421,13 +440,14 @@ internal sealed class Ride(ISaddleHost host, HorseBody horse, CharacterKey chara
             HorseEvents.RaiseGaitChanged(Moment, _shown, gait, log);
             _shown = gait;
         }
-        if (_dive is { Under: false }) _dive.Diving.Breathe(tick.DeltaSeconds);
+        if (_dive is { Under: false } && !crawls) _dive.Diving.Breathe(tick.DeltaSeconds);
         // What the animal does with them under it costs them none of their own breath.
         if (_blows is { Dunks: true }) host.Depths?.Breathe(Rider);
         // On one that lies level in the water the rider sits as on one that stands, unless it strikes.
         var still = _swims && Horse.Mount.Reins.Swimmer is { Steady: true } && _blows is not { Striking: true };
         View?.Through(_blows is { Striking: true } strikes ? Horse.Mount.Rider.Through(strikes.Shows) : _dive is { Under: true } ? Horse.Mount.Rider.Through(Horse.Mount.Reins.Swimmer?.Dive?.Clip ?? 0)
-            : !_shows ? null : (_leaping is { Pushes: true } ? null : Horse.Mount.Rider.Through(_ownState)) ?? Horse.Mount.Rider.Through(_legs.Crossing ? _legs.State : HorseClips.IdOf(_legs.Shows)));
+            : !_shows ? null : CrawlSeat is { } clung ? Horse.Mount.Rider.Through(clung) : (_leaping is { Pushes: true } ? null : Horse.Mount.Rider.Through(_ownState)) ?? Horse.Mount.Rider.Through(_legs.Crossing ? _legs.State : HorseClips.IdOf(_legs.Shows)));
+        if (Phase == RidePhase.Seated) LooksAhead(tick.DeltaSeconds);
         View?.Unsaddled(Horse.IsBare);
         View?.Beats(_shows && _ownState == 0 ? _legs.Beat : Beat.None);
         View?.Tick(tick, still ? HorseGait.Standing : gait, still ? RiderAct.None : Act(), cameraBlocked, ground);
@@ -435,10 +455,9 @@ internal sealed class Ride(ISaddleHost host, HorseBody horse, CharacterKey chara
     }
 
     /// <summary>One step of its blows and of the moves its rider has keys for.</summary>
-    private void Strikes(SaddleTick tick, in PlayerInputSample sample, EntityTransform body)
+    private void Strikes(SaddleTick tick, in PlayerInputSample sample, EntityTransform body, double speed, HorseGait gait)
     {
-        var began = _blows?.Tick(new RideStep(tick.DeltaSeconds, body.Position, body.YawDegrees, _gait.Speed ?? 0,
-            _swims || Pull is { Sticks: true } ? HorseGait.Swimming : _jump.Airborne ? HorseGait.Airborne : _shown,
+        var began = _blows?.Tick(new RideStep(tick.DeltaSeconds, body.Position, body.YawDegrees, speed, gait,
             _cover is not { Shuts: true } && host.DodgeHeld(Rider), (sample.Fields & PlayerInputFields.Move) != 0 && sample.Move.Y < BackHeld, _leaping is { Leaps: true } || _cover is { Shuts: true } ? 0 : _asked, Breath,
             (sample.Fields & PlayerInputFields.Move) != 0 && sample.Move.LengthSquared() > 0.02f));
         if (began is null) return;
@@ -586,7 +605,7 @@ internal sealed class Ride(ISaddleHost host, HorseBody horse, CharacterKey chara
         (_toJump, _steers, _taken, _shows) = (false, false, false, true);
         (_ownState, _ownSince, _ownStrides) = (0, 0, false);
         _turnShown = flight.Picture.Turn;
-        Upright(tick.DeltaSeconds);
+        if (!flight.StepOntoShelf(Snapshot, ref _place)) Upright(tick.DeltaSeconds);
         View?.Fly(flight.Picture.Seat);
         if (flies) return HorseGait.Airborne;
         Lands(sample, body);
@@ -607,6 +626,7 @@ internal sealed class Ride(ISaddleHost host, HorseBody horse, CharacterKey chara
         (_lastJump, _lastCrouch) = (Math.Max(_lastJump, sample.SampleStep), Math.Max(_lastCrouch, sample.SampleStep));
         _handling.Take(body.YawDegrees, _flight!.LandedAt, _lastJump);
         _taken = true;
+        _downAfter |= _flight.OffAsOnGround;
         if (!(_strides = _flight.RunsOut > 0)) View?.Fly(null);
         if (!_swims) HorseEvents.RaiseLanded(Moment, log);
     }
@@ -697,7 +717,10 @@ internal sealed class Ride(ISaddleHost host, HorseBody horse, CharacterKey chara
         var autoPath = host.Rules.AutoPathing && !_swims && Phase == RidePhase.Seated && _cover is not { Most: not null } && _blows is not { Busy: true };
         var riderJumped = (leap.Keys.Fields & PlayerInputFields.Jump) != 0 && (leap.Keys.Pressed & PlayerInputButtons.Jump) != 0 || leap.Springs is not null;
         var brakeAccel = 0.75 * Horse.Mount.Reins.PullAtGallop;
+        // What it climbs is nothing to stop before or to go round.
+        if (_climbs) _terrain = _terrain with { Hazard = GroundHazard.None, AutoHop = false, NudgeSign = 0 };
         var pathCap = PathAssist.BrakingCap(_terrain, _handling.Pace, brakeAccel, riderJumped, autoPath);
+        if (_climbs && !riderJumped && Slows < (pathCap ?? double.MaxValue)) pathCap = Slows;
         var leaves = Leaves();
         var soft = leaves == 1 && !_swims ? host.SoftGroundOf(Horse.Horse) : default;
         var groundShare = soft is { Ground: not SoftGround.None, Share: not null }
@@ -884,11 +907,14 @@ internal sealed class Ride(ISaddleHost host, HorseBody horse, CharacterKey chara
         var own = taken != 0 ? taken
             : covers != 0 && host.Show(Horse.Horse, covers) ? covers
             : stroke is { } fast && host.Show(Horse.Horse, fast) ? fast : 0;
+        if (Heat is not null) own = HeatPose(legs, own);
         _ownSince = own == _ownState ? _ownSince + tick.DeltaSeconds : 0;
         _ownState = own;
         _ownStrides = own != 0 && own == leaps?.State && _leaping is { InStride: true };
-        _shows = _ownState != 0 || (_legs.Mixed || _legs.Crossing ? host.Show(Horse.Horse, _legs.State) : host.Show(Horse.Horse, legs));
-        host.Bend(Horse.Horse, _turnShown = bend, _pathAssist.Stepping ? HorseTurns.ShortHop : _leaping?.Lands, _legs.Number);
+        if (_ownState != 0) _strideIn = 0;
+        _shows = _ownState != 0 || (_legs.Mixed || _legs.Crossing ? host.Show(Horse.Horse, LegsState()) : host.Show(Horse.Horse, legs));
+        var hops = Horse.Mount is { Flies: true, Clips.GoInStep: true } ? HorseTurns.FlyersHop : HorseTurns.ShortHop;
+        host.Bend(Horse.Horse, _turnShown = bend, _pathAssist.Stepping ? hops : _leaping?.Lands ?? (Heat is not null || Horse.Mount.Clings is not null ? HeatPoses.OverClimb(TailUpTheRock(), Heat is { Trail: true }) : null), _legs.Number);
         Leans(tick.DeltaSeconds, pace, bend);
         ground = _swims || Phase is not (RidePhase.Seated or RidePhase.Stopping) ? null
             : new RideMotion(pace, _shows && _ownState == 0 && !_jump.Airborne && !_pathAssist.Stepping ? _legs.StrideAfter(0)?.Share : null, air == JumpWatch.Moment.Landed);
@@ -943,7 +969,7 @@ internal sealed class Ride(ISaddleHost host, HorseBody horse, CharacterKey chara
         if (to != _place && host.MoveRider(Snapshot, to) is MoveAnswer.There or MoveAnswer.Sent) _place = to;
     }
 
-    private RiderAct Act() => _blows is { Striking: true } blows ? blows.Act : !_shows || _dive is { Under: true } ? RiderAct.None : _legs.Shows switch
+    private RiderAct Act() => _blows is { Striking: true } blows ? blows.Act : !_shows || _dive is { Under: true } || _clung ? RiderAct.None : _legs.Shows switch
     {
         Legs.LandRunning => RiderAct.LandRunning,
         Legs.LandRunningOff => RiderAct.LandRunningOff,
@@ -969,6 +995,8 @@ internal sealed class Ride(ISaddleHost host, HorseBody horse, CharacterKey chara
     /// ground (<see cref="View"/>). Twice is fine.</summary>
     internal void LetGo()
     {
+        EndCrawl();
+        EndHeat();
         // Under water nobody would fly it any more.
         if (_dive is { } dive) SaddleCoordinator.Quietly(() => dive.LetsUp(Snapshot));
         _cover?.Drop();
@@ -980,6 +1008,7 @@ internal sealed class Ride(ISaddleHost host, HorseBody horse, CharacterKey chara
         if (blows is not null) SaddleCoordinator.Quietly(blows.Stop);
         if (driver is not null) SaddleCoordinator.Quietly(driver.Stop);
         SaddleCoordinator.Quietly(() => host.FreeReins(Horse.Horse));
+        SaddleCoordinator.Quietly(() => host.Tails.Stays(Horse, _wallBehind));
         _gait.Reset();
         _jump.Reset();
         _legs.Reset();

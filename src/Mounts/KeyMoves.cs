@@ -20,6 +20,9 @@ namespace WarHorse;
 internal sealed record KeyMove(string Name, int Slot, Blow Blow, double Height, double Stamina, Holding? Holds = null, Poisoning? Poisons = null,
     LeapBlow? AfterLeap = null, Blow? Walking = null, Blow? Running = null, Spring? Springs = null, Cover? Held = null, Grab? Grabs = null)
 {
+    /// <summary>With Back held the same key hits behind instead. Both spend the same breath and start the same wait.</summary>
+    internal Blow? Behind { get; init; }
+
     /// <summary>How it is done out of a gait.</summary>
     internal Blow From(HorseGait gait) => gait switch
     {
@@ -31,7 +34,7 @@ internal sealed record KeyMove(string Name, int Slot, Blow Blow, double Height, 
     /// <summary>As many keys as there are for moves: one set for all animals.</summary>
     internal const int Slots = 4;
     /// <summary>What a move can be called. A new one is a line here and in the three files of i18n/.</summary>
-    internal static readonly string[] Lines = ["move/claws", "move/sting", "move/guard", "move/pounce", "move/shell", "move/lurk", "move/roll"];
+    internal static readonly string[] Lines = ["move/claws", "move/sting", "move/guard", "move/pounce", "move/shell", "move/lurk", "move/roll", "move/talons", "move/beak", "move/bite", "move/strike"];
 
     /// <summary>The list in parts.moves; empty for an animal without one.</summary>
     /// <param name="clips">Its clips, where a move's own is found.</param>
@@ -77,7 +80,7 @@ internal sealed record KeyMove(string Name, int Slot, Blow Blow, double Height, 
             var own = springs is not null || grabs is not null;
             // false: there is no clip for it yet, and its length has to be said. A leap at an enemy and a snap at one have their own, and say themselves when they hit.
             if (!own && !part.Names.Contains("clip")) throw part.Wrong("clip", "is missing");
-            var move = own ? new Move("", 0) : part.Has("clip") ? clips.Of(part, "clip") : new Move("", Positive("lasts"));
+            var move = own ? new Move("", 0) : part.Has("clip") ? OnFoot(part) : new Move("", Positive("lasts"));
             var hitsAt = own ? 0 : NotBelow("hits_at");
             if (hitsAt > move.Seconds) throw part.Wrong("hits_at", $"is after the move's end at {move.Seconds} s");
             var push = part.Whole("push");
@@ -87,7 +90,25 @@ internal sealed record KeyMove(string Name, int Slot, Blow Blow, double Height, 
 
             Blow blow = new(HorseBlow.Move, move, hitsAt, springs?.Near ?? (grabs is null ? part.Number("ahead") : 0), grabs?.Catches ?? Positive("radius"), NotBelow("again"), NotBelow("strength"), part.Word<HitReaction>("reaction"), (byte)push,
                 own ? double.PositiveInfinity : NotBelow("speed"));
-            all.Add(new(name, slot, blow, Positive("height"), stamina, Holding.Read(part.Find("holds")), Poisoning.Read(part.Find("poisons")), leap, Over("walk"), Over("run"), springs, Grabs: grabs));
+            all.Add(new(name, slot, blow, Positive("height"), stamina, Holding.Read(part.Find("holds")), Poisoning.Read(part.Find("poisons")), leap, Over("walk"), Over("run"), springs, Grabs: grabs) { Behind = Behind() });
+
+            Move OnFoot(MountPart pose)
+            {
+                var other = pose.Text("stand_in", null);
+                return other is not null && !mount["made"]["seconds"].Has(pose.Text("clip")) ? clips.Of(pose, "stand_in") : clips.Of(pose, "clip");
+            }
+
+            Blow? Behind()
+            {
+                if (part.Find("behind") is not { } back) return null;
+                if (leap is not null || own) throw part.Wrong("behind", "needs a ground blow on a key");
+                var clip = OnFoot(back);
+                var at = back.Number("hits_at");
+                if (at < 0 || at > clip.Seconds) throw back.Wrong("hits_at", "has to be within the clip");
+                var ahead = back.Number("ahead");
+                if (ahead >= 0) throw back.Wrong("ahead", "has to be behind");
+                return blow with { Move = clip, HitAt = at, Ahead = ahead };
+            }
 
             // The same out of a gait: another clip, that hits at another moment and perhaps at another place.
             Blow? Over(string gait)
@@ -159,6 +180,8 @@ internal sealed class MoveWaits(Func<double> now)
 
     internal double Left(KeyMove move) => Math.Max(0, _ready.GetValueOrDefault(move) - now());
     internal void Starts(KeyMove move) => _ready[move] = now() + move.Blow.Cooldown;
+    /// <summary>It came to nothing: it waits at most so many seconds more.</summary>
+    internal void Shortens(KeyMove move, double seconds) => _ready[move] = Math.Min(_ready.GetValueOrDefault(move), now() + seconds);
     /// <summary>It never began.</summary>
     internal void Forgets(KeyMove move) => _ready.Remove(move);
 }

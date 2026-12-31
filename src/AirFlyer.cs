@@ -48,7 +48,7 @@ internal sealed class MountInTheAir(ITrailPlayer player, IBurstPlayer once, Enti
 {
     private readonly AirBursts _bursts = new(once, animal, marks);
     /// <summary>The beats that are silent in front of a strong one.</summary>
-    private readonly FrozenSet<SoundId> _hushed = marks.Hushed.Count == 0 ? FrozenSet<SoundId>.Empty : marks.Hushed.Select(cue => SoundId.Named(HorseKinds.ModId, cue)).ToFrozenSet();
+    private readonly FrozenSet<SoundId> _hushed = marks.Hushed.Count == 0 ? FrozenSet<SoundId>.Empty : marks.Hushed.Select(cue => SoundId.Named(Mounts.SoundOwner(cue), cue)).ToFrozenSet();
     /// <summary>The lines at the tips, what rushes past the rider and what shoots past them as a boost begins, and the vapour of the fast dive; each null if it hasn't got it.</summary>
     private readonly AirTrails? _lines = marks.Streak is { } streak && marks.Tips.Length > 0 ? new(player, animal, streak.Look, marks.Tips) : null,
         _rush = Hung(player, animal, marks.Rush), _gust = Hung(player, animal, marks.Gust), _vapour = Hung(player, animal, marks.Vapour);
@@ -109,7 +109,8 @@ internal sealed class MountInTheAir(ITrailPlayer player, IBurstPlayer once, Enti
     internal override WindLevels Loud(AirWind _, double? metres)
     {
         if (marks.Wind is not { } heard || Motion.Look is null) return default;
-        var (one, close) = (heard.Of(Motion.Speed, Motion.Tips), metres is { } far ? heard.Closeness(far) : 1);
+        var rise = heard.OfRise > 0 && Motion.Look is AirLook.Glide or AirLook.Soar ? Motion.Speed * Math.Sin(Flying.Radians(Motion.Path)) : 0;
+        var (one, close) = (heard.Of(Motion.Speed, Motion.Tips, rise), metres is { } far ? heard.Closeness(far) : 1);
         return new(one.Rush * close, one.Roar * close);
     }
 

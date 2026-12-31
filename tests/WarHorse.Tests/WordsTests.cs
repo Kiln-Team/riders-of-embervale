@@ -39,12 +39,16 @@ public sealed partial class WordsTests
     }
 
     [Fact]
-    public void ALineForAnimalsStandsInForOneThatIsThere() => Assert.All(Texts.EnglishLines.Keys.Where(key => key.Contains(':')), key =>
+    public void ALineForAnimalsStandsInForOneThatIsThere()
     {
-        var at = key.IndexOf(':');
-        Assert.Contains(key[(at + 1)..], Texts.EnglishLines.Keys);
-        Assert.True(key[..(at + 1)] == Words.Any || Mounts.Find(key[..at]) is not null, key);
-    });
+        using var drafts = TwoMounts.Load(); // They have their lines before they have a finished model.
+        Assert.All(Texts.EnglishLines.Keys.Where(key => key.Contains(':')), key =>
+        {
+            var at = key.IndexOf(':');
+            Assert.Contains(key[(at + 1)..], Texts.EnglishLines.Keys);
+            Assert.True(key[..(at + 1)] == Words.Any || Mounts.Find(key[..at]) is not null, key);
+        });
+    }
 
     /// <summary>Whoever adds an animal sees here whether it speaks as a horse.</summary>
     [Fact]

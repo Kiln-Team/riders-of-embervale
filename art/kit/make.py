@@ -32,9 +32,11 @@ SAYS = ("Made by art/kit/make.py. Seconds from the start of each clip at playbac
         "pos: where, in the game's axes from the entity's origin (x to the animal's right, y up, z forward), metres. strength 0 to 1.")
 
 
-def rig_of(key):
+def rig_of(key, *, pack=None):
+    if pack is not None:
+        animal.use(pack)
     a = animal.load(key)
-    return body.Rig(str(ROOT / a["model"]["file"]), a)
+    return body.Rig(str(animal.root(key) / a["model"]["file"]), a)
 
 
 def _some(a):
@@ -53,7 +55,7 @@ def _some(a):
 def build(key, names, jobs):
     if jobs < 2:
         return _some((key, names))
-    with ProcessPoolExecutor(jobs) as ex:
+    with ProcessPoolExecutor(jobs, initializer=animal.use, initargs=(animal.MOUNTS.parent,)) as ex:
         out = {}
         for part in ex.map(_some, [(key, names[i::jobs * 3]) for i in range(jobs * 3) if names[i::jobs * 3]]):
             out |= part
@@ -120,7 +122,7 @@ def written(x):
 
 
 def paths(a, out):
-    m, folder = a["model"], (animal.where(a["key"]).parent if "drafts" in animal.where(a["key"]).parts else ROOT)
+    m, folder = a["model"], (animal.where(a["key"]).parent if "drafts" in animal.where(a["key"]).parts else animal.root(a["key"]))
     f = {"clips": folder / m["clips"], "footfalls": folder / m["footfalls"], "made": animal.where(a["key"]).parent / f"{a['key']}.made.json"}
     return {k: out / p.name for k, p in f.items()} if out else f
 
@@ -132,7 +134,11 @@ def main():
     ap.add_argument("--names", default="")
     ap.add_argument("--jobs", type=int, default=1)
     ap.add_argument("--measure", action="store_true")
+    ap.add_argument("--pack", type=Path)
     o = ap.parse_args()
+    animal.use(o.pack)
+    if o.pack and animal.root(o.animal) != o.pack.resolve():
+        ap.error(f"{o.animal} does not belong to {o.pack}")
     t = time.time()
     rig = rig_of(o.animal)
     if (by := rig.animal["model"].get("made_by")) and not o.measure:
@@ -145,7 +151,7 @@ def main():
     else:
         names = o.names.split(",") if o.names else list(clips.of(rig))
         built = build(o.animal, names, o.jobs)
-        writer.write(str(ROOT / rig.animal["model"]["file"]), str(to["clips"]), built, rig)
+        writer.write(str(animal.root(o.animal) / rig.animal["model"]["file"]), str(to["clips"]), built, rig)
         writer.check(str(to["clips"]), built, rig)
         heard = writer.footfalls(built, rig, SAYS)
         to["footfalls"].write_text(json.dumps(heard, indent=1) + "\n", encoding="utf-8")

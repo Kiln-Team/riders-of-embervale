@@ -43,6 +43,7 @@ internal sealed record HorseHudMessage : INetMessage<HorseHudMessage>
     public byte Back { get; init; } = Pack(HorseWind.BackAt);
     /// <summary>Low-need warning bitmask while riding (0 while all needs >= 50% or care off): bits 0..2 warn (Food/Water/Rest), bits 3..5 pulse (&lt; 20%).</summary>
     public byte NeedFlags { get; init; }
+    internal MountainHud Mountain { get; init; }
 
     internal const byte WarnFood = 1 << 0, WarnWater = 1 << 1, WarnRest = 1 << 2, PulseFood = 1 << 3, PulseWater = 1 << 4, PulseRest = 1 << 5;
 
@@ -66,8 +67,11 @@ internal sealed record HorseHudMessage : INetMessage<HorseHudMessage>
 
     internal static double Unpack(byte share) => Math.Min(1, share / (double)Full);
 
-    public void Encode(NetWriter w) =>
+    public void Encode(NetWriter w)
+    {
         w.Byte((byte)Mode).Byte((byte)Doing).String(Name).String(Livery).Byte(Health).Bool(Tires).Byte(Wind).Bool(Spent).Byte(Back).Bool(Bare).Byte(NeedFlags);
+        Mountain.Encode(w);
+    }
 
     public static HorseHudMessage Decode(ref NetReader r) => new()
     {
@@ -82,5 +86,6 @@ internal sealed record HorseHudMessage : INetMessage<HorseHudMessage>
         Back = r.Byte(),
         Bare = r.Bool(),
         NeedFlags = r.Remaining > 0 ? r.Byte() : (byte)0,
+        Mountain = MountainHud.Decode(ref r),
     };
 }

@@ -19,6 +19,8 @@ internal interface IPlaceHost
     IReadOnlyList<(Guid BaseId, string Name, WorldPosition Min, WorldPosition Max)> AllBases();
     IReadOnlyList<WorldPosition> PlayerPositions();
     CharacterKey CharacterOf(EntityId player);
+    /// <summary>What its owner reads of a mount whose kind isn't known here just now; null for any other.</summary>
+    StableReply? WhyAway(CharacterKey owner, Guid mountId) => null;
     EntityId PlayerOf(CharacterKey character);
     void ClearHorsePlace(CharacterKey owner, Guid mountId, bool isDragon);
     void SetHorsePlace(CharacterKey owner, Guid mountId, bool isDragon, Guid? placeId);
@@ -316,6 +318,10 @@ internal sealed class PlaceBook(IPlaceHost host)
         }
     }
 
+    // While a pack is absent its mount still owns its place. Its record stays untouched.
+    private static bool MissingAnimal(PlaceEntry place) => place.IsAssigned && !place.IsDragon &&
+        place.Record.MountCoat is { Length: > 0 } coat && Liveries.Find(coat) is null;
+
     // ----------------------------------------------------------------------------------------------- give / take / release
 
     /// <summary>Gives <paramref name="placeId"/> to one of <paramref name="player"/>'s mounts (or dragon).</summary>
@@ -342,6 +348,8 @@ internal sealed class PlaceBook(IPlaceHost host)
         // Another player's mount already lives here: never steal their bed.
         if (place.IsAssigned && place.Owner != owner)
             return StableReply.No("place/taken", place.Record.MountName is { Length: > 0 } other ? other : new TextKey("place/someone-mount"));
+
+        if (MissingAnimal(place)) return host.WhyAway(place.Owner, place.MountId) ?? StableReply.No("stable/not-here");
 
         // Already assigned to this exact mount: refresh cached appearance and confirm.
         if (place.IsAssigned && place.Owner == owner && place.MountId == mountId && place.IsDragon == isDragon)
@@ -394,6 +402,7 @@ internal sealed class PlaceBook(IPlaceHost host)
         if (!place.IsAssigned) return StableReply.Done("place/already-empty");
         if (place.Owner != owner) return StableReply.No("place/taken", place.Record.MountName is { Length: > 0 } other ? other : new TextKey("place/someone-mount"));
 
+        if (MissingAnimal(place)) return host.WhyAway(place.Owner, place.MountId) ?? StableReply.No("stable/not-here");
         var prev = (place.Owner, place.MountId, place.IsDragon);
         _byMount.Remove(prev);
         place.Record.ClearAssignment();

@@ -62,7 +62,7 @@ internal sealed partial class SaddleCoordinator
     /// <param name="way">The way it is shoved, one metre long; nothing: not at all.</param>
     /// <param name="covers">Whether claws or a shell help against it: not against ground that burns.</param>
     /// <returns>The share of its health that is gone.</returns>
-    internal double Struck(EntityId horse, EntityId by, Func<double, double> share, Vector3 way, bool covers)
+    internal double Struck(EntityId horse, EntityId by, Func<double, double> share, Vector3 way, bool covers, bool burns = false)
     {
         if (!_horses.TryGetValue(horse, out var body) || _host.IsHorseDead(horse)) return 0;
         var lets = 1.0;
@@ -75,6 +75,7 @@ internal sealed partial class SaddleCoordinator
                 else _guarded.Remove((ride.Id, by));
             }
         }
+        if (burns && _host.Rules.StoredHeat && _host.Rules.HeatShield && body.Heat is { Stops: > 0 } shield) lets *= 1 - shield.Stops;
         var takes = share(lets / Math.Max(0.01, _host.Rules.HealthFactor * body.Toughness(_host.Rules)));
         if (takes <= 0) return 0;
         _host.Loses(horse, takes);
