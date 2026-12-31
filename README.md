@@ -84,13 +84,19 @@ No two pegasi fly alike. What yours was born with counts in the air:
 
 Point at a bar in the stable to read this in the game.
 
+<img src="docs/media/banner-heights.jpg" width="100%" alt="To the heights: a rider on a Fire Salamander climbs a cliff, a Gryphon soars beside it">
+
 ## Mount pack: Heights
 
 Two more mounts for steep places, in a file of their own, so you only take them if you want them.
 
+<img src="docs/media/salamander.jpg" width="100%" alt="Render: a Fire Salamander carries its rider up a cliff at dusk">
+
 **Fire Salamander.** Ride at a cliff or a wall, and it climbs, with the same keys as on the ground. Ride over the edge, and it goes down headfirst. Let go of the keys, and it stays where it is. It stores heat while it runs and spends it on burning footprints, a short shield against fire, or a column of warm air that lifts friends on their gliders.
 
 To win it, look for a hot vent and glowing prints at the foot of tall rock walls in the Nomad Highlands, or in Cinder's Cradle for the darker one. Bring a filled water pouch. Pour water on the flat stone by its head, back away, and wait until its spots turn amber. Crouch and come from the side. If it flares up, stand still. When it lowers its belly, climb on, and hold on: it climbs. Steer to the damp seam, stop there until its spots dim, then steer down to the pool.
+
+<img src="docs/media/gryphon.jpg" width="100%" alt="Render: a Gryphon soars over a snowy ridge with its rider">
 
 **Gryphon.** It soars in the wind that rises along ridges, catches a ledge with its talons to rest, and dives at enemies. It flies like a pegasus.
 
