@@ -114,7 +114,7 @@ internal sealed class PromptPlaces(Logger log, Func<EntityId, Mount?> mountOf, F
     private const double RapidWindowSeconds = 60;
     private static readonly double[] RetryBackoff = [0, 1, 2, 5, 15, 30];
 
-    /// <summary>Visible mounts currently on this screen (<see cref="DrawnLooks.Mounts"/>); used to flush Kiln's <c>WhenArchetype</c> cache. Tick thread.</summary>
+    /// <summary>Visible mounts currently on this screen (<see cref="DrawnLooks.Mounts"/>); used to flush Kiln's <c>WhenArchetype</c> cache. In the round of the screen.</summary>
     internal Func<IEnumerable<EntityId>>? VisibleAnimals { get; set; }
     /// <summary>Optional clock override (seconds) for deterministic tests; null uses the wall stopwatch.</summary>
     internal Func<double>? Clock { get; set; }
@@ -127,6 +127,7 @@ internal sealed class PromptPlaces(Logger log, Func<EntityId, Mount?> mountOf, F
     private ProgramWrap? _wrap;
     private double _triesAt, _rapidWindowStart = double.NegativeInfinity;
     private int _rapidDisables;
+    private Func<EntityId, double, bool>? _seen;
     private bool _said, _hadDisable;
     private volatile bool _asked;
     private volatile Standing? _player;
@@ -135,25 +136,35 @@ internal sealed class PromptPlaces(Logger log, Func<EntityId, Mount?> mountOf, F
     private double Now => Clock?.Invoke() ?? Stopwatch.GetTimestamp() / (double)Stopwatch.Frequency;
     private string WrapCapability => WrapWorld == WorldKind.Client ? Capability : "systems.wraps";
 
-    /// <summary>The tick thread, every step.</summary>
+    /// <summary>The tick thread, every step: puts the stage in, and reads where the player stands, which can be asked only there.</summary>
     internal void Tick()
     {
-        var now = Now;
         if (_wrap is null)
         {
+            var now = Now;
             if (now >= _triesAt) Begin(now);
             return;
         }
-        _archetypes.Check(now, VisibleAnimals?.Invoke(), id => _skipped.ContainsKey(id) || _seenAt.TryGetValue(id, out var at) && now - at <= 0.5);
-        foreach (var (id, at) in _seenAt)
-            if (now - at > 5) _seenAt.TryRemove(new(id, at));
-        if (_first is { } first && !_said) log?.Info(first);
-        _said |= _first is not null;
+        _archetypes.Applies(Now);
         // Only while an animal with a prompt is about.
         if (!_asked) return;
         _asked = false;
         _player = Player();
     }
+
+    /// <summary>In the round of this screen (<see cref="ScreenRound"/>): which animals the stage has passed over, and those that are gone.</summary>
+    internal void Round()
+    {
+        if (_wrap is null) return;
+        var now = Now;
+        _archetypes.Check(now, VisibleAnimals?.Invoke(), _seen ??= Seen);
+        foreach (var (id, at) in _seenAt)
+            if (now - at > 5) _seenAt.TryRemove(new(id, at));
+        if (_first is { } first && !_said) log?.Info(first);
+        _said |= _first is not null;
+    }
+
+    private bool Seen(EntityId id, double now) => _skipped.ContainsKey(id) || _seenAt.TryGetValue(id, out var at) && now - at <= 0.5;
 
     private static Standing? Player()
     {

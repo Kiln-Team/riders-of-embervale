@@ -74,15 +74,18 @@ internal sealed class OwnRipples(IPresses player, double strong)
     /// <summary>There was room for a whole wake as she began it.</summary>
     private bool _wakes;
     private bool _loaded, _over;
+    private volatile int _many;
 
-    /// <summary>How many of them press now.</summary>
-    internal int Presses
-    {
-        get { lock (_lock) return Count(); }
-    }
+    /// <summary>How many of them press now. Any thread.</summary>
+    internal int Presses => _many;
     internal bool Runs => Presses > 0;
 
-    private int Count() => _held.Sum(static h => h.Press.Many) + _still.Many;
+    private int Count()
+    {
+        var many = _still.Many;
+        foreach (var one in _held) many += one.Press.Many;
+        return many;
+    }
 
     private static List<Held> Plan()
     {
@@ -100,9 +103,11 @@ internal sealed class OwnRipples(IPresses player, double strong)
 
     /// <summary>The game's own threads, at every picture: where she is drawn. All that goes with her goes along.</summary>
     /// <param name="stroke">Her wings are at their hardest: how hard, 0 to 1; otherwise 0. <paramref name="opens"/>: they slam open out of a dive.</param>
-    internal void Drawn(in OverWater her, double now, double stroke, double opens)
+    /// <returns>False: this picture was left out (<see cref="Briefly"/>), and has to be told of a stroke again.</returns>
+    internal bool Drawn(in OverWater her, double now, double stroke, double opens)
     {
-        lock (_lock)
+        if (!Briefly.Enter(_lock)) return false;
+        try
         {
             var passed = _rate.Next(now);
             if (!Goes(her, passed))
@@ -111,12 +116,15 @@ internal sealed class OwnRipples(IPresses player, double strong)
                 _broken = true;
             }
             _her = her;
-            if (_broken || _share <= 0 || Near(her) is not (> 0 and var near)) return;
+            if (_broken || _share <= 0 || Near(her) is not (> 0 and var near)) return true;
             if (stroke > 0) Strokes(her, now, stroke * near);
             if (opens > 0 && her.Water is { } y) Rings(new(her.X, y, her.Z), now, RingPullsUp * opens * near, RingPullsUpTo * her.Size, her.Size);
             foreach (var one in _held)
                 if (one.Press.Many > 0) one.Press.Moves(player, PlaceOf(one, now));
+            _many = Count();
+            return true;
         }
+        finally { _lock.Exit(); }
     }
 
     /// <returns>False: she was somewhere else, and it is not one way.</returns>
@@ -212,7 +220,7 @@ internal sealed class OwnRipples(IPresses player, double strong)
         return (x + aheadX * ahead + aheadZ * aside, z + aheadZ * ahead - aheadX * aside);
     }
 
-    /// <summary>The game's main thread, every step: what has to begin begins, and what is over ends.</summary>
+    /// <summary>In the round of this screen: what has to begin begins, and what is over ends.</summary>
     /// <param name="share">How much of it this screen may have, 0 to 1; 0 while she isn't drawn.</param>
     internal void Step(double now, double share)
     {
@@ -222,25 +230,31 @@ internal sealed class OwnRipples(IPresses player, double strong)
             if (!_loaded) player.Loads();
             _loaded = true;
             _share = share * strong;
-            var near = _share > 0 ? Near(_her) : 0;
-            if (!(near > 0) || _broken)
-            {
-                _broken = false;
-                Ends();
-                return;
-            }
-            _still.Step(now);
-            for (var i = 0; i < _comes.Count; i++)
-            {
-                var one = _comes[i];
-                if (now < one.At) continue;
-                _comes.RemoveAt(i--);
-                // What wasn't lifted isn't let down again: that would be a hole.
-                if (!Lays(one, now) && one is { Inner: > 0, Deep: < 0 } && _comes.FindIndex(o => o.Deep == -one.Deep && o.Wide == one.Wide && o.Place == one.Place) is >= 0 and var other) _comes.RemoveAt(other);
-            }
-            if (_rate.Stands(now, _her.Speed)) EndsHeld();
-            else Holds(now, near);
+            Works(now);
+            _many = Count();
         }
+    }
+
+    private void Works(double now)
+    {
+        var near = _share > 0 ? Near(_her) : 0;
+        if (!(near > 0) || _broken)
+        {
+            _broken = false;
+            Ends();
+            return;
+        }
+        _still.Step(now);
+        for (var i = 0; i < _comes.Count; i++)
+        {
+            var one = _comes[i];
+            if (now < one.At) continue;
+            _comes.RemoveAt(i--);
+            // What wasn't lifted isn't let down again: that would be a hole.
+            if (!Lays(one, now) && one is { Inner: > 0, Deep: < 0 } && _comes.FindIndex(o => o.Deep == -one.Deep && o.Wide == one.Wide && o.Place == one.Place) is >= 0 and var other) _comes.RemoveAt(other);
+        }
+        if (_rate.Stands(now, _her.Speed)) EndsHeld();
+        else Holds(now, near);
     }
 
     private bool Lays(in Still one, double now)
@@ -279,6 +293,7 @@ internal sealed class OwnRipples(IPresses player, double strong)
         {
             _over = true;
             Ends();
+            _many = Count();
         }
     }
 

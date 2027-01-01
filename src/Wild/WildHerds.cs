@@ -266,6 +266,7 @@ internal sealed partial class WildHerds(IWildHost host, ISaddleHost saddle, Logg
             if (_all.Count > 0 || _asked.Count > 0 || _finds.Count > 0 || _marks.Count > 0) Reset();
             return;
         }
+        host.Passes();
         if ((_looks -= seconds) <= 0)
         {
             _looks = WildNumbers.LooksOutEvery;

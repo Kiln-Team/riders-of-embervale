@@ -97,8 +97,15 @@ internal sealed class HorseSplash(Logger log, HorseSprings horses, RiderLeans ri
     /// <summary>The tick thread, every step.</summary>
     internal void Tick()
     {
+        if (_water is not null || _off) return;
         var now = Now;
-        if (_water is null && !_off && now >= _triesAt) Begin(now);
+        if (now >= _triesAt) Begin(now);
+    }
+
+    /// <summary>In the round of this screen (<see cref="ScreenRound"/>): forgets those that are gone.</summary>
+    internal void Round()
+    {
+        var now = Now;
         if (now < _sweepsAt) return;
         _sweepsAt = now + 1;
         foreach (var (id, seen) in _riders)

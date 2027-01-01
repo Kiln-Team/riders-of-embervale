@@ -9,6 +9,8 @@ internal interface IBlowHost
     int LevelOf(EntityId horse);
     /// <summary>Goes through every creature of the world: not for each step.</summary>
     IReadOnlyList<EntityId> FoesNear(WorldPosition at, double radius);
+    /// <summary>For one who looks again and again: who is there may come a step or two later, and not all of them are foes.</summary>
+    Around Around() => new(null, FoesNear);
     bool IsFoe(EntityId entity);
     WorldPosition? PositionOf(EntityId entity);
     void Strike(EntityId target, int amount, EntityId attacker, HitReaction reaction, byte pushBack);
@@ -56,6 +58,7 @@ internal sealed partial class HorseBlows(IBlowHost host, Mount mount, HorseMomen
 
     private readonly Dictionary<EntityId, double> _trampled = [];
     private IReadOnlyList<EntityId> _about = [];
+    private Around? _around;
     private double _lookAgain;
     private readonly Dictionary<HorseBlow, double> _ready = [];
     private double _now;
@@ -371,12 +374,24 @@ internal sealed partial class HorseBlows(IBlowHost host, Mount mount, HorseMomen
 
     private void Trample(in RideStep step, Trample how)
     {
-        if (_lookAgain <= _now) (_about, _lookAgain) = (host.FoesNear(step.At, LookRange), _now + LookEvery);
+        _around ??= host.Around();
+        if (_lookAgain <= _now)
+        {
+            _around.Looks(step.At, LookRange);
+            _lookAgain = _now + LookEvery;
+        }
+        if (_around.Takes() is { } about) _about = about;
         var chest = Ahead(step, how.Ahead);
         foreach (var foe in _about)
         {
-            if (_trampled.TryGetValue(foe, out var again) && again > _now) continue;
-            if (host.PositionOf(foe) is not { } at || at.DistanceTo(chest) > how.Radius || !host.IsFoe(foe)) continue;
+            if (foe == who.Horse || foe == who.Rider || _trampled.TryGetValue(foe, out var again) && again > _now) continue;
+            if (host.PositionOf(foe) is not { } at || at.DistanceTo(chest) > how.Radius) continue;
+            if (!host.IsFoe(foe))
+            {
+                // To ask what it is takes long: not in each step beside it.
+                _trampled[foe] = _now + LookEvery;
+                continue;
+            }
             _trampled[foe] = _now + how.Again;
             Hit(foe, HorseBlow.Trample, Balance.TrampleDamage(mount, step.Speed, host.LevelOf(who.Horse), host.Rules.DamageFactor * Strength),
                 Balance.TrampleReaction(mount.Gaits, step.Speed), Balance.TramplePush(step.Speed), (float)step.Speed);

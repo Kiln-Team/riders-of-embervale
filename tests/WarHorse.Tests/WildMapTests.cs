@@ -79,4 +79,43 @@ public sealed class WildMapTests : IDisposable
             Assert.Equal(0, LiveWild.LikesOf(new(4, 4), TheWild));
         });
     }
+
+    /// <summary>Kiln reads the map and the list of the grounds at the first question. In the step in which the first player comes in both are there already, read on another thread.</summary>
+    [Fact]
+    public void BothListsAreReadBesideTheStepBeforeAnybodyAsks()
+    {
+        var thread = 0;
+        Map();
+        var inner = (Func<byte[]?>)Read.GetValue(null)!;
+        using ManualResetEventSlim may = new();
+        Read.SetValue(null, (Func<byte[]?>)(() => { may.Wait(10_000); thread = Environment.CurrentManagedThreadId; return inner(); }));
+        _kiln.VoxelMaterials.Add(5, "TerrainDirtGrassland");
+        Beside beside = new("test");
+        LandLists lists = new(beside, () => null);
+        _kiln.As(_mod, () => { beside.Begins(_mod.Context); lists.Begins(); });
+        // The step has gone on. Until it is read nobody gets an answer, and least of all a wrong one.
+        Assert.False(_kiln.As(_mod, () => lists.Grounds)!.IsCompleted);
+        may.Set();
+        Assert.True(SpinWait.SpinUntil(() => _kiln.As(_mod, () => lists.Grounds) is { IsCompletedSuccessfully: true }, 10_000), _kiln.DumpLogs());
+        Assert.NotNull(_kiln.As(_mod, () => lists.Grounds)!.Result.Get(5));
+        Assert.Equal(1, _reads);
+        Assert.NotEqual(Environment.CurrentManagedThreadId, thread);
+        _kiln.As(_mod, () => { lists.Begins(); Assert.True(LiveWild.KnowsTheMap); });
+        Assert.Equal(1, _reads);
+        beside.Ends();
+    }
+
+    /// <summary>Right after the start the game may not have its lists yet. That isn't the last word on them.</summary>
+    [Fact]
+    public void WhatWasAskedTooEarlyIsAskedOnceMore()
+    {
+        Map(there: false);
+        LandLists lists = new(new("test"), () => null);
+        _kiln.Capabilities.Override(Content.VoxelMaterialsCapability, false, "not yet");
+        _kiln.As(_mod, lists.Begins);
+        Assert.Equal(1, _reads);
+        _kiln.Capabilities.Override(Content.VoxelMaterialsCapability, true, "");
+        _kiln.VoxelMaterials.Add(5, "TerrainDirtGrassland");
+        Assert.True(SpinWait.SpinUntil(() => _kiln.As(_mod, () => lists.Grounds) is { IsCompletedSuccessfully: true, Result.Available: true }, 10_000), _kiln.DumpLogs());
+    }
 }

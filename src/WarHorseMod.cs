@@ -41,6 +41,9 @@ public sealed class WarHorseMod : Mod
     private ArmorShow? _show;
     private ArmorEars? _ears;
     private TackSounds? _tack;
+    /// <summary>Where the player at this screen stands, for what isn't on the tick thread.</summary>
+    private PlayerPlace? _place;
+    private ScreenRound? _round;
 
     private IDisposable? _packs;
 
@@ -64,6 +67,8 @@ public sealed class WarHorseMod : Mod
 
     public override void OnLoad()
     {
+        Beside.World.Begins(Context);
+        Beside.Screen.Begins(Context);
         _packs = ReadPacks();
         PackJoin.Attach();
         // First: it reads the settings file, and everything below asks for the server's rules.
@@ -77,20 +82,19 @@ public sealed class WarHorseMod : Mod
         var sight = _sight = new HorsesInSight();
         _leans = new RiderLeans(Log, sight, new DragonPictures(), new DragonsAloft());
         var water = _water = new SwimWater(new LiveSwims(Log), horse => _looks?.MountOf(horse), sight.Shown, line => Log.Info(line), presses: new LiveWaterPresses(Log, LiveWaterPresses.Swimmers), near: static at => AirRush.Near(at, SwimRipples.Reach));
-        // Never raised on a dedicated server.
-        Client.Tick += Waters;
         _splash = new HorseSplash(Log, _springs, _leans, water);
         _air = new AirRush(Log, _leans) { Feel = static () => Settings.Player.FlightFeel };
-        _looks = new DrawnLooks(new LiveLooks(() => sight.All), HorseModels.Made, line => Log.Warn(line));
+        _looks = new DrawnLooks(new LiveLooks(() => sight.All, () => sight.Came), HorseModels.Made, line => Log.Warn(line));
         _springs.MountOf = _leans.MountOf = _looks.MountOf;
         _springs.RiddenMount = _leans.CurrentRide;
         _springs.HasRider = _leans.HasRider;
         _promptPlaces = new PromptPlaces(Log, _looks.MountOf, animal => _leans?.Dragons?.Is(animal) == true, animal => _reach?.PartOf(animal));
         _springs.VisibleMounts = _promptPlaces.VisibleAnimals = () => _looks.KnownMounts;
         StableWindow.CantDraw = _looks.CantDraw;
-        var (looks, show) = (_looks, _show = new ArmorShow(new LiveShow(Log, sight.Bearing), ArmorRows.Made, static () => Settings.Rules.EffectsAmount,
+        var place = _place = new PlayerPlace();
+        var (looks, show) = (_looks, _show = new ArmorShow(new LiveShow(Log, sight.Bearing, place), ArmorRows.Made, static () => Settings.Rules.EffectsAmount,
             once: ArmorRows.Heard, hum: new ArmorHum(new LiveWind(Log), ArmorRows.Loops, static () => HorseSounds.Volume())));
-        var ears = _ears = new ArmorEars(Log, cue => SoundId.Named(Mounts.SoundOwner(cue), cue), show, static () => LiveLooks.Can && Client.IsClient, static heard => LiveEars.Listen(heard));
+        var ears = _ears = new ArmorEars(Log, cue => SoundId.Named(Mounts.SoundOwner(cue), cue), show, static () => LiveLooks.Can && Client.IsClient, static heard => LiveEars.Listen(heard), here: () => place.At);
         looks.Changed += (horse, armor) =>
         {
             show.Wears(horse, looks.IsHorse(horse) ? armor : null, looks.HasWings(horse));
@@ -238,7 +242,8 @@ public sealed class WarHorseMod : Mod
         Events.On<EntityDamagedEvent>(Meets);
         Events.On<DayStartedEvent>(_ => country.Book?.Morning());
         Events.On<ServerStoppingEvent>(_ => StopEach(Log.Warn, "World stop",
-            ("ride log", () => _springs?.FlushRide()),
+            ("thinking beside the world", Beside.World.Rests),
+            ("what this screen shows", () => _round?.Leaves(() => _springs?.FlushRide())),
             ("music", RidersMusic.Ends),
             ("armor powers", powers.Reset),
             ("tamed dragons", () => EndOwn(own, nest)),
@@ -258,6 +263,10 @@ public sealed class WarHorseMod : Mod
             ("herd", herd.Reset),
             ("world", world.Forget)));
         Context.Tick.Pre += Tick;
+        _round = Round();
+        // Never raised on a dedicated server. After all that this mod does there itself: a round goes by what this step has come to.
+        Client.Tick += Shows;
+        Network.Disconnected += LeavesWorld;
     }
 
     internal static void StopEach(Action<string> warn, string where, params (string Name, Action Stop)[] steps)
@@ -299,14 +308,12 @@ public sealed class WarHorseMod : Mod
     {
         StopEach(Log.Warn, "Unload",
             ("tick hook", () => Context.Tick.Pre -= Tick),
-            ("ride log", () => _springs?.FlushRide()),
+            ("thinking beside the world", Beside.World.Ends),
+            ("screen tick", () => Client.Tick -= Shows),
+            ("end of a connection", () => Network.Disconnected -= LeavesWorld),
+            ("what this screen shows", () => _round?.Leaves(EndsShown)),
+            ("work for the screen", Beside.Screen.Ends),
             ("warm up", WarmUp.End),
-            ("air rush", () => _air?.End()),
-            ("water tick", () => Client.Tick -= Waters),
-            ("swim water", () => _water?.End()),
-            ("armor ears", () => _ears?.End()),
-            ("armor show", () => _show?.End()),
-            ("tack sounds", () => _tack?.End()),
             ("window draw hook", () => StableWindow.CantDraw = null),
             ("horse sounds", HorseSounds.Detach),
             ("horse effects", HorseEffects.Detach),
@@ -345,6 +352,7 @@ public sealed class WarHorseMod : Mod
         (_dragons, _sky, _rides, _back, _hunts, _traps, _laid) = (null, null, null, null, null, null, null);
         (_wild, _country, _runaways, _homeReturn, _home, _troughFills, _care) = (null, null, null, null, null, null, null);
         (_places, _prompts, _herd, _world) = (null, null, null, null);
+        _round = null;
     }
 
     /// <summary>Milliseconds this mod's last step took. The lab writes it down for every step (lab/README.md).</summary>
@@ -353,20 +361,38 @@ public sealed class WarHorseMod : Mod
     private TickInfo _now;
     private double _seconds;
     private (Alone Alone, Action Does)[]? _parts;
+    private double _spoke, _longest, _closely;
 
     private void Tick(in TickInfo tick)
     {
         var began = Stopwatch.GetTimestamp();
         (_now, _seconds) = (tick, tick.ClockDeltaTime.TotalSeconds);
-        foreach (var (alone, does) in _parts ??= Parts()) alone.Does(does);
+        OneStep.Begins();
+        try
+        {
+            foreach (var (alone, does) in _parts ??= Parts()) alone.Does(does);
+        }
+        finally { OneStep.Ends(); }
         StepMs = Stopwatch.GetElapsedTime(began).TotalMilliseconds;
+        _longest = Math.Max(_longest, StepMs);
+        if (StepMs >= JobTimes.LongStep) (_closely, JobTimes.Closely) = (JobTimes.LooksCloser, true);
+        else if (_closely > 0 && (_closely -= _seconds) <= 0) JobTimes.Closely = false;
+        if ((_spoke += _seconds) >= JobTimes.Every) SaysWhereItsTimeGoes();
+    }
+
+    private void SaysWhereItsTimeGoes()
+    {
+        var jobs = JobTimes.Take();
+        foreach (var side in Enum.GetValues<Side>())
+            if (JobTimes.Line([.. jobs.Where(j => j.Side == side)], _spoke / 60, side == Side.World ? _longest : null) is { } line) Log.Info(line);
+        (_spoke, _longest) = (0, 0);
     }
 
     /// <summary>One after the other in each step, and each by itself: Kiln switches the whole mod off after five faults in a minute, so a sound that can't be played would take the horses away. The animals
     /// themselves end by their own rules below, and never come this far.</summary>
     private (Alone, Action)[] Parts()
     {
-        Alone One(string what) => new(what, () => Log);
+        Alone One(string what) => new(what, () => Log) { Side = Side.World };
         return
         [
             (One("The wind of a dragon's storm"), () => StormWinds.Tick(_now)),
@@ -389,23 +415,64 @@ public sealed class WarHorseMod : Mod
             (One("Burnt ground"), () => Burnt(_seconds)),
             (One("What an animal offers to whoever stands before it"), () => _prompts?.Step()),
             (One("How far one reaches an animal from"), () => { if (_prompts is { } prompts) _reach?.Tick(prompts.Lit); }),
+            // Of what only this screen shows, the few questions that Kiln answers on this thread alone, and the stages of the picture that are put in from here. All the rest is in the round (Round).
+            (One("Where the player at this screen stands"), () => { if (HasScreen) _place?.Reads(); }),
             (One("How a rider sits"), RiderWays.Tick),
             (One("Aiming from the saddle"), SaddleAim.Tick),
             (One("Striking from the saddle"), RiderReach.Tick),
-            (One("Which horses are in sight"), () => _sight?.Tick()),
             (One("How riders and animals lean"), () => _leans?.Tick()),
             (One("How an animal's armor swings"), () => _springs?.Tick()),
             (One("The splashes of an animal in water"), () => _splash?.Tick()),
             (One("The air round a flyer"), () => _air?.Tick()),
             (One("Where the prompts of an animal stand"), () => _promptPlaces?.Tick()),
-            (One("What the animals wear"), () => _looks?.Step(_seconds)),
+            (One("What the animals wear"), () => { if (HasScreen) _looks?.Reads(); }),
             (One("The rage of an animal, as it is seen"), () => RagesSeen.Live.Step()),
-            (One("The sounds of an animal's armor"), () => _ears?.Tick(_seconds)),
-            (One("The effects of an animal's armor"), () => _show?.Tick(_seconds)),
-            (One("The sounds of saddle and bridle"), () => _tack?.Tick(_seconds, _looks is { AnyWithoutArmor: true })),
+            (One("The effects of an animal's armor"), () => { if (HasScreen) _show?.Tick(_seconds); }),
             (One("A change in the server's settings"), () => _rules?.Tick(_seconds)),
         ];
     }
+
+    private static bool HasScreen => !Client.IsDedicatedServer;
+
+    /// <summary>What only this screen shows, one after the other in each round (<see cref="ScreenRound"/>). First what the game's own threads touch as well while they draw: it is free again before they get
+    /// there, most of the time.</summary>
+    private ScreenRound Round()
+    {
+        Logger? log() => Log;
+        double seconds() => _round?.Seconds ?? 0;
+        return new(Beside.Screen, log,
+        [
+            ScreenRound.Job("How an animal swims, as it is seen", log, () => _water?.Step()),
+            ScreenRound.Job("The air round a flyer", log, () => _air?.Round()),
+            ScreenRound.Job("Which horses are in sight", log, () => _sight?.Round()),
+            ScreenRound.Job("How riders and animals lean", log, () => _leans?.Round()),
+            ScreenRound.Job("How an animal's armor swings", log, () => _springs?.Round()),
+            ScreenRound.Job("The splashes of an animal in water", log, () => _splash?.Round()),
+            ScreenRound.Job("How a rider sits", log, RiderWays.Round),
+            ScreenRound.Job("Where the prompts of an animal stand", log, () => _promptPlaces?.Round()),
+            ScreenRound.Job("What the animals wear", log, () => _looks?.Step(seconds())),
+            ScreenRound.Job("The sounds of an animal's armor", log, () => _ears?.Tick(seconds())),
+            ScreenRound.Job("The effects of an animal's armor", log, () => _show?.Step(ArmorShow.Now)),
+            ScreenRound.Job("The sounds of saddle and bridle", log, () => _tack?.Tick(seconds(), _looks is { AnyWithoutArmor: true })),
+            RidersMusic.Played(log),
+            .. DragonShows.Shown(log),
+        ]);
+    }
+
+    private void Shows(in TickInfo tick) => _round?.Step(tick.ClockDeltaTime.TotalSeconds);
+
+    // The player goes back to the menu, where no step comes any more. This is the game's main thread.
+    private void LeavesWorld(NetPeer server) => _round?.Leaves(DragonShows.LeftShown);
+
+    /// <summary>The mod goes: all that the round has begun. For whoever owns it (<see cref="ScreenRound.Leaves"/>).</summary>
+    private void EndsShown() => StopEach(Log.Warn, "Unload",
+        ("ride log", () => _springs?.FlushRide()),
+        ("air rush", () => _air?.End()),
+        ("swim water", () => _water?.End()),
+        ("armor ears", () => _ears?.End()),
+        ("armor show", () => _show?.End()),
+        ("tack sounds", () => _tack?.End()),
+        ("dragon shows", DragonShows.EndShown));
 
     private int _horseFaults;
     /// <summary>So many bad steps in a row, as many as Kiln allows a mod.</summary>
@@ -430,8 +497,6 @@ public sealed class WarHorseMod : Mod
             catch (Exception again) when (again is not OutOfMemoryException) { Log.Error(again, "One of the players' animals may be there until the server starts again."); }
         }
     }
-
-    private void Waters(in TickInfo tick) => _water?.Step();
 
     private bool Held(EntityId player) => Sits(player) || AtHarpoon(player) || _traps?.Finishing(player) == true;
 

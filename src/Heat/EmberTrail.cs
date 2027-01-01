@@ -18,8 +18,10 @@ internal sealed class EmberTrail(IBlowHost host, IHeatHost fire)
     private readonly List<Print> _prints = [];
     private readonly List<(VfxHandle Look, double Until)> _fading = [];
     private readonly Dictionary<EntityId, double> _burnt = [];
+    /// <summary>Who is near the trail of each.</summary>
+    private readonly Dictionary<EntityId, Around> _around = [];
     private readonly HashSet<EntityId> _seen = [];
-    private double _clock, _next;
+    private double _clock, _next, _looked;
 
     internal int Count => _prints.Count;
 
@@ -97,8 +99,14 @@ internal sealed class EmberTrail(IBlowHost host, IHeatHost fire)
                 fire.End(_prints[i].Look);
                 _prints.RemoveAt(i);
             }
-        if (_clock < _next) return;
-        _next = _clock + LookEvery;
+        if (_clock >= _next) Looks();
+        foreach (var (body, around) in _around)
+            if (around.Takes() is { } foes) Burns(body, foes);
+    }
+
+    private void Looks()
+    {
+        (_looked, _next) = (_clock, _clock + LookEvery);
         foreach (var (foe, until) in _burnt)
             if (until <= _clock) _burnt.Remove(foe);
 
@@ -110,20 +118,28 @@ internal sealed class EmberTrail(IBlowHost host, IHeatHost fire)
             var radius = first.Radius;
             foreach (var print in _prints)
                 if (print.Body == first.Body) radius = Math.Max(radius, first.At.DistanceTo(print.At) + print.Radius);
-            foreach (var foe in host.FoesNear(first.At, radius))
+            if (!_around.TryGetValue(first.Body, out var around)) _around[first.Body] = around = host.Around();
+            around.Looks(first.At, radius);
+        }
+        foreach (var body in _around.Keys)
+            if (!_seen.Contains(body)) _around.Remove(body);
+    }
+
+    private void Burns(EntityId body, IReadOnlyList<EntityId> foes)
+    {
+        foreach (var foe in foes)
+        {
+            if (foe.IsPlayer || _burnt.ContainsKey(foe) || host.PositionOf(foe) is not { } feet) continue;
+            foreach (var print in _prints)
             {
-                if (foe.IsPlayer || _burnt.ContainsKey(foe) || host.PositionOf(foe) is not { } feet) continue;
-                foreach (var print in _prints)
+                if (print.Body != body || print.Harm <= 0 || print.At.DistanceTo(feet) > print.Radius) continue;
+                if (foe != print.Body && foe != print.Rider && fire.Hostile(foe))
                 {
-                    if (print.Body != first.Body || print.Harm <= 0 || print.At.DistanceTo(feet) > print.Radius) continue;
-                    if (foe != print.Body && foe != print.Rider && fire.Hostile(foe))
-                    {
-                        // One pulse per second across all overlapping trails, even those of several riders.
-                        _burnt[foe] = _clock + 1;
-                        fire.Scorch(foe, print.Harm, print.Rider);
-                    }
-                    break;
+                    // One pulse per second across all overlapping trails, even those of several riders. It counts from the look: the answer may have come a step later.
+                    _burnt[foe] = _looked + 1;
+                    fire.Scorch(foe, print.Harm, print.Rider);
                 }
+                break;
             }
         }
     }
@@ -135,5 +151,6 @@ internal sealed class EmberTrail(IBlowHost host, IHeatHost fire)
         _prints.Clear();
         _fading.Clear();
         _burnt.Clear();
+        _around.Clear();
     }
 }

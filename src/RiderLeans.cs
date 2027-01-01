@@ -83,9 +83,16 @@ internal sealed class RiderLeans(Logger log, HorsesInSight? sight = null, Dragon
     /// <summary>The tick thread, every step.</summary>
     internal void Tick()
     {
-        var now = Now;
         Volatile.Write(ref _own, _horses.IsEmpty && !HarpoonsSeen.Any ? 0 : Client.LocalPlayer.Value);
-        if (_riders is null && !_off && now >= _triesAt) Begin(now);
+        if (_riders is not null || _off) return;
+        var now = Now;
+        if (now >= _triesAt) Begin(now);
+    }
+
+    /// <summary>In the round of this screen (<see cref="ScreenRound"/>): forgets what isn't drawn any more.</summary>
+    internal void Round()
+    {
+        var now = Now;
         dragons?.Drop();
         aloft?.Drop();
         foreach (var (id, horse) in _horses)

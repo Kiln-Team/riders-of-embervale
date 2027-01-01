@@ -99,7 +99,7 @@ KILN_CANDIDATE_ROOT=<Kiln checkout> KILN_GAME_DIR=<game folder, only read> pytho
 It makes the clips this animal needs, and stops when a foot leaves its stirrup by more than 2 mm.
 
 **8. Model, paint, levels, cook.** The shape and the paint are each animal's own scripts (`art/<key>/`); what comes after them is the same for all:
-1. `python3 art/tools/round_looks.py <new files>` rounds models and pictures; the full quality goes to `art/full/`. Pictures of light (`*_glow.png`) ship as they are. `ModelFilesTests` finds what was forgotten.
+1. `python3 art/tools/round_looks.py <new files>` rounds models and pictures, and puts a model's triangles and points in the order that costs the graphics card least (`lean_models.py`, the same triangles); the full quality goes to `art/full/`. Pictures of light (`*_glow.png`) ship as they are. `ModelFilesTests` finds what was forgotten.
 2. `assets/cook.json` gets a skeleton, the clips and one model step for each coat (and for `bare`, the same animal without its saddle, which a wild one wears).
 3. Cook, and put what comes out into `assets/cooked/` and `assets/assets.json`. `AssetAndProjectTests` compares the sources with the cook's report.
 

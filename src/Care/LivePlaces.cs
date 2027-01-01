@@ -107,6 +107,8 @@ internal sealed class LivePlaces(LiveWorld world, Prompts prompts, Logger log) :
 
     internal void Reset()
     {
+        _search.Forget();
+        Looks = false;
         _book?.Reset();
     }
 
@@ -158,7 +160,16 @@ internal sealed class LivePlaces(LiveWorld world, Prompts prompts, Logger log) :
         catch (Exception e) when (e is KilnUnavailableException or InvalidOperationException) { return null; }
     }
 
-    public IReadOnlyList<ObservedProp>? PropsIn(WorldPosition min, WorldPosition max)
+    private readonly PropSearch _search = new(Beside.World, () => log);
+    private static readonly Dictionary<StablePieceKind, string[]> s_templateOf = StableBlocks.All.ToDictionary(s => s.Kind, s => new[] { s.Template });
+
+    public bool Looks { get; private set; }
+
+    public IReadOnlyList<ObservedProp>? PropsIn(WorldPosition min, WorldPosition max) => Props(min, max, StableBlocks.Templates);
+
+    public IReadOnlyList<ObservedProp>? PropsOf(StablePieceKind kind, WorldPosition min, WorldPosition max) => Props(min, max, s_templateOf[kind]);
+
+    private IReadOnlyList<ObservedProp>? Props(WorldPosition min, WorldPosition max, IReadOnlyList<string> templates)
     {
         if (!Build.Available || !Capabilities.Is("build.read")) return null;
         try
@@ -166,20 +177,46 @@ internal sealed class LivePlaces(LiveWorld world, Prompts prompts, Logger log) :
             // Build.Props alone does not distinguish an unloaded tile from an empty one.
             // Only request the tiny local verification box. A whole base can exceed the voxel read limit.
             if (max.DistanceTo(min) <= 3 && !Build.IsLoaded(Build.BoxBetween(min, max))) return null;
-            List<ObservedProp> found = [];
-            foreach (var prop in Build.Props(min, max, LiveFeedTroughFills.FillFilter))
-            {
-                if (StableBlocks.IsFeedTroughFillTemplate(prop.TemplateName))
-                {
-                    FillObserved?.Invoke(prop.Entity, prop.Position, prop.Rotation);
-                    continue;
-                }
-                if (StableBlocks.ByTemplate(prop.TemplateName) is not { } spec) continue;
-                found.Add(new(prop.Entity, spec.Kind, prop.Position, YawOf(prop.Rotation)));
-            }
-            return found;
+            return Observed(StableProps.In(min, max, templates, LiveFeedTroughFills.FillFilter));
         }
         catch (Exception e) when (e is KilnUnavailableException or BuildException or InvalidOperationException) { return null; }
+    }
+
+    public IReadOnlyList<ObservedProp>? PropsRound(WorldPosition min, WorldPosition max)
+    {
+        Looks = false;
+        if (!Build.Available || !Capabilities.Is("build.read")) return null;
+        try
+        {
+            var answer = Capabilities.Is("spawn.entities") && StableProps.Ids(StableBlocks.Templates) is { } ids ? _search.Asks(min, max, ids) : PropSearch.Answer.None;
+            if (answer == PropSearch.Answer.Later)
+            {
+                Looks = true;
+                return null;
+            }
+            if (answer == PropSearch.Answer.None) return PropsIn(min, max);
+            // What the book knows is read again in this step. So a piece set up since the search began, which its own event has brought into the book, isn't taken for gone.
+            var (middle, reach) = StableProps.Round(min, max);
+            var known = EnsureBook().PlacesNear(middle, reach).Where(p => !p.LiveEntity.IsNone).Select(p => p.LiveEntity);
+            return Observed(StableProps.Of(_search.Found.Concat(known), min, max, StableBlocks.Templates, LiveFeedTroughFills.FillFilter));
+        }
+        catch (Exception e) when (e is KilnUnavailableException or BuildException or InvalidOperationException) { return null; }
+    }
+
+    private List<ObservedProp> Observed(IReadOnlyList<PlacedProp> props)
+    {
+        List<ObservedProp> found = [];
+        foreach (var prop in props)
+        {
+            if (StableBlocks.IsFeedTroughFillTemplate(prop.TemplateName))
+            {
+                FillObserved?.Invoke(prop.Entity, prop.Position, prop.Rotation);
+                continue;
+            }
+            if (StableBlocks.ByTemplate(prop.TemplateName) is not { } spec) continue;
+            found.Add(new(prop.Entity, spec.Kind, prop.Position, YawOf(prop.Rotation)));
+        }
+        return found;
     }
 
     public IReadOnlyList<(Guid BaseId, string Name, WorldPosition Min, WorldPosition Max)> AllBases()
@@ -189,13 +226,9 @@ internal sealed class LivePlaces(LiveWorld world, Prompts prompts, Logger log) :
         catch (Exception e) when (e is KilnUnavailableException or InvalidOperationException) { return []; }
     }
 
-    public IReadOnlyList<WorldPosition> PlayerPositions()
-    {
-        List<WorldPosition> positions = [];
-        foreach (var player in world.InGame)
-            if (world.PositionOf(player) is { } pos) positions.Add(pos);
-        return positions;
-    }
+    private Once<WorldPosition[]>? _people;
+    public IReadOnlyList<WorldPosition> PlayerPositions() =>
+        (_people ??= new(() => [.. world.InGame.Select(world.PositionOf).OfType<WorldPosition>()])).Now;
 
     public CharacterKey CharacterOf(EntityId player) => world.CharacterOf(player);
     public EntityId PlayerOf(CharacterKey character) => world.PlayerOf(character);

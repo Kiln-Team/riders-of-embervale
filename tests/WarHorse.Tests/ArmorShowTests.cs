@@ -38,7 +38,6 @@ public sealed partial class ArmorShowTests : IShowPlayer
     HorseBearing? IShowPlayer.Bears(EntityId horse) => _bears.GetValueOrDefault(horse, HorseBearing.Ground);
     double IShowPlayer.Metres(EntityId horse) => 0;
     void IShowPlayer.Once(EntityId horse, ArmorOnce row, (WorldPosition At, Quaternion Turn)? ground, ShowWord word) { }
-    void IShowPlayer.Post(Action step) => _show.Step(_now);
     VfxHandle IShowPlayer.Begin(EntityId horse, ArmorRow row, ShowWord word)
     {
         _asked++;
@@ -65,6 +64,7 @@ public sealed partial class ArmorShowTests : IShowPlayer
             _now += Frame;
             foreach (var (horse, speed) in _speeds) _places[horse] = _places.GetValueOrDefault(horse) + speed * Frame;
             _show.Tick(Frame);
+            _show.Step(_now);
             each?.Invoke();
         }
     }

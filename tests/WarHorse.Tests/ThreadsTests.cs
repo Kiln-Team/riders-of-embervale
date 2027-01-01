@@ -14,8 +14,9 @@ public sealed class ThreadsTests
     private const BindingFlags Any = BindingFlags.Instance | BindingFlags.Static | BindingFlags.NonPublic | BindingFlags.Public | BindingFlags.DeclaredOnly;
     private static readonly Assembly Ours = typeof(WarHorseMod).Assembly;
 
-    /// <summary>Who runs there: a step of a player's game, the drawing of their picture, the game's own call as it starts a sound, one of its programs, a task of Kiln's, or a thread of the mod's own.</summary>
-    private enum On { TheirGame, TheirPicture, InASound, InAProgram, ATask, OurOwn }
+    /// <summary>Who runs there: a step of a player's game, the drawing of their picture, the game's own call as it starts a sound, one of its programs, a task of Kiln's, the round of their screen beside
+    /// the game (a task, too, but one that asks nothing of the server's world), or a thread of the mod's own.</summary>
+    private enum On { TheirGame, TheirPicture, InASound, InAProgram, ATask, TheRound, OurOwn }
 
     /// <summary>Every place where Kiln or the mod itself calls the mod's code off the server's tick: a type, and its methods. "x~" stands for all that is written inside x and handed on.</summary>
     private static readonly Dictionary<string, (On On, (string Type, string[] Methods)[] Starts)> Places = new()
@@ -23,8 +24,12 @@ public sealed class ThreadsTests
         ["keys"] = (On.TheirGame, [("KitClient", ["OnSample", ".ctor~", "LearnKeys~"]), ("StableWindow", ["Toggle"]), ("MountMovePanel", ["Press"])]),
         ["step"] = (On.TheirGame,
         [
-            ("KitClient", ["OnTick", "Attach~"]), ("WarHorseMod", ["Waters"]), ("DragonShows", ["OnStep", "Parts~", "Attach~"]), ("AirRush", ["Step"]), ("ArmorSounds", ["*~"]), ("TackSounds", ["*~"]),
-            ("ArmorShow", ["Step"]), ("RidersMusic", ["OnStep", ".cctor~"]),
+            ("KitClient", ["OnTick", "Attach~"]), ("WarHorseMod", ["Shows", "LeavesWorld"]), ("DragonShows", ["OnStep", "Parts", "Parts~", "Attach~"]),
+        ]),
+        // Whatever ends there can be ended by the game's main thread as well, and by the server's: Kiln has to allow it to all of them.
+        ["round"] = (On.TheRound,
+        [
+            ("WarHorseMod", ["Round", "Round~", "EndsShown", "EndsShown~"]), ("DragonShows", ["Shown", "Shown~", "LeftShown", "EndShown"]), ("RidersMusic", ["Played", "Plays", "Falters"]),
         ]),
         ["picture"] = (On.TheirPicture,
         [
@@ -45,7 +50,7 @@ public sealed class ThreadsTests
             ("SaddleAim", ["Attach~"]), ("StormWinds", ["Attach~", "Left"]), ("WatersUnder", ["Hear"]), ("RiderWays", ["Attach~"]), ("LivePromptReach", ["Attach~", "Left"]),
             ("RidersMusic", ["Attach~", "Left"]),
         ]),
-        ["task"] = (On.ATask, [("MoveKeys", ["Looks"]), ("LiveStick", ["*"]), ("WishedStick", ["*"])]),
+        ["task"] = (On.ATask, [("MoveKeys", ["Looks"]), ("LiveStick", ["*"]), ("WishedStick", ["*"]), ("PropSearch", ["Goes"]), ("OverEntities", ["*"]), ("CrowdSearch", ["Goes"]), ("LandLists", ["Goes"]), ("OverCreatures", ["*"])]),
         ["warm-up"] = (On.OurOwn, [("WarmUp", ["Run"])]),
     };
 
@@ -58,7 +63,7 @@ public sealed class ThreadsTests
     /// </summary>
     private static readonly HashSet<string> LookedUp =
     [
-        "Game.get_Language", "GameTypes.Find", "Hud.Remove", "Hud.Show", "KeyBindings.HintKey", "KeyBindings.Register", "PlayerStates.Read", "PlayerStates.get_Available", "Queries.GroundHeight",
+        "BlockIds.Derive", "Game.get_Language", "GameTypes.Find", "Hud.Remove", "Hud.Show", "KeyBindings.HintKey", "KeyBindings.Register", "PlayerStates.Read", "PlayerStates.get_Available", "Queries.GroundHeight",
         "Render.get_CameraAvailable", "ScreenEffects.Play", "ScreenEffects.PlayFor", "ScreenEffects.SetStrength", "ScreenEffects.Stop", "ScreenEffects.get_Available", "Sound.Play2D", "Sound.PlayAt", "Sound.PlayLoopOn",
         "Sound.PlayOn", "Sound.Stop", "Sound.get_Available", "Ui.LoadImage", "Vfx.Move", "Vfx.PlayAt", "Vfx.PlayOn", "Vfx.Preload", "Vfx.Set", "Vfx.Stop", "Vfx.get_Available", "Vfx.get_MoveAvailable",
         "WorldConcurrent.get_IsAvailable",
@@ -79,7 +84,8 @@ public sealed class ThreadsTests
                 Assert.True(found.Length > 0, $"{type}.{method} isn't there any more: the list above has to say what runs there now.");
                 first.AddRange(found);
             }
-        Assert.Equal([], Refused(on, first));
+        var refused = Refused(on, first);
+        Assert.True(refused.Length == 0, string.Join("\n", refused));
     }
 
     /// <summary>The fault itself: the stick, read where a player's keys are handled. And in a task it is right.</summary>

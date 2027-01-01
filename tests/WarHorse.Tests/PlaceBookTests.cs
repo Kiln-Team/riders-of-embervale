@@ -35,6 +35,21 @@ public sealed class PlaceBookTests
         public (Guid BaseId, string Name)? BaseAt(WorldPosition at) => BaseLookup(at);
         public bool? HasRoofOver(WorldPosition at) { RoofQueries++; return RoofLookup(at); }
         public IReadOnlyList<ObservedProp>? PropsIn(WorldPosition min, WorldPosition max) => PropScan(min, max);
+        /// <summary>So many steps a large box takes; 0: it is answered at once.</summary>
+        public int LooksFor { get; set; }
+        public List<(WorldPosition Min, WorldPosition Max)> LookedThrough { get; } = [];
+        public bool Looks { get; private set; }
+        private int _left = -1;
+        public IReadOnlyList<ObservedProp>? PropsRound(WorldPosition min, WorldPosition max)
+        {
+            if (_left < 0 || LookedThrough[^1] != (min, max))
+            {
+                LookedThrough.Add((min, max));
+                _left = LooksFor;
+            }
+            Looks = _left-- > 0;
+            return Looks ? null : PropScan(min, max);
+        }
         public IReadOnlyList<(Guid BaseId, string Name, WorldPosition Min, WorldPosition Max)> AllBases() => Bases;
         public IReadOnlyList<WorldPosition> PlayerPositions() => Players;
         public CharacterKey CharacterOf(EntityId player) => Characters.GetValueOrDefault(player, CharacterKey.None);
@@ -79,6 +94,70 @@ public sealed class PlaceBookTests
         Assert.Equal(first.Id, second.Id);
         Assert.Equal(new EntityId(901), second.LiveEntity);
         Assert.Single(host.Record.Places);
+    }
+
+    /// <summary>A base is looked through beside the step: the book asks for the same one until the answer is there, then for the next, and never for two at once.</summary>
+    [Fact]
+    public void BasesAreLookedThroughOneAfterTheOtherWhileTheStepsGoOn()
+    {
+        var (host, book, _, _, _, _) = MakeWorld();
+        WorldPosition bed = new(10, 0, 10), stall = new(110, 0, 10);
+        host.Bases.Add((FakePlaceHost.s_base1, "Home", new(0, -20, 0), new(40, 20, 40)));
+        host.Bases.Add((FakePlaceHost.s_base2, "Camp", new(90, -20, 0), new(130, 20, 40)));
+        host.Players.Add(new(65, 0, 20));
+        host.LooksFor = 3;
+        host.PropScan = (min, max) =>
+        [
+            .. new ObservedProp[] { new(new(501), StablePieceKind.StrawBed, bed, 0), new(new(502), StablePieceKind.Stall, stall, 0) }
+                .Where(p => StableProps.Holds(min, max, p.Position)),
+        ];
+        for (var i = 0; i < 3; i++)
+        {
+            book.Tick(0.02);
+            Assert.Null(book.FindByEntity(new(501)));
+        }
+        book.Tick(0.02);
+        Assert.NotNull(book.FindByEntity(new(501)));
+        Assert.Equal(2, host.LookedThrough.Count);  // the next one was asked for in the same step
+        for (var i = 0; i < 3; i++) book.Tick(0.02);
+        Assert.NotNull(book.FindByEntity(new(502)));
+        Assert.Equal([(host.Bases[0].Min, host.Bases[0].Max), (host.Bases[1].Min, host.Bases[1].Max)], host.LookedThrough);
+    }
+
+    /// <summary>The surroundings of a player stay the box they were when the search began, wherever they have gone since.</summary>
+    [Fact]
+    public void TheSurroundingsOfAPlayerAreAskedForAsTheyWereWhenTheSearchBegan()
+    {
+        var (host, book, _, _, _, _) = MakeWorld();
+        host.Bases.Add((FakePlaceHost.s_base1, "Home", new(0, -20, 0), new(40, 20, 40)));
+        host.Players.Add(new(20, 0, 20));
+        book.Tick(0.02);
+        host.LooksFor = 2;
+        host.LookedThrough.Clear();
+        WorldPosition late = new(25, 0, 25);
+        host.PropScan = (_, _) => [new(new(601), StablePieceKind.FeedTrough, late, 0)];
+        book.Tick(PlaceBook.BaseScanEvery);
+        host.Players[0] = new(500, 0, 500);
+        book.Tick(0.02);
+        Assert.Null(book.FindByEntity(new(601)));
+        book.Tick(0.02);
+        Assert.NotNull(book.FindByEntity(new(601)));
+        Assert.Equal((new WorldPosition(2, -18, 2), new WorldPosition(38, 18, 38)), Assert.Single(host.LookedThrough));
+    }
+
+    /// <summary>A base that changes while it is looked through is looked through again as it is now.</summary>
+    [Fact]
+    public void ABaseThatChangesMeanwhileIsLookedThroughAnew()
+    {
+        var (host, book, _, _, _, _) = MakeWorld();
+        host.Bases.Add((FakePlaceHost.s_base1, "Home", new(0, -20, 0), new(40, 20, 40)));
+        host.Players.Add(new(20, 0, 20));
+        host.LooksFor = 5;
+        book.Tick(0.02);
+        host.Bases[0] = (FakePlaceHost.s_base1, "Home", new(0, -20, 0), new(80, 20, 40));
+        book.OnBasesChanged();
+        book.Tick(PlaceBook.BaseScanEvery);
+        Assert.Equal((new WorldPosition(0, -20, 0), new WorldPosition(80, 20, 40)), host.LookedThrough[^1]);
     }
 
     [Fact]

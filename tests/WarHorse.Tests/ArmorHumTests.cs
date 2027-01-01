@@ -46,7 +46,6 @@ public sealed class ArmorHumTests : IWindPlayer, IShowPlayer
     HorseBearing? IShowPlayer.Bears(EntityId horse) => HorseBearing.Ground;
     double IShowPlayer.Metres(EntityId horse) => _far.GetValueOrDefault(horse);
     void IShowPlayer.Once(EntityId horse, ArmorOnce row, (WorldPosition At, Quaternion Turn)? ground, ShowWord word) { }
-    void IShowPlayer.Post(Action step) => _show.Step(_now);
     VfxHandle IShowPlayer.Begin(EntityId horse, ArmorRow row, ShowWord word) => VfxHandle.None;
     bool IShowPlayer.Plays(VfxHandle effect) => false;
     void IShowPlayer.Tell(VfxHandle effect, ShowWord word) { }
@@ -60,6 +59,7 @@ public sealed class ArmorHumTests : IWindPlayer, IShowPlayer
             _now += Frame;
             foreach (var (horse, speed) in _speeds) _ways[horse] = _ways.GetValueOrDefault(horse) + speed * Frame;
             _show.Tick(Frame);
+            _show.Step(_now);
             each?.Invoke();
         }
     }

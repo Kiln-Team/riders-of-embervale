@@ -86,13 +86,15 @@ internal sealed class HarpoonShow(IHarpoonScreen screen)
     /// <summary>Even after the last word, one more step is needed to stop sounds and sparks.</summary>
     internal bool Any => _all[0].Active || _all[1].Active;
 
+    /// <summary>In the round of this screen.</summary>
     /// <param name="all">The two throwers.</param>
-    internal void Step(IReadOnlyList<ChainPicture> all, double now)
+    /// <param name="eyes">How this player looks: the picture that is drawn at the same time goes by what is worked out here.</param>
+    internal void Step(IReadOnlyList<ChainPicture> all, double now, Func<Vector3?>? eyes = null)
     {
         for (var i = 0; i < _all.Length; i++)
         {
             // Also one that nobody draws, for it is out of the picture: its end goes on, and is heard where it is.
-            _ = all[i].Of(now);
+            _ = all[i].Of(now, eyes);
             if (all[i].Now(now) is not { } view)
             {
                 Forgets(i);

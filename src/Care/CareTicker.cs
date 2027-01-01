@@ -400,7 +400,7 @@ internal sealed class CareTicker(ICareHost host)
             CareNeedKind.Water => "care/tip-water",
             _ => "care/tip-rest",
         };
-        host.Tell(player, StableReply.Done(key, m.DisplayName).On(m.Mount));
+        host.Tell(player, StableReply.Done(key, m.DisplayName, new TextKey(Eats.KeyOf(m.Mount, m.IsDragon))).On(m.Mount));
     }
 
     private void CheckLow20(EntityId player, TrackedMount m, CareNeedKind kind, double before, double after, bool active, in CareRules rules)

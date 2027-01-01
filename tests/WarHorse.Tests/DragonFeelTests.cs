@@ -820,6 +820,32 @@ public sealed class DragonFeelTests
         internal double Hardest => Shaken.Count == 0 ? 0 : Shaken.Max(s => s.Metres);
     }
 
+    /// <summary>The main thread works out what goes through the view for itself, and draws nothing (<see cref="ViewAlone"/>): it has to shake and be knocked just as it is by the one that draws her.</summary>
+    [Fact]
+    public void TheViewIsMovedJustTheSameByTheOneThatDrawsNothing()
+    {
+        var (shakes, knocks) = (0, 0);
+        foreach (var what in Enum.GetValues<DragonDoes>())
+            foreach (var hard in (float[])[0.4f, 1])
+            {
+                Screen draws = new(), sees = new();
+                DragonFeels all = new(draws), view = new(sees, viewAlone: true);
+                for (var step = 0; step < 12 * 60; step++)
+                {
+                    foreach (var feels in (DragonFeels[])[all, view])
+                    {
+                        if (step % 120 == 0 && step < 360) feels.Hear(new DragonFeltWord(what, (DragonPhase)(step / 120), She, Feet, Vector3.UnitX, hard, DragonNumbers.MadeAt) { Seconds = 2, Far = 10, Reach = 19 });
+                        if (step == 130) feels.Hear(new DragonLandedWord(She, what, Vector3.UnitX, 0.4f, true));
+                        feels.Step(10 + step / 60.0);
+                    }
+                }
+                Assert.True(draws.Shaken.SequenceEqual(sees.Shaken), $"{what} {hard}");
+                Assert.Equal(draws.Knocks, sees.Knocks);
+                (shakes, knocks) = (shakes + draws.Shaken.Count(s => s.Metres > 0), knocks + draws.Knocks.Count);
+            }
+        Assert.True(shakes > 1000 && knocks > 10, $"{shakes} {knocks}");
+    }
+
     private static (Screen Screen, DragonFeels Feels) Hears(DragonDoes what, DragonPhase phase = DragonPhase.Now, Action<Screen>? before = null, double seconds = 4, float hard = 1, float size = 1)
     {
         var screen = new Screen();

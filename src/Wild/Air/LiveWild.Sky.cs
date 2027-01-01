@@ -25,7 +25,7 @@ internal sealed partial class LiveWild
 
         private T Asks<T>(T otherwise, Func<ControlLeaseSnapshot, T> what)
         {
-            try { return mine.Ref.IsAlive && CreatureControl.Available && Holds(mine) is { } state ? what(state) : otherwise; }
+            try { return mine.IsAlive && CreatureControl.Available && Holds(mine) is { } state ? what(state) : otherwise; }
             catch (Exception e) when (e is KilnUnavailableException or InvalidOperationException or ArgumentException)
             {
                 Say(e.Message);

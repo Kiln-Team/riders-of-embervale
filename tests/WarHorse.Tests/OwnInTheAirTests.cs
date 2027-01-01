@@ -386,4 +386,96 @@ public sealed class OwnInTheAirTests
         Assert.Empty(flight.Screen.Bursts);
         Assert.Equal(default, flight.Air.Loud(flight.Wind, Marks.Far));
     }
+
+    /// <summary>A screen that is asked by the game as it draws and by the round beside it, both at once, as Kiln's own may be.</summary>
+    private sealed class Shared : ITrailPlayer, IOwnBursts, IWindPlayer, IPresses
+    {
+        internal readonly System.Collections.Concurrent.ConcurrentDictionary<uint, string> Runs = new();
+        internal int Told, Moved, Bursts, Odd;
+        private int _next;
+        private uint Next(string what)
+        {
+            var id = (uint)Interlocked.Increment(ref _next);
+            Runs[id] = what;
+            return id;
+        }
+        private void Ends(uint id) { if (!Runs.TryRemove(id, out _)) Interlocked.Increment(ref Odd); }
+        public VfxHandle Begin(string look, EntityId animal, Slot at, TrailWord word) => new(Next(look));
+        public bool Plays(VfxHandle line) => Runs.ContainsKey(line.Value);
+        public void Tell(VfxHandle line, TrailWord word)
+        {
+            Interlocked.Increment(ref Told);
+            // Her wings are thirteen metres long, always.
+            if (word.More is { } numbers && numbers.Left != default && (Math.Abs(numbers.Left.Length() - numbers.Right.Length()) > 0.1f || !float.IsFinite(numbers.Speed))) Interlocked.Increment(ref Odd);
+        }
+        public void End(VfxHandle line) => Ends(line.Value);
+        public void Burst(AirEffect effect, EntityId dragon, double count, in AirNumbers numbers) => Interlocked.Increment(ref Bursts);
+        public void Heard(IReadOnlyList<string> cues, EntityId dragon, double volume) { }
+        SoundHandle IWindPlayer.Begin(string cue, float volume) => new(Next(cue));
+        bool IWindPlayer.Plays(SoundHandle loop) => Runs.ContainsKey((uint)loop.Value);
+        void IWindPlayer.Turn(SoundHandle loop, float volume, TimeSpan within) { }
+        void IWindPlayer.End(SoundHandle loop, TimeSpan within) => Ends((uint)loop.Value);
+        void IPresses.Loads() { }
+        int IPresses.Free => 1000;
+        VfxHandle IPresses.Begin(WorldPosition at, float radius, float strength, float fades) => new(Next("press"));
+        bool IPresses.Move(VfxHandle press, WorldPosition to)
+        {
+            Interlocked.Increment(ref Moved);
+            return Runs.ContainsKey(press.Value);
+        }
+        void IPresses.End(VfxHandle press, bool atOnce) => Ends(press.Value);
+    }
+
+    /// <summary>The round of the screen has no turn with the picture: she is drawn while it works out what her last picture meant, over water too, in everything she can do.</summary>
+    [Fact]
+    public void SheIsDrawnWhileTheRoundIsAtHer()
+    {
+        Shared screen = new();
+        var clips = OwnAirClips.All.ToArray();
+        OwnAirClip? clip = null;
+        var (clock, began, over) = (50.0, 50.0, false);
+        AirWind wind = new(screen, Marks.Wind.Rush, Marks.Wind.Roar), skin = new(screen, Marks.Skin, null);
+        OwnInTheAir air = new(screen, screen, Her, Marks, wind, skin, () => clip is { } it ? (it, clock - began) : null, screen, () => new(Her, 195, 1));
+        AirScreen view = new(new(1000, 204, 985), Vector3.UnitZ, 15, true, EffectsAmount.Full, FlightFeel.Full);
+        Exception? wrong = null;
+        var rounds = 0;
+        Thread round = new(() =>
+        {
+            try
+            {
+                // It ends as it does with the mod: by whoever owns the round, while she may still be drawn.
+                for (; !Volatile.Read(ref over); rounds++)
+                {
+                    var now = Volatile.Read(ref clock);
+                    air.Step(now, view, true);
+                    foreach (var one in (AirWind[])[wind, skin]) one.Step(1 / 60.0, now, air.Loud(one, 15), 1);
+                    if (air.Edges(view, true) is not (>= 0 and <= 1)) throw new InvalidOperationException("no edges");
+                }
+            }
+            catch (Exception e) { wrong = e; }
+        });
+        round.Start();
+        const double one = HorseSprings.Stance.One;
+        var goes = System.Diagnostics.Stopwatch.StartNew();
+        for (var i = 0; goes.Elapsed.TotalSeconds < 1.5 && wrong is null; i++)
+        {
+            if (i % 40 == 0) (clip, began) = (clips[i / 40 % clips.Length], clock);
+            Volatile.Write(ref clock, clock + 1 / 60.0);
+            var body = new HorseSprings.Stance { X = (long)(1000 * one), Y = (long)(197 * one), Z = (long)((1000 + i * 0.5) * one), Turn = Quaternion.Identity };
+            var slots = new HorseSprings.Slotted { Ready = air.Slots, X = body.X, Y = body.Y, Z = body.Z };
+            foreach (var (slot, side) in new[] { (Marks.Left.Last, -13.7f), (Marks.Left.Before, -10.2f), (Marks.Right.Last, 13.7f), (Marks.Right.Before, 10.2f) }) slots.All[(int)slot].At = new(side, 4, 1);
+            air.Drawn(body, slots, clock);
+            if (air.Runs) air.Tell(view);
+            if (i % 50 == 0) Thread.Sleep(1);
+        }
+        Volatile.Write(ref over, true);
+        Assert.True(round.Join(TimeSpan.FromSeconds(10)));
+        Assert.Null(wrong);
+        Assert.True(rounds > 100 && screen.Told > 100 && screen.Moved > 100 && screen.Bursts > 0, $"{rounds} {screen.Told} {screen.Moved} {screen.Bursts}");
+        air.End();
+        wind.End();
+        skin.End();
+        Assert.Empty(screen.Runs);
+        Assert.Equal(0, screen.Odd);        // nothing was ended twice, and no picture was half of one and half of another
+    }
 }

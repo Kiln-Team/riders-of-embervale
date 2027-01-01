@@ -25,23 +25,27 @@ internal interface ILookHost
 {
     /// <summary>Whether this game can draw a horse in another look, and say which one it draws.</summary>
     bool Ready { get; }
-    /// <summary>The horses this screen draws, and other creatures as well.</summary>
+    /// <summary>The horses this screen draws, and other creatures as well. Any thread.</summary>
     IEnumerable<EntityId> Horses { get; }
+    /// <summary>Another number each time one of them comes into sight. Any thread.</summary>
+    int Came => 0;
+    /// <summary>The tick thread.</summary>
     DrawnLook? Read(EntityId horse);
-    /// <summary>Calls back in the step in which a horse is really drawn with another model.</summary>
+    /// <summary>Calls back on the tick thread, in the step in which a horse is really drawn with another model.</summary>
     void Listen(Action<EntityId> drawn);
 }
 
 /// <summary>
 /// What this screen really draws each horse in. The server only says what a horse wears; every player's game loads the model for itself and
 /// changes it when it has it. An armour's light and effects go by this, or they would hang in the air around a bare horse.
+/// Only the tick thread may ask which model that is (<see cref="Reads"/>). Whom it asks about, and what comes of the answer, is the round's of this screen (<see cref="Step"/>).
 /// </summary>
 /// <param name="warns">The log. A look that stays away has its line there, once for each look: an armour that never came on said nothing to anybody.</param>
 internal sealed class DrawnLooks(ILookHost host, HorseModels models, Action<string>? warns = null)
 {
     /// <summary>Seconds a look may take to load until the log says so.</summary>
     internal const double LoadsFor = 10;
-    /// <summary>Seconds between two looks. A change is heard of at once; this is for horses that come into sight or go out of it.</summary>
+    /// <summary>Seconds between two looks. A change is heard of at once, and so is one that comes into sight; this is for what neither tells.</summary>
     internal const double LooksEvery = 0.25;
     /// <summary>Looks for which one that is no horse of ours is passed over, four to eight: its number can be another's by then, and there can be
     /// hundreds of them.</summary>
@@ -55,6 +59,12 @@ internal sealed class DrawnLooks(ILookHost host, HorseModels models, Action<stri
     private readonly Dictionary<EntityId, (Guid Look, double Seconds)> _comes = [];
     private readonly HashSet<(Guid, LookState)> _said = [];
     private double _wait;
+    private readonly HashSet<EntityId> _here = [];
+    private int _came;
+    /// <summary>Whom the tick thread is to ask about, and what it found. <c>Look</c>: at one of the looks that come every <see cref="LooksEvery"/> seconds.</summary>
+    private readonly ConcurrentQueue<(EntityId Horse, bool Look)> _asks = new();
+    private readonly ConcurrentQueue<(EntityId Horse, DrawnLook? Drawn, bool Look)> _found = new();
+    /// <summary>The tick thread's.</summary>
     private bool _listens;
 
     /// <summary>A horse is drawn with this armour from now on; null: with none, or it isn't drawn any more.</summary>
@@ -80,31 +90,60 @@ internal sealed class DrawnLooks(ILookHost host, HorseModels models, Action<stri
     /// <summary>Whether this game has tried to draw such a horse and couldn't. Any thread.</summary>
     internal bool CantDraw(string coat, string armor) => !_refused.IsEmpty && models.ModelOn(coat, coat, armor) is { } look && _refused.ContainsKey(look);
 
-    /// <summary>The tick thread, every step.</summary>
-    internal void Step(double seconds)
+    /// <summary>The tick thread, every step: asks Kiln what the round wants to know.</summary>
+    internal void Reads()
     {
-        if ((_wait -= seconds) > 0) return;
-        _wait = LooksEvery;
-        if (!host.Ready)
+        if (!_listens)
         {
-            KeepOnly([]);
-            return;
+            if (!host.Ready) return;
+            _listens = true;
+            host.Listen(horse => _found.Enqueue((horse, host.Read(horse), false)));
         }
-        if (!_listens) host.Listen(Look);
-        _listens = true;
-        HashSet<EntityId> here = [.. host.Horses];
-        foreach (var horse in here)
-        {
-            if (_strangers.TryGetValue(horse, out var passes) && passes > 0) _strangers[horse] = passes - 1;
-            else Look(horse);
-            if (warns is not null) Waits(horse, LooksEvery);
-        }
-        KeepOnly(here);
+        while (_asks.TryDequeue(out var one)) _found.Enqueue((one.Horse, host.Read(one.Horse), one.Look));
     }
 
-    private void Waits(EntityId horse, double seconds)
+    /// <summary>In the round of this screen (<see cref="ScreenRound"/>).</summary>
+    internal void Step(double seconds)
     {
-        if (!_mounts.ContainsKey(horse) || host.Read(horse) is not { State: not LookState.There } look)
+        while (_found.TryDequeue(out var one))
+        {
+            // One that has only just come into sight may not have its model yet. That doesn't make it a stranger: it is asked for again at the next look.
+            if (!one.Look && !_mounts.ContainsKey(one.Horse) && !Ours(one.Drawn)) continue;
+            Look(one.Horse, one.Drawn);
+            if (one.Look && warns is not null) Waits(one.Horse, one.Drawn, LooksEvery);
+        }
+        _wait -= seconds;
+        // The tick thread hasn't got round to the last ones: it is asked again once it has.
+        if (!_asks.IsEmpty) return;
+        if (_wait > 0)
+        {
+            if (host.Came != _came && host.Ready) Newcomers();
+            return;
+        }
+        _wait = LooksEvery;
+        _here.Clear();
+        if (host.Ready)
+        {
+            _came = host.Came;
+            foreach (var horse in host.Horses) _here.Add(horse);
+            foreach (var horse in _here)
+                if (_strangers.TryGetValue(horse, out var passes) && passes > 0) _strangers[horse] = passes - 1;
+                else _asks.Enqueue((horse, true));
+        }
+        KeepOnly(_here);
+    }
+
+    /// <summary>The tick thread's answer comes a step later: so whoever is new isn't left until the next look.</summary>
+    private void Newcomers()
+    {
+        _came = host.Came;
+        foreach (var horse in host.Horses)
+            if (!_mounts.ContainsKey(horse) && !_strangers.ContainsKey(horse)) _asks.Enqueue((horse, false));
+    }
+
+    private void Waits(EntityId horse, DrawnLook? drawn, double seconds)
+    {
+        if (!_mounts.ContainsKey(horse) || drawn is not { State: not LookState.There } look)
         {
             _comes.Remove(horse);
             return;
@@ -131,9 +170,11 @@ internal sealed class DrawnLooks(ILookHost host, HorseModels models, Action<stri
         foreach (var gone in _strangers.Keys.Where(h => !here.Contains(h)).ToArray()) _strangers.Remove(gone);
     }
 
-    private void Look(EntityId horse)
+    private bool Ours(DrawnLook? drawn) => drawn is { } look && (models.CoatOf(look.Drawn) ?? models.CoatOf(look.Chosen)) is not null;
+
+    private void Look(EntityId horse, DrawnLook? drawn)
     {
-        if (host.Read(horse) is not { } look)
+        if (drawn is not { } look)
         {
             _strangers[horse] = 1;          // perhaps it is only just coming
             Put(horse, null);

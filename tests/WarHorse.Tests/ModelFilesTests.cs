@@ -154,7 +154,8 @@ public sealed class ModelFilesTests
         Assert.InRange(new DirectoryInfo(Path.Combine(Root, "models", "textures", "armour")).GetFiles().Sum(f => f.Length), 1, 94_000_000);
     }
 
-    /// <summary>What ships is rounded (art/tools/round_looks.py, the last step before the cook), by less than a hundredth of a millimetre, and the full quality stays in the repository, outside the package.</summary>
+    /// <summary>What ships is rounded (art/tools/round_looks.py, the last step before the cook), by less than a hundredth of a millimetre, its triangles stand in the graphics card's order, and the full quality stays in the
+    /// repository, outside the package.</summary>
     [Fact]
     public void EveryModelShipsRoundedAndIsKeptInFullQuality()
     {
@@ -166,19 +167,36 @@ public sealed class ModelFilesTests
         foreach (var file in files)
         {
             Assert.True(File.Exists(Path.Combine(full, file)), $"{file} is not rounded: python3 art/tools/round_looks.py");
-            var (now, was) = (new Glb(file).Primitives().ToList(), new Glb(Path.Combine(full, file)).Primitives().ToList());
-            // Fur that is cut into fur_1, fur_2 ... is one paint in the file that ships.
-            Assert.Equal(was.Select(p => p.Material.StartsWith("fur_", StringComparison.Ordinal) ? "fur_1" : p.Material), now.Select(p => p.Material));
-            foreach (var (a, b) in now.Zip(was))
+            // Paint by paint: fur that is cut into fur_1, fur_2 ... is one paint in the file that ships, in fewer parts.
+            var (now, was) = (new Glb(file).Primitives().ToLookup(p => p.Material), new Glb(Path.Combine(full, file)).Primitives().ToLookup(p => p.Material.StartsWith("fur_", StringComparison.Ordinal) ? "fur_1" : p.Material));
+            Assert.Equal(was.Select(p => p.Key), now.Select(p => p.Key));
+            foreach (var paint in now)
             {
-                Assert.True(a.Indices.AsSpan().SequenceEqual(b.Indices), $"{file} {a.Material}: other triangles");
-                Assert.Equal(b.Positions.Length, a.Positions.Length);
-                for (var i = 0; i < a.Positions.Length; i++)
-                {
-                    var (p, off) = (a.Positions[i] * 65_536, Vector3.Abs(a.Positions[i] - b.Positions[i]));
-                    if (p != new Vector3(MathF.Round(p.X), MathF.Round(p.Y), MathF.Round(p.Z)) || Math.Max(off.X, Math.Max(off.Y, off.Z)) > .51f / 65_536) Assert.Fail($"{file} {a.Material}: point {i} is not the rounded one of art/full");
-                }
+                Assert.True(paint.Count() <= was[paint.Key].Count() && paint.Sum(p => p.Positions.Length) <= was[paint.Key].Sum(p => p.Positions.Length), $"{file} {paint.Key}: more parts or points than it was made with");
+                foreach (var at in paint.SelectMany(p => p.Positions))
+                    if (at * 65_536 is var p && p != new Vector3(MathF.Round(p.X), MathF.Round(p.Y), MathF.Round(p.Z))) Assert.Fail($"{file} {paint.Key}: {at} is not rounded");
+                Assert.True(Triangles(paint) == Triangles(was[paint.Key]), $"{file} {paint.Key}: other triangles than in art/full: python3 art/tools/round_looks.py");
             }
+        }
+
+        // The same triangles in any order, which is the graphics card's (art/tools/lean_models.py): how many, and the sum of what each one's three rounded places make, in their order.
+        static (int, ulong, ulong) Triangles(IEnumerable<(string Material, Vector3[] Positions, int[] Indices)> parts)
+        {
+            var (many, one, two) = (0, 0UL, 0UL);
+            foreach (var (_, positions, indices) in parts)
+                for (var i = 0; i < indices.Length; i += 3)
+                {
+                    var (a, b) = (0x9E3779B97F4A7C15UL, 0xC2B2AE3D27D4EB4FUL);
+                    for (var k = 0; k < 3; k++)
+                        for (var axis = 0; axis < 3; axis++)
+                        {
+                            var number = (ulong)(long)MathF.Round(positions[indices[i + k]][axis] * 65_536);
+                            a = BitOperations.RotateLeft((a ^ number) * 0xFF51AFD7ED558CCDUL, 31);
+                            b = BitOperations.RotateLeft((b + number) * 0xC4CEB9FE1A85EC53UL, 29);
+                        }
+                    (many, one, two) = (many + 1, one + (a ^ (a >> 29)), two + (b ^ (b >> 32)));
+                }
+            return (many, one, two);
         }
     }
 

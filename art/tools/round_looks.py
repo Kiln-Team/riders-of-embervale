@@ -14,7 +14,8 @@ A file that somebody changed after it was rounded is left alone, with a word: --
 How far (out/diet of 12-23 has the measurements; Kiln's own compression of the pictures moves them further than this):
   models    places to 1/65536 m, places in the picture to 1/65536 of it, normals to 1/4096. The clips are art/anim/smaller.py's.
             Fur that is cut into fur_1, fur_2 ... (a part has room for 65,535 corners) is one paint: all of them name fur_1 here, so that a model stays
-            within 12 materials, the most any model of the game has. The parts stay as they are, and art/full keeps their names.
+            within 12 materials, the most any model of the game has. art/full keeps their names and how they were cut.
+            Then lean_models.py goes over it: equal points once, as few parts as hold them, the triangles in the order that costs the graphics card least. The same triangles, number for number, in another order.
   colours   the last bit (steps of 2 of 255). Transparency stays, and so do pictures of light (_glow) and the eye.
   normals   the last bit of red and green. Blue is 255 all over: Kiln works it out from the other two and doesn't read it.
   surfaces  the last two bits (_orm).
@@ -31,6 +32,9 @@ from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 
 import numpy as np
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import lean_models  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
 MODEL = {'POSITION': 2. ** 16, 'NORMAL': 2. ** 12, 'TEXCOORD_0': 2. ** 16}
@@ -56,7 +60,7 @@ def one_fur(doc):
 
 
 def model(data):
-    """A .glb with rounded numbers. All else in it stays as it is, only the limits of the places go with them."""
+    """A .glb with rounded numbers, and its triangles and points in the card's order (lean_models.py). What is seen of it stays as it is."""
     size, = struct.unpack_from('<I', data, 12)
     doc, rest, done = json.loads(data[20:20 + size]), bytearray(data[20 + size:]), set()
     for part in (p for m in doc['meshes'] for p in m['primitives']):
@@ -76,7 +80,8 @@ def model(data):
     one_fur(doc)
     text = json.dumps(doc, separators=(',', ':'), ensure_ascii=False).encode()
     text += b' ' * (-len(text) % 4)
-    return struct.pack('<4sIIII', b'glTF', 2, 20 + len(text) + len(rest), len(text), 0x4E4F534A) + text + rest
+    out = struct.pack('<4sIIII', b'glTF', 2, 20 + len(text) + len(rest), len(text), 0x4E4F534A) + text + rest
+    return lean_models.file(out)[0]
 
 
 def picture(name, px):

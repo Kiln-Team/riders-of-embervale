@@ -19,10 +19,11 @@ PIECES = {'water_trough': (['water_trough'], [0, .02, .06, .18], 'The Water Trou
           'straw_bed': (['straw', 'straw_tufts'], [0, .02, .06, .18], 'The Straw Bed'), 'straw_bed_wide': (['straw', 'straw_tufts'], [0, .02, .06, .18], 'The Wide Straw Bed')}
 
 
-def look(name, **more): return {'albedo': f'{T}{name}_albedo.png', 'normal': f'{T}{name}_normal.png', 'metallicRoughness': f'{T}{name}_orm.png', 'occlusion': f'{T}{name}_orm.png'} | more
+def look(name, **more): return {k: v for k, v in ({'albedo': f'{T}{name}_albedo.png', 'normal': f'{T}{name}_normal.png', 'metallicRoughness': f'{T}{name}_orm.png', 'occlusion': f'{T}{name}_orm.png'} | more).items() if v is not None}
 
 
-MORE = {'dragon_roost': {'emissive': {'map': T + 'dragon_roost_glow.png', 'color': '#ffffff', 'strength': 4.0}}, 'scorch_marks': {'kind': 'cutout', 'doubleSided': True}, 'straw_tufts': {'kind': 'cutout', 'doubleSided': True}}
+# The marks are equally rough everywhere (236 of 255): a number, and no picture of one colour.
+MORE = {'dragon_roost': {'emissive': {'map': T + 'dragon_roost_glow.png', 'color': '#ffffff', 'strength': 4.0}}, 'scorch_marks': {'metallicRoughness': None, 'occlusion': None, 'roughness': .9255, 'metallic': 0, 'kind': 'cutout', 'doubleSided': True}, 'straw_tufts': {'kind': 'cutout', 'doubleSided': True}}
 def step(name): looks, sizes, said = PIECES[name]; return {'tool': 'modelcook', 'op': 'model', 'gltf': f'../models/stable/{name}.glb', 'lods': [f'../models/stable/{name}_lod{k}.glb' for k in (1, 2, 3)], 'pixelSizes': sizes, 'materialMap': {k: f'stable.{k}' for k in looks}, 'name': f'models/stable/{name}', 'stem': f'models_stable_{name}', 'mode': 'new', 'comment': said}
 def lines(name): return [{'kind': 'blob', 'file': f'cooked/models_stable_{name}.blob'}, {'kind': 'resource', 'guid': model(name), 'type': 'keen::RenderModel', 'part': 0, 'file': f'cooked/models_stable_{name}.bin', 'mode': 'new', 'patch': [{'offset': 272, 'blob': f'cooked/models_stable_{name}.blob'}]}]
 

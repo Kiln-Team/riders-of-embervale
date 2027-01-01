@@ -57,6 +57,10 @@ internal static class WarmUp
     {
         var began = System.Diagnostics.Stopwatch.GetTimestamp();
         var methods = 0;
+        // First what a server was seen to need, then what it may need.
+        var times = FirstTimes.OfTheGame();
+        foreach (var line in FirstTimes.Lines())
+            foreach (var method in times.Methods(line)) methods += Compile(method, OfType(method.DeclaringType!)) ? 1 : 0;
         var kilns = Kilns.Select(k => k.Assembly).Distinct().SelectMany(TypesOf).Where(t => t.FullName is { } name && name.StartsWith("Kiln.", StringComparison.Ordinal)
             && Names.Any(n => string.Compare(name, 5, n, 0, n.Length, StringComparison.Ordinal) == 0));
         // Collections of a type of ours are code of their own.
@@ -84,7 +88,7 @@ internal static class WarmUp
         MethodBase[] all;
         try
         {
-            of = type.IsGenericType ? [.. type.GetGenericArguments().Select(a => a.TypeHandle)] : null;
+            of = OfType(type);
             if (collections is not null)
                 foreach (var field in type.GetFields(All)) Note(field.FieldType);
             all = [.. type.GetMethods(All), .. type.GetConstructors(All)];
@@ -94,16 +98,10 @@ internal static class WarmUp
         {
             if (_stop) return methods;
             if (method.IsAbstract || method.IsGenericMethodDefinition) continue;
-            try
-            {
-                if (collections is not null)
-                    foreach (var local in method.GetMethodBody()?.LocalVariables ?? []) Note(local.LocalType);
-                // PrepareMethod passes over one that can be overridden or belongs to an interface, as long as nobody has asked for its address.
-                if (method.IsVirtual) _ = method.MethodHandle.GetFunctionPointer();
-                RuntimeHelpers.PrepareMethod(method.MethodHandle, of);
-                methods++;
-            }
-            catch (Exception e) when (e is not OutOfMemoryException) { }       // then it is compiled when it is needed, as ever
+            if (collections is not null)
+                try { foreach (var local in method.GetMethodBody()?.LocalVariables ?? []) Note(local.LocalType); }
+                catch (Exception e) when (e is not OutOfMemoryException) { }
+            if (Compile(method, of)) methods++;
         }
         return methods;
 
@@ -112,6 +110,22 @@ internal static class WarmUp
             if (seen is { IsGenericType: true, ContainsGenericParameters: false, IsInterface: false } && seen.Namespace?.StartsWith("System", StringComparison.Ordinal) == true && seen.GetGenericArguments().Any(a => a.IsValueType))
                 collections!.Add(seen);
         }
+    }
+
+    private static RuntimeTypeHandle[]? OfType(Type type) => type.IsGenericType ? [.. type.GetGenericArguments().Select(a => a.TypeHandle)] : null;
+
+    /// <summary>False when it can't be: then it is compiled when it is needed, as ever.</summary>
+    private static bool Compile(MethodBase method, RuntimeTypeHandle[]? of)
+    {
+        if (_stop) return false;
+        try
+        {
+            // PrepareMethod passes over one that can be overridden or belongs to an interface, as long as nobody has asked for its address.
+            if (method.IsVirtual) _ = method.MethodHandle.GetFunctionPointer();
+            RuntimeHelpers.PrepareMethod(method.MethodHandle, of);
+            return true;
+        }
+        catch (Exception e) when (e is not OutOfMemoryException) { return false; }
     }
 
     /// <summary>Every kind of way once, with nobody on it: that also compiles what no list of methods names.</summary>

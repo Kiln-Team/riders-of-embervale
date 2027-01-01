@@ -10,7 +10,7 @@ namespace WarHorse;
 /// is told is just when it is heard. Kiln has this from 0.2.0-dev.33.28 on; where it doesn't, no horse says anything.
 /// </summary>
 /// <param name="cue">The id of a cue of ours.</param>
-/// <param name="tell">Gets each one, on the tick thread.</param>
+/// <param name="tell">Gets each one, in the round of this screen.</param>
 /// <param name="moves">Gets each hoof that comes down, with its gait and its place, and each beat of the wings, at once and on the game's own thread.</param>
 internal sealed class HorseSteps(Func<string, SoundId> cue, Action<EntityId, ArmorMoment> tell, Action<EntityId, ArmorMoment, HorseGait, WorldPosition?>? moves = null)
 {
@@ -58,7 +58,7 @@ internal sealed class HorseSteps(Func<string, SoundId> cue, Action<EntityId, Arm
         else if (_moving.TryGetValue(sound, out var one)) moves?.Invoke(whose, one.What, one.Gait, at);
     }
 
-    /// <summary>The tick thread, every step: tells what was heard since the last one.</summary>
+    /// <summary>In the round of this screen (<see cref="ScreenRound"/>): tells what was heard since the last one.</summary>
     /// <param name="here">Where this screen's player is.</param>
     internal void Tick(double seconds, WorldPosition? here)
     {

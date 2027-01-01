@@ -95,26 +95,40 @@ internal sealed class RiderGlides(Logger log, HorseSprings? springs = null)
     }
 
     private readonly ConcurrentDictionary<EntityId, Rider> _riders = new();
+    /// <summary>For whoever adds one or takes one away: the count has to be right after both.</summary>
+    private readonly Lock _counts = new();
     private volatile int _count;
     private ProgramWrap? _wrap;
     private double _triesAt;
     private string? _why;
-    private bool _said, _off;
+    private bool _said;
+    private volatile bool _off;
 
     private static double Now => Stopwatch.GetTimestamp() / (double)Stopwatch.Frequency;
 
     /// <summary>The tick thread, every step.</summary>
     internal void Tick()
     {
+        if (_wrap is not null || _off) return;
         var now = Now;
-        if (_wrap is null && !_off && now >= _triesAt) Begin(now);
+        if (now >= _triesAt) Begin(now);
+    }
+
+    /// <summary>In the round of this screen (<see cref="ScreenRound"/>): forgets those who are up or down, and says how it looked.</summary>
+    internal void Round()
+    {
         if (_count == 0) return;
+        var now = Now;
         foreach (var (who, rider) in _riders)
         {
             var seen = double.IsNaN(rider.Glide.LastSeen) ? rider.Told : rider.Glide.LastSeen;
             if (!rider.Ended && now - seen < Forgets) continue;
-            if (_riders.TryRemove(new(who, rider))) Tell(who, rider);
-            _count = _riders.Count;
+            lock (_counts)
+            {
+                if (!_riders.TryRemove(new(who, rider))) continue;
+                _count = _riders.Count;
+            }
+            Tell(who, rider);
         }
     }
 
@@ -166,8 +180,11 @@ internal sealed class RiderGlides(Logger log, HorseSprings? springs = null)
             return;
         }
         if (_riders.TryGetValue(message.Rider, out var earlier) && !earlier.Ended) Tell(message.Rider, earlier);
-        _riders[message.Rider] = new Rider(new Glide(way), message.Way.Kind, Now, earlier);
-        _count = _riders.Count;
+        lock (_counts)
+        {
+            _riders[message.Rider] = new Rider(new Glide(way), message.Way.Kind, Now, earlier);
+            _count = _riders.Count;
+        }
     }
 
     // Both run on the game's own threads, one rider at a time.
@@ -241,8 +258,11 @@ internal sealed class RiderGlides(Logger log, HorseSprings? springs = null)
         try { _wrap?.Dispose(); }
         catch (Exception e) when (e is KilnUnavailableException or InvalidOperationException) { log.Debug($"The riders' drawing: {e.Message}"); }
         _wrap = null;
-        _riders.Clear();
-        _count = 0;
+        lock (_counts)
+        {
+            _riders.Clear();
+            _count = 0;
+        }
     }
 }
 
@@ -263,6 +283,9 @@ internal static class RiderWays
     }
 
     internal static void Tick() => _glides?.Tick();
+
+    /// <summary>In the round of this screen.</summary>
+    internal static void Round() => _glides?.Round();
 
     internal static void Tell(EntityId rider, WorldPosition at, IPlaceWay way) => _channel?.SendNear(at, Near, new RiderWayMessage(rider, way.Note));
 

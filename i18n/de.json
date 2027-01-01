@@ -2439,6 +2439,14 @@
     "en": "It trusts someone else now. Try another one.",
     "text": "Das Tier vertraut schon jemand anderem. Versuch es bei einem anderen."
   },
+  "fox:wild/no-food": {
+    "en": "It eats raw meat. You have none with you.",
+    "text": "Er frisst rohes Fleisch. Du hast keines dabei."
+  },
+  "scorpion:wild/no-food": {
+    "en": "It eats raw meat. You have none with you.",
+    "text": "Er frisst rohes Fleisch. Du hast keines dabei."
+  },
   "leopard:wild/no-food": {
     "en": "It eats raw meat. You have none with you.",
     "text": "Er frisst rohes Fleisch. Du hast keins dabei."
@@ -2936,8 +2944,24 @@
     "text": "Er frisst rohes Fleisch. Du hast keines dabei."
   },
   "care/tip-food": {
-    "en": "{0} is getting hungry. Feed it by hand or put feed in a Feed Trough at its stable.",
-    "text": "{0} bekommt Hunger. Füttere es aus der Hand oder leg Futter in einen Futtertrog an seinem Platz."
+    "en": "{0} is getting hungry. {1} Feed it by hand, or put some in a Feed Trough at its stable.",
+    "text": "{0} bekommt Hunger. {1} Füttere es aus der Hand oder leg etwas davon in einen Futtertrog an seinem Platz."
+  },
+  "care/eats": {
+    "en": "It eats grain, vegetables, fruit and sugar.",
+    "text": "Futter: Getreide, Gemüse, Obst und Zucker."
+  },
+  "any:care/eats": {
+    "en": "It eats what it was tamed with.",
+    "text": "Futter: womit es gezähmt wurde."
+  },
+  "turtle:care/eats": {
+    "en": "It eats water plants, such as algae or raw taro.",
+    "text": "Futter: Wasserpflanzen, etwa Algen oder roher Taro."
+  },
+  "care/eats-meat": {
+    "en": "It eats raw meat.",
+    "text": "Futter: rohes Fleisch."
   },
   "care/tip-water": {
     "en": "{0} is getting thirsty. Let it stand in or beside water, or place a Water Trough at its stable.",

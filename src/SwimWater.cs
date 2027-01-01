@@ -127,6 +127,7 @@ internal sealed class SwimWater(ISwimPlayer player, Func<EntityId, Mount?> mount
 
     private sealed class One(Mount mount, SwimShape shape, IPresses? presses)
     {
+        internal readonly Lock Gate = new();
         internal readonly SwimRipples? Ripples = presses is null ? null : new(presses, shape);
         internal readonly Mount Mount = mount;
         internal readonly SwimShape Shape = shape;
@@ -168,7 +169,8 @@ internal sealed class SwimWater(ISwimPlayer player, Func<EntityId, Mount?> mount
             if (mountOf(animal) is not { Reins.Wake: { } shape } mount) return;
             it = _all.GetOrAdd(animal, static (_, made) => new One(made.mount, made.shape, made.presses), (mount, shape, presses));
         }
-        lock (it)
+        if (!Briefly.Enter(it.Gate)) return;
+        try
         {
             var now = Now;
             if (!(now - it.Motion.Seen < Forgets)) it.Since = now;
@@ -179,9 +181,10 @@ internal sealed class SwimWater(ISwimPlayer player, Func<EntityId, Mount?> mount
             if (!it.Water.IsNone) player.Tell(it.Water, word);
             it.Ripples?.Drawn(word, now);
         }
+        finally { it.Gate.Exit(); }
     }
 
-    /// <summary>The game's main thread, at each step of the world on this screen. An error here ends the water alone, and not the mod after some of them.</summary>
+    /// <summary>In the round of this screen (<see cref="ScreenRound"/>). An error here ends the water alone, and not the mod after some of them.</summary>
     internal void Step()
     {
         if (_all.IsEmpty) return;
@@ -197,7 +200,7 @@ internal sealed class SwimWater(ISwimPlayer player, Func<EntityId, Mount?> mount
     {
         var now = Now;
         foreach (var (id, it) in _all)
-            lock (it)
+            lock (it.Gate)
             {
                 var word = Word(id, it, now);
                 if (word.Share > 0) it.WantedAt = now;
@@ -225,7 +228,7 @@ internal sealed class SwimWater(ISwimPlayer player, Func<EntityId, Mount?> mount
     {
         _off = true;
         foreach (var (id, it) in _all)
-            lock (it)
+            lock (it.Gate)
             {
                 try
                 {

@@ -11,6 +11,8 @@ internal sealed class LiveFeedTroughFills(LiveWorld world, LivePlaces places, Li
     // Both the base scan and the local check must see it after a reload.
     internal static PropFilter FillFilter => PropFilter.Saved;
 
+    private static readonly string[] s_fill = [StableBlocks.FeedTroughFillTemplate], s_trough = [StableBlocks.Of(StablePieceKind.FeedTrough).Template];
+
     private static readonly BuildOptions s_buildOptions = new()
     {
         Flags = BuildFlags.InBases,
@@ -108,6 +110,32 @@ internal sealed class LiveFeedTroughFills(LiveWorld world, LivePlaces places, Li
         return null;
     }
 
+    public ObservedFill? Fill(EntityId fill)
+    {
+        if (fill.IsNone || !Capabilities.Is("kiln.build") || !Build.Available) return null;
+        try { return Build.Prop(fill) is { } prop && StableBlocks.IsFeedTroughFillTemplate(prop.TemplateName) ? new(prop.Entity, prop.Position, prop.Rotation) : null; }
+        catch (Exception e) when (e is KilnUnavailableException or BuildException or InvalidOperationException) { return null; }
+    }
+
+    // To find the fillings of one trough takes as long as to find those of a whole base, and when somebody comes home all its troughs ask in the same step.
+    private const double AtOnce = 150;
+    private List<PlacedProp> _round = [];
+    private WorldPosition _middle;
+    private ulong _asOf;
+
+    /// <summary>The fillings round a place, and some more.</summary>
+    private IEnumerable<PlacedProp> Round(WorldPosition at, double radius)
+    {
+        var wide = OneStep.Now != 0 && Capabilities.Is("spawn.entities") && StableProps.Ids(s_fill) is not null;
+        if (!wide || _asOf != OneStep.Now || _middle.DistanceTo(at) > AtOnce - 2 * radius)
+        {
+            var reach = wide ? AtOnce : radius;
+            _round = [.. StableProps.In(new(at.X - reach, at.Y - reach, at.Z - reach), new(at.X + reach, at.Y + reach, at.Z + reach), s_fill, FillFilter)];
+            (_middle, _asOf) = (at, wide ? OneStep.Now : 0);
+        }
+        return _round;
+    }
+
     public IReadOnlyList<ObservedFill>? FillsNear(WorldPosition at, double radius)
     {
         if (!Capabilities.Is("kiln.build") || !Build.Available || !Capabilities.Is("build.read")) return null;
@@ -117,7 +145,7 @@ internal sealed class LiveFeedTroughFills(LiveWorld world, LivePlaces places, Li
             var max = new WorldPosition(at.X + radius, at.Y + radius, at.Z + radius);
             if (!Build.IsLoaded(Build.BoxBetween(min, max))) return null;
             List<ObservedFill> list = [];
-            foreach (var prop in Build.Props(min, max, FillFilter))
+            foreach (var prop in Round(at, radius))
             {
                 if (!StableBlocks.IsFeedTroughFillTemplate(prop.TemplateName)) continue;
                 if (prop.Position.DistanceTo(at) <= radius)
@@ -139,7 +167,7 @@ internal sealed class LiveFeedTroughFills(LiveWorld world, LivePlaces places, Li
             var min = new WorldPosition(at.X - radius, at.Y - radius, at.Z - radius);
             var max = new WorldPosition(at.X + radius, at.Y + radius, at.Z + radius);
             if (!Build.IsLoaded(Build.BoxBetween(min, max))) return null;
-            foreach (var prop in Build.Props(min, max, PropFilter.Placed))
+            foreach (var prop in StableProps.In(min, max, s_trough, PropFilter.Placed))
             {
                 if (StableBlocks.ByTemplate(prop.TemplateName) is { Kind: StablePieceKind.FeedTrough } &&
                     prop.Position.DistanceTo(at) <= radius)
@@ -159,7 +187,9 @@ internal sealed class LiveFeedTroughFills(LiveWorld world, LivePlaces places, Li
         try
         {
             // itemId = uint.MaxValue -> gives nothing back and drops nothing if ever destroyed.
-            return Build.PlaceProp(StableBlocks.FeedTroughFillTemplate, position, rotation, uint.MaxValue, s_buildOptions);
+            var placed = Build.PlaceProp(StableBlocks.FeedTroughFillTemplate, position, rotation, uint.MaxValue, s_buildOptions);
+            _asOf = 0;
+            return placed;
         }
         catch (Exception e) when (e is KilnUnavailableException or BuildException or InvalidOperationException or ArgumentException)
         {
@@ -177,6 +207,7 @@ internal sealed class LiveFeedTroughFills(LiveWorld world, LivePlaces places, Li
             if (Build.Prop(fill) is not { } current) return !World.Exists(fill);
             if (!StableBlocks.IsFeedTroughFillTemplate(current.TemplateName)) return true;
             var res = Build.TryRemoveProp(fill, s_buildOptions);
+            _asOf = 0;
             return res.Ok || res.Refusal == PropRemoveRefusal.NotFound;
         }
         catch (Exception e) when (e is KilnUnavailableException or BuildException or InvalidOperationException or ArgumentException)

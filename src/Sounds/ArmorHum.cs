@@ -5,7 +5,7 @@ namespace WarHorse;
 
 /// <summary>
 /// The tones that some armours have while their horse goes: loops in the ears of whoever is near, turned up and down with the speed as the wind of a
-/// flight is (<see cref="AirWind"/>). One of each for this screen, whoever makes it. The game's main thread.
+/// flight is (<see cref="AirWind"/>). One of each for this screen, whoever makes it. In the round of this screen (<see cref="ScreenRound"/>).
 /// </summary>
 /// <param name="volume">The server's, from 0 to 1.</param>
 internal sealed class ArmorHum(IWindPlayer player, IReadOnlyList<ArmorLoop> loops, Func<double> volume)
@@ -22,7 +22,7 @@ internal sealed class ArmorHum(IWindPlayer player, IReadOnlyList<ArmorLoop> loop
 
     private readonly Tone[] _tones = [.. loops.Select(l => new Tone(l))];
 
-    /// <summary>Nothing plays and nothing is on its way. Any thread.</summary>
+    /// <summary>Nothing plays and nothing is on its way.</summary>
     internal bool Silent { get; private set; } = true;
 
     internal bool Knows(string armor) => loops.Any(l => l.Armor == armor);

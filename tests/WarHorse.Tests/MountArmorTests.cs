@@ -85,7 +85,7 @@ public sealed class MountArmorTests : ILookHost
         {
             var model = HorseModels.IdOf(HorseModels.Made.NameOf(coat, "l1"));
             _drawn = new(model, model, LookState.There);
-            looks.Step(DrawnLooks.LooksEvery);
+            DrawnLooksTests.Goes(looks, DrawnLooks.LooksEvery);
         }
         Assert.Equal([("l1", true), ("l1", false), ("l1", true)], said);
     }

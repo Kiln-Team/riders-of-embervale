@@ -336,6 +336,59 @@ public sealed class KitModTests(BuiltMod built) : IClassFixture<BuiltMod>
         Assert.Null(listening.GetValue(null));
     }
 
+    /// <summary>The mod as it is built, on both kinds of a player's game: with each step of their screen a round runs beside it, also in the next world, and with the mod the thread goes.</summary>
+    [Theory]
+    [InlineData(HarnessSide.HostingClient)]
+    [InlineData(HarnessSide.JoinedClient)]
+    public void WhatAScreenShowsRunsBesideTheGameAndGoesWithTheMod(HarnessSide side)
+    {
+        using var kiln = new KilnHarness(new KilnHarnessOptions { Side = side });
+        var mod = Start(kiln);
+        CheckTheRoundOfTheScreen(kiln, mod);
+        TheKitsWorkersForgetTheMod(kiln);
+        Assert.DoesNotContain(kiln.LogsOf(mod), line => line.Level == LogLevel.Error && line.ToString().Contains("[mod:kiln-warhorse]", StringComparison.Ordinal));
+        TheKitForgetsTheMod();
+        kiln.Unload(mod);
+    }
+
+    /// <summary>A worker of the test kit's keeps the task it did last on its stack until it gets another one (KitTaskPool.WorkerLoop), and with it the mod: so each of the two gets one of somebody else's.</summary>
+    private static void TheKitsWorkersForgetTheMod(KilnHarness kiln)
+    {
+        var other = kiln.Load<StandMod>(new ModManifest("somebody-else"));
+        using Barrier both = new(2);
+        KilnTask[] tasks = [.. Enumerable.Range(0, 2).Select(i => kiln.As(other, () => other.Context.Tasks.Run($"task-{i}", _ => { both.SignalAndWait(TimeSpan.FromSeconds(10)); return Task.CompletedTask; })))];
+        Assert.True(SpinWait.SpinUntil(() => tasks.All(t => t.State == KilnTaskState.Completed), TimeSpan.FromSeconds(10)));
+    }
+
+    [MethodImpl(MethodImplOptions.NoInlining)]
+    private static void CheckTheRoundOfTheScreen(KilnHarness kiln, ModHandle mod)
+    {
+        const BindingFlags any = BindingFlags.Instance | BindingFlags.Static | BindingFlags.Public | BindingFlags.NonPublic;
+        var type = mod.Instance.GetType();
+        var beside = type.Assembly.GetType("WarHorse.Beside", throwOnError: true)!;
+        var screen = beside.GetField("Screen", any)!.GetValue(null)!;
+        var round = type.GetField("_round", any)!.GetValue(mod.Instance)!;
+        var errand = round.GetType().GetField("_errand", any)!.GetValue(round)!;
+        bool Is(string what) => (bool)errand.GetType().GetProperty(what, any)!.GetValue(errand)!;
+        bool Runs() => (bool)beside.GetProperty("Runs", any)!.GetValue(screen)!;
+        void Shows() => kiln.OnMainThread(() => type.GetMethod("Shows", any)!.Invoke(mod.Instance, [default(TickInfo)]));
+
+        for (var world = 0; world < 2; world++)
+        {
+            for (var i = 0; i < 5; i++)
+            {
+                Shows();
+                Assert.True(Runs());        // it has a thread of its own
+                Assert.True(SpinWait.SpinUntil(() => Is("Done"), TimeSpan.FromSeconds(10)), kiln.DumpLogs());
+            }
+            kiln.OnMainThread(() => type.GetMethod("LeavesWorld", any)!.Invoke(mod.Instance, [null]));
+            Assert.False(Runs());
+            Assert.True(Is("Free"));
+            kiln.LeaveWorld();
+            kiln.EnterWorld();
+        }
+    }
+
     /// <summary>A host leaves one world for the menu and hosts another: the mod stays loaded, the first world's playback and listeners are cleared, and the next world gets a fresh music sender.</summary>
     [Fact]
     public void TheMusicStartsFreshInTheSecondHostedWorld()

@@ -63,8 +63,13 @@ public sealed class FeedTroughFillsTests
             return null;
         }
 
+        public int Searches { get; private set; }
+
+        public ObservedFill? Fill(EntityId fill) => Fills.TryGetValue(fill, out var f) ? new(fill, f.Pos, f.Rot) : null;
+
         public IReadOnlyList<ObservedFill>? FillsNear(WorldPosition at, double radius)
         {
+            Searches++;
             if (!Loaded) return null;
             // Kiln gives a non-dropping filling ItemId 0 and only the Saved flag.
             // A Placed-only query hides every one of these from the next scan.
@@ -164,6 +169,91 @@ public sealed class FeedTroughFillsTests
         Assert.Empty(host.Fills);
         Assert.Equal(EntityId.None, fills.FillOf(place.Id));
         Assert.Equal(troughId, place.LiveEntity);
+    }
+
+    /// <summary>A search goes over all there is in the world. At home every trough is looked at every two seconds, and nearly always nothing has changed.</summary>
+    [Theory]
+    [InlineData(true, false), InlineData(false, false), InlineData(true, true)]
+    public void WhereNothingHasChangedNobodySearches(bool hasFood, bool refuses)
+    {
+        var (book, host, fills) = Make();
+        WorldPosition pos = new(20, 4, 30);
+        EntityId trough = new(100);
+        host.RefusePlace = refuses;
+        host.Players.Add(pos);
+        host.Troughs[trough] = (pos, Quaternion.Identity, hasFood);
+        book.OnPropJoined(trough, StablePieceKind.FeedTrough, pos, 0f);
+        fills.Tick(FeedTroughFills.JoinCheckDelay + 0.1);
+        fills.Tick(FeedTroughFills.JoinCheckDelay + 0.1);
+        var (searches, reads, stood) = (host.Searches, host.Reads, host.Fills.Keys.ToArray());
+        Assert.Equal(hasFood && !refuses ? 1 : 0, stood.Length);
+        for (var i = 0; i < 5; i++) fills.Tick(FeedTroughFills.ScanEvery + 0.1);
+        Assert.Equal(searches, host.Searches);
+        Assert.Equal(reads + 5, host.Reads);
+        Assert.Equal(stood, host.Fills.Keys);
+    }
+
+    /// <summary>What nobody told of is still seen two seconds later: food that is gone or there, a filling that is gone, a second one, a trough that was moved.</summary>
+    [Fact]
+    public void WhatHasChangedWithoutAWordIsSetRight()
+    {
+        var (book, host, fills) = Make();
+        WorldPosition pos = new(20, 4, 30);
+        EntityId trough = new(100);
+        host.Players.Add(pos);
+        host.Troughs[trough] = (pos, Quaternion.Identity, true);
+        var place = book.OnPropJoined(trough, StablePieceKind.FeedTrough, pos, 0f)!;
+        fills.Tick(FeedTroughFills.JoinCheckDelay + 0.1);
+        Assert.Single(host.Fills);
+
+        host.Fills.Clear();
+        Looks();
+        Assert.Equal(fills.FillOf(place.Id), Assert.Single(host.Fills).Key);
+
+        host.Troughs[trough] = (pos, Quaternion.Identity, false);
+        Looks();
+        Assert.Empty(host.Fills);
+        host.Troughs[trough] = (pos, Quaternion.Identity, true);
+        Looks();
+        Assert.Single(host.Fills);
+
+        EntityId second = new(500);
+        host.Fills[second] = (pos, Quaternion.Identity);
+        fills.OnFillJoined(second, pos, Quaternion.Identity);
+        Looks();
+        Assert.Single(host.Fills);
+
+        var turned = Quaternion.CreateFromAxisAngle(Vector3.UnitY, 1);
+        host.Troughs[trough] = (pos, turned, true);
+        Looks();
+        Assert.Equal(turned, Assert.Single(host.Fills).Value.Rot);
+
+        void Looks()
+        {
+            fills.Tick(FeedTroughFills.ScanEvery + 0.1);
+            fills.Tick(0.1);
+        }
+    }
+
+    /// <summary>It is time to look again, and in the same moment food is put in: that look is a whole one.</summary>
+    [Fact]
+    public void AWordOfAChangeCountsForMoreThanTheClock()
+    {
+        var (book, host, fills) = Make();
+        // More than are looked at in one step.
+        for (var i = 0u; i < 20; i++)
+        {
+            WorldPosition pos = new(20 + 2 * i, 4, 30);
+            host.Troughs[new(100 + i)] = (pos, Quaternion.Identity, false);
+            book.OnPropJoined(new(100 + i), StablePieceKind.FeedTrough, pos, 0f);
+        }
+        host.Players.Add(new(30, 4, 30));
+        for (var i = 0; i < 10; i++) fills.Tick(0.2);
+        fills.Tick(FeedTroughFills.ScanEvery);
+        var searches = host.Searches;
+        for (var i = 0u; i < 20; i++) fills.OnTroughChanged(new(100 + i));
+        for (var i = 0; i < 5; i++) fills.Tick(0.1);
+        Assert.InRange(host.Searches - searches, 20, 20 + 1);
     }
 
     [Fact]

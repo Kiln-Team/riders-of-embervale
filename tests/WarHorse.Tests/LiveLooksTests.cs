@@ -37,7 +37,7 @@ public sealed class LiveLooksTests : IDisposable
         for (var i = 0; i < count; i++)
         {
             _kiln.Step();
-            _kiln.As(_mod, () => _looks.Step(DrawnLooks.LooksEvery));
+            _kiln.As(_mod, () => DrawnLooksTests.Goes(_looks, DrawnLooks.LooksEvery));
         }
     }
 
@@ -93,6 +93,7 @@ public sealed class LiveLooksTests : IDisposable
         _kiln.CreatureModels.Draw(horse);
         // Kiln's event alone, without a look of ours in between.
         _kiln.Step(3);
+        _looks.Step(0);
         Assert.Equal([(horse, "t1")], _said);
         // While the next one loads it still has the first one on.
         _kiln.CreatureModels.Hold(horse);

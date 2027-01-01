@@ -2,7 +2,7 @@
   "id": "kiln-warhorse-heights",
   "name": "Riders of Embervale: Heights",
   "description": "Tame a Fire Salamander at its den or earn a Gryphon's trust in flight.",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "apiVersion": "0.2.85",
   "side": "both",
   "clients": "mod",

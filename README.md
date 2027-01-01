@@ -9,7 +9,7 @@ Bring down a dragon, climb on its back, and keep it.
 <a href="https://www.nexusmods.com/enshrouded/mods/580"><b>Get the mod</b></a> &nbsp;·&nbsp; <a href="https://frostdev.io/kiln/riders-of-embervale">Watch the films</a> &nbsp;·&nbsp; <a href="#install">Install</a> &nbsp;·&nbsp; <a href="docs/GUIDE.md">The whole guide</a> &nbsp;·&nbsp; <a href="https://discord.gg/7pjr8SMTfU">Discord</a>
 </p>
 
-> **This is the first public beta. The newest version is 1.0.0-beta.8.** It works well for us, but there is a lot nobody has tried yet. Back up your world first, and read [what we know and what we don't](#what-we-know-and-what-we-dont).
+> **This is the first public beta. The newest version is 1.0.0-beta.9.** It works well for us, but there is a lot nobody has tried yet. Back up your world first, and read [what we know and what we don't](#what-we-know-and-what-we-dont).
 
 ## Your first mount
 
@@ -54,7 +54,7 @@ Build your mounts a home in your base. Once you have your first mount or dragon,
 
 **Let them out.** In the stable you can set each mount to "Out and about". By day it then walks around near home, greets the others, plays, scratches and rests.
 
-**They need care.** While they are out with you they slowly get hungry, thirsty and tired, over two to three hours. Down to half, nothing changes. Below that they get weaker, by up to 30%. A mount that has plenty of everything is 5% better than usual. No mount is ever hurt or lost through this. Food, water and rest bring it back. Horses and pegasi eat grain, vegetables, fruit and sugar, the turtle water plants, the fox Raw Game, and all the others any raw meat. Feed yours by hand (sneak and press the interact key beside it) or from the trough. One without a place comes back from home at least 40% fed, watered and rested.
+**They need care.** While they are out with you they slowly get hungry, thirsty and tired, over two to three hours. Down to half, nothing changes. Below that they get weaker, by up to 30%. A mount that has plenty of everything is 5% better than usual. No mount is ever hurt or lost through this. Food, water and rest bring it back. Horses and pegasi eat grain, vegetables, fruit and sugar, the turtle water plants, and all the others any raw meat. Feed yours by hand (sneak and press the interact key beside it) or from the trough. One without a place comes back from home at least 40% fed, watered and rested.
 
 **They find their way home.** Leave a mount more than 150 meters behind for a minute, and it goes home by itself.
 
@@ -230,7 +230,7 @@ Animals: horse, pegasus, fox, leopard, croc, scorpion, turtle, and with Heights 
 
 **Known flaws**
 
-- Friends should be able to join. It passed our tests with Kiln 0.2.0-dev.33.46 and 1.0.3-beta.1, but no real group has confirmed it yet. Update the server, or whoever hosts, first, then every player.
+- Friends should be able to join. Version 1.0.0-beta.8 passed our tests for that with Kiln 0.2.0-dev.33.46 and 1.0.3-beta.1, but no real group has confirmed it yet. Update the server, or whoever hosts, first, then every player.
 - In German and French, the names of the stable pieces are still in English.
 - Most pictures on this page still show the dragon's old back legs. Since 1.0.0-beta.4 it has new ones, with longer claws.
 - If you make tamed dragons smaller than full size, their claws hang a little above the floor of their own crater.

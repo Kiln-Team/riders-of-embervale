@@ -121,10 +121,15 @@ internal sealed class OwnInTheAir(ITrailPlayer player, IOwnBursts once, EntityId
     private readonly OwnRipples? _ripples = presses is null ? null : new(presses, marks.Water.Strong);
     /// <summary>What came in the pictures since the last step, how hard, and with which numbers.</summary>
     private readonly ConcurrentQueue<(What Comes, double Hard, AirNumbers Numbers)> _comes = new();
+    /// <summary>What one picture left behind, all of it from the same one: the round of this screen reads it while the next is being drawn. <see cref="_moments"/> itself is for the thread that draws.</summary>
+    private sealed record Picture(OwnAirClip? Clip, AirNumbers Numbers, double Speed, double Clear, double Rush, double Pour, double Cone, double Strain, double Wind, double Roar, double Gasp);
+    private volatile Picture _last = new(null, default, 0, 1, 0, 0, 0, 0, 0, 0, 0);
     private OwnAirClip? _clip;
+    /// <summary>A stroke, and wings that slam open, which the water hasn't been told of yet.</summary>
+    private double _stroke, _opens;
     /// <summary>A boost has begun, and its first stroke is still to come.</summary>
     private bool _gathers;
-    private double _last = double.NaN;
+    private double _drawn = double.NaN;
     private AirNumbers _numbers;
     /// <summary>If nobody can say whose she is: so many seconds on end she has to be close to the camera to be the one that is ridden. The air rushes from 28 m/s on, and at that she is past whoever stands there sooner.</summary>
     internal const double Stays = 2;
@@ -143,12 +148,13 @@ internal sealed class OwnInTheAir(ITrailPlayer player, IOwnBursts once, EntityId
         var (left, right) = (from + Tip(slots, marks.Left), from + Tip(slots, marks.Right));
         var shows = shown();
         Motion.Step(body.X / one, body.Y / one, body.Z / one, left, right, shows is not null, now);
-        var passed = now - _last is var since && since is > 0 and < 0.25 ? since : 0;
-        _last = now;
+        var passed = now - _drawn is var since && since is > 0 and < 0.25 ? since : 0;
+        _drawn = now;
         _clip = shows?.Clip;
         _moments.Step(passed, new(shows?.Clip, shows?.At ?? 0, Motion.Speed, Motion.Path, BankOf(body.Turn), Motion.Load));
         var back = Quaternion.Conjugate(body.Turn);
         _numbers = new((float)Motion.Speed, 0, Vector3.Transform(left, back), Vector3.Transform(right, back));
+        _last = new(_clip, _numbers, Motion.Speed, _moments.Clear, _moments.Rush, _moments.Pour, _moments.Cone, _moments.Strain, _moments.Wind, _moments.Roar, _moments.Gasp);
         // The sound begins with the boost and is at its loudest half a second later, as her wings press hardest: that is when the wall of air is thrown.
         if (_moments.Boost) Comes(What.Surges, 1);
         _gathers = _clip?.Look == OwnLook.Surge && (_gathers || _moments.Boost);
@@ -166,7 +172,9 @@ internal sealed class OwnInTheAir(ITrailPlayer player, IOwnBursts once, EntityId
             // Straight up or down she goes nowhere over the water.
             if (new Vector2(ahead.X, ahead.Z) is var flat && flat.Length() > 0.1f) _ahead = Vector2.Normalize(flat);
             var under = shows is null ? null : water?.Invoke();
-            ripples.Drawn(new(body.X / one, body.Y / one, body.Z / one, _ahead.X, _ahead.Y, Motion.Speed * Math.Cos(Motion.Path * Math.PI / 180), under?.Height, under?.Size ?? 1), now, _moments.Stroke, _moments.Opens);
+            (_stroke, _opens) = (Math.Max(_stroke, _moments.Stroke), Math.Max(_opens, _moments.Opens));
+            if (ripples.Drawn(new(body.X / one, body.Y / one, body.Z / one, _ahead.X, _ahead.Y, Motion.Speed * Math.Cos(Motion.Path * Math.PI / 180), under?.Height, under?.Size ?? 1), now, _stroke, _opens))
+                (_stroke, _opens) = (0, 0);
         }
 
         void Comes(What what, double hard)
@@ -200,22 +208,24 @@ internal sealed class OwnInTheAir(ITrailPlayer player, IOwnBursts once, EntityId
     // Who gets sick of speed has the lines and a little of the vapour, and nothing that jumps at them: Calm takes the cone, the ring and the wall of air.
     private (TrailWord Rush, TrailWord Pour, TrailWord Tips, TrailWord Cone) Look(in AirScreen view, bool drawn)
     {
+        var last = _last;
         var there = drawn ? AirBurst.Share(view.Amount) * marks.Seen(view.Metres) : 0;
-        var open = _clip is not null && !_clip.Closed(double.PositiveInfinity) ? _moments.Clear : 0;
-        var (pour, tips) = (Math.Max(_moments.Pour, open * marks.Breath * AirBurst.Smooth(Motion.Speed, marks.BreathAt.From, marks.BreathAt.Full)), Math.Max(_moments.Pour, open * marks.Fine * AirBurst.Smooth(Motion.Speed, marks.FineAt.From, marks.FineAt.Full)));
-        return (Word(view, AirRole.Rush, IsOwn(view) ? _moments.Rush * there : 0), Word(view, AirRole.Rush, pour * there), Word(view, AirRole.Streak, tips * there), Word(view, AirRole.Vapour, _moments.Cone * there));
+        var open = last.Clip is { } clip && !clip.Closed(double.PositiveInfinity) ? last.Clear : 0;
+        var (pour, tips) = (Math.Max(last.Pour, open * marks.Breath * AirBurst.Smooth(last.Speed, marks.BreathAt.From, marks.BreathAt.Full)), Math.Max(last.Pour, open * marks.Fine * AirBurst.Smooth(last.Speed, marks.FineAt.From, marks.FineAt.Full)));
+        return (Word(view, last, AirRole.Rush, IsOwn(view, last) ? last.Rush * there : 0), Word(view, last, AirRole.Rush, pour * there), Word(view, last, AirRole.Streak, tips * there), Word(view, last, AirRole.Vapour, last.Cone * there));
     }
 
-    private TrailWord Word(in AirScreen view, AirRole role, double strong) => view.Word(role, strong) with { More = _numbers };
+    private static TrailWord Word(in AirScreen view, Picture last, AirRole role, double strong) => view.Word(role, strong) with { More = last.Numbers };
     /// <summary>If nobody can say it, the one that stays close to the camera is; not one that flies past, and not a wild one that comes for whoever stands there.</summary>
-    private bool IsOwn(in AirScreen view) => view.Own ?? (_clip is not { Wild: true } && _close >= Stays);
+    private bool IsOwn(in AirScreen view, Picture last) => view.Own ?? (last.Clip is not { Wild: true } && Volatile.Read(ref _close) >= Stays);
 
     internal override void Step(double now, in AirScreen? view, bool drawn)
     {
         if (view is { } from)
         {
             var since = now - _stepped is var gone && gone is > 0 and < 0.25 ? gone : 0;
-            (_close, _stepped) = (from.Metres <= marks.Own ? _close + since : 0, now);
+            Volatile.Write(ref _close, from.Metres <= marks.Own ? _close + since : 0);
+            _stepped = now;
         }
         (TrailWord Rush, TrailWord Pour, TrailWord Tips, TrailWord Cone)? words = view is { } seen ? Look(seen, drawn) : null;
         _rush.Step(now, words?.Rush);
@@ -237,20 +247,21 @@ internal sealed class OwnInTheAir(ITrailPlayer player, IOwnBursts once, EntityId
             // Whoever wants to see none hears it.
             if (cues.Count > 0) once.Heard(cues, dragon, it.Hard);
             if (effect is null || view is not { } eye) continue;
-            var count = marks.Count(eye.Metres, eye.Amount) * AirBurst.Felt(role, eye.Feel) * _moments.Clear;
+            var count = marks.Count(eye.Metres, eye.Amount) * AirBurst.Felt(role, eye.Feel) * _last.Clear;
             if (count > 0) once.Burst(effect, dragon, count, it.Numbers);
         }
     }
 
     internal override double Edges(in AirScreen view, bool drawn) =>
-        drawn && IsOwn(view) && _clip?.Look is OwnLook.Surge or OwnLook.Race ? AirBurst.Share(view.Amount) * AirBurst.Felt(AirRole.Gust, view.Feel) * _moments.Clear : 0;
+        _last is var last && drawn && IsOwn(view, last) && last.Clip?.Look is OwnLook.Surge or OwnLook.Race ? AirBurst.Share(view.Amount) * AirBurst.Felt(AirRole.Gust, view.Feel) * last.Clear : 0;
 
     internal override WindLevels Loud(AirWind which, double? metres)
     {
         var close = metres is { } far ? WindLevels.Closeness(far, marks.Heard.Near, marks.Heard.Far) : 1;
-        if (which == skin) return new(_moments.Strain * close, 0);
-        close *= 1 - (1 - marks.Gasps) * _moments.Gasp;
-        return new(_moments.Wind * close, _moments.Roar * close);
+        var last = _last;
+        if (which == skin) return new(last.Strain * close, 0);
+        close *= 1 - (1 - marks.Gasps) * last.Gasp;
+        return new(last.Wind * close, last.Roar * close);
     }
 
     internal override void End()

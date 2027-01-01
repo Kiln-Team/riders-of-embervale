@@ -377,6 +377,7 @@ internal sealed partial class LiveSaddle(Mod mod, LiveWorld world, Logger log) :
     public int LevelOf(EntityId horse) => world.LevelOf(horse) ?? 1;
 
     public IReadOnlyList<EntityId> FoesNear(WorldPosition at, double radius) => Foes.Near(at, radius);
+    public Around Around() => new(new("The search for creatures round a mount", () => log), Foes.Near);
     public bool IsFoe(EntityId entity) => Foes.Is(entity);
     public WorldPosition? PositionOf(EntityId entity) => world.PositionOf(entity);
 

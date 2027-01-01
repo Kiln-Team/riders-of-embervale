@@ -19,6 +19,8 @@ internal static class HarpoonsSeen
     /// <summary>Thrower, chain and glow of the one, then of the other. 0: none.</summary>
     private static readonly uint[] s_ids = new uint[2 * Kinds];
     private static volatile bool s_any;
+    /// <summary>For whoever writes them: the server's words come on the main thread, that all are asleep is found out in the round of this screen, and a world may end on any other.</summary>
+    private static readonly Lock s_writes = new();
     private static readonly Lazy<(uint Turn, uint Tilt, uint Long, uint Slack, uint Coil, uint Heat)> s_names = new(static () =>
         (Id(HarpoonPlay.Turn), Id(HarpoonPlay.Tilt), Id(HarpoonPlay.Long), Id(HarpoonPlay.Slack), Id(HarpoonPlay.Coil), Id(HarpoonPlay.Heat)));
     private static uint Id(string name) => ActorAnimations.GraphInputId($"{HorseKinds.ModId}:{name}");
@@ -32,25 +34,33 @@ internal static class HarpoonsSeen
     internal static void Hear(HarpoonView view)
     {
         if (view.Index >= s_all.Length) return;
-        s_all[view.Index].Hears(view, Now);
         uint[] ids = view.Over ? [0, 0, 0] : [view.Top.Value, view.Chain.Value, view.Glow.Value];
-        for (var i = 0; i < Kinds; i++) Volatile.Write(ref s_ids[view.Index * Kinds + i], ids[i]);
-        s_any = s_all.Any(static one => one.Now(Now) is not null);
+        lock (s_writes)
+        {
+            s_all[view.Index].Hears(view, Now);
+            for (var i = 0; i < Kinds; i++) Volatile.Write(ref s_ids[view.Index * Kinds + i], ids[i]);
+            s_any = s_all.Any(static one => one.Now(Now) is not null);
+        }
     }
 
     /// <summary>Another server, or none.</summary>
     internal static void Forgets()
     {
-        s_any = false;
-        Volatile.Write(ref s_fastened, double.NegativeInfinity);
-        Array.Clear(s_ids);
-        foreach (var one in s_all) one.Forgets();
+        lock (s_writes)
+        {
+            s_any = false;
+            Volatile.Write(ref s_fastened, double.NegativeInfinity);
+            Array.Clear(s_ids);
+            foreach (var one in s_all) one.Forgets();
+        }
     }
 
-    /// <summary>One step of this player's game.</summary>
+    /// <summary>In the round of this screen.</summary>
     internal static void Step()
     {
-        if (s_any && s_all.All(static one => one.Now(Now) is null)) Forgets();
+        if (!s_any) return;
+        lock (s_writes)
+            if (s_all.All(static one => one.Now(Now) is null)) Forgets();
     }
 
     /// <summary>The thrower this player stands at. Null: none.</summary>
@@ -85,7 +95,7 @@ internal static class HarpoonsSeen
     /// <summary>Just before its graph takes them, in every picture. The game's own threads, one creature at a time.</summary>
     internal static void Goes(EntityId body, ref GraphNumbers numbers)
     {
-        if (Of(body.Value) is not (>= 0 and var which) || s_all[which / Kinds].Of(Now, Eyes) is not { } drawn) return;
+        if (Of(body.Value) is not (>= 0 and var which) || s_all[which / Kinds].Drawn(Now, Eyes) is not { } drawn) return;
         var (names, aims) = (s_names.Value, which % Kinds == 0);
         numbers.Set(names.Turn, aims ? drawn.Aims.Turn : drawn.Lies.Turn);
         numbers.Set(names.Tilt, aims ? drawn.Aims.Tilt : drawn.Lies.Tilt);

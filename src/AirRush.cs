@@ -9,6 +9,9 @@ namespace WarHorse;
 /// <summary>How fast one flying animal and the tips of its wings go through the air, as this screen draws them.</summary>
 internal sealed class AirMotion
 {
+    /// <summary>What it was after one picture, all of it from the same one: the round of this screen reads it while the next is being drawn.</summary>
+    internal sealed record Picture(WorldPosition At, double Speed, double Tips, double Path, AirLook? Look);
+
     /// <summary>Metres between two frames that are no flight: it was moved.</summary>
     private const double Jump = 8;
     /// <summary>Seconds over which the speeds are taken: from one frame to the next a drawn place is a little early or late.</summary>
@@ -30,17 +33,28 @@ internal sealed class AirMotion
     /// <summary>When it was drawn last, and when it last flew.</summary>
     internal double Seen => Volatile.Read(ref _when);
     internal double Flown => Volatile.Read(ref _flown);
-    internal (double X, double Y, double Z) At => (_x, _y, _z);
+    /// <summary>The newest picture. Any thread; everything else but those two is for the thread that draws.</summary>
+    internal Picture Last => _last;
+    private volatile Picture _last = new(default, 0, 0, 0, null);
 
     /// <summary>One frame: where the body is, and the tips seen from there.</summary>
     internal void Step(double x, double y, double z, Vector3 left, Vector3 right, AirLook? look, double now)
     {
-        Step(x, y, z, left, right, look is not null, now);
+        Goes(x, y, z, left, right, look is not null, now);
         Look = look;
+        Shows();
     }
 
     /// <param name="flies">Whether it is in the air, for one whose looks are its own.</param>
     internal void Step(double x, double y, double z, Vector3 left, Vector3 right, bool flies, double now)
+    {
+        Goes(x, y, z, left, right, flies, now);
+        Shows();
+    }
+
+    private void Shows() => _last = new(new(_x, _y, _z), Speed, Tips, Path, Look);
+
+    private void Goes(double x, double y, double z, Vector3 left, Vector3 right, bool flies, double now)
     {
         var passed = now - _when;
         var (mx, my, mz) = (x - _x, y - _y, z - _z);
@@ -197,7 +211,6 @@ internal sealed class AirRush(Logger log, RiderLeans ridden)
     private IDisposable? _beats;
     private double _triesAt, _steppedAt = double.NaN;
     private volatile bool _off, _flies;
-    private int _asked;
 
     /// <summary>What the player at this screen wants to feel of a flight. Asked at every picture and from the game's own threads: it must be quick, and safe there. The wind is no part of it, it has its own sliders.</summary>
     internal Func<FlightFeel> Feel { get; init; } = static () => FlightFeel.Full;
@@ -214,19 +227,32 @@ internal sealed class AirRush(Logger log, RiderLeans ridden)
         }
     }
 
-    /// <summary>The tick thread, every step.</summary>
+    /// <summary>The tick thread, every step: only there a program of the game's can be wrapped.</summary>
     internal void Tick()
     {
+        if (!_flies || _slots is not null || _off) return;
         var now = Now;
-        _flies = ridden.AnyFlies || _flying.Values.Any(f => now - f.Motion.Flown < Watched);
-        if (_flies && _slots is null && !_off && now >= _triesAt) Begin(now);
-        foreach (var (id, flyer) in _flying)
-            if (now - flyer.Motion.Flown > 5 && !flyer.Runs) _flying.TryRemove(new(id, flyer));
-        if (_flying.IsEmpty && Silent) return;
-        // Not here: in a game that is the server as well, a sound of this thread is one for everybody and can't be turned up or down.
-        if (Interlocked.Exchange(ref _asked, 1) == 0) Client.Post(Step);
+        if (now >= _triesAt) Begin(now);
     }
 
+    /// <summary>In the round of this screen (<see cref="ScreenRound"/>).</summary>
+    internal void Round()
+    {
+        var now = Now;
+        _flies = ridden.AnyFlies || AnyWatched(now);
+        foreach (var (id, flyer) in _flying)
+            if (now - flyer.Motion.Flown > 5 && !flyer.Runs) _flying.TryRemove(new(id, flyer));
+        if (!_flying.IsEmpty || !Silent) Step(now);
+    }
+
+    private bool AnyWatched(double now)
+    {
+        foreach (var (_, flyer) in _flying)
+            if (now - flyer.Motion.Flown < Watched) return true;
+        return false;
+    }
+
+    /// <summary>Whoever owns what the round does (<see cref="ScreenRound.Leaves"/>).</summary>
     internal void End()
     {
         _off = true;
@@ -270,9 +296,10 @@ internal sealed class AirRush(Logger log, RiderLeans ridden)
         ref readonly var body = ref e.Read<HorseSprings.Stance>(HorseSprings.Drawn);
         ref readonly var slots = ref e.Read<HorseSprings.Slotted>(HorseSprings.Joints);
         if ((slots.Ready & it.Slots) != it.Slots) return;
-        flyer ??= _flying.GetOrAdd(e.Entity, it);
-        flyer.Drawn(body, slots, now);
-        if (flyer.Runs && Look(e.Entity, flyer) is { } view) flyer.Tell(view);
+        it.Drawn(body, slots, now);
+        // Only now: the round forgets one that has never flown.
+        if (flyer is null) _flying[e.Entity] = it;
+        if (it.Runs && Look(e.Entity, it) is { } view) it.Tell(view);
     }
 
     private AirFlyer? Found(EntityId animal)
@@ -293,15 +320,12 @@ internal sealed class AirRush(Logger log, RiderLeans ridden)
     private AirScreen? Look(EntityId animal, AirFlyer flyer)
     {
         if (Camera() is not { } view) return null;
-        var (eye, at) = (_eye.Next(view.Frame, view.Pose.Position), flyer.Motion.At);
-        return new(eye, Vector3.Transform(Vector3.UnitZ, view.Pose.Rotation), eye.DistanceTo(new WorldPosition(at.X, at.Y, at.Z)), ridden.IsOwn(animal), HorseEffects.Amount(), Feel());
+        var eye = _eye.Next(view.Frame, view.Pose.Position);
+        return new(eye, Vector3.Transform(Vector3.UnitZ, view.Pose.Rotation), eye.DistanceTo(flyer.Motion.Last.At), ridden.IsOwn(animal), HorseEffects.Amount(), Feel());
     }
 
-    // The game's main thread, before a step of the world on this screen.
-    private void Step()
+    private void Step(double now)
     {
-        Volatile.Write(ref _asked, 0);
-        var now = Now;
         var passed = Math.Clamp(now - _steppedAt, 0, 0.25);
         _steppedAt = now;
         foreach (var (_, wind) in _winds) wind.Step(double.IsNaN(passed) ? 0 : passed, now, _off ? default : Loudest(wind, now), Math.Clamp(HorseSounds.Volume(), 0f, 1f));
@@ -327,8 +351,7 @@ internal sealed class AirRush(Logger log, RiderLeans ridden)
         foreach (var (_, flyer) in _flying)
         {
             if (!flyer.Winds.Contains(kind) || now - flyer.Motion.Seen > Forgets) continue;
-            var at = flyer.Motion.At;
-            var one = flyer.Loud(kind, eye?.DistanceTo(new WorldPosition(at.X, at.Y, at.Z)));
+            var one = flyer.Loud(kind, eye?.DistanceTo(flyer.Motion.Last.At));
             loudest = new(Math.Max(loudest.Rush, one.Rush), Math.Max(loudest.Roar, one.Roar));
         }
         return loudest;

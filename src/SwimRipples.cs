@@ -60,7 +60,7 @@ internal sealed class SwimRipples(IPresses player, SwimShape shape, double stron
         return new(_word.At.X + way.X, _word.At.Y, _word.At.Z + way.Z);
     }
 
-    /// <summary>The game's main thread, at every step. <paramref name="word"/>: with no share of anything all of it ends.</summary>
+    /// <summary>In the round of this screen. <paramref name="word"/>: with no share of anything all of it ends.</summary>
     internal void Step(in WaterWord word, double now)
     {
         lock (_lock)

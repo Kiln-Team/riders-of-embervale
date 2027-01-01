@@ -17,9 +17,6 @@ internal static class RidersMusic
     private static LiveTunes? _player;
     private static TuneSays? _says;
     private static Logger? _log;
-    /// <summary>A step of the music on this screen. After a fault nothing of ours plays on, and the game has its own music back.</summary>
-    private static readonly Alone s_plays = new("The music of the dragon fight and the pegasus", static () => _log, static () => _mind?.Leaves(AirRush.Now));
-
     /// <summary>The table; null: it can't be read, and there is no music.</summary>
     internal static Score? Score { get; private set; }
 
@@ -37,9 +34,10 @@ internal static class RidersMusic
             .Register<TuneTryWord>(static (word, _) => s_heard.Enqueue((null, word, AirRush.Now, 0)), NetDirection.ToClient);
         _mind = new(Score, _player = new(log));
         Network.Disconnected += Left;
-        // Never raised on a dedicated server.
-        Client.Tick += OnStep;
     }
+
+    /// <summary>A step of the music on this screen, in the round beside the game (<see cref="ScreenRound"/>). After a fault nothing of ours plays on, and the game has its own music back.</summary>
+    internal static (Alone, Action) Played(Func<Logger?> log) => ScreenRound.Job("The music of the dragon fight and the pegasus", log, Plays, Falters);
 
     /// <summary>A world begins on this server.</summary>
     internal static void Begins(LiveWorld world, Func<Hunts?> hunts, Func<DragonRides?> rides, Func<WildHerds?> wild)
@@ -75,21 +73,23 @@ internal static class RidersMusic
         catch (InvalidOperationException) { return false; }
     }
 
-    // At each step of the world on this screen, on the game's main thread.
-    private static void OnStep(in TickInfo tick)
-    {
-        lock (s_gate) s_plays.Does(Plays);
-    }
-
     private static void Plays()
     {
-        if (_mind is not { } mind) return;
-        while (s_heard.TryDequeue(out var heard))
+        lock (s_gate)
         {
-            if (heard.Word is { } word) mind.Hear(word, heard.At, heard.RoundTrip);
-            else mind.Tries(heard.Try.Piece, heard.Try.Layers);
+            if (_mind is not { } mind) return;
+            while (s_heard.TryDequeue(out var heard))
+            {
+                if (heard.Word is { } word) mind.Hear(word, heard.At, heard.RoundTrip);
+                else mind.Tries(heard.Try.Piece, heard.Try.Layers);
+            }
+            if (mind.Any) mind.Step(AirRush.Now, Settings.Player.RidersMusic);
         }
-        if (mind.Any) mind.Step(AirRush.Now, Settings.Player.RidersMusic);
+    }
+
+    private static void Falters()
+    {
+        lock (s_gate) _mind?.Leaves(AirRush.Now);
     }
 
     // Music goes on into the menu, where no step comes: so it is ended here. Any thread.
@@ -106,11 +106,13 @@ internal static class RidersMusic
 
     internal static void Detach()
     {
-        Client.Tick -= OnStep;
         Network.Disconnected -= Left;
         Leaves();
-        _player?.End();
-        (_channel, _mind, _player, _says, _log, Score) = (null, null, null, null, null, null);
+        lock (s_gate)
+        {
+            _player?.End();
+            (_channel, _mind, _player, _says, _log, Score) = (null, null, null, null, null, null);
+        }
     }
 }
 

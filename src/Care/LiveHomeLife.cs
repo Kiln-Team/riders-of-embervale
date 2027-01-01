@@ -12,9 +12,8 @@ internal sealed class LiveHomeLife(LiveWorld world, LiveSaddle saddle, LivePlace
     private const int TellsStanding = 10;
     private const double ChestHeight = 1.1;
 
-    private sealed class TrackedBody(EntityRef entity, Mount mount, bool isDragon, PlaceEntry place)
+    private sealed class TrackedBody(EntityRef entity, Mount mount, bool isDragon, PlaceEntry place) : OurBody(entity)
     {
-        internal EntityRef Ref => entity.HasSerial ? entity : entity = EntityRef.Of(entity.Id);
         internal Mount Mount => mount;
         internal bool IsDragon => isDragon;
         internal PlaceEntry Place => place;
@@ -186,7 +185,7 @@ internal sealed class LiveHomeLife(LiveWorld world, LiveSaddle saddle, LivePlace
 
     public void SyncBodyArmor(EntityId body, PlaceEntry place, bool wearArmor)
     {
-        if (!_bodies.TryGetValue(body, out var mine) || !mine.Ref.IsAlive) return;
+        if (!_bodies.TryGetValue(body, out var mine) || !mine.IsAlive) return;
         if (place.IsDragon)
         {
             var color = place.Record.MountCoat is { Length: > 0 } c && DragonBook.Names.Contains(c) ? c : DragonBook.Names[0];
@@ -198,14 +197,14 @@ internal sealed class LiveHomeLife(LiveWorld world, LiveSaddle saddle, LivePlace
     }
 
     public EntityTransform? TransformOf(EntityId body) =>
-        _bodies.TryGetValue(body, out var mine) && mine.Ref.IsAlive ? world.TransformOf(body) : null;
+        _bodies.TryGetValue(body, out var mine) && mine.IsAlive ? world.TransformOf(body) : null;
 
     public bool IsExact(EntityId body) =>
         _bodies.TryGetValue(body, out var mine) && !mine.IsDragon && mine.Shows && saddle.GoesAtAnySpeed(body, mine.Mount);
 
     public bool Steer(EntityId body, in WildStep step, bool isDragon, HomeBodyPose pose)
     {
-        if (!_bodies.TryGetValue(body, out var mine) || !mine.Ref.IsAlive) return false;
+        if (!_bodies.TryGetValue(body, out var mine) || !mine.IsAlive) return false;
         if (isDragon)
         {
             var sleeping = pose is HomeBodyPose.Sleep or HomeBodyPose.Nap;
@@ -229,14 +228,14 @@ internal sealed class LiveHomeLife(LiveWorld world, LiveSaddle saddle, LivePlace
 
     public void ShowDragon(EntityId body, double yaw, HomeBodyPose pose, HomePosture posture, string? clipName)
     {
-        if (!_bodies.TryGetValue(body, out var mine) || !mine.Ref.IsAlive || !mine.IsDragon) return;
+        if (!_bodies.TryGetValue(body, out var mine) || !mine.IsAlive || !mine.IsDragon) return;
         mine.LastPose = pose;
         nest.ShowAmbientDragon(body, yaw, posture, clipName);
     }
 
     public void MoveDragon(EntityId body, double yaw, double speed, double turn, HomeBodyPose pose, HomePosture posture, string? clipName)
     {
-        if (!_bodies.TryGetValue(body, out var mine) || !mine.Ref.IsAlive || !mine.IsDragon) return;
+        if (!_bodies.TryGetValue(body, out var mine) || !mine.IsAlive || !mine.IsDragon) return;
         mine.LastPose = pose;
         nest.MoveAmbientDragon(body, yaw, speed, turn, posture, clipName, mine.StrideFloor);
     }
@@ -520,7 +519,7 @@ internal sealed class LiveHomeLife(LiveWorld world, LiveSaddle saddle, LivePlace
         {
             var reply = own.MountFromRoost(player, place.MountId, body, at, yaw, shownArmor, () =>
             {
-                if (!_bodies.TryGetValue(body, out var mine) || !mine.Ref.IsAlive || !detach()) return false;
+                if (!_bodies.TryGetValue(body, out var mine) || !mine.IsAlive || !detach()) return false;
                 _bodies.Remove(body);
                 nest.DetachAmbientDragon(body);
                 return true;
@@ -562,7 +561,7 @@ internal sealed class LiveHomeLife(LiveWorld world, LiveSaddle saddle, LivePlace
 
     private (EntityId Body, Action TakeBack)? DetachNonDragonBody(EntityId body, Func<bool> detach)
     {
-        if (!_bodies.TryGetValue(body, out var mine) || !mine.Ref.IsAlive || !detach()) return null;
+        if (!_bodies.TryGetValue(body, out var mine) || !mine.IsAlive || !detach()) return null;
         _bodies.Remove(body);
         saddle.RemoveOffer(body);
         if (Capabilities.Is("identity.entities") && mine.Ref.IsAlive) saddle.FreeReins(body);

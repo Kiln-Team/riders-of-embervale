@@ -67,7 +67,7 @@ internal sealed class DragonsAloft(Func<double>? clock = null)
         }
     }
 
-    /// <summary>The tick thread, now and then: those that are gone.</summary>
+    /// <summary>In the round of this screen: those that are gone.</summary>
     internal void Drop()
     {
         foreach (var (id, one) in _all)

@@ -91,7 +91,8 @@ internal interface IFeltScreen
 }
 
 /// <summary>Her weight on one player's screen: dust, earth and wind where she strikes, splinters where she is struck, and what of it goes through the view.</summary>
-internal sealed class DragonFeels(IFeltScreen screen)
+/// <param name="viewAlone">Only what goes through the view, for the camera: the game's main thread works that out by itself, and the round of this screen draws all the rest with one of its own (<see cref="DragonShows"/>).</param>
+internal sealed class DragonFeels(IFeltScreen screen, bool viewAlone = false)
 {
     /// <summary>Of the same moment twice within so many seconds the second isn't shown: two may say it.</summary>
     internal const double Same = 0.2;
@@ -201,7 +202,7 @@ internal sealed class DragonFeels(IFeltScreen screen)
     /// <summary>It bursts out of her mouth so far away.</summary>
     internal void BurstsOut(double away, double now) => _shakes.Add(DragonFeel.BurstsOut, DragonFeel.BurstsOut.Share(away) * DragonFeel.Share(screen.Wanted), now);
 
-    /// <summary>The game's main thread, at every step of the world on this screen. <paramref name="trembles"/>: metres the view trembles by a fire that burns just now.</summary>
+    /// <summary>At every step of the world on this screen. <paramref name="trembles"/>: metres the view trembles by a fire that burns just now.</summary>
     internal void Step(double now, double trembles = 0)
     {
         if (_left)
@@ -251,13 +252,13 @@ internal sealed class DragonFeels(IFeltScreen screen)
         if (word.What == DragonDoes.Douses) Douses(word);
         var ends = word.What is DragonDoes.Dazed or DragonDoes.Dies or DragonDoes.Crashes or DragonDoes.Cools ||
             word is { What: DragonDoes.RedSky, Phase: DragonPhase.Over };
-        if (ends || word.What is DragonDoes.Tops or DragonDoes.Bomb) Dives(word, now, ridden);
+        if (!viewAlone && (ends || word.What is DragonDoes.Tops or DragonDoes.Bomb)) Dives(word, now, ridden);
         if (ends || word.What == DragonDoes.Charges ||
             word is { What: DragonDoes.Tops or DragonDoes.Bomb, Phase: DragonPhase.Over }) Rises(word, now);
         if (word.What == DragonDoes.Storm || word.What is DragonDoes.Dazed or DragonDoes.Dies or DragonDoes.Crashes) Storms(word, now);
         // She sinks, dies or flies off: the glow goes out of her.
         if (word.What is DragonDoes.Dazed or DragonDoes.Dies or DragonDoes.Cools) Calms(word.Body);
-        if (word.What == DragonDoes.Enrages && word.Hard >= 1)
+        if (word.What == DragonDoes.Enrages && word.Hard >= 1 && !viewAlone)
         {
             // One that burns already flares up anew at once.
             if (!_rages.TryGetValue(word.Body, out var rage)) _rages[word.Body] = new(now + DragonGlow.RoarsWithin);
@@ -277,13 +278,7 @@ internal sealed class DragonFeels(IFeltScreen screen)
         var other = word.What == DragonDoes.Swipe && _last.TryGetValue(key with { Item4 = (-key.Item4.Item1, 0) }, out last) && now - last < Same;
         if (_last.Count > 64) _last.Clear();
         _last[key] = now;
-        // A gob that met somebody up in the air: it bursts there, and leaves no hole and no fire on the ground.
-        var aloft = word is { What: DragonDoes.Spit, Phase: DragonPhase.Now, Seconds: <= 0 };
-        if (word is { What: DragonDoes.Spit, Phase: DragonPhase.Sign }) _spits.Comes(word.At, now, word.Seconds);
-        if (word is { What: DragonDoes.Spit, Phase: DragonPhase.Now }) _spits.Bursts(word.At, now, aloft);
-        foreach (var look in felt.Looks)
-            if (aloft && look.Look != DragonKinds.Spat || word.Hard < look.Least) continue;
-            else if (look.Time != FeltLook.ToBlow || word.Seconds - look.After >= FeltLook.LeastTime) _due.Add((now + look.After, look, word));
+        if (!viewAlone) Looks(felt, word, now);
         if (other || DragonFeel.Share(screen.Wanted) is not (> 0 and var wanted) || screen.Here() is not { } here) return;
         var (away, all) = (here.DistanceTo(word.At), wanted);
         (EntityId, DragonDoes)? of = word.What == DragonDoes.Charges ? (word.Body, word.What) : null;
@@ -309,9 +304,20 @@ internal sealed class DragonFeels(IFeltScreen screen)
         }
     }
 
+    private void Looks(Felt felt, DragonFeltWord word, double now)
+    {
+        // A gob that met somebody up in the air: it bursts there, and leaves no hole and no fire on the ground.
+        var aloft = word is { What: DragonDoes.Spit, Phase: DragonPhase.Now, Seconds: <= 0 };
+        if (word is { What: DragonDoes.Spit, Phase: DragonPhase.Sign }) _spits.Comes(word.At, now, word.Seconds);
+        if (word is { What: DragonDoes.Spit, Phase: DragonPhase.Now }) _spits.Bursts(word.At, now, aloft);
+        foreach (var look in felt.Looks)
+            if (aloft && look.Look != DragonKinds.Spat || word.Hard < look.Least) continue;
+            else if (look.Time != FeltLook.ToBlow || word.Seconds - look.After >= FeltLook.LeastTime) _due.Add((now + look.After, look, word));
+    }
+
     private void Take(DragonLandedWord word, double now)
     {
-        Strikes(word);
+        if (!viewAlone) Strikes(word);
         if (DragonFeel.Share(screen.Wanted) is not (> 0 and var wanted)) return;
         if (_struckMe.Count > 16) _struckMe.Clear();
         _struckMe[(word.Body, word.What)] = now;

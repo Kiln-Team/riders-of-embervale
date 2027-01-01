@@ -273,7 +273,6 @@ public sealed class HorseStepsTests
         public HorseBearing? Bears(EntityId horse) => null;
         public double Metres(EntityId horse) => 0;
         public void Once(EntityId horse, ArmorOnce row, (WorldPosition At, System.Numerics.Quaternion Turn)? ground, ShowWord word) { }
-        public void Post(Action step) { }
         public VfxHandle Begin(EntityId horse, ArmorRow row, ShowWord word) => VfxHandle.None;
         public bool Plays(VfxHandle effect) => false;
         public void Tell(VfxHandle effect, ShowWord word) { }

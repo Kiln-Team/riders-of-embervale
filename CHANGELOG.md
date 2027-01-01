@@ -1,5 +1,19 @@
 # Changelog
 
+## 1.0.0-beta.9
+
+Requires Kiln 0.2.0-dev.33.46 or newer in the 0.2 series, or Kiln 1.0.3-beta.1 or newer, on the server and in the game of every player. Comes with Heights 1.0.1; update both together.
+
+### Smoother play
+
+- **Fewer hitches:** most of what Riders works out now runs beside the game instead of holding it up, on the server and in your own game. You should notice it most when somebody joins a server, at a base with many mounts and feed troughs, and while riding.
+- **Lighter models:** mounts, armor, stables and traps cost your graphics card less. The pictures are meant to look the same. This includes the Gryphon and the Fire Salamander of Heights.
+
+### Feeding
+
+- **The fox eats every raw meat**, not only Raw Game.
+- **The game says what your mount eats:** in the message when it gets hungry, and on its card in the stable.
+
 ## 1.0.0-beta.8
 
 Requires Kiln 0.2.0-dev.33.46 or newer in the 0.2 series, or Kiln 1.0.3-beta.1 or newer, on the server and in the game of every player.

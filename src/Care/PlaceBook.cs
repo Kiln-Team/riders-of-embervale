@@ -16,6 +16,12 @@ internal interface IPlaceHost
     bool? HasRoofOver(WorldPosition at);
     /// <summary>Placed stable props in the box, or null if the area could not be inspected right now (chunks unloaded or service unavailable).</summary>
     IReadOnlyList<ObservedProp>? PropsIn(WorldPosition min, WorldPosition max);
+    /// <summary>The same for one kind of piece and a small box.</summary>
+    IReadOnlyList<ObservedProp>? PropsOf(StablePieceKind kind, WorldPosition min, WorldPosition max) => PropsIn(min, max);
+    /// <summary>The same for a large box, looked through beside the world's step. Null with <see cref="Looks"/>: the answer isn't there yet; ask for the same box in the next step.</summary>
+    IReadOnlyList<ObservedProp>? PropsRound(WorldPosition min, WorldPosition max) => PropsIn(min, max);
+    /// <summary>The box last asked for with <see cref="PropsRound"/> is still being looked through.</summary>
+    bool Looks => false;
     IReadOnlyList<(Guid BaseId, string Name, WorldPosition Min, WorldPosition Max)> AllBases();
     IReadOnlyList<WorldPosition> PlayerPositions();
     CharacterKey CharacterOf(EntityId player);
@@ -114,6 +120,7 @@ internal sealed class PlaceBook(IPlaceHost host)
         _reconciledBases.Clear();
         _record = null;
         _nextVisitor = 0;
+        _box = null;
         (_clock, _nextBaseScan, _checkedOrphanBases) = (0, 0, false);
     }
 
@@ -189,6 +196,8 @@ internal sealed class PlaceBook(IPlaceHost host)
         if (!EnsureLoaded()) return;
         _reconciledBases.Clear();
         _checkedOrphanBases = false;
+        // What is looked through now may be the area of before.
+        _box = null;
         if (!host.BasesReady) return;
         // Kiln can keep the id while changing an altar's footprint. Recheck on this event, never per step.
         foreach (var entry in _byId.Values.ToArray()) Reanchor(entry);
@@ -252,9 +261,13 @@ internal sealed class PlaceBook(IPlaceHost host)
                 // Confirm still absent right here while a player is nearby.
                 if (!AnyPlayerNear(entry.Position, TeardownPlayerRadius)) continue;
                 VerifyAbsent(entry);
+                // Each is a look over all entities: one a step, and the others in the next ones.
+                break;
             }
         }
 
+        // The next base that a player stands at is looked through at once, as soon as this one is.
+        if (_box is { } box && LooksThrough(box) && box.BaseId is not null) _nextBaseScan = _clock;
         if (_clock < _nextBaseScan) return;
         _nextBaseScan = _clock + BaseScanEvery;
 
@@ -269,7 +282,7 @@ internal sealed class PlaceBook(IPlaceHost host)
         }
 
         // Reconcile any base a player is standing close to that hasn't been checked this session yet.
-        var bases = host.AllBases();
+        var bases = _box is null ? host.AllBases() : [];
         if (bases.Count > 0)
         {
             bool scannedBase = false;
@@ -279,15 +292,14 @@ internal sealed class PlaceBook(IPlaceHost host)
                 var center = new WorldPosition((b.Min.X + b.Max.X) * 0.5, (b.Min.Y + b.Max.Y) * 0.5, (b.Min.Z + b.Max.Z) * 0.5);
                 var reach = Math.Sqrt(Math.Pow(b.Max.X - b.Min.X, 2) + Math.Pow(b.Max.Z - b.Min.Z, 2)) * 0.5 + 32.0;
                 if (!players.Any(p => FlatDistance(p, center) <= reach)) continue;
-                if (host.PropsIn(b.Min, b.Max) is not { } props) continue;
-                ReconcileBase(b.BaseId, b.Name, b.Min, b.Max, props);
-                scannedBase = true;
+                scannedBase |= LooksThrough(new(b.BaseId, b.Name, b.Min, b.Max));
+                if (_box is not null) break;
             }
 
             // Kiln can place a prop after the initial base scan without a usable join event.
             // Revisit a single nearby box per interval, rotating through visitors. A missing
             // prop still goes through VerifyAbsent, so an unloaded tile cannot unlink a mount.
-            if (!scannedBase)
+            if (!scannedBase && _box is null)
             {
                 if (_nextVisitor >= players.Count) _nextVisitor = 0;
                 var p = players[_nextVisitor++];
@@ -295,8 +307,8 @@ internal sealed class PlaceBook(IPlaceHost host)
                 var min = new WorldPosition(p.X - radius, p.Y - radius, p.Z - radius);
                 var max = new WorldPosition(p.X + radius, p.Y + radius, p.Z + radius);
                 if (bases.Any(b => b.Min.X <= max.X && b.Max.X >= min.X && b.Min.Y <= max.Y && b.Max.Y >= min.Y &&
-                                   b.Min.Z <= max.Z && b.Max.Z >= min.Z) && host.PropsIn(min, max) is { } nearby)
-                    ReconcileBox(min, max, nearby);
+                                   b.Min.Z <= max.Z && b.Max.Z >= min.Z))
+                    LooksThrough(new(null, "", min, max));
             }
         }
 
@@ -316,6 +328,23 @@ internal sealed class PlaceBook(IPlaceHost host)
                 if (_clock - entry.RoofCheckedAt >= RoofRecheckSeconds) RefreshRoof(entry, force: false);
             }
         }
+    }
+
+    /// <summary>A box that is looked through: a whole base that was not yet checked, or with no base's id the surroundings of a player.</summary>
+    private readonly record struct Box(Guid? BaseId, string Name, WorldPosition Min, WorldPosition Max);
+
+    /// <summary>The one that is under way beside the step; asked for again in every step until its answer is there.</summary>
+    private Box? _box;
+
+    /// <returns>What stands in it is in the book now.</returns>
+    private bool LooksThrough(Box box)
+    {
+        var props = host.PropsRound(box.Min, box.Max);
+        _box = props is null && host.Looks ? box : null;
+        if (props is null) return false;
+        if (box.BaseId is { } id) ReconcileBase(id, box.Name, box.Min, box.Max, props);
+        else ReconcileBox(box.Min, box.Max, props);
+        return true;
     }
 
     // While a pack is absent its mount still owns its place. Its record stays untouched.
@@ -603,7 +632,7 @@ internal sealed class PlaceBook(IPlaceHost host)
         var at = entry.Position;
         var min = new WorldPosition(at.X - MatchDistance, at.Y - MatchDistance, at.Z - MatchDistance);
         var max = new WorldPosition(at.X + MatchDistance, at.Y + MatchDistance, at.Z + MatchDistance);
-        if (host.PropsIn(min, max) is not { } props) return;
+        if (host.PropsOf(entry.Kind, min, max) is not { } props) return;
         foreach (var prop in props)
             if (prop.Kind == entry.Kind && prop.Position.DistanceTo(at) <= MatchDistance)
                 OnPropJoined(prop.Entity, prop.Kind, prop.Position, prop.Yaw);

@@ -16,16 +16,27 @@ internal static class Unread
     internal static bool Is(string? look) => look is One or All;
 }
 
-/// <summary>One kind of note about characters, out of the world's save. One that can't be read stays there letter for letter: whoever asks gets a stand-in, always the same one, that is never saved.</summary>
+/// <summary>One kind of note about characters, out of the world's save. One that can't be read stays there letter for letter: whoever asks gets a stand-in, always the same one, that is never saved.
+/// The save is asked once in a step (<see cref="OneStep"/>): what it gives is the note itself, and whoever changes that changes it for all.</summary>
 /// <param name="read">Throws <see cref="InvalidDataException"/> for one that can't be read.</param>
 internal sealed class Notes<T>(string what, Func<CharacterKey, T> read, Func<T> standIn, Action<string> warn) where T : class
 {
-    private readonly Dictionary<CharacterKey, T> _unread = [];
+    private readonly Dictionary<CharacterKey, T> _unread = [], _had = [];
+    private ulong _at;
 
     internal T Of(CharacterKey character)
     {
         if (_unread.TryGetValue(character, out var stands)) return stands;
-        try { return read(character); }
+        var now = OneStep.Now;
+        if (now != 0 && _at == now && _had.TryGetValue(character, out var has)) return has;
+        try
+        {
+            var note = read(character);
+            if (now == 0) return note;
+            if (_at != now) _had.Clear();
+            _at = now;
+            return _had[character] = note;
+        }
         catch (InvalidDataException e)
         {
             // Once, however often it is asked for from now on.
@@ -35,7 +46,11 @@ internal sealed class Notes<T>(string what, Func<CharacterKey, T> read, Func<T> 
     }
 
     /// <summary>The world ends: the next one may have it whole.</summary>
-    internal void Forget() => _unread.Clear();
+    internal void Forget()
+    {
+        _unread.Clear();
+        _had.Clear();
+    }
 }
 
 /// <summary>Reads the animals of a stable one by one: one that can't be read is only that one, and goes back into the save letter for letter (<see cref="TamedHorse.Saved"/>).</summary>

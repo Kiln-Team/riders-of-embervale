@@ -258,7 +258,7 @@ While players are nearby, your stabled mounts really stand at their place: they 
 
 | Need | What it feeds | Lasts while out | How it comes back |
 |---|---|---|---|
-| **Food** | Health and strength | 3 hours | A Feed Trough at home, or hand feeding anywhere (`Sneak + Interact` beside your mount, out or at home, or `/horse feed`). Horses and pegasi eat what you tamed them with, and sweet food fills them more. A turtle eats water plants, a fox Raw Game. Snow leopards, crocodiles, scorpions, Fire Salamanders, Gryphons and dragons eat any raw meat. |
+| **Food** | Health and strength | 3 hours | A Feed Trough at home, or hand feeding anywhere (`Sneak + Interact` beside your mount, out or at home, or `/horse feed`). Horses and pegasi eat what you tamed them with, and sweet food fills them more. A turtle eats water plants. Foxes, snow leopards, crocodiles, scorpions, Fire Salamanders, Gryphons and dragons eat any raw meat. |
 | **Water** | Stamina and recovery | 2 hours | A Water Trough at home, wading or swimming in water, or waiting beside water. |
 | **Rest** | Speed, jump and flight speed | 2.5 hours (galloping counts double) | At home: full in 10 minutes under a roof (up to 70% under open sky). Ordered to **Stay** anywhere: rests after 1 minute up to 50%, lies down after 5 minutes, and sleeps at night. |
 

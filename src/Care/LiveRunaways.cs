@@ -13,9 +13,8 @@ internal sealed class LiveRunaways(LiveWorld world, LiveSaddle saddle, LivePlace
     private const double ChestHeight = 1.1;
     private const uint RunawayMarkColor = 0xE8823AFF;
 
-    private sealed class TrackedRunaway(EntityRef entity, Mount mount, bool isDragon)
+    private sealed class TrackedRunaway(EntityRef entity, Mount mount, bool isDragon) : OurBody(entity)
     {
-        internal EntityRef Ref => entity.HasSerial ? entity : entity = EntityRef.Of(entity.Id);
         internal Mount Mount => mount;
         internal bool IsDragon => isDragon;
         internal ControlLeaseId? Lease;
@@ -226,14 +225,14 @@ internal sealed class LiveRunaways(LiveWorld world, LiveSaddle saddle, LivePlace
     }
 
     public EntityTransform? TransformOf(EntityId body) =>
-        _bodies.TryGetValue(body, out var mine) && mine.Ref.IsAlive ? world.TransformOf(body) : null;
+        _bodies.TryGetValue(body, out var mine) && mine.IsAlive ? world.TransformOf(body) : null;
 
     public bool IsExact(EntityId body) =>
         _bodies.TryGetValue(body, out var mine) && !mine.IsDragon && mine.Shows && saddle.GoesAtAnySpeed(body, mine.Mount);
 
     public bool Steer(EntityId body, in WildStep step, bool isDragon, bool fleeing)
     {
-        if (!_bodies.TryGetValue(body, out var mine) || !mine.Ref.IsAlive) return false;
+        if (!_bodies.TryGetValue(body, out var mine) || !mine.IsAlive) return false;
         if (isDragon)
         {
             if (fleeing) nest.FlyAwayAmbientDragon(body, step.Yaw);

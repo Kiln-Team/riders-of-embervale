@@ -6,7 +6,7 @@ namespace WarHorse;
 
 /// <summary>The game's tar (<see cref="TarBath"/>). The game sinks whoever stands on such ground: it keeps how deep a body is in <c>ServerSubmerge</c>, lowers the body by it and lifts the shape
 /// that meets the ground by as much, so that it can still go. Ours is told its depth there in every step it stands in it, and the game does the rest.</summary>
-internal sealed class LiveTar(Logger log)
+internal sealed class LiveTar(Logger log, LandLists land)
 {
     private const string Meets = "MovementCollider", Sinks = "ServerSubmerge", Speeds = "Movement", Slots = "dataStorage";
     private const int Near = 80, Deeps = 28, PaceSlot = 1, TurnSlot = 11;
@@ -22,7 +22,6 @@ internal sealed class LiveTar(Logger log)
         internal readonly bool Goes = goes;
         internal TarLift Pace, Turn;
     }
-    private Task<VoxelMaterialCatalog>? _materials;
     private (WorldPosition At, int Cell) _seen;
     /// <summary>What still keeps the effects off somebody who isn't on its back any more, and until when.</summary>
     private readonly List<(IReadOnlyList<IDisposable> All, long Until)> _spares = [];
@@ -45,21 +44,13 @@ internal sealed class LiveTar(Logger log)
     /// <summary>Whether a ground's material is this one. No, until the game's list of them has been read.</summary>
     internal bool Is(int cell, TarBath bath) => cell > 0 && Materials is { Available: true } all && all.Get(cell)?.LootItem.Value == bath.Item;
 
-    private VoxelMaterialCatalog? Materials
-    {
-        get
-        {
-            try { _materials ??= Content.LoadVoxelMaterialsAsync("en"); }
-            catch (Exception e) when (e is KilnUnavailableException or InvalidOperationException) { return null; }
-            return _materials is { IsCompletedSuccessfully: true, Result: var all } ? all : null;
-        }
-    }
+    private VoxelMaterialCatalog? Materials => land.Grounds is { IsCompletedSuccessfully: true, Result: var all } ? all : null;
 
     /// <summary>Only a loaded catalog can rule out tar at a dive site.</summary>
     internal bool MaterialsReady => Materials is { Available: true };
 
     /// <summary>The game's list of them is still being read.</summary>
-    internal bool Reads => Materials is null && _materials is { IsCompleted: false };
+    internal bool Reads => land.Grounds is { IsCompleted: false };
 
     /// <summary>What a look at the ground met: whoever asked for the ground asks about it next.</summary>
     internal void Saw(in VoxelRayHit hit) => _seen = (hit.Position, hit.Voxel & 0xFF);

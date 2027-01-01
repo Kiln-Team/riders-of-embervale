@@ -82,7 +82,14 @@ internal static class HorseSounds
     /// <summary>What only its ride knows of its body, when it happens: a pegasus touches down at a run, one that dives goes under or comes up.</summary>
     internal static void Heard(Call call, EntityId horse) => _director?.Heard(call, horse);
 
-    private static void OnTick(in TickInfo tick) => _director?.Advance(tick.ClockDeltaTime.TotalSeconds);
+    private static readonly Alone s_plays = new("The sounds of the animals", static () => _context?.Log) { Side = Side.World };
+    private static double _seconds;
+
+    private static void OnTick(in TickInfo tick)
+    {
+        _seconds = tick.ClockDeltaTime.TotalSeconds;
+        s_plays.Does(static () => _director?.Advance(_seconds));
+    }
 
     private static double? Metres(EntityId one, EntityId other)
     {

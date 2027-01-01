@@ -96,7 +96,9 @@ internal sealed class StormWinds(Logger log)
     /// <summary>What the step says of itself; and what this game reckons: by so much the server's clock is ahead of this one's, by the message that came quickest, and so many seconds the steps here are ahead of that.</summary>
     private long _step;
     private double _ahead = double.NegativeInfinity, _trip, _off = double.NaN;
-    private (StormFelt Felt, double At)? _felt;
+    private sealed record Blown(StormFelt Felt, double At);
+    /// <summary>Written where the game moves the player, read by all that shows it.</summary>
+    private volatile Blown? _felt;
 
     private static double Now => Stopwatch.GetTimestamp() / (double)Stopwatch.Frequency;
 
@@ -245,7 +247,7 @@ internal sealed class StormWinds(Logger log)
         // Unmarked: it is taken out again in the same step, and nobody is to be sent it.
         ref var speed = ref Unsafe.AsRef(in e.Read<Vector3>(Speed));
         var push = blown.Pushed(Second(side, blown.Wind), Unsafe.As<byte, Fixed>(ref Unsafe.AsRef(in e.Read<byte>(Place))).Metres, speed, out var felt);
-        if (side != _server) _felt = (felt, Now);
+        if (side != _server) _felt = new(felt, Now);
         if (push == default) return;
         side.Own[e.Entity] = speed;
         if (side == _server)

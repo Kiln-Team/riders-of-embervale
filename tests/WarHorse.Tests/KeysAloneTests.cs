@@ -264,7 +264,11 @@ public sealed class KeysAloneTests
                     var parts = typeof(DragonShows).GetMethod("Parts", Any)!.Invoke(null, [mod.Context.Log]);
                     typeof(DragonShows).GetField("_parts", Any)!.SetValue(null, parts);
                     return ((Alone, Action)[])parts!;
-                }, () => typeof(DragonShows).GetMethod("OnStep", Any)!.Invoke(null, [default(TickInfo)]), 15);
+                }, () => typeof(DragonShows).GetMethod("OnStep", Any)!.Invoke(null, [default(TickInfo)]), 6);
+
+                // And what is drawn of her in the round of the screen, which runs here at once: this one has no thread.
+                ScreenRound? round = null;
+                Alike(() => Jobs<Action>(round = new(new Beside("alone"), () => mod.Context.Log, DragonShows.Shown(() => mod.Context.Log)), "_jobs"), () => round!.Step(0.05), 13);
             }
             finally { DragonShows.Detach(); }
         });

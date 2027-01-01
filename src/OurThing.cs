@@ -45,18 +45,20 @@ internal sealed record OurThing(EntityId Entity, WorldPosition Put, PlacedProp? 
     /// <param name="ours">Those that were put there since.</param>
     /// <returns>How many there were.</returns>
     internal static int Clears(WorldPosition about, double within, Func<string, bool> kind, Func<EntityId, bool> ours) =>
-        ClearsBetween(new(about.X - within, about.Y - within, about.Z - within), new(about.X + within, about.Y + within, about.Z + within), kind, ours);
+        Clears(new WorldPosition(about.X - within, about.Y - within, about.Z - within), new WorldPosition(about.X + within, about.Y + within, about.Z + within), kind, ours);
 
-    /// <summary>The same between two corners.</summary>
-    internal static int ClearsBetween(WorldPosition from, WorldPosition to, Func<string, bool> kind, Func<EntityId, bool> ours)
+    private static int Clears(WorldPosition from, WorldPosition to, Func<string, bool> kind, Func<EntityId, bool> ours)
     {
-        try
-        {
-            var left = Left(Build.Props(from, to, PropFilter.All), kind, ours);
-            foreach (var one in left) Build.RemoveProp(one, new BuildOptions { Journal = false });
-            return left.Count;
-        }
+        try { return Clears(Build.Props(from, to, PropFilter.All), kind, ours); }
         catch (Exception e) when (e is KilnUnavailableException or BuildException or InvalidOperationException) { return 0; }
+    }
+
+    /// <summary>The same of what somebody has found already.</summary>
+    internal static int Clears(IReadOnlyList<PlacedProp> there, Func<string, bool> kind, Func<EntityId, bool> ours)
+    {
+        var left = Left(there, kind, ours);
+        foreach (var one in left) Build.RemoveProp(one, new BuildOptions { Journal = false });
+        return left.Count;
     }
 
     internal static IReadOnlyList<EntityId> Left(IReadOnlyList<PlacedProp> there, Func<string, bool> kind, Func<EntityId, bool> ours) =>

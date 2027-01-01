@@ -38,7 +38,10 @@ internal sealed partial class HorseKeeper
             var current = host.RecordOf(owner);
             if (current.HasHorse && (current.FellAt is not null || current.Comes)) return true;
         }
-        return horse.FellAt is not null || Bodies.Any(b => b.Owner == owner && b.Id == id);
+        if (horse.FellAt is not null) return true;
+        foreach (var body in _bodies.Values)   // every animal at home asks this in every step
+            if (body.Id == id && body.Owner == owner) return true;
+        return false;
     }
 
     internal IReadOnlyCollection<HorseBody> Bodies => _bodies.Values;

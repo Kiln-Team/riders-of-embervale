@@ -29,7 +29,7 @@ internal sealed class TackSounds(Func<string, SoundId> cue, Func<EntityId, bool>
     private double _tryIn;
     private bool _deaf;
 
-    /// <summary>The tick thread, every step.</summary>
+    /// <summary>In the round of this screen (<see cref="ScreenRound"/>).</summary>
     /// <param name="any">Whether this screen draws a horse without an armour at all: before the first one nobody listens.</param>
     internal void Tick(double seconds, bool any)
     {
@@ -70,15 +70,12 @@ internal sealed class TackSounds(Func<string, SoundId> cue, Func<EntityId, bool>
         return 0;
     }
 
-    /// <summary>On the game's main thread a sound is for this screen alone.</summary>
+    /// <summary>In the round of this screen a sound is for this screen alone.</summary>
     internal static void PlayHere(SoundId sound, EntityId horse, Logger log)
     {
         var volume = Math.Clamp(HorseSounds.Volume(), 0f, 1f);
         if (volume <= 0f) return;
-        Client.Post(() =>
-        {
-            try { Sound.PlayOn(sound, horse, volume); }
-            catch (Exception e) when (e is KilnUnavailableException or ArgumentException or InvalidOperationException) { log.Debug($"No leather heard: {e.Message}"); }
-        });
+        try { Sound.PlayOn(sound, horse, volume); }
+        catch (Exception e) when (e is KilnUnavailableException or ArgumentException or InvalidOperationException) { log.Debug($"No leather heard: {e.Message}"); }
     }
 }

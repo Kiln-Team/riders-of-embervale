@@ -22,22 +22,33 @@ internal sealed partial class HorseModels(IReadOnlyList<HorseModels.Animal> join
         internal bool Shows(string coat, string armor) => Armors.Contains(armor) || First(coat, armor) is not null;
     }
 
-    private IReadOnlyList<Mount>? _book;
-    private IReadOnlyList<Animal> _animals = joined;
+    /// <summary>All that follows from one book of animals. The world's step, the round of the screen and the picture ask for it, each on its own thread: so it is changed as a whole, and a table that was made
+    /// out of one book is never looked up in with another. Each is made by whoever needs it first.</summary>
+    private sealed class Tables(IReadOnlyList<Mount> book, IReadOnlyList<Animal> animals)
+    {
+        internal readonly IReadOnlyList<Mount> Book = book;
+        internal readonly IReadOnlyList<Animal> Animals = animals;
+        internal Dictionary<Guid, (string Coat, string Armor)>? Looks;
+        /// <summary>With saddle and bridle alone; and with nothing at all.</summary>
+        internal HashSet<Guid>? Tacks, Nothing;
+        internal Dictionary<Guid, string>? Coats;
+    }
 
-    /// <summary>Those with armour and those without. The book of animals only changes in tests.</summary>
-    private IReadOnlyList<Animal> Animals
+    private volatile Tables? _tables;
+
+    private Tables Now
     {
         get
         {
-            if (ReferenceEquals(_book, Mounts.All)) return _animals;
-            _book = Mounts.All;
-            _animals = [.. joined, .. _book.Where(mount => !mount.Coats.Any(coat => Joins(coat.Key)))
-                .Select(mount => new Animal(mount.Coats.Where(coat => coat.Model is not null).ToDictionary(coat => coat.Key, coat => coat.Model!), [.. mount.Armour?.Made ?? []]))];
-            (_looks, _tacks, _nothing, _bare) = (null, null, null, null);
-            return _animals;
+            var book = Mounts.All;
+            if (_tables is { } known && ReferenceEquals(known.Book, book)) return known;
+            return _tables = new(book, [.. joined, .. book.Where(mount => !mount.Coats.Any(coat => Joins(coat.Key)))
+                .Select(mount => new Animal(mount.Coats.Where(coat => coat.Model is not null).ToDictionary(coat => coat.Key, coat => coat.Model!), [.. mount.Armour?.Made ?? []]))]);
         }
     }
+
+    /// <summary>Those with armour and those without. The book of animals only changes in tests.</summary>
+    private IReadOnlyList<Animal> Animals => Now.Animals;
 
     /// <summary>Whether the list from art/tools has this coat.</summary>
     internal bool Joins(string coat)
@@ -113,12 +124,10 @@ internal sealed partial class HorseModels(IReadOnlyList<HorseModels.Animal> join
     /// <summary>What an admin tried out before horses had to be tamed: a coat, and every horse wore the armour of its coat then.</summary>
     internal static string? AsBefore(string? look) => look is not null && Liveries.Find(look.Trim()) is { Armor: { } armor } coat ? $"{coat.Key}-{armor}" : look;
 
-    private Dictionary<Guid, (string Coat, string Armor)>? _looks;
-
     private Dictionary<Guid, (string Coat, string Armor)> Looks()
     {
-        var animals = Animals;
-        return _looks ??= animals.SelectMany(a => a.Coats.Keys.SelectMany(coat => ArmorsOn(coat).Select(armor => (coat, armor)))).ToDictionary(one => ModelId(one.coat, NameOf(one.coat, one.armor)));
+        var now = Now;
+        return now.Looks ??= now.Animals.SelectMany(a => a.Coats.Keys.SelectMany(coat => ArmorsOn(coat).Select(armor => (coat, armor)))).ToDictionary(one => ModelId(one.coat, NameOf(one.coat, one.armor)));
     }
 
     /// <summary>The armour of one of these models; null when it is a horse without one, or no horse of ours.</summary>
@@ -127,13 +136,11 @@ internal sealed partial class HorseModels(IReadOnlyList<HorseModels.Animal> join
     /// <summary>The coat and the armour of one of these models.</summary>
     internal (string Coat, string Armor)? LookOf(Guid model) => Looks().TryGetValue(model, out var look) ? look : null;
 
-    private HashSet<Guid>? _tacks;
-
     /// <summary>Whether this is one of our horses in saddle and bridle alone. A coat that has no such model comes in armour.</summary>
     internal bool IsTack(Guid model)
     {
-        var animals = Animals;
-        return (_tacks ??= [.. animals.SelectMany(a => a.Coats.Values).Where(name => name.StartsWith("models/tack_", StringComparison.Ordinal)).Select(IdOf)]).Contains(model);
+        var now = Now;
+        return (now.Tacks ??= [.. now.Animals.SelectMany(a => a.Coats.Values).Where(name => name.StartsWith("models/tack_", StringComparison.Ordinal)).Select(IdOf)]).Contains(model);
     }
 
     private const string Wild = "models/wild_";
@@ -141,24 +148,20 @@ internal sealed partial class HorseModels(IReadOnlyList<HorseModels.Animal> join
     /// <summary>Whether one of ours is drawn with nothing on, not even a saddle: like a wild one.</summary>
     internal bool IsBare(string coat, string? armor) => NameOf(coat, armor).StartsWith(Wild, StringComparison.Ordinal);
 
-    private HashSet<Guid>? _nothing;
-
     /// <summary>The same of a model. A wild one or bare home body is drawn with it too.</summary>
     internal bool IsBare(Guid model)
     {
-        var animals = Animals;
-        if (_nothing is null)
+        var now = Now;
+        if (now.Nothing is not { } all)
         {
             HashSet<Guid> bare = [];
-            foreach (var animal in animals)
+            foreach (var animal in now.Animals)
                 foreach (var (coat, name) in animal.Coats)
                     if (BareNameFor(coat, name) is { } bareName) bare.Add(ModelId(coat, bareName));
-            _nothing = bare;
+            now.Nothing = all = bare;
         }
-        return _nothing.Contains(model);
+        return all.Contains(model);
     }
-
-    private Dictionary<Guid, string>? _bare;
 
     /// <summary>Whether this is one of our horses, whatever it wears.</summary>
     internal bool Knows(Guid model) => CoatOf(model) is not null;
@@ -167,19 +170,19 @@ internal sealed partial class HorseModels(IReadOnlyList<HorseModels.Animal> join
     internal string? CoatOf(Guid model)
     {
         if (LookOf(model) is { } look) return look.Coat;
-        var animals = Animals;
-        if (_bare is null)
+        var now = Now;
+        if (now.Coats is not { } all)
         {
             Dictionary<Guid, string> coats = [];
-            foreach (var animal in animals)
+            foreach (var animal in now.Animals)
                 foreach (var (coat, name) in animal.Coats)
                 {
                     coats.TryAdd(ModelId(coat, name), coat);
                     if (BareNameFor(coat, name) is { } bareName) coats.TryAdd(ModelId(coat, bareName), coat);
                 }
-            _bare = coats;
+            now.Coats = all = coats;
         }
-        return _bare.GetValueOrDefault(model);
+        return all.GetValueOrDefault(model);
     }
 
     internal IEnumerable<string> CoatsBeside(string coat) => Of(ref coat).Coats.Keys;

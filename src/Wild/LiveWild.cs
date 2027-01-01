@@ -13,11 +13,9 @@ internal sealed partial class LiveWild(LiveWorld world, LiveSaddle saddle, Logge
     private const double SameLook = 20;
     private const long AsksAgainMs = 3000, CleansAgainMs = 500, SaysWhyMs = 60_000, SettledMs = 1000;
 
-    private sealed class Body(EntityRef entity, Mount mount)
+    private sealed class Body(EntityRef entity, Mount mount) : OurBody(entity)
     {
         internal Mount Mount => mount;
-        /// <summary>Not every body has its serial number in the step it is made in.</summary>
-        internal EntityRef Ref => entity.HasSerial ? entity : entity = EntityRef.Of(entity.Id);
         internal ControlLeaseId? Lease;
         internal long AsksAt;
         /// <summary>What it was told last, and in how many steps the same: one that stands isn't told so again and again.</summary>
@@ -85,7 +83,6 @@ internal sealed partial class LiveWild(LiveWorld world, LiveSaddle saddle, Logge
     private IReadOnlyList<WildVisitor> _visitors = [];
     private IReadOnlyList<PlayerBase> _bases = [];
     private readonly Dictionary<WildLife, Place[]> _places = [];
-    private Task<VoxelMaterialCatalog>? _materials;
     private IDisposable? _hits;
     /// <summary>Creatures that were put into the world to go for one of these animals (<see cref="LiveRaid"/>).</summary>
     private readonly HashSet<EntityId> _raiders = [];
@@ -95,6 +92,8 @@ internal sealed partial class LiveWild(LiveWorld world, LiveSaddle saddle, Logge
     private IReadOnlyList<EntityId> _guarded = [];
     private long _missingSince, _basesAt, _noneSaidAt;
     private int _peace;
+    private readonly Pieces _truce = new(0.15);
+    private readonly CrowdSearch _crowd = new("The search for creatures near wild animals", () => log);
     private bool _saidWhy, _saidHelper;
 
     /// <summary>The share of a hit that counts (<see cref="WildHerds.Counts"/>).</summary>
@@ -143,7 +142,11 @@ internal sealed partial class LiveWild(LiveWorld world, LiveSaddle saddle, Logge
         }
     }
 
-    internal void Tick(double seconds) => Refunds.Tick(seconds);
+    internal void Tick(double seconds)
+    {
+        world.LandLists.Begins();
+        Refunds.Tick(seconds);
+    }
     internal void Stopping() => _refunds?.Stopping();
 
     private string? Missing()
@@ -173,7 +176,10 @@ internal sealed partial class LiveWild(LiveWorld world, LiveSaddle saddle, Logge
         _bodies.Clear();
         _ids.Clear();
         _raiders.Clear();
-        _been = new();
+        _truce.Drops();
+        _crowd.Forget();
+        _leftovers.Forget();
+        (_been, _tidied) = (new(), null);
     }
 
     // ---------------------------------------------------------------------------------------------------------- players
@@ -401,12 +407,7 @@ internal sealed partial class LiveWild(LiveWorld world, LiveSaddle saddle, Logge
     }
 
     /// <summary>The game's list of what one digs out of each material: read once, in the background.</summary>
-    private Task<VoxelMaterialCatalog>? Digs()
-    {
-        // Ask for it straight away: where Kiln can't read it, the answer itself says so.
-        try { return _materials ??= Content.LoadVoxelMaterialsAsync("en"); }
-        catch (Exception e) when (e is KilnUnavailableException or InvalidOperationException) { return null; }
-    }
+    private Task<VoxelMaterialCatalog>? Digs() => world.LandLists.Grounds;
 
     /// <summary>By what one digs out of it, else by what no player builds with.</summary>
     private bool IsEarth(VoxelRayHit hit, WildLife life, MakesDo? makesDo = null) =>
@@ -479,7 +480,7 @@ internal sealed partial class LiveWild(LiveWorld world, LiveSaddle saddle, Logge
 
     public Action? HandOver(EntityId body)
     {
-        if (!_bodies.TryGetValue(body, out var mine) || !mine.Ref.IsAlive) return null;
+        if (!_bodies.TryGetValue(body, out var mine) || !mine.IsAlive) return null;
         LetGo(body);
         // The lease has ended, so it asks for another one.
         (mine.Lease, mine.AsksAt) = (null, 0);
@@ -500,7 +501,7 @@ internal sealed partial class LiveWild(LiveWorld world, LiveSaddle saddle, Logge
     }
 
     /// <summary>In tar its place is the top of it, as in all that is asked of the ground: how deep it lies there is <see cref="Lies"/>.</summary>
-    public EntityTransform? TransformOf(EntityId body) => _bodies.TryGetValue(body, out var mine) && mine.Ref.IsAlive && world.TransformOf(body) is { } at
+    public EntityTransform? TransformOf(EntityId body) => _bodies.TryGetValue(body, out var mine) && mine.IsAlive && world.TransformOf(body) is { } at
         ? mine.Tar is { Depth: > 0 and var deep } ? at with { Position = at.Position with { Y = at.Position.Y + deep } } : at : null;
     public bool IsDead(EntityId body) => TransformOf(body) is not null && saddle.IsHorseDead(body);
     public double ShareOf(EntityId body) => world.TryGetHealth(body, out var health) && health.Max > 0 ? Math.Clamp((double)health.Current / health.Max, 0, 1) : 1;
@@ -523,7 +524,7 @@ internal sealed partial class LiveWild(LiveWorld world, LiveSaddle saddle, Logge
 
     public LeapAnswer Leap(EntityId body, in ProwlOrder order)
     {
-        if (!_bodies.TryGetValue(body, out var mine) || !mine.Ref.IsAlive) return LeapAnswer.Refused;
+        if (!_bodies.TryGetValue(body, out var mine) || !mine.IsAlive) return LeapAnswer.Refused;
         if (mine.Holds.Count > 0) Hangs(mine);
         try
         {
@@ -624,27 +625,39 @@ internal sealed partial class LiveWild(LiveWorld world, LiveSaddle saddle, Logge
     private readonly HashSet<EntityId> _things = [];
     /// <summary>The kinds of things that this mod puts anywhere: those of wild animals, and what a trap for a dragon is made of. Nobody can build any of them.</summary>
     internal static HashSet<string> Kinds() => [.. Mounts.All.SelectMany(mount => mount.Wild?.Plays?.Things ?? []), .. TrapParts.All];
-    private readonly Lazy<HashSet<string>> _kinds = new(Kinds);
+    private readonly Lazy<string[]> _kinds = new(static () => [.. Kinds()]);
     /// <summary>What stands for somebody else's sake: the pieces of a trap (<see cref="LiveHunts"/>).</summary>
     internal Func<EntityId, bool> OthersKeep { get; set; } = static _ => false;
     private BasesSeen _been = new();
     private long _tidiesAt;
+    private readonly PropSearch _leftovers = new(Beside.World, () => log);
+    /// <summary>The base that is being looked through.</summary>
+    private PlayerBase? _tidied;
 
     /// <summary>
     /// The game keeps nothing of ours outside a base. But where somebody has built one round a thicket or a trap, it is there again after a restart, and nobody knows it any more; the animal itself never comes back so near to a
-    /// base, and a new trap is hardly ever laid in the same place. So each base is looked through once.
+    /// base, and a new trap is hardly ever laid in the same place. So each base is looked through once, beside the step: to read all that is built in one took the step up to sixty milliseconds.
     /// </summary>
     private void Tidies(IReadOnlyList<WildVisitor> visitors)
     {
         var now = Environment.TickCount64;
         if (now < _tidiesAt) return;
         _tidiesAt = now + 1000;
-        PlayerBase? due = null;
-        try { due = _been.Due(Bases(now), visitors, now); }
+        try { _tidied ??= _been.Due(Bases(now), visitors, now); }
         catch (Exception e) when (e is KilnUnavailableException or BuildException or InvalidOperationException) { log.Debug($"The bases: {e.Message}"); }
-        if (due is not { } home) return;
+        if (_tidied is not { } home) return;
         var half = home.Half;
-        var left = OurThing.ClearsBetween(new(home.Center.X - half.X, home.Center.Y - half.Y, home.Center.Z - half.Z), new(home.Center.X + half.X, home.Center.Y + half.Y, home.Center.Z + half.Z), _kinds.Value.Contains, thing => _things.Contains(thing) || OthersKeep(thing));
+        WorldPosition from = new(home.Center.X - half.X, home.Center.Y - half.Y, home.Center.Z - half.Z), to = new(home.Center.X + half.X, home.Center.Y + half.Y, home.Center.Z + half.Z);
+        var left = 0;
+        try
+        {
+            var answer = Capabilities.Is("spawn.entities") && StableProps.Ids(_kinds.Value) is { } ids ? _leftovers.Asks(from, to, ids) : PropSearch.Answer.None;
+            if (answer == PropSearch.Answer.Later) return;
+            left = OurThing.Clears(answer == PropSearch.Answer.Here ? StableProps.Of(_leftovers.Found, from, to, _kinds.Value, PropFilter.All) : StableProps.In(from, to, _kinds.Value, PropFilter.All),
+                kind => _kinds.Value.Contains(kind), thing => _things.Contains(thing) || OthersKeep(thing));
+        }
+        catch (Exception e) when (e is KilnUnavailableException or BuildException or InvalidOperationException) { log.Debug($"What is left in a base: {e.Message}"); }
+        _tidied = null;
         if (left > 0) log.Info($"{left} things of wild animals or of traps had been kept in a base through a restart, and are gone now.");
     }
 
@@ -690,7 +703,7 @@ internal sealed partial class LiveWild(LiveWorld world, LiveSaddle saddle, Logge
 
     public bool Steer(EntityId body, in WildStep step)
     {
-        if (!_bodies.TryGetValue(body, out var mine) || !mine.Ref.IsAlive) return false;
+        if (!_bodies.TryGetValue(body, out var mine) || !mine.IsAlive) return false;
         if (mine.Holds.Count > 0) Hangs(mine);
         try
         {
@@ -976,24 +989,77 @@ internal sealed partial class LiveWild(LiveWorld world, LiveSaddle saddle, Logge
                 }, EventFilter.ForEntities(bodies));
             }
         }
+        if (bodies.Count == 0 || !Factions.Available || !Capabilities.Is("kiln.creatures") || !Capabilities.Is("kiln.npcai")) return;
         // One has just come into the world. Its first blow counts already, but only its own neighbours need another look.
-        if (!arrived.IsNone)
+        if (!arrived.IsNone) _truce.Begins(Truce([arrived], []));
+        else if (!_truce.Busy) _truce.Begins(Truce(bodies, _peace++ % 2 == 0 ? herds : []));
+    }
+
+    public void Passes()
+    {
+        try { _truce.Step(); }
+        catch (Exception e) when (e is KilnUnavailableException or InvalidOperationException) { log.Debug($"Creatures near wild animals: {e.Message}"); }
+    }
+
+    /// <summary>
+    /// Nothing in the wild hunts them: each creature that comes near a herd is told so, and forgets it when it is gone. And no summon, pet or companion of a player goes for one of them by itself; that is asked
+    /// where the animals are and not where they live, for one that was set free, or follows somebody, is far from there. Only for these pairs, one way: neither the game's own animals nor anybody else's
+    /// creatures notice. Asking one creature what it is takes as long as a whole herd's thinking, and there are dozens: so it is one after the other, a few in each step.
+    /// </summary>
+    private IEnumerable<bool> Truce(IReadOnlyList<EntityId> bodies, IReadOnlyList<WorldPosition> herds)
+    {
+        List<WorldPosition> places = [];
+        foreach (var one in bodies)
+            if (world.PositionOf(one) is { } at && !places.Exists(l => l.DistanceTo(at) <= SameLook)) places.Add(at);
+        List<Bystander>? near = null;
+        if (_crowd.Asks(herds, places, PeaceWithin))
         {
-            HoldsHelpers([arrived]);
-            return;
+            while (_crowd.Out) yield return false;
+            near = _crowd.Takes();
         }
-        if (bodies.Count > 0) HoldsHelpers(bodies);
-        // Nothing in the wild hunts them. Each creature that comes near a herd is told so, and forgets it when it is gone.
-        if (bodies.Count == 0 || _peace++ % 2 != 0 || !Capabilities.Is("kiln.creatures") || !Factions.Available) return;
+        near ??= Crowd(herds, places);
+        yield return true;
+        foreach (var (who, home, beside) in near)
+        {
+            Calms(who, home, beside, bodies);
+            yield return true;
+        }
+    }
+
+    /// <summary>What a creature has that is on somebody's side.</summary>
+    internal const string OfASide = "Faction";
+
+    /// <summary>The same as <see cref="CrowdSearch"/>, in the step itself.</summary>
+    private static List<Bystander> Crowd(IReadOnlyList<WorldPosition> herds, List<WorldPosition> places)
+    {
+        List<Bystander> near = [];
+        foreach (var who in World.Find(OfASide))
+        {
+            if (who.IsPlayer || !World.TryGetPosition(who, out var at)) continue;
+            var (home, beside) = (false, false);
+            foreach (var herd in herds) home |= herd.DistanceTo(at) <= PeaceWithin;
+            foreach (var place in places) beside |= place.DistanceTo(at) <= PeaceWithin;
+            if (home || beside) near.Add(new(who, home, beside));
+        }
+        return near;
+    }
+
+    private void Calms(EntityId who, bool home, bool beside, IReadOnlyList<EntityId> bodies)
+    {
+        // Not between those that have come for one of them and what they came for.
+        if (_raiders.Contains(who)) return;
         try
         {
-            foreach (var home in herds)
-                foreach (var foe in Foes.Near(home, PeaceWithin))
-                    // Not between those that have come for one of them and what they came for.
-                    if (!_raiders.Contains(foe))
-                        foreach (var body in bodies) Factions.RelatePair(foe, body, Relation.Neutral, PeaceLasts);
+            if (Creatures.Of(who).Inspect() is not { } creature || Creatures.Template(creature.Template) is not { } kind || kind.Flags.HasFlag(CreatureFlags.Weakspot)) return;
+            var helps = beside && !_guarded.Contains(who) && Helpers.Is(creature);
+            if (!helps && !(home && Foes.Is(creature))) return;
+            foreach (var body in bodies)
+                if (body != who) Factions.RelatePair(who, body, Relation.Neutral, PeaceLasts);
+            // That doesn't take a target from it that it has already.
+            if (helps && bodies.Contains(creature.Target)) Creatures.Of(who).ForgetTarget(creature.Target);
         }
-        catch (Exception e) when (e is KilnUnavailableException or InvalidOperationException or ArgumentException) { log.Debug($"Creatures near wild horses: {e.Message}"); }
+        // One of the two is gone since.
+        catch (Exception e) when (e is NotSupportedException or InvalidOperationException or ArgumentException or KeyNotFoundException) { log.Debug($"A creature near wild animals: {e.Message}"); }
     }
 
     /// <summary>Kiln notes from here on who has called what, or the first totem of a session is nobody's.</summary>
@@ -1019,31 +1085,5 @@ internal sealed partial class LiveWild(LiveWorld world, LiveSaddle saddle, Logge
             log.Info($"A player's helper struck a wild animal, and that does nothing: {creature?.TemplateName ?? cause?.TemplateName ?? "unknown"} ({by}) at {_bodies.GetValueOrDefault(e.Target)?.Mount.Key ?? "one"} {e.Target}. Said once in each world.");
         }
         return blow;
-    }
-
-    /// <summary>No summon, pet or companion of a player goes for one of these by itself. Asked where the animals are and not where they live: one that was set free, or follows somebody, is far from there.
-    /// Only for these pairs, one way: neither the game's own animals nor anybody else's creatures notice.</summary>
-    private void HoldsHelpers(IReadOnlyList<EntityId> bodies)
-    {
-        if (!Capabilities.Is("kiln.npcai") || !Factions.Available) return;
-        List<WorldPosition> looked = [];
-        HashSet<EntityId> held = [];
-        foreach (var one in bodies)
-        {
-            if (world.PositionOf(one) is not { } at || looked.Exists(l => l.DistanceTo(at) <= SameLook)) continue;
-            looked.Add(at);
-            foreach (var helper in Helpers.Near(at, PeaceWithin))
-            {
-                if (_raiders.Contains(helper.Entity) || _guarded.Contains(helper.Entity) || !held.Add(helper.Entity)) continue;
-                try
-                {
-                    foreach (var body in bodies) Factions.RelatePair(helper.Entity, body, Relation.Neutral, PeaceLasts);
-                    // That doesn't take a target from it that it has already.
-                    if (bodies.Contains(helper.Target)) Creatures.Of(helper.Entity).ForgetTarget(helper.Target);
-                }
-                // One of the two is gone since.
-                catch (Exception e) when (e is NotSupportedException or InvalidOperationException or ArgumentException or KeyNotFoundException) { log.Debug($"A player's helper near wild animals: {e.Message}"); }
-            }
-        }
     }
 }

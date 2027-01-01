@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: MIT
+using System.Diagnostics;
 using Kiln;
 
 namespace WarHorse;
@@ -19,16 +20,28 @@ internal sealed class Alone(string what, Func<Logger?> log, Action? ends = null,
     private long _restsUntil = long.MinValue;
     private int _faults;
     private bool _said;
+    private JobCost? _cost;
+    private uint _runs;
 
     internal string What => what;
-    internal bool Goes => _clock() >= _restsUntil;
+
+    /// <summary>Where it runs: its time is counted there (<see cref="JobTimes"/>).</summary>
+    internal Side Side { get; init; }
+
+    /// <summary>False for a job that is only the frame round others which are counted by themselves: else their time would be there twice.</summary>
+    internal bool Counted { get; init; } = true;
+
+    internal bool Goes => _restsUntil == long.MinValue || _clock() >= _restsUntil;
 
     /// <returns>It ran to its end.</returns>
     internal bool Does(Action job)
     {
         if (!Goes) return false;
+        var counts = Counted && JobTimes.Counts(_runs++);
+        var (began, had) = counts ? (Stopwatch.GetTimestamp(), GC.GetAllocatedBytesForCurrentThread()) : default;
         try { job(); }
         catch (Exception e) when (e is not OutOfMemoryException) { return Failed(e); }
+        finally { if (counts) (_cost ??= JobTimes.Of(what, Side)).Add(Stopwatch.GetTimestamp() - began, GC.GetAllocatedBytesForCurrentThread() - had); }
         _faults = 0;
         return true;
     }

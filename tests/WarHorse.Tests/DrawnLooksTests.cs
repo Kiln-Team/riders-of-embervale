@@ -37,7 +37,15 @@ public sealed class DrawnLooksTests : ILookHost
         _kilnSays = drawn;
     }
 
-    private void Later() => _looks.Step(DrawnLooks.LooksEvery);
+    private void Later() => Goes(_looks, DrawnLooks.LooksEvery);
+
+    /// <summary>A round of the screen, a step of the tick thread that answers it, and the round after that.</summary>
+    internal static void Goes(DrawnLooks looks, double seconds)
+    {
+        looks.Step(seconds);
+        looks.Reads();
+        looks.Step(0);
+    }
 
     /// <summary>The pegasus' armour never came on, and no log said a word of it.</summary>
     [Fact]
@@ -45,7 +53,7 @@ public sealed class DrawnLooksTests : ILookHost
     {
         List<string> log = [];
         var looks = new DrawnLooks(this, Models, log.Add);
-        void For(double seconds) { for (var t = 0.0; t < seconds; t += DrawnLooks.LooksEvery) looks.Step(DrawnLooks.LooksEvery); }
+        void For(double seconds) { for (var t = 0.0; t < seconds; t += DrawnLooks.LooksEvery) Goes(looks, DrawnLooks.LooksEvery); }
         _drawn[Horse] = new(Bay, T1, LookState.Comes);
         For(8);
         Assert.Empty(log);
@@ -85,6 +93,7 @@ public sealed class DrawnLooksTests : ILookHost
         // Kiln says it in the step in which the new one is there: nobody waits for the next look.
         _drawn[Horse] = new(L1, L1, LookState.There);
         _kilnSays!(Horse);
+        _looks.Step(0);
         Assert.Equal([(Horse, "l1")], _said);
         Assert.Equal("l1", _looks.ArmorOn(Horse));
 
@@ -108,18 +117,18 @@ public sealed class DrawnLooksTests : ILookHost
         var looks = new DrawnLooks(this, models);
         Assert.Null(looks.MountOf(Horse));
         (_drawn[Horse], _drawn[Second]) = (new(HorseModels.IdOf("models/warhorse"), Guid.Empty, LookState.There), new(HorseModels.IdOf("models/strider"), Guid.Empty, LookState.There));
-        looks.Step(1);
+        Goes(looks, 1);
         Assert.Equal(("horse", Strider.Key), (looks.MountOf(Horse)!.Key, looks.MountOf(Second)!.Key));
 
         var armed = models.ModelOn(Strider.Coat, Strider.Coat, "t1")!.Value;
         _drawn[Second] = new(armed, armed, LookState.There);
-        looks.Step(1);
+        Goes(looks, 1);
         Assert.Equal(Strider.Key, looks.MountOf(Second)!.Key);
 
         // Another creature got that number, and the horse is gone.
         _drawn[Second] = new(Guid.NewGuid(), Guid.Empty, LookState.There);
         _drawn.Remove(Horse);
-        looks.Step(1);
+        Goes(looks, 1);
         Assert.Null(looks.MountOf(Second));
         Assert.Null(looks.MountOf(Horse));
     }
@@ -135,22 +144,24 @@ public sealed class DrawnLooksTests : ILookHost
 
         Then(false, false);
         (_drawn[Horse], _drawn[Second]) = (new(tack, Guid.Empty, LookState.There), new(HorseModels.IdOf("models/wild_bay"), Guid.Empty, LookState.There));
-        looks.Step(DrawnLooks.LooksEvery);
+        Goes(looks, DrawnLooks.LooksEvery);
         Then(true, false);
         // A wild one is tamed, and the other gets an armour, which this screen has to load first.
         (_drawn[Horse], _drawn[Second]) = (new(tack, t1, LookState.Comes), new(tack, tack, LookState.There));
         _kilnSays!(Second);
+        looks.Step(0);
         Then(true, true);
         _drawn[Horse] = new(t1, t1, LookState.There);
         _kilnSays!(Horse);
+        looks.Step(0);
         Then(false, true);
         // One that goes out of sight, and a game that can't say any more.
         _drawn[Horse] = new(tack, Guid.Empty, LookState.There);
         _drawn.Remove(Second);
-        looks.Step(DrawnLooks.LooksEvery);
+        Goes(looks, DrawnLooks.LooksEvery);
         Then(true, false);
         _ready = false;
-        looks.Step(DrawnLooks.LooksEvery);
+        Goes(looks, DrawnLooks.LooksEvery);
         Then(false, false);
     }
 
@@ -161,9 +172,9 @@ public sealed class DrawnLooksTests : ILookHost
         Later();
         Assert.Empty(_said);
         _drawn[Horse] = new(L1, L1, LookState.There);
-        _looks.Step(DrawnLooks.LooksEvery / 2);
+        Goes(_looks, DrawnLooks.LooksEvery / 2);
         Assert.Empty(_said);                            // Kiln doesn't say it for one that only comes into sight
-        _looks.Step(DrawnLooks.LooksEvery / 2);
+        Goes(_looks, DrawnLooks.LooksEvery / 2);
         Assert.Equal([(Horse, "l1")], _said);
     }
 
@@ -191,24 +202,27 @@ public sealed class DrawnLooksTests : ILookHost
         var looks = new DrawnLooks(this, models);
         void Then(bool first, bool second) => Assert.Equal((first, second), (looks.WearsNothing(Horse), looks.WearsNothing(Second)));
         (_drawn[Horse], _drawn[Second]) = (new(bare, Guid.Empty, LookState.There), new(tack, Guid.Empty, LookState.There));
-        looks.Step(DrawnLooks.LooksEvery);
+        Goes(looks, DrawnLooks.LooksEvery);
         Then(true, false);
         Assert.False(looks.InTack(Horse));
         Assert.Equal("pegasus", looks.MountOf(Horse)!.Key);
         // It is bare until its armour is loaded here.
         _drawn[Horse] = new(bare, l1, LookState.Comes);
         _kilnSays!(Horse);
+        looks.Step(0);
         Then(true, false);
         _drawn[Horse] = new(l1, l1, LookState.There);
         _kilnSays!(Horse);
+        looks.Step(0);
         Then(false, false);
         Assert.Equal("l1", looks.ArmorOn(Horse));
         _drawn[Horse] = new(bare, Guid.Empty, LookState.There);
         _kilnSays!(Horse);
+        looks.Step(0);
         Then(true, false);
         Assert.Null(looks.ArmorOn(Horse));
         _drawn.Remove(Horse);
-        looks.Step(DrawnLooks.LooksEvery);
+        Goes(looks, DrawnLooks.LooksEvery);
         Then(false, false);
     }
 
@@ -224,7 +238,7 @@ public sealed class DrawnLooksTests : ILookHost
         {
             var model = models.ModelOn(coat, coat, "l1")!.Value;
             _drawn[Horse] = new(model, model, LookState.There);
-            looks.Step(DrawnLooks.LooksEvery);
+            Goes(looks, DrawnLooks.LooksEvery);
         }
         Assert.Equal([("l1", false), ("l1", true)], said);
     }

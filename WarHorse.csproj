@@ -9,7 +9,7 @@
   <PropertyGroup>
     <KilnModId>kiln-warhorse</KilnModId>
     <KilnModName>Riders of Embervale</KilnModName>
-    <Version>1.0.0-beta.8</Version>
+    <Version>1.0.0-beta.9</Version>
     <Description>Tame a wild animal of Embervale and ride it: horse, fox, snow leopard, crocodile, scorpion or turtle, and with luck a very rare pegasus that flies. Each is won in its own way, and each can do something the others can't. Blow your War Horn to open your stable, call your mount, and it comes to carry you, with the name you gave it and the armor you put on it. And when you want more, trap a dragon, wear her down, climb on her back and win her over high up in the sky. This is a public beta: back up your world first.</Description>
     <Authors>Frostdev</Authors>
     <AssemblyName>WarHorse</AssemblyName>
@@ -60,6 +60,8 @@
     <EmbeddedResource Include="mounts/own/*.json" LogicalName="own/%(Filename)%(Extension)" />
     <!-- The table of the music: what plays when, and how loud (src/Music/Score.cs). -->
     <EmbeddedResource Include="src/Music/score.json" LogicalName="music.json" />
+    <!-- What a server was seen to compile in the middle of its steps (src/FirstTimes.cs). -->
+    <EmbeddedResource Include="src/first-times.txt" LogicalName="first-times.txt" />
     <None Include="LICENSE;CREDITS.md" CopyToOutputDirectory="PreserveNewest" />
     <!-- The fire and the dust of blocks/vfx.json: Kiln.Sdk doesn't pack this folder by itself. -->
     <None Update="shaders/build/*.spv" CopyToOutputDirectory="PreserveNewest" />

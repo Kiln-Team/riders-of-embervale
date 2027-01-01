@@ -212,10 +212,10 @@ public sealed class ScreenTests
         now += HorsesInSight.Forgets / 2;
         sight.See(other, HorseClips.IdleId);
         now += HorsesInSight.Forgets / 2 + 0.01;
-        sight.Tick();
+        sight.Round();
         Assert.Equal([other], sight.All);
         now += HorsesInSight.Drops;
-        sight.Tick();
+        sight.Round();
         Assert.Null(sight.Bearing(horse));
     }
 

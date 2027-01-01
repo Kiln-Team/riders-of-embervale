@@ -5,8 +5,12 @@ using Kiln;
 
 namespace WarHorse;
 
-/// <summary>A dragon's breath through Kiln.Vfx, on this screen alone.</summary>
-internal sealed class LiveBreaths(Logger log) : IFireScreen, IFeltScreen, IChargeScreen, ICloudScreen, INightScreen, IBurntScreen, IGroundLightScreen, IHarpoonScreen
+/// <summary>
+/// A dragon's breath through Kiln.Vfx, on this screen alone. There are two: one has the camera and is the game's main thread's, for what goes through the view and for the films; the other draws all the rest, in the round of
+/// this screen (<see cref="ScreenRound"/>). What each has said and seen is its own.
+/// </summary>
+/// <param name="eyes">The one with the camera. Null: it is this one.</param>
+internal sealed class LiveBreaths(Logger log, LiveBreaths? eyes = null) : IFireScreen, IFeltScreen, IChargeScreen, ICloudScreen, INightScreen, IBurntScreen, IGroundLightScreen, IHarpoonScreen
 {
     private static readonly string[] s_numbers = ["number0", "number1", "number2", "number3", "number4", "number5", "number6", "number7"];
 
@@ -15,7 +19,7 @@ internal sealed class LiveBreaths(Logger log) : IFireScreen, IFeltScreen, ICharg
     private static readonly Color s_flame = new(0xff, 0x6a, 0x1c), s_core = new(0xff, 0xa8, 0x46), s_edge = new(0xff, 0x46, 0x10);
 
     private readonly HashSet<string> _said = [];
-    private readonly DragonCamera _camera = new(new LiveOwnCamera(), log.Info);
+    private readonly DragonCamera? _camera = eyes is null ? new(new LiveOwnCamera(), log.Info) : null;
     private readonly CameraRoom _room = new();
 
     /// <summary>Not World.Position: that answers on the server's tick alone, and in a game that is the server as well this side is another thread.</summary>
@@ -23,11 +27,22 @@ internal sealed class LiveBreaths(Logger log) : IFireScreen, IFeltScreen, ICharg
     {
         if (Client.HasLocalPlayer && Vfx.ScreenSlotOf(Client.LocalPlayer, Slot.Head, out _) is { } drawn) return _here = drawn.Position;
         // The player can move while the film is up. If they are out of view, never mistake the camera high above them for their position.
-        if (_camera.Films) return Client.HasLocalPlayer ? _here : null;
+        if (Films) return Client.HasLocalPlayer ? _here ?? eyes?._filmed?.At : null;
         return _here = Seen();
     }
 
     private WorldPosition? _here;
+    private sealed record Stood(WorldPosition At);
+    /// <summary>Where the player stood as the film began, and whether there is one: the other one asks for that on its own thread.</summary>
+    private volatile Stood? _filmed;
+    private volatile bool _filming;
+
+    private void Filming()
+    {
+        var films = _camera is { Films: true };
+        if (films && !_filming) _filmed = _here is { } at ? new(at) : null;
+        _filming = films;
+    }
 
     /// <summary>The picture that was drawn last.</summary>
     internal static CameraVisualSnapshot? Picture() => Capabilities.Is("camera.rendered_snapshot") && Camera.GetVisual() is { Ok: true, Snapshot: { } picture } ? picture : null;
@@ -133,30 +148,45 @@ internal sealed class LiveBreaths(Logger log) : IFireScreen, IFeltScreen, ICharg
         }
     }
 
-    public void Shake(double now, double metres, double hertz, double down) => _camera.Shake(now, metres, hertz, down);
-    public void Knock(double now, Vector3 way, double metres, bool thrown) => _camera.Knock(now, way, metres, thrown);
+    // Only the one with the camera moves the view: the other one's feelings are the same, and are felt there already.
+    public void Shake(double now, double metres, double hertz, double down) => _camera?.Shake(now, metres, hertz, down);
+    public void Knock(double now, Vector3 way, double metres, bool thrown) => _camera?.Knock(now, way, metres, thrown);
 
     /// <summary>A film shot (<see cref="DiveShow"/>) shares the one camera with all of this.</summary>
-    internal void Film(CameraOverride view) => _camera.Film(view);
-    internal void FilmEnds() => _camera.FilmEnds();
-    internal void FilmKicks(Vector3 metres, double rises, double falls) => _camera.FilmKicks(metres, rises, falls);
-    internal bool Films => _camera.Films;
+    internal void Film(CameraOverride view)
+    {
+        _camera?.Film(view);
+        Filming();
+    }
+    internal void FilmEnds()
+    {
+        _camera?.FilmEnds();
+        Filming();
+    }
+    internal void FilmKicks(Vector3 metres, double rises, double falls) => _camera?.FilmKicks(metres, rises, falls);
+    internal bool Films => _camera?.Films ?? eyes is { _filming: true };
     /// <summary>And so does the view of whoever stands at a harpoon.</summary>
-    internal void Sees(CameraOverride? view) => _camera.Sees(view);
-    internal void Kicks(Vector3 metres, double rises, double falls) => _camera.Kicks(metres, rises, falls);
-    internal void Widens(double degrees) => _camera.Widens(degrees);
+    internal void Sees(CameraOverride? view) => _camera?.Sees(view);
+    internal void Kicks(Vector3 metres, double rises, double falls) => _camera?.Kicks(metres, rises, falls);
+    internal void Widens(double degrees) => _camera?.Widens(degrees);
 
     /// <summary>The camera has something to do: <see cref="Look"/> is wanted at the next step.</summary>
-    public bool Looking => _room.Any || _camera.Busy;
+    public bool Looking => _room.Any || _camera is { Busy: true };
 
     /// <summary>The view as it is to be now: the shake of her blows, and the room the camera gives her while she fights close by.</summary>
     public void Look(double now, bool near, bool saddled)
     {
-        _camera.Stands(near || _room.Any ? _room.Step(now, near, saddled || NeedsOwnView(), GameCamera()) : null);
-        _camera.Step(now);
+        if (_camera is not { } camera) return;
+        camera.Stands(near || _room.Any ? _room.Step(now, near, saddled || NeedsOwnView(), GameCamera()) : null);
+        camera.Step(now);
+        Filming();
     }
 
-    public void StopLooking() => _camera.Stop();
+    public void StopLooking()
+    {
+        _camera?.Stop();
+        Filming();
+    }
 
     /// <summary>In a menu or dead there is nothing to see of her; and an arrow goes where the game's own camera looks.</summary>
     private static bool NeedsOwnView()
@@ -372,24 +402,30 @@ internal static class DragonShows
     private static RageSays _says = new();
     private static RageHeard _heard = new();
     private static readonly ConcurrentQueue<(RageWord Word, double At, double RoundTrip)> s_rage = new();
+    // Drawn in the round of this screen (Shown): all of it is the round's.
+    private static LiveBreaths? _screen;
     private static DragonBreaths? _breaths;
     private static FireRoom? _room;
     private static DragonFeels? _feels;
     private static DragonCharges? _charges;
     private static NightShow? _night;
     private static RedSky? _sky;
-    /// <summary>The world has been left since the last step.</summary>
-    private static volatile bool _left;
     private static TreesSeen? _trees;
     private static DragonClouds? _clouds;
     private static DragonGrass? _grass;
     private static BurntSeen? _burntSeen;
     private static GroundLights? _lights;
     private static WildStrips? _strips;
-    private static LiveBreaths? _screen;
+    private static HarpoonShow? _harpoons;
+    // The game's main thread's (Parts): the camera, what goes through the view, and the films, which are cut to the picture.
+    private static LiveBreaths? _eyes;
+    /// <summary>What of her fire and of her weight goes through this player's view, worked out by itself: from the same words and the same picture as what the round draws, so that it is in the camera in the step it is told in.</summary>
+    private static DragonBreaths? _burns;
+    private static DragonFeels? _felt;
     private static DiveShow? _dive;
     private static FinishShow? _finish;
-    private static HarpoonShow? _harpoons;
+    /// <summary>The world has been left since the last step of the main thread, and since the last round.</summary>
+    private static volatile bool _left, _leftShown;
     private static volatile bool _holds;
     /// <summary>Whether this player holds interact down. Any thread.</summary>
     internal static void Holds(bool interact) => _holds = interact;
@@ -398,8 +434,8 @@ internal static class DragonShows
     /// <summary>They want no more of that scene.</summary>
     internal static Action SkipsFinish { get; set; } = static () => { };
     private static bool _near, _saddled;
-    /// <summary>When this step is, and how much a fire close by shakes the view in it.</summary>
-    private static double _now, _trembles;
+    /// <summary>When this step of the main thread is.</summary>
+    private static double _now;
 
     /// <summary>What the panels of this player's screen know for the camera: a dragon fights close by; they sit in a saddle. Said at every step (src/Kit/KitClient.cs).</summary>
     internal static void Fight(bool near, bool saddled) => (_near, _saddled) = (near, saddled);
@@ -419,7 +455,10 @@ internal static class DragonShows
 
     internal static void Attach(Logger log)
     {
-        _screen = new(log);
+        _eyes = new(log);
+        var view = new ViewAlone(_eyes);
+        (_burns, _felt) = (new DragonBreaths(view), new DragonFeels(view, viewAlone: true));
+        _screen = new(log, _eyes);
         _burntSeen = new(_screen);
         _screen.Lights = _lights = new(_screen);
         _strips = new(_screen);
@@ -431,16 +470,16 @@ internal static class DragonShows
         _night = new(_screen, Random.Shared);
         _sky = new(new LiveSky(log, _screen), Random.Shared);
         _harpoons = new HarpoonShow(_screen);
-        _dive = new(new LiveDiveScreen(_screen, log));
-        _finish = new(new LiveDiveScreen(_screen, log), _screen, _screen.Ground, static () => SkipsFinish(), log.Info);
+        _dive = new(new LiveDiveScreen(_eyes, log));
+        _finish = new(new LiveDiveScreen(_eyes, log), _eyes, _eyes.Ground, static () => SkipsFinish(), log.Info);
         _channel = Network.Channel(ChannelName, version: "17")
-            .Register<DragonBreathWord>((word, _) => _breaths?.Hear(word), NetDirection.ToClient)
-            .Register<DragonAimWord>((word, _) => _breaths?.Hear(word), NetDirection.ToClient)
+            .Register<DragonBreathWord>((word, _) => { _burns?.Hear(word); _breaths?.Hear(word); }, NetDirection.ToClient)
+            .Register<DragonAimWord>((word, _) => { _burns?.Hear(word); _breaths?.Hear(word); }, NetDirection.ToClient)
             .Register<DragonChargeWord>((word, _) => { _charges?.Hear(word); _night?.Hear(word); }, NetDirection.ToClient)
             .Register<DragonNightWord>((word, _) => _night?.Hear(word), NetDirection.ToClient)
             .Register<DragonFeltWord>((word, _) => Hear(word, ridden: word.What == DragonDoes.Bomb), NetDirection.ToClient)
             .Register<DragonStruckWord>((word, _) => _feels?.Hear(word), NetDirection.ToClient)
-            .Register<DragonLandedWord>((word, _) => _feels?.Hear(word), NetDirection.ToClient)
+            .Register<DragonLandedWord>((word, _) => { _felt?.Hear(word); _feels?.Hear(word); }, NetDirection.ToClient)
             .Register<DragonFellsWord>((word, _) => _trees?.Hear(word), NetDirection.ToClient)
             .Register<DragonCloudWord>((word, _) => _clouds?.Hear(word), NetDirection.ToClient)
             .Register<DragonBurntWord>((word, _) => _burntSeen?.Hear(word), NetDirection.ToClient)
@@ -448,7 +487,6 @@ internal static class DragonShows
             .Register<RageWord>((word, context) => s_rage.Enqueue((word, AirRush.Now, context.Sender.RoundTrip?.TotalSeconds ?? 0)), NetDirection.ToClient);
         _channel.Ready += Joined;
         Network.Disconnected += Left;
-        Network.Disconnected += LeftHarpoons;
         // Never raised on a dedicated server.
         Client.Tick += OnStep;
     }
@@ -470,25 +508,37 @@ internal static class DragonShows
             try { _finish?.End(); }
             finally
             {
-                _screen?.StopLooking();
-                try { _sky?.End(); }
-                finally { _feels?.End(); }
+                _felt?.End();
+                _eyes?.StopLooking();
             }
         }
     }
+
+    /// <summary>The same for what the round draws. For whoever owns that (<see cref="ScreenRound.Leaves"/>).</summary>
+    internal static void LeftShown()
+    {
+        try { _sky?.End(); }
+        finally
+        {
+            try { _feels?.End(); }
+            finally { _harpoons?.End(); }
+        }
+    }
+
     // Any thread.
     private static void Leaves()
     {
         _sky?.Leaves();
         _dive?.Leaves();
         _finish?.Leaves();
+        _felt?.WorldLeft();
         _feels?.WorldLeft();
         s_rage.Clear();
         _heard = new();
         _burntSeen?.WorldLeft();
         _strips?.Left();
         HarpoonsSeen.Forgets();
-        _left = true;
+        (_left, _leftShown) = (true, true);
     }
 
     internal static void Tell(DragonBurntWord word) => _channel?.SendToAll(word);
@@ -522,6 +572,7 @@ internal static class DragonShows
 
     private static void Hear(DragonFeltWord word, bool ridden = false)
     {
+        _felt?.Hear(word, ridden);
         _feels?.Hear(word, ridden);
         _grass?.Hear(word, AirRush.Now);
         if (ridden) _dive?.Ridden(word);
@@ -538,101 +589,137 @@ internal static class DragonShows
     internal static void Tell(DragonStruckWord word) => _channel?.SendNear(word.At, Hits, word);
 
     /// <summary>The view of whoever stands at a harpoon, at every step; null: they don't.</summary>
-    internal static void Sees(CameraOverride? view) => _screen?.Sees(view);
+    internal static void Sees(CameraOverride? view) => _eyes?.Sees(view);
     /// <summary>And it kicks (<see cref="DragonCamera.Kicks"/>): so far, for whoever wants all of what they feel of her.</summary>
     internal static void Kicks(Vector3 metres, double rises, double falls)
     {
-        if (DragonFeel.Share(_screen?.Wanted ?? default) is > 0 and var wanted) _screen?.Kicks(metres * (float)wanted, rises, falls);
+        if (DragonFeel.Share(_eyes?.Wanted ?? default) is > 0 and var wanted) _eyes?.Kicks(metres * (float)wanted, rises, falls);
     }
 
-    // At each step of the world on this screen, on the game's main thread: an effect that begins here is this player's alone, also in a game that is the server as well.
+    // At each step of the world on this screen, on the game's main thread. Kiln takes a camera from nowhere else, and a shake or a cut that came with the round would be one picture late.
     private static void OnStep(in TickInfo tick)
     {
         while (s_rage.TryDequeue(out var item))
             if (_heard.Read(item.Word, item.At, item.RoundTrip, AirRush.Now) is { } sign) Hear(sign);
-        if (_breaths is not { } breaths || _feels is not { } feels || _charges is not { } charges || _screen is not { } screen || _room is not { } room || _trees is not { } trees || _clouds is not { } clouds || _grass is not { } grass || _night is not { } night || _sky is not { } sky || _lights is not { } lights || _strips is not { } strips || _burntSeen is not { } burnt || !breaths.Any && !room.Any && !feels.Any && !charges.Any && !night.Any && !sky.Any && !trees.Any && !clouds.Any && !grass.Any && !lights.Any && !strips.Any && !burnt.Any && _dive is not { Any: true } && _finish is not { Any: true } && !HarpoonsSeen.Any && _harpoons is not { Any: true } && !_left && !_near && !screen.Looking) return;
-        (_now, _trembles) = (AirRush.Now, 0);
+        if (_eyes is not { } eyes || _burns is not { Any: true } && _felt is not { Any: true } && _dive is not { Any: true } && _finish is not { Any: true } && !_left && !_near && !eyes.Looking) return;
+        _now = AirRush.Now;
         foreach (var (alone, does) in _parts) alone.Does(does);
     }
 
     private static (Alone Alone, Action Does)[] _parts = [];
 
-    /// <summary>One after the other in each step, and each by itself: one that goes wrong ends what it has begun, rests, and begins anew, and the others go on. It is only the picture of a fight, and the fight
-    /// itself is the server's.</summary>
+    /// <summary>What stays on the game's main thread, one after the other in each step, and each by itself: one that goes wrong ends what it has begun, rests, and begins anew, and the others go on. It is only the picture of a fight, and
+    /// the fight itself is the server's.</summary>
     private static (Alone, Action)[] Parts(Logger log)
     {
         Alone One(string what, Action? ends = null) => new(what, () => log, ends);
         return
         [
-            (One("What is left on the screen of the world before"), Clears),
-            (One("The fire of dragons", static () =>
+            (One("The view that is left of the world before"), Clears),
+            (One("How a dragon's weight and fire shake the view", static () =>
             {
-                try { _breaths?.End(); }
-                finally
-                {
-                    try { _trees?.End(); }
-                    finally { _room?.Stop(); }
-                }
-            }), Fires),
-            (One("The weight of a dragon, as it is felt", static () => _feels?.End()), static () => _feels?.Step(_now, _trembles)),
-            (One("The sign before a dragon's fire", static () => _charges?.End()), static () => { if (_charges is { Any: true } charges) charges.Step(_now); }),
-            (One("The night of a dragon", static () => _night?.End()), static () => { if (_night is { Any: true } night) night.Step(_now); }),
-            (One("The red sky", static () => _sky?.End()), static () => { if (_sky is { Any: true } sky) sky.Step(_now); }),
-            (One("The dust and earth of a dragon", static () => _clouds?.End()), static () => _clouds?.Step(_now)),
-            (One("The grass under a dragon", static () => _grass?.End()), static () => _grass?.Step(_now)),
-            (One("The scene of a dragon's dive", static () => _dive?.End()), static () => { if (_dive is { Any: true } dive) dive.Step(_now, DragonFeel.Share(_screen?.Wanted ?? default)); }),
-            (One("The scene of a dragon's end", static () => _finish?.End()), static () => { if (_finish is { Any: true } finish) finish.Step(_now, _holds, DragonFeel.Share(_screen?.Wanted ?? default)); }),
-            (One("The wider view of a dive"), static () => _screen?.Widens(_dive?.Wider(_now) ?? 0)),
-            (One("Ground that dragons have burnt"), static () => { if (_burntSeen is { Any: true } burnt) burnt.Step(_now); }),
-            (One("Ground that burns"), static () => { if (_strips is { Any: true } strips) strips.Step(); }),
-            (One("The light of burning ground", static () => _lights?.End()), static () => { if (_lights is { Any: true } lights) lights.Step(_now); }),
-            (One("The harpoons of a dragon's trap", static () => HarpoonsSeen.Forgets()), HarpoonsSeen.Step),
-            (One("What is heard of the harpoons, and flies at them", static () => _harpoons?.End()), static () => { if (HarpoonsSeen.Any || _harpoons is { Any: true }) _harpoons?.Step(HarpoonsSeen.All, HarpoonsSeen.Now); }),
-            (One("The view beside a dragon", static () => _screen?.StopLooking()), static () => _screen?.Look(_now, _near, _saddled)),
+                try { _burns?.End(); }
+                finally { _felt?.End(); }
+            }), Shakes),
+            (One("The scene of a dragon's dive", static () => _dive?.End()), static () => { if (_dive is { Any: true } dive) dive.Step(_now, DragonFeel.Share(_eyes?.Wanted ?? default)); }),
+            (One("The scene of a dragon's end", static () => _finish?.End()), static () => { if (_finish is { Any: true } finish) finish.Step(_now, _holds, DragonFeel.Share(_eyes?.Wanted ?? default)); }),
+            (One("The wider view of a dive"), static () => _eyes?.Widens(_dive?.Wider(_now) ?? 0)),
+            (One("The view beside a dragon", static () => _eyes?.StopLooking()), static () => _eyes?.Look(_now, _near, _saddled)),
         ];
     }
 
-    private static void LeftHarpoons(NetPeer server) => EndHarpoons();
-
-    private static void EndHarpoons()
-    {
-        try { _harpoons?.End(); }
-        finally { _screen?.StopLooking(); }
-    }
+    /// <summary>What is drawn and heard of her on this screen, in the round beside the game (<see cref="ScreenRound"/>). An effect that begins there is this player's alone, also in a game that is the server as well.</summary>
+    internal static (Alone, Action)[] Shown(Func<Logger?> log) =>
+    [
+        ScreenRound.Job("What is left on the screen of the world before", log, ClearsShown),
+        ScreenRound.Job("The fire of dragons", log, Fires, static () =>
+        {
+            try { _breaths?.End(); }
+            finally
+            {
+                try { _trees?.End(); }
+                finally { _room?.Stop(); }
+            }
+        }),
+        ScreenRound.Job("The weight of a dragon, as it is felt", log, static () => _feels?.Step(AirRush.Now), static () => _feels?.End()),
+        ScreenRound.Job("The sign before a dragon's fire", log, static () => { if (_charges is { Any: true } charges) charges.Step(AirRush.Now); }, static () => _charges?.End()),
+        ScreenRound.Job("The night of a dragon", log, static () => { if (_night is { Any: true } night) night.Step(AirRush.Now); }, static () => _night?.End()),
+        ScreenRound.Job("The red sky", log, static () => { if (_sky is { Any: true } sky) sky.Step(AirRush.Now); }, static () => _sky?.End()),
+        ScreenRound.Job("The dust and earth of a dragon", log, static () => { if (_clouds is { Any: true } clouds) clouds.Step(AirRush.Now); }, static () => _clouds?.End()),
+        ScreenRound.Job("The grass under a dragon", log, static () => { if (_grass is { Any: true } grass) grass.Step(AirRush.Now); }, static () => _grass?.End()),
+        ScreenRound.Job("Ground that dragons have burnt", log, static () => { if (_burntSeen is { Any: true } burnt) burnt.Step(AirRush.Now); }),
+        ScreenRound.Job("Ground that burns", log, static () => { if (_strips is { Any: true } strips) strips.Step(); }),
+        ScreenRound.Job("The light of burning ground", log, static () => { if (_lights is { Any: true } lights) lights.Step(AirRush.Now); }, static () => _lights?.End()),
+        ScreenRound.Job("The harpoons of a dragon's trap", log, HarpoonsSeen.Step, HarpoonsSeen.Forgets),
+        ScreenRound.Job("What is heard of the harpoons, and flies at them", log, static () => { if (HarpoonsSeen.Any || _harpoons is { Any: true }) _harpoons?.Step(HarpoonsSeen.All, HarpoonsSeen.Now, HarpoonsSeen.Eyes); }, static () => _harpoons?.End()),
+    ];
 
     private static void Clears()
     {
         if (!_left) return;
-        EndHarpoons();
-        _lights?.End();
-        _sky?.End(keepWords: true);
-        _dive?.End();
-        _finish?.End();
         _left = false;
+        try
+        {
+            _eyes?.StopLooking();
+            _dive?.End();
+            _finish?.End();
+        }
+        catch
+        {
+            _left = true;   // the rest of it is still to do
+            throw;
+        }
+    }
+
+    private static void ClearsShown()
+    {
+        if (!_leftShown) return;
+        _leftShown = false;
+        try
+        {
+            _harpoons?.End();
+            _lights?.End();
+            _sky?.End(keepWords: true);
+        }
+        catch
+        {
+            _leftShown = true;
+            throw;
+        }
+    }
+
+    /// <summary>What the camera is told of her in this step.</summary>
+    private static void Shakes()
+    {
+        if (_burns is not { } burns || _felt is not { } felt) return;
+        var trembles = 0.0;
+        if (burns.Any)
+        {
+            burns.Step(_now);
+            if (_eyes?.Here() is { } here && burns.Near(here) is { } fire)
+            {
+                if (fire.Bursts) felt.BurstsOut(fire.Away, _now);
+                trembles = felt.Trembles(fire.Away);
+            }
+        }
+        felt.Step(_now, trembles);
     }
 
     private static void Fires()
     {
         if (_breaths is not { } breaths || _room is not { } room || _trees is not { } trees || !breaths.Any && !room.Any && !trees.Any) return;
-        var at = _screen?.Here();
-        room.Begins(_now, at, breaths.WildBurns);
-        breaths.Step(_now);
-        trees.Step(_now);
+        var now = AirRush.Now;
+        room.Begins(now, _screen?.Here(), breaths.WildBurns);
+        breaths.Step(now);
+        trees.Step(now);
         room.Fits();
-        if (at is not { } here || breaths.Near(here) is not { } fire || _feels is not { } feels) return;
-        if (fire.Bursts) feels.BurstsOut(fire.Away, _now);
-        _trembles = feels.Trembles(fire.Away);
     }
 
-    internal static void Detach()
+    /// <summary>The mod goes: all that the round has begun. For whoever owns it (<see cref="ScreenRound.Leaves"/>).</summary>
+    internal static void EndShown()
     {
-        Client.Tick -= OnStep;
-        Network.Disconnected -= Left;
-        Network.Disconnected -= LeftHarpoons;
-        if (_channel is { } channel) channel.Ready -= Joined;
         _burntSeen?.End();
         _lights?.End();
-        (_burntSeen, _lights, _strips) = (null, null, null);
         _breaths?.End();
         _trees?.End();
         _room?.Stop();
@@ -642,11 +729,24 @@ internal static class DragonShows
         _sky?.End();
         _clouds?.End();
         _grass?.End();
+        _harpoons?.End();
+    }
+
+    internal static void Detach()
+    {
+        Client.Tick -= OnStep;
+        Network.Disconnected -= Left;
+        if (_channel is { } channel) channel.Ready -= Joined;
+        // The round has ended it by now; and where there was none, this does.
+        EndShown();
+        (_burntSeen, _lights, _strips, _harpoons) = (null, null, null, null);
         _dive?.End();
         _finish?.End();
-        _harpoons?.End();
-        (_dive, _finish, _harpoons) = (null, null, null);
-        _screen?.StopLooking();
+        _burns?.End();
+        _felt?.End();
+        (_dive, _finish, _burns, _felt) = (null, null, null, null);
+        _eyes?.StopLooking();
+        _eyes = null;
         (_near, _saddled) = (false, false);
         (_clouds, _grass, _night, _sky) = (null, null, null, null);
         (_channel, _breaths, _room, _feels, _charges, _trees, _screen) = (null, null, null, null, null, null, null);

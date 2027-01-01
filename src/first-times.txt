@@ -1,0 +1,359 @@
+# What .NET compiled in our world steps, seen on a server on which everything was done once: a type, a tab, its methods. Made by lab/first_times.py; read by src/FirstTimes.cs.
+Kiln.Abilities	BaseComponents EnsureProgram MakeOverride OrRemove RunProgram SetOverrides
+Kiln.Abilities+<>c__DisplayClass10_0	.ctor <RunProgram>b__0
+Kiln.Abilities+Programs	RegisterCore
+Kiln.AiRuntime	Spawned
+Kiln.BaseAltar	get_Entity get_Id
+Kiln.BaseInfo	get_DisplayName
+Kiln.BaseMembersCore	DerivedName
+Kiln.BiomeMap	.ctor Parse RawAt
+Kiln.Biomes	At Map Name
+Kiln.Biomes+<>c	<.cctor>b__19_0
+Kiln.BlockHandle	get_LeftOut
+Kiln.Build	Check Props Require get_Bases
+Kiln.BuildNative+Vec3	.ctor
+Kiln.CastShape	.ctor Ball Size get_HalfX get_HalfY get_HalfZ get_IsBox get_YawDegrees
+Kiln.CharacterStore	.cctor CheckModKey Need
+Kiln.Color	.cctor .ctor
+Kiln.CommandContext	get_Command
+Kiln.Commands+<>c__DisplayClass79_0	<Finish>b__0
+Kiln.Content	TryGetVoxelMaterials
+Kiln.Content+<LoadVoxelMaterialsAsync>d__115	MoveNext
+Kiln.DamageSetup	ToBytes Whole get_Blunt get_Cut get_Explosion get_Fire get_Fog get_Healing get_Ice get_Lightning get_Metal get_Pierce get_Poison get_Stone get_Wood set_Blunt
+Kiln.EntityTransform	.ctor
+Kiln.EntityWatch	Push
+Kiln.EntityWatch+<>c	<Compute>b__8_0
+Kiln.EventFilter	.ctor ForEntities get_Entities set_Entities
+Kiln.Events	Remove
+Kiln.Events+<>c__DisplayClass14_0`1[System.__Canon]	.ctor
+Kiln.FlightBody	.ctor
+Kiln.FlightProfile	.ctor
+Kiln.FlightReading	get_Phase get_Result get_Step set_Attitude set_AttitudeAhead set_Body set_CommandStep set_CommandedVelocity set_Contact set_Ground set_Height set_Landing set_MaxMetresPerSecond set_Mode set_Momentum set_Phase set_Pivot set_Place set_PositionAhead set_Profile set_Result set_SecondsAhead set_Step set_TakeOff set_Velocity set_VelocityDriven set_Walk
+Kiln.FlightState	.ctor get_Phase get_Result
+Kiln.FlightTakeOff	get_Mode
+Kiln.FlightVelocity	get_Attitude get_Look get_MetresPerSecond get_Pivot get_Place get_StayOnGround
+Kiln.GameTextStore	.cctor get_Languages get_Source get_Unavailable
+Kiln.Gameplay	Enable
+Kiln.GameplayNative	ComponentChange
+Kiln.GateGameTextSource	.cctor .ctor get_Languages get_Unavailable
+Kiln.GateGameTextSource+<>c	.cctor .ctor <.ctor>b__12_0
+Kiln.Health	.ctor get_Current
+Kiln.IdentitySources	IncarnationStamp
+Kiln.ImpactConfigs	Encode
+Kiln.ImpactOptions	.ctor get_Components get_Configs get_Faction get_Root get_Tag get_Track get_YawDegrees set_Configs set_Root set_Tag
+Kiln.ItemCosts+Runtime+<>c	<.cctor>b__27_0
+Kiln.ItemLabelData	.cctor CategoryField RarityField get_Unavailable
+Kiln.Items	ContainerName Require3 RequireV3
+Kiln.LandingCheck	set_Refusal set_Site set_Step set_WaterChecked
+Kiln.LiveModelColorsHost	Look get_IsClient get_NowMs get_ServerAvailable
+Kiln.LiveRideFlightApi	InspectFlight ReadFlight
+Kiln.LiveRideFlightApi+<>c__DisplayClass9_0	<InspectFlight>b__0
+Kiln.LookupCaps	.cctor Report
+Kiln.LootChestCore	Flush
+Kiln.ModLocale	Normalize
+Kiln.ModelColors	.ctor get_Duration get_FadeSeconds get_Pulse
+Kiln.NativeOfferWorld	.ctor get_Available get_ChangeFn get_W
+Kiln.NpcRuntime	Spawned
+Kiln.PetFollower	Arrived Forget
+Kiln.PetId	ToString
+Kiln.PetRequest	get_ExpectedStateRevision
+Kiln.PetRoster	Of
+Kiln.Pets	Request Require Roster
+Kiln.PetsGate	ActionOf
+Kiln.Places	Require get_Ready
+Kiln.PlayerAim	.ctor From
+Kiln.PlayerItem	.ctor
+Kiln.PredictionHistory	AddForHost
+Kiln.QueryPathPoint	.ctor
+Kiln.QueryPathResult	.ctor
+Kiln.RayRules	.cctor Check Finite Require
+Kiln.ReflectedEnum`1+<>c[Kiln.Biome]	.cctor .ctor <Load>b__9_0 <Load>b__9_1 <Load>b__9_2 <Load>b__9_3 <Load>b__9_4 <Load>b__9_5
+Kiln.ReflectedEnum`1+Map[Kiln.Biome]	.ctor
+Kiln.ReflectedEnum`1[Kiln.Biome]	<get_Current>b__8_0 Load TryFrom get_Current
+Kiln.ServerWorldLinks	get_MustWait
+Kiln.ShapeCastReading	.ctor set_StartedInside
+Kiln.ShroudReading	.ctor set_Level set_OnEdge set_WorldLevel
+Kiln.ShroudRules	Above Classify StopsBuilding
+Kiln.SlotFollow	Pass
+Kiln.SlotSeat	End get_Put
+Kiln.TickInfo	get_ClockDeltaTime
+Kiln.TypedHitRequest	.ctor get_Amount get_Attacker get_Blockable get_PushBack get_Reaction get_Target get_Type
+Kiln.TypedHits	.cctor Configs EnsureProgram Place Run Setup get_Blob
+Kiln.TypedHits+<>c	.cctor .ctor <EnsureProgram>b__20_1
+Kiln.TypedHits+<>c__DisplayClass15_0	.ctor
+Kiln.TypedHits+<>c__DisplayClass20_0	.ctor <EnsureProgram>b__0
+Kiln.VisualsCaps	Require
+Kiln.VisualsRuntime	IsModelColorsAvailable Millis RequireOwner RequireServerTick SendModelColors SetModelColors TouchColorsLocked Unloaded Validate WatchMod Winner
+Kiln.VisualsRuntime+<>c__DisplayClass287_0	.ctor
+Kiln.VisualsRuntime+ColorsEntity	.ctor
+Kiln.VisualsRuntime+ColorsEntry	.ctor
+Kiln.VoxelMaterialData	.cctor LoadAsync Start TryGet get_Source get_Unavailable
+Kiln.VoxelMaterialData+<>c__DisplayClass21_0	.ctor
+Kiln.VoxelMaterialData+<LoadAsync>d__20	MoveNext
+Kiln.VoxelMaterialData+ResourceVoxelMaterialSource	.cctor .ctor get_Unavailable
+Kiln.VoxelRayHit	.ctor
+Kiln.VoxelRayResult	.ctor
+Kiln.WaterReading	.ctor
+Kiln.World	Position Transform TryGetPosition
+Kiln.WorldIncarnationStamps	OpenInGame StampOf
+Kiln.WorldIncarnationStamps+<>c	<.ctor>b__9_0
+Kiln.WorldIncarnationStamps+Opened	.ctor get_Generation get_Id get_Session get_Status
+Kiln.WorldPosition	set_Y
+Kiln.WrapInfo	.ctor
+Kiln.WrapResult`1[System.__Canon]	.ctor
+System.Array+EmptyArray`1[System.Collections.Generic.KeyValuePair`2[Kiln.EntityId,System.Int64]]	.cctor
+System.Array+EmptyArray`1[System.Collections.Generic.KeyValuePair`2[Kiln.EntityId,System.ValueTuple`2[System.Double,System.Double]]]	.cctor
+System.Array+EmptyArray`1[System.Collections.Generic.KeyValuePair`2[Kiln.EntityId,System.ValueTuple`2[System.UInt32,System.__Canon]]]	.cctor
+System.Array+EmptyArray`1[System.Collections.Generic.KeyValuePair`2[Kiln.EntityId,System.ValueTuple`3[System.Numerics.Vector3,System.Double,System.Double]]]	.cctor
+System.Array+EmptyArray`1[System.Collections.Generic.KeyValuePair`2[Kiln.EntityId,System.__Canon]]	.cctor
+System.Array+EmptyArray`1[System.Collections.Generic.KeyValuePair`2[Kiln.EntityId,WarHorse.WildHerds+Falling]]	.cctor
+System.Array+EmptyArray`1[System.Collections.Generic.KeyValuePair`2[System.Guid,System.Double]]	.cctor
+System.Array+EmptyArray`1[System.Collections.Generic.KeyValuePair`2[System.Guid,System.__Canon]]	.cctor
+System.Array+EmptyArray`1[System.Collections.Generic.KeyValuePair`2[System.ValueTuple`3[Kiln.CharacterKey,System.Guid,System.Boolean],System.Double]]	.cctor
+System.Array+EmptyArray`1[System.Collections.Generic.KeyValuePair`2[System.ValueTuple`3[Kiln.CharacterKey,System.Guid,System.Boolean],System.__Canon]]	.cctor
+System.Array+EmptyArray`1[System.Collections.Generic.KeyValuePair`2[WarHorse.HerdSquare,System.__Canon]]	.cctor
+System.Array+EmptyArray`1[System.Nullable`1[Kiln.WorldPosition]]	.cctor
+System.Array+EmptyArray`1[System.ValueTuple`2[Kiln.EntityId,WarHorse.OwnBlast]]	.cctor
+System.Array+EmptyArray`1[System.ValueTuple`2[System.Double,System.UInt32]]	.cctor
+System.Array+EmptyArray`1[System.ValueTuple`2[System.__Canon,System.Double]]	.cctor
+System.Array+EmptyArray`1[System.ValueTuple`2[WarHorse.HorseBody,System.__Canon]]	.cctor
+System.Array+EmptyArray`1[System.ValueTuple`4[System.Double,Kiln.EntityId,System.__Canon,Kiln.EntityTransform]]	.cctor
+System.Array+EmptyArray`1[System.ValueTuple`4[System.__Canon,System.__Canon,Kiln.WorldPosition,System.Double]]	.cctor
+System.Array+EmptyArray`1[WarHorse.HerdSquare]	.cctor
+System.Array+EmptyArray`1[WarHorse.Mounted]	.cctor
+System.Array+EmptyArray`1[WarHorse.OutMountRef]	.cctor
+System.Array+EmptyArray`1[WarHorse.QueuedHomeClip]	.cctor
+System.Buffers.ArrayPool`1[WarHorse.Flat]	.cctor
+System.Buffers.SharedArrayPool`1+<>c[WarHorse.Flat]	.cctor
+System.Buffers.SharedArrayPool`1[WarHorse.Flat]	.ctor InitializeTlsBucketsAndTrimming Rent Return
+System.Collections.Concurrent.ConcurrentDictionaryTypeProps`1[System.Byte]	.cctor IsWriteAtomicPrivate
+System.Collections.Concurrent.ConcurrentDictionaryTypeProps`1[WarHorse.HorseTurns+Told]	IsWriteAtomicPrivate
+System.Collections.Concurrent.ConcurrentDictionaryTypeProps`1[WarHorse.PoseSays]	.cctor IsWriteAtomicPrivate
+System.Collections.Concurrent.ConcurrentDictionary`2+Enumerator[Kiln.EntityId,System.__Canon]	Dispose MoveNext get_Current
+System.Collections.Concurrent.ConcurrentDictionary`2+Enumerator[System.UInt32,System.ValueTuple`4[WarHorse.WorldPlace,System.Guid,System.Double,System.Double]]	MoveNext
+System.Collections.Concurrent.ConcurrentDictionary`2+Enumerator[System.UInt32,System.__Canon]	MoveNext
+System.Collections.Concurrent.ConcurrentDictionary`2+Node[Kiln.EntityId,System.Byte]	.ctor
+System.Collections.Concurrent.ConcurrentDictionary`2+Node[Kiln.EntityId,System.ValueTuple`2[System.__Canon,System.Int64]]	.ctor
+System.Collections.Concurrent.ConcurrentDictionary`2+Node[Kiln.EntityId,System.__Canon]	.ctor
+System.Collections.Concurrent.ConcurrentDictionary`2[Kiln.EntityId,System.Byte]	AcquireAllLocks AcquireFirstLock AcquirePostFirstLock GetCountNoLocks GetKeys ReleaseLocks
+System.Collections.Concurrent.ConcurrentDictionary`2[Kiln.EntityId,System.__Canon]	AcquireAllLocks AcquireFirstLock AcquirePostFirstLock AreAllBucketsEmpty ReleaseLocks get_IsEmpty
+System.Collections.Concurrent.ConcurrentDictionary`2[System.UInt32,System.UInt32]	AcquireAllLocks AcquireFirstLock AcquirePostFirstLock AreAllBucketsEmpty ReleaseLocks get_IsEmpty
+System.Collections.Concurrent.ConcurrentDictionary`2[System.UInt32,System.__Canon]	AcquireAllLocks AcquireFirstLock AcquirePostFirstLock AreAllBucketsEmpty ReleaseLocks get_IsEmpty
+System.Collections.Concurrent.ConcurrentDictionary`2[System.ValueTuple`2[System.__Canon,WarHorse.Side],System.__Canon]	AcquirePostFirstLock GetCountNoLocks GrowTable ReleaseLocks
+System.Collections.Concurrent.ConcurrentDictionary`2[System.__Canon,System.Byte]	GetKeys get_Keys
+System.Collections.Frozen.DenseIntegralFrozenDictionary+WithOptionalValues`3[System.Byte,System.Byte,WarHorse.AimArms]	GetValueRefOrNullRefCore
+System.Collections.Frozen.EmptyFrozenDictionary`2[System.UInt32,System.__Canon]	GetValueRefOrNullRefCore
+System.Collections.Frozen.FrozenSetInternalBase`2[Kiln.EntityId,System.Collections.Frozen.SmallValueTypeDefaultComparerFrozenSet`1+GSW[Kiln.EntityId]]	.ctor
+System.Collections.Frozen.FrozenSet`1+Enumerator[Kiln.EntityId]	.ctor MoveNext System.IDisposable.Dispose get_Current
+System.Collections.Frozen.FrozenSet`1[Kiln.EntityId]	.ctor GetEnumerator System.Collections.Generic.IEnumerable<T>.GetEnumerator get_Count
+System.Collections.Frozen.SmallValueTypeDefaultComparerFrozenSet`1+GSW[Kiln.EntityId]	Store
+System.Collections.Frozen.SmallValueTypeDefaultComparerFrozenSet`1[Kiln.EntityId]	.ctor GetEnumeratorCore get_CountCore
+System.Collections.Frozen.ValueTypeDefaultComparerFrozenDictionary`2[System.UInt32,System.__Canon]	GetValueRefOrNullRefCore
+System.Collections.Generic.Comparer`1[System.Nullable`1[System.Double]]	.cctor .ctor get_Default
+System.Collections.Generic.Dictionary`2+Enumerator[Kiln.EntityId,System.ValueTuple`2[System.UInt32,System.Double]]	MoveNext
+System.Collections.Generic.Dictionary`2+Enumerator[Kiln.EntityId,WarHorse.HorseBody]	MoveNext
+System.Collections.Generic.Dictionary`2+Enumerator[System.ValueTuple`2[System.UInt32,Kiln.EntityId],System.__Canon]	MoveNext
+System.Collections.Generic.Dictionary`2+Enumerator[WarHorse.HerdSquare,System.__Canon]	MoveNext
+System.Collections.Generic.Dictionary`2+KeyCollection+Enumerator[Kiln.EntityId,Kiln.WorldPosition]	MoveNext
+System.Collections.Generic.Dictionary`2+KeyCollection+Enumerator[Kiln.EntityId,System.ValueTuple`3[WarHorse.WallBehind,System.__Canon,System.Double]]	MoveNext
+System.Collections.Generic.Dictionary`2+KeyCollection+Enumerator[Kiln.EntityId,System.__Canon]	MoveNext
+System.Collections.Generic.Dictionary`2+KeyCollection+Enumerator[System.UInt32,System.Int64]	Dispose
+System.Collections.Generic.Dictionary`2+KeyCollection[Kiln.EntityId,System.ValueTuple`2[WarHorse.StayRestPhase,System.Boolean]]	System.Collections.Generic.IEnumerable<TKey>.GetEnumerator
+System.Collections.Generic.Dictionary`2+KeyCollection[Kiln.EntityId,System.ValueTuple`3[Kiln.CharacterKey,System.Guid,System.Double]]	System.Collections.Generic.IEnumerable<TKey>.GetEnumerator get_Count
+System.Collections.Generic.Dictionary`2+KeyCollection[Kiln.EntityId,System.ValueTuple`3[Kiln.EntityId,System.Guid,System.Double]]	System.Collections.Generic.IEnumerable<TKey>.GetEnumerator get_Count
+System.Collections.Generic.Dictionary`2+KeyCollection[Kiln.EntityId,System.__Canon]	.ctor GetEnumerator
+System.Collections.Generic.Dictionary`2+KeyCollection[System.Guid,System.__Canon]	System.Collections.Generic.IEnumerable<TKey>.GetEnumerator
+System.Collections.Generic.Dictionary`2+KeyCollection[WarHorse.HerdSquare,System.Double]	System.Collections.Generic.IEnumerable<TKey>.GetEnumerator
+System.Collections.Generic.Dictionary`2+ValueCollection+Enumerator[Kiln.EntityId,WarHorse.HorseBody]	MoveNext
+System.Collections.Generic.Dictionary`2+ValueCollection+Enumerator[Kiln.PetId,System.__Canon]	MoveNext
+System.Collections.Generic.Dictionary`2+ValueCollection+Enumerator[Kiln.RideSessionId,System.__Canon]	MoveNext
+System.Collections.Generic.Dictionary`2+ValueCollection[Kiln.EntityId,System.__Canon]	System.Collections.Generic.IEnumerable<TValue>.GetEnumerator get_Count
+System.Collections.Generic.Dictionary`2+ValueCollection[Kiln.EntityId,WarHorse.Bystander]	CopyTo get_Count
+System.Collections.Generic.Dictionary`2+ValueCollection[Kiln.PetId,System.ValueTuple`2[WarHorse.HorseBody,System.__Canon]]	CopyTo get_Count
+System.Collections.Generic.Dictionary`2+ValueCollection[Kiln.PetId,WarHorse.HorseBody]	System.Collections.Generic.IEnumerable<TValue>.GetEnumerator
+System.Collections.Generic.Dictionary`2+ValueCollection[Kiln.RideSessionId,System.__Canon]	.ctor CopyTo GetEnumerator
+System.Collections.Generic.Dictionary`2+ValueCollection[System.Guid,System.ValueTuple`2[System.__Canon,System.Double]]	CopyTo get_Count
+System.Collections.Generic.Dictionary`2[Kiln.Biome,System.Double]	FindValue TryGetValue
+System.Collections.Generic.Dictionary`2[Kiln.Biome,System.UInt32]	.ctor GetBucket Initialize Resize TryInsert set_Item
+System.Collections.Generic.Dictionary`2[Kiln.CharacterKey,System.UInt32]	FindValue
+System.Collections.Generic.Dictionary`2[Kiln.EntityId,System.Int64]	get_Count
+System.Collections.Generic.Dictionary`2[Kiln.EntityId,System.ValueTuple`2[System.Double,System.Double]]	get_Count
+System.Collections.Generic.Dictionary`2[Kiln.EntityId,System.ValueTuple`2[System.UInt32,System.__Canon]]	get_Count
+System.Collections.Generic.Dictionary`2[Kiln.EntityId,System.ValueTuple`3[Kiln.CharacterKey,System.Guid,System.Double]]	get_Count
+System.Collections.Generic.Dictionary`2[Kiln.EntityId,System.ValueTuple`3[Kiln.EntityId,System.Guid,System.Double]]	.ctor get_Count
+System.Collections.Generic.Dictionary`2[Kiln.EntityId,System.ValueTuple`3[System.Numerics.Vector3,System.Double,System.Double]]	get_Count
+System.Collections.Generic.Dictionary`2[Kiln.EntityId,System.ValueTuple`3[WarHorse.WallBehind,System.__Canon,System.Double]]	.ctor
+System.Collections.Generic.Dictionary`2[Kiln.EntityId,System.__Canon]	System.Collections.Generic.IReadOnlyDictionary<TKey,TValue>.get_Keys get_Keys
+System.Collections.Generic.Dictionary`2[Kiln.EntityId,WarHorse.TuneSays+Told]	FindValue
+System.Collections.Generic.Dictionary`2[Kiln.EntityId,WarHorse.WildHerds+Falling]	get_Count
+System.Collections.Generic.Dictionary`2[System.Int64,System.Int32]	Add get_Item
+System.Collections.Generic.Dictionary`2[System.UInt32,Kiln.Biome]	.ctor FindValue GetBucket Initialize Resize TryGetValue TryInsert set_Item
+System.Collections.Generic.Dictionary`2[System.UInt32,Kiln.CreatureModelRow]	Resize
+System.Collections.Generic.Dictionary`2[System.ValueTuple`3[Kiln.CharacterKey,System.Guid,System.Boolean],System.Double]	get_Count
+System.Collections.Generic.Dictionary`2[System.ValueTuple`3[Kiln.CharacterKey,System.Guid,System.Boolean],System.__Canon]	get_Count
+System.Collections.Generic.Dictionary`2[System.ValueTuple`4[System.UInt64,System.UInt64,System.UInt64,System.UInt32],System.Int32]	.ctor
+System.Collections.Generic.Dictionary`2[WarHorse.HerdSquare,System.__Canon]	FindValue Initialize Remove Resize System.Collections.Generic.ICollection<System.Collections.Generic.KeyValuePair<TKey,TValue>>.CopyTo TryInsert get_Count
+System.Collections.Generic.EnumEqualityComparer`1[Kiln.Biome]	.ctor Equals GetHashCode
+System.Collections.Generic.EqualityComparer`1[Kiln.Biome]	.cctor .ctor get_Default
+System.Collections.Generic.EqualityComparer`1[Kiln.EntityId]	.cctor .ctor get_Default
+System.Collections.Generic.EqualityComparer`1[Kiln.PlayerAnimNative+Target]	.cctor .ctor get_Default
+System.Collections.Generic.EqualityComparer`1[Kiln.RideSessionId]	.cctor .ctor
+System.Collections.Generic.EqualityComparer`1[System.ValueTuple`2[System.UInt64,Kiln.EntityId]]	.cctor .ctor get_Default
+System.Collections.Generic.GenericEqualityComparer`1[Kiln.EntityId]	.ctor Equals
+System.Collections.Generic.GenericEqualityComparer`1[Kiln.PlayerAnimNative+Target]	.ctor Equals GetHashCode
+System.Collections.Generic.GenericEqualityComparer`1[Kiln.RideSessionId]	.ctor Equals GetHashCode
+System.Collections.Generic.GenericEqualityComparer`1[System.ValueTuple`2[Kiln.CharacterKey,System.Guid]]	GetHashCode
+System.Collections.Generic.GenericEqualityComparer`1[System.ValueTuple`2[System.UInt64,Kiln.EntityId]]	.ctor Equals GetHashCode
+System.Collections.Generic.HashSet`1[Kiln.EntityId]	SetEquals
+System.Collections.Generic.HashSet`1[WarHorse.HerdSquare]	.ctor AddIfNotPresent Initialize Resize UnionWith
+System.Collections.Generic.List`1+Enumerator[System.ValueTuple`4[System.Guid,System.__Canon,Kiln.WorldPosition,Kiln.WorldPosition]]	.ctor Dispose MoveNext get_Current
+System.Collections.Generic.List`1+Enumerator[System.ValueTuple`4[System.__Canon,System.__Canon,Kiln.WorldPosition,System.Double]]	MoveNext
+System.Collections.Generic.List`1+Enumerator[WarHorse.DragonWatcher]	Dispose MoveNext get_Current
+System.Collections.Generic.List`1+Enumerator[WarHorse.ObservedProp]	Dispose MoveNext get_Current
+System.Collections.Generic.List`1+Enumerator[WarHorse.WildVisitor]	Dispose MoveNext get_Current
+System.Collections.Generic.List`1[Kiln.AbilitiesNative+Override]	.cctor .ctor Add AddWithResize GetNewCapacity Grow ToArray get_Count set_Capacity
+System.Collections.Generic.List`1[Kiln.BaseAltar]	get_Item
+System.Collections.Generic.List`1[Kiln.ModelColorsRecord]	.cctor .ctor get_Count
+System.Collections.Generic.List`1[Kiln.WorldPosition]	AddRange
+System.Collections.Generic.List`1[System.ValueTuple`3[Kiln.EntityId,Kiln.EntityId,System.__Canon]]	ToArray
+System.Collections.Generic.List`1[System.ValueTuple`3[Kiln.EntityId,System.__Canon,System.Double]]	RemoveAll
+System.Collections.Generic.List`1[System.ValueTuple`4[System.Guid,System.__Canon,Kiln.WorldPosition,Kiln.WorldPosition]]	.cctor AddRange AddWithResize GetEnumerator GetNewCapacity Grow System.Collections.Generic.IEnumerable<T>.GetEnumerator get_Count set_Capacity
+System.Collections.Generic.List`1[System.ValueTuple`4[System.__Canon,System.Double,System.Double,System.Int64]]	AddWithResize GetNewCapacity Grow set_Capacity
+System.Collections.Generic.List`1[System.ValueTuple`4[System.__Canon,System.__Canon,Kiln.WorldPosition,System.Double]]	.cctor get_Count
+System.Collections.Generic.List`1[System.ValueTuple`5[System.Guid,System.Nullable`1[System.Guid],System.__Canon,System.__Canon,System.__Canon]]	.cctor AddRange System.Collections.Generic.IEnumerable<T>.GetEnumerator get_Count
+System.Collections.Generic.List`1[WarHorse.DragonWatcher]	.cctor get_Count
+System.Collections.Generic.List`1[WarHorse.OwnBlast]	.cctor System.Collections.Generic.IEnumerable<T>.GetEnumerator
+System.Collections.Generic.List`1[WarHorse.WildVisitor]	.cctor AddWithResize System.Collections.Generic.IEnumerable<T>.GetEnumerator
+System.Collections.Generic.NullableComparer`1[System.Double]	.ctor Compare
+System.Collections.Generic.Queue`1[Kiln.EntityId]	TryDequeue
+System.Collections.Generic.SegmentedArrayBuilder`1[Kiln.WorldPosition]	.ctor Dispose ToArray get_Count
+System.Collections.Generic.SegmentedArrayBuilder`1[System.Collections.Generic.KeyValuePair`2[Kiln.EntityId,System.Double]]	.ctor Dispose ToArray get_Count
+System.Collections.Generic.SegmentedArrayBuilder`1[System.ValueTuple`2[Kiln.EntityId,Kiln.CharacterKey]]	.ctor Add Dispose ToArray ToSpanInlined get_Count
+System.Collections.Generic.SegmentedArrayBuilder`1[System.ValueTuple`3[Kiln.EntityId,System.__Canon,System.Nullable`1[Kiln.EntityTransform]]]	.ctor Add Dispose ToList ToSpanInlined get_Count
+System.Collections.Generic.SegmentedArrayBuilder`1[WarHorse.Flat]	Expand ReturnArrays
+System.Collections.ObjectModel.ReadOnlyCollection`1[Kiln.EntityId]	.cctor .ctor GetEnumerator get_Empty
+System.Int128	Clamp op_Explicit op_GreaterThan op_LessThan
+System.Linq.CollectionLookup`2[System.Int64,System.ValueTuple`2[System.__Canon,System.Int64]]	.ctor
+System.Linq.CollectionLookup`2[System.__Canon,System.ValueTuple`2[System.__Canon,System.Int64]]	.ctor
+System.Linq.Enumerable+<ExceptIterator>d__88`1[WarHorse.HerdSquare]	MoveNext System.Collections.Generic.IEnumerable<TSource>.GetEnumerator System.IDisposable.Dispose
+System.Linq.Enumerable+AppendPrepend1Iterator`1[System.Numerics.Vector2]	MoveNext
+System.Linq.Enumerable+AppendPrependIterator`1[System.Numerics.Vector2]	Dispose GetSourceEnumerator LoadFromEnumerator
+System.Linq.Enumerable+ArraySelectIterator`2[Kiln.EntityId,System.Nullable`1[Kiln.WorldPosition]]	MoveNext
+System.Linq.Enumerable+ArraySelectIterator`2[Kiln.ItemCategory,System.__Canon]	.ctor MoveNext
+System.Linq.Enumerable+ArraySelectIterator`2[Kiln.ItemRarity,System.__Canon]	.ctor MoveNext
+System.Linq.Enumerable+ArraySelectIterator`2[System.Nullable`1[WarHorse.MountSide],System.ValueTuple`2[System.Nullable`1[WarHorse.MountSide],System.Boolean]]	MoveNext
+System.Linq.Enumerable+ArraySelectIterator`2[System.__Canon,System.Nullable`1[System.Double]]	.ctor MoveNext
+System.Linq.Enumerable+ArrayWhereIterator`1[Kiln.EntityId]	ToArray
+System.Linq.Enumerable+ArrayWhereSelectIterator`2[System.Nullable`1[WarHorse.MountSide],System.ValueTuple`2[System.Nullable`1[WarHorse.MountSide],System.Boolean]]	MoveNext
+System.Linq.Enumerable+ArrayWhereSelectIterator`2[System.__Canon,Kiln.EntityId]	ToArray
+System.Linq.Enumerable+ArrayWhereSelectIterator`2[System.__Canon,System.ValueTuple`2[Kiln.EntityId,Kiln.CharacterKey]]	ToArray
+System.Linq.Enumerable+Concat2Iterator`1[Kiln.EntityId]	.ctor GetEnumerable
+System.Linq.Enumerable+Concat2Iterator`1[System.ValueTuple`2[System.Nullable`1[WarHorse.MountSide],System.Boolean]]	GetEnumerable
+System.Linq.Enumerable+ConcatIterator`1[Kiln.EntityId]	.ctor Dispose MoveNext
+System.Linq.Enumerable+ConcatIterator`1[System.ValueTuple`2[System.Nullable`1[WarHorse.MountSide],System.Boolean]]	Dispose MoveNext
+System.Linq.Enumerable+DistinctIterator`1[Kiln.EntityId]	Dispose MoveNext
+System.Linq.Enumerable+DistinctIterator`1[WarHorse.HerdSquare]	Dispose MoveNext
+System.Linq.Enumerable+EnumerableSorter`1+<>c[System.Collections.Generic.KeyValuePair`2[WarHorse.HerdSquare,System.__Canon]]	.cctor
+System.Linq.Enumerable+EnumerableSorter`1+<>c[System.ValueTuple`2[System.__Canon,System.Double]]	.cctor .ctor
+System.Linq.Enumerable+EnumerableSorter`1+<>c[System.ValueTuple`4[System.Double,Kiln.EntityId,System.__Canon,Kiln.EntityTransform]]	.cctor .ctor
+System.Linq.Enumerable+EnumerableSorter`1[System.Collections.Generic.KeyValuePair`2[WarHorse.HerdSquare,System.__Canon]]	.cctor
+System.Linq.Enumerable+EnumerableSorter`1[System.ValueTuple`2[System.__Canon,System.Double]]	.cctor .ctor ComputeMap Sort
+System.Linq.Enumerable+EnumerableSorter`1[System.ValueTuple`4[System.Double,Kiln.EntityId,System.__Canon,Kiln.EntityTransform]]	.cctor .ctor ComputeMap Sort
+System.Linq.Enumerable+EnumerableSorter`2[System.Collections.Generic.KeyValuePair`2[WarHorse.HerdSquare,System.__Canon],System.Double]	CompareAnyKeys_DefaultComparer_NoNext_Ascending ComputeKeys QuickSort
+System.Linq.Enumerable+EnumerableSorter`2[System.ValueTuple`2[System.__Canon,System.Double],System.Double]	.ctor CompareAnyKeys ComputeKeys QuickSort
+System.Linq.Enumerable+EnumerableSorter`2[System.ValueTuple`2[System.__Canon,System.Double],System.Guid]	.ctor CompareAnyKeys ComputeKeys
+System.Linq.Enumerable+EnumerableSorter`2[System.ValueTuple`4[System.Double,Kiln.EntityId,System.__Canon,Kiln.EntityTransform],System.Double]	.ctor ComputeKeys QuickSort
+System.Linq.Enumerable+EnumerableSorter`2[System.__Canon,System.Nullable`1[System.Double]]	.ctor CompareAnyKeys_DefaultComparer_NoNext_Descending ComputeKeys QuickSort
+System.Linq.Enumerable+GroupByIterator`2[System.ValueTuple`2[System.__Canon,System.Int64],System.Int64]	.ctor GetCount MoveNext
+System.Linq.Enumerable+GroupByIterator`2[System.ValueTuple`2[System.__Canon,System.Int64],System.__Canon]	.ctor GetCount MoveNext
+System.Linq.Enumerable+IEnumerableSelectIterator`2[System.Collections.Generic.KeyValuePair`2[Kiln.EntityId,System.__Canon],System.ValueTuple`3[Kiln.EntityId,System.__Canon,System.Nullable`1[Kiln.EntityTransform]]]	.ctor Dispose MoveNext
+System.Linq.Enumerable+IEnumerableWhereIterator`1[System.Collections.Generic.KeyValuePair`2[Kiln.EntityId,System.Double]]	.ctor ToArray
+System.Linq.Enumerable+IEnumerableWhereIterator`1[System.ValueTuple`3[Kiln.EntityId,System.__Canon,System.Nullable`1[Kiln.EntityTransform]]]	.ctor ToList
+System.Linq.Enumerable+IEnumerableWhereIterator`1[WarHorse.Flat]	Dispose GetCount MoveNext
+System.Linq.Enumerable+IEnumerableWhereIterator`1[WarHorse.Mounted]	ToArray
+System.Linq.Enumerable+IEnumerableWhereSelectIterator`2[System.Collections.Generic.KeyValuePair`2[Kiln.EntityId,System.__Canon],Kiln.EntityId]	ToArray
+System.Linq.Enumerable+IEnumerableWhereSelectIterator`2[System.__Canon,Kiln.EntityId]	Dispose MoveNext
+System.Linq.Enumerable+IEnumerableWhereSelectIterator`2[System.__Canon,WarHorse.Mounted]	Dispose MoveNext
+System.Linq.Enumerable+IListSelectIterator`2[System.ValueTuple`5[System.Guid,System.Nullable`1[System.Guid],System.__Canon,System.__Canon,System.__Canon],System.Guid]	.ctor Dispose MoveNext
+System.Linq.Enumerable+IListSelectIterator`2[WarHorse.Flat,System.__Canon]	ToArray
+System.Linq.Enumerable+ImplicitlyStableOrderedIterator`1[System.UInt32]	Sort ToArray
+System.Linq.Enumerable+IteratorSelectIterator`2[System.__Canon,WarHorse.Flat]	Dispose MoveNext
+System.Linq.Enumerable+Iterator`1[Kiln.EntityId]	Where get_Current
+System.Linq.Enumerable+Iterator`1[Kiln.WorldPosition]	.ctor Dispose GetEnumerator System.Collections.Generic.IEnumerable<TSource>.GetEnumerator
+System.Linq.Enumerable+Iterator`1[System.Collections.Generic.KeyValuePair`2[WarHorse.HerdSquare,System.__Canon]]	get_Current
+System.Linq.Enumerable+Iterator`1[System.Nullable`1[Kiln.WorldPosition]]	Dispose GetEnumerator System.Collections.IEnumerable.GetEnumerator System.Collections.IEnumerator.get_Current get_Current
+System.Linq.Enumerable+Iterator`1[System.Nullable`1[System.Double]]	System.Collections.IEnumerable.GetEnumerator System.Collections.IEnumerator.get_Current
+System.Linq.Enumerable+Iterator`1[System.ValueTuple`2[Kiln.EntityId,Kiln.CharacterKey]]	.ctor
+System.Linq.Enumerable+Iterator`1[System.ValueTuple`2[System.Double,System.Double]]	Dispose GetEnumerator System.Collections.Generic.IEnumerable<TSource>.GetEnumerator get_Current
+System.Linq.Enumerable+Iterator`1[System.ValueTuple`2[System.Nullable`1[WarHorse.MountSide],System.Boolean]]	Dispose System.Collections.Generic.IEnumerable<TSource>.GetEnumerator get_Current
+System.Linq.Enumerable+Iterator`1[System.ValueTuple`3[Kiln.EntityId,System.__Canon,System.Nullable`1[Kiln.EntityTransform]]]	.ctor Dispose GetEnumerator System.Collections.Generic.IEnumerable<TSource>.GetEnumerator Where get_Current
+System.Linq.Enumerable+Iterator`1[System.ValueTuple`4[System.Double,Kiln.EntityId,System.__Canon,Kiln.EntityTransform]]	Dispose GetEnumerator get_Current
+System.Linq.Enumerable+Iterator`1[System.ValueTuple`4[System.Guid,System.__Canon,Kiln.WorldPosition,Kiln.WorldPosition]]	.ctor Dispose GetEnumerator System.Collections.Generic.IEnumerable<TSource>.GetEnumerator get_Current
+System.Linq.Enumerable+Iterator`1[System.ValueTuple`4[System.__Canon,System.__Canon,Kiln.WorldPosition,System.Double]]	.ctor Dispose
+System.Linq.Enumerable+Iterator`1[System.ValueTuple`5[System.Guid,System.Nullable`1[System.Guid],System.__Canon,System.__Canon,System.__Canon]]	.ctor Dispose GetEnumerator System.Collections.Generic.IEnumerable<TSource>.GetEnumerator
+System.Linq.Enumerable+Iterator`1[WarHorse.HerdSquare]	Dispose System.Collections.Generic.IEnumerable<TSource>.GetEnumerator get_Current
+System.Linq.Enumerable+Iterator`1[WarHorse.Mounted]	System.Collections.Generic.IEnumerable<TSource>.GetEnumerator Where get_Current
+System.Linq.Enumerable+ListSelectIterator`2[System.__Canon,System.ValueTuple`4[System.Guid,System.__Canon,Kiln.WorldPosition,Kiln.WorldPosition]]	.ctor MoveNext
+System.Linq.Enumerable+ListSelectIterator`2[System.__Canon,System.ValueTuple`5[System.Guid,System.Nullable`1[System.Guid],System.__Canon,System.__Canon,System.__Canon]]	.ctor MoveNext
+System.Linq.Enumerable+ListSelectIterator`2[WarHorse.Bystander,Kiln.EntityId]	MoveNext
+System.Linq.Enumerable+ListSelectIterator`2[WarHorse.ObservedProp,Kiln.EntityId]	MoveNext
+System.Linq.Enumerable+ListWhereIterator`1[Kiln.EntityId]	.ctor ToArray
+System.Linq.Enumerable+ListWhereIterator`1[System.ValueTuple`4[System.__Canon,System.__Canon,Kiln.WorldPosition,System.Double]]	.ctor
+System.Linq.Enumerable+ListWhereSelectIterator`2[System.ValueTuple`4[System.__Canon,System.__Canon,Kiln.WorldPosition,System.Double],WarHorse.HerdSquare]	MoveNext
+System.Linq.Enumerable+ListWhereSelectIterator`2[System.__Canon,Kiln.EntityId]	ToArray
+System.Linq.Enumerable+ListWhereSelectIterator`2[System.__Canon,Kiln.WorldPosition]	.ctor MoveNext
+System.Linq.Enumerable+ListWhereSelectIterator`2[System.__Canon,System.ValueTuple`2[Kiln.EntityId,Kiln.CharacterKey]]	.ctor ToArray
+System.Linq.Enumerable+OfTypeIterator`1[Kiln.WorldPosition]	ToArray
+System.Linq.Enumerable+OfTypeIterator`1[System.Double]	.ctor ToArray
+System.Linq.Enumerable+OrderedIterator`1[System.Double]	Fill ToArray
+System.Linq.Enumerable+OrderedIterator`1[System.ValueTuple`2[System.__Canon,System.Double]]	SortedMap
+System.Linq.Enumerable+OrderedIterator`1[System.ValueTuple`4[System.Double,Kiln.EntityId,System.__Canon,Kiln.EntityTransform]]	SortedMap
+System.Linq.Enumerable+OrderedIterator`2[System.Collections.Generic.KeyValuePair`2[WarHorse.HerdSquare,System.__Canon],System.Double]	Dispose MoveNext
+System.Linq.Enumerable+OrderedIterator`2[System.ValueTuple`2[System.__Canon,System.Double],System.Double]	GetEnumerableSorter
+System.Linq.Enumerable+OrderedIterator`2[System.ValueTuple`2[System.__Canon,System.Double],System.Guid]	.ctor Dispose GetEnumerableSorter MoveNext
+System.Linq.Enumerable+OrderedIterator`2[System.ValueTuple`4[System.Double,Kiln.EntityId,System.__Canon,Kiln.EntityTransform],System.Double]	Dispose GetEnumerableSorter MoveNext
+System.Linq.Enumerable+OrderedIterator`2[System.ValueTuple`4[System.__Canon,System.__Canon,Kiln.WorldPosition,System.Double],System.Double]	Dispose MoveNext
+System.Linq.Enumerable+OrderedIterator`2[System.__Canon,System.Nullable`1[System.Double]]	Dispose GetEnumerableSorter MoveNext
+System.Linq.Enumerable+RangeIterator`1[System.Int32]	ToList
+System.Linq.Enumerable+RangeSelectIterator`2[System.Int32,System.Numerics.Vector3]	.ctor MoveNext get_Count
+System.Linq.Enumerable+RangeSelectIterator`2[System.Int32,System.ValueTuple`2[System.Double,System.Double]]	.ctor MoveNext get_Count
+System.Linq.Enumerable+SelectManySingleSelectorIterator`2[System.__Canon,WarHorse.HerdSquare]	Dispose MoveNext
+System.Linq.Enumerable+SelectManySingleSelectorIterator`2[WarHorse.WildVisitor,WarHorse.HerdSquare]	Dispose MoveNext
+System.Linq.Grouping`2[System.Int64,System.ValueTuple`2[System.__Canon,System.Int64]]	.ctor Add System.Collections.Generic.ICollection<TElement>.get_Count get_Key
+System.Linq.Grouping`2[System.__Canon,System.ValueTuple`2[System.__Canon,System.Int64]]	.ctor Add System.Collections.Generic.ICollection<TElement>.CopyTo System.Collections.Generic.ICollection<TElement>.get_Count get_Key
+System.Linq.Lookup`2[System.Int64,System.ValueTuple`2[System.__Canon,System.Int64]]	.ctor Create GetGrouping InternalGetHashCode Resize
+System.Linq.Lookup`2[System.__Canon,System.ValueTuple`2[System.__Canon,System.Int64]]	.ctor Create GetGrouping InternalGetHashCode Resize
+System.Nullable`1[Kiln.Biome]	.ctor GetValueOrDefault get_HasValue
+System.Nullable`1[Kiln.PetOwner]	get_Value
+System.Nullable`1[Kiln.QueryPathStatus]	.ctor
+System.Nullable`1[System.ValueTuple`2[System.UInt64,System.__Canon]]	.ctor GetValueOrDefault
+System.Numerics.Vector3	Transform
+System.Numerics.Vector4	Transform
+System.ReadOnlySpan`1[System.ValueTuple`3[Kiln.EntityId,System.__Canon,System.Double]]	.ctor
+System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1+AsyncStateMachineBox`1[System.ValueTuple`2[System.__Canon,System.__Canon],Kiln.VoxelMaterialData+<LoadAsync>d__20]	.ctor get_Context
+System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1+AsyncStateMachineBox`1[System.__Canon,Kiln.Content+<LoadVoxelMaterialsAsync>d__115]	.ctor get_Context
+System.SZGenericArrayEnumerator`1[Kiln.EntityId]	get_Current
+System.SZGenericArrayEnumerator`1[Kiln.WorldPosition]	.cctor .ctor get_Current
+System.SZGenericArrayEnumerator`1[System.ValueTuple`2[Kiln.EntityId,WarHorse.OwnBlast]]	.cctor
+System.SZGenericArrayEnumerator`1[System.ValueTuple`5[System.Guid,System.Nullable`1[System.Guid],System.__Canon,System.__Canon,System.__Canon]]	.cctor .ctor
+System.SZGenericArrayEnumerator`1[WarHorse.Flat]	.cctor
+System.SZGenericArrayEnumerator`1[WarHorse.HerdSquare]	.cctor
+System.SZGenericArrayEnumerator`1[WarHorse.HorseBody]	.cctor
+System.SZGenericArrayEnumerator`1[WarHorse.ObservedFill]	.cctor
+System.SZGenericArrayEnumerator`1[WarHorse.OwnBlast]	.cctor
+System.SZGenericArrayEnumerator`1[WarHorse.WildVisitor]	.cctor
+System.Single	MultiplyAddEstimate
+System.Span`1[Kiln.QueriesNative+PathPoint]	.ctor ToArray
+System.Span`1[Kiln.WorldPosition]	.ctor
+System.Span`1[System.Collections.Generic.KeyValuePair`2[Kiln.EntityId,System.Double]]	.ctor
+System.Span`1[System.ValueTuple`2[Kiln.EntityId,Kiln.CharacterKey]]	.ctor CopyTo Slice op_Implicit
+System.Span`1[System.ValueTuple`3[Kiln.EntityId,System.__Canon,System.Double]]	.ctor op_Implicit
+System.Span`1[System.ValueTuple`3[Kiln.EntityId,System.__Canon,System.Nullable`1[Kiln.EntityTransform]]]	.ctor CopyTo Slice
+System.UInt128	op_Explicit op_Multiply
+System.ValueTuple`2[Kiln.TypedHitRequest,Kiln.WorldPosition]	.ctor
+System.ValueTuple`2[System.Int32,Kiln.EcsContextInfoNative]	.ctor
+System.ValueTuple`2[System.Nullable`1[Kiln.Biome],System.__Canon]	.ctor
+System.ValueTuple`2[System.UInt64,Kiln.EntityId]	Equals
+System.ValueTuple`2[System.__Canon,System.Nullable`1[System.Boolean]]	.ctor
+System.ValueTuple`3[Kiln.ShroudKind,System.Int32,System.Boolean]	.ctor
+System.ValueTuple`4[System.Boolean,System.Boolean,System.__Canon,System.UInt32]	.ctor

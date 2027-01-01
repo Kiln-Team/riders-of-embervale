@@ -17,7 +17,9 @@ internal interface IFeedTroughFillHost
     /// <summary>True if the trough holds any stackable mount/dragon food, false if not, null if unreadable/uninitialized.</summary>
     bool? HasMountFood(EntityId trough);
     (WorldPosition Position, Quaternion Rotation)? TransformOf(EntityId entity);
-    /// <summary>Live filling props within <paramref name="radius"/> of <paramref name="at"/>, or null if the area is not loaded.</summary>
+    /// <summary>The filling this is, as it stands in this step; null when it is none, or gone.</summary>
+    ObservedFill? Fill(EntityId fill);
+    /// <summary>Live filling props within <paramref name="radius"/> of <paramref name="at"/>, or null if the area is not loaded. To find them means to go over all there is in the world.</summary>
     IReadOnlyList<ObservedFill>? FillsNear(WorldPosition at, double radius);
     /// <summary>True if any Feed Trough container stands within <paramref name="radius"/> of <paramref name="at"/>, false if none, null if area is not loaded.</summary>
     bool? HasTroughNear(WorldPosition at, double radius);
@@ -64,6 +66,8 @@ internal sealed class FeedTroughFills
     private readonly Dictionary<EntityId, TrackedFill> _liveFills = [];
     private readonly Dictionary<EntityId, Guid> _troughPlaceByEntity = [];
     private readonly Dictionary<Guid, double> _dirtyAt = [];
+    // Nothing has happened to these: it is only time to look again.
+    private readonly HashSet<Guid> _routine = [];
     private readonly Dictionary<EntityId, double> _orphanCheckAt = [];
     private readonly HashSet<Guid> _placeFailed = [];
     private readonly Dictionary<Guid, bool> _lastHadFood = [];
@@ -142,6 +146,7 @@ internal sealed class FeedTroughFills
         _liveFills.Clear();
         _troughPlaceByEntity.Clear();
         _dirtyAt.Clear();
+        _routine.Clear();
         _pending.Clear();
         _orphanCheckAt.Clear();
         _placeFailed.Clear();
@@ -162,7 +167,10 @@ internal sealed class FeedTroughFills
             foreach (var pos in _host.PlayerPositions())
                 foreach (var entry in _places.PlacesNear(pos, CheckRadius))
                     if (entry.Kind == StablePieceKind.FeedTrough && !entry.LiveEntity.IsNone && !_dirtyAt.ContainsKey(entry.Id))
+                    {
                         ScheduleDirty(entry.Id, _clock);
+                        _routine.Add(entry.Id);
+                    }
         }
         for (var i = 0; i < ChecksPerTick && _pending.TryPeek(out var work, out var due) && due <= _clock; i++)
         {
@@ -177,8 +185,9 @@ internal sealed class FeedTroughFills
             {
                 if (!_dirtyAt.TryGetValue(work.Place, out var when) || when != due) continue;
                 _dirtyAt.Remove(work.Place);
+                var routine = _routine.Remove(work.Place);
                 if (_places.Find(work.Place) is { Kind: StablePieceKind.FeedTrough } place)
-                    ReconcileTrough(place);
+                    ReconcileTrough(place, routine);
             }
         }
     }
@@ -187,6 +196,7 @@ internal sealed class FeedTroughFills
     {
         if (entry.Kind != StablePieceKind.FeedTrough) return;
         _dirtyAt.Remove(entry.Id);
+        _routine.Remove(entry.Id);
         _placeFailed.Remove(entry.Id);
         _lastHadFood.Remove(entry.Id);
         // Another trough may already occupy the same place after a rebuild.
@@ -199,13 +209,15 @@ internal sealed class FeedTroughFills
             }
     }
 
-    private void ReconcileTrough(PlaceEntry place)
+    /// <param name="routine">Nobody has said that anything changed here.</param>
+    private void ReconcileTrough(PlaceEntry place, bool routine = false)
     {
         if (place.Kind != StablePieceKind.FeedTrough || place.LiveEntity.IsNone) return;
         _troughPlaceByEntity[place.LiveEntity] = place.Id;
 
         if (_host.HasMountFood(place.LiveEntity) is not { } hasFood) return;
         if (_host.TransformOf(place.LiveEntity) is not { } troughTf) return;
+        if (routine && IsAsItWas(place, hasFood, troughTf.Position, troughTf.Rotation)) return;
 
         // Collect all live fillings associated with this trough (bound + nearby in the loaded tile).
         if (_host.FillsNear(troughTf.Position, MatchDistance) is not { } nearby) return;
@@ -265,6 +277,18 @@ internal sealed class FeedTroughFills
             return;
         }
         BindFill(place.Id, placed, troughTf.Position, troughTf.Rotation);
+    }
+
+    /// <summary>As much food as the last time, its filling where it belongs, and no other known that lies here: every filling that comes into the world is told of (<see cref="OnFillJoined"/>). Then nobody has to look
+    /// for more of them.</summary>
+    private bool IsAsItWas(PlaceEntry place, bool hasFood, WorldPosition position, Quaternion rotation)
+    {
+        if (!_lastHadFood.TryGetValue(place.Id, out var had) || had != hasFood) return false;
+        var bound = _fillByPlace.GetValueOrDefault(place.Id);
+        foreach (var (entity, fill) in _liveFills)
+            if (entity != bound && fill.Position.DistanceTo(position) <= MatchDistance) return false;
+        if (bound.IsNone) return !hasFood || _placeFailed.Contains(place.Id);
+        return hasFood && _host.Fill(bound) is { } stands && SameTransform(stands.Position, stands.Rotation, position, rotation);
     }
 
     private void CheckFill(EntityId fillEntity)
@@ -345,6 +369,7 @@ internal sealed class FeedTroughFills
 
     private void ScheduleDirty(Guid placeId, double at)
     {
+        _routine.Remove(placeId);
         if (_dirtyAt.TryGetValue(placeId, out var prev) && prev <= at) return;
         _dirtyAt[placeId] = at;
         _pending.Enqueue((placeId, EntityId.None), at);

@@ -22,8 +22,8 @@
     "stable.scorch_marks": {
       "albedo": "models/textures/stable/scorch_marks_albedo.png",
       "normal": "models/textures/stable/scorch_marks_normal.png",
-      "metallicRoughness": "models/textures/stable/scorch_marks_orm.png",
-      "occlusion": "models/textures/stable/scorch_marks_orm.png",
+      "roughness": 0.9255,
+      "metallic": 0,
       "kind": "cutout",
       "doubleSided": true
     },

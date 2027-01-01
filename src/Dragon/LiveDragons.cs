@@ -18,10 +18,8 @@ internal sealed class LiveDragons(LiveWorld world, Logger log, HorseShow? show =
     /// <summary>A level needs a few steps until the game has made health out of it; then it has to stay the same for so many.</summary>
     private const int LevelTakes = 10, LevelStays = 5;
 
-    private sealed class Body(EntityRef entity)
+    private sealed class Body(EntityRef entity) : OurBody(entity)
     {
-        /// <summary>Not every body has its serial number in the step it is made in.</summary>
-        internal EntityRef Ref => entity.HasSerial ? entity : entity = EntityRef.Of(entity.Id);
         internal IDisposable? Hits;
         internal ControlLeaseId? Lease;
         /// <summary>Somebody else's right to steer it, which counts instead of ours.</summary>
@@ -80,6 +78,7 @@ internal sealed class LiveDragons(LiveWorld world, Logger log, HorseShow? show =
     private readonly Dictionary<EntityId, CharacterKey> _fighters = [];
     private IReadOnlyList<(EntityId Entity, WorldPosition Ear, Vector3 Looks)> _ears = [];
     private IReadOnlyList<(EntityId Entity, bool Boss)> _foes = [];
+    private readonly Around _around = new(new("The search for creatures round a wild dragon", () => log), CreaturesNear);
     private IReadOnlyList<PlayerBase> _bases = [];
     private readonly List<WorldPosition> _starts = [];
     private DragonBook? _book;
@@ -210,6 +209,7 @@ internal sealed class LiveDragons(LiveWorld world, Logger log, HorseShow? show =
         _starts.Clear();
         _said.Clear();
         (_book, _ears, _foes, _bases, _foesAt, _missingSince, _basesAt, _startsAt) = (null, [], [], [], -1, 0, 0, 0);
+        _around.Forget();
     }
 
     internal void Tick(double seconds)
@@ -405,7 +405,12 @@ internal sealed class LiveDragons(LiveWorld world, Logger log, HorseShow? show =
 
     public IReadOnlyList<DragonCreature> Creatures(WorldPosition from, WorldPosition middle, double within)
     {
-        if (_foesAt < 0 || _clock - _foesAt >= SkyEvery) (_foes, _foesAt) = (FoesNear(middle, within), _clock);
+        if (_foesAt < 0 || _clock - _foesAt >= SkyEvery)
+        {
+            _around.Looks(middle, within);
+            _foesAt = _clock;
+        }
+        if (_around.Takes() is { } near) _foes = FoesOf(near);
         List<DragonCreature> all = [];
         if (_skies.Count > 500) _skies.Clear();
         var looks = SkiesPerStep;
@@ -424,12 +429,18 @@ internal sealed class LiveDragons(LiveWorld world, Logger log, HorseShow? show =
         return all;
     }
 
-    private static IReadOnlyList<(EntityId, bool)> FoesNear(WorldPosition middle, double within)
+    private static IReadOnlyList<EntityId> CreaturesNear(WorldPosition middle, double within)
+    {
+        try { return [.. Kiln.Creatures.Near(middle, within)]; }
+        catch (Exception e) when (e is KilnUnavailableException or InvalidOperationException) { return []; }
+    }
+
+    private static IReadOnlyList<(EntityId, bool)> FoesOf(IReadOnlyList<EntityId> near)
     {
         try
         {
             List<(EntityId, bool)> all = [];
-            foreach (var one in Kiln.Creatures.Near(middle, within))
+            foreach (var one in near)
                 if (Kiln.Creatures.Of(one).Inspect() is { HasAi: true, Dead: false, Faction: Faction.Fogger } creature) all.Add((one, Kiln.Creatures.Template(creature.Template)?.IsBoss == true));
             return all;
         }
@@ -655,7 +666,7 @@ internal sealed class LiveDragons(LiveWorld world, Logger log, HorseShow? show =
 
     public DragonBody? Look(EntityId body)
     {
-        if (!_bodies.TryGetValue(body, out var mine) || !mine.Ref.IsAlive) return null;
+        if (!_bodies.TryGetValue(body, out var mine) || !mine.IsAlive) return null;
         // In the step a body is made the world may not know its place yet.
         if (world.TransformOf(body) is { } at) (mine.Feet, mine.Attitude) = (at.Position, at.Rotation);
         if (mine.Told != mine.Size) Resizes(body, mine);

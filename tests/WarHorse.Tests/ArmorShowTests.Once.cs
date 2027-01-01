@@ -31,6 +31,7 @@ public sealed partial class ArmorShowTests
                 Way += Speed * Frame;
                 High += Speed * Frame * rise;
                 Show.Tick(Frame);
+                Show.Step(of._now);
                 each?.Invoke();
             }
         }
@@ -39,7 +40,6 @@ public sealed partial class ArmorShowTests
         HorseBearing? IShowPlayer.Bears(EntityId horse) => Bears;
         double IShowPlayer.Metres(EntityId horse) => Metres;
         public void Once(EntityId horse, ArmorOnce row, (WorldPosition At, Quaternion Turn)? ground, ShowWord word) => Seen.Add((of._now, row, ground, word));
-        public void Post(Action step) => Show.Step(of._now);
         public VfxHandle Begin(EntityId horse, ArmorRow row, ShowWord word)
         {
             Word = word;

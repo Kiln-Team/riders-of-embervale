@@ -63,7 +63,7 @@ internal sealed class DragonPictures(Func<double>? clock = null)
         }
     }
 
-    /// <summary>The tick thread, now and then: those that are gone.</summary>
+    /// <summary>In the round of this screen: those that are gone.</summary>
     internal void Drop()
     {
         if (_bodies.IsEmpty) return;

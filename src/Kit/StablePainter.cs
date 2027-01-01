@@ -267,6 +267,7 @@ internal sealed class StablePainter(Func<string, object[], string> text)
         _pen.Fill(at with { Width = 5 }, RarityOf(horse));
         if (picked) _pen.Line(at, Color.FromRgba(0xf5c558_ff), 3);
         _pen.FocusRing(new(at.X + 3, at.Y + 3, at.Width - 6, at.Height - 6));
+        if (picked && hovered && AsksForFood(view, horse)) wanderHover = Eats.KeyOf(Mounts.Of(horse.Livery), false);
 
         // There is no picture of one that this version doesn't know, and that of a horse would be wrong.
         if (!horse.IsAway) _pen.Picture(PortraitOf(horse, _pen.Has), new(at.X + 18, at.Y + 14, StableLayout.Portrait, StableLayout.Portrait));
@@ -330,6 +331,7 @@ internal sealed class StablePainter(Func<string, object[], string> text)
         _pen.Fill(at with { Width = 5 }, Legendary);
         if (picked) _pen.Line(at, Color.FromRgba(0xf5c558_ff), 3);
         _pen.FocusRing(new(at.X + 3, at.Y + 3, at.Width - 6, at.Height - 6));
+        if (picked && hovered && view.AnyCareActive && view.CareFood && !dragon.IsUnread && !dragon.RanAway) wanderHover = Eats.Meat;
 
         var portrait = new Box(at.X + 18, at.Y + 14, StableLayout.Portrait, StableLayout.Portrait);
         if (PortraitOf(dragon, _pen.Has) is { } picture) _pen.Picture(picture, portrait);
@@ -737,15 +739,20 @@ internal sealed class StablePainter(Func<string, object[], string> text)
             _ when horse.NeedsPack.Length > 0 => (T("window/pack", horse.NeedsPack), Quiet),
             { AsksToFree: true } => (T(horse, model.Worn is not null ? "stable/free-note-armor" : "stable/free-note"), Bad),
             _ when shown is { PowerKey: { } power } => (T(horse, power), Legendary),
-            _ when wanderHover is not null => (T(wanderHover), Ink),
+            _ when wanderHover is not null => (T(horse, wanderHover), Ink),
             _ when pointed && !horse.IsUnread => (model.Worn is { } worn ? Effect(horse, worn) + (worn.PowerKey is { } does ? " " + T(horse, does) : "") : T(horse, "armor/bare"), Quiet),
             _ when gift is { } its => (T(horse, AirGiftKeys[(int)its]), Quiet),
             { Line.Length: > 0 } => (says.Line, says.LineOk ? Busy : Bad),
             _ when model.NoteKey.Length > 0 => (T(horse, model.NoteKey, model.NoteArgs), Quiet),
+            _ when AsksForFood(view, horse) && IsHungry(view, horse.Food) => (T(horse, Eats.KeyOf(Mounts.Of(horse.Livery), false)), Quiet),
             _ => (says.Keys, Faint),
         };
         _pen.Lines(line, at with { Y = at.Y + 40 * g, Height = at.Height - 40 * g }, 19 * g, ink);
     }
+
+    /// <summary>What it eats is worth saying: food counts on this server, and it is here to be fed.</summary>
+    private static bool AsksForFood(HorseView view, HorseCard horse) => view.AnyCareActive && view.CareFood && !horse.IsUnread && !horse.IsAway && !horse.RanAway;
+    private static bool IsHungry(HorseView view, byte food) => HorseHudMessage.Unpack(food) < view.LowPercent / 100f;
 
     /// <summary>Her name, how far off she is, and one line for whatever matters most: that setting her free is for good, what the armour pointed at does, what the server said, why a button is grey,
     /// what she wears does, or how she is flown.</summary>

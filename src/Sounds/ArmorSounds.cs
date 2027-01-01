@@ -8,7 +8,7 @@ namespace WarHorse;
 /// What an armour lets one hear while its horse moves, on each player's own game: the cracked bell of tier 2, and the scales and swords of tier 4's
 /// dragon, and the legendary ones' at a kick or as they rear. It goes by what this screen draws (<see cref="DrawnLooks"/>) and by what the horse's clips say
 /// (<see cref="HorseSteps"/>).
-/// All of it runs on the tick thread.
+/// All of it runs in the round of this screen (<see cref="ScreenRound"/>).
 /// </summary>
 /// <param name="play">Plays a cue on a horse, so loud.</param>
 /// <param name="dice">0 up to 1.</param>
@@ -151,6 +151,7 @@ internal sealed class ArmorEars
     private readonly Func<string, SoundId> _cue;
     private readonly Func<bool> _can;
     private readonly Func<Func<SoundId, EntityId, WorldPosition?, float>, IDisposable?> _listen;
+    private readonly Func<WorldPosition?>? _here;
     private readonly HorseSteps _steps;
     private readonly ArmorSounds _sounds;
     private readonly Dictionary<string, SoundId> _ids = new(StringComparer.Ordinal);
@@ -163,9 +164,10 @@ internal sealed class ArmorEars
     /// <param name="cue">The id of a cue of ours.</param>
     /// <param name="can">Whether this Kiln has the report at all.</param>
     /// <param name="listen">Begins to listen; null: not yet.</param>
-    internal ArmorEars(Logger log, Func<string, SoundId> cue, ArmorShow show, Func<bool> can, Func<Func<SoundId, EntityId, WorldPosition?, float>, IDisposable?> listen)
+    /// <param name="here">Where the player at this screen stands; for a line in the log alone.</param>
+    internal ArmorEars(Logger log, Func<string, SoundId> cue, ArmorShow show, Func<bool> can, Func<Func<SoundId, EntityId, WorldPosition?, float>, IDisposable?> listen, Func<WorldPosition?>? here = null)
     {
-        (_log, _cue, _can, _listen) = (log, cue, can, listen);
+        (_log, _cue, _can, _listen, _here) = (log, cue, can, listen, here);
         var dice = new Random();
         _sounds = new ArmorSounds(Play, dice.NextDouble);
         _steps = new HorseSteps(Id, (horse, moment) =>
@@ -183,7 +185,7 @@ internal sealed class ArmorEars
         _sounds.Wears(horse, armor);
     }
 
-    /// <summary>The tick thread, every step.</summary>
+    /// <summary>In the round of this screen.</summary>
     internal void Tick(double seconds)
     {
         if (_listening is null)
@@ -205,7 +207,7 @@ internal sealed class ArmorEars
             }
             if (_listening is null) return;
         }
-        _steps.Tick(seconds, Here());
+        _steps.Tick(seconds, _here?.Invoke());
         _sounds.Tick(seconds);
         if (_said || _steps.Farthest <= 0 || (_heardFor += seconds) < SaysAfter) return;
         _said = true;
@@ -225,12 +227,6 @@ internal sealed class ArmorEars
         return _hushed.ContainsKey(whose) && _hushes.Contains(sound) ? Hush : 1;
     }
 
-    private static WorldPosition? Here()
-    {
-        try { return Client.HasLocalPlayer ? World.Position(Client.LocalPlayer) : null; }
-        catch (KilnUnavailableException) { return null; }
-    }
-
     private SoundId Id(string cue)
     {
         if (!_ids.TryGetValue(cue, out var id)) _ids[cue] = id = _cue(cue);
@@ -241,15 +237,11 @@ internal sealed class ArmorEars
     {
         var volume = Math.Clamp(HorseSounds.Volume(), 0f, 1f) * loud;
         if (volume <= 0f) return;
-        var id = Id(cue);
-        // On the game's main thread a sound is for this screen alone, as an effect is.
-        Client.Post(() =>
+        // Begun in the round of this screen a sound is for this screen alone, as it is on the game's main thread.
+        try { Sound.PlayOn(Id(cue), horse, volume); }
+        catch (Exception e) when (e is KilnUnavailableException or ArgumentException or InvalidOperationException)
         {
-            try { Sound.PlayOn(id, horse, volume); }
-            catch (Exception e) when (e is KilnUnavailableException or ArgumentException or InvalidOperationException)
-            {
-                _log.Debug($"The armor's sound '{cue}' not played: {e.Message}");
-            }
-        });
+            _log.Debug($"The armor's sound '{cue}' not played: {e.Message}");
+        }
     }
 }

@@ -84,14 +84,13 @@ internal interface IShowPlayer
 {
     /// <summary>The tick thread.</summary>
     EntityTransform? Where(EntityId horse);
-    /// <summary>What it is seen doing; null as long as this screen hasn't drawn it. The tick thread.</summary>
+    /// <summary>What it is seen doing; null as long as this screen hasn't drawn it. Any thread.</summary>
     HorseBearing? Bears(EntityId horse);
     /// <summary>How far it is from the one who looks; no end of metres when nobody can say. The tick thread.</summary>
     double Metres(EntityId horse);
+    // All below in the round of this screen: there an effect is for this screen alone, as it is on the game's main thread.
     /// <summary>Shows an effect once, on the horse, or where <paramref name="ground"/> says.</summary>
     void Once(EntityId horse, ArmorOnce row, (WorldPosition At, Quaternion Turn)? ground, ShowWord word);
-    /// <summary>Runs it on the game's main thread, where an effect is for this screen alone.</summary>
-    void Post(Action step);
     /// <summary>Begins an effect that runs until it is ended; none, if it can't be played now.</summary>
     VfxHandle Begin(EntityId horse, ArmorRow row, ShowWord word);
     bool Plays(VfxHandle effect);
@@ -134,7 +133,7 @@ internal sealed class ArmorShow(IShowPlayer player, IReadOnlyList<ArmorRow> rows
     /// after 5 (shaders/held.hlsl).</summary>
     internal const double Counts = 0.1, Lost = 4;
 
-    /// <summary>One horse in armour. The tick thread measures it, the game's main thread plays.</summary>
+    /// <summary>One horse in armour. The tick thread only looks where it is (<see cref="Sight"/>); what comes of that, and all that plays, is the round's of this screen.</summary>
     private sealed class Worn(EntityId horse, string armor, bool wings, Running[] effects, ArmorOnce[] once)
     {
         internal readonly EntityId Horse = horse;
@@ -147,14 +146,13 @@ internal sealed class ArmorShow(IShowPlayer player, IReadOnlyList<ArmorRow> rows
         internal readonly List<(double Due, ArmorOnce Row, (WorldPosition, Quaternion)? Ground)> Waits = [];
         internal double Beat = double.NegativeInfinity;
         /// <summary>What it is seen doing. Nothing of it begins before that is known: it may lie there already.</summary>
-        internal volatile HorseBearing Bears;
-        internal volatile bool Seen;
+        internal HorseBearing Bears;
+        internal bool Seen;
         /// <summary>Where it is, and how its way rises: metres up for each along.</summary>
-        private sealed record Stand(EntityTransform Body, double Rise);
-        private volatile Stand? _stand;
+        private (EntityTransform Body, double Rise)? _stand;
         private double _flight;
         internal readonly GaitMeter Pace = new(Mounts.Default.Gaits);
-        internal volatile HorseGait Gait;
+        internal HorseGait Gait;
         internal double Speed;
         /// <summary>From the one who looks.</summary>
         internal double Metres = double.PositiveInfinity;
@@ -166,7 +164,7 @@ internal sealed class ArmorShow(IShowPlayer player, IReadOnlyList<ArmorRow> rows
         /// <summary>How much of the gallop's haste is in its breath, 0 to 1.</summary>
         internal double Haste;
 
-        /// <summary>The tick thread, every step.</summary>
+        /// <summary>One look of the tick thread, in the order in which they were taken.</summary>
         internal void Observe(EntityTransform body, HorseBearing bears, ulong step, double seconds)
         {
             Gait = Pace.Observe(body.Position, step, seconds, body.YawDegrees);
@@ -181,9 +179,9 @@ internal sealed class ArmorShow(IShowPlayer player, IReadOnlyList<ArmorRow> rows
                 if (Math.Abs(along) > 0.3 * seconds) rise += (Math.Clamp((body.Position.Y - before.Position.Y) / along, -1, 1) - rise) * share;
             }
             else (_flight, rise) = (0, 0);
-            (_stand, Bears) = (new(body, rise), bears);
+            (_stand, Bears) = ((body, rise), bears);
             // Along the ground the gaits' own measure counts. It takes anything faster than a horse runs for no way at all.
-            Volatile.Write(ref Speed, bears == HorseBearing.Air ? _flight : Pace.Speed ?? 0);
+            Speed = bears == HorseBearing.Air ? _flight : Pace.Speed ?? 0;
             Seen = true;
         }
 
@@ -258,7 +256,7 @@ internal sealed class ArmorShow(IShowPlayer player, IReadOnlyList<ArmorRow> rows
         {
             var strong = 1.0;
             if (row.Gaits is { } gaits) strong = gaits[Math.Min((int)(on.Gait is <= HorseGait.Gallop ? on.Gait : HorseGait.Walk), gaits.Length - 1)];
-            else if (row.Speed is var (from, full)) strong = Math.Clamp((Volatile.Read(ref on.Speed) - from) / (full - from), 0, 1);
+            else if (row.Speed is var (from, full)) strong = Math.Clamp((on.Speed - from) / (full - from), 0, 1);
             else if (row.Breath is { } breath) strong = breath.At(_breath);
             var count = row.Drives == Drives.Count ? strong : 1;
             if (row.Air is { } air && on.Bears != (air ? HorseBearing.Air : HorseBearing.Ground)) count = 0;
@@ -276,14 +274,20 @@ internal sealed class ArmorShow(IShowPlayer player, IReadOnlyList<ArmorRow> rows
     private readonly ConcurrentDictionary<EntityId, Worn> _worn = new();
     private readonly ConcurrentQueue<Worn> _bare = new();
     private readonly Queue<double> _shown = new();
+    /// <summary>What the tick thread saw of one horse in one step.</summary>
+    /// <param name="Body">Null: it isn't there any more, or it isn't drawn.</param>
+    /// <param name="Metres">From the one who looks.</param>
+    private readonly record struct Sight(Worn On, EntityTransform? Body, HorseBearing Bears, double Metres, ulong Step, double Seconds);
+    private readonly ConcurrentQueue<Sight> _sights = new();
+    /// <summary>So many looks wait at most: a screen that stands still for that long begins anew with the next.</summary>
+    private const int MostSights = 4096;
     private ulong _ticks;
     private double _steppedAt = double.NaN;
-    private int _asked;
     private volatile bool _off;
 
-    private static double Now => Stopwatch.GetTimestamp() / (double)Stopwatch.Frequency;
+    internal static double Now => Stopwatch.GetTimestamp() / (double)Stopwatch.Frequency;
 
-    /// <summary>The armour this screen draws a horse in, from now on; null: none, or the horse isn't drawn any more. Any thread.</summary>
+    /// <summary>The armour this screen draws a horse in, from now on; null: none, or the horse isn't drawn any more. In the round of this screen.</summary>
     internal void Wears(EntityId horse, string? armor, bool wings)
     {
         if (_worn.TryGetValue(horse, out var before) && before.Armor == armor && before.Wings == wings) return;
@@ -313,36 +317,42 @@ internal sealed class ArmorShow(IShowPlayer player, IReadOnlyList<ArmorRow> rows
     private double Loudest(ArmorLoop loop)
     {
         var loudest = 0.0;
-        foreach (var on in _worn.Values)
+        foreach (var (_, on) in _worn)
             if (on.Armor == loop.Armor && !on.Lies)
-                loudest = Math.Max(loudest, Math.Clamp((Volatile.Read(ref on.Speed) - loop.From) / (loop.Full - loop.From), 0, 1) * WindLevels.Closeness(Volatile.Read(ref on.Metres)));
+                loudest = Math.Max(loudest, Math.Clamp((on.Speed - loop.From) / (loop.Full - loop.From), 0, 1) * WindLevels.Closeness(on.Metres));
         return loudest;
     }
 
-    /// <summary>The tick thread, every step.</summary>
+    /// <summary>The tick thread, every step: where the horses in armour are, which can be asked only there.</summary>
     internal void Tick(double seconds)
     {
         _ticks++;
-        if (_off || _worn.IsEmpty && _bare.IsEmpty && hum is not { Silent: false }) return;
-        foreach (var on in _worn.Values)
+        if (_off || _worn.IsEmpty) return;
+        if (_sights.Count > MostSights) _sights.Clear();
+        foreach (var (_, on) in _worn)
         {
-            Volatile.Write(ref on.Metres, player.Metres(on.Horse));
-            if (player.Where(on.Horse) is { } body && player.Bears(on.Horse) is { } bears) on.Observe(body, bears, _ticks, seconds);
+            var (metres, bears) = (player.Metres(on.Horse), player.Bears(on.Horse));
+            _sights.Enqueue(new(on, bears is null ? null : player.Where(on.Horse), bears ?? default, metres, _ticks, seconds));
         }
-        if (Interlocked.Exchange(ref _asked, 1) == 0) player.Post(() => Step(Now));
     }
 
-    /// <summary>The game's main thread.</summary>
+    /// <summary>In the round of this screen (<see cref="ScreenRound"/>).</summary>
     internal void Step(double now)
     {
-        Volatile.Write(ref _asked, 0);
+        while (_sights.TryDequeue(out var one))
+        {
+            one.On.Metres = one.Metres;
+            if (one.Body is { } body) one.On.Observe(body, one.Bears, one.Step, one.Seconds);
+        }
+        if (_off || _worn.IsEmpty && _bare.IsEmpty && hum is not { Silent: false }) return;
         var passed = double.IsNaN(_steppedAt) ? 0 : Math.Clamp(now - _steppedAt, 0, 0.25);
         _steppedAt = now;
         Undress();
-        if (_off) return;
         var much = amount() switch { EffectsAmount.Full => 1, EffectsAmount.Reduced => Reduced, _ => 0 };
-        foreach (var on in _worn.Values)
+        foreach (var (_, on) in _worn)
         {
+            // What it does is known on any thread: one that has just put its armour on doesn't wait for the tick thread's next look.
+            if (!on.Seen && player.Bears(on.Horse) is { } bears) (on.Bears, on.Seen) = (bears, true);
             if (!on.Seen) continue;
             on.Haste += ((on.Gait == HorseGait.Gallop ? 1 : 0) - on.Haste) * (1 - Math.Exp(-passed / Quickens));
             var moments = Interlocked.Exchange(ref on.Moments, 0);
@@ -358,7 +368,7 @@ internal sealed class ArmorShow(IShowPlayer player, IReadOnlyList<ArmorRow> rows
             if ((moments & 1 << (int)row.When) != 0) on.Waits.Add((now + After(row.When), row, row.At is null ? on.Ground(row, null) : null));
         while (on.Told.TryDequeue(out var one))
         {
-            if (one.What == ArmorMoment.Beat && now - on.Beat < BeatAgain || one.What == ArmorMoment.Step && (on.Bears != HorseBearing.Ground || Volatile.Read(ref on.Metres) > StepsFar)) continue;
+            if (one.What == ArmorMoment.Beat && now - on.Beat < BeatAgain || one.What == ArmorMoment.Step && (on.Bears != HorseBearing.Ground || on.Metres > StepsFar)) continue;
             if (one.What == ArmorMoment.Beat) on.Beat = now;
             foreach (var row in on.Once)
                 if (row.When == one.What && one.Gait >= row.From)
@@ -387,12 +397,13 @@ internal sealed class ArmorShow(IShowPlayer player, IReadOnlyList<ArmorRow> rows
             foreach (var effect in bare.Effects) effect.End(player);
     }
 
-    /// <summary>The mod goes.</summary>
+    /// <summary>The mod goes. For whoever owns what the round does (<see cref="ScreenRound.Leaves"/>).</summary>
     internal void End()
     {
         _off = true;
+        _sights.Clear();
         Undress();
-        foreach (var on in _worn.Values)
+        foreach (var (_, on) in _worn)
             foreach (var effect in on.Effects) effect.End(player);
         _worn.Clear();
         hum?.End();
@@ -401,7 +412,8 @@ internal sealed class ArmorShow(IShowPlayer player, IReadOnlyList<ArmorRow> rows
 
 /// <summary>Plays them through Kiln.Vfx, on this screen alone.</summary>
 /// <param name="bears">What a horse is seen doing. Any thread.</param>
-internal sealed class LiveShow(Logger log, Func<EntityId, HorseBearing?> bears) : IShowPlayer
+/// <param name="here">Where the player stands.</param>
+internal sealed class LiveShow(Logger log, Func<EntityId, HorseBearing?> bears, PlayerPlace here) : IShowPlayer
 {
     private readonly HashSet<string> _said = [];
 
@@ -409,7 +421,7 @@ internal sealed class LiveShow(Logger log, Func<EntityId, HorseBearing?> bears) 
 
     public double Metres(EntityId horse)
     {
-        try { return Client.HasLocalPlayer && World.Position(Client.LocalPlayer) is { } here && World.Position(horse) is { } there ? here.DistanceTo(there) : double.PositiveInfinity; }
+        try { return here.At is { } own && World.Position(horse) is { } there ? own.DistanceTo(there) : double.PositiveInfinity; }
         catch (KilnUnavailableException) { return double.PositiveInfinity; }
     }
 
@@ -439,8 +451,6 @@ internal sealed class LiveShow(Logger log, Func<EntityId, HorseBearing?> bears) 
         try { return World.Transform(horse); }
         catch (KilnUnavailableException) { return null; }
     }
-
-    public void Post(Action step) => Client.Post(step);
 
     public VfxHandle Begin(EntityId horse, ArmorRow row, ShowWord word)
     {

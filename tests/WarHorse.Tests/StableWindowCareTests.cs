@@ -14,6 +14,7 @@ public sealed class StableWindowCareTests
     {
         internal readonly List<Drawn> All = [];
         internal string? Presses { get; init; }
+        internal string? Rests { get; init; }
         internal HashSet<string> Pictures { get; init; } = [];
         public bool Focused => false;
         private float _x, _y;
@@ -54,7 +55,7 @@ public sealed class StableWindowCareTests
         public (bool Clicked, bool Hovered) Hit(string id, Box at, bool focus = false, bool disabled = false)
         {
             Add(new("hit", at, Id: id, Off: disabled));
-            return (id == Presses && !disabled, false);
+            return (id == Presses && !disabled, id == Rests);
         }
 
         public void FocusRing(Box at) { }
@@ -107,6 +108,32 @@ public sealed class StableWindowCareTests
         var pen = new Pen { Presses = presses, Pictures = pictures is null ? [] : [.. pictures] };
         var clicked = new StablePainter((k, a) => Texts.Get(language, k, a)).Draw(pen, at, view, model, says, 0);
         return (pen, at, clicked);
+    }
+
+    private static string Says(HorseCard horse, bool points, string language = "en", bool food = true, StableSays says = default)
+    {
+        var view = new HorseView { Open = true, CareEnabled = true, CareFood = food, Stalls = 8, Horses = [horse] };
+        var model = WindowModel.Of(true, view, 0, horse.Id);
+        var full = StableLayout.WindowFor(1, 8, horse.HasWings, model.ShowLooks, 1, view.AnyCareActive, view.ShowPlaceLine);
+        var at = new StableLayout(full.Width - 2 * StableLayout.Frame, full.Height - 2 * StableLayout.Frame, 1, 8, horse.HasWings, model.ShowLooks, 1, view.AnyCareActive, view.ShowPlaceLine);
+        var pen = new Pen { Rests = points ? $"##horse-{horse.Id:N}" : null };
+        new StablePainter((k, a) => Texts.Get(language, k, a)).Draw(pen, at, view, model, says, 0);
+        return string.Join("\n", pen.All.Where(d => d.Kind == "lines").Select(d => d.Words));
+    }
+
+    /// <summary>A player on Nexus asked where the game says what their horse eats: at the card, and unasked once it is hungry.</summary>
+    [Fact]
+    public void TheWindowSaysWhatAMountEats()
+    {
+        const string grain = "It eats grain, vegetables, fruit and sugar.";
+        Assert.Contains(grain, Says(Horse(1, "Comet"), points: true));
+        Assert.DoesNotContain(grain, Says(Horse(1, "Comet"), points: false));
+        Assert.Contains(grain, Says(Horse(1, "Comet", food: 0.3), points: false));
+        Assert.DoesNotContain(grain, Says(Horse(1, "Comet", food: 0.3), points: true, food: false));
+        Assert.DoesNotContain(grain, Says(Horse(1, "Comet", food: 0.3, ranAway: true), points: true));
+        Assert.Contains("Busy.", Says(Horse(1, "Comet", food: 0.3), points: false, says: new StableSays { Line = "Busy.", LineOk = false }));
+        Assert.Contains("Futter: Getreide", Says(Horse(1, "Comet"), points: true, language: "de"));
+        Assert.Contains("It eats raw meat.", Says(Horse(1, "Rime", coat: "fox-red"), points: true));
     }
 
     [Fact]

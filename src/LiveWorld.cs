@@ -24,18 +24,27 @@ internal sealed partial class LiveWorld(Mod mod, Logger log) : IStableHost, IArr
 
     // ---------------------------------------------------------------------------------------------------------- players
 
-    public CharacterKey CharacterOf(EntityId player) =>
-        Capabilities.Is("kiln.players") && Players.Find(player) is { InGame: true } ? CharacterData.KeyOf(player) : CharacterKey.None;
+    /// <summary>Everybody in the game, and everybody with their character.</summary>
+    private readonly Once<EntityId[]> _here = new(static () => Capabilities.Is("kiln.players") ? [.. Players.All.Where(p => p.InGame).Select(p => p.Entity)] : []);
+    private readonly Once<(EntityId Player, CharacterKey Is)[]> _whoIs = new(static () => Capabilities.Is("kiln.players") ? [.. Players.All.Where(p => p.InGame).Select(p => (p.Entity, CharacterData.KeyOf(p.Entity)))] : []);
+
+    public CharacterKey CharacterOf(EntityId player)
+    {
+        if (OneStep.Now == 0) return Capabilities.Is("kiln.players") && Players.Find(player) is { InGame: true } ? CharacterData.KeyOf(player) : CharacterKey.None;
+        foreach (var (who, character) in _whoIs.Now)
+            if (who == player) return character;
+        return CharacterKey.None;
+    }
 
     public PlayerRef RefOf(EntityId player) => PlayerRef.Of(player);
 
-    public IEnumerable<EntityId> InGame => Capabilities.Is("kiln.players") ? Players.All.Where(p => p.InGame).Select(p => p.Entity) : [];
+    public IEnumerable<EntityId> InGame => _here.Now;
 
     public EntityId PlayerOf(CharacterKey character)
     {
-        if (character.IsNone || !Capabilities.Is("kiln.players")) return EntityId.None;
-        foreach (var player in Players.All)
-            if (player.InGame && CharacterData.KeyOf(player.Entity) == character) return player.Entity;
+        if (character.IsNone) return EntityId.None;
+        foreach (var (player, known) in _whoIs.Now)
+            if (known == character) return player;
         return EntityId.None;
     }
 
@@ -50,6 +59,8 @@ internal sealed partial class LiveWorld(Mod mod, Logger log) : IStableHost, IArr
     /// <summary>The world ends.</summary>
     internal void Forget()
     {
+        _here.Forget();
+        _whoIs.Forget();
         _fills.Clear();
         _lifting.Clear();
         Arrivals.Clear();
@@ -234,7 +245,10 @@ internal sealed partial class LiveWorld(Mod mod, Logger log) : IStableHost, IArr
     internal HorseFeet Feet { get; } = new();
     internal ColliderSense Collider { get; } = new();
     internal FightsHold Hold { get; } = new();
-    internal LiveTar Tar => _tar ??= new(log);
+    internal LiveTar Tar => _tar ??= new(log, LandLists);
+    /// <summary>What the game has written down about its land.</summary>
+    internal LandLists LandLists => _landLists ??= new(Beside.World, () => log);
+    private LandLists? _landLists;
     private LiveTar? _tar;
     public bool Swims(EntityId horse) => Feet.Swims(horse);
     public bool Loosens(EntityId horse) => Hold.Loosens(horse);

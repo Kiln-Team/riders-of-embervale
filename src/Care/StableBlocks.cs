@@ -63,6 +63,9 @@ internal static class StableBlocks
         Make(StablePieceKind.WaterTrough, WaterTrough, "icons/stable/water-trough.png", isPlace: false, isRoost: false, hasOwnRoof: false, takesWide: false),
     ];
 
+    /// <summary>The placed templates of all pieces, and with them the filling: what a look round a base is for.</summary>
+    internal static readonly IReadOnlyList<string> Templates = [.. All.Select(s => s.Template), FeedTroughFillTemplate];
+
     private static readonly Dictionary<string, Spec> s_byBlock = All.ToDictionary(s => s.Block, StringComparer.OrdinalIgnoreCase);
     private static readonly Dictionary<string, Spec> s_byTemplate = All.ToDictionary(s => s.Template, StringComparer.OrdinalIgnoreCase);
     private static readonly Dictionary<StablePieceKind, Spec> s_byKind = All.ToDictionary(s => s.Kind);

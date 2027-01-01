@@ -174,13 +174,22 @@ internal static class Kit
         catch (InvalidOperationException) { }
     }
 
+    private static readonly Alone s_tells = new("What the players' screens are told of their animals", static () => _mod?.Context.Log) { Side = Side.World };
+    private static double _seconds;
+
     private static void OnTick(in TickInfo tick)
     {
-        _hud?.Tick(tick.ClockDeltaTime.TotalSeconds);
-        _wild?.Tick(tick.ClockDeltaTime.TotalSeconds);
-        _recipe?.Tick(tick.ClockDeltaTime.TotalSeconds);
-        _trapRecipe?.Tick(tick.ClockDeltaTime.TotalSeconds);
-        _armorRecipe?.Tick(tick.ClockDeltaTime.TotalSeconds);
+        _seconds = tick.ClockDeltaTime.TotalSeconds;
+        OneStep.Begins();
+        s_tells.Does(static () =>
+        {
+            _hud?.Tick(_seconds);
+            _wild?.Tick(_seconds);
+            _recipe?.Tick(_seconds);
+            _trapRecipe?.Tick(_seconds);
+            _armorRecipe?.Tick(_seconds);
+        });
+        OneStep.Ends();
     }
 
     private static void OnClimbing(HorseMoment moment, MountSide side, double seconds) => OnRide(moment);

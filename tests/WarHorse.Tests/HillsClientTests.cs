@@ -1272,6 +1272,13 @@ public sealed class HillsClientTests
         Assert.Equal(1, warnLines);
     }
 
+    /// <summary>The round of the screen, and the step of the tick thread after it.</summary>
+    private static void RoundAndStep(HorseSprings springs)
+    {
+        springs.Round();
+        springs.Tick();
+    }
+
     [Fact]
     public void DisabledStageIsReinstalledAndStaleArchetypeCacheRecoversReturningMount()
     {
@@ -1313,7 +1320,7 @@ public sealed class HillsClientTests
         }
 
         // Install real wraps through Tick()
-        kiln.As(mod, () => springs.Tick());
+        kiln.As(mod, () => RoundAndStep(springs));
         Assert.True(springs.Active);
 
         var first = SpawnMount();
@@ -1321,7 +1328,7 @@ public sealed class HillsClientTests
         for (var i = 0; i < 4; i++)
         {
             now += Frame;
-            kiln.As(mod, () => springs.Tick());
+            kiln.As(mod, () => RoundAndStep(springs));
             kiln.Step(1);
         }
         Assert.True(springs.Has(first));
@@ -1337,7 +1344,7 @@ public sealed class HillsClientTests
         Assert.False(springs.Active);
 
         now += Frame;
-        kiln.As(mod, () => springs.Tick());
+        kiln.As(mod, () => RoundAndStep(springs));
         Assert.True(springs.Active);
         Assert.Equal(1, springs.ReinstallCount);
 
@@ -1346,7 +1353,7 @@ public sealed class HillsClientTests
         mounts.Remove(first);
         kiln.Entities.Destroy(first);
         now += 6.0;
-        kiln.As(mod, () => springs.Tick());
+        kiln.As(mod, () => RoundAndStep(springs));
         Assert.False(springs.Has(first));
 
         var returning = SpawnMount();
@@ -1367,7 +1374,7 @@ public sealed class HillsClientTests
         var refreshesBefore = springs.ArchetypeRefreshCount;
         visible.Add(returning);
         now += Frame;
-        kiln.As(mod, () => springs.Tick());
+        kiln.As(mod, () => RoundAndStep(springs));
         Assert.True(springs.ArchetypeRefreshCount > refreshesBefore);
         kiln.Step(1);
         kiln.Step(1);
@@ -1380,12 +1387,12 @@ public sealed class HillsClientTests
             var active = (ProgramWrap)graphSlot.GetType().GetField("Wrap", Any)!.GetValue(graphSlot)!;
             kiln.As(mod, () => onDisabled.Invoke(active, [new WrapDisabledEvent(HorseSprings.Graphs, SaddlePolicy.ModId, WrapStage.Before, "budget")]));
             now += 6;
-            kiln.As(mod, () => springs.Tick());
+            kiln.As(mod, () => RoundAndStep(springs));
             kiln.Step(1);
         }
         Assert.False(springs.Active);
         now += 61;
-        kiln.As(mod, () => springs.Tick());
+        kiln.As(mod, () => RoundAndStep(springs));
         kiln.Step(1);
         Assert.True(springs.Active);
         Assert.True(springs.Has(returning));
@@ -1441,7 +1448,7 @@ public sealed class HillsClientTests
             GroundAt = (from, _) => G(Ramp(from.X, from.Z)),
         });
 
-        kiln.As(mod, () => springs.Tick());
+        kiln.As(mod, () => RoundAndStep(springs));
         Assert.True(springs.Active);
 
         var e = kiln.Entities.Create(new(0, 0, 0));
@@ -1472,12 +1479,12 @@ public sealed class HillsClientTests
             kiln.Entities.SetBytes(e, HorseSprings.Drawn, MemoryMarshal.AsBytes([stance]));
             riding = (e, i + 1);
             kiln.Step(1);
-            kiln.As(mod, () => springs.Tick());
+            kiln.As(mod, () => RoundAndStep(springs));
         }
         // Dismount -> Tick flushes one plain ride summary line
         riding = null;
         now += Frame;
-        kiln.As(mod, () => springs.Tick());
+        kiln.As(mod, () => RoundAndStep(springs));
 
         var logs = kiln.DumpLogs();
         var horseLines = logs.Split('\n').Where(l => l.Contains("Ride summary (horse):", StringComparison.Ordinal)).ToArray();
@@ -1505,11 +1512,11 @@ public sealed class HillsClientTests
         {
             now += Frame;
             offRiding = (offMount, i);
-            kiln.As(mod, () => offSprings.Tick());
+            kiln.As(mod, () => RoundAndStep(offSprings));
         }
         offRiding = null;
         now += Frame;
-        kiln.As(mod, () => offSprings.Tick());
+        kiln.As(mod, () => RoundAndStep(offSprings));
 
         logs = kiln.DumpLogs();
         var pegLines = logs.Split('\n').Where(l => l.Contains("Ride summary (pegasus):", StringComparison.Ordinal)).ToArray();
@@ -1524,11 +1531,11 @@ public sealed class HillsClientTests
         {
             now += Frame;
             riding = (dragon, i);
-            kiln.As(mod, () => springs.Tick());
+            kiln.As(mod, () => RoundAndStep(springs));
         }
         riding = null;
         now += Frame;
-        kiln.As(mod, () => springs.Tick());
+        kiln.As(mod, () => RoundAndStep(springs));
         Assert.Equal(2, kiln.DumpLogs().Split('\n').Count(l => l.Contains("Ride summary (", StringComparison.Ordinal)));
 
         // 4. RiderLeans.CurrentRide counts local player frames on a mount and clears after Forgets.

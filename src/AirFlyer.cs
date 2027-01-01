@@ -27,7 +27,7 @@ internal abstract class AirFlyer
     internal abstract void Drawn(in HorseSprings.Stance body, in HorseSprings.Slotted slots, double now);
     /// <summary>Right after <see cref="Drawn"/>, while something plays: a line that is turned to where the camera was a step ago has breaks in it.</summary>
     internal abstract void Tell(in AirScreen view);
-    /// <summary>The game's main thread, every step. <paramref name="view"/>: null while nobody knows where the camera is. <paramref name="drawn"/>: whether it was drawn just now.</summary>
+    /// <summary>In the round of this screen, while the game may be drawing the next picture: it goes by what the last one left behind. <paramref name="view"/>: null while nobody knows where the camera is. <paramref name="drawn"/>: whether it was drawn just now.</summary>
     internal abstract void Step(double now, in AirScreen? view, bool drawn);
     /// <summary>How dark the edges of this screen are for it, 0 to 1.</summary>
     internal abstract double Edges(in AirScreen view, bool drawn);
@@ -83,12 +83,13 @@ internal sealed class MountInTheAir(ITrailPlayer player, IBurstPlayer once, Enti
     /// <summary>What its effects have to know now. One that isn't drawn shows none.</summary>
     private Words Look(in AirScreen view, bool drawn)
     {
-        var (look, metres, amount) = (drawn ? Motion.Look : null, view.Metres, view.Amount);
+        var picture = Motion.Last;
+        var (look, metres, amount) = (drawn ? picture.Look : null, view.Metres, view.Amount);
         var own = IsOwn(view);
-        return new(view.Word(AirRole.Streak, metres < marks.LineFar ? marks.Streaks(look, Motion.Speed, Motion.Tips, amount) : 0),
-            view.Word(AirRole.Rush, own ? marks.Rushes(look, Motion.Speed, metres, amount) : 0),
+        return new(view.Word(AirRole.Streak, metres < marks.LineFar ? marks.Streaks(look, picture.Speed, picture.Tips, amount) : 0),
+            view.Word(AirRole.Rush, own ? marks.Rushes(look, picture.Speed, metres, amount) : 0),
             view.Word(AirRole.Gust, own && look is not null ? marks.Gusts(AirRush.Now - _bursts.GustAt, amount) : 0),
-            view.Word(AirRole.Vapour, marks.Vapours(look, Motion.Speed, metres, amount)));
+            view.Word(AirRole.Vapour, marks.Vapours(look, picture.Speed, metres, amount)));
     }
 
     // Air rushes past the rider's view and no neighbour's. If nobody can say who sits on it, it is the one right before the camera.
@@ -101,16 +102,17 @@ internal sealed class MountInTheAir(ITrailPlayer player, IBurstPlayer once, Enti
         _rush?.Step(now, words?.Rush);
         _gust?.Step(now, words?.Gust);
         _vapour?.Step(now, words?.Vapour);
-        if (view is { } it) _bursts.Step(now, drawn ? Motion.Look : null, Motion.Speed, it.Metres, it.Amount, it.Feel);
+        if (view is { } it && Motion.Last is var last) _bursts.Step(now, drawn ? last.Look : null, last.Speed, it.Metres, it.Amount, it.Feel);
     }
 
-    internal override double Edges(in AirScreen view, bool drawn) => AirBurst.Edges(drawn ? Motion.Look : null, IsOwn(view), view.Amount, view.Feel);
+    internal override double Edges(in AirScreen view, bool drawn) => AirBurst.Edges(drawn ? Motion.Last.Look : null, IsOwn(view), view.Amount, view.Feel);
 
     internal override WindLevels Loud(AirWind _, double? metres)
     {
-        if (marks.Wind is not { } heard || Motion.Look is null) return default;
-        var rise = heard.OfRise > 0 && Motion.Look is AirLook.Glide or AirLook.Soar ? Motion.Speed * Math.Sin(Flying.Radians(Motion.Path)) : 0;
-        var (one, close) = (heard.Of(Motion.Speed, Motion.Tips, rise), metres is { } far ? heard.Closeness(far) : 1);
+        var last = Motion.Last;
+        if (marks.Wind is not { } heard || last.Look is null) return default;
+        var rise = heard.OfRise > 0 && last.Look is AirLook.Glide or AirLook.Soar ? last.Speed * Math.Sin(Flying.Radians(last.Path)) : 0;
+        var (one, close) = (heard.Of(last.Speed, last.Tips, rise), metres is { } far ? heard.Closeness(far) : 1);
         return new(one.Rush * close, one.Roar * close);
     }
 

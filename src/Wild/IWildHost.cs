@@ -60,6 +60,8 @@ internal interface IWildHost : ISpotHost
     void Rest(EntityId body);
     /// <summary>Hits on these come to <see cref="WildHerds.Counts"/> first, and nothing that lives near them goes for them.</summary>
     void Guard(IReadOnlyList<EntityId> bodies, IReadOnlyList<WorldPosition> herds, EntityId arrived = default);
+    /// <summary>A step of the world: what may take its time there gets on a little.</summary>
+    void Passes() { }
 
     // One that hunts (HunterLife).
     /// <summary>Whether a body with nobody on it can be made to leap. Where not, none hunts.</summary>

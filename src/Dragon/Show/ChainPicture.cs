@@ -52,6 +52,9 @@ internal sealed class ChainPicture(Func<EntityId, int, WorldPosition?> onHer)
     private const float RearsLong = 5, RearsUp = 66;
 
     private readonly Lock _lock = new();
+    private sealed record Picture(ChainDrawn Drawn);
+    /// <summary>What was drawn last, for a picture that can't wait (<see cref="Drawn"/>).</summary>
+    private volatile Picture? _last;
     private HarpoonView _view;
     private double _heard = double.NegativeInfinity;
     private bool _there;
@@ -106,7 +109,7 @@ internal sealed class ChainPicture(Func<EntityId, int, WorldPosition?> onHer)
         {
             if (view.Over)
             {
-                (_there, _own, _shot) = (false, null, null);
+                (_there, _own, _shot, _last) = (false, null, null, null);
                 return;
             }
             if (!IsThere(now)) (_aim, _end, _from, _drawn, _shot, _own) = (view.Looks, ChainBolt.InItsRail(ChainBolt.Points(view.Looks)), ChainBolt.InItsRail(ChainBolt.Points(view.Looks)), double.NegativeInfinity, null, null);
@@ -121,7 +124,7 @@ internal sealed class ChainPicture(Func<EntityId, int, WorldPosition?> onHer)
     /// <summary>Another world, or none.</summary>
     internal void Forgets()
     {
-        lock (_lock) (_there, _own, _shot) = (false, null, null);
+        lock (_lock) (_there, _own, _shot, _last) = (false, null, null, null);
     }
 
     /// <summary>The way this player looks who stands at it, at every step of their game.</summary>
@@ -169,6 +172,14 @@ internal sealed class ChainPicture(Func<EntityId, int, WorldPosition?> onHer)
     /// <summary>The place on her that its bolt sits in, where this screen draws it. Null: it sits in none, or she isn't drawn here.</summary>
     internal WorldPosition? Home(double now) => Now(now) is { Chained: >= ChainDoes.Snaps and not (ChainDoes.Whips or ChainDoes.Tears or ChainDoes.Melts or ChainDoes.Drops) } view ? onHer(view.Dragon, view.Sits) : null;
 
+    /// <summary>The same for the game's own threads as they draw. While the round of this screen is at it (<see cref="Briefly"/>), the chain is for this one picture as it was in the last.</summary>
+    internal ChainDrawn? Drawn(double now, Func<Vector3?>? eyes)
+    {
+        if (!Briefly.Enter(_lock)) return _last?.Drawn;
+        try { return Of(now, eyes); }
+        finally { _lock.Exit(); }
+    }
+
     /// <summary>For the picture that is drawn just now. Null: there is none.</summary>
     /// <param name="eyes">How this player looks. Whoever stands here themselves turns it with every picture, and not only with every step of their game: their view hangs on them.</param>
     internal ChainDrawn? Of(double now, Func<Vector3?>? eyes = null)
@@ -201,7 +212,9 @@ internal sealed class ChainPicture(Func<EntityId, int, WorldPosition?> onHer)
             // What has torn off isn't wound in on a broken one; and a whole one winds up a new chain, turn by turn.
             var coil = Math.Clamp(1 - out_ / ChainNumbers.ChainLong, 0, 1);
             if (!first) coil = MathF.Min(coil, _was.Coil + (_view.Does is ThrowerDoes.Breaks or ThrowerDoes.Broken ? 0 : (float)passed * Winds));
-            return _was = new(aims, does == ChainDoes.None ? aims : (lies.Turn, lies.Tilt), out_, Math.Clamp(slack, 0, 1), _heat) { Coil = coil };
+            _was = new(aims, does == ChainDoes.None ? aims : (lies.Turn, lies.Tilt), out_, Math.Clamp(slack, 0, 1), _heat) { Coil = coil };
+            _last = new(_was);
+            return _was;
         }
     }
 
@@ -227,7 +240,7 @@ internal sealed class ChainPicture(Func<EntityId, int, WorldPosition?> onHer)
     }
 
     /// <summary>Where whoever stands at it is, in the thrower's own axes, and how they are turned.</summary>
-    internal (Vector3 At, Quaternion Turn)? Stands(double now, Func<Vector3?>? eyes = null) => Of(now, eyes) is { } drawn ? Stands(drawn.Aims.Turn) : null;
+    internal (Vector3 At, Quaternion Turn)? Stands(double now, Func<Vector3?>? eyes = null) => Drawn(now, eyes) is { } drawn ? Stands(drawn.Aims.Turn) : null;
     internal static (Vector3 At, Quaternion Turn) Stands(float turn) => Quaternion.CreateFromAxisAngle(Vector3.UnitY, turn * MathF.PI / 180) is var round ? (Vector3.Transform(ChainNumbers.Stands, round), round) : default;
 
     private void Aims(double passed)

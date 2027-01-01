@@ -8,7 +8,8 @@ namespace WarHorse;
 /// nothing here but <see cref="Can"/> is called where Kiln doesn't say that it can: there a horse keeps the look of its creature.
 /// </summary>
 /// <param name="inSight">The creatures this screen draws. Which of them are horses of ours says the model.</param>
-internal sealed class LiveLooks(Func<IEnumerable<EntityId>> inSight) : ILookHost
+/// <param name="came">Another number each time one comes into sight.</param>
+internal sealed class LiveLooks(Func<IEnumerable<EntityId>> inSight, Func<int>? came = null) : ILookHost
 {
     private static readonly HashSet<string> s_said = [];
 
@@ -45,6 +46,7 @@ internal sealed class LiveLooks(Func<IEnumerable<EntityId>> inSight) : ILookHost
 
     public bool Ready => Can;
     public IEnumerable<EntityId> Horses => inSight();
+    public int Came => came?.Invoke() ?? 0;
 
     public DrawnLook? Read(EntityId horse)
     {

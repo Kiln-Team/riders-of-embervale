@@ -193,6 +193,7 @@ public sealed class HorseModelsTests
     [InlineData("test_join_armours.py")]
     [InlineData("test_join_mount_armours.py")]
     [InlineData("test_cook_looks.py")]
+    [InlineData("test_lean_models.py")]
     public void TheScriptsForTheArmoursWorkAndTheFirstHasBeenRun(string tests)
     {
         Assert.SkipWhen(tests == "test_cook_looks.py" && OperatingSystem.IsWindows(), "It cooks on Linux or a Mac.");
@@ -210,6 +211,35 @@ public sealed class HorseModelsTests
         catch (Win32Exception)
         {
             Assert.Skip("There is no Python here.");
+        }
+    }
+
+    /// <summary>The world's step, the round of the screen and the picture ask for the same tables, and the first question of all makes them: nobody may get half of them, or keep one that was made out of less.</summary>
+    [Fact]
+    public void WhoeverAsksFirstAllGetTheSameAnswer()
+    {
+        var coat = Mounts.All.SelectMany(m => m.Coats).Last(c => c.Model is not null && !HorseModels.Made.Joins(c.Key)).Key;
+        var model = HorseModels.Made.IdOf(coat, null);
+        for (var i = 0; i < 300; i++)
+        {
+            HorseModels models = new([new(new() { ["bay"] = "models/tack_bay" }, ["t1"])]);
+            using Barrier all = new(4);
+            System.Collections.Concurrent.ConcurrentQueue<string> wrong = new();
+            Thread[] ask = [.. Enumerable.Range(0, 4).Select(me => new Thread(() =>
+            {
+                all.SignalAndWait();
+                // The one only wants to know whether it is bare, as the picture does; the others which coat it is.
+                try
+                {
+                    if (me == 0) models.IsBare(coat, null);
+                    else if (models.CoatOf(model) is var found && found != coat) wrong.Enqueue($"{found ?? "nobody's"}");
+                }
+                catch (Exception e) { wrong.Enqueue(e.GetType().Name); }
+            }))];
+            foreach (var one in ask) one.Start();
+            foreach (var one in ask) one.Join();
+            Assert.Empty(wrong);
+            Assert.Equal(coat, models.CoatOf(model));
         }
     }
 }

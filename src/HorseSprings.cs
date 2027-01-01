@@ -1589,6 +1589,8 @@ internal sealed class HorseSprings(Logger log)
     private readonly ConcurrentDictionary<EntityId, byte> _skipped = new();
     private readonly ArchetypeWatch _archetypes = new();
     private readonly WrapSlot[] _slots = [.. Places.Select(static p => new WrapSlot(p)), new WrapSlot(Slots), new WrapSlot(Graphs)];
+    private Func<EntityId, double, bool>? _seen;
+    // These are the round's (ScreenRound).
     private ActiveRide? _ride;
     private bool _said, _judged, _warned;
 
@@ -1604,12 +1606,19 @@ internal sealed class HorseSprings(Logger log)
     /// <summary>Total times <see cref="ProgramWrap.WhenArchetype"/> filters were refreshed to clear stale cached layout answers.</summary>
     internal int ArchetypeRefreshCount => _archetypes.RefreshCount;
 
-    /// <summary>The tick thread, every step.</summary>
+    /// <summary>The tick thread, every step: puts the stages in, and has them look again at what they passed over.</summary>
     internal void Tick()
     {
         var now = Now;
         EnsureWraps(now);
-        if (Active) _archetypes.Check(now, VisibleMounts?.Invoke(), id => SeenByStages(id, now));
+        _archetypes.Applies(now);
+    }
+
+    /// <summary>In the round of this screen (<see cref="ScreenRound"/>): what the ride was like, what is wrong with a leg, and those that are gone.</summary>
+    internal void Round()
+    {
+        var now = Now;
+        if (Active) _archetypes.Check(now, VisibleMounts?.Invoke(), _seen ??= SeenByStages);
         UpdateRide(now);
         foreach (var (id, body) in _bodies)
         {
@@ -1699,7 +1708,7 @@ internal sealed class HorseSprings(Logger log)
         ride.AttachedStats = null;
     }
 
-    /// <summary>Writes the plain end-of-ride diagnostic line if a mount ride was in progress.</summary>
+    /// <summary>Writes the plain end-of-ride diagnostic line if a mount ride was in progress. In the round of this screen, or for whoever ends it (<see cref="ScreenRound.Leaves"/>).</summary>
     internal void FlushRide()
     {
         if (_ride is not { } ride) return;
@@ -1930,13 +1939,16 @@ internal sealed class HorseSprings(Logger log)
 /// Workaround for Kiln 33.42/33.43 caching <see cref="ProgramWrap.WhenArchetype"/> per layout address for the whole session:
 /// a reused address can hold a stale "no" when a mount returns. Re-applies <c>WhenArchetype</c> (lock-free single write, safe on a running wrap)
 /// when a visible mount comes or goes, or once a second while a visible mount has not been seen by the stages; never every frame.
+/// Whether it is due is found out in the round of the screen (<see cref="Check"/>); the wraps themselves are the tick thread's.
 /// </summary>
 internal sealed class ArchetypeWatch
 {
     internal const double RetrySeconds = 1.0;
     private readonly List<(ProgramWrap Wrap, string[] Has)> _filters = [];
-    private HashSet<EntityId> _known = [];
+    private volatile bool _any, _due;
     private double _lastRefresh = double.NegativeInfinity;
+    // The round's.
+    private HashSet<EntityId> _known = [], _now = [];
 
     internal int RefreshCount { get; private set; }
 
@@ -1944,35 +1956,48 @@ internal sealed class ArchetypeWatch
     {
         wrap.WhenArchetype(has);
         _filters.Add((wrap, has));
+        _any = true;
     }
 
     internal void Unregister(ProgramWrap wrap)
     {
         for (var i = _filters.Count - 1; i >= 0; i--)
             if (ReferenceEquals(_filters[i].Wrap, wrap)) _filters.RemoveAt(i);
+        _any = _filters.Count > 0;
     }
 
-    internal void Check(double now, IEnumerable<EntityId>? visible, Func<EntityId, bool> seen)
+    /// <summary>In the round of the screen.</summary>
+    /// <param name="seen">Whether the stages have seen it, at this time.</param>
+    internal void Check(double now, IEnumerable<EntityId>? visible, Func<EntityId, double, bool> seen)
     {
-        if (_filters.Count == 0 || visible is null) return;
-        HashSet<EntityId> current = [];
+        if (!_any || visible is null) return;
+        var current = _now;
+        current.Clear();
         var unseen = false;
         foreach (var id in visible)
         {
             current.Add(id);
-            if (!seen(id)) unseen = true;
+            if (!seen(id, now)) unseen = true;
         }
         var changed = current.Count != _known.Count;
         if (!changed)
             foreach (var id in current)
                 if (!_known.Contains(id)) { changed = true; break; }
-        _known = current;
-        if (changed || unseen && now - _lastRefresh >= RetrySeconds) Refresh(now);
+        (_known, _now) = (current, _known);
+        if (changed || unseen && now - Volatile.Read(ref _lastRefresh) >= RetrySeconds) _due = true;
     }
 
-    internal void Refresh(double now)
+    /// <summary>The tick thread, every step.</summary>
+    internal void Applies(double now)
     {
-        _lastRefresh = now;
+        if (!_due) return;
+        _due = false;
+        Refresh(now);
+    }
+
+    private void Refresh(double now)
+    {
+        Volatile.Write(ref _lastRefresh, now);
         if (_filters.Count == 0) return;
         RefreshCount++;
         foreach (var (wrap, has) in _filters)

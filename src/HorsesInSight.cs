@@ -27,6 +27,9 @@ internal sealed class HorsesInSight(Func<double>? clock = null)
     }
 
     private readonly ConcurrentDictionary<EntityId, One> _seen = new();
+    private int _came;
+    /// <summary>Goes up each time one comes into sight that wasn't there. Any thread.</summary>
+    internal int Came => Volatile.Read(ref _came);
     private double Now => clock?.Invoke() ?? Stopwatch.GetTimestamp() / (double)Stopwatch.Frequency;
 
     /// <summary>It is drawn in this frame, and its graph shows that. The game's own threads, one creature at a time.</summary>
@@ -36,11 +39,13 @@ internal sealed class HorsesInSight(Func<double>? clock = null)
         var now = Now;
         if (one.At == 0 || one.State != state) Volatile.Write(ref one.Since, now);
         Volatile.Write(ref one.State, state);
+        var comes = !(now - one.At < Forgets);
         Volatile.Write(ref one.At, now);
+        if (comes) Interlocked.Increment(ref _came);
     }
 
-    /// <summary>The tick thread, every step.</summary>
-    internal void Tick()
+    /// <summary>In the round of this screen (<see cref="ScreenRound"/>): forgets those that are gone.</summary>
+    internal void Round()
     {
         var now = Now;
         foreach (var (id, one) in _seen)
