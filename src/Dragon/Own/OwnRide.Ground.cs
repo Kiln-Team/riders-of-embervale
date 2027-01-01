@@ -341,7 +341,7 @@ internal sealed partial class OwnRide
     {
         var feet = _feet!;
         feet.Carries = true;
-        var keys = _reins.Read(host.Keys(Rider), passes, false, RollKey.None);
+        var keys = _reins.Read(Keys(), passes, false, RollKey.None);
         // Until they sit she lies still.
         if (_in < _climb.Sits)
         {
@@ -768,7 +768,7 @@ internal sealed partial class OwnRide
     private void ComesDown(double passes, Vector3 at)
     {
         var feet = _feet!;
-        var keys = _reins.Read(host.Keys(Rider), passes, false, RollKey.None);
+        var keys = _reins.Read(Keys(), passes, false, RollKey.None);
         // Whoever presses Sneak on the way down wants down. Where she has begun by herself it is a landing with Sneak from here on, and no look up ends it any more.
         if ((keys.Lands || _getsOff) && _down is { Asked: false }) _down = new(true, keys.Wish, Math.Max(0, at.Y - Turns.Y - feet.Place.Y), _way!.Speed, false);
         var key = _reins.IsLate ? null : _down?.TakesBack(keys.Wish);

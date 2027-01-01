@@ -9,7 +9,7 @@ Bring down a dragon, climb on its back, and keep it.
 <a href="https://www.nexusmods.com/enshrouded/mods/580"><b>Get the mod</b></a> &nbsp;·&nbsp; <a href="https://frostdev.io/kiln/riders-of-embervale">Watch the films</a> &nbsp;·&nbsp; <a href="#install">Install</a> &nbsp;·&nbsp; <a href="docs/GUIDE.md">The whole guide</a> &nbsp;·&nbsp; <a href="https://discord.gg/7pjr8SMTfU">Discord</a>
 </p>
 
-> **This is the first public beta. The newest version is 1.0.0-beta.9.** It works well for us, but there is a lot nobody has tried yet. Back up your world first, and read [what we know and what we don't](#what-we-know-and-what-we-dont).
+> **This is the first public beta. The newest version is 1.0.0-beta.10.** It works well for us, but there is a lot nobody has tried yet. Back up your world first, and read [what we know and what we don't](#what-we-know-and-what-we-dont).
 
 ## Your first mount
 
@@ -238,7 +238,7 @@ Animals: horse, pegasus, fox, leopard, croc, scorpion, turtle, and with Heights 
 - The first finishing scene after a server start can hitch for a moment.
 - The dragon's five stats are shown but don't do anything yet.
 - Only one dragon fight can run on a server at a time.
-- With a controller, the riding tips name the action, not the button.
+- With a controller, push the left stick and click it to gallop, and click it with the stick at rest to get off. The riding tips name the action, not the button.
 - A friend who arrives in the middle of a fight may not see the ring of the storm.
 - In a fight on a very busy server the dragon can lie flat for a moment before it moves on.
 - Wild horses can run back and forth along a long cliff.

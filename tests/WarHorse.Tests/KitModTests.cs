@@ -77,8 +77,32 @@ public sealed class KitModTests(BuiltMod built) : IClassFixture<BuiltMod>
         using var kiln = new KilnHarness();
         var mod = Start(kiln);
         Assert.Equal(["Arrived", "Arriving", "BlowLanded", "Crashed", "Downed", "Leaving", "Revived"], MomentsTheEffectsHear(mod));
+        Unloads(kiln, mod);
+    }
+
+    /// <summary>The mod goes, and Kiln's check finds anything of it that is still held. What only the test kit holds is let go before: the threads beside the game end first, as they do in the mod's own
+    /// unloading, so that the kit's workers are free to forget them.</summary>
+    private static void Unloads(KilnHarness kiln, ModHandle mod)
+    {
+        TheThreadsBesideEnd(kiln, mod);
+        TheKitsWorkersForgetTheMod(kiln);
         TheKitForgetsTheMod();
-        kiln.Unload(mod);  // finds anything of the mod that is still held
+        kiln.Unload(mod);
+    }
+
+    [MethodImpl(MethodImplOptions.NoInlining)]
+    private static void TheThreadsBesideEnd(KilnHarness kiln, ModHandle mod)
+    {
+        const BindingFlags any = BindingFlags.Instance | BindingFlags.Static | BindingFlags.Public | BindingFlags.NonPublic;
+        var beside = mod.Instance.GetType().Assembly.GetType("WarHorse.Beside", throwOnError: true)!;
+        foreach (var name in new[] { "World", "Screen" })
+        {
+            var one = beside.GetField(name, any)!.GetValue(null)!;
+            kiln.As(mod, () => beside.GetMethod("Ends", any)!.Invoke(one, null));
+            // The last loop is out when its turn is free again.
+            var turn = (SemaphoreSlim)beside.GetField("_turn", any)!.GetValue(one)!;
+            Assert.True(SpinWait.SpinUntil(() => turn.CurrentCount == 1, TimeSpan.FromSeconds(10)), $"{name} is still at work");
+        }
     }
 
     /// <summary>Kiln's test kit notes who asked for a service it has no stand-in for, for as long as the tests run. Now and then it takes the
@@ -122,8 +146,7 @@ public sealed class KitModTests(BuiltMod built) : IClassFixture<BuiltMod>
         Assert.True(said.Count == 1 && said[0].ToString().Contains("no pose for aiming here", StringComparison.Ordinal), string.Join("\n", said));
         // Its own: Kiln's blocks find no game data here and say so in the mod's name.
         Assert.DoesNotContain(kiln.LogsOf(mod), line => line.Level == LogLevel.Error && line.ToString().Contains("[mod:kiln-warhorse]", StringComparison.Ordinal));
-        TheKitForgetsTheMod();
-        kiln.Unload(mod);
+        Unloads(kiln, mod);
     }
 
     // The mod's own view of a ride, over the services as they are here: up, a while in the saddle, an aim as if there were one, and off.
@@ -345,10 +368,8 @@ public sealed class KitModTests(BuiltMod built) : IClassFixture<BuiltMod>
         using var kiln = new KilnHarness(new KilnHarnessOptions { Side = side });
         var mod = Start(kiln);
         CheckTheRoundOfTheScreen(kiln, mod);
-        TheKitsWorkersForgetTheMod(kiln);
         Assert.DoesNotContain(kiln.LogsOf(mod), line => line.Level == LogLevel.Error && line.ToString().Contains("[mod:kiln-warhorse]", StringComparison.Ordinal));
-        TheKitForgetsTheMod();
-        kiln.Unload(mod);
+        Unloads(kiln, mod);
     }
 
     /// <summary>A worker of the test kit's keeps the task it did last on its stack until it gets another one (KitTaskPool.WorkerLoop), and with it the mod: so each of the two gets one of somebody else's.</summary>
@@ -401,8 +422,7 @@ public sealed class KitModTests(BuiltMod built) : IClassFixture<BuiltMod>
         CheckMusicAcrossHostedWorlds(kiln, mod, ada.Entity, bo.Entity);
         Assert.True(mod.IsLoaded, kiln.DumpLogs());
         Assert.DoesNotContain(kiln.LogsOf(mod), line => line.Level == LogLevel.Error && line.ToString().Contains("[mod:kiln-warhorse]", StringComparison.Ordinal));
-        TheKitForgetsTheMod();
-        kiln.Unload(mod);
+        Unloads(kiln, mod);
     }
 
     [MethodImpl(MethodImplOptions.NoInlining)]

@@ -113,6 +113,7 @@ internal sealed class DragonRide(IDragonRideHost host, IDragonSteed steed, Entit
     private readonly DragonRideGame _game = new(row, ease, breaks);
     private readonly DragonRideScript _script = new(seed);
     private readonly DragonRideKeys _keys = new();
+    private readonly OneButton _button = new();
     private readonly DragonLooks _looks = new();
     private readonly List<DragonMoment> _moments = [];
     private DragonRideWay? _way;
@@ -325,7 +326,7 @@ internal sealed class DragonRide(IDragonRideHost host, IDragonSteed steed, Entit
     {
         var prompt = _game.Prompt;
         _quiet = prompt is null ? _quiet + seconds : 0;
-        var answer = answered ? _game.Step(passes, _game.Answers, true) : _game.Step(passes, _keys.Read(host.Keys(Rider), _holds), _holds);
+        var answer = answered ? _game.Step(passes, _game.Answers, true) : _game.Step(passes, _keys.Read(Keys(), _holds), _holds);
         if (answer != RideAnswer.None)
         {
             _answer = (answer, prompt?.Id ?? _answer.Prompt);
@@ -501,8 +502,10 @@ internal sealed class DragonRide(IDragonRideHost host, IDragonSteed steed, Entit
         return false;
     }
 
+    private PlayerInputSample Keys() => _button.Of(host.Keys(Rider), stays: false);
+
     /// <summary>In the air crouch lets go, as on a pegasus.</summary>
-    private bool LetsGo() => host.Keys(Rider) is { Status: PlayerInputStatus.Fresh } keys && (keys.Pressed & PlayerInputButtons.Sneak) != 0;
+    private bool LetsGo() => Keys() is { Status: PlayerInputStatus.Fresh } keys && (keys.Pressed & PlayerInputButtons.Sneak) != 0;
 
     private void Go(DragonRidePhase phase, RideShot? shot)
     {

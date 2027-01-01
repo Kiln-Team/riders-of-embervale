@@ -32,6 +32,7 @@ internal sealed class WildRide(ISaddleHost host, HorseBody horse, EntityId playe
     private RideSnapshot _seat;
     private Phase _phase;
     private IPlayerInputReader? _input;
+    private readonly OneButton _button = new();
     private IDisposable? _dodgeHold;
     private IClip? _clip;
     private string? _shown;
@@ -123,7 +124,7 @@ internal sealed class WildRide(ISaddleHost host, HorseBody horse, EntityId playe
         if (!_begun) Begin(tick, cameraBlocked);
         _time += tick.DeltaSeconds;
         _moved += SaddleTick.Moved(tick.DeltaSeconds);
-        var sample = _input?.Read() ?? default;
+        var sample = _button.Of(_input?.Read() ?? default, stays: false);
         var letsGo = SaddlePolicy.PressedCrouch(tick.Step, _activeStep, ref _lastCrouch, sample) || LetsGo;
         _run?.Hears(sample, host.DodgeHeld(Player));
         // In the air no time runs out.

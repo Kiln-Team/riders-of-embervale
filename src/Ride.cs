@@ -48,6 +48,7 @@ internal sealed partial class Ride(ISaddleHost host, HorseBody horse, CharacterK
     private readonly HorseLegs _legs = new(horse.Mount);
     private readonly Leaping? _leaping = horse.Mount.Leaps is { } leaps ? new(leaps, horse.Numbers.Jump) : null;
     private IPlayerInputReader? _input;
+    private readonly OneButton _button = new();
     private IGaitDriverHandle? _driver;
     private IDisposable? _dodgeHold;
     private HorseBlows? _blows;
@@ -194,7 +195,7 @@ internal sealed partial class Ride(ISaddleHost host, HorseBody horse, CharacterK
     {
         (_asked, _key) = (_key, 0);
         if ((_holdsFor -= tick.DeltaSeconds) <= 0) _holds = 0;
-        var sample = _input?.Read() ?? default;
+        var sample = _button.Of(_input?.Read() ?? default);
         // Up in the air the same key lands (AirReins). On a wall it climbs down first (Descends).
         if (SaddlePolicy.PressedCrouch(tick.Step, _activeStep, ref _lastCrouch, sample) && (!Up || Crawls) && !GoesUnder()) _downAfter = true;
         if (_dive?.Tapped(sample, tick.DeltaSeconds) == true) _downAfter = true;

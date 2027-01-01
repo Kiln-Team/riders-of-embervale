@@ -360,6 +360,9 @@ The mod uses the keys you already have for moving and fighting. Your weapons kee
 | Get off | tap Sneak, or `/dismount` |
 | Open the stable | `F10` |
 
+**With a controller,** Sprint and Sneak are on one button, the click of the left stick, and it works as it does on foot. Push the stick and click: your mount
+gallops until you click again or let go of the stick. Click with the stick at rest: you get off.
+
 Four animals have moves of their own. You see them on your screen while you ride:
 
 | Animal | `G` | `T` | `Y` |

@@ -1123,6 +1123,24 @@ public sealed class WildLifeTests : IDisposable
         Assert.Equal(["wild/threw"], _wild.Lines);
     }
 
+    /// <summary>A controller's click of the stick is Sprint and Sneak at once. Pushed aside, as the signs ask for, it lets go of nothing.</summary>
+    [Fact]
+    public void AClickOfAPushedStickDoesntLetGo()
+    {
+        var horse = Mounted();
+        Run(1.2);
+        const PlayerInputButtons click = PlayerInputButtons.Sprint | PlayerInputButtons.Sneak;
+        void Clicks(float side) => _wild.World.Input.Current = FakeWorld.Keys(_step + 1, click) with
+        {
+            Fields = PlayerInputFields.Move | PlayerInputFields.Sneak | PlayerInputFields.Jump | PlayerInputFields.Sprint, Move = new(side, 0),
+        };
+        Run(0.3, () => Clicks(1));
+        Assert.True(horse.Ride is { Bucks: true });
+        Until(() => horse.Ride is null, 5, () => Clicks(0));
+        Assert.Null(horse.Ride);
+        Assert.Equal(["wild/threw"], _wild.Lines);
+    }
+
     [Theory]
     [InlineData(-1)]
     [InlineData(1)]

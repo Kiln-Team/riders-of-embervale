@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.0.0-beta.10
+
+Requires Kiln 0.2.0-dev.33.46 or newer in the 0.2 series, or Kiln 1.0.3-beta.1 or newer, on the server and in the game of every player. Heights stays at 1.0.1.
+
+### Fixed
+
+- **Galloping with a controller:** clicking the left stick made you get off instead of gallop, because Sprint and Sneak share that click. Now push the stick and click to gallop, and click again or let go of the stick to slow down. Click with the stick at rest to get off. Nothing changes on a keyboard.
+
 ## 1.0.0-beta.9
 
 Requires Kiln 0.2.0-dev.33.46 or newer in the 0.2 series, or Kiln 1.0.3-beta.1 or newer, on the server and in the game of every player. Comes with Heights 1.0.1; update both together.

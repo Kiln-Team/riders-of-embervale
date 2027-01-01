@@ -310,7 +310,7 @@ internal sealed partial class OwnRide
                 Ends(OwnEnd.Broken);
                 return;
             }
-            var keys = _reins.Read(host.Keys(Rider), passes, false, RollKey.None);
+            var keys = _reins.Read(Keys(), passes, false, RollKey.None);
             if (keys.LetsGo)
             {
                 Ends(OwnEnd.LetGo);

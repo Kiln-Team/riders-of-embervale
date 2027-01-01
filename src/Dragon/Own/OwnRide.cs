@@ -246,6 +246,7 @@ internal sealed partial class OwnRide : IOwnFireWorld, IOwnLand
     private static readonly AirWish s_glides = new(0, 0, false, false, false, 0, null, 0), s_leaves = s_glides with { Forward = 1, Pitch = OwnNumbers.LeavesUp };
 
     private readonly AirReins _reins = new();
+    private readonly OneButton _button = new();
     private readonly HorseWind _wind = new(Mounts.Winged.Gaits);
     private readonly OwnLooks _looks;
     private OwnFire? _fire;
@@ -313,7 +314,7 @@ internal sealed partial class OwnRide : IOwnFireWorld, IOwnLand
             _way = new OwnWay(her.Order.Velocity, her.Order.Attitude, clips, her.Order.Bank),
         };
         ride._looks.GoesOn(her.Clip, her.ClipAt);
-        ride._reins.Take(host.Keys(rider), host.Dodges(rider));
+        ride._reins.Take(ride.Keys(), host.Dodges(rider));
         host.Tames(her.Body);
         host.Steers(her.Body, her.Seat.Lease is { Value: not 0 } lease ? lease : null);
         return ride;
@@ -465,7 +466,7 @@ internal sealed partial class OwnRide : IOwnFireWorld, IOwnLand
         if (Phase == OwnPhase.Flies)
         {
             _way.FlightFactor = CareNow.Flight;
-            var input = host.Keys(Rider);
+            var input = Keys();
             var keys = _reins.Read(input, passes, host.Dodges(Rider), AirReins.KeysFor(host.Rules.BarrelRoll));
             if (keys.LetsGo) Ends(OwnEnd.LetGo);
             else
@@ -622,12 +623,14 @@ internal sealed partial class OwnRide : IOwnFireWorld, IOwnLand
         if (_seat.Lease is { Value: not 0 } lease) host.Steers(_body, lease);
         if (_seat.Status == RideStatus.Active)
         {
-            _reins.Take(host.Keys(Rider), host.Dodges(Rider));
+            _reins.Take(Keys(), host.Dodges(Rider));
             Go(Phase == OwnPhase.Climbs ? OwnPhase.Stands : OwnPhase.Flies);
             TellWaits();
         }
         else if (_in > OwnNumbers.BoardsMost) NoSeat();
     }
+
+    private PlayerInputSample Keys() => _button.Of(host.Keys(Rider));
 
     /// <summary>They didn't get on her: from the ground they try again, up there she goes.</summary>
     private void NoSeat()
